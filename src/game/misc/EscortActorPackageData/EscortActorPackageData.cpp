@@ -23,9 +23,9 @@ namespace {
 // Struct_1407b94a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b94a0_this {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int firstHandle;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* nextNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b94a0_this) == 0x30, "Struct_1407b94a0_this layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1407b94a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b94a0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b94a0_entry) == 0x10, "Struct_1407b94a0_entry layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_1407b9800_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b9800_list {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char escortedList[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* spare;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b9800_list) == 0x30, "Struct_1407b9800_list layout");
@@ -112,7 +112,7 @@ struct Opaque_14078c2b0_arg;
 namespace {
 // Struct_1407b9800_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b9800_head {
-    unsigned int unk00;  // 00
+    unsigned int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -141,20 +141,20 @@ void EscortActorPackageData::Destruct() {
     SKD_FN(1407b94a0);
     try {
         *(void**)this = EscortActorPackageData_vftable;  // reset vtable before freeing owned nodes
-        Struct_1407b94a0_entry* entry = (Struct_1407b94a0_entry*)((Struct_1407b94a0_this*)this)->unk28;  // src: GUESS (medium)
+        Struct_1407b94a0_entry* entry = (Struct_1407b94a0_entry*)((Struct_1407b94a0_this*)this)->nextNode;  // src: GUESS (medium)
         while (entry) {
-            void** nextField = (void**)&entry->unk08;  // src: GUESS (medium)
+            void** nextField = (void**)&entry->next;  // src: GUESS (medium)
             entry = (Struct_1407b94a0_entry*)*nextField;
             *nextField = 0;
-            Opaque_1407b94a0_old* old = (Opaque_1407b94a0_old*)((Struct_1407b94a0_this*)this)->unk28;  // src: GUESS (low)
+            Opaque_1407b94a0_old* old = (Opaque_1407b94a0_old*)((Struct_1407b94a0_this*)this)->nextNode;  // src: GUESS (low)
             if (old) {
                 EscortActorPackageData_ClearNodeList(old);
                 operator_delete_sized(old, 0x10);
             }
-            ((Struct_1407b94a0_this*)this)->unk28 = entry;
+            ((Struct_1407b94a0_this*)this)->nextNode = entry;
         }
-        ((Struct_1407b94a0_this*)this)->unk20 = 0;
-        EscortActorPackageData_ClearNodeList(&((Struct_1407b94a0_this*)this)->unk20);
+        ((Struct_1407b94a0_this*)this)->firstHandle = 0;
+        EscortActorPackageData_ClearNodeList(&((Struct_1407b94a0_this*)this)->firstHandle);
     } catch (...) {
         throw;
     }
@@ -219,7 +219,7 @@ void EscortActorPackageData::AddEscortedActor(int* ahActor /* name src: FO4_PDB 
 unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: GUESS (medium) */, long long param /* src: GUESS (medium) */) {
     SKD_FN(1407b9800);
     Struct_1407b9800_list* list /* src: GUESS (medium) */ = (Struct_1407b9800_list*)this;
-    Struct_1407b9800_head* head = (Struct_1407b9800_head*)&list->unk20;  // src: GUESS (medium)
+    Struct_1407b9800_head* head = (Struct_1407b9800_head*)&list->escortedList;  // src: GUESS (medium)
     Struct_1407b9800_head* cur = head;  // src: GUESS (medium)
     Struct_1407b9800_head* spare;  // src: GUESS (medium)
     Struct_1407b9800_head* node;  // src: GUESS (medium)
@@ -227,7 +227,7 @@ unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: G
     char* released;  // src: GUESS (medium)
     if (head) {
         do {
-            unsigned handle = cur->unk00;  // src: GUESS (medium)
+            unsigned handle = cur->handle;  // src: GUESS (medium)
             cur = (Struct_1407b9800_head*)cur->next;
             Actor* obj = 0;  // src: GUESS (medium) [retyped obj -> Actor: GUESS (confidence: medium), read off the code]
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &obj);
@@ -235,11 +235,11 @@ unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: G
             if (obj && ((obj->formFlags & 0x20) != 0 || !obj->IsFollowing(key))) {
                 if (handle) {
                     spare = (Struct_1407b9800_head*)list->spare;
-                    if (spare || head->unk00) {
+                    if (spare || head->handle) {
                         node = head;
                         prev = head;
                         if (head) {
-                            while (node->unk00 != handle) {
+                            while (node->handle != handle) {
                                 prev = node;
                                 node = (Struct_1407b9800_head*)node->next;
                                 if (!node)
@@ -254,7 +254,7 @@ unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: G
                             }
                             if (spare) {
                                 list->spare = spare->next;
-                                head->unk00 = spare->unk00;
+                                head->handle = spare->handle;
                                 spare->next = 0;
                                 BSSimpleList_RemoveAll_8c2b0((L*)spare, nullptr, 0);
                                 released = (char*)spare;
@@ -262,12 +262,12 @@ unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: G
                                 operator_delete_sized(released, 0x10);
                                 goto label18;
                             }
-                            head->unk00 = 0;
+                            head->handle = 0;
                         }
                     }
                 }
             label18:
-                if (head->next || head->unk00)
+                if (head->next || head->handle)
                     cur = head;
             }
         } while (cur);

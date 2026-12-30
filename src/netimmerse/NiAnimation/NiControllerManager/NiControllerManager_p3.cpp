@@ -246,15 +246,15 @@ namespace {
 // Struct_140f4f760_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f4f760_object {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* sequences;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2];
-    unsigned short unk5A;  // 5A
+    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
     unsigned char _pad_5C[0x20];
-    unsigned int unk7C;  // 7C
+    unsigned int mapCapacity;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* mapSentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* mapEntries;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f4f760_object) == 0xA0, "Struct_140f4f760_object layout");
 }
@@ -533,7 +533,7 @@ namespace {
 // Struct_140f517e0_targetRec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f517e0_targetRec_2 {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float accumulatedTransformValueRotateW;  // 54  src: GUESS (low) (field of NiBlendAccumTransformInterpolator)
 };
 static_assert(sizeof(Struct_140f517e0_targetRec_2) == 0x58, "Struct_140f517e0_targetRec_2 layout");
 }
@@ -542,12 +542,12 @@ namespace {
 struct Struct_140f517e0_targetRec {
     unsigned char _pad_0[0x48];
     float startValue;                        // 48  src: GUESS (low)
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
+    unsigned int translateY;                 // 4C  src: GUESS (low)
+    unsigned int translateZ;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x10];
     float weightValue;  // 64  src: GUESS (low)
     unsigned char _pad_68[0x8];
-    char unk70;  // 70
+    char reset;  // 70  src: GUESS (low) (field of NiBlendAccumTransformInterpolator)
     unsigned char _pad_71[0x3];
 };
 static_assert(sizeof(Struct_140f517e0_targetRec) == 0x74, "Struct_140f517e0_targetRec layout");
@@ -564,10 +564,10 @@ namespace {
 // Struct_140f517e0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f517e0_record {
     float startValue;                        // 00  src: GUESS (low)
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    float unk10;                        // 10
+    unsigned int translateY;                 // 04  src: GUESS (low)
+    unsigned int translateZ;                 // 08  src: GUESS (low)
+    unsigned char rotation[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float rotationX;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x8];
     float weightValue;  // 1C  src: GUESS (low)
 };
@@ -1218,7 +1218,7 @@ char NiControllerManager::StopSum(void* first /* src: GUESS (low) */, void* seco
 // sub_140f4f760: compares two objects (base check, hash map of BSFixedString->obj via vfunc +0xE0, and array of obj pointers at +0x50/+0x5A)
 bool NiControllerManager::IsEqual(NiObject* object) {
     SKD_FN(140f4f760);
-    if (!this->NiTimeController::IsEqual(object) || this->sequenceArray.freeIdx != ((Struct_140f4f760_object*)object)->unk5A)
+    if (!this->NiTimeController::IsEqual(object) || this->sequenceArray.freeIdx != ((Struct_140f4f760_object*)object)->sequenceCount)
         return false;
 
     uint32_t i = 0;
@@ -1255,15 +1255,15 @@ bool NiControllerManager::IsEqual(NiObject* object) {
         unsigned hash;
         ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)k.data);
 
-        MapEntry* tbl2 = (MapEntry*)((Struct_140f4f760_object*)object)->unk98;
+        MapEntry* tbl2 = (MapEntry*)((Struct_140f4f760_object*)object)->mapEntries;
         if (!tbl2)
             return false;
 
-        MapEntry* otherEntry = tbl2 + (hash & (((Struct_140f4f760_object*)object)->unk7C - 1));
+        MapEntry* otherEntry = tbl2 + (hash & (((Struct_140f4f760_object*)object)->mapCapacity - 1));
         if (!otherEntry->next)
             return false;
 
-        MapEntry* sentinel = (MapEntry*)((Struct_140f4f760_object*)object)->unk88;
+        MapEntry* sentinel = (MapEntry*)((Struct_140f4f760_object*)object)->mapSentinel;
         while (otherEntry->key != k.data) {
             otherEntry = otherEntry->next;
             if (otherEntry == sentinel)
@@ -1281,7 +1281,7 @@ bool NiControllerManager::IsEqual(NiObject* object) {
 
     while (i < this->sequenceArray.freeIdx) {
         Struct_140f4f760_p1* ownSequence = (Struct_140f4f760_p1*)((void**)*(void**)&this->sequenceArray.data)[i];
-        void* otherSequence = ((void**)((Struct_140f4f760_object*)object)->unk50)[i];
+        void* otherSequence = ((void**)((Struct_140f4f760_object*)object)->sequences)[i];
         if (ownSequence && otherSequence) {
             typedef bool (*EqFn)(void*, void*);
             if (!(*(EqFn*)(ownSequence->unk00)->unkE0)(ownSequence, otherSequence))
@@ -1753,15 +1753,15 @@ void NiControllerManager::UpdateCumulativeInterpolator(void* record__p) {
                             float startValue = record->startValue;  // src: GUESS (low)
                             if (startValue != kFloat_NegMax) {
                                 targetRec->startValue = startValue;
-                                targetRec->unk4C = record->unk04;
-                                targetRec->unk50 = record->unk08;
+                                targetRec->translateY = record->translateY;
+                                targetRec->translateZ = record->translateZ;
                             }
-                            if (record->unk10 != kFloat_NegMax)
-                                _mm_storeu_ps(&((Struct_140f517e0_targetRec_2*)targetRec)->unk54, _mm_loadu_ps((float*)&record->unk0C));
+                            if (record->rotationX != kFloat_NegMax)
+                                _mm_storeu_ps(&((Struct_140f517e0_targetRec_2*)targetRec)->accumulatedTransformValueRotateW, _mm_loadu_ps((float*)&record->rotation));
                             float weightValue = record->weightValue;  // src: GUESS (low)
                             if (weightValue != kFloat_NegMax)
                                 targetRec->weightValue = weightValue;
-                            targetRec->unk70 = 1;
+                            targetRec->reset = 1;
                         }
                     }
                 }

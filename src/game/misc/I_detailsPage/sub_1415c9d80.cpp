@@ -26,27 +26,27 @@ static_assert(sizeof(Struct_1415c9d80_owner) == 0x78, "Struct_1415c9d80_owner la
 // Struct_1415c9d80_page: UI_detailsPage with the members that its header does not have; src: SHAPE (unk<offset>)
 struct Struct_1415c9d80_page {
     unsigned char _pad_0[0x60];
-    Struct_1415c9d80_owner* unk60;      // 60
-    MarketplaceItem* unk68;             // 68  what it shows
+    Struct_1415c9d80_owner* owner;      // 60  src: GUESS (medium)
+    MarketplaceItem* shownItem;             // 68  what it shows  src: GUESS (medium)
     unsigned char _pad_70[0x23];
-    bool unk93;                         // 93  a purchase waits for the price
-    int unk94;                          // 94  the price that the player saw
+    bool isPurchasePending;                         // 93  a purchase waits for the price  src: GUESS (medium)
+    int shownPrice;                          // 94  the price that the player saw  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c9d80_page) == 0x98, "Struct_1415c9d80_page layout");
 
 __forceinline int Price(const MarketplaceItem* item) { return item->unkE8 ? item->unkD0 : item->unkC8; }
 
 __forceinline void CheckPrice(Struct_1415c9d80_page* page, const MarketplaceItem* item) {
-    if (page->unk94 == Price(item)) {
-        SendMarketplaceItemEvent(kCommand_Buy, page->unk68);
+    if (page->shownPrice == Price(item)) {
+        SendMarketplaceItemEvent(kCommand_Buy, page->shownItem);
     } else {
         const char* text = StringInternMap_GetOrInsert("CreationPriceChange");  // src: GUESS (high)
         const float rect[4] = {1220.0f, 680.0f, 2620.0f, 1480.0f};  // src: GUESS (high)
         if (!g_UI_DialogMessage_dtor_pUI_DialogMessage)
             UIMessageManager_CreateDialogMessage(rect, text);
-        page->unk94 = Price(item);
+        page->shownPrice = Price(item);
     }
-    page->unk93 = false;
+    page->isPurchasePending = false;
 }
 
 }  // namespace
@@ -54,22 +54,22 @@ __forceinline void CheckPrice(Struct_1415c9d80_page* page, const MarketplaceItem
 extern "C" void UI_detailsPage_SetItem(Struct_1415c9d80_page* page, MarketplaceItem* item);  // 1415cad60: shows an entry
 
 extern "C" void sub_1415c9d80(Struct_1415c9d80_page* page /* src: GUESS (high) */, MarketplaceItem* item /* src: GUESS (high) */) {
-    if (!page->unk68 || !item)
+    if (!page->shownItem || !item)
         return;
 
     BSStringRaw id;  // src: GUESS (high)
     id.Construct(item->id.data);
-    if (MarketplaceItem_HasID(page->unk68, &id)) {
-        if (page->unk93)
+    if (MarketplaceItem_HasID(page->shownItem, &id)) {
+        if (page->isPurchasePending)
             CheckPrice(page, item);
         UI_detailsPage_SetItem(page, item);
         return;
     }
 
-    if (page->unk68->unkE8 && page->unk60->unk70 != page) {
+    if (page->shownItem->unkE8 && page->owner->unk70 != page) {
         ScrapStrings ids;  // src: GUESS (medium)
-        MarketplaceContent_CopyStringsToScrapArray(page->unk68, &ids);
+        MarketplaceContent_CopyStringsToScrapArray(page->shownItem, &ids);
         if (ids.Contains(item->id.data))
-            SendMarketplaceItemEvent(kCommand_AskForDetails, page->unk68);
+            SendMarketplaceItemEvent(kCommand_AskForDetails, page->shownItem);
     }
 }

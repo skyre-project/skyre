@@ -25,7 +25,7 @@ namespace {
 // Struct_14046f500_args: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14046f500_args {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* execState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_14046f500_args_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14046f500_args_b {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parameterContext;  // 10  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_14046f1f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046f1f0_p {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleIndexBits;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046f1f0_p) == 0x2C, "Struct_14046f1f0_p layout");
 }
@@ -68,9 +68,9 @@ namespace {
 // Struct_14046f500_lookup: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046f500_lookup {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    float unk10;  // 10
+    float zoneWidth;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046f500_lookup) == 0x14, "Struct_14046f500_lookup layout");
 }
@@ -93,7 +93,7 @@ namespace {
 // Struct_14046f1f0_slot4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046f1f0_slot4 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14046f1f0_slot4) == 0x10, "Struct_14046f1f0_slot4 layout");
@@ -115,7 +115,7 @@ struct Struct_14046f1f0_outData {
     unsigned char _pad_0[0x8];
     unsigned int resolvedHandle;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long location;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x24];
     unsigned char unk3C;                // 3C
     unsigned char unk3D;                // 3D
@@ -299,7 +299,7 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
                 char* candidate = raw ? (raw - 0x20) : nullptr;  // src: GUESS (low) object behind raw entry
                 ref.reset(candidate);
                 if ((entry->bits & 0x4000000) != 0 && (entry->bits & 0x3F00000) == seq &&
-                    (((Struct_14046f1f0_p*)ref.p)->unk28 >> 11) == idx) {
+                    (((Struct_14046f1f0_p*)ref.p)->handleIndexBits >> 11) == idx) {
                     break;
                 }
                 ref.reset(nullptr);
@@ -321,14 +321,14 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
         AIProcess_SetFollowTarget((char*)subCtx, (char*)&hCopy);
     }
 
-    this->AllocateLocation((Struct_1404696e0*)args, 1u, &outData->unk10);
+    this->AllocateLocation((Struct_1404696e0*)args, 1u, &outData->location);
 
     Struct_14046f1f0_slot4* slot4 = (Struct_14046f1f0_slot4*)BGSProcedureBase_ParameterArray_GetParam(paramList, 4u, (Struct_14044bcd0*)args[0][2]);  // src: GUESS (medium) parameter slot 4
-    uint8_t flag4 = slot4 ? ((slot4->unk08 >> 1) & 1) : 0;  // src: GUESS (medium) bit 1 of slot flags
+    uint8_t flag4 = slot4 ? ((slot4->flags >> 1) & 1) : 0;  // src: GUESS (medium) bit 1 of slot flags
     outData->unk3D = flag4;
 
     Struct_14046f1f0_slot4* slot6 = (Struct_14046f1f0_slot4*)BGSProcedureBase_ParameterArray_GetParam(paramList, 6u, (Struct_14044bcd0*)args[0][2]);  // src: GUESS (medium) parameter slot 6
-    uint8_t flag6 = slot6 ? ((slot6->unk08 >> 1) & 1) : 0;  // src: GUESS (medium) bit 1 of slot flags
+    uint8_t flag6 = slot6 ? ((slot6->flags >> 1) & 1) : 0;  // src: GUESS (medium) bit 1 of slot flags
     outData->unk3C = flag6;
 
     outData->protectLeader = this->protectLeader;
@@ -339,20 +339,20 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
 int BGSProcedureFollowTo::Process(void** args /* src: GUESS (low) */) {
     SKD_FN(14046f500);
     RefGuard guard = {0};  // src: GUESS (medium) releases the handle on scope exit
-    BGSProcedureFollowExecState* exec = (BGSProcedureFollowExecState*)(((Struct_14046f500_args*)args)->unk08);  // src: GUESS (medium)
-    Struct_14046f500_lookup* lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 5u, (Struct_14044bcd0*)((Struct_14046f500_args_b*)(*args))->unk10);  // src: GUESS (low)
+    BGSProcedureFollowExecState* exec = (BGSProcedureFollowExecState*)(((Struct_14046f500_args*)args)->execState);  // src: GUESS (medium)
+    Struct_14046f500_lookup* lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 5u, (Struct_14044bcd0*)((Struct_14046f500_args_b*)(*args))->parameterContext);  // src: GUESS (low)
     bool forceFlag = false;  // src: GUESS (low)
     if (lookup)
-        forceFlag = ((lookup->unk08) >> 1) & 1;
+        forceFlag = ((lookup->flags) >> 1) & 1;
     float minVal = *(float*)fFollowSlowdownZoneWidth;  // src: GUESS (medium)
-    lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (Struct_14044bcd0*)((Struct_14046f500_args_b*)(*args))->unk10);  // src: GUESS (low)
+    lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (Struct_14044bcd0*)((Struct_14046f500_args_b*)(*args))->parameterContext);  // src: GUESS (low)
     if (lookup)
-        minVal = lookup->unk10;
+        minVal = lookup->zoneWidth;
     exec->followRadiusMin = minVal;
     float maxVal = *(float*)fFollowMatchSpeedZoneWidth;  // src: GUESS (medium)
-    lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, (Struct_14044bcd0*)((Struct_14046f500_args_b*)(*args))->unk10);  // src: GUESS (low)
+    lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, (Struct_14044bcd0*)((Struct_14046f500_args_b*)(*args))->parameterContext);  // src: GUESS (low)
     if (lookup)
-        maxVal = lookup->unk10;
+        maxVal = lookup->zoneWidth;
     exec->followRadiusMax = maxVal;
     float curMin = exec->followRadiusMin;  // src: GUESS (low)
     if (maxVal < curMin) {

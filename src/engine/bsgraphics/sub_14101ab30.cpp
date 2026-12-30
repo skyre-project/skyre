@@ -26,14 +26,14 @@ namespace {
 // Struct_14101ab30_e: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14101ab30_e {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    void* unk18;                        // 18
-    char* unk20;                        // 20
-    void* unk28;                        // 28
+    char* boneMap;                        // 08  src: GUESS (medium)
+    char* weights;                        // 10  src: GUESS (medium)
+    void* vertexMap;                        // 18  src: GUESS (medium)
+    char* boneIndices;                        // 20  src: GUESS (medium)
+    void* triangles;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned short unk38;               // 38
-    unsigned short unk3A;               // 3A
+    unsigned short vertexCount;               // 38  src: GUESS (medium)
+    unsigned short triangleCount;               // 3A  src: GUESS (medium)
     unsigned char _pad_3C[0x14];
 };
 static_assert(sizeof(Struct_14101ab30_e) == 0x50, "Struct_14101ab30_e layout");
@@ -117,16 +117,16 @@ extern "C" long long sub_14101ab30(NiGeometry* self_ /* src: GUESS (high) */, s6
     if (numParts) {
         Struct_14101ab30_e* e = (Struct_14101ab30_e*)parts;  // src: GUESS (medium)
         for (unsigned long long k = numParts; k; --k, ++e) {  // src: GUESS (medium)
-            for (unsigned int i = 0; i < e->unk38;) {  // src: GUESS (medium)
+            for (unsigned int i = 0; i < e->vertexCount;) {  // src: GUESS (medium)
                 unsigned int vi = i * 4;  // src: GUESS (low)
                 unsigned int j = i++;  // src: GUESS (low)
-                unsigned int v = ((unsigned short*)e->unk18)[j];  // src: GUESS (medium)
+                unsigned int v = ((unsigned short*)e->vertexMap)[j];  // src: GUESS (medium)
                 unsigned int bi = v * 4;  // src: GUESS (low)
                 *(Vec4*)(weights + (unsigned long long)v * 0x10) =
-                    *(const Vec4*)(e->unk10 + (unsigned long long)j * 0x10);
+                    *(const Vec4*)(e->weights + (unsigned long long)j * 0x10);
                 for (unsigned int c = 0; c < 4; ++c) {  // src: GUESS (low)
-                    unsigned char b = ((unsigned char*)e->unk20)[vi + c];  // src: GUESS (low)
-                    bones[bi + c] = *(unsigned char*)(e->unk08 + (unsigned long long)b * 2);
+                    unsigned char b = ((unsigned char*)e->boneIndices)[vi + c];  // src: GUESS (low)
+                    bones[bi + c] = *(unsigned char*)(e->boneMap + (unsigned long long)b * 2);
                 }
             }
             NiSkinPartition_Partition_MakeGlobalIndex((char*)e);
@@ -162,8 +162,8 @@ extern "C" long long sub_14101ab30(NiGeometry* self_ /* src: GUESS (high) */, s6
     if (numParts) {
         Struct_14101ab30_e* e = (Struct_14101ab30_e*)parts;  // src: GUESS (medium)
         for (unsigned long long k = numParts; k; --k, ++e) {  // src: GUESS (medium)
-            SkinPartitionIndexBuffer* ib = (SkinPartitionIndexBuffer*)sub_14100bac0(BSGraphics_gRenderer, (long long*)vb, desc, e->unk28,
-                                                                                    3u * e->unk3A);  // src: GUESS (medium)
+            SkinPartitionIndexBuffer* ib = (SkinPartitionIndexBuffer*)sub_14100bac0(BSGraphics_gRenderer, (long long*)vb, desc, e->triangles,
+                                                                                    3u * e->triangleCount);  // src: GUESS (medium)
             NiSkinPartition_SetVertexBuffer(e, ib);
             sub_14100c010(BSGraphics_gRenderer, (char*)ib);
             *(unsigned long long*)e = desc;

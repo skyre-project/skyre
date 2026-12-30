@@ -16,7 +16,7 @@ namespace {
 // Struct_1415e5b00_childEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e5b00_childEntry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int layoutFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415e5b00_childEntry) == 0x10, "Struct_1415e5b00_childEntry layout");
@@ -28,7 +28,7 @@ struct Struct_1415e5b00_sizerObj {
     Struct_1415e5b00_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
     void* childList;                        // 58  src: GUESS (low)
-    void* unk60;                        // 60
+    void* childListEnd;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e5b00_sizerObj) == 0x68, "Struct_1415e5b00_sizerObj layout");
 }
@@ -44,10 +44,10 @@ extern "C" bool sub_1415e5b00(Struct_1415e56b0* self, int target /* src: GUESS (
     if (sizerObj->unk00 == (void*)Sizing_mpBoxSizer_vftable) {
         // Sizer-type object: child list is at +0x58..+0x60; out-of-range index clears the null slot
         char* childList = (char*)sizerObj->childList;  // src: GUESS (medium)
-        long long childCount = ((char*)sizerObj->unk60 - childList) >> 3;  // src: GUESS (medium)
+        long long childCount = ((char*)sizerObj->childListEnd - childList) >> 3;  // src: GUESS (medium)
         if ((unsigned long long)childIdx < (unsigned long long)childCount) {
             Struct_1415e5b00_childEntry* childEntry = (Struct_1415e5b00_childEntry*)*(char**)(childList + 8 * (unsigned long long)childIdx);  // src: GUESS (medium)
-            childEntry->unk08 &= 0xfffff7ffu;
+            childEntry->layoutFlags &= 0xfffff7ffu;
             return 1;
         } else {
             *(unsigned int*)((char*)0 + 8) &= 0xfffff7ffu;
@@ -56,7 +56,7 @@ extern "C" bool sub_1415e5b00(Struct_1415e56b0* self, int target /* src: GUESS (
     } else {
         // Other types resolve the child through their virtual slot 0xE0
         Struct_1415e5b00_childEntry* resolvedChild = (Struct_1415e5b00_childEntry*)(*(char* (**)(void*, unsigned int))(sizerObj->unk00)->unkE0)(sizerObj, childIdx);  // src: GUESS (medium)
-        resolvedChild->unk08 &= 0xfffff7ffu;
+        resolvedChild->layoutFlags &= 0xfffff7ffu;
         return 1;
     }
 }

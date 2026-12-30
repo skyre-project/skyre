@@ -23,7 +23,7 @@ namespace {
 // Struct_140c5d9e0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5d9e0_unk10 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* array;  // 08  src: GUESS (low)
 };
 }
 
@@ -31,15 +31,15 @@ namespace {
 // Struct_140c5d9e0_getWorld: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5d9e0_getWorld {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* arrayRegistry;  // 10  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c5d9e0_slots_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c5d9e0_slots_el {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* structArray;                        // 00  src: GUESS (medium)
+    int nextIndex;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140c5d6c0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5d6c0_v11 {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+    unsigned char dataDictMap[0x8];  // A8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5d6c0_v11) == 0xB0, "Struct_140c5d6c0_v11 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140c5d6c0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5d6c0_owner {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int count;  // 0C  src: GUESS (low) (field of hkDataClassImpl)
 };
 static_assert(sizeof(Struct_140c5d6c0_owner) == 0x10, "Struct_140c5d6c0_owner layout");
 }
@@ -74,10 +74,10 @@ namespace {
 // Struct_140c5d6c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5d6c0_node {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* parent;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
-    char* unk40;                        // 40
-    int unk48;                          // 48
+    char* declaredMembers;                        // 40  src: GUESS (medium)
+    int declaredCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140c5d6c0_node) == 0x50, "Struct_140c5d6c0_node layout");
@@ -87,7 +87,7 @@ namespace {
 // Struct_140c5d6c0_list: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5d6c0_list {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* declaredMembers;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5d6c0_list) == 0x48, "Struct_140c5d6c0_list layout");
 }
@@ -97,7 +97,7 @@ namespace {
 struct Struct_140c5d9e0_elem {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5d9e0_elem) == 0x10, "Struct_140c5d9e0_elem layout");
 }
@@ -172,7 +172,7 @@ StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0
     this->memberDataSize = 0;
     this->memberDataCapacityAndFlags = 0x80000000u;
     if (owner)
-        ++((Struct_140c5d6c0_owner*)owner)->unk0C;
+        ++((Struct_140c5d6c0_owner*)owner)->count;
     this->unk20 = owner;
     this->size = flags;
     this->world = source;
@@ -183,16 +183,16 @@ StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0
             Struct_140c5d6c0_node* node = (Struct_140c5d6c0_node*)list;  // src: GUESS (low)
             char* entry;  // src: GUESS (low)
             for (;;) {
-                remaining += node->unk48;
+                remaining += node->declaredCount;
                 if (remaining >= 0)
                     break;
-                node = (Struct_140c5d6c0_node*)node->unk28;
+                node = (Struct_140c5d6c0_node*)node->parent;
                 if (!node) {
-                    entry = list->unk40 - 0x28;
+                    entry = list->declaredMembers - 0x28;
                     goto LABEL_9;
                 }
             }
-            entry = (char*)&((Struct_140c5d6c0_a1_el*)node->unk40)[remaining];
+            entry = (char*)&((Struct_140c5d6c0_a1_el*)node->declaredMembers)[remaining];
         LABEL_9:
             sub_140c5e990(this, entry, this->size);  // src: GUESS (low)
             ++index;
@@ -203,7 +203,7 @@ StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0
     Struct_140c5d6c0_obj2* obj2 = (Struct_140c5d6c0_obj2*)o->getWorld();  // src: GUESS (low)
     Struct_140c5d6c0_v11* worldInfo = (Struct_140c5d6c0_v11*)obj2->worldInfo;  // src: GUESS (low)
     Opaque_140c5d6c0_v12* classDict = (Opaque_140c5d6c0_v12*)((char* (*)(void*))(*(const StructArrayImplementation_vtbl**)this)->vf6)(this);  // src: GUESS (low)
-    hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(&worldInfo->unkA8, classDict, &selfRef);
+    hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(&worldInfo->dataDictMap, classDict, &selfRef);
     return this;  // src: GUESS (low)
 }
 
@@ -216,22 +216,22 @@ void** StructArrayImplementation::Destruct() {
     if (this->memberDataSize > 0) {
         long long offset = 0;  // src: GUESS (medium) byte offset of current 16-byte element
         do {
-            Struct_140c5d9e0_elem* elem = (Struct_140c5d9e0_elem*)((Struct_140c5d9e0_unk10*)((char*)this->memberDataData + offset))->unk08;  // src: GUESS (medium) refcounted element
-            if (--elem->unk0C == 0)
+            Struct_140c5d9e0_elem* elem = (Struct_140c5d9e0_elem*)((Struct_140c5d9e0_unk10*)((char*)this->memberDataData + offset))->array;  // src: GUESS (medium) refcounted element
+            if (--elem->refCount == 0)
                 ((PolymorphicObject*)elem)->DeletingDtor(1);
             ++i;
             offset += 0x10;
         } while (i < this->memberDataSize);
     }
     hkDataClassImpl* obj = (hkDataClassImpl*)this->unk20;  // src: GUESS (medium) owner object
-    Struct_140c5d9e0_registry* registry = (Struct_140c5d9e0_registry*)((Struct_140c5d9e0_getWorld*)(obj->getWorld()))->unk10;  // src: GUESS (low) registry on owner
+    Struct_140c5d9e0_registry* registry = (Struct_140c5d9e0_registry*)((Struct_140c5d9e0_getWorld*)(obj->getWorld()))->arrayRegistry;  // src: GUESS (low) registry on owner
     char* key = ((char* (*)(char*))(*(const StructArrayImplementation_vtbl**)this)->vf6)((char*)this);  // src: GUESS (low) key from virtual getter
     int idx = sub_140c60ae0((char*)&registry->slots, key);  // src: GUESS (medium) index of this in registry list
     if (idx != -1) {
         char* slots = (char*)registry->slots;  // src: GUESS (medium) registry node array
         // Walk the chain to find this, then unlink it.
-        while (((char*)this) != ((Struct_140c5d9e0_slots_el*)slots)[(int)idx].unk00) {
-            idx = ((Struct_140c5d9e0_slots_el*)slots)[(int)idx].unk08;
+        while (((char*)this) != ((Struct_140c5d9e0_slots_el*)slots)[(int)idx].structArray) {
+            idx = ((Struct_140c5d9e0_slots_el*)slots)[(int)idx].nextIndex;
             if (idx == -1)
                 goto LABEL_12;
         }
@@ -247,7 +247,7 @@ LABEL_12:
     this->memberDataCapacityAndFlags = (int)0x80000000;
     Struct_140c5d6c0_owner* holder = (Struct_140c5d6c0_owner*)this->unk20;  // src: GUESS (low) ref-counted owner
     if (holder) {
-        if (--holder->unk0C == 0)
+        if (--holder->count == 0)
             ((PolymorphicObject*)holder)->DeletingDtor(1);
     }
     this->unk20 = 0;

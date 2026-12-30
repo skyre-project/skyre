@@ -59,7 +59,7 @@ namespace {
 // Struct_140619cd0_rec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140619cd0_rec_2 {
     unsigned char _pad_0[0x22];
-    unsigned char unk22[0x6];  // 22  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 22  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140619cd0_rec_2) == 0x28, "Struct_140619cd0_rec_2 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140619cd0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140619cd0_cand {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140619cd0_cand) == 0x1B, "Struct_140619cd0_cand layout");
 }
@@ -170,10 +170,10 @@ namespace {
 // Struct_140615690_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140615690_b_2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* form;  // 38  src: GUESS (low) (field of BGSLoadFormBuffer)
     unsigned char _pad_40[0x4];
-    unsigned int unk44;                 // 44
-    unsigned short unk48;               // 48
+    unsigned int oldChangeFlags;                 // 44  src: GUESS (low) (field of BGSLoadFormBuffer)
+    unsigned short flags;               // 48  src: GUESS (low) (field of BGSLoadFormBuffer)
     unsigned char _pad_4A[0x6];
 };
 static_assert(sizeof(Struct_140615690_b_2) == 0x50, "Struct_140615690_b_2 layout");
@@ -192,7 +192,7 @@ namespace {
 // Struct_140615690_old: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140615690_old {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     void* entries;  // 28  src: GUESS (low)
 };
@@ -950,7 +950,7 @@ unsigned BGSSaveLoadGame::CheckInitialData(NiBinaryStream* readCtx /* src: GUESS
     SKD_FN(140619cd0);
     Struct_140619cd0* rec /* src: GUESS (high) */ = rec__p;
     unsigned consumed = 0;  // src: GUESS (high) (doc comment: returns what sub_1406206b0 consumed)
-    unsigned formType = BGSSaveLoadFormInfo_GetFormType((char*)&(*(unsigned char(*)[6])((Struct_140619cd0_rec_2*)rec)->unk22));  // src: GUESS (medium)
+    unsigned formType = BGSSaveLoadFormInfo_GetFormType((char*)&(*(unsigned char(*)[6])((Struct_140619cd0_rec_2*)rec)->formType));  // src: GUESS (medium)
     unsigned changeFlags = rec->changeFlags;  // src: GUESS (high)
     unsigned oldFlags = rec->oldChangeFlags;  // src: GUESS (high)
     unsigned formId = rec->formID;  // src: GUESS (high)
@@ -981,7 +981,7 @@ unsigned BGSSaveLoadGame::CheckInitialData(NiBinaryStream* readCtx /* src: GUESS
                 slotOut.p = nullptr;
                 if (owner->GetEditorLocation2((unsigned int*)&slot37, (unsigned int*)&slot35, (void**)&slotOut, nullptr)) {
                     Struct_140619cd0_cand* cand = (Struct_140619cd0_cand*)slotOut.p;  // src: GUESS (low)
-                    if (cand->unk1A == 0x47) cand = (Struct_140619cd0_cand*)TESWorldSpace_GetCellFromWorldCoord((char*)cand, slot37.f);
+                    if (cand->formType == 0x47) cand = (Struct_140619cd0_cand*)TESWorldSpace_GetCellFromWorldCoord((char*)cand, slot37.f);
                     if (cand && TES_IsCellLoaded(g_tes, (TESObjectCELL*)cand, 0)) return consumed;  // src: GUESS (low)
                 }
                 BGSSaveLoadGame_DeleteForm((long long)this, (char*)form);
@@ -1159,7 +1159,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
         Entry* end;  // src: GUESS (medium) iteration end
         Entry* entries = (Entry*)old->entries;  // src: GUESS (medium) entry array
         if (entries) {
-            last = entries + old->unk0C;
+            last = entries + old->capacity;
             bool found = false;  // src: GUESS (low) skip-empty flag
             it = entries;
             do {
@@ -1169,7 +1169,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
                 else
                     ++it;
             } while (!found);
-            end = entries + old->unk0C;
+            end = entries + old->capacity;
         } else {
             end = nullptr;
         }
@@ -1226,9 +1226,9 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
                     continue;
                 }
             }
-            ((Struct_140615690_b_2*)buf.b)->unk38 = (char*)form;
-            ((Struct_140615690_b_2*)buf.b)->unk44 = rec.flags;
-            ((Struct_140615690_b_2*)buf.b)->unk48 |= 4;
+            ((Struct_140615690_b_2*)buf.b)->form = (char*)form;
+            ((Struct_140615690_b_2*)buf.b)->oldChangeFlags = rec.flags;
+            ((Struct_140615690_b_2*)buf.b)->flags |= 4;
             form->Revert((BGSLoadFormBuffer*)buf.b);
             unsigned idv[2];  // src: GUESS (low) retail rbp+0x67 (8-byte slot)
             ((unsigned* (*)(unsigned* a1, unsigned a2, unsigned short a3, int a4, bool a5))BGSChangeFlags_GetUnrevertibleChanges)(idv, rec.flags, 0, form->formType, false);

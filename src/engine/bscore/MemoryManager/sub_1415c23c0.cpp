@@ -10,9 +10,9 @@ struct Opaque_1415c23c0_tmpData;
 namespace {
 // Struct_1415c23c0_outHandles: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c23c0_outHandles {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long entries;                    // 00  src: GUESS (medium)
+    long long entriesEnd;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c23c0_outHandles) == 0x18, "Struct_1415c23c0_outHandles layout");
 }
@@ -65,12 +65,12 @@ extern "C" bool sub_1415c23c0(long long* dst /* src: GUESS (medium) */, Struct_1
             }
             unsigned long long handleCopy = handle;  // src: GUESS (medium)
             if (handle) {
-                char* end = (char*)outHandles->unk08;  // src: GUESS (medium)
-                if ((char*)outHandles->unk10 == end) {
+                char* end = (char*)outHandles->entriesEnd;  // src: GUESS (medium)
+                if ((char*)outHandles->capacityEnd == end) {
                     VectorPtr_EmplaceReallocate(outHandles, end, &handleCopy);
                 } else {
                     *(unsigned long long*)end = handle;
-                    outHandles->unk08 += 8;
+                    outHandles->entriesEnd += 8;
                 }
             }
             ++index;
@@ -78,5 +78,5 @@ extern "C" bool sub_1415c23c0(long long* dst /* src: GUESS (medium) */, Struct_1
             entries = g_MenuGlobals_FreeStaticBuffer_vector;
         } while (index < (unsigned long long)((g_ClearStaticPointerRange_ptr - g_MenuGlobals_FreeStaticBuffer_vector) >> 4));
     }
-    return outHandles->unk00 != outHandles->unk08;
+    return outHandles->entries != outHandles->entriesEnd;
 }

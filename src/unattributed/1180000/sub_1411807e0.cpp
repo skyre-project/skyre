@@ -6,7 +6,7 @@
 namespace {
 // Struct_1411807e0_ptr_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411807e0_ptr_slot {
-    void* unk00;  // 00
+    void* stringData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411807e0_ptr_slot) == 0x8, "Struct_1411807e0_ptr_slot layout");
 }
@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1411807e0_ptr_slot) == 0x8, "Struct_1411807e0_ptr_sl
 namespace {
 // Struct_1411807e0_handle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411807e0_handle {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* slot;                        // 00  src: GUESS (medium)
+    char isOwned;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1411807e0_handle) == 0x10, "Struct_1411807e0_handle layout");
@@ -24,22 +24,22 @@ static_assert(sizeof(Struct_1411807e0_handle) == 0x10, "Struct_1411807e0_handle 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_1411807e0(Struct_1411807e0_handle* handle /* src: GUESS (medium) */) {
-    Struct_1411807e0_ptr_slot* ptr_slot = (Struct_1411807e0_ptr_slot*)handle->unk00;  // src: GUESS (medium)
+    Struct_1411807e0_ptr_slot* ptr_slot = (Struct_1411807e0_ptr_slot*)handle->slot;  // src: GUESS (medium)
     long long ret;  // src: GUESS (low)
     if (ptr_slot) {
-        if (handle->unk08) {
+        if (handle->isOwned) {
             // owned flag set: drop the refcount on the pointed-to object
-            handle->unk08 = 0;
+            handle->isOwned = 0;
             if (_InterlockedExchangeAdd(
-                    (volatile long*)(((uintptr_t)ptr_slot->unk00 & ~(uintptr_t)3) + 8), -1) == 1)
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)ptr_slot->unk00 & ~(uintptr_t)3));
+                    (volatile long*)(((uintptr_t)ptr_slot->stringData & ~(uintptr_t)3) + 8), -1) == 1)
+                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)ptr_slot->stringData & ~(uintptr_t)3));
             ret = ((long long (*)(void*, void**))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void**)ptr_slot);
         }
-        handle->unk00 = 0;
-        handle->unk08 = 0;
+        handle->slot = 0;
+        handle->isOwned = 0;
     } else {
         // no pointer held: only the owned flag needs clearing
-        handle->unk08 = 0;
+        handle->isOwned = 0;
     }
     return ret;  // src: GUESS (low)
 }

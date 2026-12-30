@@ -8,7 +8,7 @@ namespace {
 // Struct_140449590_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140449590_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140449590_entry_2) == 0x10, "Struct_140449590_entry_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140449590_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140449590_self_2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140449590_self_2) == 0x8, "Struct_140449590_self_2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140449590_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140449590_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140449590_entry) == 0x18, "Struct_140449590_entry layout");
 }
@@ -37,7 +37,7 @@ struct Struct_140449590_self {
     unsigned char _pad_0[0xC];
     unsigned int good;  // 0C
     unsigned char _pad_10[0x188];
-    char* unk198;  // 198
+    char* entries;  // 198  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140449590_self) == 0x1A0, "Struct_140449590_self layout");
 }
@@ -52,21 +52,21 @@ struct KeyGuard {  // the key is destroyed even if the value dtor unwinds
 }
 
 extern "C" void sub_140449590(Struct_140449590_self* self) {
-    Struct_140449590_entry* entry = (Struct_140449590_entry*)self->unk198;  // src: GUESS (high) first entry of the block
+    Struct_140449590_entry* entry = (Struct_140449590_entry*)self->entries;  // src: GUESS (high) first entry of the block
     if (entry) {
-        for (unsigned remaining = ((Struct_140449590_self_2*)self)->unk04; remaining; ++entry) {  // src: GUESS (medium) entries left to visit
+        for (unsigned remaining = ((Struct_140449590_self_2*)self)->capacity; remaining; ++entry) {  // src: GUESS (medium) entries left to visit
             --remaining;
-            if (entry->unk10) {  // occupied entry: link is non-null
+            if (entry->next) {  // occupied entry: link is non-null
                 KeyGuard keyGuard = {(char*)entry};  // src: GUESS (low) RAII so the key is destroyed on unwind
-                EmptyFunction_49850(entry, ((Struct_140449590_entry_2*)entry)->unk08);
-                entry->unk10 = 0;
+                EmptyFunction_49850(entry, ((Struct_140449590_entry_2*)entry)->entryValue);
+                entry->next = 0;
             }
         }
-        *(long long*)&((Struct_140449590_self_2*)self)->unk04 = 0;
-        self->unk198 = 0;
+        *(long long*)&((Struct_140449590_self_2*)self)->capacity = 0;
+        self->entries = 0;
         self->good = 0;
     } else {
-        *(long long*)&((Struct_140449590_self_2*)self)->unk04 = 0;
+        *(long long*)&((Struct_140449590_self_2*)self)->capacity = 0;
         self->good = 0;
     }
 }

@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_14059ec00_unk08_el) == 0x10, "Struct_14059ec00_unk08
 namespace {
 // Struct_14059ec00_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059ec00_block {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long item;           // 00  src: GUESS (medium)
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059ec00_block) == 0x10, "Struct_14059ec00_block layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_14059ec00_self {
     unsigned char _pad_0[0x8];
     char* next;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
+    char* tail;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     unsigned long long table;           // 28  src: GUESS (medium)
     unsigned int unk30;                 // 30
@@ -49,7 +49,7 @@ namespace {
 // Struct_14059ec00_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059ec00_table {
     unsigned int count;                 // 00  src: GUESS (low)
-    unsigned int unk04;                 // 04
+    unsigned int tlsIndex;                 // 04  src: GUESS (medium)
     Struct_14059ec00_unk08_el* slots;   // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14059ec00_table) == 0x10, "Struct_14059ec00_table layout");
@@ -97,7 +97,7 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(slots, 0);
-        TlsFree(table->unk04);
+        TlsFree(table->tlsIndex);
         operator_delete_sized(table, 0x18);
     }
     self->table = 0;
@@ -117,13 +117,13 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_14059ec00_block* block = (Struct_14059ec00_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
         if (block) {
-            block->unk00 = 0;
-            block->unk08 = 0;
+            block->item = 0;
+            block->next = 0;
         } else {
             block = nullptr;
         }
         self->next = (char*)block;
-        self->unk10 = (char*)block;
+        self->tail = (char*)block;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ret = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)

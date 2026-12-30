@@ -21,7 +21,7 @@ namespace {
 // Struct_140556c70_prevObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556c70_prevObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140556c70_prevObj) == 0x10, "Struct_140556c70_prevObj layout");
@@ -33,7 +33,7 @@ struct Opaque_140556b50_arg;
 namespace {
 // Struct_140556c70_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556c70_out {
-    void* unk00;  // 00
+    void* graph;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140556c70_out) == 0x8, "Struct_140556c70_out layout");
 }
@@ -134,16 +134,16 @@ bool WeaponAnimationGraphManagerHolder::ConstructAnimationGraph(void* out__p /* 
     newObj = (BShkbAnimationGraph*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x250, 0x10, true);
     if (newObj)
         newObj = newObj->Construct(0, 0);
-    prevObj = (Struct_140556c70_prevObj*)out->unk00;
-    if (newObj != out->unk00) {
+    prevObj = (Struct_140556c70_prevObj*)out->graph;
+    if (newObj != out->graph) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
-        out->unk00 = newObj;
+        out->graph = newObj;
         // Drop the reference held by the previous object; release it when the count hits zero.
-        if (prevObj && _InterlockedExchangeAdd((volatile long*)&prevObj->unk08, -1) == 1)
+        if (prevObj && _InterlockedExchangeAdd((volatile long*)&prevObj->refCount, -1) == 1)
             ((PolymorphicObject*)prevObj)->DeletingDtor(1);
     }
-    return out->unk00 != 0;
+    return out->graph != 0;
 }
 
 // sub_140556d20  name: WeaponAnimationGraphManagerHolder::SetManagerAsDependent  // src: LE_MAP (?SetManagerAsDependent@WeaponAnimationGraphManagerHolder@@EAEXAAVIAnimationGraphManagerHolder@@@Z, matched by vtable slot 0x13 of WeaponAnimationGraphManagerHolder)

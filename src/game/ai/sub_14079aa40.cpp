@@ -18,9 +18,9 @@ namespace {
 // Struct_14079aa40_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14079aa40_record {
     unsigned char _pad_0[0x30];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
+    float pointX;                        // 30  src: GUESS (low)
+    float pointY;                        // 34  src: GUESS (low)
+    float pointZ;                        // 38  src: GUESS (low)
     unsigned int unk3C;                 // 3C
 };
 static_assert(sizeof(Struct_14079aa40_record) == 0x40, "Struct_14079aa40_record layout");
@@ -36,9 +36,9 @@ extern "C" void sub_14079aa40(Struct_1407992d0* self, unsigned int start /* src:
     // construct base sub-object, then write the three float defaults and the zero dword
     do {
         BSPathingLocation_ctor_b65c0(record);
-        record->unk30 = NiPoint3_ZERO;
-        record->unk34 = g_HighProcessData_ctor_float;
-        record->unk38 = g_HighProcessData_ctor_float_2;
+        record->pointX = NiPoint3_ZERO;
+        record->pointY = g_HighProcessData_ctor_float;
+        record->pointZ = g_HighProcessData_ctor_float_2;
         record->unk3C = 0;
         ++record;
         --count;

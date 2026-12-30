@@ -10,9 +10,9 @@
 namespace {
 // Struct_141540ae0_targets: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141540ae0_targets {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long volumetricComposite;                    // 00  src: GUESS (medium)
+    long long lensFlare;                    // 08  src: GUESS (medium)
+    long long lensFlareVolumetric;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141540ae0_targets) == 0x18, "Struct_141540ae0_targets layout");
 }
@@ -86,23 +86,23 @@ extern "C" long long sub_141540ae0(Struct_141540ae0_targets* targets /* src: GUE
 
     if (g_FunctionToggleVolumetricLighting_Execute_7bf90_flag && *(unsigned char*)&ImageSpaceManager_pInstance->BSImagespaceShaderISApplyVolumetricLighting->_refCount) {
         if (*(unsigned char*)&ImageSpaceManager_pInstance->BSImagespaceShaderISBlur->vertexShaders.pad08) {
-            BSImagespaceShaderISCompositeLensFlareVolumetricLighting* slotTarget2 = (BSImagespaceShaderISCompositeLensFlareVolumetricLighting*)(targets->unk10);  // src: GUESS (medium)
+            BSImagespaceShaderISCompositeLensFlareVolumetricLighting* slotTarget2 = (BSImagespaceShaderISCompositeLensFlareVolumetricLighting*)(targets->lensFlareVolumetric);  // src: GUESS (medium)
             copyA = constVec;
             sub_14158b280(slotTarget2, &copyA);
-            target = (BSImagespaceShader*)targets->unk10;
+            target = (BSImagespaceShader*)targets->lensFlareVolumetric;
         } else {
-            BSImagespaceShader* slotTarget0 = (BSImagespaceShader*)(targets->unk00);  // src: GUESS (medium)
+            BSImagespaceShader* slotTarget0 = (BSImagespaceShader*)(targets->volumetricComposite);  // src: GUESS (medium)
             copyB = constVec;
             sub_14158b0e0(slotTarget0, &copyB);
-            target = (BSImagespaceShader*)targets->unk00;
+            target = (BSImagespaceShader*)targets->volumetricComposite;
         }
     } else {
         if (!*(unsigned char*)&ImageSpaceManager_pInstance->BSImagespaceShaderISBlur->vertexShaders.pad08)
             goto label22;
-        BSImagespaceShaderISCompositeLensFlare* slotTarget1 = (BSImagespaceShaderISCompositeLensFlare*)(targets->unk08);  // src: GUESS (medium)
+        BSImagespaceShaderISCompositeLensFlare* slotTarget1 = (BSImagespaceShaderISCompositeLensFlare*)(targets->lensFlare);  // src: GUESS (medium)
         copyC = constVec;
         sub_14158b1b0(slotTarget1, &copyC);
-        target = (BSImagespaceShader*)targets->unk08;
+        target = (BSImagespaceShader*)targets->lensFlare;
     }
     if (target)
         BSImagespaceShader_Render_65090(target, 0);

@@ -833,7 +833,7 @@ static_assert(sizeof(Struct_1409781d0_this_a_eA0) == 0x8, "Struct_1409781d0_this
 // Struct_1409781d0_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1409781d0_this_a {
     unsigned char _pad_0[0xA0];
-    Struct_1409781d0_this_a_eA0 unkA0[1];  // A0
+    Struct_1409781d0_this_a_eA0 glowStates[1];  // A0  src: GUESS (low)
 };
 }
 
@@ -875,8 +875,8 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
         }
         if (!treeState && !((Struct_1409781d0_this*)this)->unk31E) {
             long long treeOffset = 2LL * (int)this->selectedTree;  // src: GUESS (medium)
-            ((Struct_1409781d0_this_a*)this)->unkA0[treeOffset].unk04 = appTimer;
-            ((Struct_1409781d0_this_a*)this)->unkA0[treeOffset].unk00 = 1;
+            ((Struct_1409781d0_this_a*)this)->glowStates[treeOffset].unk04 = appTimer;
+            ((Struct_1409781d0_this_a*)this)->glowStates[treeOffset].unk00 = 1;
             UIUtils_PlayMenuSound_920a0(str_UISkillsGlow);
             this->hasReachedTree = 0;
         }

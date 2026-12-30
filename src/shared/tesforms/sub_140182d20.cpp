@@ -6,8 +6,8 @@ struct Opaque_14017f3f0_arg;
 namespace {
 // Struct_140182d20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140182d20_self {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long item;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140182d20_self) == 0x10, "Struct_140182d20_self layout");
 }
@@ -24,13 +24,13 @@ struct Node23 {
 extern "C" void sub_140182d20(Struct_140182d20_self* self) {
     if (self == 0) return;
     while (sub_1401901d0(self) == 0) {
-        operator_delete_sized((void*)self->unk00, 8);
-        Node23* node = (Node23*)self->unk08;  // src: GUESS (medium) queue node popped from self[1]
+        operator_delete_sized((void*)self->item, 8);
+        Node23* node = (Node23*)self->next;  // src: GUESS (medium) queue node popped from self[1]
         if (node == 0) {
-            self->unk00 = 0;
+            self->item = 0;
         } else {
-            self->unk08 = node->b;
-            self->unk00 = node->a;
+            self->next = node->b;
+            self->item = node->a;
             node->b = 0;
             delete node;  // src: GUESS (low)
         }

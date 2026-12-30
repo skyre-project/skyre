@@ -20,7 +20,7 @@ namespace {
 // Struct_141087a50_agentBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141087a50_agentBase_h {
     unsigned char _pad_0[0xAC0];
-    unsigned char unkAC0[0x8];  // AC0
+    unsigned char agentFunctions[0x8];  // AC0  src: GUESS (medium)
 };
 }
 
@@ -28,14 +28,14 @@ namespace {
 // Struct_141087a50_refBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141087a50_refBase {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141087a50_agentBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141087a50_agentBase_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char closestPointsFunc[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_141087a50_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141087a50_refObj_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141087a50_refObj_2) == 0x28, "Struct_141087a50_refObj_2 layout");
 }
@@ -52,8 +52,8 @@ namespace {
 // Struct_141087a50_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141087a50_refObj {
     unsigned char _pad_0[0x1A0];
-    char* unk1A0;                       // 1A0
-    unsigned int unk1A8;                // 1A8
+    char* overlappingCollidables;                       // 1A0  src: GUESS (medium)
+    unsigned int overlapCount;                // 1A8  src: GUESS (medium)
     unsigned char _pad_1AC[0x4];
 };
 static_assert(sizeof(Struct_141087a50_refObj) == 0x1B0, "Struct_141087a50_refObj layout");
@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_141087a50_obj_unk00) == 0x1C, "Struct_141087a50_obj_
 namespace {
 // Struct_141087a50_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141087a50_obj {
-    Struct_141087a50_obj_unk00* unk00;  // 00
+    Struct_141087a50_obj_unk00* shape;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141087a50_obj) == 0x8, "Struct_141087a50_obj layout");
 }
@@ -121,18 +121,18 @@ void bhkSimpleShapePhantom::GetFixedClosestPoints(hkpFixedBufferCdPointCollector
 
     char* agentBase = (char*)agentTable->dispatcher;  // src: GUESS (low)
     Struct_141087a50_refObj* refObj = (Struct_141087a50_refObj*)this->referencedObject;  // src: GUESS (medium)
-    char* refBase = refObj ? ((char*)((Struct_141087a50_refObj_2*)refObj)->unk20) : nullptr;  // src: GUESS (low)
+    char* refBase = refObj ? ((char*)((Struct_141087a50_refObj_2*)refObj)->collidable) : nullptr;  // src: GUESS (low)
 
     ((hkpPhantom*)refObj)->ensureDeterministicOrder();
 
-    for (int64_t i = (int)(refObj->unk1A8 - 1); i >= 0; --i) {  // src: GUESS (medium)
+    for (int64_t i = (int)(refObj->overlapCount - 1); i >= 0; --i) {  // src: GUESS (medium)
         if ((uint32_t)query->numPoints == (uint32_t)query->capacity)
             break;
-        Struct_141087a50_obj* obj = (Struct_141087a50_obj*)((char**)refObj->unk1A0)[i];  // src: GUESS (low)
-        int64_t idxA = obj->unk00->unk18;  // src: GUESS (low)
-        int64_t idxB = ((Struct_141087a50_refBase*)(*(char**)refBase))->unk18;  // src: GUESS (low)
+        Struct_141087a50_obj* obj = (Struct_141087a50_obj*)((char**)refObj->overlappingCollidables)[i];  // src: GUESS (low)
+        int64_t idxA = obj->shape->unk18;  // src: GUESS (low)
+        int64_t idxB = ((Struct_141087a50_refBase*)(*(char**)refBase))->shapeType;  // src: GUESS (low)
         uint8_t agentIdx = ((uint8_t(*)[32])((Struct_agentTable*)agentBase)->unk2B0)[idxB][idxA];  // src: GUESS (low)
-        void (*dispatchFn)(char*, char*, char*, char*) = *(void (**)(char*, char*, char*, char*))((char*)&((Struct_141087a50_agentBase_el*)((Struct_141087a50_agentBase_h*)agentBase)->unkAC0)[(uintptr_t)agentIdx]);  // src: GUESS (low)
+        void (*dispatchFn)(char*, char*, char*, char*) = *(void (**)(char*, char*, char*, char*))((char*)&((Struct_141087a50_agentBase_el*)((Struct_141087a50_agentBase_h*)agentBase)->agentFunctions)[(uintptr_t)agentIdx]);  // src: GUESS (low)
         dispatchFn(refBase, (char*)obj, (char*)agentTable, (char*)query);
     }
 }

@@ -34,10 +34,10 @@ namespace {
 // Struct_140e55e40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e55e40_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* result;                        // 08  src: GUESS (medium)
     void* thisObject;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    Struct_140e55e40_a1_unk30* unk30;  // 30
+    Struct_140e55e40_a1_unk30* environment;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e55e40_a1) == 0x38, "Struct_140e55e40_a1 layout");
 }
@@ -57,14 +57,14 @@ extern "C" void sub_140e55e40(Struct_140e55e40_a1* object /* src: GUESS (low) */
         if (styleSheetObject)
             styleSheetObject->refCountBits = (styleSheetObject->refCountBits + 1) & 0x8fffffffu;
     } else {
-        char* unk520 = object->unk30->unkF0->unk520;
+        char* unk520 = object->environment->unkF0->unk520;
         char* allocMem = (*(char* (**)(char*, int, int))(*(char**)unk520 + 0x50))(unk520, 0x88, 0);
         if (allocMem)
-            styleSheetObject = (Struct_140e55e40_v4*)GASStyleSheetObject_ctor(allocMem, (char*)object->unk30);
+            styleSheetObject = (Struct_140e55e40_v4*)GASStyleSheetObject_ctor(allocMem, (char*)object->environment);
         else
             styleSheetObject = 0;
     }
-    GASValue_SetAsObject((char*)object->unk08, (char*)styleSheetObject);
+    GASValue_SetAsObject((char*)object->result, (char*)styleSheetObject);
     if (styleSheetObject) {
         unsigned refCountBits = styleSheetObject->refCountBits;
         if (refCountBits & 0x3ffffffu) {

@@ -12,7 +12,7 @@ namespace {
 // Struct_140963f40_sharedSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140963f40_sharedSlot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -22,8 +22,8 @@ struct Opaque_140962940_buttons;
 namespace {
 // Struct_140963f40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140963f40_entry {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long text;                    // 00  src: GUESS (medium)
+    int length;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140963f40_entry) == 0x10, "Struct_140963f40_entry layout");
@@ -101,8 +101,8 @@ MessageBoxData* MessageBoxData::Construct_140963f40(const char** name /* src: GU
     this->unk08 = 0;
     *(void**)self = vtbl_1418eec40;
     Struct_140963f40_entry* text = (Struct_140963f40_entry*)&self->bodyText;  // src: GUESS (low)
-    text->unk00 = 0;
-    text->unk08 = 0;
+    text->text = 0;
+    text->length = 0;
     const char* nameStr = *name;  // src: GUESS (medium)
     const char* str = str_Empty_19;  // src: GUESS (low)
     if (nameStr)
@@ -127,8 +127,8 @@ MessageBoxData* MessageBoxData::Construct_140963f40(const char** name /* src: GU
                 }
                 if (index != 0xFFFFFFFF) {
                     Struct_140963f40_entry* entry = &((Struct_140963f40_entry*)this->buttonText.data)[index];  // src: GUESS (medium)
-                    entry->unk00 = 0;
-                    entry->unk08 = 0;
+                    entry->text = 0;
+                    entry->length = 0;
                     const char* value = str_Empty_19;  // src: GUESS (low)
                     if (*it)
                         value = *it;
@@ -143,7 +143,7 @@ MessageBoxData* MessageBoxData::Construct_140963f40(const char** name /* src: GU
     this->cancelButtonIndex = -1;
     *(long long*)&this->callback = *sharedSlot;
     if (*sharedSlot)
-        _InterlockedIncrement((volatile long*)&((Struct_140963f40_sharedSlot*)(*sharedSlot))->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_140963f40_sharedSlot*)(*sharedSlot))->refCount[0]);
     this->menuDepth = extra;
     this->buttonPressOffset = flag;
     *(short*)&self->useHtml = 0;

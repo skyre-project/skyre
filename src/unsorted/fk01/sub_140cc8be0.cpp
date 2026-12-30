@@ -9,7 +9,7 @@ namespace {
 // Struct_140cc8be0_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc8be0_a1_h {
     unsigned char _pad_0[0xDE0];
-    unsigned char unkDE0[0x8];  // DE0
+    unsigned char visitedNodes[0x8];  // DE0  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140cc8be0_edge_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc8be0_edge_b {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long adjacentEdge;  // 30  src: GUESS (low)
 };
 }
 
@@ -25,8 +25,8 @@ namespace {
 // Struct_140cc8be0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc8be0_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x50];  // +20
-    unsigned int unk70;  // 70
+    unsigned char edges[0x50];  // +20  src: GUESS (medium)
+    unsigned int closestDistance;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc8be0_a2) == 0x74, "Struct_140cc8be0_a2 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140cc8be0_edge: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc8be0_edge {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char adjacentFace[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc8be0_edge) == 0x20, "Struct_140cc8be0_edge layout");
 }
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140cc8be0_edge) == 0x20, "Struct_140cc8be0_edge layo
 namespace {
 // Struct_140cc8be0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc8be0_a1 {
-    float unk00;                        // 00
+    float lowerBound;                        // 00  src: GUESS (low)
     float dot;                        // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int count;  // 0C  src: GUESS (low)
@@ -55,7 +55,7 @@ namespace {
 // Struct_140cc8be0_adj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc8be0_adj {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertex;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x5C];
     unsigned int state;  // 74  src: GUESS (medium)
 };
@@ -68,17 +68,17 @@ extern "C" unsigned int sub_140cc8be0(
     const __m128* queryPoint /* src: GUESS (low) */,
     uint32_t* hitCount /* src: GUESS (low) */,
     u64* lastEdge /* src: GUESS (low) */) {
-    uintptr_t* edge_ptr = (uintptr_t*)&simplexNode->unk20[0];
+    uintptr_t* edge_ptr = (uintptr_t*)&simplexNode->edges[0];
     unsigned int result = 0;
     ptrdiff_t i = 0;
 
     while (1) {
         Struct_140cc8be0_edge* edge = (Struct_140cc8be0_edge*)*edge_ptr;
-        Struct_140cc8be0_adj* adj = (Struct_140cc8be0_adj*)*(uintptr_t*)&edge->unk18;
+        Struct_140cc8be0_adj* adj = (Struct_140cc8be0_adj*)*(uintptr_t*)&edge->adjacentFace;
         uint32_t state = adj->state;
 
         if (!state) {
-            const __m128* pt = (const __m128*)adj->unk10;
+            const __m128* pt = (const __m128*)adj->vertex;
             __m128 diff = _mm_sub_ps(*queryPoint, *pt);
             state = 1;
             __m128 prod = _mm_mul_ps(diff, *(const __m128*)adj);
@@ -92,18 +92,18 @@ extern "C" unsigned int sub_140cc8be0(
             _mm_store_ss((float*)&dot_spill, xyz);
             float dot = dot_spill;
 
-            float min_val = searchCtx->unk00;
+            float min_val = searchCtx->lowerBound;
             if (dot > min_val) {
                 if (dot < searchCtx->dot)
                     searchCtx->dot = dot;
             } else {
                 float eps_dot = dot + 1.0e-7f;
                 if (eps_dot > min_val)
-                    searchCtx->unk00 = eps_dot;
+                    searchCtx->lowerBound = eps_dot;
                 state = 2;
             }
 
-            if (!(searchCtx->dot > searchCtx->unk00))
+            if (!(searchCtx->dot > searchCtx->lowerBound))
                 state = 4;
 
             adj->state = state;
@@ -122,7 +122,7 @@ extern "C" unsigned int sub_140cc8be0(
         }
 
         if (state == 2) {
-            ((Struct_140cc8be0_edge_b*)(*(uintptr_t*)edge))->unk30 = (uintptr_t)edge;
+            ((Struct_140cc8be0_edge_b*)(*(uintptr_t*)edge))->adjacentEdge = (uintptr_t)edge;
             ++(*hitCount);
             *lastEdge = (uintptr_t)edge;
         }
@@ -135,12 +135,12 @@ extern "C" unsigned int sub_140cc8be0(
     }
 
 finish:
-    simplexNode->unk70 = 0x7F7FFFEE;
+    simplexNode->closestDistance = 0x7F7FFFEE;
     int64_t count = searchCtx->count;
     if ((int32_t)count >= 100)
         return 2;
 
-    ((uintptr_t*)((Struct_140cc8be0_a1_h*)searchCtx)->unkDE0)[count] = (uintptr_t)simplexNode;
+    ((uintptr_t*)((Struct_140cc8be0_a1_h*)searchCtx)->visitedNodes)[count] = (uintptr_t)simplexNode;
     ++(*(uint32_t*)&searchCtx->count);
     return result;
 }

@@ -11,16 +11,16 @@ namespace {
 // Struct_140aa89f0_object: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aa89f0_object {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long elementClass;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140aa89f0_f: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa89f0_f {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    unsigned long long elements;           // 00  src: GUESS (medium)
+    unsigned int elementCount;                 // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa89f0_f) == 0x10, "Struct_140aa89f0_f layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140aa89f0_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa89f0_r {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long elementCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa89f0_r) == 0x18, "Struct_140aa89f0_r layout");
 }
@@ -85,9 +85,9 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
             break;
         case 0x16: {
             Struct_140aa89f0_f* f = (Struct_140aa89f0_f*)(object + m->unk1E);
-            int unk0C = f->unk0C;
+            int unk0C = f->capacityAndFlags;
             if (unk0C >= 0 || collector->includeUnmanagedArrayMemory) {
-                unsigned unk08 = f->unk08;
+                unsigned unk08 = f->elementCount;
                 int capacity = unk0C & 0x3FFFFFFF;
                 int objSize = hkClassMember_getArrayMemberSize_a9460((char*)m);
                 if (objSize >= 0) {
@@ -100,8 +100,8 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
                         nm = name;
                     }
                     if (capacity > 0) {
-                        hkStatisticsCollectorUtil_addArrayData(nm, f->unk00, unk08, capacity, objSize, (char*)collector);
-                        hkStatisticsCollectorUtil_addArrayContents((char*)m, f->unk00, unk08, (char*)collector);
+                        hkStatisticsCollectorUtil_addArrayData(nm, f->elements, unk08, capacity, objSize, (char*)collector);
+                        hkStatisticsCollectorUtil_addArrayContents((char*)m, f->elements, unk08, (char*)collector);
                     }
                     if (isArr) wrEnd((char*)collector);
                 }
@@ -134,7 +134,7 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
             hkClassMemberAccessor_ctor_b0140(w, object, (char*)m);
             Struct_140aa89f0_r* r = (Struct_140aa89f0_r*)hkClassMemberAccessor_asHomogeneousArray(w, 0);
             Pair16 p = *(Pair16*)r;
-            long long tail = r->unk10;
+            long long tail = r->elementCount;
             int capacity = tail;
             if (capacity > 0 && p.lo) {
                 int hi = p.hi;
@@ -153,7 +153,7 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
             unsigned short off = m->unk1E;
             unsigned long long pointee = *(unsigned long long*)(object + off);
             if (pointee) {
-                unsigned long long elementClass = ((Struct_140aa89f0_object*)((char*)object + off))->unk08;
+                unsigned long long elementClass = ((Struct_140aa89f0_object*)((char*)object + off))->elementClass;
                 if (elementClass) hkStatisticsCollectorUtil_addObjectContents(name, pointee, elementClass, (char*)collector);
             }
             break;

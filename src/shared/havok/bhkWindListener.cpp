@@ -19,7 +19,7 @@ namespace {
 // Struct_14105d860_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105d860_node {
     unsigned char _pad_0[0x10];
-    Struct_14105d860_unk10* unk10;  // 10
+    Struct_14105d860_unk10* rigidBody;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d860_node) == 0x18, "Struct_14105d860_node layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14105d860_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14105d860_owner {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* worldWrapper;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d860_owner) == 0x438, "Struct_14105d860_owner layout");
 }
@@ -76,7 +76,7 @@ void bhkWindListener::Update(float dt /* src: GUESS (medium) */) {
         return;
     float steps = (int)(dt * 59.88024139404297f) + 1;  // src: GUESS (low) substep count from dt
     do {
-        hkpEntity* body = (hkpEntity*)(node->unk10)->unk10;  // src: GUESS (medium) rigid body of entry
+        hkpEntity* body = (hkpEntity*)(node->rigidBody)->unk10;  // src: GUESS (medium) rigid body of entry
         float (*getf)(char*, float) = ((float (*)(char*, float))(*(const bhkWindListener_vtbl**)this)->GetRandom);  // src: GUESS (medium) vfunc +0x50 getter; class: GUESS (confidence: medium) (read, not recorded)
         float randomMag = getf((char*)this, *(float*)g_Havok_SetTimestepParams_float);  // src: GUESS (low) first sampled value
         float m = randomMag + *(float*)g_Havok_SetTimestepParams_float * *(float*)kFloat_0p25;  // src: GUESS (low) raw magnitude
@@ -99,13 +99,13 @@ void bhkWindListener::Update(float dt /* src: GUESS (medium) */) {
         hkVector4_setRotatedDir(&result, rotMat, &offsetVec);
         if (body) {
             Struct_14105d860_owner* owner = (Struct_14105d860_owner*)body->world;  // src: GUESS (medium) owning object
-            if (owner && owner->unk430)
-                bhkWorld_LockForWrite(owner->unk430);
+            if (owner && owner->worldWrapper)
+                bhkWorld_LockForWrite(owner->worldWrapper);
             body->Activate();
             hkpMotion* bodySub = &body->motion;  // src: GUESS (medium) body sub-object
             ((void (*)(char*, float, void*))(*(const hkpMotion_vtbl**)bodySub)->applyForce_17)((char*)bodySub, dt, &result);
-            if (owner && owner->unk430)
-                bhkWorld_UnlockForWrite(owner->unk430);
+            if (owner && owner->worldWrapper)
+                bhkWorld_UnlockForWrite(owner->worldWrapper);
         }
         node = (Struct_14105d860_node*)*(char**)node;
     } while ((char**)node != (char**)this->trackedObjects);

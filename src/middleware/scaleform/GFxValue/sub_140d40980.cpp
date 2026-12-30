@@ -9,7 +9,7 @@ namespace {
 // Struct_140d40980_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d40980_self {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char argArray[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d40980_self) == 0x58, "Struct_140d40980_self layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d40980_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d40980_q {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d40980_q) == 0x18, "Struct_140d40980_q layout");
@@ -31,7 +31,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char flags /* src: GUESS (medium) */) {
-    GArray_GASValue_2_GArrayDefaultPolicy_dtor(((Struct_140d40980_self*)self)->unk50);
+    GArray_GASValue_2_GArrayDefaultPolicy_dtor(((Struct_140d40980_self*)self)->argArray);
     unsigned char ownFlags = self->unk40;
     if ((ownFlags & 2) == 0) {
         Struct_140d42df0* p = (Struct_140d42df0*)self->unk30;
@@ -48,9 +48,9 @@ extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char flags /*
     if ((ownFlags & 1) == 0) {
         Struct_140d40980_q* q = (Struct_140d40980_q*)self->unk38;
         if (q) {
-            unsigned int w = q->unk10;
+            unsigned int w = q->refCount;
             if ((w & 0x3ffffff) != 0) {
-                q->unk10 = w - 1;
+                q->refCount = w - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)q);
             }
         }

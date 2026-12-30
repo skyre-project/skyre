@@ -10,7 +10,7 @@ namespace {
 // Struct_14050a230_lockObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050a230_lockObj_2 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long stream;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050a230_lockObj_2) == 0x28, "Struct_14050a230_lockObj_2 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14050a230_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050a230_owner {
     unsigned char _pad_0[0x160];
-    long long unk160;  // 160
+    long long loader;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050a230_owner) == 0x168, "Struct_14050a230_owner layout");
 }
@@ -54,7 +54,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
             stateBits = lockWord & 0x70000000;
             if (lockWord != 1)
                 break;
-            BSTSmartPointer_CompareExchange_51e20(&((Struct_14050a230_lockObj_2*)lockObj)->unk20, &((Struct_14050a230_lockObj_2*)lockObj)->unk20, &heldRef);
+            BSTSmartPointer_CompareExchange_51e20(&((Struct_14050a230_lockObj_2*)lockObj)->stream, &((Struct_14050a230_lockObj_2*)lockObj)->stream, &heldRef);
             if (heldRef) {
                 prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, 0x20000001, 1);
                 lockWord = prevWord;
@@ -65,7 +65,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
                 }
                 continue;
             } else {
-                if (owner->unk160 == 0)
+                if (owner->loader == 0)
                     return 1;
                 lockWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, 0x10000001, 1);
                 if (lockWord == 1) {
@@ -86,7 +86,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
         lockWord = lockObj->lockWord;
     }
     if (stateBits == 0x50000000) {
-        BSTSmartPointer_CompareExchange_51e20(&((Struct_14050a230_lockObj_2*)lockObj)->unk20, &((Struct_14050a230_lockObj_2*)lockObj)->unk20, &heldRef);
+        BSTSmartPointer_CompareExchange_51e20(&((Struct_14050a230_lockObj_2*)lockObj)->stream, &((Struct_14050a230_lockObj_2*)lockObj)->stream, &heldRef);
         if (!heldRef)
             return 1;
         prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, (lockWord & 0x7FFFFFF) | 0x20000000, lockWord);

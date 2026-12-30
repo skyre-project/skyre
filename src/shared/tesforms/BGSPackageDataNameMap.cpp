@@ -171,7 +171,7 @@ namespace {
 // Struct_14044cea0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044cea0_table {
     unsigned char _pad_0[0x8];
-    Struct_14044cea0_unk08_el* unk08;  // 08
+    Struct_14044cea0_unk08_el* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -399,7 +399,7 @@ void* BGSPackageDataNameMap::SetPublic(char key /* src: GUESS (low) */, char val
             if (found != 0xFFFFFFFFu) break;
             found = i;
             // Each entry is 16 bytes; the key byte sits at +8 and the value byte at +9.
-            if (table->unk08[(unsigned long long)i].unk08 != key)
+            if (table->entries[(unsigned long long)i].unk08 != key)
                 found = 0xFFFFFFFFu;
             i++;
             if (i >= count) break;
@@ -407,9 +407,9 @@ void* BGSPackageDataNameMap::SetPublic(char key /* src: GUESS (low) */, char val
     }
     if (found == 0xFFFFFFFFu) {
         // No matching entry: allocate a new slot and store the key there.
-        found = ((unsigned int (*)(void* rcx))BSTArray_AllocateSlot_4d2e0)(&table->unk08);
-        table->unk08[(unsigned long long)found].unk08 = key;
+        found = ((unsigned int (*)(void* rcx))BSTArray_AllocateSlot_4d2e0)(&table->entries);
+        table->entries[(unsigned long long)found].unk08 = key;
     }
-    table->unk08[(unsigned long long)found].unk09 = val;
-    return table->unk08;
+    table->entries[(unsigned long long)found].unk09 = val;
+    return table->entries;
 }

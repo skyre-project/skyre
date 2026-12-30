@@ -225,14 +225,14 @@ namespace {
 // Struct_14027fed0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14027fed0_self {
     unsigned char _pad_0[0x118];
-    int unk118;  // 118
+    int actorValueToAdvance;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027fed0_self) == 0x11C, "Struct_14027fed0_self layout");
 }
 namespace {
 // Struct_14027fed0_flag: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14027fed0_flag {
-    unsigned char unk00;  // 00
+    unsigned char bookFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14027fed0_flag) == 0x8, "Struct_14027fed0_flag layout");
@@ -748,8 +748,8 @@ void TESObjectBOOK::SetActorValueToAdvance(int cachedValue /* src: GUESS (low) *
     SKD_FN(14027fed0);
     Struct_14027fed0_flag* flag = ((Struct_14027fed0_flag*)&this->data_110);  // src: GUESS (medium) -- flag byte at 0x110
     if ((unsigned int)(cachedValue - 6) < 0x13u) {
-        ((Struct_14027fed0_self*)this)->unk118 = cachedValue;  // no typed member at 0x118
-        flag->unk00 = flag->unk00 | 1;
+        ((Struct_14027fed0_self*)this)->actorValueToAdvance = cachedValue;  // no typed member at 0x118
+        flag->bookFlags = flag->bookFlags | 1;
         int i = 0;  // src: GUESS (low) -- loop counter
         do {
             if (i == 2) {
@@ -759,9 +759,9 @@ void TESObjectBOOK::SetActorValueToAdvance(int cachedValue /* src: GUESS (low) *
         } while (i < 4);
         return;
     }
-    if ((flag->unk00 & 1) != 0 && cachedValue == -1) {
-        ((Struct_14027fed0_self*)this)->unk118 = -1;
-        flag->unk00 = flag->unk00 & 0xfe;
+    if ((flag->bookFlags & 1) != 0 && cachedValue == -1) {
+        ((Struct_14027fed0_self*)this)->actorValueToAdvance = -1;
+        flag->bookFlags = flag->bookFlags & 0xfe;
     }
 }
 

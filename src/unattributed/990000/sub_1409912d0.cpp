@@ -11,7 +11,7 @@ namespace {
 // Struct_1409912d0_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409912d0_record_2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* messageText;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409912d0_record_2) == 0x20, "Struct_1409912d0_record_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1409912d0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409912d0_record {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int messageType;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409912d0_record) == 0x24, "Struct_1409912d0_record layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1409912d0_record) == 0x24, "Struct_1409912d0_record 
 namespace {
 // Struct_1409912d0_items: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409912d0_items {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409912d0_items) == 0x8, "Struct_1409912d0_items layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1409912d0_msg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409912d0_msg {
     unsigned char _pad_0[0x28];
-    Struct_1409912d0_msg_unk28* unk28;  // 28
+    Struct_1409912d0_msg_unk28* arguments;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409912d0_msg) == 0x30, "Struct_1409912d0_msg layout");
 }
@@ -81,7 +81,7 @@ extern "C" char BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* p /* src: G
 
 extern "C" void sub_1409912d0(Opaque_1409912d0_ctx* ctx /* src: GUESS (low) */, Struct_1409912d0_msg* msg /* src: GUESS (low) */) {
     // index is read from the message payload as a double, then truncated to unsigned
-    unsigned index = (unsigned)(long long)msg->unk28->unk10;  // src: GUESS (high)
+    unsigned index = (unsigned)(long long)msg->arguments->unk10;  // src: GUESS (high)
     if (index >= *(unsigned*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager) + 0x10))
         goto fail;
     {
@@ -90,12 +90,12 @@ extern "C" void sub_1409912d0(Opaque_1409912d0_ctx* ctx /* src: GUESS (low) */, 
         Struct_1409912d0_items* items = (Struct_1409912d0_items*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (medium)
         // entries are indexed back-to-front from the end of the array
         unsigned reverseIndex = count - (int)index - 1;  // src: GUESS (high)
-        BGSSaveLoadFileEntry* entry = (BGSSaveLoadFileEntry*)(((long long*)items->unk00)[reverseIndex]);  // src: GUESS (medium)
+        BGSSaveLoadFileEntry* entry = (BGSSaveLoadFileEntry*)(((long long*)items->entries)[reverseIndex]);  // src: GUESS (medium)
         if (!entry || BGSSaveLoadFileEntry_IsCorrupt(entry))
             goto fail;
         Struct_1409912d0_record* record = (Struct_1409912d0_record*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(g_strBSUIMessageData);  // src: GUESS (medium)
-        record->unk20 = 2;
-        BSFixedString_assign_b11e0(&((Struct_1409912d0_record_2*)record)->unk18, g_strConfirmOKToLoad);
+        record->messageType = 2;
+        BSFixedString_assign_b11e0(&((Struct_1409912d0_record_2*)record)->messageText, g_strConfirmOKToLoad);
         g_pUIMessageQueue->AddMessage((void*)((long long)UISaveLoadManager_pInstance + 0x48), 0, (IUIMessageData*)record);
         return;
     }

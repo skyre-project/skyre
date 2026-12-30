@@ -6,9 +6,9 @@ struct BSScript__Object;
 namespace {
 // Struct_1414c9a20_srcTag: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c9a20_srcTag {
-    int unk00;  // 00
+    int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c9a20_srcTag) == 0x10, "Struct_1414c9a20_srcTag layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_1414c9a20_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c9a20_dst {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int type;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
+    long long payload;                    // 10  src: GUESS (medium)
     long long aux;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c9a20_dst) == 0x20, "Struct_1414c9a20_dst layout");
@@ -28,20 +28,20 @@ extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148ee
 
 extern "C" long long sub_1414c9a20(Struct_1414c9a20_dst* dst /* src: GUESS (medium) */, s64 aux /* src: GUESS (low) */, u64* srcValue /* src: GUESS (medium) */, Struct_1414c9a20_srcTag* srcTag /* src: GUESS (medium) */) {
     dst->unk00 = *srcValue;
-    int tag = srcTag->unk00;  // src: GUESS (medium)
-    dst->unk08 = tag;
+    int tag = srcTag->type;  // src: GUESS (medium)
+    dst->type = tag;
     if (tag == 1) {
-        unsigned long long payload = srcTag->unk08 & ~1ULL;  // src: GUESS (medium)
-        dst->unk10 = payload;
+        unsigned long long payload = srcTag->payload & ~1ULL;  // src: GUESS (medium)
+        dst->payload = payload;
         if (payload)
             BSScript_Object_IncRef((BSScript__Object*)payload);  // BSScript::Object::IncRef on refcounted payload
-        long long value = srcTag->unk08;  // src: GUESS (medium)
-        dst->unk10 = value;
+        long long value = srcTag->payload;  // src: GUESS (medium)
+        dst->payload = value;
         dst->aux = aux;
         return value;  // src: GUESS (low)
     } else {
-        long long value = srcTag->unk08;  // src: GUESS (medium)
-        dst->unk10 = value;
+        long long value = srcTag->payload;  // src: GUESS (medium)
+        dst->payload = value;
         dst->aux = aux;
         return value;  // src: GUESS (low)
     }

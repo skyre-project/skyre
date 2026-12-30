@@ -5,7 +5,7 @@
 namespace {
 // Struct_140c57aa0_unk100_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c57aa0_unk100_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char section[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x98];
 };
 static_assert(sizeof(Struct_140c57aa0_unk100_el) == 0xA0, "Struct_140c57aa0_unk100_el layout");
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140c57aa0_unk100_el) == 0xA0, "Struct_140c57aa0_unk1
 namespace {
 // Struct_140c57aa0_unk110_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c57aa0_unk110_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char sharedSection[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x58];
 };
 static_assert(sizeof(Struct_140c57aa0_unk110_el) == 0x60, "Struct_140c57aa0_unk110_el layout");
@@ -42,13 +42,13 @@ namespace {
 // Struct_140c57aa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c57aa0_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0xC8];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char inlineSection[0xC8];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int shift;                 // F8  src: GUESS (low)
     unsigned char _pad_FC[0x4];
-    Struct_140c57aa0_self_unk100* unk100;  // 100
-    int unk108;                            // 108
+    Struct_140c57aa0_self_unk100* sections;  // 100  src: GUESS (medium)
+    int sectionCount;                            // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
-    Struct_140c57aa0_self_unk110* unk110;  // 110
+    Struct_140c57aa0_self_unk110* sharedSections;  // 110  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c57aa0_self) == 0x118, "Struct_140c57aa0_self layout");
 }
@@ -57,13 +57,13 @@ namespace {
 // Struct_140c57aa0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c57aa0_block {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;                // 01
+    unsigned char indexSize;                // 01  src: GUESS (medium)
     unsigned short stride;               // 02  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* indices;                        // 08  src: GUESS (low)
-    unsigned short unk10;               // 10
+    unsigned short indexStride;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c57aa0_block) == 0x20, "Struct_140c57aa0_block layout");
 }
@@ -75,13 +75,13 @@ extern "C" void* sub_140c57aa0(Struct_140c57aa0_self* self, int handle) {
 
     Struct_140c57aa0_block* block;
     if (handle >= 0) {
-        if (self->unk108 == 1) {
-            block = (Struct_140c57aa0_block*)&self->unk30;
+        if (self->sectionCount == 1) {
+            block = (Struct_140c57aa0_block*)&self->inlineSection;
         } else {
-            block = (Struct_140c57aa0_block*)((Struct_140c57aa0_unk100_el*)self->unk100)[blockIdx].unk00;
+            block = (Struct_140c57aa0_block*)((Struct_140c57aa0_unk100_el*)self->sections)[blockIdx].section;
         }
     } else {
-        block = (Struct_140c57aa0_block*)((Struct_140c57aa0_unk110_el*)self->unk110)[blockIdx].unk00;
+        block = (Struct_140c57aa0_block*)((Struct_140c57aa0_unk110_el*)self->sharedSections)[blockIdx].sharedSection;
     }
 
     char* indices = (char*)block->indices;
@@ -90,12 +90,12 @@ extern "C" void* sub_140c57aa0(Struct_140c57aa0_self* self, int handle) {
         return nullptr;
     }
 
-    intptr_t idxOffset = (int)(elemIdx * block->unk10);
+    intptr_t idxOffset = (int)(elemIdx * block->indexStride);
     intptr_t byteOffset;
-    if (block->unk01 == 1) {
+    if (block->indexSize == 1) {
         byteOffset = stride * (int)*(uint8_t*)(indices + idxOffset);
     } else {
         byteOffset = stride * (int)*(uint16_t*)(indices + idxOffset);
     }
-    return (char*)block->unk18 + byteOffset;
+    return (char*)block->entries + byteOffset;
 }

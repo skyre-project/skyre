@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_140aa08b0_self_unk00) == 0x34, "Struct_140aa08b0_sel
 namespace {
 // Struct_140aa08b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa08b0_self {
-    Struct_140aa08b0_self_unk00* unk00;  // 00
+    Struct_140aa08b0_self_unk00* owner;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
-    void* unk28;  // 28
+    void* flagArray;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned char unk38;                // 38
-    unsigned char unk39;                // 39
+    unsigned char isSecondBitBlocking;                // 38  src: GUESS (low)
+    unsigned char isFirstBitBlocking;                // 39  src: GUESS (low)
     unsigned char _pad_3A[0x6];
 };
 static_assert(sizeof(Struct_140aa08b0_self) == 0x40, "Struct_140aa08b0_self layout");
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140aa08b0_self) == 0x40, "Struct_140aa08b0_self layo
 extern "C" unsigned char* sub_140aa08b0(Struct_140aa08b0_self* self /* src: GUESS (medium) */, unsigned char* outFlag /* src: GUESS (high) */) {
     // Blocked if an entry has both bits (mask 3), or bit 1 with self+0x39 set, or bit 2 with self+0x38 set.
     s64 index2 = 0;  // src: GUESS (low)
-    long long count = self->unk00->unk30;  // src: GUESS (medium)
+    long long count = self->owner->unk30;  // src: GUESS (medium)
     if ((int)count > 0) {
-        unsigned int* flags = (unsigned int*)self->unk28;  // src: GUESS (medium)
+        unsigned int* flags = (unsigned int*)self->flagArray;  // src: GUESS (medium)
         s64 index0 = 0;  // src: GUESS (low)
         while ((flags[index0] & 3) != 3) {
             if (++index0 >= count)
@@ -39,8 +39,8 @@ extern "C" unsigned char* sub_140aa08b0(Struct_140aa08b0_self* self /* src: GUES
         goto LABEL_16;
     }
 LABEL_5:
-    if (self->unk39 && (int)count > 0) {
-        unsigned char* bytes1 = (unsigned char*)self->unk28;  // src: GUESS (medium)
+    if (self->isFirstBitBlocking && (int)count > 0) {
+        unsigned char* bytes1 = (unsigned char*)self->flagArray;  // src: GUESS (medium)
         s64 index1 = 0;  // src: GUESS (low)
         while ((*bytes1 & 1) == 0) {
             ++index1;
@@ -53,8 +53,8 @@ LABEL_5:
         return outFlag;  // src: GUESS (low)
     }
 LABEL_10:
-    if (self->unk38 && (int)count > 0) {
-        unsigned char* bytes2 = (unsigned char*)self->unk28;  // src: GUESS (medium)
+    if (self->isSecondBitBlocking && (int)count > 0) {
+        unsigned char* bytes2 = (unsigned char*)self->flagArray;  // src: GUESS (medium)
         while ((*bytes2 & 2) == 0) {
             ++index2;
             bytes2 += 4;

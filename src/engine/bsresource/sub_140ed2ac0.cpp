@@ -16,7 +16,7 @@ namespace {
 struct Struct_140ed2ac0_self {
     void* sinks;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int sinkCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* pendingRegisters;  // 18
     unsigned char _pad_20[0x8];
@@ -26,7 +26,7 @@ struct Struct_140ed2ac0_self {
     unsigned char _pad_38[0x8];
     unsigned int pendingRemoveCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    char unk48;  // 48
+    char lock;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
     char notifying;  // 50
     unsigned char _pad_51[0x7];
@@ -38,7 +38,7 @@ extern "C" unsigned int BSTArray_void_Push_d0ea0(void* arr, void* pVal);  // 140
 typedef unsigned (*Slot1)(void*, void*, void*);
 
 extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_eventArg* eventArg /* src: GUESS (low) */) {
-    LockGuard g(&self->unk48);  // src: GUESS (high) RAII lock on self+0x48
+    LockGuard g(&self->lock);  // src: GUESS (high) RAII lock on self+0x48
     char prevRecursion = self->notifying;  // src: GUESS (high) saved recursion flag
     self->notifying = 1;
     if (!prevRecursion && self->pendingAddCount) {
@@ -48,7 +48,7 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
             void** entryEnd = entry + pendingAddCount;  // src: GUESS (medium) one past last pending-add element
             for (; entry != entryEnd; ++entry) {
                 unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) index of duplicate in active list, or none
-                unsigned size = self->unk10;  // src: GUESS (medium) active list size
+                unsigned size = self->sinkCount;  // src: GUESS (medium) active list size
                 unsigned i = 0;  // src: GUESS (medium) scan index into active list
                 if (size) {
                     while (idx == 0xFFFFFFFFu) {
@@ -68,7 +68,7 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
         }
         if (self->pendingRegisters) self->pendingAddCount = 0;
     }
-    unsigned long long activeCount = self->unk10;  // src: GUESS (high) active list size
+    unsigned long long activeCount = self->sinkCount;  // src: GUESS (high) active list size
     if ((unsigned)activeCount) {
         void** entry = (void**)self->sinks;  // src: GUESS (medium) current active listener
         void** entryEnd = entry + activeCount;  // src: GUESS (medium) one past last active listener
@@ -104,7 +104,7 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
             void** entryEnd = entry + pendingRemoveCount;  // src: GUESS (medium) one past last pending-remove element
             for (; entry != entryEnd; ++entry) {
                 unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) index of entry in active list, or none
-                unsigned size = self->unk10;  // src: GUESS (medium) active list size
+                unsigned size = self->sinkCount;  // src: GUESS (medium) active list size
                 unsigned i = 0;  // src: GUESS (medium) scan index into active list
                 if (size) {
                     while (idx == 0xFFFFFFFFu) {
@@ -117,8 +117,8 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
                     }
                     unsigned tailCount = 1;  // src: GUESS (low) number of elements after idx to shift down
                     if (size - idx == 1) tailCount = size - idx - 1;
-                    BSTArrayBase_MoveItems(&self->unk10, self->sinks, idx, size - tailCount, tailCount, 8);
-                    --self->unk10;
+                    BSTArrayBase_MoveItems(&self->sinkCount, self->sinks, idx, size - tailCount, tailCount, 8);
+                    --self->sinkCount;
                 }
             skip3:;
             }

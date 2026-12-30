@@ -7,9 +7,9 @@
 namespace {
 // Struct_140427780_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140427780_buf {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long entries;                    // 00  src: GUESS (medium)
+    long long entriesEnd;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140427780_buf) == 0x18, "Struct_140427780_buf layout");
 }
@@ -17,10 +17,10 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_no
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" long long sub_140427780(Struct_140427780_buf* buf /* src: GUESS (medium) */) {
-    long long begin = buf->unk00;  // src: GUESS (high)
+    long long begin = buf->entries;  // src: GUESS (high)
     s64 result;  // src: GUESS (medium)
     if (begin) {
-        unsigned long long size = buf->unk10 - begin;  // src: GUESS (high)
+        unsigned long long size = buf->capacityEnd - begin;  // src: GUESS (high)
         if (size >= 0x1000) {
             // Large blocks store the real allocation pointer 8 bytes before the user pointer.
             long long header = *(long long*)(begin - 8);  // src: GUESS (medium)
@@ -31,9 +31,9 @@ extern "C" long long sub_140427780(Struct_140427780_buf* buf /* src: GUESS (medi
         }
         operator_delete_sized((void*)begin, size);
         result = 0;
-        buf->unk00 = 0;
-        buf->unk08 = 0;
-        buf->unk10 = 0;
+        buf->entries = 0;
+        buf->entriesEnd = 0;
+        buf->capacityEnd = 0;
     }
     return result;
 }

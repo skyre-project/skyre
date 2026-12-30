@@ -14,7 +14,7 @@ struct Struct_141084c60_a1 {
     void* unk20;  // 20
     unsigned char _pad_28[0x80];
     void* unkA8;                        // A8
-    void* unkB0;                        // B0
+    void* stripsData;                        // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141084c60_a1) == 0xB8, "Struct_141084c60_a1 layout");
 }
@@ -36,7 +36,7 @@ extern "C" void* sub_141084c60(Struct_141084c60_a1* result, unsigned char flags)
     result->unk00 = hkNiTriStripsShape_vftable;
     result->unk20 = hkNiTriStripsShape_vftable_hkpShapeContainer;
     result->unkA8 = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;
-    char* unkB0 = (char*)result->unkB0;
+    char* unkB0 = (char*)result->stripsData;
     if (unkB0) {
         char* arrayHeader = unkB0 - 8;
         CRT_EHVectorDestructorIterator(unkB0, 0x10, *(unsigned long long*)(unkB0 - 8), NiPointer_dtor_f84d0);

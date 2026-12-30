@@ -17,7 +17,7 @@ namespace {
 // Struct_1414a23a0_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 11 accesses, class not known)
 struct Struct_1414a23a0_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long bitPos;  // 08  src: GUESS (medium)
 };
 }
 // sub_1414a2140 -- Value::GetIdentifier(out): assign *out (BSFixedString) from the Value's string payload when the tag is 1
@@ -221,24 +221,24 @@ unsigned long long BSScript__ByteCode__Argument::ReadBitStream(unsigned* token /
     SKD_FN(1414a23a0);
     u64 result = 1;  // src: GUESS (medium) return value, 0 for unknown type
     BSScriptBitStreamCursor* bitPtr = (BSScriptBitStreamCursor*)*stream;  // src: GUESS (medium) current stream word
-    unsigned long long nextBitPos = ((Struct_1414a23a0_a0*)stream)->unk08 + 3;  // src: GUESS (medium) bit position after the 3-bit type
-    unsigned char bitOff = ((Struct_1414a23a0_a0*)stream)->unk08;  // src: GUESS (low)
+    unsigned long long nextBitPos = ((Struct_1414a23a0_a0*)stream)->bitPos + 3;  // src: GUESS (medium) bit position after the 3-bit type
+    unsigned char bitOff = ((Struct_1414a23a0_a0*)stream)->bitPos;  // src: GUESS (low)
     unsigned bits = bitPtr->data >> (bitOff & 0x3f);  // src: GUESS (low)
     if (0x40 < nextBitPos)
         bits = bits + (int)(bitPtr->bitOffset << (0x40 - bitOff & 0x3f));  // read spans into the next word
     bits = bits & 7;  // 3-bit token type
-    ((Struct_1414a23a0_a0*)stream)->unk08 = (unsigned long long)((unsigned)nextBitPos & 0x3f);
+    ((Struct_1414a23a0_a0*)stream)->bitPos = (unsigned long long)((unsigned)nextBitPos & 0x3f);
     *stream = (long long)((unsigned long long*)bitPtr + (nextBitPos >> 6));
     unsigned prevType = *token;  // previous type, decides whether the managed field is released (src: GUESS (low))
     *token = bits;
     if (bits - 1 < 2) {
         bitPtr = (BSScriptBitStreamCursor*)*stream;
-        nextBitPos = ((Struct_1414a23a0_a0*)stream)->unk08 + 0x3e;
-        bitOff = ((Struct_1414a23a0_a0*)stream)->unk08;
+        nextBitPos = ((Struct_1414a23a0_a0*)stream)->bitPos + 0x3e;
+        bitOff = ((Struct_1414a23a0_a0*)stream)->bitPos;
         unsigned long long value = bitPtr->data >> (bitOff & 0x3f);  // src: GUESS (medium) 0x3e-bit payload
         if (0x40 < nextBitPos)
             value = value + (bitPtr->bitOffset << (0x40 - bitOff & 0x3f));
-        ((Struct_1414a23a0_a0*)stream)->unk08 = (unsigned long long)((unsigned)nextBitPos & 0x3f);
+        ((Struct_1414a23a0_a0*)stream)->bitPos = (unsigned long long)((unsigned)nextBitPos & 0x3f);
         *stream = (long long)((unsigned long long*)bitPtr + (nextBitPos >> 6));
         long long scaled = value * 4;  // stored value is the 0x3e-bit field scaled by 4
         if (prevType - 1 < 2)
@@ -276,12 +276,12 @@ unsigned long long BSScript__ByteCode__Argument::ReadBitStream(unsigned* token /
         }
         case 4: {
             bitPtr = (BSScriptBitStreamCursor*)*stream;
-            nextBitPos = ((Struct_1414a23a0_a0*)stream)->unk08 + 0x20;
-            bitOff = ((Struct_1414a23a0_a0*)stream)->unk08;
+            nextBitPos = ((Struct_1414a23a0_a0*)stream)->bitPos + 0x20;
+            bitOff = ((Struct_1414a23a0_a0*)stream)->bitPos;
             bits = bitPtr->data >> (bitOff & 0x3f);
             if (0x40 < nextBitPos)
                 bits = bits + (int)(bitPtr->bitOffset << (0x40 - bitOff & 0x3f));
-            ((Struct_1414a23a0_a0*)stream)->unk08 = (unsigned long long)((unsigned)nextBitPos & 0x3f);
+            ((Struct_1414a23a0_a0*)stream)->bitPos = (unsigned long long)((unsigned)nextBitPos & 0x3f);
             *stream = (long long)((unsigned long long*)bitPtr + (nextBitPos >> 6));
             token[1] = bits;
             break;

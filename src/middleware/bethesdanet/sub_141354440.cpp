@@ -14,9 +14,9 @@ struct Struct_141354440_a1 {
     unsigned char unk910[0x2A0];        // 910  src: SHAPE (embedded object: address only)
     unsigned char unkBB0[0x1A0];        // BB0  src: SHAPE (embedded object: address only)
     unsigned char unkD50[0x68];         // D50  src: SHAPE (embedded object: address only)
-    unsigned char unkDB8[0x658];        // DB8  src: SHAPE (embedded object: address only)
+    unsigned char account[0x658];        // DB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk1410[0x4330];      // 1410  src: SHAPE (embedded object: address only)
-    unsigned char unk5740[0x8];         // 5740  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];         // 5740  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141354440_a1) == 0x5748, "Struct_141354440_a1 layout");
 }
@@ -48,10 +48,10 @@ __forceinline void FreeBuf(char* base, int off) {
 }
 
 extern "C" long long sub_141354440(Struct_141354440_a1* details /* src: GUESS (medium) */) {
-    bnet_FixedVector_dtor_542c0(&details->unk5740);
+    bnet_FixedVector_dtor_542c0(&details->items);
     bnet_FixedVector_dtor_4fc90(&details->unk1410);
     FreeBuf((char*)details, 0x1370);
-    bnet_AccountRecord_dtor(&details->unkDB8);
+    bnet_AccountRecord_dtor(&details->account);
     bnet_Buffer_Close_6dff0(&details->unkD50);
     bnet_Buffer_Close_6ded0(&details->unkBB0);
     std_vector_dtor_6df30(&details->unk910);

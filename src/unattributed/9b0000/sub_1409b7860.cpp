@@ -5,9 +5,9 @@
 namespace {
 // Struct_1409b7860_oldValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7860_oldValue {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b7860_oldValue) == 0x18, "Struct_1409b7860_oldValue layout");
 }
@@ -19,9 +19,9 @@ struct Struct_1409b7860_node;
 namespace {
 // Struct_1409b7860_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7860_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* mappedItem;                        // 08  src: GUESS (low)
     Struct_1409b7860_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7860_node) == 0x18, "Struct_1409b7860_node layout");
@@ -40,21 +40,21 @@ extern "C" unsigned char sub_1409b7860(clib::BSTScatterTable* self /* src: GUESS
         unsigned long long idx = (unsigned long long)hash & (unsigned long long)(self->capacity - 1);  // src: GUESS (medium)
         Struct_1409b7860_node* node = &((Struct_1409b7860_node*)buckets)[idx];  // src: GUESS (medium)
         if (node->next != nullptr) {
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return 0;
             }
-            long* newValue = (long*)node->unk08;  // src: GUESS (medium)
+            long* newValue = (long*)node->mappedItem;  // src: GUESS (medium)
             Struct_1409b7860_oldValue* oldValue = (Struct_1409b7860_oldValue*)*outRef;  // src: GUESS (medium)
-            if (newValue != &oldValue->unk00) {
+            if (newValue != &oldValue->refCount) {
                 if (newValue)
                     _InterlockedIncrement(newValue);
                 *outRef = newValue;
                 if (oldValue) {
                     // last reference dropped: release the old value
-                    if (_InterlockedDecrement(&oldValue->unk00) == 0) {
-                        ReleaseEntryArray_b7200(&oldValue->unk10);
+                    if (_InterlockedDecrement(&oldValue->refCount) == 0) {
+                        ReleaseEntryArray_b7200(&oldValue->entryArray);
                         operator_delete_sized(oldValue, 0x38);
                     }
                 }

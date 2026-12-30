@@ -7,15 +7,15 @@ namespace {
 // Struct_1402dcfd0_unk00: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1402dcfd0_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* key;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1402dcfd0_bucketHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dcfd0_bucketHead {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (medium)
+    void* key;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dcfd0_bucketHead) == 0x10, "Struct_1402dcfd0_bucketHead layout");
 }
@@ -26,7 +26,7 @@ struct Struct_1402dcfd0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
     void* bucketTable;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
+    int count;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402dcfd0_self) == 0x20, "Struct_1402dcfd0_self layout");
@@ -36,25 +36,25 @@ extern "C" bool sub_1402dcfd0(Struct_1402dcfd0_self* self /* src: GUESS (medium)
     void*** bucketTable = (void***)self->bucketTable;  // src: GUESS (medium) (bucket array at +0x10)
     Struct_1402dcfd0_bucketHead* bucketHead = (Struct_1402dcfd0_bucketHead*)bucketTable[bucketIdx];  // src: GUESS (medium) (first node in bucket)
     if (!bucketHead) return false;
-    if (((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, key, bucketHead->unk08)) {
+    if (((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, key, bucketHead->key)) {
         // matched the head node: unlink it, then free node and its payload
-        ((void**)self->bucketTable)[bucketIdx] = bucketHead->unk00;
+        ((void**)self->bucketTable)[bucketIdx] = bucketHead->next;
         ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, bucketHead);
         ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->DeleteItem)(self, bucketHead);
-        --self->unk18;
+        --self->count;
         return true;
     }
     void** prevNode = (void**)bucketHead;  // src: GUESS (medium) (trailing node for unlink)
-    void** curNode = (void**)bucketHead->unk00;  // src: GUESS (medium) (walker over chain)
+    void** curNode = (void**)bucketHead->next;  // src: GUESS (medium) (walker over chain)
     for (;;) {
         if (!curNode) return false;
-        char isEqual = ((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, key, ((Struct_1402dcfd0_unk00*)curNode)->unk08);  // src: GUESS (medium) (eq result)
+        char isEqual = ((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, key, ((Struct_1402dcfd0_unk00*)curNode)->key);  // src: GUESS (medium) (eq result)
         void** nextNode = (void**)*curNode;  // src: GUESS (medium) (saved before unlink)
         if (isEqual) {
             *prevNode = nextNode;
             ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, curNode);
             ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->DeleteItem)(self, curNode);
-            --self->unk18;
+            --self->count;
             return true;
         }
         prevNode = curNode;

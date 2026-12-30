@@ -37,7 +37,7 @@ namespace {
 // Struct_140d56a90_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56a90_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d56a90_v10) == 0xC, "Struct_140d56a90_v10 layout");
 }
@@ -120,7 +120,7 @@ extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (lo
             Struct_140d56a90_v10* newClip = (Struct_140d56a90_v10*)GFxSprite_AddDisplayObject(targetSprite, &p, &strOut, 0, 0, 0xFFFFFFFFLL, 1, 0, 0);
             char* attachedClip = (char*)newClip;
             if (newClip)
-                ++newClip->unk08;
+                ++newClip->refCount;
             int* rc = (int*)(strOut.node + 0x10);
             if ((*rc)-- == 1)
                 GASStringNode_ReleaseNode((void*)strOut.node);

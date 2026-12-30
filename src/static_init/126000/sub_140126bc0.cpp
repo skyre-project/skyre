@@ -9,12 +9,12 @@ namespace {
 // Struct_140126bc0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140126bc0_v2 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* nameBuffer;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    char* unk18;                        // 18
+    char* buffer;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    unsigned char texture[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* next;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140126bc0_v2) == 0x38, "Struct_140126bc0_v2 layout");
 }
@@ -29,18 +29,18 @@ extern "C" void sub_140126bc0(void** a1) {
     if (object) {
         char* unk30;
         do {
-            unk30 = object->unk30;
-            char* unk18 = object->unk18;
+            unk30 = object->next;
+            char* unk18 = object->buffer;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(unk18, false);
-            ReleaseMenuTexture((void**)&object->unk28);
-            char* unk08 = object->unk08;
+            ReleaseMenuTexture((void**)&object->texture);
+            char* unk08 = object->nameBuffer;
             if (unk08) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate(unk08, false);
-                object->unk08 = nullptr;
+                object->nameBuffer = nullptr;
             }
             operator_delete_sized(object, 0x38);
             object = (Struct_140126bc0_v2*)unk30;

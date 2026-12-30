@@ -96,9 +96,9 @@ static_assert(sizeof(Struct_140303cc0_unk40) == 0x1B, "Struct_140303cc0_unk40 la
 namespace {
 // Struct_14026e040_entryArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026e040_entryArr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14026e040_entryArr) == 0x18, "Struct_14026e040_entryArr layout");
@@ -107,9 +107,9 @@ static_assert(sizeof(Struct_14026e040_entryArr) == 0x18, "Struct_14026e040_entry
 namespace {
 // Struct_14026feb0_entryPointArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026feb0_entryPointArray {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14026feb0_entryPointArray) == 0x18, "Struct_14026feb0_entryPointArray layout");
@@ -119,10 +119,10 @@ namespace {
 // Struct_140303cc0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140303cc0_owner {
     unsigned char _pad_0[0x40];
-    Struct_140303cc0_unk40* unk40;  // 40
+    Struct_140303cc0_unk40* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x18];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
+    unsigned char extraLock[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140303cc0_owner) == 0x90, "Struct_140303cc0_owner layout");
 }
@@ -264,9 +264,9 @@ namespace {
 // Struct_14026eca0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026eca0_resolved {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14026eca0_resolved) == 0x128, "Struct_14026eca0_resolved layout");
@@ -275,7 +275,7 @@ namespace {
 // Struct_14026eca0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026eca0_child {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026eca0_child) == 0x18, "Struct_14026eca0_child layout");
 }
@@ -332,15 +332,15 @@ void* TESFurniture::Destruct() {
     this->TESObjectACTI::ClearData();
     // release the entry point array holder at +0xC8 (entryPointDataArray)
     Struct_14026e040_entryArr* entryArr = (Struct_14026e040_entryArr*)&this->entryPointDataArray;  // src: GUESS (medium)
-    if (entryArr->unk00) {
+    if (entryArr->entries) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)entryArr);
-        entryArr->unk10 = 0;
+        entryArr->count = 0;
     }
-    if (entryArr->unk00) {
+    if (entryArr->entries) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)entryArr);
-        entryArr->unk10 = 0;
+        entryArr->count = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&entryArr->unk10);
+        BSTArrayBase_dtor_e0ca0(&entryArr->count);
     }
     BSTArrayHeapAllocator_dtor(entryArr);
     // tail-call the base-class destructor body
@@ -742,15 +742,15 @@ TESFurniture* TESFurniture::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESFurniture_vftable_BGSKeywordForm;
     this->TESObjectACTI::ClearData();
     Struct_14026feb0_entryPointArray* entryPointArray = (Struct_14026feb0_entryPointArray*)&this->entryPointDataArray;  // src: GUESS (medium)
-    if (entryPointArray->unk00) {
+    if (entryPointArray->entries) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)entryPointArray);
-        entryPointArray->unk10 = 0;
+        entryPointArray->count = 0;
     }
-    if (entryPointArray->unk00) {
+    if (entryPointArray->entries) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)entryPointArray);
-        entryPointArray->unk10 = 0;
+        entryPointArray->count = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&entryPointArray->unk10);
+        BSTArrayBase_dtor_e0ca0(&entryPointArray->count);
     }
     BSTArrayHeapAllocator_dtor(entryPointArray);
     this->TESObjectACTI::Destruct();
@@ -779,18 +779,18 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
             unsigned handle = 0;  // src: GUESS (medium)
             char* obj = nullptr;  // src: GUESS (medium)
             {
-                LockGuard ownerLock((unsigned*)&owner->unk88);  // src: GUESS (high)
+                LockGuard ownerLock((unsigned*)&owner->extraLock);  // src: GUESS (high)
                 unsigned dummy;  // src: GUESS (low)
                 char* src;  // src: GUESS (medium)
                 {
-                    LockGuard recursiveLock((unsigned*)&owner->unk88);  // src: GUESS (medium)
-                    src = (char*)BaseExtraList_GetComponentByTypeId((char*)&owner->unk70, 0x12);
+                    LockGuard recursiveLock((unsigned*)&owner->extraLock);  // src: GUESS (medium)
+                    src = (char*)BaseExtraList_GetComponentByTypeId((char*)&owner->extraList, 0x12);
                 }
                 {
-                    LockGuard lookupLock((unsigned*)&owner->unk88);  // src: GUESS (low)
-                    BaseExtraList_GetComponentByTypeId((char*)&owner->unk70, 0x7e);
+                    LockGuard lookupLock((unsigned*)&owner->extraLock);  // src: GUESS (low)
+                    BaseExtraList_GetComponentByTypeId((char*)&owner->extraList, 0x7e);
                 }
-                if (src && owner->unk40->unk1A == 0x28)
+                if (src && owner->baseForm->unk1A == 0x28)
                     handle = *FindValidHandleByKey_820a0(src, &dummy, slot);
             }
             obj = nullptr;
@@ -965,17 +965,17 @@ void TESFurniture::UpdateMarkerNodes(char takeKeyPath /* src: GUESS (low) */) {
     linked = resolved->GetExtraData((long long*)g_strFRN);
     if (linked != nullptr) {
         resolved = (NiObjectNET*)((void* (*)(void*))(*(const NiObjectNET_vtbl**)resolved)->AsNode)(resolved);  // src: GUESS (low) (vtbl[0x18] result); class: GUESS (confidence: medium) (read, not recorded)
-        if (resolved != nullptr && ((Struct_14026eca0_resolved*)resolved)->unk122 != 0) {
+        if (resolved != nullptr && ((Struct_14026eca0_resolved*)resolved)->childCount != 0) {
             unsigned long long index = 0;  // src: GUESS (medium) (loop index over child array)
             unsigned int next;  // src: GUESS (medium) (index + 1, truncated to 32 bits)
             do {
-                Struct_14026eca0_child* child = (Struct_14026eca0_child*)((void**)((Struct_14026eca0_resolved*)resolved)->unk118)[index];  // src: GUESS (medium) (child list at +0x118)
-                if (child != nullptr && child->unk10 == g_strFurnitureMarkerVis) {
+                Struct_14026eca0_child* child = (Struct_14026eca0_child*)((void**)((Struct_14026eca0_resolved*)resolved)->children)[index];  // src: GUESS (medium) (child list at +0x118)
+                if (child != nullptr && child->name == g_strFurnitureMarkerVis) {
                     ((void (*)(void*, unsigned long long))(*(void***)resolved)[0x1d0 / 8])(resolved, index);
                 }
                 next = (unsigned int)index + 1;
                 index = next;
-            } while (next < ((Struct_14026eca0_resolved*)resolved)->unk122);
+            } while (next < ((Struct_14026eca0_resolved*)resolved)->childCount);
             return;
         }
     }

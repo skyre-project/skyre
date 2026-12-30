@@ -15,7 +15,7 @@ namespace {
 // Struct_1405263a0_listNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405263a0_listNode {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405263a0_listNode) == 0x30, "Struct_1405263a0_listNode layout");
 }
@@ -24,9 +24,9 @@ namespace {
 // Struct_1405263a0_bhkObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405263a0_bhkObj {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short allocatedSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x126];
-    unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
+    unsigned char waterUpdate[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405263a0_bhkObj) == 0x138, "Struct_1405263a0_bhkObj layout");
 }
@@ -172,10 +172,10 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
     hkMemoryAllocator* allocator = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
     // Allocate the 0x170-byte bhk object from the tagged heap
     Struct_1405263a0_bhkObj* bhkObj = (Struct_1405263a0_bhkObj*)allocator->blockAlloc(0x170);  // src: GUESS (medium)
-    bhkObj->unk08 = 0x170;
+    bhkObj->allocatedSize = 0x170;
     hkpAabbPhantom_ctor_4e380((char*)bhkObj, (const float*)(source + 0x30), 0x2000b);
 
-    BGSWaterCollisionManager__BGSWaterUpdateI* waterUpdate = (BGSWaterCollisionManager__BGSWaterUpdateI*)&bhkObj->unk130;  // src: GUESS (high)
+    BGSWaterCollisionManager__BGSWaterUpdateI* waterUpdate = (BGSWaterCollisionManager__BGSWaterUpdateI*)&bhkObj->waterUpdate;  // src: GUESS (high)
     *(void**)waterUpdate = vtbl_141827600;
     waterUpdate->unk08 = 0;
     BSTArrayHeapAllocator_ctor(&waterUpdate->unk10);
@@ -193,7 +193,7 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
             if ((char*)listNode == (char*)waterUpdate)
                 alreadyLinked = true;
             else
-                listNode = (Struct_1405263a0_listNode*)listNode->unk28;
+                listNode = (Struct_1405263a0_listNode*)listNode->next;
             if (!listNode) break;
         }
     }

@@ -12,7 +12,7 @@ namespace {
 // Struct_140d06e70_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d06e70_uintptr_t {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d06e70_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d06e70_v1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d06e70_v1) == 0x20, "Struct_140d06e70_v1 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d06e70_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d06e70_unk10 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char resolveEvent[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d06e70_unk10) == 0x48, "Struct_140d06e70_unk10 layout");
 }
@@ -45,16 +45,16 @@ extern "C" void GEvent_dtor(void* p);  // 140d749c0
 extern "C" void sub_140d06e70(GFxResourceLib__ResourceSlot* self) {
     Struct_140d06e70_v1* unk10 = (Struct_140d06e70_v1*)self->pLib;
     *(void**)self = GFxResourceLib_ResourceSlot_vftable;
-    EnterCriticalSection((LPCRITICAL_SECTION)&unk10->unk18);
+    EnterCriticalSection((LPCRITICAL_SECTION)&unk10->lock);
     if (self->State) {
         if (self->pResource)
             GFxResource_Release_07fb0((void**)self->pResource);
     } else {
         GHashSetBase_RemoveAlt(&self->pLib->unk40, &self->Key_pKeyInterface);
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&unk10->unk18);
-    GEvent_dtor(((Struct_140d06e70_unk10*)self)->unk40);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d06e70_uintptr_t*)(self->ErrorMessage & ~(uintptr_t)3))->unk08[0], -1) == 1)
+    LeaveCriticalSection((LPCRITICAL_SECTION)&unk10->lock);
+    GEvent_dtor(((Struct_140d06e70_unk10*)self)->resolveEvent);
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d06e70_uintptr_t*)(self->ErrorMessage & ~(uintptr_t)3))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->ErrorMessage & ~(uintptr_t)3));
     void* unk28 = self->Key_pKeyInterface;
     if (unk28)

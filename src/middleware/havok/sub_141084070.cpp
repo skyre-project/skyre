@@ -8,11 +8,11 @@ namespace {
 // Struct_141084070_a0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141084070_a0 {
     unsigned char _pad_0[0xA0];
-    float unkA0;  // A0
+    float radius;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0xC];
-    unsigned long long unkB0;  // B0
+    unsigned long long dataArray;  // B0  src: GUESS (medium)
     unsigned char _pad_B8[0x4];
-    unsigned int unkBC;  // BC
+    unsigned int dataCount;  // BC  src: GUESS (medium)
 };
 }
 
@@ -20,8 +20,8 @@ namespace {
 // Struct_141084070_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141084070_data {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char vertexCount[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertices[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141084070_data) == 0x30, "Struct_141084070_data layout");
 }
@@ -48,16 +48,16 @@ extern "C" void sub_141084070(__m128* boxState /* src: GUESS (low) */, __m128* m
         __m128 maxB = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
         boundsOut[0] = minB;
         boundsOut[1] = maxB;
-        uint32_t count = *(uint32_t*)&((Struct_141084070_a0*)boxState)->unkBC;
+        uint32_t count = *(uint32_t*)&((Struct_141084070_a0*)boxState)->dataCount;
         if (count != 0) {
             uint64_t offset = 0;
             uint64_t rem = count;
             float scale = kFloat_0p0142875;
             do {
-                uint64_t base = *(uint64_t*)&((Struct_141084070_a0*)boxState)->unkB0;
+                uint64_t base = *(uint64_t*)&((Struct_141084070_a0*)boxState)->dataArray;
                 Struct_141084070_data* data = (Struct_141084070_data*)*reinterpret_cast<char**>(base + offset);
-                uint16_t numVerts = *(uint16_t*)&data->unk10;
-                float* verts = *(float**)&data->unk28;
+                uint16_t numVerts = *(uint16_t*)&data->vertexCount;
+                float* verts = *(float**)&data->vertices;
                 if (numVerts != 0) {
                     float* p = verts + 2;
                     uint64_t vrem = numVerts;
@@ -87,7 +87,7 @@ extern "C" void sub_141084070(__m128* boxState /* src: GUESS (low) */, __m128* m
             } while (rem != 0);
         }
     }
-    __m128 tol = _mm_set_ss(padIn + ((Struct_141084070_a0*)boxState)->unkA0);
+    __m128 tol = _mm_set_ss(padIn + ((Struct_141084070_a0*)boxState)->radius);
     __m128 ext = _mm_shuffle_ps(tol, tol, 0);
     boundsOut[0] = _mm_sub_ps(minB, ext);
     boundsOut[1] = _mm_add_ps(ext, boundsOut[1]);

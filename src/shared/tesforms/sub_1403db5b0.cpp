@@ -14,7 +14,7 @@ struct Opaque_1403db5b0_unused;
 namespace {
 // Struct_1403db5b0_pivotSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403db5b0_pivotSlot {
-    void* unk00;  // 00
+    void* form;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403db5b0_pivotSlot) == 0x8, "Struct_1403db5b0_pivotSlot layout");
 }
@@ -23,9 +23,9 @@ namespace {
 // Struct_1403db5b0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403db5b0_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1403db5b0_list) == 0x20, "Struct_1403db5b0_list layout");
@@ -35,15 +35,15 @@ extern "C" void sub_1403db5b0(Struct_1403db5b0_list* list /* src: GUESS (low) */
         unsigned left = lo;  // src: GUESS (medium)
         unsigned split;  // src: GUESS (medium)
         do {
-            Opaque_1403db5b0_array* array = (Opaque_1403db5b0_array*)list->unk08;  // src: GUESS (medium)
+            Opaque_1403db5b0_array* array = (Opaque_1403db5b0_array*)list->entries;  // src: GUESS (medium)
             unsigned scan = left;  // src: GUESS (medium)
             split = hi;
             unsigned long long offset = 8ULL * left;
             Struct_1403db5b0_pivotSlot* pivotSlot = (Struct_1403db5b0_pivotSlot*)(offset + (unsigned long long)array);  // src: GUESS (medium)
             if (left < hi) {
                 for (;;) {
-                    array = (Opaque_1403db5b0_array*)list->unk08;
-                    unsigned pivotKey = ((TESForm*)pivotSlot->unk00)->formID;  // src: GUESS (medium)
+                    array = (Opaque_1403db5b0_array*)list->entries;
+                    unsigned pivotKey = ((TESForm*)pivotSlot->form)->formID;  // src: GUESS (medium)
                     char* hiItem;  // src: GUESS (medium)
                     char* loItem;  // src: GUESS (medium)
                     for (;;) {
@@ -63,12 +63,12 @@ extern "C" void sub_1403db5b0(Struct_1403db5b0_list* list /* src: GUESS (low) */
         LABEL_7: {
             Opaque_1403db5b0_tmp* tmp = (Opaque_1403db5b0_tmp*)*(char**)((char*)offset + (unsigned long long)array);  // src: GUESS (medium)
             Struct_1403db5b0_pivotSlot* splitSlot = (Struct_1403db5b0_pivotSlot*)&((char**)array)[split];  // src: GUESS (medium)
-            *(char**)((char*)offset + (unsigned long long)array) = (char*)splitSlot->unk00;
-            splitSlot->unk00 = tmp;
+            *(char**)((char*)offset + (unsigned long long)array) = (char*)splitSlot->form;
+            splitSlot->form = tmp;
         }
             if (split)
                 sub_1403db5b0(list, unused, left, split - 1);
-            if (split >= list->unk18 - 1)
+            if (split >= list->count - 1)
                 break;
             left = split + 1;
         } while (split + 1 < hi);

@@ -27,7 +27,7 @@ namespace {
 // Struct_14085a7c0_owner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085a7c0_owner_2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char resultLock[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085a7c0_owner_2) == 0x78, "Struct_14085a7c0_owner_2 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14085a7c0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085a7c0_owner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* searchResult;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085a7c0_owner) == 0x18, "Struct_14085a7c0_owner layout");
 }
@@ -44,8 +44,8 @@ static_assert(sizeof(Struct_14085a7c0_owner) == 0x18, "Struct_14085a7c0_owner la
 namespace {
 // Struct_14085a7c0_spinLock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085a7c0_spinLock {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085a7c0_spinLock) == 0x8, "Struct_14085a7c0_spinLock layout");
 }
@@ -101,19 +101,19 @@ void** CombatTargetLocationSearchResult::Destruct() {
     (*(void**)this) = CombatTargetLocationSearchResult_vftable;
     Struct_14085a7c0_owner* owner = (Struct_14085a7c0_owner*)this->targetLocationSearch;  // src: GUESS (medium)
     Struct_14085a7c0_spinLock* lockGuard;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)((Struct_14085a7c0_owner_2*)owner)->unk70);
-    owner->unk10 = 0;
+    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)((Struct_14085a7c0_owner_2*)owner)->resultLock);
+    owner->searchResult = 0;
     Struct_14085a7c0_spinLock* spinLock = lockGuard;  // src: GUESS (medium)
     if (spinLock) {
         _mm_lfence();
         // spin lock: +0 owner thread id, +4 recursion count
-        if (*(volatile unsigned long*)&spinLock->unk00 == GetCurrentThreadId()) {
-            if (*(volatile unsigned long*)&spinLock->unk04 == 1) {
-                spinLock->unk00 = 0;
+        if (*(volatile unsigned long*)&spinLock->ownerThread == GetCurrentThreadId()) {
+            if (*(volatile unsigned long*)&spinLock->lockCount == 1) {
+                spinLock->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&spinLock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&spinLock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&spinLock->unk04);
+                _InterlockedDecrement((volatile long*)&spinLock->lockCount);
             }
         }
     }

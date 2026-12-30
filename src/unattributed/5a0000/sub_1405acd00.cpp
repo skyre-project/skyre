@@ -3,8 +3,8 @@
 namespace {
 // Struct_1405acd00_srcVec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405acd00_srcVec {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long begin;           // 00  src: GUESS (medium)
+    unsigned long long end;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405acd00_srcVec) == 0x10, "Struct_1405acd00_srcVec layout");
 }
@@ -17,7 +17,7 @@ extern "C" unsigned long long* sub_1405acd00(unsigned long long* dstVec /* src: 
     dstVec[0] = 0;
     dstVec[1] = 0;
     dstVec[2] = 0;
-    long long elemCount = (long long)(srcVec->unk08 - srcVec->unk00) >> 3;  // src: GUESS (medium) (byte span >> 3)
+    long long elemCount = (long long)(srcVec->end - srcVec->begin) >> 3;  // src: GUESS (medium) (byte span >> 3)
     if (elemCount) {
         if ((unsigned long long)elemCount > 0x1FFFFFFFFFFFFFFFULL)
             std_vector_Xlength_171a0();
@@ -27,8 +27,8 @@ extern "C" unsigned long long* sub_1405acd00(unsigned long long* dstVec /* src: 
         dstVec[1] = newBegin;
         dstVec[2] = allocBytes + dstVec[0];
         unsigned long long beginCopy = dstVec[0];  // src: GUESS (low) (saved destination begin)
-        unsigned long long byteSize = srcVec->unk08 - srcVec->unk00;  // src: GUESS (medium) (source byte span)
-        crt_memmove((void*)dstVec[0], (const void*)srcVec->unk00, byteSize);  // src: GUESS (low)
+        unsigned long long byteSize = srcVec->end - srcVec->begin;  // src: GUESS (medium) (source byte span)
+        crt_memmove((void*)dstVec[0], (const void*)srcVec->begin, byteSize);  // src: GUESS (low)
         dstVec[1] = byteSize + beginCopy;
     }
     return dstVec;  // src: GUESS (low)

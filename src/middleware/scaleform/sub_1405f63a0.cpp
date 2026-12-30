@@ -18,7 +18,7 @@ namespace {
 // Struct_1405f63a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f63a0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f63a0_a1) == 0x10, "Struct_1405f63a0_a1 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1405f63a0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f63a0_r {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f63a0_r) == 0xC, "Struct_1405f63a0_r layout");
 }
@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_1405f63a0_r) == 0xC, "Struct_1405f63a0_r layout");
 namespace {
 // Struct_1405f63a0_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f63a0_a6 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* receiver;                        // 00  src: GUESS (low)
+    void* controlBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f63a0_a6) == 0x10, "Struct_1405f63a0_a6 layout");
 }
@@ -71,19 +71,19 @@ extern "C" unsigned long long sub_1405f63a0(Struct_1405f63a0_a1* self /* src: GU
         callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_std_shared_ptr_void_unsigned_int64_void;
         callbackStorage[1] = (void*)&BNETRequester_OnFileData;
         callbackStorage[7] = callbackStorage;
-        long long result = sub_141257bb0(g_pBSPlatform_BSBethesdaPlatform, startOffset, byteCount, object->unk00, callbackStorage);
+        long long result = sub_141257bb0(g_pBSPlatform_BSBethesdaPlatform, startOffset, byteCount, object->receiver, callbackStorage);
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)result);
-            Struct_1405f63a0_r* r = (Struct_1405f63a0_r*)object->unk08;
+            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)result);
+            Struct_1405f63a0_r* r = (Struct_1405f63a0_r*)object->controlBlock;
             if (r) {
-                _InterlockedIncrement((volatile long*)&r->unk08);
-                r = (Struct_1405f63a0_r*)object->unk08;
+                _InterlockedIncrement((volatile long*)&r->refCount);
+                r = (Struct_1405f63a0_r*)object->controlBlock;
             }
-            receiver[0] = object->unk00;
+            receiver[0] = object->receiver;
             receiver[1] = r;
-            BNETRequestList_SetCallback((char*)&self->unk08, result, receiver);
+            BNETRequestList_SetCallback((char*)&self->requestList, result, receiver);
         }
         release_ctrl((void**)object);
         return result;

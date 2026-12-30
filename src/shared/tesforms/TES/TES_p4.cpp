@@ -38,7 +38,7 @@ namespace {
 // Struct_1401a9080_slotPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401a9080_slotPtr {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long parent;  // 30  src: GUESS (medium)
 };
 }
 
@@ -299,14 +299,14 @@ struct Struct_1401a9080_next;
 namespace {
 // Struct_1401a9080_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a9080_slot {
-    Struct_1401a9080_next* unk00;  // 00
+    Struct_1401a9080_next* fadeNode;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a9080_slot) == 0x8, "Struct_1401a9080_slot layout");
 }
 namespace {
 // Struct_1401a9080_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a9080_entry {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long slots;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
@@ -1549,28 +1549,28 @@ int TES::GetUnusedCachedParticleObject(BSFadeNode* key /* src: GUESS (medium) */
     SKD_FN(1401a9080);
     Struct_1401a9080_slot* slot /* src: GUESS (medium) */ = (Struct_1401a9080_slot*)slot__p;
     int i = 0;  // src: GUESS (low) index over the 3 candidate slots
-    long long* oldRef = (long long*)slot->unk00;  // src: GUESS (medium) previously held reference
+    long long* oldRef = (long long*)slot->fadeNode;  // src: GUESS (medium) previously held reference
     if (oldRef != 0) {
-        slot->unk00 = 0;
+        slot->fadeNode = 0;
         // drop the old reference; destroy it when the count reaches zero
         if (_InterlockedExchangeAdd((long*)&((NiRefObject*)oldRef)->_refCount, -1) == 1) ((NiRefObject*)oldRef)->DeleteThis();
     }
     Struct_1401a9080_entry* entry = (Struct_1401a9080_entry*)*(long long**)&this->unk290.__vftable;  // src: GUESS (medium) list node
     for (;;) {
         if (entry == 0) return 0;
-        if (entry->unk00 == (long long)key) break;
+        if (entry->key == (long long)key) break;
         entry = (Struct_1401a9080_entry*)entry->next;
     }
     long long* slots = (long long*)entry->slots;  // src: GUESS (medium) array of 3 slots
     long long* slotPtr = slots;  // src: GUESS (low) iterator over slots
     if (slotPtr != 0) {
         do {
-            if (*slotPtr != 0 && ((Struct_1401a9080_slotPtr*)(*slotPtr))->unk30 == 0) {
-                long long* prev = (long long*)slot->unk00;  // src: GUESS (medium) value being replaced
+            if (*slotPtr != 0 && ((Struct_1401a9080_slotPtr*)(*slotPtr))->parent == 0) {
+                long long* prev = (long long*)slot->fadeNode;  // src: GUESS (medium) value being replaced
                 long long* next = (long long*)slots[i];  // src: GUESS (medium) candidate reference
                 if (prev != next) {
                     if (next != 0) _InterlockedIncrement((long*)(next + 1));
-                    *(void**)&slot->unk00 = next;
+                    *(void**)&slot->fadeNode = next;
                     if (prev != 0) {
                         // release the replaced reference
                         if (_InterlockedExchangeAdd((long*)&((NiRefObject*)prev)->_refCount, -1) == 1) ((NiRefObject*)prev)->DeleteThis();

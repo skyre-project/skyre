@@ -12,7 +12,7 @@ namespace {
 // Struct_14018c420_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018c420_self {
     unsigned char _pad_0[0x20];
-    Struct_14018c3a0_owned* unk20;  // 20
+    Struct_14018c3a0_owned* currentArray;  // 20  src: GUESS (low) (field of ExtraWaterData)
 };
 static_assert(sizeof(Struct_14018c420_self) == 0x28, "Struct_14018c420_self layout");
 }
@@ -85,7 +85,7 @@ char ExtraWaterData::IsNotEqual_14018c420(BSExtraData* rhs /* src: GUESS (high) 
     ExtraWaterData* self /* src: GUESS (high) */ = this;
     Struct_14018c3a0_owned* ownerArrA = (Struct_14018c3a0_owned*)self->currentArray;  // src: GUESS (medium) owner array of this object
     char result = 0;  // src: GUESS (high) return flag, 1 when different
-    Struct_14018c3a0_owned* ownerArrB = ((Struct_14018c420_self*)rhs)->unk20;  // src: GUESS (medium) owner array of rhs
+    Struct_14018c3a0_owned* ownerArrB = ((Struct_14018c420_self*)rhs)->currentArray;  // src: GUESS (medium) owner array of rhs
     if (ownerArrA == nullptr) {
         if (ownerArrB != nullptr) {
             return 1;

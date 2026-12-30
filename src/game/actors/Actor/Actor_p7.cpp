@@ -296,8 +296,8 @@ namespace {
 // Struct_1406c4960_this: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1406c4960_this {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x10];          // B8
-    unsigned int unkC8;                 // C8
+    unsigned char actorValueOwner[0x10];          // B8  src: GUESS (medium)
+    unsigned int lifeState;                 // C8  src: GUESS (medium)
 };
 }
 
@@ -529,7 +529,7 @@ namespace {
 // Struct_1406a46b0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a46b0_rec {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char animEventName[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a46b0_rec) == 0x58, "Struct_1406a46b0_rec layout");
 }
@@ -568,7 +568,7 @@ namespace {
 // Struct_1406ad3f0_extraList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ad3f0_extraList {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ad3f0_extraList) == 0x20, "Struct_1406ad3f0_extraList layout");
 }
@@ -577,7 +577,7 @@ namespace {
 // Struct_1406ad3f0_p58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ad3f0_p58 {
     unsigned char _pad_0[0x208];
-    unsigned char unk208[0x8];  // 208  src: SHAPE (embedded object: address only)
+    unsigned char armorAddons[0x8];  // 208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ad3f0_p58) == 0x210, "Struct_1406ad3f0_p58 layout");
 }
@@ -775,7 +775,7 @@ namespace {
 // Struct_1406ad3f0_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ad3f0_refr {
     unsigned char _pad_0[0x58];
-    Struct_1406ad3f0_p58* unk58;  // 58
+    Struct_1406ad3f0_p58* skin;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ad3f0_refr) == 0x60, "Struct_1406ad3f0_refr layout");
 }
@@ -893,11 +893,11 @@ namespace {
 // Struct_1406a46b0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a46b0_refObj {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0xB0];          // 58  src: SHAPE (embedded object: address only)
-    Struct_1406a46b0_rec* unk108;       // 108
+    unsigned char position[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char direction[0xB0];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    Struct_1406a46b0_rec* goal;       // 108  src: GUESS (low)
     unsigned char _pad_110[0x1C];
-    unsigned char unk12C[0x4];  // 12C  src: SHAPE (embedded object: address only)
+    unsigned char tweenPosition[0x4];  // 12C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a46b0_refObj) == 0x130, "Struct_1406a46b0_refObj layout");
 }
@@ -967,7 +967,7 @@ namespace {
 // Struct_1406ad3f0_arrBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ad3f0_arrBase {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ad3f0_arrBase) == 0x14, "Struct_1406ad3f0_arrBase layout");
 }
@@ -2033,9 +2033,9 @@ namespace {
 // Struct_1406a46b0_player: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a46b0_player {
     unsigned char _pad_0[0x2D8];
-    void* unk2D8;  // 2D8
+    void* landingAction;  // 2D8  src: GUESS (low)
     unsigned char _pad_2E0[0x937];
-    char unkC17;  // C17
+    char hasLandingAction;  // C17  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a46b0_player) == 0xC18, "Struct_1406a46b0_player layout");
 }
@@ -6163,7 +6163,7 @@ void Actor::StopFlight(bool setFlag /* src: GUESS (low) */) {
     SKD_FN(1406a46b0);
     Actor_SetFlyState(this, (setFlag ^ 1) << 2);
     Struct_1406a46b0_player* player = (Struct_1406a46b0_player*)BGSDefaultObjectManager_func();  // src: GUESS (high) -- BGSDefaultObjectManager, player flag +0xC17
-    Opaque_1406a46b0_playerRef* playerRef = (Opaque_1406a46b0_playerRef*)(player->unkC17 ? player->unk2D8 : nullptr);  // src: GUESS (medium)
+    Opaque_1406a46b0_playerRef* playerRef = (Opaque_1406a46b0_playerRef*)(player->hasLandingAction ? player->landingAction : nullptr);  // src: GUESS (medium)
     AD ad(this, (void*)playerRef);  // src: GUESS (medium) -- stack action data
     {
         Ref_1406a46b0 ref;  // src: GUESS (medium) -- ref-counted handle holder
@@ -6172,12 +6172,12 @@ void Actor::StopFlight(bool setFlag /* src: GUESS (low) */) {
             int kind = ((int (*)(void*))(*(const BSPathingRequest_vtbl**)ref.p)->GetType)(ref.p);  // src: GUESS (low) -- vfn[1] result type; class: GUESS (confidence: medium) (read, not recorded)
             if ((unsigned)kind == PathingRequestFlyLand_GetClassType()) {
                 Struct_1406a46b0_refObj* refObj = (Struct_1406a46b0_refObj*)ref.p;  // src: GUESS (medium)
-                Struct_1406a46b0_rec* rec = refObj->unk108;  // src: GUESS (medium) -- record pointer at +0x108
-                if (rec) BSFixedString_assign_b11e0((char**)&ad.m, (char**)&rec->unk50);
+                Struct_1406a46b0_rec* rec = refObj->goal;  // src: GUESS (medium) -- record pointer at +0x108
+                if (rec) BSFixedString_assign_b11e0((char**)&ad.m, (char**)&rec->animEventName);
                 Rec_1406a46b0 v;  // src: GUESS (low) -- float argument block
                 v.z = 0;
-                v.f = BSPathingGoal_GetZAngle(&refObj->unk48, &refObj->unk58);
-                Actor_SetupGraphTweener(this, &refObj->unk12C, &v);
+                v.f = BSPathingGoal_GetZAngle(&refObj->position, &refObj->direction);
+                Actor_SetupGraphTweener(this, &refObj->tweenPosition, &v);
             }
         }
         ActorMediator_DoAction(ActorMediator_pInstance, &ad);
@@ -7005,7 +7005,7 @@ void Actor::PreloadRaceData(char* refr /* src: GUESS (medium) */) {
     SKD_FN(1406ad3f0);
     Struct_1406ad3f0_extraList* extraList = (Struct_1406ad3f0_extraList*)&this->extraList;  // Actor::extraList at 0x70 (src: GUESS (low))
     {
-        LockGuard_1406ad3f0 lg((char*)&extraList->unk18);  // src: GUESS (low)
+        LockGuard_1406ad3f0 lg((char*)&extraList->lock);  // src: GUESS (low)
         BaseExtraList_RemoveExtra((char*)extraList, 0xB1);  // src: GUESS (low)
     }
 
@@ -7029,11 +7029,11 @@ void Actor::PreloadRaceData(char* refr /* src: GUESS (medium) */) {
     void* tgCopy = raceData->unk10;  // src: GUESS (medium)
     AutoTESCollection tesCol(tgCopy);  // src: GUESS (medium)
 
-    Struct_1406ad3f0_p58* raceExtra = ((Struct_1406ad3f0_refr*)refr)->unk58;  // src: GUESS (low)
-    Struct_1406ad3f0_arrBase* arrBase = (Struct_1406ad3f0_arrBase*)(raceExtra ? (char*)&raceExtra->unk208 : nullptr);  // src: GUESS (low)
+    Struct_1406ad3f0_p58* raceExtra = ((Struct_1406ad3f0_refr*)refr)->skin;  // src: GUESS (low)
+    Struct_1406ad3f0_arrBase* arrBase = (Struct_1406ad3f0_arrBase*)(raceExtra ? (char*)&raceExtra->armorAddons : nullptr);  // src: GUESS (low)
     if (arrBase) {
         unsigned int i = 0;  // src: GUESS (medium)
-        if (arrBase->unk10 > 0) {
+        if (arrBase->size > 0) {
             do {
                 TESObjectARMA* elem = (TESObjectARMA*)*(char**)(*(char**)arrBase + 8ULL * i);  // src: GUESS (low)
                 if (elem) {
@@ -7054,7 +7054,7 @@ void Actor::PreloadRaceData(char* refr /* src: GUESS (medium) */) {
                     }
                 }
                 ++i;
-            } while (i < arrBase->unk10);
+            } while (i < arrBase->size);
         }
     }
 
@@ -7867,12 +7867,12 @@ float Actor::GetRestoreActorValueRate(int actorValue /* src: GUESS (high) */) {
     int multAVCandidate;  // src: GUESS (low)
     float avScale;  // src: GUESS (medium) (scale from rate av, percent)
     if (actorValue == 0x18) {
-        baseRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->unkB8[0])->GetActorValue(0x86);
+        baseRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->actorValueOwner[0])->GetActorValue(0x86);
         if (Actor_GetEssential(this, 1) != 0) {
             bool inCombat = this->IsInCombat();  // src: GUESS (medium) (combat flag)
             if (inCombat == 0 && ((long long*)this) != ((long long*)TESObjectREFR_pPlayerRefr)) bonus = fEssentialNonCombatHealRateBonus;
         }
-        if (((((Struct_1406c4960_this*)((long long*)this))->unkC8 & 0x1e00000) - 0xe00000 & 0xffdfffff) == 0) {
+        if (((((Struct_1406c4960_this*)((long long*)this))->lifeState & 0x1e00000) - 0xe00000 & 0xffdfffff) == 0) {
             if (baseRate == 0.0f) baseRate = fEssentialDownCombatHealthRegenMult;
             if (((this->boolFlags >> 5) & 1) == 0) {
                 regenRate = sub_1406cf3e0(this);
@@ -7905,9 +7905,9 @@ float Actor::GetRestoreActorValueRate(int actorValue /* src: GUESS (high) */) {
         multAVCandidate = 0x9d;
     }
     multAV = multAVCandidate;
-    avScale = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->unkB8[0])->GetActorValue(rateAV);
+    avScale = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->actorValueOwner[0])->GetActorValue(rateAV);
     if (0.0f < avScale * 0.01f) {
-        regenRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->unkB8[0])->GetPermanentActorValue(actorValue);
+        regenRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->actorValueOwner[0])->GetPermanentActorValue(actorValue);
         regenRate = regenRate * avScale * 0.01f;
     }
 L_b22:
@@ -7916,7 +7916,7 @@ L_b22:
         if (inCombat != 0 && (actorValue != 0x18 || ((this->race->data.flags >> 0x13) & 1) == 0)) regenRate = regenRate * baseRate;
         if (channelAV != 0x5c) BGSEntryPoint_HandleEntryPoint(channelAV, this, &regenRate);  // BGSEntryPoint::HandleEntryPoint
         if (multAV != -1) {
-            baseRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->unkB8[0])->GetActorValue(multAV);
+            baseRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->actorValueOwner[0])->GetActorValue(multAV);
             regenRate = regenRate * baseRate * 0.01f;
         }
     }

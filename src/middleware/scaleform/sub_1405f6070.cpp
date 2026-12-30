@@ -17,7 +17,7 @@ namespace {
 // Struct_1405f6070_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405f6070_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_1405f6070_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f6070_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f6070_a1) == 0x10, "Struct_1405f6070_a1 layout");
 }
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1405f6070_a1) == 0x10, "Struct_1405f6070_a1 layout")
 namespace {
 // Struct_1405f6070_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f6070_a6 {
-    long long unk00;                    // 00
+    long long receiver;                    // 00  src: GUESS (low)
     long long callback;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f6070_a6) == 0x10, "Struct_1405f6070_a6 layout");
@@ -62,20 +62,20 @@ extern "C" unsigned __int64 sub_1405f6070(Struct_1405f6070_a1* self /* src: GUES
         f.d[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         f.d[1] = (void*)BNETRequester_OnRequestDone;
         f.d[7] = f.d;
-        long long result = sub_141257a40((char*)g_pBSPlatform_BSBethesdaPlatform, fileRequest, object->unk00, requestFlags, (char*)f.d);
+        long long result = sub_141257a40((char*)g_pBSPlatform_BSBethesdaPlatform, fileRequest, object->receiver, requestFlags, (char*)f.d);
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_AddWithText((char*)&self->unk08, requestCode, srcName, (void*)result, (const char*)src);
+            BNETRequestList_AddWithText((char*)&self->requestList, requestCode, srcName, (void*)result, (const char*)src);
             long long cb = object->callback;
             if (cb) {
-                _InterlockedIncrement((volatile long*)&((Struct_1405f6070_unk08*)cb)->unk08[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_1405f6070_unk08*)cb)->refCount[0]);
                 cb = object->callback;
             }
             long long receiver[2];
-            receiver[0] = object->unk00;
+            receiver[0] = object->receiver;
             receiver[1] = cb;
-            BNETRequestList_SetCallback((char*)&self->unk08, result, receiver);
+            BNETRequestList_SetCallback((char*)&self->requestList, result, receiver);
         }
         volatile long* unk08 = (volatile long*)object->callback;
         if (unk08) {

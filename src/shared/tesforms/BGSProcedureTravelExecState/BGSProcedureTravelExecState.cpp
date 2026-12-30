@@ -55,7 +55,7 @@ namespace {
 // Struct_140488760_newHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140488760_newHandle {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140488760_newHandle) == 0xC, "Struct_140488760_newHandle layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140488760_oldHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140488760_oldHandle {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140488760_oldHandle) == 0x10, "Struct_140488760_oldHandle layout");
@@ -122,9 +122,9 @@ namespace {
 // Struct_140488760_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140488760_table {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     void* bucket;  // 1A0  src: GUESS (low)
 };
@@ -134,8 +134,8 @@ static_assert(sizeof(Struct_140488760_table) == 0x1A8, "Struct_140488760_table l
 namespace {
 // Struct_140488760_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140488760_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* creator;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140488760_node) == 0x18, "Struct_140488760_node layout");
@@ -420,14 +420,14 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
         BSCRC32_CRC_8Bytes(&hashKey, refKey);
         char* bucket = (char*)table->bucket;  // src: GUESS (low) hash bucket array
         if (bucket) {
-            Struct_140488760_node* node = (Struct_140488760_node*)(bucket + 0x18 * (hashKey & (unsigned)(table->unk0C - 1)));  // src: GUESS (low)
+            Struct_140488760_node* node = (Struct_140488760_node*)(bucket + 0x18 * (hashKey & (unsigned)(table->bucketCount - 1)));  // src: GUESS (low)
             if (node->next) {
-                while (node->unk00 != refKey) {
+                while (node->key != refKey) {
                     node = (Struct_140488760_node*)node->next;
-                    if ((char*)node == (char*)table->unk18)
+                    if ((char*)node == (char*)table->sentinel)
                         goto LABEL_9;
                 }
-                BSTDerivedCreator* entry = (BSTDerivedCreator*)node->unk08;  // src: GUESS (low) stored entry
+                BSTDerivedCreator* entry = (BSTDerivedCreator*)node->creator;  // src: GUESS (low) stored entry
                 if (entry)
                     resolved = (char*)entry->CreateImpl();
             }
@@ -453,9 +453,9 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
     Struct_140488760_oldHandle* oldHandle = (Struct_140488760_oldHandle*)*(unsigned long long*)&this->request;  // src: GUESS (medium) previous handle
     if ((unsigned long long)newHandle != (unsigned long long)oldHandle) {
         if (newHandle)
-            _InterlockedIncrement((volatile long*)&newHandle->unk08);
+            _InterlockedIncrement((volatile long*)&newHandle->refCount);
         *(unsigned long long*)&this->request = (unsigned long long)newHandle;
-        if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->unk08, -1) == 1)
+        if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->refCount, -1) == 1)
             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
     }
     char* handleObj = (char*)handle[0];  // src: GUESS (medium) handle object

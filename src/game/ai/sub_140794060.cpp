@@ -19,7 +19,7 @@ namespace {
 // Struct_140794060_pi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140794060_pi {
     unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
+    float sortKey;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140794060_pi) == 0x30, "Struct_140794060_pi layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_140794060_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140794060_container {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140794060_container) == 0x20, "Struct_140794060_container layout");
@@ -45,18 +45,18 @@ extern "C" void sub_140794060(Struct_140794060_container* container /* src: GUES
         return;
     unsigned start = first;  // src: GUESS (medium) left edge of the current range
     for (;;) {
-        char* base = (char*)container->unk08;  // src: GUESS (medium) record array base
+        char* base = (char*)container->entries;  // src: GUESS (medium) record array base
         unsigned i = start;  // src: GUESS (medium) left scan index
         unsigned j = last;  // src: GUESS (medium) right scan index
         if (start < last) {
             Struct_140794060_pi* pivot = (Struct_140794060_pi*)&((Struct_140beb790_unk00_el*)base)[start];  // src: GUESS (medium) pivot record
             for (;;) {
-                base = (char*)container->unk08;
-                float key = pivot->unk2C;  // src: GUESS (medium) pivot distance key
+                base = (char*)container->entries;
+                float key = pivot->sortKey;  // src: GUESS (medium) pivot distance key
                 Struct_140794060_pi* pj;  // src: GUESS (medium) right candidate record
                 for (;;) {
                     pj = (Struct_140794060_pi*)&((Struct_140beb790_unk00_el*)base)[j];
-                    if (key >= pj->unk2C)
+                    if (key >= pj->sortKey)
                         break;
                     --j;
                     if (i >= j)
@@ -65,7 +65,7 @@ extern "C" void sub_140794060(Struct_140794060_container* container /* src: GUES
                 Struct_140794060_pi* pi;  // src: GUESS (medium) left candidate record
                 for (;;) {
                     pi = (Struct_140794060_pi*)&((Struct_140beb790_unk00_el*)base)[i];
-                    if (!(key >= pi->unk2C))
+                    if (!(key >= pi->sortKey))
                         break;
                     ++i;
                     if (i >= j)
@@ -78,7 +78,7 @@ extern "C" void sub_140794060(Struct_140794060_container* container /* src: GUES
         MemSwapViaTemp((char*)&((Struct_140beb790_unk00_el*)base)[start], (char*)&((Struct_140beb790_unk00_el*)base)[j], tmp2, 0x30);
         if (j)
             sub_140794060(container, ctx, start, j - 1);
-        if (j >= (unsigned)(container->unk18 - 1))
+        if (j >= (unsigned)(container->count - 1))
             break;
         start = j + 1;
         if (!(start < last))

@@ -24,9 +24,9 @@ namespace {
 // Struct_1403e6e70_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e6e70_list {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e6e70_list) == 0x18, "Struct_1403e6e70_list layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1403e6e70_slotEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e6e70_slotEntry {
     unsigned char _pad_0[0x4A8];
-    void* unk4A8;  // 4A8
+    void* faceData;  // 4A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e6e70_slotEntry) == 0x4B0, "Struct_1403e6e70_slotEntry layout");
 }
@@ -60,7 +60,7 @@ void TESRace::sub_1403e6e70(int slot /* src: GUESS (medium) */, char* item /* sr
     SKD_FN(1403e6e70);
     if (item) {
         Struct_1403e6e70_slotEntry* slotEntry = (Struct_1403e6e70_slotEntry*)&((Struct_1403e6e70_this_el*)this)[(long long)slot];  // src: GUESS (medium)
-        Struct_1403e6e70_container* container = (Struct_1403e6e70_container*)slotEntry->unk4A8;  // src: GUESS (medium)
+        Struct_1403e6e70_container* container = (Struct_1403e6e70_container*)slotEntry->faceData;  // src: GUESS (medium)
         if (!container) {
             // one-time init of the memory manager singleton before first allocation
             if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
@@ -70,7 +70,7 @@ void TESRace::sub_1403e6e70(int slot /* src: GUESS (medium) */, char* item /* sr
                 container = (Struct_1403e6e70_container*)TESRace_FaceRelatedData_ctor(alloc);
             else
                 container = 0;
-            slotEntry->unk4A8 = container;
+            slotEntry->faceData = container;
         }
         Struct_1403e6e70_list* list = (Struct_1403e6e70_list*)container->list;  // src: GUESS (medium)
         if (!list) {
@@ -80,7 +80,7 @@ void TESRace::sub_1403e6e70(int slot /* src: GUESS (medium) */, char* item /* sr
             list = (Struct_1403e6e70_list*)listAlloc;
             if (listAlloc) {
                 BSTArrayHeapAllocator_ctor(listAlloc);
-                BSTArrayBase_ctor(&list->unk10);
+                BSTArrayBase_ctor(&list->count);
             } else {
                 list = 0;
             }
@@ -89,7 +89,7 @@ void TESRace::sub_1403e6e70(int slot /* src: GUESS (medium) */, char* item /* sr
         void* pushArgs[2];  // src: GUESS (low)
         pushArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         pushArgs[1] = list;
-        unsigned index = BSTArrayBase_AddUninitialized(&list->unk10, pushArgs, list->unk08, 8);  // src: GUESS (medium)
+        unsigned index = BSTArrayBase_AddUninitialized(&list->count, pushArgs, list->capacity, 8);  // src: GUESS (medium)
         if (index != 0xFFFFFFFFu)
             ((char**)(*(char**)list))[index] = item;  // store item into the array slot
     }

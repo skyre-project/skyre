@@ -6,7 +6,7 @@ namespace {
 // Struct_14013cab0_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013cab0_out_2 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char textParams[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013cab0_out_2) == 0xA0, "Struct_14013cab0_out_2 layout");
 }
@@ -58,7 +58,7 @@ extern "C" __int64 sub_14013cab0(__int64 allocator /* src: GUESS (medium) */, ch
         out->unk88 = 0;
         out->unk90 = 0xF;
         out->unk78 = 0;
-        GFxDrawTextManager_TextParams_ctor((char*)((Struct_14013cab0_out_2*)out)->unk98);
+        GFxDrawTextManager_TextParams_ctor((char*)((Struct_14013cab0_out_2*)out)->textParams);
         out->unkD8 = 0;
         result = (__int64)UI_Text_assign((char*)out, i);
         ++out;

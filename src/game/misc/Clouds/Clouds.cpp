@@ -136,7 +136,7 @@ namespace {
 // Struct_14040bfd0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040bfd0_newObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040bfd0_newObj) == 0xC, "Struct_14040bfd0_newObj layout");
 }
@@ -157,7 +157,7 @@ namespace {
 // Struct_14040bfd0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040bfd0_p {
     unsigned char _pad_0[0x28];
-    Struct_14040bfd0_root* unk28;  // 28
+    Struct_14040bfd0_root* rootNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040bfd0_p) == 0x30, "Struct_14040bfd0_p layout");
 }
@@ -221,7 +221,7 @@ namespace {
 // Struct_14040bfd0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040bfd0_root {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
     unsigned short numChildren;  // 124  src: GUESS (low)
     unsigned char _pad_126[0x2];
@@ -477,7 +477,7 @@ void Clouds::Init(NiNode* parentNode /* src: GUESS (medium) */) {
     if (BSModelDB_Demand_c8fe0("Meshes\\Sky\\Clouds.nif",
                                (long long)&dbEntry.p,
                                (long long)&args) == 0) {
-        Struct_14040bfd0_root* root = ((Struct_14040bfd0_p*)dbEntry.p)->unk28;  // src: GUESS (medium) loaded scene root
+        Struct_14040bfd0_root* root = ((Struct_14040bfd0_p*)dbEntry.p)->rootNode;  // src: GUESS (medium) loaded scene root
         parentNode->AttachChild(this->root, true);
 
         int count = 0;  // src: GUESS (high) attached layer count, clamped to 32 below
@@ -487,19 +487,19 @@ void Clouds::Init(NiNode* parentNode /* src: GUESS (medium) */) {
             ptrdiff_t i = 0;  // src: GUESS (high) loop index over root children
             char** slot = (char**)this->clouds;  // src: GUESS (medium) current cloud layer slot
             do {
-                NiObject* child = ((NiObject**)root->unk118)[i];  // src: GUESS (low) child object
+                NiObject* child = ((NiObject**)root->children)[i];  // src: GUESS (low) child object
                 if (child->AsGeometry() != nullptr) {
-                    NiObject* child2 = ((NiObject**)root->unk118)[i];  // src: GUESS (low) child object
+                    NiObject* child2 = ((NiObject**)root->children)[i];  // src: GUESS (low) child object
                     BSGeometry* geom = child2->AsGeometry();  // src: GUESS (low) geometry of child
                     NiObject* prop = (NiObject*)geom->shaderProperty;  // src: GUESS (low) geometry property
                     if (prop != nullptr) {
                         Opaque_14040bfd0_rtti* rtti = (Opaque_14040bfd0_rtti*)prop->GetRTTI();  // src: GUESS (low) runtime type of property
                         if (rtti == (void*)BSSkyShaderProperty_ms_RTTI) {
-                            Struct_14040bfd0_newObj* newObj = (Struct_14040bfd0_newObj*)((char**)root->unk118)[i];  // src: GUESS (medium) matching cloud layer
+                            Struct_14040bfd0_newObj* newObj = (Struct_14040bfd0_newObj*)((char**)root->children)[i];  // src: GUESS (medium) matching cloud layer
                             NiRefObject* oldObj = (NiRefObject*)*slot;  // src: GUESS (medium) previously held layer
                             if ((char*)oldObj != (char*)newObj) {
                                 if (newObj != nullptr)
-                                    _InterlockedIncrement((volatile long*)&newObj->unk08);
+                                    _InterlockedIncrement((volatile long*)&newObj->refCount);
                                 *slot = (char*)newObj;
                                 if (oldObj != nullptr &&
                                     _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1) {

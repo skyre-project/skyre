@@ -7,10 +7,10 @@ namespace {
 // Struct_1411b0950_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b0950_block {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* nextBlock;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long header;           // 40  src: GUESS (medium)
+    unsigned long long unitCount;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b0950_block) == 0x50, "Struct_1411b0950_block layout");
 }
@@ -46,10 +46,10 @@ extern "C" char* sub_1411b0950(Struct_1411b0950* allocator /* src: GUESS (medium
                     candOff += alignMask + 1;
                 } while (candOff);
             }
-            if (&cand[unitBytes] <= &block[((Struct_1411b0950_block*)block)->unk48 << shift]) break;
-            block = ((Struct_1411b0950_block*)block)->unk08;
+            if (&cand[unitBytes] <= &block[((Struct_1411b0950_block*)block)->unitCount << shift]) break;
+            block = ((Struct_1411b0950_block*)block)->nextBlock;
             if (block == head) {
-                block = GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq((__int64*)allocator + 3, ((Struct_1411b0950_block*)block)->unk48 + 1);
+                block = GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq((__int64*)allocator + 3, ((Struct_1411b0950_block*)block)->unitCount + 1);
                 head = block;
                 if (!block) goto LABEL_20;
             }
@@ -57,12 +57,12 @@ extern "C" char* sub_1411b0950(Struct_1411b0950* allocator /* src: GUESS (medium
         GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove((__int64*)allocator + 3, block, block, head);
     } else {
         if (!block) goto LABEL_20;
-        block = ((Struct_1411b0950_block*)block)->unk08;
+        block = ((Struct_1411b0950_block*)block)->nextBlock;
         GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove((__int64*)allocator + 3, block, 0, 0);
         if (!block) return nullptr;
     }
     GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove(&allocator->unk20, block);
-    *(long long*)&allocator->unk28 -= ((Struct_1411b0950_block*)block)->unk48;
+    *(long long*)&allocator->unk28 -= ((Struct_1411b0950_block*)block)->unitCount;
 LABEL_20:
     if (!block) return nullptr;
     char* end = (char*)(alignInv & (unsigned __int64)&block[alignMask]);  // src: GUESS (low)
@@ -74,7 +74,7 @@ LABEL_20:
             endOff += alignMask + 1;
         } while (endOff);
     }
-    *outHeader = ((Struct_1411b0950_block*)block)->unk40;
+    *outHeader = ((Struct_1411b0950_block*)block)->header;
     GHeapAllocLite_splitNode(allocator, block, end, roundedSize);  // src: GUESS (low)
     return end;  // src: GUESS (low)
 }

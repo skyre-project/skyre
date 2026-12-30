@@ -12,7 +12,7 @@ namespace {
 struct Struct_141219ef0_dst {
     unsigned char _pad_0[0x34];
     unsigned char unk34[0xC];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0xC];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char angleDelta[0xC];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk4C[0xC];           // 4C  src: SHAPE (embedded object: address only)
     unsigned char unk58[0xC];           // 58  src: SHAPE (embedded object: address only)
     unsigned char unk64[0xC];           // 64  src: SHAPE (embedded object: address only)
@@ -31,15 +31,15 @@ struct Struct_141219ef0_src {
     float secondAxisX;                        // 04  src: GUESS (low)
     float secondAxisY;                        // 08  src: GUESS (low)
     float secondAxisZ;                        // 0C  src: GUESS (low)
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float targetAngleX;                        // 10  src: GUESS (medium)
+    float targetAngleY;                        // 14  src: GUESS (medium)
+    float targetAngleZ;                        // 18  src: GUESS (medium)
     float firstAxisX;                        // 1C  src: GUESS (low)
     float firstAxisY;                        // 20  src: GUESS (low)
     float firstAxisZ;                        // 24  src: GUESS (low)
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float startAngleX;                        // 28  src: GUESS (medium)
+    float startAngleY;                        // 2C  src: GUESS (medium)
+    float startAngleZ;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0x48];
     unsigned int correctionStartTime;                 // 7C
     unsigned int correctionEndTime;                 // 80
@@ -100,10 +100,10 @@ extern "C" char sub_141219ef0(const Struct_141219ef0_src* src /* src: GUESS (med
     hostPos.z = 0.0f;
     ((void (*)(void*, Point3*))(*(MovementTweenerArbiter_vtbl**)(host))->RegisterWithController)(host, &hostPos);
 
-    float* outAngles = (float*)&dst->unk40;  // src: GUESS (medium)
-    outAngles[0] = src->unk10;
-    outAngles[1] = src->unk14;
-    outAngles[2] = src->unk18;
+    float* outAngles = (float*)&dst->angleDelta;  // src: GUESS (medium)
+    outAngles[0] = src->targetAngleX;
+    outAngles[1] = src->targetAngleY;
+    outAngles[2] = src->targetAngleZ;
 
     float dx = outAngles[0] - hostPos.x;  // src: GUESS (low)
     float dy = outAngles[1] - hostPos.y;  // src: GUESS (low)

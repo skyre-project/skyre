@@ -13,8 +13,8 @@ namespace {
 // Struct_1412419a0_vecBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412419a0_vecBuf {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    char* unk08;                        // 08
+    float y;                        // 04  src: GUESS (medium)
+    char* z;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412419a0_vecBuf) == 0x10, "Struct_1412419a0_vecBuf layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1412419a0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412419a0_a2 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int isClockwise;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412419a0_a2) == 0x14, "Struct_1412419a0_a2 layout");
 }
@@ -131,7 +131,7 @@ long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* startPoint /
     float* limits = (float*)this->arcParameters;  // src: GUESS (medium)
     char vecBuf[16];  // src: GUESS (medium) {ctx, &((char*)this)-homeslot} / out vector {x, y, z}
     *(char**)(vecBuf) = (char*)ctx;
-    ((Struct_1412419a0_vecBuf*)vecBuf)->unk08 = (char*)&((char*)this);
+    ((Struct_1412419a0_vecBuf*)vecBuf)->z = (char*)&((char*)this);
     float dist = AngleSinCosArc_GetAngleLength(startPoint);  // src: GUESS (medium)
     if ((dist > limits[0] && limits[1] < ((Struct_1412419a0_a3*)endPoint)->unk10) || dist > limits[2])
         return sub_1412431f0(vecBuf, endPoint, startPoint, (long long)a4, a5, limits[3]);
@@ -140,14 +140,14 @@ long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* startPoint /
     loc.r = 0;
     unsigned char ok = FindArcMidPoint(endPoint, startPoint, (long long)a4, vecBuf, &loc);  // src: GUESS (medium)
     if (ok) {
-        bool negateX = ((Struct_1412419a0_a2*)startPoint)->unk10 == 0;  // src: GUESS (low)
+        bool negateX = ((Struct_1412419a0_a2*)startPoint)->isClockwise == 0;  // src: GUESS (low)
         Loc locCopy;  // src: GUESS (medium)
         locCopy.p = loc.p;
         locCopy.w = loc.w;
         locCopy.d = loc.d;
         locCopy.q = loc.q;
         locCopy.r = loc.r;
-        float vx = ((Struct_1412419a0_vecBuf*)vecBuf)->unk04;  // src: GUESS (low)
+        float vx = ((Struct_1412419a0_vecBuf*)vecBuf)->y;  // src: GUESS (low)
         float vy = *(float*)(vecBuf);  // src: GUESS (low)
         if (negateX)
             vx = -vx;
@@ -158,8 +158,8 @@ long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* startPoint /
         char buf[48];  // src: GUESS (low)
         Struct_1411b6ab0* node = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(buf, (char*)&locCopy);  // src: GUESS (low)
         *(float*)(vecBuf) = vx * scale;
-        ((Struct_1412419a0_vecBuf*)vecBuf)->unk04 = vy * scale;
-        *(float*)&((Struct_1412419a0_vecBuf*)vecBuf)->unk08 = vz;
+        ((Struct_1412419a0_vecBuf*)vecBuf)->y = vy * scale;
+        *(float*)&((Struct_1412419a0_vecBuf*)vecBuf)->z = vz;
         BSTArray_Add_42160((char*)ctx, node, (float*)vecBuf);
     }
     return ok;  // src: GUESS (low)

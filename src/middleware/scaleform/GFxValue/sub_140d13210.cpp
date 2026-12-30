@@ -5,7 +5,7 @@ namespace {
 // Struct_140d13210_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13210_base {
     unsigned char _pad_0[0x288];
-    unsigned char unk288[0x8];  // 288  src: SHAPE (embedded object: address only)
+    unsigned char constructorName[0x8];  // 288  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d13210_base) == 0x290, "Struct_140d13210_base layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140d13210_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13210_p2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13210_p2) == 0x28, "Struct_140d13210_p2 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d13210_qbase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13210_qbase {
     unsigned char _pad_0[0x278];
-    unsigned char unk278[0x8];  // 278  src: SHAPE (embedded object: address only)
+    unsigned char prototypeName[0x8];  // 278  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13210_qbase) == 0x280, "Struct_140d13210_qbase layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d13210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13210_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* constructorFunction;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13210_self) == 0x10, "Struct_140d13210_self layout");
 }
@@ -80,7 +80,7 @@ extern "C" void sub_140d13210(Struct_140d13210_self* self, Struct_140d13210_p2* 
     char tmp[0x20];
     Out out;
     GASValue_ctor_0baa0(tmp, src);
-    GASFunctionRefBase_Assign(&self->unk08, GASValue_ToFunction(tmp, &out, 0));
+    GASFunctionRefBase_Assign(&self->constructorFunction, GASValue_ToFunction(tmp, &out, 0));
     if (!(out.flags & 2) && out.a) {
         Rc* r = (Rc*)out.a;
         if (r->cnt & 0x3ffffff) {
@@ -98,17 +98,17 @@ extern "C" void sub_140d13210(Struct_140d13210_self* self, Struct_140d13210_p2* 
         }
     }
     unsigned char mode = 3;
-    char* ip2 = (char*)&owner->unk20;
+    char* ip2 = (char*)&owner->objectInterface;
     Struct_140d13210_base* base = (Struct_140d13210_base*)*strings;
     *(unsigned char*)&out.a = 0xa;
-    ((Fn)(*(void***)ip2)[0x50 / 8])(ip2, strings, &base->unk288, &out, &mode);
+    ((Fn)(*(void***)ip2)[0x50 / 8])(ip2, strings, &base->constructorName, &out, &mode);
     GASValue_dtor(&out);
     GASValue_dtor(tmp);
-    Struct_140d13210_q* q = (Struct_140d13210_q*)self->unk08;
+    Struct_140d13210_q* q = (Struct_140d13210_q*)self->constructorFunction;
     Struct_140d13210_qbase* qbase = (Struct_140d13210_qbase*)*strings;
     mode = 3;
     void* qi = q->unk20;
     GFxTaggedValueSlot* t = GASValue_ctor_0bb00(tmp, owner);
-    ((Fn)((void**)qi)[0x50 / 8])(&q->unk20, strings, &qbase->unk278, t, &mode);
+    ((Fn)((void**)qi)[0x50 / 8])(&q->unk20, strings, &qbase->prototypeName, t, &mode);
     GASValue_dtor(tmp);
 }

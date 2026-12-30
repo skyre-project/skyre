@@ -41,13 +41,13 @@ namespace {
 // Struct_140fe3870_instance: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe3870_instance {
     unsigned char _pad_0[0x1C];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float positionX;                        // 1C  src: GUESS (low)
+    float positionY;                        // 20  src: GUESS (low)
+    float positionZ;                        // 24  src: GUESS (low)
     unsigned char _pad_28[0x4];
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float rotationX;                        // 2C  src: GUESS (low)
+    float rotationY;                        // 30  src: GUESS (low)
+    float rotationZ;                        // 34  src: GUESS (low)
     unsigned char _pad_38[0x10];
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
@@ -422,12 +422,12 @@ long long BSMultiStreamInstanceTriShape::SaveGroup(unsigned int instanceIndex /*
     // instanceGroups is a BSTArray; its data pointer is read as the first qword
     Struct_140fe3870_instance* instance = (Struct_140fe3870_instance*)*(char**)(*(char**)&this->instanceGroups + 8ULL * instanceIndex);  // src: GUESS (medium)
     float record[9];  // src: GUESS (medium)
-    record[0] = instance->unk1C;
-    record[1] = instance->unk20;
-    record[2] = instance->unk24;
-    record[3] = instance->unk2C;
-    record[4] = instance->unk30;
-    record[5] = instance->unk34;
+    record[0] = instance->positionX;
+    record[1] = instance->positionY;
+    record[2] = instance->positionZ;
+    record[3] = instance->rotationX;
+    record[4] = instance->rotationY;
+    record[5] = instance->rotationZ;
     *(unsigned int*)&record[8] = instanceId;
     *(unsigned int*)&record[7] = instance->unk4C;
     *(unsigned int*)&record[6] = instance->unk48;

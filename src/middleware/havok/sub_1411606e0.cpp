@@ -4,14 +4,14 @@
 namespace {
 // Struct_1411606e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411606e0_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* treeOut;                        // 00  src: GUESS (medium)
+    unsigned int treeOutSize;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
     int numPrims;                          // 14  src: GUESS (low)
     unsigned char _pad_18[0x4];
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    unsigned int numEmptyNodes;                 // 1C  src: GUESS (medium)
+    void* projectedEntries;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411606e0_a2) == 0x28, "Struct_1411606e0_a2 layout");
 }
@@ -21,6 +21,6 @@ struct Opaque_1411606e0_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void sub_1411606e0(Opaque_1411606e0_a1* object /* src: GUESS (low) */, Struct_1411606e0_a2* buildCtx /* src: GUESS (medium) */) {
     int numPrims = buildCtx->numPrims;
     if (numPrims > 0)
-        hkKdTreeBuildingUtils_buildTree(object, buildCtx->unk00, buildCtx->unk20, buildCtx->unk08,
-                                        numPrims, buildCtx->unk1C, &buildCtx->unk10);
+        hkKdTreeBuildingUtils_buildTree(object, buildCtx->treeOut, buildCtx->projectedEntries, buildCtx->treeOutSize,
+                                        numPrims, buildCtx->numEmptyNodes, &buildCtx->unk10);
 }

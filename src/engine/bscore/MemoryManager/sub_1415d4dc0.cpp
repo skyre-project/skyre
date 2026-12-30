@@ -13,7 +13,7 @@ namespace {
 // Struct_1415d4dc0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d4dc0_ptr {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x6];  // 02  src: SHAPE (embedded object: address only)
+    unsigned char pixels[0x6];  // 02  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d4dc0_ptr) == 0x8, "Struct_1415d4dc0_ptr layout");
 }
@@ -31,13 +31,13 @@ namespace {
 // Struct_1415d4dc0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d4dc0_stream {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    long long unk18;                    // 18
+    unsigned char path[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long fileBuffer;                    // 18  src: GUESS (medium)
     int dataSize;                          // 20  src: GUESS (low)
     int unk24;                          // 24
-    bool unk28;                         // 28
+    bool isValid;                         // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1415d4dc0_stream) == 0x30, "Struct_1415d4dc0_stream layout");
@@ -119,7 +119,7 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
     bool isRgb = false;  // src: GUESS (medium)
     if (channels == 3) {
         if (numPixels > 0) {
-            unsigned char* dst = ((Struct_1415d4dc0_ptr*)scrap.ptr)->unk02;
+            unsigned char* dst = ((Struct_1415d4dc0_ptr*)scrap.ptr)->pixels;
             const unsigned char* src = (const unsigned char*)pixels + 2;
             u64 count = (unsigned int)numPixels;
             do {
@@ -167,13 +167,13 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
         Struct_1415d4dc0_stream* stream = (Struct_1415d4dc0_stream*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x30, 0);  // src: GUESS (medium)
         if (stream) {
             stream->unk00 = &vtbl_1418ef390;
-            stream->unk08 = 1;
+            stream->refCount = 1;
             stream->unk00 = &vtbl_141a9aed0;
-            GString_ctor_fc860((void**)&stream->unk10, path);
-            stream->unk18 = data;
+            GString_ctor_fc860((void**)&stream->path, path);
+            stream->fileBuffer = data;
             stream->dataSize = dataSize;
             stream->unk24 = 0;
-            stream->unk28 = (path != nullptr && dataSize > 0);
+            stream->isValid = (path != nullptr && dataSize > 0);
         } else {
             stream = nullptr;
         }

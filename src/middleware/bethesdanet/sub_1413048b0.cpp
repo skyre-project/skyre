@@ -7,8 +7,8 @@ namespace {
 // Struct_1413048b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413048b0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char lock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* session;                        // 10  src: GUESS (medium)
     void* ctl;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413048b0_a1) == 0x20, "Struct_1413048b0_a1 layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_1413048b0_ctl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413048b0_ctl {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413048b0_ctl) == 0xC, "Struct_1413048b0_ctl layout");
 }
@@ -56,10 +56,10 @@ __forceinline void rel(void* p) { ((void (*)(void*))bnet_SharedMutex_unlock)(p);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1413048b0(Struct_1413048b0_a1* srw /* src: GUESS (low) */, void** out /* src: GUESS (medium) */) {
-    void* lk = &srw->unk08;
+    void* lk = &srw->lock;
     if (lk)
         acq(lk);
-    void* p = srw->unk10;
+    void* p = srw->session;
     if (p && bnet_Session_IsLoggedIn_Locked(p)) {
         out[0] = 0;
         out[1] = 0;
@@ -69,15 +69,15 @@ extern "C" void** sub_1413048b0(Struct_1413048b0_a1* srw /* src: GUESS (low) */,
         {
             TmpSP t;
             void* session = sub_141308520(&t);
-            std_shared_ptr_assign_040a0(&srw->unk10, session);
+            std_shared_ptr_assign_040a0(&srw->session, session);
         }
         out[0] = 0;
         out[1] = 0;
         Struct_1413048b0_ctl* ctl = (Struct_1413048b0_ctl*)srw->ctl;
         if (ctl)
-            _InterlockedIncrement((volatile long*)&ctl->unk08);
+            _InterlockedIncrement((volatile long*)&ctl->refCount);
         ctl = (Struct_1413048b0_ctl*)srw->ctl;
-        out[0] = srw->unk10;
+        out[0] = srw->session;
         out[1] = ctl;
         if (lk)
             rel(lk);

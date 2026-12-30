@@ -32,7 +32,7 @@ namespace {
 // Struct_1401d0240_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d0240_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* owner;                        // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d0240_cur) == 0x18, "Struct_1401d0240_cur layout");
@@ -60,7 +60,7 @@ namespace {
 // Struct_1401d0240_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d0240_head {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d0240_head) == 0x18, "Struct_1401d0240_head layout");
 }
@@ -68,9 +68,9 @@ static_assert(sizeof(Struct_1401d0240_head) == 0x18, "Struct_1401d0240_head layo
 namespace {
 // Struct_1401d0240_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d0240_next {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* owner;                        // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d0240_next) == 0x18, "Struct_1401d0240_next layout");
@@ -992,7 +992,7 @@ void TESFile::RemoveFromOwnedIDMap() {
                 char* bucketEnd = bkts ? (char*)&((Struct_1401d0240_buckets_el*)bkts)[reg->unk0C] : 0;  // src: GUESS (medium) (bucket array end)
                 if ((char*)cur == bucketEnd) return;
                 char* owner = 0;  // src: GUESS (medium) (entry owner at +8)
-                if (cur) owner = cur->unk08;
+                if (cur) owner = cur->owner;
                 if (owner == (char*)this) break;
                 do ++cur;
                 while ((char*)cur < limit && !cur->next);
@@ -1005,17 +1005,17 @@ void TESFile::RemoveFromOwnedIDMap() {
                 BSCRC32_CRC_4Bytes(&hash, *(unsigned*)cur);
                 Struct_1401d0240_head* head = &((Struct_1401d0240_head*)reg->unk28)[(hash & (reg->unk0C - 1))];  // src: GUESS (medium) (bucket head)
                 if ((char*)head != (char*)cur) {
-                    Struct_1401d0240_walk* walk = (Struct_1401d0240_walk*)head->unk10;  // src: GUESS (medium) (chain walker)
+                    Struct_1401d0240_walk* walk = (Struct_1401d0240_walk*)head->next;  // src: GUESS (medium) (chain walker)
                     while ((char*)walk != (char*)cur) {
                         head = (Struct_1401d0240_head*)walk;
                         walk = walk->next;
                     }
-                    head->unk10 = (char*)reg->unk18;
+                    head->next = (char*)reg->unk18;
                 }
                 next = (Struct_1401d0240_next*)cur;
             } else {
-                *(unsigned*)cur = next->unk00;
-                cur->unk08 = next->unk08;
+                *(unsigned*)cur = next->formID;
+                cur->owner = next->owner;
                 cur->next = next->next;
                 if ((char*)next >= (char*)cur) goto L31;
             }

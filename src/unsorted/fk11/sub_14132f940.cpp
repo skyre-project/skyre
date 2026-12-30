@@ -8,7 +8,7 @@
 namespace {
 // Struct_14132f940_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132f940_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char collection[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x190];
 };
 static_assert(sizeof(Struct_14132f940_data_el) == 0x198, "Struct_14132f940_data_el layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_14132f940_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132f940_it {
     unsigned char _pad_0[0x890];
-    unsigned char unk890[0x8];  // 890  src: SHAPE (embedded object: address only)
+    unsigned char platforms[0x8];  // 890  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132f940_it) == 0x898, "Struct_14132f940_it layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14132f940_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132f940_p_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132f940_p_2) == 0x20, "Struct_14132f940_p_2 layout");
 }
@@ -56,7 +56,7 @@ struct Opaque_14132f940_req;
 namespace {
 // Struct_14132f940_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132f940_a1 {
-    Struct_14132f940_unk00* unk00;  // 00
+    Struct_14132f940_unk00* manager;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132f940_a1) == 0x8, "Struct_14132f940_a1 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_14132f940_cast_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132f940_cast_req {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132f940_cast_req) == 0x88, "Struct_14132f940_cast_req layout");
 }
@@ -198,20 +198,20 @@ extern "C" void sub_14132f940(Struct_14132f940_a1* owner /* src: GUESS (low) */,
     Opaque_14132f940_req* req = (Opaque_14132f940_req*)BSPlatform_BSAsyncRequestMap_Find(key);
     if (req) {
         Struct_14132f940_cast_req* cast_req = (Struct_14132f940_cast_req*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_14218f5b0, 0);
-        if (cast_req && cast_req->unk80 != 0) {
+        if (cast_req && cast_req->callback != 0) {
             ContentArray arr;
             if (res == 0 && vec) {
                 RawItem* it = vec->begin;
                 if (it != vec->begin + (vec->end - vec->begin)) {
                     do {
-                        char* mgr = owner->unk00->unk08;
+                        char* mgr = owner->manager->unk08;
                         bool ok = true;
                         if (!mgr[0xb]) {
-                            Struct_14132f940_p* p = (Struct_14132f940_p*)((Struct_14132f940_it*)it)->unk890;
+                            Struct_14132f940_p* p = (Struct_14132f940_p*)((Struct_14132f940_it*)it)->platforms;
                             uint64_t len = p->length;
                             char* str = *(char**)((char*)p - 8);
                             if (str == *(char**)p) {
-                                str = (char*)((Struct_14132f940_p_2*)p)->unk18;
+                                str = (char*)((Struct_14132f940_p_2*)p)->inlineText;
                             }
                             __m128i pair;
                             pair.m128i_u64[0] = (uint64_t)str;
@@ -226,7 +226,7 @@ extern "C" void sub_14132f940(Struct_14132f940_a1* owner /* src: GUESS (low) */,
                                 AllocFunc af(&arr.data);
                                 idx = BSTArrayBase_AddUninitialized(&arr.size, &af, arr.cap, 0x198u);
                             }
-                            BSPlatform_BSUserContentCollection_ctor((char*)((Struct_14132f940_data_el*)arr.data)[(unsigned long long)idx].unk00, tmp.data);
+                            BSPlatform_BSUserContentCollection_ctor((char*)((Struct_14132f940_data_el*)arr.data)[(unsigned long long)idx].collection, tmp.data);
                         }
                         ++it;
                     } while (it != vec->begin + (vec->end - vec->begin));
@@ -235,7 +235,7 @@ extern "C" void sub_14132f940(Struct_14132f940_a1* owner /* src: GUESS (low) */,
 
             unsigned long long cb_key = key;
             unsigned int cb_res = res;
-            void* fn_impl = cast_req->unk80;
+            void* fn_impl = cast_req->callback;
             if (!fn_impl) {
                 std_Xbad_function_call();
             }

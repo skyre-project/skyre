@@ -18,7 +18,7 @@ namespace {
 // Struct_14025fae0_nn: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_14025fae0_nn {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -430,7 +430,7 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
                 void** nn = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
                     nn[0] = node;
-                    ((Struct_14025fae0_nn*)nn)->unk08 = 0;
+                    ((Struct_14025fae0_nn*)nn)->next = 0;
                     cur->next = nn;
                 } else {
                     cur->next = 0;
@@ -445,10 +445,10 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
                 void** nn = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
                     nn[0] = node;
-                    ((Struct_14025fae0_nn*)nn)->unk08 = 0;
+                    ((Struct_14025fae0_nn*)nn)->next = 0;
                 }
                 prev->next = nn;
-                ((Struct_14025fae0_nn*)nn)->unk08 = cur;
+                ((Struct_14025fae0_nn*)nn)->next = cur;
                 goto L39;
             }
             if (head->existing) {
@@ -457,8 +457,8 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
                 void** nn = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
                     nn[0] = head->existing;
-                    ((Struct_14025fae0_nn*)nn)->unk08 = 0;
-                    ((Struct_14025fae0_nn*)nn)->unk08 = head->next;
+                    ((Struct_14025fae0_nn*)nn)->next = 0;
+                    ((Struct_14025fae0_nn*)nn)->next = head->next;
                     head->next = nn;
                     head->existing = node;
                     goto L39;

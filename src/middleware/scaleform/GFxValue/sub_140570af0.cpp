@@ -28,8 +28,8 @@ struct Struct_SetMember_a0 {
 namespace {
 // Struct_140570af0_arr_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140570af0_arr_el {
-    char* unk00;                        // 00
-    void* unk08;                        // 08
+    char* image;                        // 00  src: GUESS (low)
+    void* refBlock;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -37,9 +37,9 @@ namespace {
 // Struct_140570af0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140570af0_a1 {
     unsigned char _pad_0[0xE0];
-    char* unkE0;  // E0
+    char* images;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x78];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char imageLoader[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140570af0_a1) == 0x168, "Struct_140570af0_a1 layout");
 }
@@ -143,7 +143,7 @@ struct FuncBuf {
 extern "C" void sub_140570af0(Struct_140570af0_a1* menu /* src: GUESS (medium) */, char* movie /* src: GUESS (medium) */) {
     GFxVal texName;
     if (texName.GetMember(movie, "imageTextureName")) {
-        char* found = ImageLoader_FindSlotByName((char*)&menu->unk160, texName.GetString());
+        char* found = ImageLoader_FindSlotByName((char*)&menu->imageLoader, texName.GetString());
         if (found) {
             sub_140576420(found);
             GFxVal state(kDouble_2);
@@ -156,13 +156,13 @@ extern "C" void sub_140570af0(Struct_140570af0_a1* menu /* src: GUESS (medium) *
     GFxVal imageIndex;
     if (contentId.GetMember(movie, "contentId") && imageIndex.GetMember(movie, "imageIndex")) {
         unsigned int idx = imageIndex.NValue;
-        char* arr = menu->unkE0;
-        RefBlock* rep = *(RefBlock**)&ARRAY_ELEMENT(Struct_140570af0_arr_el, arr, idx)->unk08;
+        char* arr = menu->images;
+        RefBlock* rep = *(RefBlock**)&ARRAY_ELEMENT(Struct_140570af0_arr_el, arr, idx)->refBlock;
         if (rep) {
             _InterlockedIncrement(&rep->uses);
-            rep = *(RefBlock**)&ARRAY_ELEMENT(Struct_140570af0_arr_el, arr, idx)->unk08;
+            rep = *(RefBlock**)&ARRAY_ELEMENT(Struct_140570af0_arr_el, arr, idx)->refBlock;
         }
-        Struct_140570af0_ptr* ptr = (Struct_140570af0_ptr*)ARRAY_ELEMENT(Struct_140570af0_arr_el, arr, idx)->unk00;
+        Struct_140570af0_ptr* ptr = (Struct_140570af0_ptr*)ARRAY_ELEMENT(Struct_140570af0_arr_el, arr, idx)->image;
         SharedPtr sp;
         sp.ptr = ptr;
         sp.rep = rep;
@@ -178,7 +178,7 @@ extern "C" void sub_140570af0(Struct_140570af0_a1* menu /* src: GUESS (medium) *
             const char* sTex = texName.GetString();
             const char* sCid = contentId.GetString();
             SharedPtr res;
-            sub_140576f50((char*)&menu->unk160, &res, sCid, sTex, dataSize, &fn, (char*)menu);
+            sub_140576f50((char*)&menu->imageLoader, &res, sCid, sTex, dataSize, &fn, (char*)menu);
 
             Raw128 copy;
             copy.v = _mm_setzero_si128();

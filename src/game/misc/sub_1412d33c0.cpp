@@ -12,9 +12,9 @@ namespace {
 // Struct_1412d33c0_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412d33c0_clone {
     void* unk00;                        // 00
-    __int64 unk08;                      // 08
+    __int64 storedCallback;                      // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
-    unsigned char unk78[0xC60];         // 78
+    unsigned char params[0xC60];         // 78  src: GUESS (medium)
     unsigned char unkCD8;               // CD8
     unsigned char _pad_CD9[0x7];
 };
@@ -25,7 +25,7 @@ namespace {
 // Struct_1412d33c0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412d33c0_out {
     long long clone;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long deleter;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d33c0_out) == 0x10, "Struct_1412d33c0_out layout");
 }
@@ -51,7 +51,7 @@ struct TempHolder {
 extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Struct_1412d33c0_out* out /* src: GUESS (medium) */) {
     Struct_1412d33c0_clone* clone = (Struct_1412d33c0_clone*)g_bnet_ModDetails_dtor_pItem(0xCE0);  // src: GUESS (medium) (new 0xCE0-byte object)
     clone->unk00 = vtbl_141ae1758;
-    __int64* dst = &clone->unk08;  // src: GUESS (medium) (embedded callback slot)
+    __int64* dst = &clone->storedCallback;  // src: GUESS (medium) (embedded callback slot)
     dst[0] = 0;
     dst[1] = 0;
     Struct_1412d33c0_out* srcSlot = (Struct_1412d33c0_out*)&self->storedCallback;  // src: GUESS (medium) (source callback slot)
@@ -68,8 +68,8 @@ extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Stru
             tmp.del = nullptr;
             tmp.ptr = 0;
             typedef void (*CleanFn)(__int64);
-            CleanFn fn = (CleanFn)srcSlot->unk08;  // src: GUESS (low) (source deleter)
-            srcSlot->unk08 = 0;
+            CleanFn fn = (CleanFn)srcSlot->deleter;  // src: GUESS (low) (source deleter)
+            srcSlot->deleter = 0;
             s64* owned = (s64*)srcSlot->clone;  // src: GUESS (low) (source payload)
             srcSlot->clone = 0;
             if (fn) {
@@ -80,10 +80,10 @@ extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Stru
             bnet_std_Functional_assign_d1d10(dst, srcSlot);
         }
     }
-    bnet_CallbackParams_CallbackParams_MoveText(&clone->unk78, &self->params);
+    bnet_CallbackParams_CallbackParams_MoveText(&clone->params, &self->params);
     clone->unkCD8 = self->unkCD8;
     clone->unk00 = vtbl_141ae1778;
     out->clone = (__int64)clone;
-    out->unk08 = (__int64)&bnet_DeleteObject_d0580;
+    out->deleter = (__int64)&bnet_DeleteObject_d0580;
     return (__int64*)out;  // src: GUESS (low)
 }

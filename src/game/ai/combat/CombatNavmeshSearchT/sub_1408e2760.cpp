@@ -6,14 +6,14 @@ namespace {
 // Struct_1408e2760_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408e2760_tris_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1408e2760_unk28_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408e2760_unk28_el_b {
-    unsigned char unk00[0x10];  // 00
+    unsigned char vertexIndices[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_1408e2760_tris_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408e2760_tris_el {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -49,9 +49,9 @@ struct Struct_1408e2760_m {
     unsigned char _pad_18[0x10];
     char* tris;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
-    char* unk40;  // 40
+    char* portals;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int portalCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1408e2760_m) == 0x58, "Struct_1408e2760_m layout");
@@ -88,7 +88,7 @@ struct Struct_1408e2760_nextMesh {
     unsigned char _pad_0[0x10];
     void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    Struct_1408e2760_unk28_el* unk28;  // 28
+    Struct_1408e2760_unk28_el* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e2760_nextMesh) == 0x30, "Struct_1408e2760_nextMesh layout");
 }
@@ -217,11 +217,11 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
             Struct_1408e2760_m* m = (Struct_1408e2760_m*)curTri.mesh;
             unsigned short t = curTri.tri;
             char* tris = m->tris;
-            unsigned int flags = ((Struct_1408e2760_tris_el*)tris)[t].unk0C;
+            unsigned int flags = ((Struct_1408e2760_tris_el*)tris)[t].flags;
             if ((flags >> edge) & 1U) {
-                unsigned int idx = ((unsigned short*)((Struct_1408e2760_tris_h*)tris)->unk06)[((int)edge + 8LL * t)];
-                if (idx < m->unk50) {
-                    portal = (Opaque_1408e2760_portal*)&((Struct_1408e2760_unk40_el*)m->unk40)[idx];
+                unsigned int idx = ((unsigned short*)((Struct_1408e2760_tris_h*)tris)->edgeLinks)[((int)edge + 8LL * t)];
+                if (idx < m->portalCount) {
+                    portal = (Opaque_1408e2760_portal*)&((Struct_1408e2760_unk40_el*)m->portals)[idx];
                 }
             }
         }
@@ -275,7 +275,7 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
             curPos.z = pz;
 
             float* verts = (float*)nextMesh->verts;
-            unsigned short* triPtr = (unsigned short*)(nextMesh->unk28)[nextTriIdx].unk00;
+            unsigned short* triPtr = (unsigned short*)(nextMesh->triangles)[nextTriIdx].unk00;
             unsigned short firstVertex = triPtr[0];
             unsigned short secondVertex = triPtr[1];
             unsigned short thirdVertex = triPtr[2];
@@ -309,7 +309,7 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
 
         if (endNudge) {
             float* verts = (float*)nextMesh->verts;
-            unsigned short* triPtr = (unsigned short*)(nextMesh->unk28)[nextTriIdx].unk00;
+            unsigned short* triPtr = (unsigned short*)(nextMesh->triangles)[nextTriIdx].unk00;
             unsigned short firstVertex = triPtr[0];
             unsigned short secondVertex = triPtr[1];
             unsigned short thirdVertex = triPtr[2];

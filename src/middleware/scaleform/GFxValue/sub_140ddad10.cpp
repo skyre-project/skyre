@@ -11,7 +11,7 @@ namespace {
 // Struct_140ddad10_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddad10_v22 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddad10_v22) == 0x14, "Struct_140ddad10_v22 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140ddad10_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddad10_v6 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddad10_v6) == 0x14, "Struct_140ddad10_v6 layout");
 }
@@ -77,7 +77,7 @@ extern "C" GASFunctionRef* sub_140ddad10(GASFunctionRef* constructor, GASGlobalC
         unsigned long long prototype = GASGlobalContext_GetPrototype((char*)globalContext, 1);
         buttonProto = (Struct_140ddad10_v6*)GASButtonProto_ctor(buttonProtoMem, &ctx, prototype, constructor);
         if (buttonProto) {
-            buttonProto->unk10 = (buttonProto->unk10 + 1) & 0x8fffffffu;
+            buttonProto->refCount = (buttonProto->refCount + 1) & 0x8fffffffu;
         }
     }
     Struct_140ddad10_v22* heldPrototype = (Struct_140ddad10_v22*)buttonProto;
@@ -92,9 +92,9 @@ extern "C" GASFunctionRef* sub_140ddad10(GASFunctionRef* constructor, GASGlobalC
     unsigned long long hash = 0xB8908FFCB768F005ULL + t + 9;
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((long long*)globalContext + 0xA0), (long long*)globalContext + 0xA0, prototypeMemory, hash);
     if (heldPrototype) {
-        unsigned int c = heldPrototype->unk10;
+        unsigned int c = heldPrototype->refCount;
         if (c & 0x3ffffff) {
-            heldPrototype->unk10 = c - 1;
+            heldPrototype->refCount = c - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)heldPrototype);
         }
     }
@@ -106,9 +106,9 @@ extern "C" GASFunctionRef* sub_140ddad10(GASFunctionRef* constructor, GASGlobalC
         &global->objectInterfaceVtable, &ctx, (long long*)globalContext + 0xB, r9, &propertyFlags);
     GASValue_dtor((char*)prototypeMemory);
     if (buttonProto) {
-        unsigned int c = buttonProto->unk10;
+        unsigned int c = buttonProto->refCount;
         if (c & 0x3ffffff) {
-            buttonProto->unk10 = c - 1;
+            buttonProto->refCount = c - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)buttonProto);
         }
     }

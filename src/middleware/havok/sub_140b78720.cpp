@@ -8,7 +8,7 @@ struct Struct_140b78720_p {
     unsigned int unk04;                 // 04
     unsigned long long unk08;           // 08
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scheme[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b78720_p) == 0x28, "Struct_140b78720_p layout");
 }
@@ -20,7 +20,7 @@ extern "C" void* sub_140b78720(Struct_140b78720_p* self, int flag) {
         p->unk04 = 0x20;
         p->unk00 = 0;
         p->unk08 = 0;
-        hkpGenericConstraintDataScheme_addCommandSizes(&p->unk20, p);
+        hkpGenericConstraintDataScheme_addCommandSizes(&p->scheme, p);
         p->unk00 = p->unk04;
     }
     return p;

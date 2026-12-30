@@ -11,12 +11,12 @@ struct Struct_140e57110_a1 {
     unsigned char _pad_0[0x9];
     unsigned char FirstArgNum;  // 09
     unsigned char _pad_A[0x1D6];
-    long long unk1E0;  // 1E0
+    long long heap;  // 1E0  src: GUESS (medium)
     unsigned char _pad_1E8[0x28];
-    unsigned long long unk210;  // 210
+    unsigned long long freeBytes;  // 210  src: GUESS (low)
     unsigned char _pad_218[0x1D0];
-    unsigned long long unk3E8;          // 3E8
-    unsigned long long unk3F0;          // 3F0
+    unsigned long long allocCursor;          // 3E8  src: GUESS (medium)
+    unsigned long long bytesLeft;          // 3F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e57110_a1) == 0x3F8, "Struct_140e57110_a1 layout");
 }
@@ -29,23 +29,23 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" int sub_140e57110(Struct_140e57110_a1* self, long long* number /* src: GUESS (medium) */) {
     char result = GMsgFormat_NextFormatter((char*)self);
     if (result) {
-        long long* unk1E0 = &self->unk1E0;
+        long long* unk1E0 = &self->heap;
         do {
             void* formatterMemory;
-            if (self->unk210 < 0x60) {
+            if (self->freeBytes < 0x60) {
                 void* heap = (void*)*unk1E0;
                 if (!heap)
                     heap = GMemory_pGlobalHeap;
                 formatterMemory = (*(void* (**)(void*, unsigned int, unsigned int, void*))(*(char**)heap + 0x48))(heap, 0x60, 8, 0);
             } else {
-                unsigned long long p = self->unk3E8;
+                unsigned long long p = self->allocCursor;
                 unsigned long long al = (p + 0x5F) & 0xFFFFFFFFFFFFFFF8ULL;
-                self->unk3E8 = al + 8;
+                self->allocCursor = al + 8;
                 unsigned long long usedBytes = al - (unsigned long long)unk1E0;
                 if (usedBytes >= 0x200)
-                    self->unk3F0 = 0;
+                    self->bytesLeft = 0;
                 else
-                    self->unk3F0 = 0x200 - usedBytes;
+                    self->bytesLeft = 0x200 - usedBytes;
                 formatterMemory = (void*)p;
             }
             void* fk09Object;

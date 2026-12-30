@@ -7,8 +7,8 @@ namespace {
 // Struct_1410267e0_statstg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410267e0_statstg {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int sizeLow;                 // 10  src: GUESS (medium)
+    unsigned int sizeHigh;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410267e0_statstg) == 0x18, "Struct_1410267e0_statstg layout");
 }
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_1410267e0_statstg) == 0x18, "Struct_1410267e0_statst
 namespace {
 // Struct_1410267e0_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410267e0_buf {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* buffer;                        // 00  src: GUESS (medium)
+    unsigned int bufferSize;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410267e0_buf) == 0x10, "Struct_1410267e0_buf layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_1410267e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410267e0_obj {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410267e0_obj) == 0x30, "Struct_1410267e0_obj layout");
 }
@@ -55,7 +55,7 @@ extern "C" int sub_1410267e0(Struct_1410267e0_obj* obj /* src: GUESS (low) */, u
     char statstg[0x48];  // src: GUESS (medium) STATSTG from Stat
     RelGuard streamGuard;  // src: GUESS (medium)
 
-    if (obj->unk28 == nullptr)
+    if (obj->pixels == nullptr)
         return 0x80004003;  // E_POINTER
     MemoryManager_FreeAligned16(buf);
     result = 0;
@@ -69,23 +69,23 @@ extern "C" int sub_1410267e0(Struct_1410267e0_obj* obj /* src: GUESS (low) */, u
     hr = (*(int (**)(void*, void*, unsigned int))(*(char**)streamGuard.p + 0x60))(streamGuard.p, statstg, 1);
     if (hr < 0)
         goto LABEL_13;
-    if (((Struct_1410267e0_statstg*)statstg)->unk14 != 0) {
+    if (((Struct_1410267e0_statstg*)statstg)->sizeHigh != 0) {
         hr = 0x800700DF;  // HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE): size mismatch
     LABEL_13:
         result = hr;
         goto LABEL_14;
     }
-    hr = MemoryManager_AllocAligned16(buf, ((Struct_1410267e0_statstg*)statstg)->unk10);
+    hr = MemoryManager_AllocAligned16(buf, ((Struct_1410267e0_statstg*)statstg)->sizeLow);
     if (hr < 0)
         goto LABEL_13;
     hr = (*(int (**)(void*, long long, unsigned int, void*))(*(char**)streamGuard.p + 0x28))(streamGuard.p, 0LL, 0u, nullptr);
     if (hr < 0)
         goto LABEL_13;
     hr = (*(int (**)(void*, void*, unsigned int, unsigned int*))(*(char**)streamGuard.p + 0x18))(
-        streamGuard.p, buf->unk00, buf->unk08, &cbRead);
+        streamGuard.p, buf->buffer, buf->bufferSize, &cbRead);
     if (hr < 0)
         goto LABEL_13;
-    if ((unsigned long long)cbRead != *(unsigned long long*)&buf->unk08) {
+    if ((unsigned long long)cbRead != *(unsigned long long*)&buf->bufferSize) {
         hr = 0x80004005;  // E_FAIL: short read
         goto LABEL_13;
     }

@@ -10,9 +10,9 @@ namespace {
 // Struct_140b03820_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b03820_base {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int originalIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
-    unsigned char unk89;  // 89
+    unsigned char isEcho;  // 89  src: GUESS (low)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140b03820_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b03820_a3 {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int nodeIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
     unsigned char unk89;  // 89
     unsigned char _pad_8A[0x2];
@@ -32,7 +32,7 @@ namespace {
 // Struct_140b03820_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b03820_elem {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char cloneState;  // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03820_elem) == 0x43, "Struct_140b03820_elem layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140b03820_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b03820_v3 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03820_v3) == 0x60, "Struct_140b03820_v3 layout");
 }
@@ -90,8 +90,8 @@ namespace {
 // Struct_140b03820_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b03820_v6 {
     unsigned char _pad_0[0x98];
-    char* unk98;                        // 98
-    char* unkA0;                        // A0
+    char* activeNodes;                        // 98  src: GUESS (medium)
+    char* nodeIndexMap;                        // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03820_v6) == 0xA8, "Struct_140b03820_v6 layout");
 }
@@ -257,19 +257,19 @@ check_index: {
 int hkbManualSelectorGenerator::UpdateSync_03820(char** contextPtr /* src: GUESS (medium) */, char* context) {
     SKD_FN(140b03820);
     Struct_140b03820_v3* character = (Struct_140b03820_v3*)*contextPtr;
-    Struct_140b03820_v6* unk58 = (Struct_140b03820_v6*)character->unk58;
+    Struct_140b03820_v6* unk58 = (Struct_140b03820_v6*)character->behaviorGraph;
     long long idx = (signed char)(char)this->currentGeneratorIndex;
     Struct_140b03820_elem* elem = (Struct_140b03820_elem*)((char**)this->generators.data)[idx];
     char* nodeRef = (char*)elem;
-    if (elem->unk42 == 2)
+    if (elem->cloneState == 2)
         nodeRef = hkbBehaviorGraph_getNodeClone_ce660((char*)unk58, (char*)elem);
-    int result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk58->unkA0, nodeRef, 0);
+    int result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk58->nodeIndexMap, nodeRef, 0);
     ((Struct_140b03820_a3*)context)->unk89 = 1;
-    char* unk98 = unk58->unk98;
+    char* unk98 = unk58->activeNodes;
     char* base = *(char**)unk98;
     long long off = (long long)result * 0x90;
-    if (((Struct_140b03820_base*)((char*)base + off))->unk89)
-        result = ((Struct_140b03820_base*)((char*)base + off))->unk68;
-    ((Struct_140b03820_a3*)context)->unk68 = result;
+    if (((Struct_140b03820_base*)((char*)base + off))->isEcho)
+        result = ((Struct_140b03820_base*)((char*)base + off))->originalIndex;
+    ((Struct_140b03820_a3*)context)->nodeIndex = result;
     return result;
 }

@@ -8,12 +8,12 @@
 namespace {
 // Struct_140f5cf10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5cf10_entry {
-    long long unk00;                    // 00
-    float unk08;                        // 08
+    long long interpolator;                    // 00  src: GUESS (medium)
+    float weight;                        // 08  src: GUESS (medium)
     float secondWeight;                        // 0C  src: GUESS (low)
-    signed char unk10;                  // 10
+    signed char priority;                  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x3];
-    float unk14;  // 14
+    float easeSpinner;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5cf10_entry) == 0x18, "Struct_140f5cf10_entry layout");
 }
@@ -83,7 +83,7 @@ void NiBlendInterpolator::ComputeNormalizedWeightsFor2() {
         entries = (char*)this->interpArray;
         do {
             entry = (Struct_140f5cf10_entry*)&((Struct_NiBlendInterpolator_interpArray_el*)entries)[(unsigned long long)index];
-            if (entry->unk00) {
+            if (entry->interpolator) {
                 if (firstActive) {
                     secondActive = entry;
                     break;
@@ -93,17 +93,17 @@ void NiBlendInterpolator::ComputeNormalizedWeightsFor2() {
             ++index;
         } while (index < count);
     }
-    firstScale = firstActive->unk14;
-    secondScale = secondActive->unk14;
-    firstProduct = firstScale * firstActive->unk08;
-    secondProduct = secondScale * secondActive->unk08;
+    firstScale = firstActive->easeSpinner;
+    secondScale = secondActive->easeSpinner;
+    firstProduct = firstScale * firstActive->weight;
+    secondProduct = secondScale * secondActive->weight;
     if (firstProduct == 0.0f && secondProduct == 0.0f) {
         *(int*)&firstActive->secondWeight = 0;
         *(int*)&secondActive->secondWeight = 0;
         return;
     }
-    firstPriority = firstActive->unk10;
-    secondPriority = secondActive->unk10;
+    firstPriority = firstActive->priority;
+    secondPriority = secondActive->priority;
     if (firstPriority <= secondPriority) {
         if (firstPriority >= secondPriority) {
             inverseTotal = 1.0f / (secondProduct + firstProduct);
@@ -117,7 +117,7 @@ void NiBlendInterpolator::ComputeNormalizedWeightsFor2() {
             firstComplementProduct = (1.0f - secondScale) * firstProduct;
             inverseSum2 = 1.0f / ((secondScale * secondProduct) + firstComplementProduct);
             firstActive->secondWeight = firstComplementProduct * inverseSum2;
-            secondWeight = (secondProduct * secondActive->unk14) * inverseSum2;
+            secondWeight = (secondProduct * secondActive->easeSpinner) * inverseSum2;
         }
     } else {
         if (firstScale == 1.0f) {

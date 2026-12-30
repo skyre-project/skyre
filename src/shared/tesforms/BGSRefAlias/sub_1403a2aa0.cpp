@@ -17,7 +17,7 @@ namespace {
 // Struct_1403a2aa0_entryArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a2aa0_entryArray {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a2aa0_entryArray) == 0x18, "Struct_1403a2aa0_entryArray layout");
 }
@@ -47,9 +47,9 @@ extern "C" void sub_1403a2aa0(Struct_1403a2aa0_self* self /* src: GUESS (medium)
             do {
                 --entriesLeft;
                 // Each 0x18-byte entry owns a sub-object at +8 that is released when its flag at +0x10 is set.
-                if (entryArray->unk10) {
+                if (entryArray->next) {
                     BSTScatterTableHeapAllocator_BSTScatterTableEntry_dtor_a2f90(entryArray, ((Struct_1403a2aa0_entryArray_2*)entryArray)->unk08);
-                    entryArray->unk10 = 0;
+                    entryArray->next = 0;
                 }
                 ++entryArray;
             } while (entriesLeft);

@@ -8,10 +8,10 @@ namespace {
 // Struct_140e152e0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e152e0_p {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int resourceCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* resources;                        // 10  src: GUESS (medium)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e152e0_p) == 0x20, "Struct_140e152e0_p layout");
 }
@@ -22,9 +22,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e152e0(Struct_140e152e0_p* binding /* src: GUESS (low) */) {
     Struct_140e152e0_p* p = binding;
-    if (p->unk10) {
-        uint64_t n = p->unk08;
-        void** e = (void**)p->unk10;
+    if (p->resources) {
+        uint64_t n = p->resourceCount;
+        void** e = (void**)p->resources;
         if (n) {
             do {
                 if (*e)
@@ -34,8 +34,8 @@ extern "C" void sub_140e152e0(Struct_140e152e0_p* binding /* src: GUESS (low) */
             } while (n);
         }
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        obj->vtbl->Free(obj, p->unk10);
-        p->unk10 = 0;
+        obj->vtbl->Free(obj, p->resources);
+        p->resources = 0;
     }
-    ((void (*)(void*))GLock_dtor)(&p->unk18);
+    ((void (*)(void*))GLock_dtor)(&p->lock);
 }

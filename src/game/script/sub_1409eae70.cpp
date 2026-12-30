@@ -8,13 +8,13 @@ namespace {
 // Struct_1409eae70_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eae70_val {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xC];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned char sourceFormSet[0xC];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int sourceCapacity;                 // 14  src: GUESS (medium)
+    unsigned int sourceFreeCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    unsigned char unk38[0xC];           // 38  src: SHAPE (embedded object: address only)
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
+    unsigned char otherFormSet[0xC];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int otherCapacity;                 // 44  src: GUESS (medium)
+    unsigned int otherFreeCount;                 // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1409eae70_val) == 0x50, "Struct_1409eae70_val layout");
@@ -117,19 +117,19 @@ extern "C" bool sub_1409eae70(Table* table /* src: GUESS (high) */, Visitor* vis
                 ok = false;
             } else {
                 Stream* s = visitor->stream;  // src: GUESS (medium)
-                uint32_t firstCount = val->unk14 - val->unk18;  // src: GUESS (medium)
+                uint32_t firstCount = val->sourceCapacity - val->sourceFreeCount;  // src: GUESS (medium)
                 if (!WriteU32(s, firstCount)) {
                     ok = false;
                 } else {
-                    uint32_t secondCount = val->unk44 - val->unk48;  // src: GUESS (medium)
+                    uint32_t secondCount = val->otherCapacity - val->otherFreeCount;  // src: GUESS (medium)
                     if (!WriteU32(s, secondCount)) {
                         ok = false;
                     } else {
                         SubVisitor sv;  // src: GUESS (medium)
                         sv.stream = s;
                         sv.ok = true;
-                        SkyrimVM_InventoryFilter_SaveFormIDs(&val->unk08, &sv);
-                        SkyrimVM_InventoryFilter_SaveFormIDs(&val->unk38, &sv);
+                        SkyrimVM_InventoryFilter_SaveFormIDs(&val->sourceFormSet, &sv);
+                        SkyrimVM_InventoryFilter_SaveFormIDs(&val->otherFormSet, &sv);
                         ok = sv.ok;
                     }
                 }

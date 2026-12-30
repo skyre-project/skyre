@@ -7,12 +7,12 @@ namespace {
 // Struct_14157a750_otherData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157a750_otherData_2 {
     unsigned char _pad_0[0x18];
-    short unk18;  // 18
+    short materialType;  // 18  src: GUESS (low)
     unsigned char _pad_1A[0xEB6];
-    unsigned char unkED0[0x10];         // ED0  src: SHAPE (embedded object: address only)
-    unsigned char unkEE0[0x10];         // EE0  src: SHAPE (embedded object: address only)
-    unsigned char unkEF0[0x10];         // EF0  src: SHAPE (embedded object: address only)
-    unsigned char unkF00[0x8];          // F00  src: SHAPE (embedded object: address only)
+    unsigned char matrixRowX[0x10];         // ED0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char matrixRowY[0x10];         // EE0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char matrixRowZ[0x10];         // EF0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char matrixRowW[0x8];          // F00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157a750_otherData_2) == 0xF08, "Struct_14157a750_otherData_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14157a750_matrixBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157a750_matrixBlock {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* mappedBuffer;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157a750_matrixBlock) == 0x10, "Struct_14157a750_matrixBlock layout");
 }
@@ -67,7 +67,7 @@ extern "C" __int64 sub_14157a750(Opaque_14157a750_ctx* ctx /* src: GUESS (low) *
     Struct_14157a750_otherSub* otherSub;  // src: GUESS (medium) sub-object of other
     Struct_14157a750_otherData_2* otherData;  // src: GUESS (medium) data block of otherSub
     NiTransform_ToCameraRelativeMatrix(buf, srcMatrix);
-    dstRow = (char*)matrixBlock->unk08 + 4 * (unsigned char)BSGraphics_pDefaultContext[0x50];
+    dstRow = (char*)matrixBlock->mappedBuffer + 4 * (unsigned char)BSGraphics_pDefaultContext[0x50];
     if ((unsigned int)(mode - 4) > 1)
         return D3DXMatrixMultiplyTranspose(dstRow, buf, g_BSGraphics_UpdatePerFrameConstants_vector_4);
     result = D3DXMatrixTranspose_a9c78(dstRow, g_BSWaterShader_SetupGeometry_vector);
@@ -76,23 +76,23 @@ extern "C" __int64 sub_14157a750(Opaque_14157a750_ctx* ctx /* src: GUESS (low) *
         otherData = (Struct_14157a750_otherData_2*)otherSub->otherData;
         if (!otherData)
             return result;
-        if (otherData->unk18 != 4)
+        if (otherData->materialType != 4)
             return result;
     } else {
         otherData = (Struct_14157a750_otherData_2*)otherSub->otherData;
         if (!otherData)
             return result;
-        if (otherData->unk18 != 3)
+        if (otherData->materialType != 3)
             return result;
     }
     {
         unsigned __int64 slot = (unsigned char)BSGraphics_pDefaultContext[0x52];  // src: GUESS (medium) row index from global table
-        char* base = (char*)matrixBlock->unk08;  // src: GUESS (medium) matrix base pointer
+        char* base = (char*)matrixBlock->mappedBuffer;  // src: GUESS (medium) matrix base pointer
         result = (__int64)base;
-        *(__m128*)(base + 4 * slot) = *(__m128*)otherData->unkED0;
-        *(__m128*)(base + 4 * slot + 0x10) = *(__m128*)otherData->unkEE0;
-        *(__m128*)(base + 4 * slot + 0x20) = *(__m128*)otherData->unkEF0;
-        *(__m128*)(base + 4 * slot + 0x30) = *(__m128*)otherData->unkF00;
+        *(__m128*)(base + 4 * slot) = *(__m128*)otherData->matrixRowX;
+        *(__m128*)(base + 4 * slot + 0x10) = *(__m128*)otherData->matrixRowY;
+        *(__m128*)(base + 4 * slot + 0x20) = *(__m128*)otherData->matrixRowZ;
+        *(__m128*)(base + 4 * slot + 0x30) = *(__m128*)otherData->matrixRowW;
     }
     return result;
 }

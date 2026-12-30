@@ -583,7 +583,7 @@ namespace {
 // Struct_14021de50_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021de50_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021de50_ref) == 0xC, "Struct_14021de50_ref layout");
 }
@@ -599,9 +599,9 @@ namespace {
 // Struct_14021de50_heldHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021de50_heldHolder {
     unsigned char _pad_0[0x20];
-    Struct_14021de50_unk20* unk20;      // 20
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    Struct_14021de50_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* baseForm;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021de50_heldHolder) == 0x48, "Struct_14021de50_heldHolder layout");
 }
@@ -1163,7 +1163,7 @@ char BipedAnim::ResolveHandleAndForwardEntry(unsigned flags /* src: GUESS (low) 
     char result = ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->actorRef, &holder);
     Struct_14021de50_heldHolder* heldHolder = holder;  // src: GUESS (medium) copy of holder, released at the end
     if (holder) {
-        TESForm* entry = (TESForm*)holder->unk40;  // src: GUESS (low) object stored at holder+0x40
+        TESForm* entry = (TESForm*)holder->baseForm;  // src: GUESS (low) object stored at holder+0x40
         if (entry) {
             // Only entries whose type byte at +0x1A is 0x2B are forwarded.
             if (entry->formType == 0x2B) {
@@ -1172,7 +1172,7 @@ char BipedAnim::ResolveHandleAndForwardEntry(unsigned flags /* src: GUESS (low) 
                 result = BipedAnim_HideHeadTri(this, (long long)ref, flags);
                 char* heldRef = (char*)ref;  // src: GUESS (medium) keeps ref for the release below
                 if (ref) {
-                    long oldCount = _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1);  // src: GUESS (high) refcount before decrement
+                    long oldCount = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);  // src: GUESS (high) refcount before decrement
                     if (oldCount == 1)
                         result = ((char (*)(void*))(*(const NiRefObject_vtbl**)heldRef)->DeleteThis)(heldRef);
                     heldHolder = holder;
@@ -1181,7 +1181,7 @@ char BipedAnim::ResolveHandleAndForwardEntry(unsigned flags /* src: GUESS (low) 
         }
     }
     // Drop the holder's reference; free its embedded object when the count reaches zero.
-    if (heldHolder && (_InterlockedDecrement((volatile long*)&heldHolder->unk28) & 0x3FF) == 0)
-        result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&heldHolder->unk20)->DeleteThis)(&heldHolder->unk20);
+    if (heldHolder && (_InterlockedDecrement((volatile long*)&heldHolder->refCount) & 0x3FF) == 0)
+        result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&heldHolder->handleRefObject)->DeleteThis)(&heldHolder->handleRefObject);
     return result;
 }

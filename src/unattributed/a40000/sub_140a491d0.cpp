@@ -14,7 +14,7 @@ namespace {
 // Struct_140a491d0_node3D: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a491d0_node3D {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a491d0_node3D) == 0xC, "Struct_140a491d0_node3D layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a491d0_oldFunctor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a491d0_oldFunctor {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a491d0_oldFunctor) == 0x10, "Struct_140a491d0_oldFunctor layout");
@@ -36,12 +36,12 @@ namespace {
 // Struct_140a491d0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a491d0_functor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int requestId;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int refHandle;                 // 10  src: GUESS (medium)
     int motionType;                          // 14  src: GUESS (low)
     void* task;                        // 18  src: GUESS (low)
-    bool unk20;                         // 20
+    bool isAllowActivate;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140a491d0_functor) == 0x28, "Struct_140a491d0_functor layout");
@@ -86,7 +86,7 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
     node3D = (Struct_140a491d0_node3D*)ref->Get3D2();
     holder[2] = node3D;
     if (node3D) {
-        _InterlockedIncrement((volatile long*)&node3D->unk08);
+        _InterlockedIncrement((volatile long*)&node3D->refCount);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         functor = (Struct_140a491d0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
@@ -94,25 +94,25 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
         if (functor) {
             // TESObjectREFR::GetHandle: fills the ref handle used by the functor
             srcId = ref->GetHandle(&srcBuf);
-            functor->unk08 = 0;
+            functor->refCount = 0;
             functor->requestId = requestId;
             functor->unk00 = SkyrimScript_SetMotionTypeFunctor_vftable;
-            functor->unk10 = *srcId;
+            functor->refHandle = *srcId;
             functor->motionType = motionType;
             functor->task = task;
             if (task)
                 _InterlockedIncrement((volatile long*)&task->_refCount);
-            functor->unk20 = flag;
+            functor->isAllowActivate = flag;
         } else {
             functor = 0;
         }
         holder[0] = functor;
         if (functor)
-            _InterlockedIncrement((volatile long*)&functor->unk08);
+            _InterlockedIncrement((volatile long*)&functor->refCount);
         // QueuePostRenderCall: hands the functor to the VM queue
         success = GameVM_pInstance->QueuePostRenderCall(holder);  // src: GUESS (low)
         oldFunctor = (Struct_140a491d0_oldFunctor*)holder[0];
-        if (oldFunctor && _InterlockedExchangeAdd((volatile long*)&oldFunctor->unk08, -1) == 1)
+        if (oldFunctor && _InterlockedExchangeAdd((volatile long*)&oldFunctor->refCount, -1) == 1)
             ((PolymorphicObject*)oldFunctor)->DeletingDtor(1);
         if (success) {
             reportError = false;
@@ -125,7 +125,7 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
         reportError = true;
         SkyrimScript_LogFormError(ref, str_HasNo3dAndSoCannotHaveItsMotionTypeChanged, task, requestId, 2);
     }
-    if (node3D && _InterlockedExchangeAdd((volatile long*)&node3D->unk08, -1) == 1)
+    if (node3D && _InterlockedExchangeAdd((volatile long*)&node3D->refCount, -1) == 1)
         ((NiRefObject*)node3D)->DeleteThis();
     if (reportError)
         goto label25;

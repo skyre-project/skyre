@@ -20,7 +20,7 @@ namespace {
 // Struct_1414ae2e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ae2e0_entry {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ae2e0_entry) == 0x18, "Struct_1414ae2e0_entry layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1414ae2e0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ae2e0_table {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ae2e0_table) == 0x8, "Struct_1414ae2e0_table layout");
 }
@@ -41,9 +41,9 @@ extern "C" void sub_1414ae2e0(clib::BSTScatterTableBody* table /* src: GUESS (me
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk10) {
+                if (entry->next) {
                     EmptyFunction_aeab0(entry, ((Struct_1414ae2e0_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                     BSFixedString_Release(entry);
                 }
                 ++entry;
@@ -52,11 +52,11 @@ extern "C" void sub_1414ae2e0(clib::BSTScatterTableBody* table /* src: GUESS (me
         }
         // sub_140cdfc60 = ScrapHeap::Deallocate
         ScrapHeap_Deallocate((void*)table->allocPad, entry);
-        *(long long*)((Struct_1414ae2e0_table*)table)->unk04 = 0;
+        *(long long*)((Struct_1414ae2e0_table*)table)->capacity = 0;
         table->entries = 0;
         table->good = 0;
     } else {
-        *(long long*)((Struct_1414ae2e0_table*)table)->unk04 = 0;
+        *(long long*)((Struct_1414ae2e0_table*)table)->capacity = 0;
         table->good = 0;
     }
 }

@@ -12,9 +12,9 @@ namespace {
 // Struct_14053cea0_storage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053cea0_storage {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
+    unsigned char nextEntry[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053cea0_storage) == 0x20, "Struct_14053cea0_storage layout");
 }
@@ -23,9 +23,9 @@ namespace {
 // Struct_14053cea0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053cea0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     long long storage;  // 20  src: GUESS (low)
 };
@@ -38,25 +38,25 @@ extern "C" void sub_14053cea0(Struct_14053cea0_self* self) noexcept {
     Struct_14053cea0_storage* storage = (Struct_14053cea0_storage*)self->storage;  // src: GUESS (medium) element array base, walked in place
     s64 zero_value = 0;  // src: GUESS (high) null value written back to cleared slots
     if (storage != 0) {
-        int remaining = self->unk04;  // src: GUESS (high) element count
+        int remaining = self->capacity;  // src: GUESS (high) element count
         if (remaining != 0) {
             do {
                 remaining = remaining - 1;
-                if (storage->unk10 != 0) {
-                    EmptyFunction_3d500(storage, &storage->unk08);
-                    storage->unk10 = zero_value;
+                if (storage->next != 0) {
+                    EmptyFunction_3d500(storage, &storage->mappedItem);
+                    storage->next = zero_value;
                 }
-                storage = (Struct_14053cea0_storage*)(&storage->unk18);
+                storage = (Struct_14053cea0_storage*)(&storage->nextEntry);
             } while (remaining != 0);
             storage = (Struct_14053cea0_storage*)self->storage;
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(storage, 0);
-        *(long long*)&self->unk04 = zero_value;
+        *(long long*)&self->capacity = zero_value;
         self->storage = zero_value;
-        self->unk0C = zero_value;
+        self->good = zero_value;
         return;
     }
-    *(long long*)&self->unk04 = zero_value;
-    self->unk0C = zero_value;
+    *(long long*)&self->capacity = zero_value;
+    self->good = zero_value;
 }

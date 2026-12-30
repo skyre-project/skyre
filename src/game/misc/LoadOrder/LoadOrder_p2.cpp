@@ -51,9 +51,9 @@ struct Struct_1415f6f10_unkA0 {
     unsigned char _pad_0[0xD5];
     unsigned char unkD5;  // D5
     unsigned char _pad_D6[0x2];
-    unsigned char unkD8;  // D8
+    unsigned char isLiked;  // D8  src: GUESS (medium)
     unsigned char _pad_D9[0x8];
-    unsigned char unkE1;  // E1
+    unsigned char isEnabled;  // E1  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f6f10_unkA0) == 0xE2, "Struct_1415f6f10_unkA0 layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_1415f6f10_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f6f10_target {
     unsigned char _pad_0[0xA0];
-    char* unkA0;                        // A0
+    char* modData;                        // A0  src: GUESS (medium)
     unsigned char unkA8;                // A8
     unsigned char _pad_A9[0x7];
 };
@@ -115,7 +115,7 @@ namespace {
 struct Struct_1415f6d60_entry {
     Struct_1415f6d60_unk00* unk00;  // 00
     unsigned char _pad_8[0x98];
-    Struct_1415f6d60_modData* unkA0;  // A0
+    Struct_1415f6d60_modData* modData;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f6d60_entry) == 0xA8, "Struct_1415f6d60_entry layout");
 }
@@ -124,7 +124,7 @@ namespace {
 struct Struct_1415f6d60_modData {
     unsigned char _pad_0[0xE1];
     char enabled;                         // E1  src: GUESS (low)
-    char unkE2;                         // E2
+    char hasMissingDependency;                         // E2  src: GUESS (medium)
     unsigned char _pad_E3[0x5];
 };
 static_assert(sizeof(Struct_1415f6d60_modData) == 0xE8, "Struct_1415f6d60_modData layout");
@@ -193,8 +193,8 @@ void LoadOrder::ToggleModEnabled() {
     LoadOrderBox* container = this->loadOrderBox;  // src: GUESS (low)
     unsigned index = container->selectedIndex;  // src: GUESS (medium)
     Struct_1415f6d60_entry* entry = (Struct_1415f6d60_entry*)*(char***)((char*)container->entries.data + 8 * (size_t)index);  // src: GUESS (low)
-    Struct_1415f6d60_modData* modData = entry->unkA0;  // src: GUESS (low)
-    if (modData->unkE2) {
+    Struct_1415f6d60_modData* modData = entry->modData;  // src: GUESS (low)
+    if (modData->hasMissingDependency) {
         // blocked by dependency: show failure message
         u64* internedStr = StringInternMap_GetOrInsert(str_CreationsEnableFailDependency);  // src: GUESS (medium)
         __m128i menuName = _mm_load_si128((const __m128i*)kVec4_1320_630_2520_1530);  // src: GUESS (low)
@@ -209,7 +209,7 @@ void LoadOrder::ToggleModEnabled() {
         } else {
             ((void (*)(void*, unsigned char))setEnabledFn)(entry, newEnabled);
         }
-        Struct_1415f6d60_modData* refreshedData = entry->unkA0;  // src: GUESS (low)
+        Struct_1415f6d60_modData* refreshedData = entry->modData;  // src: GUESS (low)
         const char* stateKey = (refreshedData->enabled == 0) ? str_EnableMod : str_DisableMod;  // src: GUESS (medium)
         u64* internedState = StringInternMap_GetOrInsert(stateKey);  // src: GUESS (medium)
         UI_bottomBar_SetButtonText(this->unk58, 5u, internedState);
@@ -217,7 +217,7 @@ void LoadOrder::ToggleModEnabled() {
         (*(void (**)(void*))(*(char**)uiObj + 0xb0))(uiObj);
         Struct_1415eeeb0* notifyTarget = (Struct_1415eeeb0*)(this->unk60);  // src: GUESS (low)
         if (notifyTarget)
-            LoadOrder_RenameMod(notifyTarget, entry->unkA0);
+            LoadOrder_RenameMod(notifyTarget, entry->modData);
         ((void (*)(unsigned, void*))SendMarketplaceEvent_c1cc0)(3u, str_UIMenuOK);
     }
 }
@@ -265,12 +265,12 @@ long long LoadOrder::RefreshModStateTags() {
     if (target) {
         unsigned long long legalTags[3];
         // Legal-tag block is zeroed when the target is flagged or has no state.
-        if (target->unkA8 || target->unkA0 == 0) {
+        if (target->unkA8 || target->modData == 0) {
             legalTags[0] = 0;
             legalTags[1] = 0;
             legalTags[2] = 0;
         } else {
-            std_vector_T32_ctor((Vec32*)legalTags, (Vec32*)(target->unkA0 + 0x128), 0, 0);
+            std_vector_T32_ctor((Vec32*)legalTags, (Vec32*)(target->modData + 0x128), 0, 0);
         }
         char* nameText = (*(char* (**)(void*))(*(char**)target + 0x70))(target);  // src: GUESS (medium)
         TagStr tagStr;  // src: GUESS (medium)
@@ -282,15 +282,15 @@ long long LoadOrder::RefreshModStateTags() {
             ++len;
         while (nameText[len]);
         std_string_assign_0d1b0((long long*)&tagStr, nameText, len);
-        ((DescriptionBox*)((long long*)this)[0x13])->SetContent(&tagStr, (char**)legalTags, true, ((Struct_1415f6f10_unkA0*)target->unkA0)->unkD5 != 0);
+        ((DescriptionBox*)((long long*)this)[0x13])->SetContent(&tagStr, (char**)legalTags, true, ((Struct_1415f6f10_unkA0*)target->modData)->unkD5 != 0);
         if (*(unsigned*)(((char*)((long long*)this)[0xD]) + 0x58)) {
             const char* modStateStr = "DisableMod";  // src: GUESS (medium)
-            if (!((Struct_1415f6f10_unkA0*)target->unkA0)->unkE1)
+            if (!((Struct_1415f6f10_unkA0*)target->modData)->isEnabled)
                 modStateStr = "EnableMod";
             u64* hashEnable = StringInternMap_GetOrInsert(modStateStr);  // src: GUESS (medium)
             UI_bottomBar_SetButtonText((char*)((long long*)this)[0xB], 5, hashEnable);
             const char* likeStr = "Unlike";  // src: GUESS (medium)
-            if (!((Struct_1415f6f10_unkA0*)target->unkA0)->unkD8)
+            if (!((Struct_1415f6f10_unkA0*)target->modData)->isLiked)
                 likeStr = "Like";
             u64* hashLike = StringInternMap_GetOrInsert(likeStr);  // src: GUESS (medium)
             UI_bottomBar_SetButtonText((char*)((long long*)this)[0xB], 1, hashLike);

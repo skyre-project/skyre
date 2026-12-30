@@ -6,7 +6,7 @@ namespace {
 // Struct_140602620_subA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140602620_subA {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140602620_subA) == 0x18, "Struct_140602620_subA layout");
 }
@@ -22,7 +22,7 @@ struct Struct_140602620_self {
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x1];  // 20 only its address is used: extent unknown
+    unsigned char entries[0x1];  // 20 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140602620_self) == 0x24, "Struct_140602620_self layout");
 }
@@ -44,9 +44,9 @@ extern "C" char* sub_140602620(Struct_140602620_self* self /* src: GUESS (medium
         self->unk10 = NiPoint3_ZERO;
         self->unk14 = g_HighProcessData_ctor_float;
         self->unk18 = g_HighProcessData_ctor_float_2;
-        Struct_140602620_subA* subA = (Struct_140602620_subA*)&self->unk20;  // src: GUESS (medium) first sub-object, constructed at +0x20
+        Struct_140602620_subA* subA = (Struct_140602620_subA*)&self->entries;  // src: GUESS (medium) first sub-object, constructed at +0x20
         BSTArrayHeapAllocator_ctor(subA);
-        BSTArrayBase_ctor(&subA->unk10);
+        BSTArrayBase_ctor(&subA->arrayBase);
     } catch (...) {
         throw;
     }

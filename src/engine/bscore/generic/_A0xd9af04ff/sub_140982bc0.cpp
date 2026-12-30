@@ -21,9 +21,9 @@ namespace {
 // Struct_140982bc0_linkA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140982bc0_linkA {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long links;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int linkCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140982bc0_linkA) == 0x28, "Struct_140982bc0_linkA layout");
@@ -34,7 +34,7 @@ namespace {
 struct Struct_140982bc0_node {
     unsigned char _pad_0[0x40];
     int nodeKind;                          // 40  src: GUESS (low)
-    int unk44;                          // 44
+    int actorValue;                          // 44  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     void* transform;  // 50  src: GUESS (low)
 };
@@ -65,7 +65,7 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
     int nodeKind = node->nodeKind;  // src: GUESS (medium) (0 or 2 are accepted)
     if ((nodeKind && nodeKind != 2) ||
         ((long long)node == self->currentNode && !self->selectByDistanceOnly) ||
-        node->unk44 != self->unk8C) {
+        node->actorValue != self->unk8C) {
         return 1;
     }
 
@@ -122,19 +122,19 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
         connected = false;
         if (linkA && linkB) {
             unsigned int childIndex = 0;  // src: GUESS (low)
-            unsigned int countA = linkA->unk20;  // src: GUESS (low)
+            unsigned int countA = linkA->linkCount;  // src: GUESS (low)
             if (countA) {
                 do {
-                    if ((long long)linkB == ((long long*)linkA->unk10)[childIndex])
+                    if ((long long)linkB == ((long long*)linkA->links)[childIndex])
                         connected = true;
                     ++childIndex;
                 } while (!connected && childIndex < countA);
             }
             if (!connected) {
-                unsigned int countB = linkB->unk20;  // src: GUESS (low)
+                unsigned int countB = linkB->linkCount;  // src: GUESS (low)
                 if (countB) {
                     do {
-                        if ((long long)linkA == ((long long*)linkB->unk10)[otherIndex])
+                        if ((long long)linkA == ((long long*)linkB->links)[otherIndex])
                             connected = true;
                         ++otherIndex;
                     } while (!connected && otherIndex < countB);

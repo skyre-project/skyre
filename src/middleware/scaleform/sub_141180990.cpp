@@ -15,19 +15,19 @@ struct Struct_141180990_ull {
 namespace {
 // Struct_141180990_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141180990_dst {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* string;                        // 00  src: GUESS (medium)
+    char isOwner;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141180990_dst) == 0x10, "Struct_141180990_dst layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char* sub_141180990(Struct_141180990_dst* dst /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
-    char* oldPtr = (char*)dst->unk00;  // src: GUESS (medium)
+    char* oldPtr = (char*)dst->string;  // src: GUESS (medium)
     if (oldPtr != src) {
         // dst[8] is an ownership flag: set when dst holds a counted reference
-        if (oldPtr && dst->unk08) {
-            dst->unk08 = 0;
+        if (oldPtr && dst->isOwner) {
+            dst->isOwner = 0;
             // low 2 bits of the stored pointer are tag bits; mask them to reach the refcount
             if (_InterlockedExchangeAdd(&((GString__DataDesc*)(*(unsigned __int64*)oldPtr & ~3ull))->RefCount, -1) == 1) {
                 // last reference dropped: release through the manager's vtable slot 0x60
@@ -37,8 +37,8 @@ extern "C" char* sub_141180990(Struct_141180990_dst* dst /* src: GUESS (medium) 
             GMemoryHeap* mgr2 = GMemory_pGlobalHeap;  // src: GUESS (low)
             mgr2->vtbl->Free(mgr2, oldPtr);
         }
-        dst->unk00 = src;
+        dst->string = src;
     }
-    dst->unk08 = src != 0;
+    dst->isOwner = src != 0;
     return (char*)dst;  // src: GUESS (low)
 }

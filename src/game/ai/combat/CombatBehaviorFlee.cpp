@@ -15,9 +15,9 @@ namespace {
 // Struct_1408a08c0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a08c0_ptr {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a08c0_ptr) == 0x60, "Struct_1408a08c0_ptr layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1408a08c0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a08c0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a08c0_obj) == 0x10, "Struct_1408a08c0_obj layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1408a08c0_node1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a08c0_node1 {
     unsigned char _pad_0[0xBA];
-    unsigned short unkBA;  // BA
+    unsigned short flags;  // BA  src: GUESS (medium)
     unsigned char _pad_BC[0x4];
 };
 static_assert(sizeof(Struct_1408a08c0_node1) == 0xC0, "Struct_1408a08c0_node1 layout");
@@ -42,7 +42,7 @@ namespace {
 // Struct_1408a08c0_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a08c0_node2 {
     unsigned char _pad_0[0xD0];
-    unsigned int unkD0;  // D0
+    unsigned int flags;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_1408a08c0_node2) == 0xD8, "Struct_1408a08c0_node2 layout");
@@ -214,9 +214,9 @@ void CombatBehaviorFlee::Enter() {
         CombatBehaviorThread_Ascend(tls_tls6a0);
     } else {
         float totalDist = baseRadius + _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
-        float x = ((Struct_1408a08c0_ptr*)ref2.ptr)->unk54;
-        float y = ((Struct_1408a08c0_ptr*)ref2.ptr)->unk58;
-        float z = ((Struct_1408a08c0_ptr*)ref2.ptr)->unk5C;
+        float x = ((Struct_1408a08c0_ptr*)ref2.ptr)->posX;
+        float y = ((Struct_1408a08c0_ptr*)ref2.ptr)->posY;
+        float z = ((Struct_1408a08c0_ptr*)ref2.ptr)->posZ;
 
         union {
             __m128i vec;
@@ -239,7 +239,7 @@ void CombatBehaviorFlee::Enter() {
         NiRefObject* oldObj = (NiRefObject*)this->path;  // src: GUESS (confidence: low) (read off the code: oldObj -> NiRefObject)
         if (oldObj != (NiRefObject*)obj) {
             if (obj) {
-                _InterlockedIncrement((volatile long*)((Struct_1408a08c0_obj*)obj)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_1408a08c0_obj*)obj)->refCount);
             }
             this->path = obj;
             if (oldObj) {
@@ -252,15 +252,15 @@ void CombatBehaviorFlee::Enter() {
         CombatBehaviorContextFlee_AddFleeAvoidNodes((char*)this->path, this->avoidNodeCost);
 
         Struct_1408a08c0_node1* node1 = (Struct_1408a08c0_node1*)(*(char* (**)(long long*))(*(uintptr_t*)this->path + 0x28))((long long*)this->path);
-        node1->unkBA |= 1;
+        node1->flags |= 1;
 
         long long* curObj = (long long*)this->path;
         bool flag = Actor_DoesSwim(ref1.ptr) != 0;
         Struct_1408a08c0_node2* node2 = (Struct_1408a08c0_node2*)((CombatPath*)curObj)->GetRequest();
         if (flag) {
-            node2->unkD0 |= 0x20u;
+            node2->flags |= 0x20u;
         } else {
-            node2->unkD0 &= ~0x20u;
+            node2->flags &= ~0x20u;
         }
 
         CombatPath_Start((long long*)this->path);

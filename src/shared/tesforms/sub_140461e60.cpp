@@ -10,8 +10,8 @@ namespace {
 // Struct_140461e60_firstObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140461e60_firstObj {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefBase;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140461e60_firstObj) == 0x30, "Struct_140461e60_firstObj layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_140461e60_secondObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140461e60_secondObj {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefBase;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140461e60_secondObj) == 0x30, "Struct_140461e60_secondObj layout");
 }
@@ -60,15 +60,15 @@ extern "C" long long sub_140461e60(Struct_140461e60* self /* src: GUESS (medium)
         long long result = BGSProcessContext_SetNodeSucceeded(objRef);
 
         if (secondObj) {
-            long releaseCount = _InterlockedExchangeAdd((volatile long*)&secondObj->unk28, -1) - 1;  // src: GUESS (medium) refcount after release
+            long releaseCount = _InterlockedExchangeAdd((volatile long*)&secondObj->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
             result = releaseCount;
             if ((releaseCount & 0x3FF) == 0)
-                result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&secondObj->unk20)->DeleteThis)(&secondObj->unk20);
+                result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&secondObj->handleRefBase)->DeleteThis)(&secondObj->handleRefBase);
             firstObj = (Struct_140461e60_firstObj*)firstHandleObj;
         }
         if (firstObj) {
-            if (((_InterlockedExchangeAdd((volatile long*)&firstObj->unk28, -1) - 1) & 0x3FF) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&firstObj->unk20)->DeleteThis)(&firstObj->unk20);
+            if (((_InterlockedExchangeAdd((volatile long*)&firstObj->refCount, -1) - 1) & 0x3FF) == 0)
+                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&firstObj->handleRefBase)->DeleteThis)(&firstObj->handleRefBase);
         }
         return result;
     } catch (...) {

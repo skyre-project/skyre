@@ -9,7 +9,7 @@ namespace {
 // Struct_140cd35f0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd35f0_entry_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char sounds[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd35f0_entry_2) == 0x18, "Struct_140cd35f0_entry_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140cd35f0_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140cd35f0_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int sourceId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x34];
 };
 static_assert(sizeof(Struct_140cd35f0_entry) == 0x40, "Struct_140cd35f0_entry layout");
@@ -27,11 +27,11 @@ static_assert(sizeof(Struct_140cd35f0_entry) == 0x40, "Struct_140cd35f0_entry la
 namespace {
 // Struct_140cd35f0_allocBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd35f0_allocBase {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* storage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd35f0_allocBase) == 0x30, "Struct_140cd35f0_allocBase layout");
 }
@@ -109,21 +109,21 @@ unsigned char BSGameSound::AddToSoundTable() {
             break;
 
         u64 key = (keyHi << 32) | keyLo;  // src: GUESS (medium)
-        if (key == *(unsigned long long*)entry || (id && entry->unk08 == id))
+        if (key == *(unsigned long long*)entry || (id && entry->sourceId == id))
             found = 1;
         else
             ++entry;
     }
 
     if (found) {
-        Struct_140cd35f0_allocBase* allocBase = (Struct_140cd35f0_allocBase*)((Struct_140cd35f0_entry_2*)entry)->unk10;  // src: GUESS (medium)
+        Struct_140cd35f0_allocBase* allocBase = (Struct_140cd35f0_allocBase*)((Struct_140cd35f0_entry_2*)entry)->sounds;  // src: GUESS (medium)
         IAllocatorFunctor func;  // src: GUESS (low)
         func.vtbl = vtbl_1417ff7a0;
         func.allocator = allocBase;
-        unsigned int cap = allocBase->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium)
-        unsigned int idx = BSTArrayBase_AddUninitialized(&allocBase->unk28, &func, cap, 8);  // src: GUESS (medium)
+        unsigned int cap = allocBase->capacity & 0x7FFFFFFFu;  // src: GUESS (medium)
+        unsigned int idx = BSTArrayBase_AddUninitialized(&allocBase->count, &func, cap, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) {
-            char** listArr = ((int)allocBase->unk00 < 0) ? (char**)&allocBase->unk08 : (char**)allocBase->unk08;  // src: GUESS (medium)
+            char** listArr = ((int)allocBase->capacity < 0) ? (char**)&allocBase->storage : (char**)allocBase->storage;  // src: GUESS (medium)
             listArr[idx] = (char*)this;
         }
     } else {

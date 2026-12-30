@@ -32,7 +32,7 @@ namespace {
 // Struct_14154fbc0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14154fbc0_data {
     unsigned char _pad_0[0x308];
-    char* unk308;  // 308
+    char* volumetricShader;  // 308  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14154fbc0_data) == 0x310, "Struct_14154fbc0_data layout");
 }
@@ -41,12 +41,12 @@ namespace {
 // Struct_14154fbc0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154fbc0_node {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char imageSpaceEffect[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk98;                // 98
     unsigned char _pad_99[0xAF];
-    int unk148;  // 148
+    int vertexConstantCount;  // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int pixelConstantCount;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154fbc0_node) == 0x164, "Struct_14154fbc0_node layout");
 }
@@ -273,11 +273,11 @@ __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low
     ImageSpaceShaderParam* buf = (ImageSpaceShaderParam*)((new PassBuffer()));  // src: GUESS (medium)
 
     // walk ctx -> sub-object -> node; node is the base 0x90 before the inner pointer
-    char* node_inner = ((Struct_14154fbc0_data*)ctx->effects.data)->unk308;  // src: GUESS (low)
+    char* node_inner = ((Struct_14154fbc0_data*)ctx->effects.data)->volumetricShader;  // src: GUESS (low)
     Struct_14154fbc0_node* node = (Struct_14154fbc0_node*)(node_inner ? (node_inner - 0x90) : nullptr);  // src: GUESS (low)
     node->unk98 = 1;
-    int count2 = node->unk160;  // src: GUESS (low)
-    int count1 = node->unk148 - 1;  // src: GUESS (low)
+    int count2 = node->pixelConstantCount;  // src: GUESS (low)
+    int count1 = node->vertexConstantCount - 1;  // src: GUESS (low)
 
     {
         TagScope scope(0x21);
@@ -303,7 +303,7 @@ __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low
     dst->unk00 = buf;
 
     this->SetEffectInputs(0, 1, 2, 0, 0);
-    __int64 nodeBase = node ? (__int64)&node->unk90 : 0;  // src: GUESS (low)
+    __int64 nodeBase = node ? (__int64)&node->imageSpaceEffect : 0;  // src: GUESS (low)
     return this->SetEffect(0, nodeBase, buf, 0);
 }
 

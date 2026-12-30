@@ -13,7 +13,7 @@ struct Struct_14115c620_rayInput {
     unsigned char enableShapeCollectionFilter;  // 20  // src: GUESS (confidence: medium) (hkpWorldRayCastInput layout)
     unsigned char _pad_21[0x3];
     unsigned int filterInfo;            // 24  // src: GUESS (confidence: medium) (hkpWorldRayCastInput layout)
-    unsigned long long unk28;           // 28
+    unsigned long long userData;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14115c620_rayInput) == 0x30, "Struct_14115c620_rayInput layout");
 
@@ -39,7 +39,7 @@ struct Struct_14115c620_command {
     unsigned char enableShapeCollectionFilter;  // 20
     unsigned char _pad_21[0x3];
     unsigned int filterInfo;            // 24
-    unsigned long long unk28;           // 28
+    unsigned long long userData;           // 28  src: GUESS (low)
     void* results;                      // 30  // src: GUESS (confidence: medium)
     int resultsCapacity;                // 38  // src: GUESS (confidence: medium) (always 1)
     int numResultsOut;                  // 3C  // src: GUESS (confidence: medium) (read back into the bundle)
@@ -58,7 +58,7 @@ struct Struct_14115c620_collector {
     const void* vtbl18;                 // 18  hkAabbTreeQueryUtils<hkAabbTreeAabb16>::Collector base
     void* filter;                       // 20  // src: GUESS (confidence: medium) (the caller's filter)
     float hitFraction;                  // 28  // src: GUESS (confidence: medium) (starts at 1.0)
-    unsigned char unk2C;                // 2C
+    unsigned char hasHit;                // 2C  src: GUESS (low)
     unsigned char _pad_2d[0x3];
     void* command30;                    // 30
     void* command38;                    // 38
@@ -85,7 +85,7 @@ static_assert(sizeof(Struct_14115c620_rayBundle) == 0x70, "Struct_14115c620_rayB
 // the tree object; src: SHAPE
 struct Struct_14115c620_tree {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10  // src: GUESS (confidence: low) (root passed to the query)
+    void* rootNode;  // 10  // src: GUESS (confidence: low) (root passed to the query); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115c620_tree) == 0x18, "Struct_14115c620_tree layout");
 }
@@ -138,7 +138,7 @@ extern "C" void sub_14115c620(Struct_14115c620_tree* tree /* src: GUESS (high) *
         collectors[i].unk78 = 0;
         collectors[i].unk80 = 0;
         collectors[i].hitFraction = 1.0f;
-        collectors[i].unk2C = 0;
+        collectors[i].hasHit = 0;
     }
 
     void* castCollectors[4];
@@ -170,7 +170,7 @@ extern "C" void sub_14115c620(Struct_14115c620_tree* tree /* src: GUESS (high) *
     hitFractions[3] = inFractions[3];
 
     rays.activeRays = kActiveRayMaskByCount[bundle->numActiveRays];
-    sub_14113ac70(tree, tree->unk10, nullptr, &rays, castCollectors, hitFractions);
+    sub_14113ac70(tree, tree->rootNode, nullptr, &rays, castCollectors, hitFractions);
 
     for (int i = 0; i < 4; ++i)
         bundle->numResultsOut[i] = commands[i].numResultsOut;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1401f7270_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f7270_v {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7270_v) == 0x10, "Struct_1401f7270_v layout");
 }
@@ -18,7 +18,7 @@ struct Opaque_1401f7270_v;
 namespace {
 // Struct_1401f7270_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f7270_slot {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7270_slot) == 0x8, "Struct_1401f7270_slot layout");
 }
@@ -51,7 +51,7 @@ extern "C" unsigned sub_1401f7270(BArr* arr /* src: GUESS (medium) */, Struct_14
         do {
             if (index != 0xFFFFFFFFu) break;
             index = i;
-            if (arr->data[i] != value->unk00) index = 0xFFFFFFFFu;
+            if (arr->data[i] != value->item) index = 0xFFFFFFFFu;
             i++;
         } while (i < count);
     }
@@ -64,10 +64,10 @@ extern "C" unsigned sub_1401f7270(BArr* arr /* src: GUESS (medium) */, Struct_14
         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFFu) {
             Struct_1401f7270_slot* slot = (Struct_1401f7270_slot*)(arr->data + index);  // src: GUESS (medium)
-            slot->unk00 = value->unk00;
-            Opaque_1401f7270_v* v = (Opaque_1401f7270_v*)value->unk00;  // src: GUESS (medium)
-            if (v) _InterlockedIncrement((volatile long*)((Struct_1401f7270_v*)v)->unk08);  // AddRef at refcount slot
-            slot->unk00 = v;
+            slot->item = value->item;
+            Opaque_1401f7270_v* v = (Opaque_1401f7270_v*)value->item;  // src: GUESS (medium)
+            if (v) _InterlockedIncrement((volatile long*)((Struct_1401f7270_v*)v)->refCount);  // AddRef at refcount slot
+            slot->item = v;
         }
     }
     return index;  // src: GUESS (low)

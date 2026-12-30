@@ -6,7 +6,7 @@ namespace {
 // Struct_1409e7460_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e7460_entryPtr {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* handle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e7460_entryPtr) == 0x18, "Struct_1409e7460_entryPtr layout");
 }
@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_1409e7460_entryPtr) == 0x18, "Struct_1409e7460_entry
 namespace {
 // Struct_1409e7460_writer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e7460_writer {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* logger;                        // 00  src: GUESS (low)
+    char isGameTime;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* handlePolicy;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e7460_writer) == 0x18, "Struct_1409e7460_writer layout");
 }
@@ -29,15 +29,15 @@ extern "C" long long sub_1409e7460(Struct_1409e7460_writer* writer /* src: GUESS
     Struct_1409e7460_entryPtr* entryPtr = (Struct_1409e7460_entryPtr*)(*entry);  // src: GUESS (medium) (non-null check on entry record)
     if (entryPtr) {
         void* name = 0;  // src: GUESS (medium) (out-param filled by vtable call)
-        (*(void (**)(void*, void*, void*))(*(char**)writer->unk10 + 0x58))(writer->unk10, entryPtr->unk10, &name);
+        (*(void (**)(void*, void*, void*))(*(char**)writer->handlePolicy + 0x58))(writer->handlePolicy, entryPtr->handle, &name);
         float interval = *(int*)(*entry + 0xC);  // src: GUESS (medium) (interval in game hours or seconds)
         char Buffer[0x400];  // src: GUESS (high) (1 KB text buffer)
         // Flag byte selects the hours or seconds format string.
-        if (writer->unk08)
+        if (writer->isGameTime)
             crt_sprintf_s_18990(Buffer, 0x400, "\t%s - Every %.2f hours", name, interval * 0.024f);
         else
             crt_sprintf_s_18990(Buffer, 0x400, "\t%s - Every %.2f seconds", name, interval * 0.001f);
-        (*(void (**)(void*, char*, int))(*(char**)writer->unk00 + 0x18))(writer->unk00, Buffer, 0);
+        (*(void (**)(void*, char*, int))(*(char**)writer->logger + 0x18))(writer->logger, Buffer, 0);
         // Release the name string acquired by the out-param call above.
         BSFixedString_Release(&name);
     }

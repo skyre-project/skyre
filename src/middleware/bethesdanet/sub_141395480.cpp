@@ -8,10 +8,10 @@ namespace {
 // Struct_141395480_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141395480_a1 {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    unsigned char unk28[0x28];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    long long startTime;                    // 18  src: GUESS (low)
+    long long nextTime;                    // 20  src: GUESS (low)
+    unsigned char session[0x28];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char connection[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141395480_a1) == 0x58, "Struct_141395480_a1 layout");
 }
@@ -71,17 +71,17 @@ extern "C" int64_t sub_141395480(Struct_141395480_a1* self /* src: GUESS (medium
 
     int64_t freq = crt_Query_perf_frequency();
     int64_t count = crt_Query_perf_counter();
-    result = 1000000000LL * (count / freq) + 1000000000LL * (count % freq) / freq - (int64_t)self->unk18;
-    if ((int64_t)self->unk20 >= result)
+    result = 1000000000LL * (count / freq) + 1000000000LL * (count % freq) / freq - (int64_t)self->startTime;
+    if ((int64_t)self->nextTime >= result)
         return result;
 
-    self->unk20 = 0x7FFFFFFFFFFFFFFFLL;
-    if (!sub_141305a90((char*)&self->unk28)) {
+    self->nextTime = 0x7FFFFFFFFFFFFFFFLL;
+    if (!sub_141305a90((char*)&self->session)) {
         return (*(int64_t (**)(char*, int64_t))(*(uint64_t*)self + 0x28))((char*)self, 0x3000000000001LL);
     }
 
     SharedPtr sp;
-    char** sessionRef = std_shared_ptr_shared_ptr_FromAt18((char*)&self->unk28, &sp);
+    char** sessionRef = std_shared_ptr_shared_ptr_FromAt18((char*)&self->session, &sp);
     char* notifications = (char*)bnet_Session_GetNotifications(*sessionRef);
     RefBlock* refBlock = sp.ref;
     if (refBlock) {
@@ -111,7 +111,7 @@ extern "C" int64_t sub_141395480(Struct_141395480_a1* self /* src: GUESS (medium
     void* zero_arg = nullptr;
     OutBuf out;
     void** connectResult = bnet_NotificationUser_Connect_Locked(notifications, out.head, &zero_arg, &req.vtbl);
-    bnet_MoveListNode_Locked(&self->unk50, connectResult);
+    bnet_MoveListNode_Locked(&self->connection, connectResult);
     std_shared_ptr_dtor_84e80(out.tail);
 
     if (req.str_buf) {

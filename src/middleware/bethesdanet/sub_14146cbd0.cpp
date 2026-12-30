@@ -10,7 +10,7 @@ namespace {
 // Struct_14146cbd0_unk60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14146cbd0_unk60 {
     unsigned char _pad_0[0x108];
-    unsigned long long unk108;  // 108
+    unsigned long long resultCode;  // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146cbd0_unk60) == 0x110, "Struct_14146cbd0_unk60 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14146cbd0_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14146cbd0_raw {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short extendedLength;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146cbd0_raw) == 0x4, "Struct_14146cbd0_raw layout");
 }
@@ -28,10 +28,10 @@ namespace {
 // Struct_14146cbd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14146cbd0_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* receiveBuffer;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    long long unk60;                    // 60
+    unsigned char jobQueues[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long operation;                    // 60  src: GUESS (medium)
     long long deleter;                    // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146cbd0_a1) == 0x70, "Struct_14146cbd0_a1 layout");
@@ -116,14 +116,14 @@ extern "C" void sub_14146cbd0(Struct_14146cbd0_a1* self /* src: GUESS (medium) *
         payload = (const uint16_t*)(*(char**)&frameCopy + 2);
         payload_len = len_byte;
     } else if (len_byte == 0x7E) {
-        payload_len = call_ntohs(raw->unk02);
+        payload_len = call_ntohs(raw->extendedLength);
         payload = (const uint16_t*)(*(char**)&frameCopy + 4);
     } else if (len_byte == 0x7F) {
         payload_len = ByteSwap64_6e830(*(const uint64_t*)((uint8_t*)raw + 2));
         payload = (const uint16_t*)(*(char**)&frameCopy + 10);
     }
 
-    ((Struct_14146cbd0_unk60*)self->unk60)->unk108 = 0x2000000000013ULL;
+    ((Struct_14146cbd0_unk60*)self->operation)->resultCode = 0x2000000000013ULL;
 
     StrBuf unused_str;
 
@@ -173,18 +173,18 @@ extern "C" void sub_14146cbd0(Struct_14146cbd0_a1* self /* src: GUESS (medium) *
 
     {
         CloseEvent ev(status_code, buf);
-        bnet_SetCloseEvent((void*)self->unk60, &ev);
+        bnet_SetCloseEvent((void*)self->operation, &ev);
     }
 
     frameCopy = _mm_loadu_si128(frameRef);
-    WebSocket_ConsumeFrame((long long*)self->unk40, (__int64)&frameCopy);
+    WebSocket_ConsumeFrame((long long*)self->receiveBuffer, (__int64)&frameCopy);
 
     {
         PtrPair tmp;
-        tmp.ptr = self->unk60;
+        tmp.ptr = self->operation;
         tmp.deleter = self->deleter;
-        self->unk60 = 0;
+        self->operation = 0;
         self->deleter = 0;
-        bnet_JobQueueSet_Push_dd9e0((char**)&self->unk58, &tmp.ptr);
+        bnet_JobQueueSet_Push_dd9e0((char**)&self->jobQueues, &tmp.ptr);
     }
 }

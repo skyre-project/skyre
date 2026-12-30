@@ -19,21 +19,21 @@ namespace {
 // Struct_140d417f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d417f0_a1 {
     unsigned char _pad_0[0x7D0];
-    long long unk7D0;                   // 7D0
-    long long unk7D8;                   // 7D8
+    long long head;                   // 7D0  src: GUESS (medium)
+    long long count;                   // 7D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d417f0_a1) == 0x7E0, "Struct_140d417f0_a1 layout");
 }
 extern "C" long long sub_140d417f0(Struct_140d417f0_a1* eventRing /* src: GUESS (medium) */, int wch, unsigned char ctrl) {
-    long long n = eventRing->unk7D8;
+    long long n = eventRing->count;
     if (n == 0x64) {
-        ++eventRing->unk7D0;
+        ++eventRing->head;
         n = 0x63;
-        if (eventRing->unk7D0 == 0x64)
-            eventRing->unk7D0 = 0;
+        if (eventRing->head == 0x64)
+            eventRing->head = 0;
     }
-    unsigned long long head = eventRing->unk7D0;
-    eventRing->unk7D8 = n + 1;
+    unsigned long long head = eventRing->head;
+    eventRing->count = n + 1;
     unsigned long long s = head + n;
     unsigned long long slot = s < 0x64 ? s : s - 0x64;
     long long r = 5 * (long long)slot;

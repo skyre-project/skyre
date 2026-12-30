@@ -65,11 +65,11 @@ struct Opaque_140f85820_keyValue;
 namespace {
 // Struct_140f85aa0_keyArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f85aa0_keyArray {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    unsigned int time;                 // 00  src: GUESS (low)
+    float w;                        // 04  src: GUESS (medium)
+    float x;                        // 08  src: GUESS (medium)
+    float y;                        // 0C  src: GUESS (medium)
+    float z;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140f85aa0_keyArray) == 0x18, "Struct_140f85aa0_keyArray layout");
@@ -324,7 +324,7 @@ void NiQuaternionInterpolator::Collapse() {
         _mm_storeu_ps(&this->quaternionValueW, _mm_loadu_ps((float*)g_NiQuaternion_2));
         return;
     }
-    __m128 firstValue = _mm_loadu_ps(&keyArray->unk04);  // src: GUESS (low)
+    __m128 firstValue = _mm_loadu_ps(&keyArray->w);  // src: GUESS (low)
     bool replaceData = false;  // src: GUESS (low)
     if (keyCount == 1 && keyType != 4) {
         replaceData = true;
@@ -333,15 +333,15 @@ void NiQuaternionInterpolator::Collapse() {
         char allSame = 1;  // src: GUESS (low)
         unsigned i = 1;  // src: GUESS (high)
         char same = 0;  // src: GUESS (low)
-        float val0 = keyArray->unk04;  // src: GUESS (low)
-        float val1 = keyArray->unk08;  // src: GUESS (low)
-        float val2 = keyArray->unk0C;  // src: GUESS (low)
-        float val3 = keyArray->unk10;  // src: GUESS (low)
+        float val0 = keyArray->w;  // src: GUESS (low)
+        float val1 = keyArray->x;  // src: GUESS (low)
+        float val2 = keyArray->y;  // src: GUESS (low)
+        float val3 = keyArray->z;  // src: GUESS (low)
         do {
             if (i >= keyCount) break;
             unsigned offset = i * keyStride;  // src: GUESS (medium)
-            bool differs = val0 != *(float*)(offset + (char*)&keyArray->unk04)  // src: GUESS (medium)
-                           || val1 != *(float*)(offset + (char*)&keyArray->unk08) || val2 != *(float*)(offset + (char*)&keyArray->unk0C) || val3 != *(float*)(offset + (char*)&keyArray->unk10);
+            bool differs = val0 != *(float*)(offset + (char*)&keyArray->w)  // src: GUESS (medium)
+                           || val1 != *(float*)(offset + (char*)&keyArray->x) || val2 != *(float*)(offset + (char*)&keyArray->y) || val3 != *(float*)(offset + (char*)&keyArray->z);
             same = 0;
             if (!differs) same = allSame;
             ++i;

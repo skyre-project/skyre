@@ -10,28 +10,28 @@ namespace {
 // the tree header fields used here; src: SHAPE (unk<offset>)
 struct Struct_14113ac90_tree {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x20];          // 20  node storage, passed to the node lookup  // src: GUESS (medium)
-    __m128 unk40;                       // 40  dequantization offset  // src: GUESS (medium) (subtracted from scaled ints)
+    unsigned char nodeManager[0x20];          // 20  node storage, passed to the node lookup  // src: GUESS (medium); name src: GUESS (medium)
+    __m128 positionOffset;                       // 40  dequantization offset  // src: GUESS (medium) (subtracted from scaled ints); name src: GUESS (medium)
     unsigned char _pad_50[0x20];
-    __m128 unk70;  // 70  dequantization scale  // src: GUESS (medium) (multiplied with the ints)
+    __m128 positionScale;  // 70  dequantization scale  // src: GUESS (medium) (multiplied with the ints); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113ac90_tree) == 0x80, "Struct_14113ac90_tree layout");
-static_assert(offsetof(Struct_14113ac90_tree, unk40) == 0x40, "unk40");
-static_assert(offsetof(Struct_14113ac90_tree, unk70) == 0x70, "unk70");
+static_assert(offsetof(Struct_14113ac90_tree, positionOffset) == 0x40, "unk40");
+static_assert(offsetof(Struct_14113ac90_tree, positionScale) == 0x70, "unk70");
 
 // one quantized tree node; src: SHAPE (unk<offset>), size is the known prefix
 struct Struct_14113ac90_node {
-    unsigned short unk00[6];  // 00  quantized min xyz, max xyz  // src: GUESS (high)
+    unsigned short quantizedBounds[6];  // 00  quantized min xyz, max xyz  // src: GUESS (high); name src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned short unk10;  // 10  first child index  // src: GUESS (medium)
+    unsigned short leftIndex;  // 10  first child index  // src: GUESS (medium); name src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    unsigned short unk18;               // 18  bit 15 = leaf  // src: GUESS (medium)
-    unsigned short unk1A;               // 1A  next node index, 0x7FFF = none  // src: GUESS (medium)
+    unsigned short rightIndex;               // 18  bit 15 = leaf  // src: GUESS (medium); name src: GUESS (medium)
+    unsigned short nextIndex;               // 1A  next node index, 0x7FFF = none  // src: GUESS (medium); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113ac90_node) == 0x1C, "Struct_14113ac90_node layout");
-static_assert(offsetof(Struct_14113ac90_node, unk10) == 0x10, "unk10");
-static_assert(offsetof(Struct_14113ac90_node, unk18) == 0x18, "unk18");
-static_assert(offsetof(Struct_14113ac90_node, unk1A) == 0x1A, "unk1A");
+static_assert(offsetof(Struct_14113ac90_node, leftIndex) == 0x10, "unk10");
+static_assert(offsetof(Struct_14113ac90_node, rightIndex) == 0x18, "unk18");
+static_assert(offsetof(Struct_14113ac90_node, nextIndex) == 0x1A, "unk1A");
 
 // the ray bundle: splatted origins and inverse directions per axis plus the active-ray mask; src: SHAPE
 struct Struct_14113ac90_rays {
@@ -64,7 +64,7 @@ static __forceinline float Dequantize(unsigned short value) {
 
 static __forceinline __m128 NodePoint(const unsigned short* q, const Struct_14113ac90_tree* tree) {
     __m128 v = _mm_setr_ps(Dequantize(q[0]), Dequantize(q[1]), Dequantize(q[2]), 0.0f);
-    return _mm_sub_ps(_mm_mul_ps(v, tree->unk70), tree->unk40);
+    return _mm_sub_ps(_mm_mul_ps(v, tree->positionScale), tree->positionOffset);
 }
 }
 
@@ -78,9 +78,9 @@ extern "C" void sub_14113ac90(const Struct_14113ac90_tree* tree /* src: GUESS (h
     __m128 maxFraction = _mm_load_ps(fractions);
 
     for (;;) {
-        const __m128 boxMin = NodePoint(&node->unk00[0], tree);
-        const __m128 boxMax = NodePoint(&node->unk00[3], tree);
-        const Struct_14113ac90_node* next = node->unk1A == 0x7FFF ? nullptr : hkAabbTreeNodeManager_getNode_Aabb16_35e30(tree->unk20, node->unk1A);
+        const __m128 boxMin = NodePoint(&node->quantizedBounds[0], tree);
+        const __m128 boxMax = NodePoint(&node->quantizedBounds[3], tree);
+        const Struct_14113ac90_node* next = node->nextIndex == 0x7FFF ? nullptr : hkAabbTreeNodeManager_getNode_Aabb16_35e30(tree->nodeManager, node->nextIndex);
 
         alignas(16) __m128 lo[3];
         alignas(16) __m128 hi[3];
@@ -105,8 +105,8 @@ extern "C" void sub_14113ac90(const Struct_14113ac90_tree* tree /* src: GUESS (h
         const int hits = _mm_movemask_ps(_mm_and_ps(_mm_cmplt_ps(tNear, tFar), hkVector4Comparison_s_maskFromBits[mask]));
 
         if (hits & mask) {
-            if (!(node->unk18 & 0x8000)) {
-                node = hkAabbTreeNodeManager_getNode_Aabb16_35e30(tree->unk20, node->unk10);
+            if (!(node->rightIndex & 0x8000)) {
+                node = hkAabbTreeNodeManager_getNode_Aabb16_35e30(tree->nodeManager, node->leftIndex);
                 continue;
             }
             for (int ray = 0; ray < 4; ++ray) {

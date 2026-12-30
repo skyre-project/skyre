@@ -9,8 +9,8 @@ namespace {
 // Struct_1403cb520_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403cb520_entries {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* heldRef;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cb520_entries) == 0x18, "Struct_1403cb520_entries layout");
 }
@@ -21,7 +21,7 @@ struct Struct_1403cb520_self {
     unsigned char _pad_0[0x4];
     int entryCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -41,10 +41,10 @@ extern "C" __int64 sub_1403cb520(Struct_1403cb520_self* self /* src: GUESS (high
         if (entryCount) {
             do {
                 --entryCount;
-                if (entries->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_ccb90)(entries, &entries->unk08);
-                    entries->unk10 = 0;
-                    NiRefObject* refObj = (NiRefObject*)*(volatile int**)&entries->unk08;  // src: GUESS (medium)
+                if (entries->next) {
+                    ((void (*)(void*, void*))EmptyFunction_ccb90)(entries, &entries->heldRef);
+                    entries->next = 0;
+                    NiRefObject* refObj = (NiRefObject*)*(volatile int**)&entries->heldRef;  // src: GUESS (medium)
                     if (refObj) {
                         // release the refcount; free the object when this was the last reference
                         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
@@ -61,10 +61,10 @@ extern "C" __int64 sub_1403cb520(Struct_1403cb520_self* self /* src: GUESS (high
         result = ((__int64 (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entries, false);
         *(unsigned long long*)&self->entryCount = 0;
         self->entries = 0;
-        self->unk0C = 0;
+        self->good = 0;
     } else {
         *(unsigned long long*)&self->entryCount = 0;
-        self->unk0C = 0;
+        self->good = 0;
     }
     return result;
 }

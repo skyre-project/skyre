@@ -38,8 +38,8 @@ namespace {
 // Struct_140bd1690_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd1690_arr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char storage[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd1690_arr) == 0x18, "Struct_140bd1690_arr layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140bd1690_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd1690_data_el {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char variableType;  // 04  src: GUESS (medium)
     unsigned char _pad_5[0x1];
 };
 static_assert(sizeof(Struct_140bd1690_data_el) == 0x6, "Struct_140bd1690_data_el layout");
@@ -67,7 +67,7 @@ namespace {
 // Struct_140bd1690_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd1690_self {
     unsigned char _pad_0[0x243];
-    unsigned char unk243[0x5];  // 243  src: SHAPE (embedded object: address only)
+    unsigned char isLoading[0x5];  // 243  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd1690_self) == 0x248, "Struct_140bd1690_self layout");
 }
@@ -223,7 +223,7 @@ extern "C" char sub_140bd1690(BShkbAnimationGraph* self, AnimationStreamLoadGame
 
     u32 savedTag = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x3a;
-    U8((char*)((Struct_140bd1690_self*)self)->unk243) = 1;
+    U8((char*)((Struct_140bd1690_self*)self)->isLoading) = 1;
 
     // ---- table 1 (rbp+0x118): string -> {string, 3 dwords}
     U32(R(0x3c8)) = 0;
@@ -278,7 +278,7 @@ extern "C" char sub_140bd1690(BShkbAnimationGraph* self, AnimationStreamLoadGame
                 char* src = (char*)data->variableInitialValues;
                 if (src) {
                     for (int i = 0; i < I32((char*)&((hkbVariableValueSet*)src)->wordVariableValues.size); ++i) {
-                        signed char type = ((Struct_140bd1690_data_el*)data->variableInfos.data)[(u64)i].unk04;
+                        signed char type = ((Struct_140bd1690_data_el*)data->variableInfos.data)[(u64)i].variableType;
                         if (type < 5) {
                             U32(PTR(dst + 0x10) + (u64)i * 4) = U32(PTR((char*)&((hkbVariableValueSet*)src)->wordVariableValues.data) + (u64)i * 4);
                         } else if (type > 5) {
@@ -545,10 +545,10 @@ extern "C" char sub_140bd1690(BShkbAnimationGraph* self, AnimationStreamLoadGame
                 Struct_140bd1690_arr* arr = (Struct_140bd1690_arr*)&self->unk1A8;
                 PTR(R(-0x40)) = vtbl_141835d38;
                 PTR(R(-0x38)) = (char*)arr;
-                u32 at = BSTArrayBase_AddUninitialized((char*)&arr->unk10, R(-0x40), U32(arr) & 0x7fffffff, 8);
+                u32 at = BSTArrayBase_AddUninitialized((char*)&arr->count, R(-0x40), U32(arr) & 0x7fffffff, 8);
                 PTR(R(-0x40)) = vtbl_1417e1408;
                 if (at != 0xffffffff) {
-                    char* base = I32(arr) < 0 ? (char*)&arr->unk08 : *(char**)&arr->unk08;
+                    char* base = I32(arr) < 0 ? (char*)&arr->storage : *(char**)&arr->storage;
                     char** slot = &((char**)base)[(u64)at];
                     PTR(R(-0x68)) = (char*)slot;
                     PTR(R(-0x70)) = (char*)slot;
@@ -627,7 +627,7 @@ extern "C" char sub_140bd1690(BShkbAnimationGraph* self, AnimationStreamLoadGame
         U8(SP(0x6a)) = 1;
         sub_140bcedb0((char*)self, SP(0x40), 0);
     }
-    U8((char*)((Struct_140bd1690_self*)self)->unk243) = 0;
+    U8((char*)((Struct_140bd1690_self*)self)->isLoading) = 0;
     BShkbAnimationGraph_ResetRagdollState(self);
     char* sink = (char*)self->characterInstance.unk80;
     if (sink && U32(R(0x1f4))) hkbEventQueue_enqueueAll(sink, R(0x1e0));

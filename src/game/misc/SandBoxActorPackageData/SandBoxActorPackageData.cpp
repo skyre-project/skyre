@@ -24,9 +24,9 @@ namespace {
 struct Struct_1407bf6b0_this {
     unsigned char _pad_0[0x1C];
     unsigned char unk1C[0x29];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk45[0x1];           // 45  src: SHAPE (embedded object: address only)
-    unsigned char unk46[0x1];           // 46  src: SHAPE (embedded object: address only)
-    unsigned char unk47[0x1];           // 47  src: SHAPE (embedded object: address only)
+    unsigned char hasFood[0x1];           // 45  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasSeat[0x1];           // 46  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasBed[0x1];           // 47  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407bf6b0_this) == 0x48, "Struct_1407bf6b0_this layout");
 }
@@ -194,9 +194,9 @@ void SandBoxActorPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
     Read((char*)stream, &this->activityDuration, 4, 4);
     Read((char*)stream, &this->nextScanTime, 4, 4);
     Read((char*)stream, &this->unk44, 1, 1);
-    Read((char*)stream, ((Struct_1407bf6b0_this*)this)->unk45, 1, 1);
-    Read((char*)stream, ((Struct_1407bf6b0_this*)this)->unk46, 1, 1);
-    Read((char*)stream, ((Struct_1407bf6b0_this*)this)->unk47, 1, 1);
+    Read((char*)stream, ((Struct_1407bf6b0_this*)this)->hasFood, 1, 1);
+    Read((char*)stream, ((Struct_1407bf6b0_this*)this)->hasSeat, 1, 1);
+    Read((char*)stream, ((Struct_1407bf6b0_this*)this)->hasBed, 1, 1);
     Read((char*)stream, &this->unk48[0], 4, 4);
     Read((char*)stream, &this->targetMarkerIndex, 1, 1);
 

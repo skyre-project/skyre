@@ -6,7 +6,7 @@
 namespace {
 // Struct_14116dac0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116dac0_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int elemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -20,8 +20,8 @@ extern "C" void sub_14116dac0(Struct_14116dac0_self* self /* src: GUESS (medium)
     try {
         unsigned int elemCount = self->elemCount;  // src: GUESS (medium)
         if (releaseCount == elemCount) {
-            __int64* elems = (long long*)self->unk00;  // src: GUESS (medium)
-            if (self->unk00) {
+            __int64* elems = (long long*)self->entries;  // src: GUESS (medium)
+            if (self->entries) {
                 if (elemCount) {
                     ptrdiff_t remaining = elemCount;  // src: GUESS (medium)
                     do {
@@ -35,8 +35,8 @@ extern "C" void sub_14116dac0(Struct_14116dac0_self* self /* src: GUESS (medium)
                 self->elemCount = 0;
             }
         } else {
-            __int64 arrayData = (long long)self->unk00;  // src: GUESS (medium)
-            __int64* slot = (__int64*)((long long)self->unk00 + 8 * (__int64)startIdx);  // src: GUESS (medium)
+            __int64 arrayData = (long long)self->entries;  // src: GUESS (medium)
+            __int64* slot = (__int64*)((long long)self->entries + 8 * (__int64)startIdx);  // src: GUESS (medium)
             if (releaseCount) {
                 s64 remaining = releaseCount;  // src: GUESS (medium)
                 do {
@@ -47,7 +47,7 @@ extern "C" void sub_14116dac0(Struct_14116dac0_self* self /* src: GUESS (medium)
                 } while (remaining);
                 // the release callbacks may have changed the array, so re-read it
                 elemCount = self->elemCount;
-                arrayData = (long long)self->unk00;
+                arrayData = (long long)self->entries;
             }
             BSTArrayBase_MoveItems(&self->elemCount, (char*)arrayData, startIdx, startIdx + releaseCount, elemCount - startIdx - releaseCount, 8);
             self->elemCount -= releaseCount;

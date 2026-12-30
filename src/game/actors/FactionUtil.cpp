@@ -8,14 +8,14 @@
 namespace {
 // Struct_1401dc190_srcA_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401dc190_srcA_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char factionRank[0x10];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1401dc190_srcB_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401dc190_srcB_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char factionRank[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_1401dc190_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401dc190_item {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long rank;  // 08  src: GUESS (medium)
 };
 }
 // sub_1401dc190 -- sync a BSTSmallArray<u64> (smallArray) with two source lists: append each live
@@ -40,7 +40,7 @@ namespace {
 // Struct_1401dc190_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dc190_cur {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char rank;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dc190_cur) == 0x9, "Struct_1401dc190_cur layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1401dc190_srcA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401dc190_srcA {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dc190_srcA) == 0x14, "Struct_1401dc190_srcA layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1401dc190_srcB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401dc190_srcB {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dc190_srcB) == 0x14, "Struct_1401dc190_srcB layout");
 }
@@ -71,8 +71,8 @@ static unsigned* dataPtr(unsigned* arr /* src: GUESS (medium) */) {
 namespace {
 // Struct_1401dc3e0_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401dc3e0_entry {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long faction;           // 00  src: GUESS (medium)
+    unsigned char rank;                // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dc3e0_entry) == 0x10, "Struct_1401dc3e0_entry layout");
 }
@@ -80,14 +80,14 @@ namespace {
 // Struct_1401dc3e0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401dc3e0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dc3e0_self) == 0x10, "Struct_1401dc3e0_self layout");
 }
 namespace {
 // Struct_1401dc3e0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dc3e0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char factionRank[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1401dc3e0_data_el) == 0x10, "Struct_1401dc3e0_data_el layout");
@@ -113,14 +113,14 @@ void FactionUtil::IntegrateFactionArrays(unsigned* smallArray /* src: GUESS (med
     Struct_1401dc190_srcB* srcB /* src: GUESS (medium) */ = (Struct_1401dc190_srcB*)srcB__p;
     // phase 1: append live entries of srcA
     Struct_1401dc190_cur* cur;  // src: GUESS (medium)
-    cur = (Struct_1401dc190_cur*)(((int)*(long long*)&srcA->unk10 == 0) ? 0 : (unsigned long long*)*(long long*)srcA);
+    cur = (Struct_1401dc190_cur*)(((int)*(long long*)&srcA->size == 0) ? 0 : (unsigned long long*)*(long long*)srcA);
     for (;;) {
-        unsigned long long* endPtr = (srcA->unk10 == 0)  // src: GUESS (medium)
+        unsigned long long* endPtr = (srcA->size == 0)  // src: GUESS (medium)
                                          ? 0
-                                         : (unsigned long long*)&((Struct_1401dc190_srcA_el*)(*(long long*)srcA))[(unsigned long long)srcA->unk10];
+                                         : (unsigned long long*)&((Struct_1401dc190_srcA_el*)(*(long long*)srcA))[(unsigned long long)srcA->size];
         if (endPtr == (unsigned long long*)cur) break;
         // byte 1 == 0xff marks a dead entry in the source list
-        if (cur->unk08 != -1) {
+        if (cur->rank != -1) {
             void* allocFunctor[2];  // src: GUESS (medium)
             allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable;
             allocFunctor[1] = smallArray;
@@ -133,14 +133,14 @@ void FactionUtil::IntegrateFactionArrays(unsigned* smallArray /* src: GUESS (med
     }
 
     // phase 2: reconcile srcB
-    long long* item = ((int)*(long long*)&srcB->unk10 == 0) ? 0 : (long long*)*(long long*)srcB;  // src: GUESS (medium)
+    long long* item = ((int)*(long long*)&srcB->size == 0) ? 0 : (long long*)*(long long*)srcB;  // src: GUESS (medium)
     for (;;) {
-        long long* endPtr = (srcB->unk10 == 0)  // src: GUESS (medium)
+        long long* endPtr = (srcB->size == 0)  // src: GUESS (medium)
                                 ? 0
-                                : (long long*)&((Struct_1401dc190_srcB_el*)(*(long long*)srcB))[(unsigned long long)srcB->unk10];
+                                : (long long*)&((Struct_1401dc190_srcB_el*)(*(long long*)srcB))[(unsigned long long)srcB->size];
         if (endPtr == item) return;
         unsigned count = smallArray[0x102];  // src: GUESS (medium)  // current element count
-        if ((char)((Struct_1401dc190_item*)item)->unk08 != -1) {
+        if ((char)((Struct_1401dc190_item*)item)->rank != -1) {
             // append if not already present
             unsigned matchIndex = 0xffffffff;  // src: GUESS (medium)
             if (count != 0) {
@@ -199,14 +199,14 @@ void FactionUtil::CopyFactionArray(unsigned* self, clib::BSTArray<void>* src /* 
     char* entry = src->size ? (char*)src->data : 0;  // src: GUESS (medium)
     for (;;) {
         unsigned count = src->size;  // src: GUESS (medium)
-        char* entryEnd = count ? (char*)((Struct_1401dc3e0_data_el*)src->data)[(unsigned long long)count].unk00 : 0;  // src: GUESS (medium)
+        char* entryEnd = count ? (char*)((Struct_1401dc3e0_data_el*)src->data)[(unsigned long long)count].factionRank : 0;  // src: GUESS (medium)
         if (entryEnd == entry) break;
-        if (((Struct_1401dc3e0_entry*)entry)->unk08 != 0xff) {
+        if (((Struct_1401dc3e0_entry*)entry)->rank != 0xff) {
             Functor functor(self);  // src: GUESS (medium)
             unsigned slot = ((unsigned (*)(void*, void*, unsigned, unsigned))BSTArrayBase_AddUninitialized)(self + 0x102, &functor, *self & 0x7fffffff, 8);  // src: GUESS (medium)
             if (slot != 0xffffffff) {
-                char* dataBase = (int)*self < 0 ? (char*)&((Struct_1401dc3e0_self*)self)->unk08 : ((Struct_1401dc3e0_self*)self)->unk08;  // src: GUESS (medium)
-                ((unsigned long long*)dataBase)[(unsigned long long)slot] = ((Struct_1401dc3e0_entry*)entry)->unk00;
+                char* dataBase = (int)*self < 0 ? (char*)&((Struct_1401dc3e0_self*)self)->entries : ((Struct_1401dc3e0_self*)self)->entries;  // src: GUESS (medium)
+                ((unsigned long long*)dataBase)[(unsigned long long)slot] = ((Struct_1401dc3e0_entry*)entry)->faction;
             }
         }
         entry += 0x10;

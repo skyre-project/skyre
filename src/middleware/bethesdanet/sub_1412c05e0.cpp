@@ -10,14 +10,14 @@ namespace {
 // the list this function walks; src: SHAPE (unk<offset>)
 struct Struct_1412c05e0_self {
     unsigned char _pad_0[0x8];
-    void** unk08;  // 08  entries  // src: GUESS (confidence: medium) (indexed by the loop counter)
+    void** entries;  // 08  entries  // src: GUESS (confidence: medium) (indexed by the loop counter); name src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18  entry count  // src: GUESS (confidence: medium) (loop bound)
+    unsigned int count;  // 18  entry count  // src: GUESS (confidence: medium) (loop bound); name src: GUESS (medium)
     unsigned char _pad_1c[0x4];
 };
 static_assert(sizeof(Struct_1412c05e0_self) == 0x20, "Struct_1412c05e0_self layout");
-static_assert(offsetof(Struct_1412c05e0_self, unk08) == 0x8, "unk08");
-static_assert(offsetof(Struct_1412c05e0_self, unk18) == 0x18, "unk18");
+static_assert(offsetof(Struct_1412c05e0_self, entries) == 0x8, "unk08");
+static_assert(offsetof(Struct_1412c05e0_self, count) == 0x18, "unk18");
 
 // shared reference count block; src: SHAPE (std::_Ref_count_base: vtable, uses at +8)
 struct Struct_1412c05e0_rep {
@@ -29,18 +29,18 @@ static_assert(offsetof(Struct_1412c05e0_rep, uses) == 0x8, "uses");
 // the request object; src: SHAPE (unk<offset>)
 struct Struct_1412c05e0_request {
     unsigned char _pad_0[0x58];
-    long long unk58;                    // 58  last query handle  // src: GUESS (confidence: medium)
-    long long* unk60;                   // 60  BSTArray data  // src: GUESS (confidence: high) (BSTArray push)
-    unsigned int unk68;                 // 68  capacity
+    long long lastHandle;                    // 58  last query handle  // src: GUESS (confidence: medium); name src: GUESS (medium)
+    long long* handles;                   // 60  BSTArray data  // src: GUESS (confidence: high) (BSTArray push); name src: GUESS (medium)
+    unsigned int capacity;                 // 68  capacity  src: GUESS (medium)
     unsigned char _pad_6c[0x4];
-    unsigned int unk70;  // 70  size
+    unsigned int count;  // 70  size  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_1412c05e0_request) == 0x78, "Struct_1412c05e0_request layout");
-static_assert(offsetof(Struct_1412c05e0_request, unk58) == 0x58, "unk58");
-static_assert(offsetof(Struct_1412c05e0_request, unk60) == 0x60, "unk60");
-static_assert(offsetof(Struct_1412c05e0_request, unk68) == 0x68, "unk68");
-static_assert(offsetof(Struct_1412c05e0_request, unk70) == 0x70, "unk70");
+static_assert(offsetof(Struct_1412c05e0_request, lastHandle) == 0x58, "unk58");
+static_assert(offsetof(Struct_1412c05e0_request, handles) == 0x60, "unk60");
+static_assert(offsetof(Struct_1412c05e0_request, capacity) == 0x68, "unk68");
+static_assert(offsetof(Struct_1412c05e0_request, count) == 0x70, "unk70");
 
 // std::shared_ptr<request>; src: SHAPE
 struct Struct_1412c05e0_shared {
@@ -98,8 +98,8 @@ extern "C" Struct_1412c05e0_shared* sub_1412c05e0(Struct_1412c05e0_self* self /*
             callback->impl, &callbackCopy);
     BSPlatform_BNet_ContentQuery_Make(out, &callbackCopy, 1, 0, str_Authored);
 
-    for (unsigned int i = 0; i < self->unk18; ++i) {
-        void* entry = self->unk08[i];
+    for (unsigned int i = 0; i < self->count; ++i) {
+        void* entry = self->entries[i];
         if (out->rep)
             _InterlockedIncrement(&out->rep->uses);
         Struct_1412c05e0_request* request = out->ptr;
@@ -113,12 +113,12 @@ extern "C" Struct_1412c05e0_shared* sub_1412c05e0(Struct_1412c05e0_self* self /*
 
         Struct_1412c05e0_allocFunctor functor;
         functor.vtbl = vtbl_1417e16e8;
-        functor.array = &request->unk60;
-        unsigned index = BSTArrayBase_AddUninitialized(&request->unk70, &functor, request->unk68, 8);
+        functor.array = &request->handles;
+        unsigned index = BSTArrayBase_AddUninitialized(&request->count, &functor, request->capacity, 8);
         functor.vtbl = vtbl_1417e1408;
         if (index != 0xFFFFFFFFu)
-            request->unk60[index] = handle;
-        request->unk58 = handle;
+            request->handles[index] = handle;
+        request->lastHandle = handle;
     }
 
     // destroy the by-value callback parameter

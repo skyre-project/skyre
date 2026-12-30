@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_1406e3b30_unk18_el) == 0xC, "Struct_1406e3b30_unk18_
 namespace {
 // Struct_1406e3b30_tables: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e3b30_tables {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* scalarKeys;                        // 00  src: GUESS (medium)
+    void* scalars;                        // 08  src: GUESS (low)
+    void* vectorKeys;                        // 10  src: GUESS (medium)
+    void* vectors;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406e3b30_tables) == 0x20, "Struct_1406e3b30_tables layout");
 }
@@ -44,8 +44,8 @@ extern "C" void sub_1406e3b30(Struct_1406e3b30_tables* tables /* src: GUESS (med
     unsigned recordCount1 = 0;  // src: GUESS (medium)
     unsigned countOffset1 = saveBuffer->StartVariableSizedValue();  // src: GUESS (medium)
     for (unsigned i = 0; i < (unsigned)BSFixedString_length(tables); ++i) {  // src: GUESS (high)
-        int tag = ((signed char*)tables->unk00)[i] - 1;  // src: GUESS (medium)
-        float value = ((float*)tables->unk08)[i];  // src: GUESS (medium)
+        int tag = ((signed char*)tables->scalarKeys)[i] - 1;  // src: GUESS (medium)
+        float value = ((float*)tables->scalars)[i];  // src: GUESS (medium)
         saveBuffer->SaveDataEndian(&tag, 4);
         saveBuffer->SaveDataEndian(&value, 4);
         ++recordCount1;
@@ -54,9 +54,9 @@ extern "C" void sub_1406e3b30(Struct_1406e3b30_tables* tables /* src: GUESS (med
     // table 2: char-1 + 3 dwords records
     unsigned recordCount2 = 0;  // src: GUESS (medium)
     unsigned countOffset2 = saveBuffer->StartVariableSizedValue();  // src: GUESS (medium)
-    for (unsigned j = 0; j < (unsigned)BSFixedString_length(&tables->unk10); ++j) {  // src: GUESS (high)
-        int tag = ((signed char*)tables->unk10)[j] - 1;  // src: GUESS (medium)
-        char* src = (char*)ARRAY_ELEMENT(Struct_1406e3b30_unk18_el, tables->unk18, j);  // src: GUESS (medium)
+    for (unsigned j = 0; j < (unsigned)BSFixedString_length(&tables->vectorKeys); ++j) {  // src: GUESS (high)
+        int tag = ((signed char*)tables->vectorKeys)[j] - 1;  // src: GUESS (medium)
+        char* src = (char*)ARRAY_ELEMENT(Struct_1406e3b30_unk18_el, tables->vectors, j);  // src: GUESS (medium)
         saveBuffer->SaveDataEndian(&tag, 4);
         s64 remaining = 3;  // src: GUESS (medium)
         do {

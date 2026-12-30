@@ -42,7 +42,7 @@ namespace {
 // Struct_14038bca0_part: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038bca0_part {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C;  // 7C
+    unsigned char flags;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038bca0_part) == 0x7D, "Struct_14038bca0_part layout");
 }
@@ -464,7 +464,7 @@ void BGSBodyPartData::CollectFlaggedParts(Struct_14038bca0* list__p) {
         long long* slot = (long long*)this->parts;  // src: GUESS (high)
         do {
             Struct_14038bca0_part* part = (Struct_14038bca0_part*)*slot;  // src: GUESS (medium)
-            if (part && (part->unk7C & 2) != 0) {
+            if (part && (part->flags & 2) != 0) {
                 if (list->unk00) {
                     // One-time init of the MM heap before the first node allocation.
                     if (MemoryManager_Instance_uiinitFence != 2)

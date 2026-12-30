@@ -12,7 +12,7 @@ namespace {
 // Struct_14160acc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160acc0_self {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char tags[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160acc0_self) == 0x60, "Struct_14160acc0_self layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14160acc0_tag: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14160acc0_tag {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* label;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160acc0_tag) == 0x60, "Struct_14160acc0_tag layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_14160acc0_tagData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160acc0_tagData {
     unsigned char _pad_0[0xA8];
-    float unkA8;  // A8
+    float fontSize;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x2C];
-    void* unkD8;  // D8
+    void* cachedLayout;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14160acc0_tagData) == 0xE0, "Struct_14160acc0_tagData layout");
 }
@@ -42,7 +42,7 @@ namespace {
 struct Struct_14160acc0_tagList {
     unsigned char _pad_0[0x8];
     long long tagListEnd;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160acc0_tagList) == 0x18, "Struct_14160acc0_tagList layout");
 }
@@ -92,21 +92,21 @@ extern "C" void sub_14160acc0(Struct_14160acc0_self* self /* src: GUESS (high) *
     color.v = kVec4_0_0_1200_80;
     UI_tag_SetRect((UI_tag*)tag, &color);
 
-    Struct_14160acc0_tagData* tagData = (Struct_14160acc0_tagData*)((Struct_14160acc0_tag*)tag)->unk58;  // src: GUESS (medium)
-    if (kFloat_60 != tagData->unkA8) {
-        void* oldHandle = tagData->unkD8;  // src: GUESS (low)
+    Struct_14160acc0_tagData* tagData = (Struct_14160acc0_tagData*)((Struct_14160acc0_tag*)tag)->label;  // src: GUESS (medium)
+    if (kFloat_60 != tagData->fontSize) {
+        void* oldHandle = tagData->cachedLayout;  // src: GUESS (low)
         if (oldHandle)
             GRefCountNTSImpl_Release(oldHandle);
-        tagData->unkD8 = nullptr;
-        tagData->unkA8 = 60.0f;
+        tagData->cachedLayout = nullptr;
+        tagData->fontSize = 60.0f;
     }
 
     UI_tag_SetText((UI_tag*)tag, text);
 
     // array at +0x58 of self: begin, end, capacity
-    Struct_14160acc0_tagList* tagList = (Struct_14160acc0_tagList*)&self->unk58;  // src: GUESS (medium)
+    Struct_14160acc0_tagList* tagList = (Struct_14160acc0_tagList*)&self->tags;  // src: GUESS (medium)
     unsigned long long* tagListEnd = (unsigned long long*)tagList->tagListEnd;  // src: GUESS (medium)
-    if ((unsigned long long*)tagList->unk10 == tagListEnd) {
+    if ((unsigned long long*)tagList->capacityEnd == tagListEnd) {
         std_vector_EmplaceReallocate_391c0(tagList, tagListEnd, &tagBits);
     } else {
         *tagListEnd = (unsigned long long)tag;

@@ -9,10 +9,10 @@ namespace {
 // Struct_140ed72e0_sink: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed72e0_sink {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned long long unk20;           // 20
+    unsigned long long position;           // 10  src: GUESS (low)
+    unsigned int capacity;                 // 18  src: GUESS (low)
+    unsigned int bytesRead;                 // 1C  src: GUESS (low)
+    unsigned long long dataStart;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed72e0_sink) == 0x28, "Struct_140ed72e0_sink layout");
 }
@@ -29,11 +29,11 @@ extern "C" int sub_140ed72e0(BSResourceAsyncRequest* self /* src: GUESS (medium)
         if (sink) {
             if (n) {
                 // Bytes of the sink not yet covered by this read
-                unsigned long long span = sink->unk20 - sink->unk10;  // src: GUESS (low)
+                unsigned long long span = sink->dataStart - sink->position;  // src: GUESS (low)
                 if (n > span) {
                     unsigned credit = n - span;  // src: GUESS (low)
-                    if (credit > sink->unk18) credit = sink->unk18;
-                    sink->unk1C = credit;
+                    if (credit > sink->capacity) credit = sink->capacity;
+                    sink->bytesRead = credit;
                     *(unsigned long long*)self->callback += *outSize;
                 }
                 self->callback = 0;  // detach sink

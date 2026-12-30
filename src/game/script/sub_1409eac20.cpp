@@ -16,7 +16,7 @@ namespace {
 // Struct_1409eac20_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409eac20_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eac20_cur) == 0x10, "Struct_1409eac20_cur layout");
 }
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1409eac20_unk00) == 0x218, "Struct_1409eac20_unk00 l
 namespace {
 // Struct_1409eac20_vmSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eac20_vmSlot {
-    Struct_1409eac20_unk00* unk00;  // 00
+    Struct_1409eac20_unk00* skyrimVm;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eac20_vmSlot) == 0x8, "Struct_1409eac20_vmSlot layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1409eac20_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eac20_mgr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eac20_mgr) == 0xC, "Struct_1409eac20_mgr layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1409eac20_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eac20_form {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409eac20_form) == 0x18, "Struct_1409eac20_form layout");
@@ -61,7 +61,7 @@ namespace {
 // Struct_1409eac20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eac20_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -87,18 +87,18 @@ extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (
     char* end = 0;  // src: GUESS (medium)
     char* last;  // src: GUESS (medium)
     if (entries) {
-        end = entries + (unsigned long long)table->unk04 * 0x10;
+        end = entries + (unsigned long long)table->capacity * 0x10;
         cur = (Struct_1409eac20_cur*)entries;
         bool found = false;  // src: GUESS (high)
         do {
             if ((char*)cur >= end)
                 break;
-            if (cur->unk08)
+            if (cur->next)
                 found = true;
             else
                 ++cur;
         } while (!found);
-        last = entries + (unsigned long long)table->unk04 * 0x10;
+        last = entries + (unsigned long long)table->capacity * 0x10;
     } else {
         last = 0;
     }
@@ -107,10 +107,10 @@ extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (
     do {
         Struct_1409eac20_form* form = (Struct_1409eac20_form*)*(char**)cur;  // src: GUESS (high)
         Struct_1409eac20_vmSlot* vmSlot = (Struct_1409eac20_vmSlot*)*vmRef;  // src: GUESS (medium)
-        if (form && !((form->unk10 >> 5) & 1)) {
+        if (form && !((form->formFlags >> 5) & 1)) {
             volatile Struct_1409eac20_mgr* mgr = 0;  // src: GUESS (medium)
             void* mgrObj = 0;  // src: GUESS (medium)
-            char* ref = vmSlot->unk00->unk210;  // src: GUESS (medium)
+            char* ref = vmSlot->skyrimVm->unk210;  // src: GUESS (medium)
             if (ref) {
                 mgr = (Struct_1409eac20_mgr*)ref;
                 _InterlockedIncrement((volatile long*)(ref + 8));
@@ -118,7 +118,7 @@ extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (
             }
             BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)mgr)->GetObjectHandlePolicy1();  // src: GUESS (medium)
             char* handle = (char*)policy->GetHandleForObject(0x3d, form);  // src: GUESS (high)
-            SkyrimVM* vm = (SkyrimVM*)(vmSlot->unk00);  // src: GUESS (high)
+            SkyrimVM* vm = (SkyrimVM*)(vmSlot->skyrimVm);  // src: GUESS (high)
             if (SkyrimVM_SendOnCellLoadEvents_guard > boot_tls2a08) {
                 crt_Init_thread_header(&SkyrimVM_SendOnCellLoadEvents_guard);
                 if (SkyrimVM_SendOnCellLoadEvents_guard == -1) {
@@ -134,12 +134,12 @@ extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (
             vm->RelayEvent(handle, g_strOnCellLoad, &zeroArgs, 0);
             BSScript_ZeroFunctionArguments_dtor(&zeroArgs);
             core1_tlsAllocTag = savedAllocTag;
-            if (_InterlockedExchangeAdd((volatile long*)&mgr->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&mgr->refCount, -1) == 1)
                 ((PolymorphicObject*)mgrObj)->DeletingDtor(1);
         }
         do
             ++cur;
-        while ((char*)cur < end && !cur->unk08);
+        while ((char*)cur < end && !cur->next);
     } while ((char*)cur != last);
     return 1;
 }

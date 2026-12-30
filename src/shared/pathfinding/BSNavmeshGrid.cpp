@@ -83,12 +83,12 @@ struct Struct_1411dd7d0_grid {
     unsigned int gridSize;                 // 00
     float columnSectionLen;                        // 04
     float rowSectionLen;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    unsigned int unk14;                 // 14
+    float minX;                        // 0C  src: GUESS (medium)
+    float minY;                        // 10  src: GUESS (medium)
+    unsigned int minZ;                 // 14  src: GUESS (medium)
     float maxX;                        // 18  src: GUESS (low)
     float maxY;                        // 1C  src: GUESS (low)
-    unsigned int unk20;                 // 20
+    unsigned int maxZ;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* gridData;  // 28  // src: FO4_PDB (confidence: medium) (BSNavmeshGrid::GridData)
 };
@@ -120,12 +120,12 @@ struct Struct_1411dd960_grid {
     unsigned int gridSize;                 // 00
     float columnSectionLen;                        // 04
     float rowSectionLen;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float minX;                        // 0C  src: GUESS (medium)
+    float minY;                        // 10  src: GUESS (medium)
+    float minZ;                        // 14  src: GUESS (medium)
+    float maxX;                        // 18  src: GUESS (medium)
+    float maxY;                        // 1C  src: GUESS (medium)
+    float maxZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* gridData;  // 28
 };
@@ -274,17 +274,17 @@ void BSNavmeshGrid::SetBoundingExtents(const uint32_t* origin /* src: GUESS (med
     SKD_FN(1411dd7d0);
     Struct_1411dd7d0_grid* grid /* src: GUESS (medium) */ = (Struct_1411dd7d0_grid*)this;
     // origin (3 dwords) is copied verbatim into grid+0x0C..0x14
-    *(uint32_t*)&grid->unk0C = origin[0];
-    *(uint32_t*)&grid->unk10 = origin[1];
-    grid->unk14 = origin[2];
+    *(uint32_t*)&grid->minX = origin[0];
+    *(uint32_t*)&grid->minY = origin[1];
+    grid->minZ = origin[2];
     float maxX = bounds[0];  // src: GUESS (medium)
     grid->maxX = maxX;
     float maxY = bounds[1];  // src: GUESS (medium)
     grid->maxY = maxY;
-    grid->unk20 = *(const uint32_t*)&bounds[2];
+    grid->maxZ = *(const uint32_t*)&bounds[2];
 
-    float extentY = maxY - grid->unk10;  // src: GUESS (medium)
-    float extentX = maxX - grid->unk0C;  // src: GUESS (medium)
+    float extentY = maxY - grid->minY;  // src: GUESS (medium)
+    float extentX = maxX - grid->minX;  // src: GUESS (medium)
 
     // dimension grows with item count: 1 for small sets, else count/50 + 2, clamped to [2, 12]
     unsigned int gridDim;  // src: GUESS (medium)
@@ -320,12 +320,12 @@ void BSNavmeshGrid::Write(BSPathingStreamWrite* stream /* src: FO4_PDB */ /* src
     stream->DoWrite_4(grid->gridSize);
     stream->DoWrite_1(grid->columnSectionLen);
     stream->DoWrite_1(grid->rowSectionLen);
-    stream->DoWrite_1(grid->unk0C);
-    stream->DoWrite_1(grid->unk10);
-    stream->DoWrite_1(grid->unk14);
-    stream->DoWrite_1(grid->unk18);
-    stream->DoWrite_1(grid->unk1C);
-    stream->DoWrite_1(grid->unk20);
+    stream->DoWrite_1(grid->minX);
+    stream->DoWrite_1(grid->minY);
+    stream->DoWrite_1(grid->minZ);
+    stream->DoWrite_1(grid->maxX);
+    stream->DoWrite_1(grid->maxY);
+    stream->DoWrite_1(grid->maxZ);
 
     uint32_t dim = grid->gridSize;  // src: GUESS (medium) grid side length
     uint32_t cellCount = dim * dim;  // src: GUESS (medium) cells in the grid

@@ -8,7 +8,7 @@ namespace {
 // Struct_140dae9e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dae9e0_a2 {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dae9e0_a2) == 0xF8, "Struct_140dae9e0_a2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140dae9e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dae9e0_a3 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dae9e0_a3) == 0x28, "Struct_140dae9e0_a3 layout");
 }
@@ -35,13 +35,13 @@ extern "C" void** sub_140dae9e0(GVClass_141a327d8* self, Struct_140dae9e0_a2* en
     };
     Pair p;
     char propertyFlags;
-    long long* stringContext = &environment->unkF0;
+    long long* stringContext = &environment->globalContext;
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = GASPointObject_vftable;
     self->unk20 = GASPointObject_vftable_GASObjectInterface;
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)*stringContext, 0xe);
     GASObject_Set_proto(&self->unk20, stringContext, (char*)protoObj);
-    char* obj = (char*)&sourceObject->unk20;
+    char* obj = (char*)&sourceObject->objectInterface;
     p.a[0] = 0;
     p.b[0] = 0;
     (*(void (**)(char*, long long*, long long, char*))(*(char**)obj + 0x58))(obj, stringContext, *stringContext + 0x418, p.a);

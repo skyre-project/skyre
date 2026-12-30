@@ -4,14 +4,14 @@
 namespace {
 // Struct_140edde50_dir: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140edde50_dir {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float entryXX;                        // 00  src: GUESS (medium)
+    float entryXY;                        // 04  src: GUESS (medium)
+    float entryXZ;                        // 08  src: GUESS (medium)
+    float entryYX;                        // 0C  src: GUESS (medium)
+    float entryYY;                        // 10  src: GUESS (medium)
     float axisZ;                        // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    float unk20;  // 20
+    float entryZZ;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140edde50_dir) == 0x28, "Struct_140edde50_dir layout");
@@ -36,16 +36,16 @@ extern "C" char sub_140edde50(Struct_140edde50_dir* dir /* src: GUESS (low) */, 
         goto L5;
     if (pitch <= -1.5707964f) {
         // gimbal lock: pitch at +/-90 deg, yaw is folded into the first angle
-        float angle = FastATan2Approx(-dir->unk04, dir->unk00);  // src: GUESS (medium)
+        float angle = FastATan2Approx(-dir->entryXY, dir->entryXX);  // src: GUESS (medium)
         *outAngleB = 0.0f;
         *outAngleA = angle;
         return 0;
     }
-    *outAngleA = -FastATan2Approx(dir->unk08, dir->unk20);
-    *outAngleB = -FastATan2Approx(dir->unk0C, dir->unk10);
+    *outAngleA = -FastATan2Approx(dir->entryXZ, dir->entryZZ);
+    *outAngleB = -FastATan2Approx(dir->entryYX, dir->entryYY);
     return 1;
 L5: {
-    float angle = -FastATan2Approx(-dir->unk04, dir->unk00);  // src: GUESS (medium)
+    float angle = -FastATan2Approx(-dir->entryXY, dir->entryXX);  // src: GUESS (medium)
     *outAngleB = 0.0f;
     *outAngleA = angle;
 }

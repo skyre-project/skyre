@@ -8,11 +8,11 @@ namespace {
 // Struct_1410312d0_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410312d0_info {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int rowPitch;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int slicePitch;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    long long unk28;  // 28
+    long long pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410312d0_info) == 0x30, "Struct_1410312d0_info layout");
 }
@@ -20,15 +20,15 @@ static_assert(sizeof(Struct_1410312d0_info) == 0x30, "Struct_1410312d0_info layo
 namespace {
 // Struct_1410312d0_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410312d0_params {
-    unsigned int unk00;  // 00
+    unsigned int width;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned int unk08;  // 08
+    unsigned int height;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned int unk18;  // 18
+    unsigned int rowPitch;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int slicePitch;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410312d0_params) == 0x30, "Struct_1410312d0_params layout");
 }
@@ -53,7 +53,7 @@ extern "C" int sub_1410312d0(Struct_1410312d0_params* params /* src: GUESS (low)
         if ((*(int (**)(void*, void*, void*, int*))(*(char**)query + 0x48))(query, key, outName, &found) >= 0 && found) {
             submitted[0] = 0;
             hr = (*(int (**)(void*, unsigned int, unsigned int, void*, unsigned int, unsigned int, void*, void**))(*(char**)ifaceCopy + 0xa0))(
-                ifaceCopy, params->unk00, params->unk08, key, params->unk18, params->unk20, params->unk28, submitted);
+                ifaceCopy, params->width, params->height, key, params->rowPitch, params->slicePitch, params->pixels, submitted);
             if (hr >= 0) {
                 // Map the flag's mode bits to a value for the next call.
                 int modeBits = flags & 0xF0000;  // src: GUESS (medium)
@@ -71,8 +71,8 @@ extern "C" int sub_1410312d0(Struct_1410312d0_params* params /* src: GUESS (low)
                 if (hr >= 0) {
                     // Finalize using values read from info.
                     hr = (*(int (**)(void*, int, unsigned int, unsigned int, long long))(*(char**)query + 0x38))(
-                        query, 0, info->unk18, info->unk20,
-                        info->unk28);
+                        query, 0, info->rowPitch, info->slicePitch,
+                        info->pixels);
                     if (hr >= 0)
                         hr = 0;
                 }

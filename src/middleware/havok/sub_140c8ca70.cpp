@@ -11,7 +11,7 @@ namespace {
 // Struct_140c8ca70_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8ca70_tls {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* heapAllocator;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8ca70_tls) == 0x60, "Struct_140c8ca70_tls layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140c8ca70_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8ca70_a3 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* collectionFilter;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8ca70_a3) == 0x28, "Struct_140c8ca70_a3 layout");
 }
@@ -41,11 +41,11 @@ extern "C" void* sub_140c8ca70(void* bodyA, void* bodyB, Struct_140c8ca70_a3* in
     hkpShapeCollectionAgent* streamAgent;
     void* heldManager;
     if (mgr) {
-        void* obj = input->unk20;
+        void* obj = input->collectionFilter;
         streamType = (*(int (**)(void*, void*, void*, void*))(*(char**)obj + 0x18))(obj, bodyB, bodyA, input);
         if (!streamType) {
             Struct_140c8ca70_tls* tls = (Struct_140c8ca70_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            void* mm = tls->unk58;
+            void* mm = tls->heapAllocator;
             hkpConvexListAgent* o = (hkpConvexListAgent*)((hkMemoryAllocator*)mm)->blockAlloc(0xA0);
             o->memSizeAndFlags = 0xA0;
             return hkpConvexListAgent_ctor(o, bodyA, bodyB, input, mgr);
@@ -55,7 +55,7 @@ extern "C" void* sub_140c8ca70(void* bodyA, void* bodyB, Struct_140c8ca70_a3* in
             if (typeMinusOne != 1)
                 return 0;
             Struct_140c8ca70_tls* tls = (Struct_140c8ca70_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            void* mm = tls->unk58;
+            void* mm = tls->heapAllocator;
             hkpConvexListAgent* o = (hkpConvexListAgent*)((hkMemoryAllocator*)mm)->blockAlloc(0x90);
             o->memSizeAndFlags = 0x90;
             hkpGskfAgent_ctor(o, bodyA, bodyB, mgr);
@@ -63,12 +63,12 @@ extern "C" void* sub_140c8ca70(void* bodyA, void* bodyB, Struct_140c8ca70_a3* in
             goto LABEL_11;
         }
         Struct_140c8ca70_tls* tls = (Struct_140c8ca70_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* mm = tls->unk58;
+        void* mm = tls->heapAllocator;
         streamAgent = (hkpShapeCollectionAgent*)((hkMemoryAllocator*)mm)->blockAlloc(0x68);
         heldManager = mgr;
     } else {
         Struct_140c8ca70_tls* tls = (Struct_140c8ca70_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* mm = tls->unk58;
+        void* mm = tls->heapAllocator;
         streamAgent = (hkpShapeCollectionAgent*)((hkMemoryAllocator*)mm)->blockAlloc(0x68);
         heldManager = 0;
     }

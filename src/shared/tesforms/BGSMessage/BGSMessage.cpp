@@ -204,8 +204,8 @@ namespace {
 // Struct_140323e90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140323e90_self {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    void* unk58;                        // 58
+    unsigned char menuButtons[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSMessage)
+    void* nextButton;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140323e90_self) == 0x60, "Struct_140323e90_self layout");
 }
@@ -226,8 +226,8 @@ struct MemoryManager;
 namespace {
 // Struct_140323e90_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140323e90_newNode {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140323e90_newNode) == 0x10, "Struct_140323e90_newNode layout");
 }
@@ -588,25 +588,25 @@ void BGSMessage::AddButton(void* node__p) {
     Opaque_140323e90_node* node /* src: GUESS (medium) */ = (Opaque_140323e90_node*)node__p;
     if (!node)
         return;
-    Struct_140323e90_newNode* tail = (Struct_140323e90_newNode*)&self->unk50;  // src: GUESS (medium)
-    Struct_140323e90_cur* cur = (Struct_140323e90_cur*)self->unk58;  // src: GUESS (medium)
+    Struct_140323e90_newNode* tail = (Struct_140323e90_newNode*)&self->menuButtons;  // src: GUESS (medium)
+    Struct_140323e90_cur* cur = (Struct_140323e90_cur*)self->nextButton;  // src: GUESS (medium)
     while (cur) {
         tail = (Struct_140323e90_newNode*)cur;
         cur = cur->next;
     }
-    if (tail->unk00) {
+    if (tail->item) {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         Struct_140323e90_newNode* newNode = (Struct_140323e90_newNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
         if (newNode) {
-            newNode->unk00 = node;
-            newNode->unk08 = 0;
-            tail->unk08 = newNode;
+            newNode->item = node;
+            newNode->next = 0;
+            tail->next = newNode;
         } else {
-            tail->unk08 = 0;
+            tail->next = 0;
         }
     } else {
-        tail->unk00 = node;
+        tail->item = node;
     }
 }
 

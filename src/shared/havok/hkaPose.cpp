@@ -19,7 +19,7 @@
 namespace {
 // Struct_140a9f6c0_a2_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140a9f6c0_a2_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char transform[0x30];  // 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -43,8 +43,8 @@ namespace {
 // Struct_140a9f6c0_localXf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a9f6c0_localXf {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a9f6c0_localXf) == 0x28, "Struct_140a9f6c0_localXf layout");
 }
@@ -52,8 +52,8 @@ namespace {
 // Struct_140a9f6c0_outXf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a9f6c0_outXf {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a9f6c0_outXf) == 0x28, "Struct_140a9f6c0_outXf layout");
 }
@@ -167,11 +167,11 @@ static_assert(sizeof(Struct_140aa00d0_rec_unk00) == 0x34, "Struct_140aa00d0_rec_
 namespace {
 // Struct_140aa00d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa00d0_rec {
-    Struct_140aa00d0_rec_unk00* unk00;  // 00
-    unsigned char unk08[0x20];          // 08
-    void* unk28;                        // 28
+    Struct_140aa00d0_rec_unk00* skeleton;  // 00  src: GUESS (medium)
+    unsigned char localPose[0x20];          // 08  src: GUESS (medium)
+    void* boneFlags;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned short unk38;  // 38
+    unsigned short syncFlags;  // 38  src: GUESS (low)
     unsigned char _pad_3A[0x6];
 };
 static_assert(sizeof(Struct_140aa00d0_rec) == 0x40, "Struct_140aa00d0_rec layout");
@@ -311,12 +311,12 @@ static_assert(sizeof(Struct_140aa0110_self_unk00) == 0x34, "Struct_140aa0110_sel
 namespace {
 // Struct_140aa0110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa0110_self {
-    Struct_140aa0110_self_unk00* unk00;  // 00
+    Struct_140aa0110_self_unk00* skeleton;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x10];          // 18
-    void* unk28;                        // 28
+    unsigned char modelPose[0x10];          // 18  src: GUESS (medium)
+    void* boneFlags;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned short unk38;  // 38
+    unsigned short syncFlags;  // 38  src: GUESS (low)
     unsigned char _pad_3A[0x6];
 };
 static_assert(sizeof(Struct_140aa0110_self) == 0x40, "Struct_140aa0110_self layout");
@@ -332,7 +332,7 @@ namespace {
 // Struct_140aa0150_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aa0150_unk00 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa0150_unk00) == 0x34, "Struct_140aa0150_unk00 layout");
 }
@@ -405,8 +405,8 @@ char* hkaPose::accessBoneLocalSpace(int bone /* src: GUESS (high) */) {
             Struct_140a9f6c0_outXf* outXf = (Struct_140a9f6c0_outXf*)&((Struct_140a9f6c0_a2_el*)pose->out)[boneIdx];  // src: GUESS (medium) (output transform of bone)
             const Struct_140a9f6c0_localXf* localXf = (Struct_140a9f6c0_localXf*)&((Struct_140a9f6c0_a1_el*)localBase)[boneIdx];  // src: GUESS (medium) (local transform of bone)
             *(__m128*)outXf = *(const __m128*)localXf;
-            (*(__m128*)&outXf->unk10) = *(const __m128*)&localXf->unk10;
-            *(__m128*)&outXf->unk20 = *(const __m128*)&localXf->unk20[0];
+            (*(__m128*)&outXf->rotation) = *(const __m128*)&localXf->rotation;
+            *(__m128*)&outXf->scale = *(const __m128*)&localXf->scale[0];
         } else {
             char* parentXf;  // src: GUESS (medium) (transform used as parent)
             if (flags[pIdx] & 2)
@@ -436,15 +436,15 @@ void* hkaPose::accessUnsyncedPoseLocalSpace() {
     SKD_FN(140aa00d0);
     Struct_140aa00d0_rec* rec = (Struct_140aa00d0_rec*)this;
     s64 index = 0;  // src: GUESS (high) loop index over the state array
-    long long count = rec->unk00->unk30;  // src: GUESS (medium) number of state entries
+    long long count = rec->skeleton->unk30;  // src: GUESS (medium) number of state entries
     if (count > 0) {
 #pragma loop(no_vector)
         do {
-            ((int*)rec->unk28)[index++] = 2;
+            ((int*)rec->boneFlags)[index++] = 2;
         } while (index < count);
     }
-    rec->unk38 = 0x100;
-    return &rec->unk08;
+    rec->syncFlags = 0x100;
+    return &rec->localPose;
 }
 
 // sub_140aa01e0  name: hkaPose::enforceSkeletonConstraintsLocalSpace  // src: LE_MAP (?enforceSkeletonConstraintsLocalSpace@hkaPose@@QAEXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
@@ -704,10 +704,10 @@ void hkaPose::syncModelSpace() {
 char* hkaPose::accessUnsyncedPoseModelSpace() {
     SKD_FN(140aa0110);
     Struct_140aa0110_self* self /* src: GUESS (high) */ = (Struct_140aa0110_self*)this;
-    long long n = self->unk00->unk30;  // src: GUESS (medium) element count at +0x30 of the first pointee
-    for (long long i = 0; i < n; ++i) ((int*)self->unk28)[i] = 1;  // src: GUESS (medium) loop index; fills an int array with 1
-    self->unk38 = 1;
-    return (char*)&self->unk18;
+    long long n = self->skeleton->unk30;  // src: GUESS (medium) element count at +0x30 of the first pointee
+    for (long long i = 0; i < n; ++i) ((int*)self->boneFlags)[i] = 1;  // src: GUESS (medium) loop index; fills an int array with 1
+    self->syncFlags = 1;
+    return (char*)&self->modelPose;
 }
 
 // sub_140aa0150  name: hkaPose::setToReferencePose  // src: FO4_PDB (order: between 140aa00d0 and 140aa01e0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 144, here 132)
@@ -725,7 +725,7 @@ void hkaPose::setToReferencePose() {
     SKD_FN(140aa0150);
     Struct_14106fbe0* self /* src: GUESS (medium) */ = (Struct_14106fbe0*)this;
     hkString_memCpy((char*)self->unk08, (char*)((hkaSkeleton*)self->unk00)->referencePose.data,
-                    (char*)(unsigned int)((((Struct_140aa0150_unk00*)self->unk00)->unk30 * 3) << 4));
+                    (char*)(unsigned int)((((Struct_140aa0150_unk00*)self->unk00)->boneCount * 3) << 4));
     // fill the dword array at +0x28 with 2, one entry per bone
     for (int i = 0; i < ((hkaSkeleton*)self->unk00)->bones.size; ++i) {
         ((int*)self->unk28)[i] = 2;

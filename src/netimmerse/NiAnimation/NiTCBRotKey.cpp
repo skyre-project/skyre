@@ -68,7 +68,7 @@ namespace {
 // Struct_140f96220_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f96220_block {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f96220_block) == 0x10, "Struct_140f96220_block layout");
 }
@@ -83,8 +83,8 @@ static_assert(sizeof(Struct_140f96220_slot_2) == 0x18, "Struct_140f96220_slot_2 
 namespace {
 // Struct_140f96220_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f96220_slot {
-    float unk00;                        // 00
-    unsigned char unk04[0x10];          // 04  src: SHAPE (embedded object: address only)
+    float time;                        // 00  src: GUESS (medium)
+    unsigned char rotation[0x10];          // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_14[0x8];
     unsigned int unk1C;  // 1C
 };
@@ -283,7 +283,7 @@ char NiTCBRotKey::Insert(float key /* src: GUESS (medium) */, s64* arrayPtr /* s
     char* data;  // src: GUESS (medium) element region after header
     if (block) {
         block->count = newCount;
-        data = (char*)&block->unk08;
+        data = (char*)&block->items;
         EHVectorConstructorIterator(data, 0x40, newCount, (void(__cdecl*)(void*))NiTCBRotKey_ctor, EmptyFunction_96ce0);
     } else {
         data = 0;
@@ -302,8 +302,8 @@ char NiTCBRotKey::Insert(float key /* src: GUESS (medium) */, s64* arrayPtr /* s
     NiRotKey_GenInterpDefault(&payload, key, elems, 3, curCount, 0x40);
 
     Struct_140f96220_slot* slot = (Struct_140f96220_slot*)(data + 0x40 * (unsigned long long)index);  // src: GUESS (medium) new element address
-    slot->unk00 = key;
-    (*(__m128i*)&slot->unk04) = payload;
+    slot->time = key;
+    (*(__m128i*)&slot->rotation) = payload;
     *(unsigned long long*)((Struct_140f96220_slot_2*)slot)->unk14 = 0;
     slot->unk1C = 0;
     ++*count;

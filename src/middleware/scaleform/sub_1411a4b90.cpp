@@ -8,9 +8,9 @@ namespace {
 // Struct_1411a4b90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a4b90_a1 {
     unsigned char _pad_0[0x28];
-    char unk28;  // 28
+    char isArray;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
-    void* unk30;  // 30
+    void* handlers;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a4b90_a1) == 0x38, "Struct_1411a4b90_a1 layout");
 }
@@ -20,8 +20,8 @@ extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n); 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_1411a4b90(Struct_1411a4b90_a1* self /* src: GUESS (medium) */, char* removed /* src: GUESS (low) */) {
-    if (self->unk28) {
-        u64* unk30 = (u64*)self->unk30;
+    if (self->isArray) {
+        u64* unk30 = (u64*)self->handlers;
         unsigned index = 0;
         if (unk30[1]) {
             u64 curIndex = 0;
@@ -45,7 +45,7 @@ extern "C" void sub_1411a4b90(Struct_1411a4b90_a1* self /* src: GUESS (medium) *
                         crt_memmove(&data[curIndex], &data[curIndex + 1], 8 * (handlerCount - curIndex) - 8);
                         unk30[1] = unk30[1] - 1;
                     }
-                    handlers = (u64*)self->unk30;
+                    handlers = (u64*)self->handlers;
                     if (handlers[1] == 1)
                         break;
                 }
@@ -62,10 +62,10 @@ extern "C" void sub_1411a4b90(Struct_1411a4b90_a1* self /* src: GUESS (medium) *
                 obj = GMemory_pGlobalHeap;
                 ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, handlers);
             }
-            *(u64*)&self->unk30 = lastHandler;
-            self->unk28 = 0;
+            *(u64*)&self->handlers = lastHandler;
+            self->isArray = 0;
         }
-    } else if ((u64)self->unk30 == (u64)removed) {
-        self->unk30 = 0;
+    } else if ((u64)self->handlers == (u64)removed) {
+        self->handlers = 0;
     }
 }

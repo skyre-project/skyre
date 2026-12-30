@@ -10,7 +10,7 @@
 namespace {
 // Struct_140d42a40_ht_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d42a40_ht_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char nextIndex[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140d42a40_ht_el) == 0x18, "Struct_140d42a40_ht_el layout");
@@ -20,9 +20,9 @@ namespace {
 // Struct_140d42a40_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d42a40_ctx {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* emptyString;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x208];
-    void* unk220;  // 220
+    void* rootPath;  // 220  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42a40_ctx) == 0x228, "Struct_140d42a40_ctx layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140d42a40_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d42a40_mgr {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* emptyString;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42a40_mgr) == 0x18, "Struct_140d42a40_mgr layout");
 }
@@ -113,8 +113,8 @@ extern "C" void sub_140d42a40(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
     Struct_140d42a40_mgr* mgr = (Struct_140d42a40_mgr*)(*(void**)&movieRoot->pGlobalContext);
     pathCtx.ctx = (uintptr_t)mgr;
 
-    GFxStr s1((Obj*)mgr->unk10);
-    GFxStr s2((Obj*)((Struct_140d42a40_ctx*)pathCtx.ctx)->unk10);
+    GFxStr s1((Obj*)mgr->emptyString);
+    GFxStr s2((Obj*)((Struct_140d42a40_ctx*)pathCtx.ctx)->emptyString);
 
     if (GASEnvironment_ParsePath(&pathCtx, varPath, (void**)&s1.pNode, (void**)&s2.pNode)) {
         Obj* cur = s1.pNode;
@@ -148,7 +148,7 @@ extern "C" void sub_140d42a40(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
     } else {
         if (s2.pNode->length == 0)
             return;
-        s1.assign((Obj*)((Struct_140d42a40_ctx*)pathCtx.ctx)->unk220);
+        s1.assign((Obj*)((Struct_140d42a40_ctx*)pathCtx.ctx)->rootPath);
     }
 
     Obj* target = s1.pNode;
@@ -159,16 +159,16 @@ extern "C" void sub_140d42a40(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
         uint64_t mask = ht->sizeMask;
         uint64_t hash = (uint32_t)mask & target->hashFlags;
         int64_t idx = hash;
-        HashSlot* slot = (HashSlot*)((Struct_140d42a40_ht_el*)ht)[hash + 1].unk00;
+        HashSlot* slot = (HashSlot*)((Struct_140d42a40_ht_el*)ht)[hash + 1].nextIndex;
         if (slot->next != -2 && ((uint32_t)mask & slot->key->hashFlags) == hash) {
             while (((uint32_t)mask & slot->key->hashFlags) != hash || slot->key != target) {
                 idx = slot->next;
                 if (idx == -1)
                     goto not_found;
-                slot = (HashSlot*)((Struct_140d42a40_ht_el*)ht)[idx + 1].unk00;
+                slot = (HashSlot*)((Struct_140d42a40_ht_el*)ht)[idx + 1].nextIndex;
             }
             if (idx >= 0) {
-                HashSlot* foundSlot = (HashSlot*)((Struct_140d42a40_ht_el*)ht)[idx + 1].unk00;
+                HashSlot* foundSlot = (HashSlot*)((Struct_140d42a40_ht_el*)ht)[idx + 1].nextIndex;
                 if (foundSlot) {
                     EntryNode* head = foundSlot->val;
                     if (head) {

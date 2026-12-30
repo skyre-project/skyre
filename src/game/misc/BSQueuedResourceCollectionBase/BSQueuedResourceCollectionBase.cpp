@@ -16,7 +16,7 @@ namespace {
 struct Struct_140fc8540_self_b {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
+    unsigned int state;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x28];        // 10
 };
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140fc8540_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc8540_self {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C;  // 1C
+    unsigned char needsRemoval;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8540_self) == 0x1D, "Struct_140fc8540_self layout");
 }
@@ -156,11 +156,11 @@ unsigned int BSQueuedResourceCollectionBase::TryBeginProcessing() {
     SKD_FN(140fc8540);
     BSQueuedResourceCollectionBase* whole = (BSQueuedResourceCollectionBase*)((char*)this - 0x38);  // `this` is the BSResource::IEntryDB::PostFlushNotify part
     Struct_140fc8540_self* self /* src: GUESS (low) */ = (Struct_140fc8540_self*)this;
-    unsigned int expected = ((Struct_140fc8540_self_b*)self)[-1].unk0C;  // src: GUESS (medium)
+    unsigned int expected = ((Struct_140fc8540_self_b*)self)[-1].state;  // src: GUESS (medium)
     bool ok = false;  // src: GUESS (medium)
     if (!QueuedFile_QQueueing((char*)self - 0x38) && expected <= 1u) {
         // Claim the transition: 0/1 -> 3. Fences keep the state writes ordered around the call.
-        unsigned int prev = _InterlockedCompareExchange((volatile long*)&((Struct_140fc8540_self_b*)self)[-1].unk0C, 3, expected);  // src: GUESS (medium)
+        unsigned int prev = _InterlockedCompareExchange((volatile long*)&((Struct_140fc8540_self_b*)self)[-1].state, 3, expected);  // src: GUESS (medium)
         _mm_mfence();
         if (expected == prev) {
             _mm_mfence();
@@ -168,16 +168,16 @@ unsigned int BSQueuedResourceCollectionBase::TryBeginProcessing() {
                 ok = true;
             } else {
                 whole->busyCount = 0;
-                ((Struct_140fc8540_self_b*)self)[-1].unk0C = 4;
-                self->unk1C = (expected == 1u);
+                ((Struct_140fc8540_self_b*)self)[-1].state = 4;
+                self->needsRemoval = (expected == 1u);
                 QueuedFile_CheckFinished((char*)self - 0x38);
-                if (self->unk1C) {
+                if (self->needsRemoval) {
                     BSTaskManager_RemoveTask(pIOManager, (BSTask*)((char*)self - 0x38));
-                    self->unk1C = 0;
+                    self->needsRemoval = 0;
                 }
                 expected = 5;
             }
-            ((Struct_140fc8540_self_b*)self)[-1].unk0C = expected;
+            ((Struct_140fc8540_self_b*)self)[-1].state = expected;
             _mm_sfence();
         }
     }

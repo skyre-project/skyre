@@ -14,14 +14,14 @@ namespace {
 // Struct_14044ba30_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14044ba30_self {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short entryCount;  // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14044ba30_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044ba30_src {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long dataList;                    // 00  src: GUESS (medium)
+    long long uidList;                    // 08  src: GUESS (medium)
     unsigned short entryCount;               // 10  src: GUESS (low)
     char nextUID;                         // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_14044ba30_srcEntry) == 0x8, "Struct_14044ba30_srcEnt
 namespace {
 // Struct_14044ba30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044ba30_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long creator;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044ba30_node) == 0x18, "Struct_14044ba30_node layout");
@@ -80,7 +80,7 @@ void BGSPackageDataList::Copy(void* src__p) {
         u64 remaining = allocCount;  // src: GUESS (medium)
         long long byteOff = 0;  // src: GUESS (medium)
         do {
-            Struct_14044ba30_srcEntry* srcEntry = (Struct_14044ba30_srcEntry*)*(long long**)(byteOff + src->unk00);  // src: GUESS (medium)
+            Struct_14044ba30_srcEntry* srcEntry = (Struct_14044ba30_srcEntry*)*(long long**)(byteOff + src->dataList);  // src: GUESS (medium)
             long long* clone = 0;  // src: GUESS (medium)
             if (srcEntry) {
                 // key is read through the entry's vtable; the result addresses the hash lookup key
@@ -106,8 +106,8 @@ void BGSPackageDataList::Copy(void* src__p) {
                     if (node->next != 0) {
                         do {
                             clone = 0;
-                            if (node->unk00 == *keyPtr) {
-                                if ((void*)node->unk08 != 0) clone = (long long*)((IBSTCreator*)node->unk08)->CreateImpl();
+                            if (node->key == *keyPtr) {
+                                if ((void*)node->creator != 0) clone = (long long*)((IBSTCreator*)node->creator)->CreateImpl();
                                 break;
                             }
                             node = (Struct_14044ba30_node*)node->next;
@@ -123,11 +123,11 @@ void BGSPackageDataList::Copy(void* src__p) {
         long long flagIdx = 0;  // src: GUESS (medium)
         remaining = allocCount;
         do {
-            *(char*)(flagIdx + self->UIDsA) = *(char*)(flagIdx + src->unk08);
+            *(char*)(flagIdx + self->UIDsA) = *(char*)(flagIdx + src->uidList);
             remaining--;
             flagIdx++;
         } while (remaining != 0);
     }
-    ((Struct_14044ba30_self*)((long long*)self))->unk10 = entryCount;
+    ((Struct_14044ba30_self*)((long long*)self))->entryCount = entryCount;
     self->nextUID = src->nextUID;
 }

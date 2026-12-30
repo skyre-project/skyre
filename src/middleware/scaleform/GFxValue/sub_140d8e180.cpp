@@ -13,7 +13,7 @@ namespace {
 // Struct_140d8e180_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8e180_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8e180_p) == 0xC, "Struct_140d8e180_p layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d8e180_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8e180_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d8e180_v5) == 0x18, "Struct_140d8e180_v5 layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d8e180_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8e180_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d8e180_v8) == 0x18, "Struct_140d8e180_v8 layout");
@@ -79,7 +79,7 @@ extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
         mmfree(unk198->unk28);
         mmfree(unk198->unk10);
         Struct_140d8e180_v5* unk08 = (Struct_140d8e180_v5*)unk198->unk08;
-        if (--unk08->unk10 == 0)
+        if (--unk08->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)unk08);
         mmfree(unk198);
     }
@@ -90,16 +90,16 @@ extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
     }
     Struct_140d8e180_v8* unk1A8 = (Struct_140d8e180_v8*)self->unk1A8;
     if (unk1A8) {
-        int unk10 = unk1A8->unk10;
+        int unk10 = unk1A8->refCount;
         if (unk10 & 0x3ffffff) {
-            unk1A8->unk10 = unk10 - 1;
+            unk1A8->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk1A8);
         }
     }
     GRefCountImplCore_dtor_f3100(&self->unk180);
     GAutoPtr_GFxEditTextCharacter_CSSHolder_dtor(&self->unk170);
     Struct_140d8e180_p* p = (Struct_140d8e180_p*)((uintptr_t)self->unk168 & ~(uintptr_t)3);
-    if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)
         mmfree(p);
     GASValue_dtor(&self->unk140);
     GASStringNode* unk138 = (GASStringNode*)self->unk138;

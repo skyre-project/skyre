@@ -12,11 +12,11 @@ namespace {
 // Struct_1400f2ed0_DAT_14324f0e8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1400f2ed0_DAT_14324f0e8 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned char capacity[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int freeIndex;                 // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x300];
-    unsigned long long unk318;          // 318
+    unsigned long long entries;          // 318  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400f2ed0_DAT_14324f0e8) == 0x320, "Struct_1400f2ed0_DAT_14324f0e8 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1400f2ed0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1400f2ed0_base {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;                        // 2A08
+    int initEpoch;                        // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400f2ed0_base) == 0x2A0C, "Struct_1400f2ed0_base layout");
 }
@@ -58,15 +58,15 @@ extern "C" int sub_1400f2ed0(void) {
     try {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
         Struct_1400f2ed0_base* base = (Struct_1400f2ed0_base*)tls[g_tls_index];
-        int cur = base->unk2A08;
+        int cur = base->initEpoch;
         if (MovementControllerAI_LoadSet_guard > cur) {
             crt_Init_thread_header(&MovementControllerAI_LoadSet_guard);
             if (MovementControllerAI_LoadSet_guard == -1) {
                 crt_memset(MovementControllerAI_LoadSet_static_data_3, 0, 0x320);
-                *(unsigned long long*)((Struct_1400f2ed0_DAT_14324f0e8*)MovementControllerAI_LoadSet_static_data_3)->unk04 = 0;
-                ((Struct_1400f2ed0_DAT_14324f0e8*)MovementControllerAI_LoadSet_static_data_3)->unk0C = 0;
-                ((Struct_1400f2ed0_DAT_14324f0e8*)MovementControllerAI_LoadSet_static_data_3)->unk10 = (void*)MovementControllerAI_LoadSet_static_data;
-                ((Struct_1400f2ed0_DAT_14324f0e8*)MovementControllerAI_LoadSet_static_data_3)->unk318 = 0;
+                *(unsigned long long*)((Struct_1400f2ed0_DAT_14324f0e8*)MovementControllerAI_LoadSet_static_data_3)->capacity = 0;
+                ((Struct_1400f2ed0_DAT_14324f0e8*)MovementControllerAI_LoadSet_static_data_3)->freeIndex = 0;
+                ((Struct_1400f2ed0_DAT_14324f0e8*)MovementControllerAI_LoadSet_static_data_3)->sentinel = (void*)MovementControllerAI_LoadSet_static_data;
+                ((Struct_1400f2ed0_DAT_14324f0e8*)MovementControllerAI_LoadSet_static_data_3)->entries = 0;
                 crt_atexit(dtor_14179da60);
                 crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard);
             }

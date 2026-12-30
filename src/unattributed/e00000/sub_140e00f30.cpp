@@ -6,7 +6,7 @@ namespace {
 // Struct_140e00f30_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e00f30_inner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e00f30_inner) == 0x10, "Struct_140e00f30_inner layout");
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_140e00f30_inner) == 0x10, "Struct_140e00f30_inner la
 namespace {
 // Struct_140e00f30_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e00f30_entry {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e00f30_entry) == 0x10, "Struct_140e00f30_entry layout");
 }
@@ -35,14 +35,14 @@ extern "C" long long* sub_140e00f30(char* self /* src: GUESS (medium) */, long l
     s64* slotPtr = (s64*)(self + (slotIndex + 0x7b) * 0x50);  // src: GUESS (low)
     Struct_140e00f30_entry* entry = (Struct_140e00f30_entry*)(*slotPtr);  // src: GUESS (medium)
     if (entry) {
-        Struct_140e00f30_inner* inner = (Struct_140e00f30_inner*)entry->unk08;  // src: GUESS (medium)
+        Struct_140e00f30_inner* inner = (Struct_140e00f30_inner*)entry->character;  // src: GUESS (medium)
         if (inner) {
-            result = (Struct_140e00f30_inner*)entry->unk08;
-            result->unk08 = inner->unk08 + 1;
-            result->unk08 = result->unk08 + 1;
+            result = (Struct_140e00f30_inner*)entry->character;
+            result->refCount = inner->refCount + 1;
+            result->refCount = result->refCount + 1;
         } else {
             // refcount drop; free through the vtable when it reaches zero
-            if (--entry->unk00 == 0)
+            if (--entry->refCount == 0)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, entry);
             *slotPtr = 0;
         }

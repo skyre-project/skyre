@@ -8,7 +8,7 @@ namespace {
 // Struct_141487620_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141487620_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x130];         // 18  src: SHAPE (embedded object: address only)
+    unsigned char queue[0x130];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk148;                   // 148
     long long unk150;                   // 150
     unsigned char _pad_158[0x8];
@@ -108,6 +108,6 @@ extern "C" __int64 sub_141487620(Struct_141487620_a1* self /* src: GUESS (medium
     void* pair[2];
     pair[0] = (void*)res;
     pair[1] = (void*)&bnet_DeleteObject_8be50;
-    void* target = &self->unk18;
+    void* target = &self->queue;
     return (*(__int64 (**)(void*, void**))(*(void**)target))(target, pair);
 }

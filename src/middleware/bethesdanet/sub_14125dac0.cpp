@@ -7,7 +7,7 @@ namespace {
 // Struct_14125dac0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125dac0_a1 {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char contentIds[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14125dac0_a1) == 0x200, "Struct_14125dac0_a1 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14125dac0_it: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14125dac0_it {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* name;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_14125dac0_it) == 0x28, "Struct_14125dac0_it layout");
@@ -25,10 +25,10 @@ static_assert(sizeof(Struct_14125dac0_it) == 0x28, "Struct_14125dac0_it layout")
 namespace {
 // Struct_14125dac0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125dac0_arr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14125dac0_arr) == 0x18, "Struct_14125dac0_arr layout");
@@ -42,13 +42,13 @@ extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  
 
 extern "C" void sub_14125dac0(Struct_14125dac0_a1* self /* src: GUESS (medium) */, const char* entryName /* src: GUESS (medium) */) {
     if (!entryName || !*entryName) return;
-    Struct_14125dac0_arr* arr = (Struct_14125dac0_arr*)&self->unk1F8;
-    Struct_14125dac0_it* it = (Struct_14125dac0_it*)((arr->unk10) ? arr->unk00 : 0);
+    Struct_14125dac0_arr* arr = (Struct_14125dac0_arr*)&self->contentIds;
+    Struct_14125dac0_it* it = (Struct_14125dac0_it*)((arr->count) ? arr->entries : 0);
     for (;;) {
-        unsigned n = arr->unk10;
-        char* end = n ? arr->unk00 + 0x28 * (size_t)n : 0;
+        unsigned n = arr->count;
+        char* end = n ? arr->entries + 0x28 * (size_t)n : 0;
         if ((char*)it == end) break;
-        const char* nm = it->unk18;
+        const char* nm = it->name;
         if (!nm) nm = str_Empty_19;
         if (_stricmp(nm, entryName) == 0) return;
         ++it;
@@ -56,8 +56,8 @@ extern "C" void sub_14125dac0(Struct_14125dac0_a1* self /* src: GUESS (medium) *
     void* f[4];
     f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f[1] = arr;
-    unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, f, arr->unk08, 0x28);
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, f, arr->capacity, 0x28);
     f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFFu)
-        BSPlatform_ContentId_ContentId_FromPath(arr->unk00 + 0x28 * (size_t)idx, (void*)entryName);
+        BSPlatform_ContentId_ContentId_FromPath(arr->entries + 0x28 * (size_t)idx, (void*)entryName);
 }

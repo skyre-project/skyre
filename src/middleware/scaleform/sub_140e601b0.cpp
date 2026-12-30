@@ -11,8 +11,8 @@ struct Struct_140e601b0_self {
     long long unk20;                    // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    char* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    char* children;                        // 30  src: GUESS (medium)
+    unsigned int childCount;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140e601b0_self) == 0x40, "Struct_140e601b0_self layout");
@@ -34,10 +34,10 @@ extern "C" long long sub_140e601b0(void* node /* src: GUESS (medium) */, void** 
     result = (*(long long (**)(void*, long long*, unsigned long long))((char*)*ar + 0x48))(ar, &unk10, 8);
     *(unsigned int*)&unk10 = self->unk28;
     result = (*(long long (**)(void*, long long*, unsigned long long))((char*)*ar + 0x48))(ar, &unk10, 4);
-    *(unsigned int*)&unk10 = self->unk38;
+    *(unsigned int*)&unk10 = self->childCount;
     result = (*(long long (**)(void*, long long*, unsigned long long))((char*)*ar + 0x48))(ar, &unk10, 4);
-    for (i = 0; i < *(unsigned long long*)&self->unk38; ++i) {
-        result = sub_140e601b0(((void**)self->unk30)[i], ar, version);
+    for (i = 0; i < *(unsigned long long*)&self->childCount; ++i) {
+        result = sub_140e601b0(((void**)self->children)[i], ar, version);
     }
     return result;
 }

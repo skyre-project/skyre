@@ -4,9 +4,9 @@
 namespace {
 // Struct_14042b140_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042b140_vec {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entries;                        // 00  src: GUESS (medium)
+    void* entriesEnd;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042b140_vec) == 0x18, "Struct_14042b140_vec layout");
 }
@@ -22,18 +22,18 @@ struct Guard {
 };
 }
 extern "C" void sub_14042b140(Struct_14042b140_vec* vec /* src: GUESS (medium) */) {
-    char* begin = (char*)vec->unk00;  // src: GUESS (medium)
+    char* begin = (char*)vec->entries;  // src: GUESS (medium)
     if (begin) {
         Guard guard;  // src: GUESS (low)  // destructor issues a read/write barrier
-        char* end = (char*)vec->unk08;  // src: GUESS (medium)
+        char* end = (char*)vec->entriesEnd;  // src: GUESS (medium)
         if (begin != end) {
             do {
                 CRT_EHVectorDestructorIterator(begin + 8, 0x20, 4, (void (*)(void*))ReleaseContainerBuffer);
                 begin += 0x88;
             } while (begin != end);
-            begin = (char*)vec->unk00;
+            begin = (char*)vec->entries;
         }
-        unsigned long long byteCount = (unsigned long long)(((char*)vec->unk10 - begin) / 0x88) * 0x88;  // src: GUESS (medium)
+        unsigned long long byteCount = (unsigned long long)(((char*)vec->capacityEnd - begin) / 0x88) * 0x88;  // src: GUESS (medium)
         char* block = begin;  // src: GUESS (medium)
         if (byteCount >= 0x1000) {
             // large allocation: block header holds the original pointer
@@ -42,8 +42,8 @@ extern "C" void sub_14042b140(Struct_14042b140_vec* vec /* src: GUESS (medium) *
             if ((unsigned long long)((begin - block) - 8) > 0x1f) _invalid_parameter_noinfo_noreturn();
         }
         operator_delete_sized(block, byteCount);
-        vec->unk00 = 0;
-        vec->unk08 = 0;
-        vec->unk10 = 0;
+        vec->entries = 0;
+        vec->entriesEnd = 0;
+        vec->capacityEnd = 0;
     }
 }

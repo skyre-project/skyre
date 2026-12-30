@@ -8,9 +8,9 @@
 namespace {
 // Struct_140c3a870_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c3a870_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* vertices;                        // 00  src: GUESS (medium)
+    unsigned int vertexCount;                 // 08  src: GUESS (low)
+    unsigned int vertexStride;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c3a870_a2) == 0x10, "Struct_140c3a870_a2 layout");
 }
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140c3a870_a2) == 0x10, "Struct_140c3a870_a2 layout")
 namespace {
 // Struct_140c3a870_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c3a870_a3 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* planes;                        // 00  src: GUESS (medium)
+    int planeCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c3a870_a3) == 0x10, "Struct_140c3a870_a3 layout");
@@ -43,28 +43,28 @@ extern "C" __int64 sub_140c3a870(hkpConvexVerticesShape* self, Struct_140c3a870_
     self->planeEquations.capacityAndFlags = 0x80000000;
     self->connectivity = nullptr;
     int storageFlags = *(volatile int*)&self->planeEquations.capacityAndFlags;
-    if ((storageFlags & 0x3fffffff) < planeEquations->unk08) {
+    if ((storageFlags & 0x3fffffff) < planeEquations->planeCount) {
         if (storageFlags >= 0) {
             void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
             ((void (*)(void*, int, unsigned))vt[4])(hkContainerHeapAllocator_s_alloc, 0,
                                                     (storageFlags & 0x3fffffff) << 4);
         }
-        int byteCount = planeEquations->unk08 << 4;
+        int byteCount = planeEquations->planeCount << 4;
         void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
         self->planeEquations.data = ((void* (*)(void*, int*))vt[3])(hkContainerHeapAllocator_s_alloc, &byteCount);
         self->planeEquations.capacityAndFlags = byteCount / 16;
     }
     char* p = (char*)self->planeEquations.data;
-    long long n = planeEquations->unk08;
+    long long n = planeEquations->planeCount;
     self->planeEquations.size = n;
     if ((int)n > 0) {
-        long long d = (char*)planeEquations->unk00 - p;
+        long long d = (char*)planeEquations->planes - p;
         do {
             *(__m128*)p = *(__m128*)(p + d);
             p += 16;
             --n;
         } while (n);
     }
-    self->copyVertexData((char*)vertsIn->unk00, vertsIn->unk0C, vertsIn->unk08);
+    self->copyVertexData((char*)vertsIn->vertices, vertsIn->vertexStride, vertsIn->vertexCount);
     return (__int64)self;
 }

@@ -21,11 +21,11 @@ static_assert(sizeof(Struct_1406ddf80_unk00) == 0x10, "Struct_1406ddf80_unk00 la
 namespace {
 // Struct_1406ddf80_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ddf80_state {
-    Struct_1406ddf80_unk00* unk00;  // 00
+    Struct_1406ddf80_unk00* extraList;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* equipSlot;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20;  // 20
+    unsigned char isQueued;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1406ddf80_state) == 0x28, "Struct_1406ddf80_state layout");
@@ -40,22 +40,22 @@ extern "C" void sub_1406ddf80(char* ctx /* src: GUESS (low) */, Actor* self /* s
     (void)ctx;
     if (self) {
         // Drop a stale link when the state's head node has no successor.
-        if (state->unk00 && !state->unk00->unk08)
-            state->unk00 = 0;
-        if (state->unk20)
+        if (state->extraList && !state->extraList->unk08)
+            state->extraList = 0;
+        if (state->isQueued)
             Actor_QueueEquipObject(self, (TESBoundObject*)item, state);
         else
             self->EquipObject(item, (Struct_1406de920*)state);
-        if (item->formType != 0x17 || !state->unk10)
+        if (item->formType != 0x17 || !state->equipSlot)
             goto L15;
         {
             BGSEquipSlot* typeTagA = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (low)
             int stage;  // src: GUESS (medium)
-            if (BGSEquipSlot_CheckForSlotConflict((BGSEquipSlot*)state->unk10, typeTagA)) {
+            if (BGSEquipSlot_CheckForSlotConflict((BGSEquipSlot*)state->equipSlot, typeTagA)) {
                 stage = 0;
             } else {
                 BGSEquipSlot* typeTagB = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();  // src: GUESS (low)
-                if (!BGSEquipSlot_CheckForSlotConflict((BGSEquipSlot*)state->unk10, typeTagB))
+                if (!BGSEquipSlot_CheckForSlotConflict((BGSEquipSlot*)state->equipSlot, typeTagB))
                     goto L15;
                 stage = 1;
             }

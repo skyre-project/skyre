@@ -17,11 +17,11 @@
 namespace {
 // Struct_140f79dc0_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f79dc0_out {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int translateX;                 // 00  src: GUESS (low)
+    unsigned int translateY;                 // 04  src: GUESS (low)
+    unsigned int translateZ;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x10];
-    unsigned int unk1C;  // 1C
+    unsigned int scale;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f79dc0_out) == 0x20, "Struct_140f79dc0_out layout");
 }
@@ -237,11 +237,11 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
     SKD_FN(140f79dc0);
     (void)unusedArg;
     if (keyTime == this->lastTime) {
-        ((Struct_140f79dc0_out*)out)->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
-        ((Struct_140f79dc0_out*)out)->unk04 = *(uint32_t*)&this->transformValueTranslate.y;
-        ((Struct_140f79dc0_out*)out)->unk08 = *(uint32_t*)&this->transformValueTranslate.z;
+        ((Struct_140f79dc0_out*)out)->translateX = *(uint32_t*)&this->transformValueTranslate.x;
+        ((Struct_140f79dc0_out*)out)->translateY = *(uint32_t*)&this->transformValueTranslate.y;
+        ((Struct_140f79dc0_out*)out)->translateZ = *(uint32_t*)&this->transformValueTranslate.z;
         _mm_storeu_ps((float*)(out + 0x0c), _mm_loadu_ps(&this->transformValueRotateW));
-        ((Struct_140f79dc0_out*)out)->unk1C = *(uint32_t*)&this->transformValueScale;
+        ((Struct_140f79dc0_out*)out)->scale = *(uint32_t*)&this->transformValueScale;
         float inv = kFloat_NegMax;  // src: GUESS (medium)
         if (inv != this->transformValueScale || inv != this->transformValueRotateX || inv != this->transformValueTranslate.x) {
             return (unsigned int)(bool)(true);
@@ -318,11 +318,11 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
         this->transformValueScale = buf[0];
     }
 
-    ((Struct_140f79dc0_out*)out)->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
-    ((Struct_140f79dc0_out*)out)->unk04 = *(uint32_t*)&this->transformValueTranslate.y;
-    ((Struct_140f79dc0_out*)out)->unk08 = *(uint32_t*)&this->transformValueTranslate.z;
+    ((Struct_140f79dc0_out*)out)->translateX = *(uint32_t*)&this->transformValueTranslate.x;
+    ((Struct_140f79dc0_out*)out)->translateY = *(uint32_t*)&this->transformValueTranslate.y;
+    ((Struct_140f79dc0_out*)out)->translateZ = *(uint32_t*)&this->transformValueTranslate.z;
     _mm_storeu_ps((float*)(out + 0x0c), _mm_loadu_ps(&this->transformValueRotateW));
-    ((Struct_140f79dc0_out*)out)->unk1C = *(uint32_t*)&this->transformValueScale;
+    ((Struct_140f79dc0_out*)out)->scale = *(uint32_t*)&this->transformValueScale;
 
     float inv = kFloat_NegMax;  // src: GUESS (medium)
     if (inv == this->transformValueScale && inv == this->transformValueRotateX && inv == this->transformValueTranslate.x) {

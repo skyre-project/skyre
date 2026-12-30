@@ -10,7 +10,7 @@ namespace {
 // Struct_140296060_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140296060_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140296060_form) == 0x1B, "Struct_140296060_form layout");
 }
@@ -35,7 +35,7 @@ extern "C" int DAT_14219e55c;
 extern "C" Struct_140295fb0* sub_140296060(Struct_140295fb0* self /* src: GUESS (medium) */, Struct_140296060_form* form /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */) {
     try {
         s64 zero = 0;  // src: GUESS (high)
-        self->unk00 = form->unk1A;
+        self->unk00 = form->formType;
         *(char**)&self->unk08 = (char*)form;
         self->unk10 = (int)zero;
         self->unk20 = (int)zero;

@@ -8,8 +8,8 @@ namespace {
 // Struct_1412755e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412755e0_a1 {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x10];         // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char mainRecord[0x10];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char records[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412755e0_a1) == 0x128, "Struct_1412755e0_a1 layout");
 }
@@ -18,12 +18,12 @@ namespace {
 // Struct_1412755e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412755e0_a2 {
     unsigned char _pad_0[0xED0];
-    unsigned char unkED0[0x5A8];        // ED0  src: SHAPE (embedded object: address only)
-    char* unk1478;                      // 1478
-    char* unk1480;                      // 1480
+    unsigned char mainRecord[0x5A8];        // ED0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* begin;                      // 1478  src: GUESS (medium)
+    char* end;                      // 1480  src: GUESS (low)
     unsigned char _pad_1488[0x8];
     long long count;                  // 1490  src: GUESS (low)
-    unsigned char unk1498[0x8];         // 1498  src: SHAPE (embedded object: address only)
+    unsigned char inlineRecords[0x8];         // 1498  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412755e0_a2) == 0x14A0, "Struct_1412755e0_a2 layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_1412755e0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412755e0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412755e0_arr) == 0x18, "Struct_1412755e0_arr layout");
 }
@@ -125,8 +125,8 @@ extern "C" void sub_1412755e0(Struct_1412755e0_a1* self /* src: GUESS (medium) *
 
     {
         SharedPair tmp1;
-        void** r = BSTSmartPointer_assign_MakeShared((void**)&tmp1, &source->unkED0);
-        std_shared_ptr_assign_8eec0((void**)&self->unk110, r);
+        void** r = BSTSmartPointer_assign_MakeShared((void**)&tmp1, &source->mainRecord);
+        std_shared_ptr_assign_8eec0((void**)&self->mainRecord, r);
         RefControlBlock* ctrl = tmp1.ctrl;
         if (ctrl) {
             if (_InterlockedExchangeAdd(&ctrl->uses, -1) == 1) {
@@ -139,9 +139,9 @@ extern "C" void sub_1412755e0(Struct_1412755e0_a1* self /* src: GUESS (medium) *
     }
 
     int64_t count = source->count;
-    char* cur = source->unk1478;
-    if (cur == source->unk1480) {
-        cur = (char*)&source->unk1498;
+    char* cur = source->begin;
+    if (cur == source->end) {
+        cur = (char*)&source->inlineRecords;
     }
 
     VecGuard vec;
@@ -187,12 +187,12 @@ extern "C" void sub_1412755e0(Struct_1412755e0_a1* self /* src: GUESS (medium) *
     std_Sort_unchecked_79630(first, last, ((intptr_t)last - (intptr_t)first) >> 4, dummy_pred);
 
     if (first != last) {
-        Struct_1412755e0_arr* arr = (Struct_1412755e0_arr*)&self->unk120;
+        Struct_1412755e0_arr* arr = (Struct_1412755e0_arr*)&self->records;
         do {
             IAllocatorFunctor func;
             func.vftable = vtbl_1417e16e8;
             func.allocator = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &func, arr->unk08, 0x10);
+            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &func, arr->capacity, 0x10);
             func.vftable = vtbl_1417e1408;
             if (idx != 0xFFFFFFFF) {
                 SharedPair* dst = (SharedPair*)(*(char**)arr + ((uintptr_t)idx << 4));

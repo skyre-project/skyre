@@ -26,12 +26,12 @@ namespace {
 // Struct_140386f20_zero_obj_p: the fields this code uses; src: SHAPE (12 accesses, class not known)
 struct Struct_140386f20_zero_obj_p {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long baseObject;                    // 08  src: GUESS (low) (field of ScriptExecutionContext)
+    long long locals;                    // 10  src: GUESS (low) (field of ScriptExecutionContext)
     long long unk18;                    // 18
-    long long unk20;                    // 20
-    int unk28;                          // 28
-    unsigned char unk2C[0x8];           // 2C
+    long long script;                    // 20  src: GUESS (low) (field of ScriptExecutionContext)
+    int count;                          // 28  src: GUESS (low) (field of ScriptExecutionContext)
+    unsigned char flags[0x8];           // 2C  src: GUESS (low) (field of ScriptExecutionContext)
     unsigned char unk34[0x8];           // 34
     unsigned char unk3C[0x8];           // 3C
     unsigned char unk44[0x8];           // 44
@@ -51,18 +51,18 @@ extern "C" char ScriptRunner_Run(void* self, Script* script, __int64 a3, __int64
 // 140385b40
 namespace {
 __forceinline void zero_obj(Struct_140386f20_zero_obj_p* p) {
-    *(long long*)&p->unk2C[0] = 0;
-    p->unk28 = 0;
+    *(long long*)&p->flags[0] = 0;
+    p->count = 0;
     *(long long*)&p->unk34[0] = 0;
     *(long long*)&p->unk3C[0] = 0;
     *(long long*)&p->unk44[0] = 0;
     *(long long*)&p->unk4C[0] = 0;
     *(long long*)&p->unk54[0] = 0;
     *(long long*)(p) = 0;
-    p->unk08 = 0;
-    p->unk10 = 0;
+    p->baseObject = 0;
+    p->locals = 0;
     p->unk18 = 0;
-    p->unk20 = 0;
+    p->script = 0;
     p->unk5C = 0;
 }
 }

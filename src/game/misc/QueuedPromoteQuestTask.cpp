@@ -57,7 +57,7 @@ namespace {
 // Struct_1403def40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403def40_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char values[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403def40_entry) == 0x10, "Struct_1403def40_entry layout");
 }
@@ -65,8 +65,8 @@ static_assert(sizeof(Struct_1403def40_entry) == 0x10, "Struct_1403def40_entry la
 namespace {
 // Struct_1403def40_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403def40_newEntry {
-    long long unk00;                    // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    long long key;                    // 00  src: GUESS (medium)
+    unsigned char values[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403def40_newEntry) == 0x10, "Struct_1403def40_newEntry layout");
 }
@@ -93,9 +93,9 @@ namespace {
 // Struct_1403def40_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403def40_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403def40_arr) == 0x18, "Struct_1403def40_arr layout");
 }
@@ -104,9 +104,9 @@ namespace {
 // Struct_1403def40_valueArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403def40_valueArr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403def40_valueArr) == 0x18, "Struct_1403def40_valueArr layout");
 }
@@ -267,11 +267,11 @@ unsigned QueuedPromoteQuestTask::AddValueToKeyedArray(int value /* src: GUESS (m
         BSTArrayBase_ctor((char*)&tmp.count);
         Struct_1403def40_arr* arr = (Struct_1403def40_arr*)&this->locationReferencesArray;  // src: GUESS (medium)
         Functor f = {vtbl_1417e16e8, (char*)arr};
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &f, arr->unk08, 0x20);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 0x20);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) {
             Struct_1403def40_newEntry* newEntry = (Struct_1403def40_newEntry*)&((Struct_1403def40_arr_el*)(*(char**)arr))[(unsigned long long)idx];  // src: GUESS (medium)
-            newEntry->unk00 = (long long)key;
-            BSTArray_unsigned_int_ctor_ddb70((char*)&newEntry->unk08, (char*)&tmp);
+            newEntry->key = (long long)key;
+            BSTArray_unsigned_int_ctor_ddb70((char*)&newEntry->values, (char*)&tmp);
         }
         entry = (Struct_1403def40_entry*)&((Struct_1403def40_arr_el*)(*(char**)arr))[(unsigned long long)idx];
         if (tmp.data) {
@@ -281,9 +281,9 @@ unsigned QueuedPromoteQuestTask::AddValueToKeyedArray(int value /* src: GUESS (m
         BSTArrayBase_dtor_e0ca0(&tmp.count);
         BSTArrayHeapAllocator_dtor();
     }
-    Struct_1403def40_valueArr* valueArr = (Struct_1403def40_valueArr*)&entry->unk08;  // src: GUESS (medium)
+    Struct_1403def40_valueArr* valueArr = (Struct_1403def40_valueArr*)&entry->values;  // src: GUESS (medium)
     Functor valueFunctor = {vtbl_1417e16e8, (char*)valueArr};
-    unsigned result = BSTArrayBase_AddUninitialized((unsigned*)&valueArr->unk10, &valueFunctor, valueArr->unk08, 4);  // src: GUESS (medium)
+    unsigned result = BSTArrayBase_AddUninitialized((unsigned*)&valueArr->count, &valueFunctor, valueArr->capacity, 4);  // src: GUESS (medium)
     if (result != 0xFFFFFFFFu)
         *&((int*)(*(char**)valueArr))[result] = value;
     return result;

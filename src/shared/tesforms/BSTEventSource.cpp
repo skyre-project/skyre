@@ -17,8 +17,8 @@
 namespace {
 // Struct_14053d760_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053d760_lock {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053d760_lock) == 0x8, "Struct_14053d760_lock layout");
 }
@@ -99,8 +99,8 @@ struct Opaque_1402fb050_visitor;
 namespace {
 // Struct_1402fb050_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fb050_guard {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fb050_guard) == 0x8, "Struct_1402fb050_guard layout");
 }
@@ -108,8 +108,8 @@ extern "C" void BSTArray_Push_f9a10(long long* self, long long* val);  // 1402f9
 namespace {
 // Struct_1402fbf50_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402fbf50_owner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fbf50_owner) == 0x8, "Struct_1402fbf50_owner layout");
 }
@@ -256,8 +256,8 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* holder) throw(...);  // 140ce0f
 namespace {
 // Struct_1405eb300_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405eb300_guard {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405eb300_guard) == 0x8, "Struct_1405eb300_guard layout");
 }
@@ -630,7 +630,7 @@ namespace {
 // Struct_140cf2b60_lock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf2b60_lock {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int lockCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf2b60_lock) == 0x8, "Struct_140cf2b60_lock layout");
 }
@@ -650,8 +650,8 @@ struct Opaque_140cfa8f0_event;
 namespace {
 // Struct_140cfa8f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cfa8f0_owner {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfa8f0_owner) == 0x8, "Struct_140cfa8f0_owner layout");
 }
@@ -675,24 +675,24 @@ struct Opaque_14116cf60_arg;
 namespace {
 // Struct_14116cf60_lockPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116cf60_lockPtr {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116cf60_lockPtr) == 0x8, "Struct_14116cf60_lockPtr layout");
 }
 namespace {
 // Struct_14116d200_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116d200_owner {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116d200_owner) == 0x8, "Struct_14116d200_owner layout");
 }
 namespace {
 // Struct_14116d4a0_guardRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116d4a0_guardRec {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116d4a0_guardRec) == 0x8, "Struct_14116d4a0_guardRec layout");
 }
@@ -913,13 +913,13 @@ unsigned BSTEventSource::SendEvent_14053d760(Opaque_14053d760_ctx* ctx /* src: G
     if (lock) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (lock->unk00 == result) {  // lock owned by this thread: release or decrement recursion count
-            if (lock->unk04 == 1) {
-                lock->unk00 = 0;
+        if (lock->ownerThread == result) {  // lock owned by this thread: release or decrement recursion count
+            if (lock->lockCount == 1) {
+                lock->ownerThread = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+                result = _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lock->unk04);
+                _InterlockedDecrement((volatile long*)&lock->lockCount);
             }
         }
     }
@@ -1023,13 +1023,13 @@ int BSTEventSource::ProcessDeferredListsAndVisit(void* visitor__p) {
     if (guard) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (guard->unk00 == (unsigned)result) {
-            if (guard->unk04 == 1) {
-                guard->unk00 = 0;
+        if (guard->ownerThread == (unsigned)result) {
+            if (guard->lockCount == 1) {
+                guard->ownerThread = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)&guard->unk04, 0, 1);
+                result = _InterlockedCompareExchange((volatile long*)&guard->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guard->unk04);
+                _InterlockedDecrement((volatile long*)&guard->lockCount);
             }
         }
     }
@@ -1098,13 +1098,13 @@ void BSTEventSource::RemoveEntryFromLists(s64 entry /* src: GUESS (high) */) {
     Struct_1402fbf50_owner* owner = lockState;  // src: GUESS (medium) -- lock owner record
     if (owner) {
         _mm_lfence();
-        if (owner->unk00 == GetCurrentThreadId()) {
-            if (owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if (owner->ownerThread == GetCurrentThreadId()) {
+            if (owner->lockCount == 1) {
+                owner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }
@@ -1514,13 +1514,13 @@ L27: {
     Struct_1405eb300_guard* lockRec = guard;  // src: GUESS (medium) spin lock record: owner thread id at +0, recursion count at +4
     if (lockRec) {
         _mm_lfence();
-        if (lockRec->unk00 == GetCurrentThreadId()) {
-            if (lockRec->unk04 == 1) {
-                lockRec->unk00 = 0;
+        if (lockRec->ownerThread == GetCurrentThreadId()) {
+            if (lockRec->lockCount == 1) {
+                lockRec->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockRec->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRec->unk04);
+                _InterlockedDecrement((volatile long*)&lockRec->lockCount);
             }
         }
     }
@@ -2005,17 +2005,17 @@ unsigned long BSTEventSource::SendEvent_140cf2b60(void* event__p) {
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
     _mm_lfence();
     if (*(DWORD*)lock == tid) {
-        _InterlockedIncrement((volatile long*)&lock->unk04);
+        _InterlockedIncrement((volatile long*)&lock->lockCount);
     } else {
         unsigned spins = 0;  // src: GUESS (medium)
-        if (_InterlockedCompareExchange((volatile long*)&lock->unk04, 1, 0) != 0) {
+        if (_InterlockedCompareExchange((volatile long*)&lock->lockCount, 1, 0) != 0) {
             _mm_pause();
-            if (_InterlockedCompareExchange((volatile long*)&lock->unk04, 1, 0) != 0) {
+            if (_InterlockedCompareExchange((volatile long*)&lock->lockCount, 1, 0) != 0) {
                 ++spins;
                 DWORD ms = 0;  // src: GUESS (medium)
                 for (;;) {
                     Sleep(ms);
-                    if (_InterlockedCompareExchange((volatile long*)&lock->unk04, 1, 0) == 0)
+                    if (_InterlockedCompareExchange((volatile long*)&lock->lockCount, 1, 0) == 0)
                         break;
                     if (spins < 0x2710) {
                         ++spins;
@@ -2143,12 +2143,12 @@ unsigned long BSTEventSource::SendEvent_140cf2b60(void* event__p) {
     _mm_lfence();
     DWORD result = GetCurrentThreadId();  // src: GUESS (medium)
     if (*(DWORD*)lock == result) {
-        if (*(DWORD*)&lock->unk04 == 1) {
+        if (*(DWORD*)&lock->lockCount == 1) {
             *(DWORD*)lock = 0;
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+            return _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
         }
-        _InterlockedDecrement((volatile long*)&lock->unk04);
+        _InterlockedDecrement((volatile long*)&lock->lockCount);
     }
     return result;
 }
@@ -2239,13 +2239,13 @@ void BSTEventSource::SendEvent_140cfa8f0(void* event__p) {
     Struct_140cfa8f0_owner* owner = guard;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
-        if (owner->unk00 == GetCurrentThreadId()) {
-            if (owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if (owner->ownerThread == GetCurrentThreadId()) {
+            if (owner->lockCount == 1) {
+                owner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }
@@ -2370,13 +2370,13 @@ void BSTEventSource::FlushPendingChanges(void* arg__p) {
     Struct_14116cf60_lockPtr* lockPtr = spinLockGuard;  // src: GUESS (medium)
     if (lockPtr) {
         _mm_lfence();
-        if (lockPtr->unk00 == GetCurrentThreadId()) {
-            if (lockPtr->unk04 == 1) {
-                lockPtr->unk00 = 0;
+        if (lockPtr->ownerThread == GetCurrentThreadId()) {
+            if (lockPtr->lockCount == 1) {
+                lockPtr->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockPtr->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockPtr->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockPtr->unk04);
+                _InterlockedDecrement((volatile long*)&lockPtr->lockCount);
             }
         }
     }
@@ -2467,13 +2467,13 @@ void BSTEventSource::ProcessPendingListeners(char* ctx /* src: GUESS (low) */) {
     Struct_14116d200_owner* owner = guard;  // src: GUESS (medium) lock owner record
     if (owner) {
         _mm_lfence();
-        if (owner->unk00 == GetCurrentThreadId()) {
-            if (owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if (owner->ownerThread == GetCurrentThreadId()) {
+            if (owner->lockCount == 1) {
+                owner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }
@@ -2564,13 +2564,13 @@ void BSTEventSource::SendEvent_14116d4a0(char* evt /* src: GUESS (low) */) {
     Struct_14116d4a0_guardRec* guardRec = autoLock;  // src: GUESS (medium)
     if (guardRec) {
         _mm_lfence();
-        if (guardRec->unk00 == GetCurrentThreadId()) {
-            if (guardRec->unk04 == 1) {
-                guardRec->unk00 = 0;
+        if (guardRec->ownerThread == GetCurrentThreadId()) {
+            if (guardRec->lockCount == 1) {
+                guardRec->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardRec->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardRec->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardRec->unk04);
+                _InterlockedDecrement((volatile long*)&guardRec->lockCount);
             }
         }
     }

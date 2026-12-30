@@ -97,7 +97,7 @@ namespace {
 // Struct_140e52cb0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e52cb0_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int size;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e52cb0_arr) == 0xC, "Struct_140e52cb0_arr layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140e52cb0_doc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e52cb0_doc {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* styledText;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e52cb0_doc) == 0x18, "Struct_140e52cb0_doc layout");
 }
@@ -353,9 +353,9 @@ void GFxTextEditorKit::OnMouseDown(float x /* src: GUESS (medium) */, float y /*
     unsigned long long offInPara;  // src: GUESS (medium) (offset of pos within its paragraph)
     LineIter iter;  // src: GUESS (low) (paragraph array + index)
     Struct_140e52cb0_doc* docPtr = (Struct_140e52cb0_doc*)*(char**)&((Struct_140e52cb0*)this)->unk10;  // src: GUESS (medium) (text document)
-    GFxStyledText_GetParagraphByIndex((GFxStyledText*)docPtr->unk10, &iter.arr, pos, &offInPara);
+    GFxStyledText_GetParagraphByIndex((GFxStyledText*)docPtr->styledText, &iter.arr, pos, &offInPara);
 
-    if (!iter.arr || iter.idx < 0 || iter.idx >= ((Struct_140e52cb0_arr*)iter.arr)->unk08)
+    if (!iter.arr || iter.idx < 0 || iter.idx >= ((Struct_140e52cb0_arr*)iter.arr)->size)
         return;
 
     Struct_140e52cb0_para* para = (Struct_140e52cb0_para*)(*(uint64_t***)iter.arr)[iter.idx];  // src: GUESS (medium) (paragraph object)

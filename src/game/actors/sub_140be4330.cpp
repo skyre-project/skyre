@@ -10,7 +10,7 @@ namespace {
 // Struct_140be4330_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140be4330_unk00 {
     unsigned char _pad_0[0x200];
-    long long unk200;  // 200
+    long long next;  // 200  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140be4330_unk30: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140be4330_unk30 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entry;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4330_unk30) == 0x10, "Struct_140be4330_unk30 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140be4330_headPage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4330_headPage {
     unsigned char _pad_0[0x200];
-    unsigned char unk200[0x8];  // 200  src: SHAPE (embedded object: address only)
+    unsigned char pageEnd[0x8];  // 200  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4330_headPage) == 0x208, "Struct_140be4330_headPage layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140be4330_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4330_queue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char headPage[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be4330_queue) == 0x10, "Struct_140be4330_queue layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140be4330_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be4330_cur {
     unsigned char _pad_0[0x200];
-    long long unk200;  // 200
+    long long next;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be4330_cur) == 0x208, "Struct_140be4330_cur layout");
 }
@@ -63,8 +63,8 @@ namespace {
 // Struct_140be4330_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4330_pool {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int releaseStamp;                         // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4330_pool) == 0x22C, "Struct_140be4330_pool layout");
 }
@@ -87,7 +87,7 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
     Struct_140be4330* const self_ = (Struct_140be4330*)queue;
     if (self_->unk38) {
         do {
-            Struct_140be4330_page* page = (Struct_140be4330_page*)((Struct_140be4330_unk30*)self_->unk30)->unk08;  // src: GUESS (medium)
+            Struct_140be4330_page* page = (Struct_140be4330_page*)((Struct_140be4330_unk30*)self_->unk30)->entry;  // src: GUESS (medium)
             if (page) {
                 Struct_140be4330_pool* pool = (Struct_140be4330_pool*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
                 long count = page->count;  // src: GUESS (medium)
@@ -109,20 +109,20 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
                     count = _InterlockedCompareExchange((volatile long*)&page->count, 0x40000000, 0x30000001);
                 } while (count != 0x30000001);
                 if (!released)
-                    BSResource_EntryQueue_Push_c8620(&pool->unk1F8, page, pool->unk228 + 1);
+                    BSResource_EntryQueue_Push_c8620(&pool->releaseQueue, page, pool->releaseStamp + 1);
             }
             Struct_140be4330_headPage* headPage = (Struct_140be4330_headPage*)*(char**)&self_->unk08;  // src: GUESS (medium)
             *(char**)&self_->unk30 += 0x10;
-            if ((unsigned long long)*(char**)&self_->unk30 >= (unsigned long long)&headPage->unk200)
+            if ((unsigned long long)*(char**)&self_->unk30 >= (unsigned long long)&headPage->pageEnd)
                 sub_140be6e90(self_, freePages);
         } while ((*(int*)&self_->unk38)-- != 1);
     }
     long long cur = (long long)self_->unk08;  // src: GUESS (medium)
-    Struct_140be6e90* headLink = (Struct_140be6e90*)&queue->unk08;  // src: GUESS (medium)
+    Struct_140be6e90* headLink = (Struct_140be6e90*)&queue->headPage;  // src: GUESS (medium)
     long long nextPage = 0;  // src: GUESS (medium)
     if (cur) {
         do {
-            nextPage = ((Struct_140be4330_cur*)cur)->unk200;
+            nextPage = ((Struct_140be4330_cur*)cur)->next;
             long long newCursor;  // src: GUESS (low)
             if (cur == self_->unk18) {
                 self_->unk28 = 0;
@@ -136,7 +136,7 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
             if (freePages) {
                 DeallocateFromScrapHeap((char*)queue, (char*)headLink->unk00);
             } else {
-                ((Struct_140be4330_unk00*)headLink->unk00)->unk200 = (long long)self_->unk20;
+                ((Struct_140be4330_unk00*)headLink->unk00)->next = (long long)self_->unk20;
                 *(long long*)&self_->unk20 = headLink->unk00;
             }
             headLink->unk00 = nextPage;

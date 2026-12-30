@@ -13,7 +13,7 @@ extern "C" void BSTHashSet_Insert(char* self, unsigned int* a, unsigned int* b, 
 namespace {
 // Struct_1409f1430_oldValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f1430_oldValue {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1409f1430_oldValue) == 0x48, "Struct_1409f1430_oldVa
 namespace {
 // Struct_1409f1430_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f1430_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long nodeValue;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -99,19 +99,19 @@ unsigned char SkyrimVM__InventoryFilter::PassesFilter(u64* key /* src: GUESS (me
         unsigned long long idx = (unsigned long long)hash & (unsigned long long)(map->capacity - 1);  // src: GUESS (medium)
         Struct_1409f1430_node* node = &((Struct_1409f1430_node*)buckets)[idx];  // src: GUESS (medium) bucket chain head
         if (node->next != 0) {
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = (Struct_1409f1430_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)map->sentinel)
                     return 0;
             }
             volatile long* nodeValue = (volatile long*)node->nodeValue;  // src: GUESS (medium) refcounted value
             volatile Struct_1409f1430_oldValue* oldValue = (Struct_1409f1430_oldValue*)*outRef;  // src: GUESS (medium) previous *out
-            if (nodeValue != &oldValue->unk00) {
+            if (nodeValue != &oldValue->refCount) {
                 if (nodeValue)
                     _InterlockedIncrement(nodeValue);
                 *outRef = nodeValue;
                 if (oldValue) {
-                    if (_InterlockedExchangeAdd(&oldValue->unk00, -1) == 1) {
+                    if (_InterlockedExchangeAdd(&oldValue->refCount, -1) == 1) {
                         BSTHashMap_dtor_9c8f0((char*)&oldValue->unk40);
                         BSTHashMap_dtor_9c8f0((char*)&oldValue->unk10);
                         operator_delete_sized((void*)oldValue, 0x68);

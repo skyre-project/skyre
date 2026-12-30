@@ -10,7 +10,7 @@ namespace {
 // Struct_1405dd770_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405dd770_obj {
     unsigned char _pad_0[0xF8];
-    unsigned int unkF8;  // F8
+    unsigned int linkedHandle;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405dd770_obj) == 0xFC, "Struct_1405dd770_obj layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1405dd770_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405dd770_old {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405dd770_old) == 0x28, "Struct_1405dd770_old layout");
 }
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_1405dd770_old) == 0x28, "Struct_1405dd770_old layout
 namespace {
 // Struct_1405dd770_match: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405dd770_match {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long baseForm;                    // 00  src: GUESS (low)
+    long long linkedRef;                    // 08  src: GUESS (low)
+    long long foundRef;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405dd770_match) == 0x18, "Struct_1405dd770_match layout");
 }
@@ -69,12 +69,12 @@ extern "C" unsigned int sub_1405dd770(clib::BSTArray<void>* list /* src: GUESS (
         TESObjectREFR* obj = (TESObjectREFR*)ref;  // src: GUESS (medium) resolved object
         bool matched = false;  // src: GUESS (medium) object matched the stored handle pair
         if (obj) {
-            if (sub_1407e5160(obj) == (unsigned long long)match->unk00) {
-                handle = ((Struct_1405dd770_obj*)obj)->unkF8;
+            if (sub_1407e5160(obj) == (unsigned long long)match->baseForm) {
+                handle = ((Struct_1405dd770_obj*)obj)->linkedHandle;
                 resolved[0] = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, resolved);
                 flags |= 1u;
-                if (resolved[0] == match->unk08)
+                if (resolved[0] == match->linkedRef)
                     matched = true;
             }
         }
@@ -86,15 +86,15 @@ extern "C" unsigned int sub_1405dd770(clib::BSTArray<void>* list /* src: GUESS (
             }
         }
         if (matched) {
-            Struct_1405dd770_old* old = (Struct_1405dd770_old*)match->unk10;  // src: GUESS (medium) previously held ref
+            Struct_1405dd770_old* old = (Struct_1405dd770_old*)match->foundRef;  // src: GUESS (medium) previously held ref
             if ((long long)old != (long long)obj) {
                 if (obj) {
                     _InterlockedIncrement((volatile long*)&obj->_refCount);
                     obj = (TESObjectREFR*)ref;
                 }
-                match->unk10 = (long long)obj;
+                match->foundRef = (long long)obj;
                 if (old) {
-                    relref((char*)&old->unk20);
+                    relref((char*)&old->handleRef);
                     obj = (TESObjectREFR*)ref;
                 }
             }

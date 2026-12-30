@@ -10,10 +10,10 @@ namespace {
 // Struct_1413006c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413006c0_self {
     unsigned char _pad_0[0x1020];
-    unsigned char unk1020[0x8];         // 1020  src: SHAPE (embedded object: address only)
-    unsigned char unk1028[0x10];        // 1028  src: SHAPE (embedded object: address only)
-    unsigned char unk1038[0x4];         // 1038  src: SHAPE (embedded object: address only)
-    unsigned char unk103C[0x4];         // 103C  src: SHAPE (embedded object: address only)
+    unsigned char heapBegin[0x8];         // 1020  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char heapEnd[0x10];        // 1028  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char depth[0x4];         // 1038  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineEntries[0x4];         // 103C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413006c0_self) == 0x1040, "Struct_1413006c0_self layout");
 }
@@ -29,22 +29,22 @@ struct Slot {
 }
 
 extern "C" void sub_1413006c0(Struct_1413006c0_self* self) {
-    i64 heap = *(i64*)&self->unk1020;
-    i64 store = *(i64*)&self->unk1028;
-    i64 idx = *(i64*)&self->unk1038;
+    i64 heap = *(i64*)&self->heapBegin;
+    i64 store = *(i64*)&self->heapEnd;
+    i64 idx = *(i64*)&self->depth;
     Slot* s;
     if (heap != store)
         s = (Slot*)(heap + idx * 8 - 4);
     else
-        s = (Slot*)&self->unk103C + idx;
+        s = (Slot*)&self->inlineEntries + idx;
     if (s->flag) {
         bnet_FixedString_Append_00740(self, str_Char2C);
-        store = *(i64*)&self->unk1028;
-        idx = *(i64*)&self->unk1038;
+        store = *(i64*)&self->heapEnd;
+        idx = *(i64*)&self->depth;
     }
-    if (*(i64*)&self->unk1020 != store) {
-        ((Slot*)(*(i64*)&self->unk1020 - 4) + idx)->flag = 1;
+    if (*(i64*)&self->heapBegin != store) {
+        ((Slot*)(*(i64*)&self->heapBegin - 4) + idx)->flag = 1;
         return;
     }
-    ((Slot*)&self->unk103C + idx)->flag = 1;
+    ((Slot*)&self->inlineEntries + idx)->flag = 1;
 }

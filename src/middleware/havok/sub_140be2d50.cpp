@@ -7,9 +7,9 @@ namespace {
 // Struct_140be2d50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be2d50_self {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    int unk18;                          // 18
-    unsigned int unk1C;                 // 1C
+    long long entries;                    // 10  src: GUESS (low)
+    int count;                          // 18  src: GUESS (low)
+    unsigned int capacityAndFlags;                 // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     long long unk28;  // 28
     unsigned char _pad_30[0x48];

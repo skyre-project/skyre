@@ -5,7 +5,7 @@ namespace {
 // Struct_1415e46e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e46e0_base {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* target;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e46e0_base) == 0x40, "Struct_1415e46e0_base layout");
 }
@@ -13,22 +13,22 @@ static_assert(sizeof(Struct_1415e46e0_base) == 0x40, "Struct_1415e46e0_base layo
 namespace {
 // Struct_1415e46e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e46e0_self {
-    unsigned int unk00;  // 00
+    unsigned int eventId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x38];          // 08
-    void* unk40;                        // 40
+    unsigned char functionStorage[0x38];          // 08  src: GUESS (medium)
+    void* target;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e46e0_self) == 0x48, "Struct_1415e46e0_self layout");
 }
 extern "C" void* sub_1415e46e0(Struct_1415e46e0_self* self /* src: GUESS (medium) */) {
-    self->unk40 = 0;
-    Struct_1415e46e0_base* base = (Struct_1415e46e0_base*)&self->unk08;  // src: GUESS (low)
-    self->unk00 = 0;
-    char* obj = base->unk38;  // src: GUESS (low)
+    self->target = 0;
+    Struct_1415e46e0_base* base = (Struct_1415e46e0_base*)&self->functionStorage;  // src: GUESS (low)
+    self->eventId = 0;
+    char* obj = base->target;  // src: GUESS (low)
     if (obj) {
         bool notBase = obj != (char*)base;  // src: GUESS (low)
         (*(void (**)(void*, bool))(*(char**)obj + 0x20))(obj, notBase);
-        base->unk38 = 0;
+        base->target = 0;
     }
     return self;  // src: GUESS (low)
 }

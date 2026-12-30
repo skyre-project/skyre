@@ -9,7 +9,7 @@ namespace {
 // Struct_14020cec0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020cec0_unk00 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020cec0_unk00) == 0x10, "Struct_14020cec0_unk00 layout");
 }
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14020cec0_unk00_2) == 0x890, "Struct_14020cec0_unk00
 namespace {
 // Struct_14020cec0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020cec0_tlsSlot {
-    Struct_14020cec0_unk00_2* unk00;  // 00
+    Struct_14020cec0_unk00_2* threadBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020cec0_tlsSlot) == 0x8, "Struct_14020cec0_tlsSlot layout");
 }
@@ -38,7 +38,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 extern "C" int sub_14020cec0(Struct_140197870* self, Struct_14020ca20* ppForm /* src: GUESS (medium) */, bool noPump /* src: GUESS (low) */) {
     if (ppForm->unk00 == nullptr) return 1;
-    unsigned loadBits = ((Struct_14020cec0_unk00*)ppForm->unk00)->unk0C & 0x70000000;  // src: GUESS (medium)  // load-state bits at form+0xC
+    unsigned loadBits = ((Struct_14020cec0_unk00*)ppForm->unk00)->stateFlags & 0x70000000;  // src: GUESS (medium)  // load-state bits at form+0xC
     unsigned spinCount = 0;  // src: GUESS (high)
     int yieldBudget = 8;  // src: GUESS (medium)  // yields to the pump path before forcing a job pass
     Struct_14020cec0_tlsSlot* tlsSlot = (Struct_14020cec0_tlsSlot*)((char**)__readgsqword(0x58) + _tls_index);  // src: GUESS (medium)  // per-thread slot
@@ -49,7 +49,7 @@ extern "C" int sub_14020cec0(Struct_140197870* self, Struct_14020ca20* ppForm /*
         if (yieldBudget == 0) {
             BSQueuedResourceCollection_ProcessRequest(&self->unkD0, ppForm->unk00);
         } else if (!noPump && BSResource_IEntryDB_bPrimaryLoadingThreadActive) {
-            if (!((char (*)())(tlsSlot->unk00)->unk888)()) {
+            if (!((char (*)())(tlsSlot->threadBlock)->unk888)()) {
                 if (spinCount < 10000) {
                     ++spinCount;
                     Sleep(0);
@@ -60,6 +60,6 @@ extern "C" int sub_14020cec0(Struct_140197870* self, Struct_14020ca20* ppForm /*
             BSQueuedResourceCollection_ProcessDeferredJobs(self, 0);
             --yieldBudget;
         }
-        loadBits = ((Struct_14020cec0_unk00*)ppForm->unk00)->unk0C & 0x70000000;
+        loadBits = ((Struct_14020cec0_unk00*)ppForm->unk00)->stateFlags & 0x70000000;
     }
 }

@@ -13,7 +13,7 @@ namespace {
 struct Struct_141307a70_v6 {
     long unk00;  // 00
     unsigned char _pad_4[0x8];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141307a70_v6) == 0x10, "Struct_141307a70_v6 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_141307a70_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141307a70_v4 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* weakSelf;                        // 08  src: GUESS (medium)
     char* weakBlock;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141307a70_v4) == 0x18, "Struct_141307a70_v4 layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_141307a70_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141307a70_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141307a70_v5) == 0xC, "Struct_141307a70_v5 layout");
 }
@@ -52,17 +52,17 @@ extern "C" void** sub_141307a70(void** out /* src: GUESS (medium) */, void* payl
         out[1] = obj;
         if (unk10) {
             Struct_141307a70_v5* weakBlock = (Struct_141307a70_v5*)unk10->weakBlock;
-            if (!weakBlock || weakBlock->unk08 == 0) {
+            if (!weakBlock || weakBlock->refCount == 0) {
                 if (obj) {
                     _InterlockedIncrement((volatile long*)&obj->unk08);
                     obj = (_Ref_count_obj*)out[1];
                     if (obj)
                         _InterlockedIncrement((volatile long*)&obj->unk0C);
                 }
-                unk10->unk08 = unk10;
+                unk10->weakSelf = unk10;
                 volatile Struct_141307a70_v6* oldWeakBlock = (Struct_141307a70_v6*)unk10->weakBlock;
                 unk10->weakBlock = (char*)obj;
-                if (oldWeakBlock && _InterlockedExchangeAdd((volatile long*)&oldWeakBlock->unk0C, -1) == 1)
+                if (oldWeakBlock && _InterlockedExchangeAdd((volatile long*)&oldWeakBlock->weakCount, -1) == 1)
                     (*(void (**)(volatile long*))(*(char**)oldWeakBlock + 8))(&oldWeakBlock->unk00);
                 if (obj) {
                     if (_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {

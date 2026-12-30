@@ -144,8 +144,8 @@ static __forceinline void cellRelease(TESObjectREFR* c) {
 namespace {
 // Struct_1401a4a30_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a4a30_cur {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* countEntry;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a4a30_cur) == 0x10, "Struct_1401a4a30_cur layout");
 }
@@ -477,8 +477,8 @@ void TES::AdjustKeyedCounter(unsigned long long key /* src: GUESS (medium) looku
     SKD_FN(1401a4a30);
     TagScope tag(0x5a);
     Struct_1401a4a30_cur* listHead = (Struct_1401a4a30_cur*)&this->deadCount;  // src: GUESS (high) list head slot at +0x150
-    for (Struct_1401a4a30_cur* cur = listHead; cur != 0 && cur->unk00 != 0; cur = (Struct_1401a4a30_cur*)cur->unk08) {  // src: GUESS (medium) walk the list
-        LNode* entry = (LNode*)cur->unk00;  // src: GUESS (medium) node payload
+    for (Struct_1401a4a30_cur* cur = listHead; cur != 0 && cur->countEntry != 0; cur = (Struct_1401a4a30_cur*)cur->next) {  // src: GUESS (medium) walk the list
+        LNode* entry = (LNode*)cur->countEntry;  // src: GUESS (medium) node payload
         if (entry->key == key) {
             // existing key: bump its counter and stop
             entry->cnt = entry->cnt + (short)delta;
@@ -488,17 +488,17 @@ void TES::AdjustKeyedCounter(unsigned long long key /* src: GUESS (medium) looku
     LNode* newEntry = (LNode*)MMAlloc(0x10);  // src: GUESS (medium) new {key, count} node
     newEntry->key = key;
     newEntry->cnt = delta;
-    if (listHead->unk00 != 0) {
+    if (listHead->countEntry != 0) {
         // non-empty list: chain the old head behind a link node kept at +0x158
         LLink* link = (LLink*)MMAlloc(0x10);  // src: GUESS (medium) link node
         if (link != 0) {
-            link->item = listHead->unk00;
+            link->item = listHead->countEntry;
             link->next = 0;
         }
         link->next = this->deadCount.next;
         *(void**)&this->deadCount.next = link;
     }
-    listHead->unk00 = newEntry;
+    listHead->countEntry = newEntry;
 }
 
 // sub_1401a5510  name: TES::GetLandNormal  // src: FO4_PDB (TES::GetLandNormal, obj order: same position between paired neighbours, sim 0.68)

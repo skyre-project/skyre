@@ -14,8 +14,8 @@ namespace {
 // Struct_141518370_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141518370_entry {
     unsigned char _pad_0[0x2B];
-    unsigned char unk2B;                // 2B
-    unsigned int unk2C;                 // 2C
+    unsigned char typeCode;                // 2B  src: GUESS (low)
+    unsigned int flags;                 // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141518370_entry) == 0x30, "Struct_141518370_entry layout");
 }
@@ -25,9 +25,9 @@ namespace {
 struct Struct_141518370_scrap {
     unsigned char _pad_0[0x8];
     void* slots;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141518370_scrap) == 0x20, "Struct_141518370_scrap layout");
 }
@@ -36,8 +36,8 @@ namespace {
 // Struct_141518370_scrapCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141518370_scrapCtx {
     void* scrap;                        // 00  src: GUESS (low)
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    unsigned char shouldApply;                // 08  src: GUESS (low)
+    unsigned char applyArgument;                // 09  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_141518370_scrapCtx) == 0x10, "Struct_141518370_scrapCtx layout");
@@ -76,13 +76,13 @@ extern "C" long long sub_141518370(Struct_141518370_scrapCtx* scrapCtx /* src: G
                         NiRefObject* entry = (NiRefObject*)*cursor;  // src: GUESS (medium)
                         if (entry)
                             _InterlockedIncrement((volatile long*)&entry->_refCount);
-                        if (entry && ((((Struct_141518370_entry*)entry)->unk2C >> 8) & 1) && ((Struct_141518370_entry*)entry)->unk2B == 6) {
+                        if (entry && ((((Struct_141518370_entry*)entry)->flags >> 8) & 1) && ((Struct_141518370_entry*)entry)->typeCode == 6) {
                             Struct_141518370_scrap* scrap = (Struct_141518370_scrap*)scrapCtx->scrap;  // src: GUESS (medium)
                             unsigned slot;  // src: GUESS (medium)
                             {
                                 AllocFunctor allocFn(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, (char*)scrap);  // src: GUESS (low)
-                                slot = BSTArrayBase_AddUninitialized(&scrap->unk18, &allocFn,
-                                                                     scrap->unk10, 8);
+                                slot = BSTArrayBase_AddUninitialized(&scrap->count, &allocFn,
+                                                                     scrap->capacity, 8);
                             }
                             if (slot != 0xFFFFFFFFu) {
                                 void** slots = (void**)scrap->slots;  // src: GUESS (medium)
@@ -90,8 +90,8 @@ extern "C" long long sub_141518370(Struct_141518370_scrapCtx* scrapCtx /* src: G
                                 _InterlockedIncrement((volatile long*)&entry->_refCount);
                                 slots[slot] = entry;
                             }
-                            if (scrapCtx->unk08)
-                                sub_141518520(entry, scrapCtx->unk09);
+                            if (scrapCtx->shouldApply)
+                                sub_141518520(entry, scrapCtx->applyArgument);
                         }
                         // entry was ref'd above; drop that ref and destroy it when the count hits zero
                         if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)

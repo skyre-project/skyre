@@ -15,7 +15,7 @@ namespace {
 // Struct_1402065d0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402065d0_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* model;  // 30  src: GUESS (medium)
 };
 }
 struct TESModel;
@@ -24,7 +24,7 @@ namespace {
 // Struct_1402065d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402065d0_p {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402065d0_p) == 0x10, "Struct_1402065d0_p layout");
 }
@@ -32,11 +32,11 @@ static_assert(sizeof(Struct_1402065d0_p) == 0x10, "Struct_1402065d0_p layout");
 namespace {
 // Struct_1402065d0_arrBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402065d0_arrBase {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402065d0_arrBase) == 0x30, "Struct_1402065d0_arrBase layout");
 }
@@ -132,7 +132,7 @@ struct LookupKey {
 }
 
 extern "C" void sub_1402065d0(BSQueuedResourceCollectionBase* owner /* src: GUESS (medium) */, TESGrass* ref /* src: GUESS (medium) */, Desc* desc /* src: GUESS (medium) */) {
-    void** subObj = &(((Struct_1402065d0_a1*)ref)->unk30);  // model sub-object at +0x30
+    void** subObj = &(((Struct_1402065d0_a1*)ref)->model);  // model sub-object at +0x30
     sub_1401d1510((TESModel*)(ref ? subObj : nullptr), owner);
 
     char* rawPath = (char*)((TESModel*)subObj)->GetModel();
@@ -160,7 +160,7 @@ extern "C" void sub_1402065d0(BSQueuedResourceCollectionBase* owner /* src: GUES
 
     FixedStr emptyStr;  // src: GUESS (medium)
     if (node.p) {
-        bool match = (((((Struct_1402065d0_p*)node.p)->unk0C & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) == 0;  // src: GUESS (low)
+        bool match = (((((Struct_1402065d0_p*)node.p)->stateFlags & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) == 0;  // src: GUESS (low)
 
         ElemPair temp(node, emptyStr);  // src: GUESS (medium)
 
@@ -168,11 +168,11 @@ extern "C" void sub_1402065d0(BSQueuedResourceCollectionBase* owner /* src: GUES
         unsigned int idx;  // src: GUESS (medium)
         {
             SmallArrayAllocFunctor alloc(((char*)arrBase));  // src: GUESS (medium)
-            unsigned int cap = arrBase->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium)
-            idx = BSTArrayBase_AddUninitialized(&arrBase->unk28, &alloc, cap, 0x10);
+            unsigned int cap = arrBase->capacity & 0x7FFFFFFFu;  // src: GUESS (medium)
+            idx = BSTArrayBase_AddUninitialized(&arrBase->count, &alloc, cap, 0x10);
         }
 
-        char* dataPtr = ((int)arrBase->unk00 < 0) ? (char*)&arrBase->unk08 : arrBase->unk08;  // src: GUESS (medium)
+        char* dataPtr = ((int)arrBase->capacity < 0) ? (char*)&arrBase->entries : arrBase->entries;  // src: GUESS (medium)
         ElemPair* slot = &((ElemPair*)dataPtr)[(uintptr_t)idx];  // src: GUESS (medium)
         if (slot) {
             new (slot) ElemPair(static_cast<ElemPair&&>(temp));

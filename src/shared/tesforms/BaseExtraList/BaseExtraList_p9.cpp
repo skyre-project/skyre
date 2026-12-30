@@ -133,7 +133,7 @@ namespace {
 // Struct_14016b520_comp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b520_comp {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long roomRefData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016b520_comp) == 0x18, "Struct_14016b520_comp layout");
 }
@@ -141,14 +141,14 @@ namespace {
 // Struct_14016b520_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b520_holder {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long overflowHead;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016b520_holder) == 0x20, "Struct_14016b520_holder layout");
 }
 namespace {
 // Struct_14016b520_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b520_iter {
-    int unk00;  // 00
+    int linkedRoomId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -157,9 +157,9 @@ static_assert(sizeof(Struct_14016b520_iter) == 0x10, "Struct_14016b520_iter layo
 namespace {
 // Struct_14016b520_overflowNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b520_overflowNode {
-    int unk00;  // 00
+    int linkedRoomId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016b520_overflowNode) == 0x10, "Struct_14016b520_overflowNode layout");
 }
@@ -255,13 +255,13 @@ namespace {
 // Struct_14016bbf0_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016bbf0_payload {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (low) (field of ExtraRoomRefDataBlock)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned char isMasterRoom;                // 20  src: GUESS (low) (field of ExtraRoomRefDataBlock)
     unsigned char _pad_21[0x7];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long lightingTemplate;           // 28  src: GUESS (low) (field of ExtraRoomRefDataBlock)
+    unsigned long long imageSpace;           // 30  src: GUESS (low) (field of ExtraRoomRefDataBlock)
 };
 static_assert(sizeof(Struct_14016bbf0_payload) == 0x38, "Struct_14016bbf0_payload layout");
 }
@@ -355,12 +355,12 @@ namespace {
 // Struct_140170660_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140170660_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int positionX;                 // 10  src: GUESS (low)
+    unsigned int positionY;                 // 14  src: GUESS (low)
+    unsigned int positionZ;                 // 18  src: GUESS (low)
+    unsigned int rotationX;                 // 1C  src: GUESS (low)
+    unsigned int rotationY;                 // 20  src: GUESS (low)
+    unsigned int rotationZ;                 // 24  src: GUESS (low)
     long long location;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140170660_entry) == 0x30, "Struct_140170660_entry layout");
@@ -521,7 +521,7 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
     TagScope tag(0x61);  // src: GUESS (medium)
 
     Struct_14016b520_comp* comp = (Struct_14016b520_comp*)this->GetExtraByType(0x77);  // src: GUESS (medium)
-    if ((comp == 0 || comp->unk10 == 0) && *value != 0) {
+    if ((comp == 0 || comp->roomRefData == 0) && *value != 0) {
         int* alloc = (int*)MMAlloc(0x38);  // src: GUESS (medium)
         int* created = 0;  // src: GUESS (medium)
         if (alloc != 0) {
@@ -542,13 +542,13 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
     }
 
     comp = (Struct_14016b520_comp*)BaseExtraList_GetExtraByType(this, 0x77);
-    Struct_14016b520_holder* holder = (Struct_14016b520_holder*)(comp ? (int*)comp->unk10 : 0);  // src: GUESS (medium)
+    Struct_14016b520_holder* holder = (Struct_14016b520_holder*)(comp ? (int*)comp->roomRefData : 0);  // src: GUESS (medium)
     int* firstNode = (int*)holder + 4;  // inline first slot of the value set (src: GUESS (low))
     if (firstNode != 0) {
         // Duplicate check: walk the list, return if the value is already present.
         Struct_14016b520_iter* iter = (Struct_14016b520_iter*)firstNode;  // src: GUESS (low)
         do {
-            if (iter->unk00 == *value) return;
+            if (iter->linkedRoomId == *value) return;
             iter = (Struct_14016b520_iter*)iter->next;
         } while (iter != 0);
     }
@@ -564,8 +564,8 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
                 overflow[3] = 0;
                 overflowNode = (Struct_14016b520_overflowNode*)overflow;
             }
-            overflowNode->unk08 = holder->unk18;
-            *(int**)&holder->unk18 = &overflowNode->unk00;
+            overflowNode->next = holder->overflowHead;
+            *(int**)&holder->overflowHead = &overflowNode->linkedRoomId;
             val = *value;
         }
         *firstNode = val;
@@ -590,12 +590,12 @@ void BaseExtraList::SetExtraDataValue(BGSLightingTemplate* value /* src: GUESS (
             unsigned int* attached = 0;  // src: GUESS (low)
             if (payload != 0) {
                 *(unsigned int*)payload = 0;
-                payload->unk08 = 0;
+                payload->next = 0;
                 ((unsigned int*)payload)[4] = 0;
                 payload->unk18 = 0;
-                payload->unk20 = 0;
-                payload->unk28 = 0;
-                payload->unk30 = 0;
+                payload->isMasterRoom = 0;
+                payload->lightingTemplate = 0;
+                payload->imageSpace = 0;
                 attached = (unsigned int*)payload;
             }
             this->SetExtraRoomRefData((ExtraRoomRefDataBlock*)attached);  // src: GUESS (low)
@@ -767,12 +767,12 @@ unsigned int* BaseExtraList::SetStartingPositionInternal(TESObjectREFR* newEntry
     Struct_140170660_entry* entry = (Struct_140170660_entry*)this->GetExtraByType(0xE);  // src: GUESS (high)
     if (!entry)
         entry = (Struct_140170660_entry*)ExtraDataList_SetStartingPositionPtr((long long)this, newEntry);
-    entry->unk10 = pos[0];
-    entry->unk14 = pos[1];
-    entry->unk18 = pos[2];
-    entry->unk1C = rot[0];
-    entry->unk20 = rot[1];
-    entry->unk24 = rot[2];
+    entry->positionX = pos[0];
+    entry->positionY = pos[1];
+    entry->positionZ = pos[2];
+    entry->rotationX = rot[0];
+    entry->rotationY = rot[1];
+    entry->rotationZ = rot[2];
     entry->location = location;
     return pos;  // src: GUESS (low)
 }

@@ -21,7 +21,7 @@ namespace {
 // Struct_1406f3b70_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f3b70_arr {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* handles;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_1406f3b70_arr) == 0x48, "Struct_1406f3b70_arr layout
 namespace {
 // Struct_1406f3b70_lockState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f3b70_lockState {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f3b70_lockState) == 0x8, "Struct_1406f3b70_lockState layout");
 }
@@ -58,7 +58,7 @@ extern "C" bool sub_1406f3b70(Struct_1406f3b70_holder* holder /* src: GUESS (low
             if (matchIndex != 0xFFFFFFFF)
                 break;
             matchIndex = i;
-            if (((unsigned*)arr->unk30)[i] != *keyPtr)
+            if (((unsigned*)arr->handles)[i] != *keyPtr)
                 matchIndex = 0xFFFFFFFF;
         } while (++i < count);
     }
@@ -67,14 +67,14 @@ extern "C" bool sub_1406f3b70(Struct_1406f3b70_holder* holder /* src: GUESS (low
     if (!lockState)
         return found;  // src: GUESS (low)
     _mm_lfence();
-    if (*(volatile unsigned int*)&lockState->unk00 != (unsigned)GetCurrentThreadId())
+    if (*(volatile unsigned int*)&lockState->owningThread != (unsigned)GetCurrentThreadId())
         return found;  // src: GUESS (low)
-    if (*(volatile long*)&lockState->unk04 == 1) {
-        lockState->unk00 = 0;
+    if (*(volatile long*)&lockState->lockCount == 1) {
+        lockState->owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((volatile long*)&lockState->unk04, 0, 1);
+        _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
         return found;  // src: GUESS (low)
     }
-    _InterlockedDecrement((volatile long*)&lockState->unk04);
+    _InterlockedDecrement((volatile long*)&lockState->lockCount);
     return found;  // src: GUESS (low)
 }

@@ -12,11 +12,11 @@ struct BSScript__IVirtualMachine;
 namespace {
 // Struct_1414ce020_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ce020_self {
-    void* unk00;                        // 00
+    void* storage;                        // 00  src: GUESS (medium)
     char* nameSource;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
+    char* saveInterface;                        // 10  src: GUESS (medium)
     char* logger;                        // 18  src: GUESS (low)
-    void* unk20;                        // 20
+    void* handle;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ce020_self) == 0x28, "Struct_1414ce020_self layout");
 }
@@ -49,10 +49,10 @@ struct TagScope {
 extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium) */, BSScript__Object* ref /* src: GUESS (medium) */) {
     char written;  // src: GUESS (medium)
     if (ref) {
-        void* handle = (*(void* (**)(void*))(*(char**)(self->unk10) + 0x40))(self->unk10);  // src: GUESS (low)
-        bool valid = ((char*)self)[0x28] && !BSStorage_Write_unsigned_int64(self->unk00, (unsigned long long)handle);  // src: GUESS (low)
+        void* handle = (*(void* (**)(void*))(*(char**)(self->saveInterface) + 0x40))(self->saveInterface);  // src: GUESS (low)
+        bool valid = ((char*)self)[0x28] && !BSStorage_Write_unsigned_int64(self->storage, (unsigned long long)handle);  // src: GUESS (low)
         ((char*)self)[0x28] = valid;
-        written = valid && BSScript_Object_SaveObject(ref, self->unk00, (const BSScript__IVMSaveLoadInterface*)self->unk10, (const BSScript__IVirtualMachine*)self->logger);
+        written = valid && BSScript_Object_SaveObject(ref, self->storage, (const BSScript__IVMSaveLoadInterface*)self->saveInterface, (const BSScript__IVirtualMachine*)self->logger);
         ((char*)self)[0x28] = written;
         if (!written) {
             int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
@@ -70,7 +70,7 @@ extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium)
             }
             char* formName = nullptr;  // src: GUESS (medium)
             char* nameSource = self->nameSource;  // src: GUESS (medium)
-            (*(void (**)(void*, void*, char**))(*(char**)nameSource + 0x58))(nameSource, self->unk20, &formName);
+            (*(void (**)(void*, void*, char**))(*(char**)nameSource + 0x58))(nameSource, self->handle, &formName);
             char buffer[1048];  // src: GUESS (medium)
             crt_sprintf_s_18990(buffer, 0x400u, str_FailedToWriteScriptSAttachedToSToSaveGame, name, formName);
             char* logger = self->logger;  // src: GUESS (medium)
@@ -87,9 +87,9 @@ extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium)
         }
         return written;
     } else {
-        bool nullValid = ((char*)self)[0x28] && !BSStream_WriteUInt32(self->unk00, 0);  // src: GUESS (low)
+        bool nullValid = ((char*)self)[0x28] && !BSStream_WriteUInt32(self->storage, 0);  // src: GUESS (low)
         ((char*)self)[0x28] = nullValid;
-        bool nullWritten = nullValid && BSScript_Object_SaveEmptyObject(self->unk00, (const BSScript__IVMSaveLoadInterface*)self->unk10);  // src: GUESS (medium)
+        bool nullWritten = nullValid && BSScript_Object_SaveEmptyObject(self->storage, (const BSScript__IVMSaveLoadInterface*)self->saveInterface);  // src: GUESS (medium)
         ((char*)self)[0x28] = nullWritten;
         const char* msg;  // src: GUESS (medium)
         long long status;  // src: GUESS (medium)

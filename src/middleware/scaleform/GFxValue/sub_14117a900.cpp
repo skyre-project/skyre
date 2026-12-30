@@ -9,7 +9,7 @@ namespace {
 // Struct_14117a900_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117a900_p {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -27,7 +27,7 @@ extern "C" void* sub_14117a900(Opaque_14117a900_self* self) {
     p->unk00 = vtbl_1418ef390;
     _ReadWriteBarrier();
     p->unk00 = vtbl_141a9c2d8;
-    p->unk08 = 1;
+    p->refCount = 1;
     p->unk18 = 0;
     return self;
 }

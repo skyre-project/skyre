@@ -15,9 +15,9 @@
 namespace {
 // Struct_1411b6bf0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6bf0_src {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411b6bf0_src) == 0x10, "Struct_1411b6bf0_src layout");
@@ -178,9 +178,9 @@ void BSPathingLocation::SetLocation(void* src__p) {
     SKD_FN(1411b6bf0);
     Struct_1411b6bf0* out /* src: GUESS (medium) handle record being initialised */ = (Struct_1411b6bf0*)this;
     Struct_1411b6bf0_src* src /* src: GUESS (medium) source handle record */ = (Struct_1411b6bf0_src*)src__p;
-    out->unk00 = src->unk00;
-    out->unk04 = src->unk04;
-    out->unk08 = src->unk08;
+    out->unk00 = src->x;
+    out->unk04 = src->y;
+    out->unk08 = src->z;
     out->triangle = 0xFFFF;
     Tmp t;  // src: GUESS (medium) temporary holding the resolved refcounted handle
     t.p = 0;

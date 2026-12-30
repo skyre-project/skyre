@@ -9,7 +9,7 @@ namespace {
 struct Struct_1401d70d0_node {
     long long next;                    // 00  src: GUESS (medium)
     int nodeKey;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int mappedValue;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d70d0_node) == 0x10, "Struct_1401d70d0_node layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_1401d70d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d70d0_self {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long buckets;                    // 10  src: GUESS (medium)
+    long long count;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d70d0_self) == 0x20, "Struct_1401d70d0_self layout");
 }
@@ -27,15 +27,15 @@ extern "C" void sub_1401d70d0(Struct_1401d70d0_self* self, int* key /* src: GUES
     int keyHash = *key;  // src: GUESS (medium)
     unsigned bucketIdx = ((unsigned int (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->KeyToHashIndex)(self, &keyHash);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     long long bucketOffset = (long long)bucketIdx * 8;  // src: GUESS (medium)
-    Struct_1401d70d0_node* node = (Struct_1401d70d0_node*)*(long long**)(bucketOffset + self->unk10);  // src: GUESS (medium)
+    Struct_1401d70d0_node* node = (Struct_1401d70d0_node*)*(long long**)(bucketOffset + self->buckets);  // src: GUESS (medium)
     for (;;) {
         if (node == 0) {
             long long* newNode = ((long long* (*)(void*))(*(NiTMapBase_vtbl**)self)->NewItem)(self);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
             int newKey = *key;  // src: GUESS (medium)
             ((void (*)(void*, void*, void*, int))(*(NiTMapBase_vtbl**)self)->SetValue)(self, newNode, &newKey, val);  // class: GUESS (confidence: medium) (read, not recorded)
-            *newNode = *(long long*)(bucketOffset + self->unk10);
-            *(long long**)(bucketOffset + self->unk10) = newNode;
-            *(int*)&self->unk18 = (int)self->unk18 + 1;  // element count
+            *newNode = *(long long*)(bucketOffset + self->buckets);
+            *(long long**)(bucketOffset + self->buckets) = newNode;
+            *(int*)&self->count = (int)self->count + 1;  // element count
             return;
         }
         int nodeKey = node->nodeKey;  // src: GUESS (medium)
@@ -43,5 +43,5 @@ extern "C" void sub_1401d70d0(Struct_1401d70d0_self* self, int* key /* src: GUES
         if (((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, &probeKey, &nodeKey) != 0) break;  // class: GUESS (confidence: medium) (read, not recorded)
         node = (Struct_1401d70d0_node*)node->next;
     }
-    node->unk0C = val;  // update value of matching node
+    node->mappedValue = val;  // update value of matching node
 }

@@ -5,8 +5,8 @@
 namespace {
 // Struct_1415c2640_writePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c2640_writePtr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* chars;                        // 00  src: GUESS (medium)
+    unsigned int lengthAndCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415c2640_writePtr) == 0x10, "Struct_1415c2640_writePtr layout");
@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_1415c2640_poolBounds) == 0x8, "Struct_1415c2640_pool
 namespace {
 // Struct_1415c2640_srcVec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c2640_srcVec {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    long long entriesEnd;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c2640_srcVec) == 0x10, "Struct_1415c2640_srcVec layout");
 }
@@ -45,9 +45,9 @@ extern "C" __int64 sub_1415c2640(__int64 ctx /* src: GUESS (low) */, __int64*** 
     *gLast = writePtr;
     Struct_1415c2640_srcVec* srcVec = (Struct_1415c2640_srcVec*)**srcVecRef;  // src: GUESS (medium) source string-pointer vector
     if (srcVec) {
-        __int64 srcBegin = srcVec->unk00;  // src: GUESS (medium) first element of source vector
+        __int64 srcBegin = srcVec->entries;  // src: GUESS (medium) first element of source vector
         size_t index = 0;  // src: GUESS (medium) loop counter
-        if ((srcVec->unk08 - srcBegin) >> 4) {
+        if ((srcVec->entriesEnd - srcBegin) >> 4) {
             __int64 byteOffset = 0;  // src: GUESS (medium) element offset, 0x10 per entry
             do {
                 Struct_1415c2640_poolBounds* srcEntry = (Struct_1415c2640_poolBounds*)(byteOffset + srcBegin);  // src: GUESS (medium) current source entry
@@ -55,19 +55,19 @@ extern "C" __int64 sub_1415c2640(__int64 ctx /* src: GUESS (low) */, __int64*** 
                     std_vector_BSString_Emplace_reallocate(g_MenuGlobals_FreeStaticBuffer_vector, writePtr, srcEntry);
                     writePtr = (Struct_1415c2640_writePtr*)*gLast;
                 } else {
-                    writePtr->unk00 = 0;
+                    writePtr->chars = 0;
                     const char* str = str_Empty_19;  // src: GUESS (low) default empty string
-                    writePtr->unk08 = 0;
+                    writePtr->lengthAndCapacity = 0;
                     if (srcEntry->writePtr)
                         str = (char*)srcEntry->writePtr;
                     BSString_Set_0d710(writePtr, str, 0);
                     writePtr = (Struct_1415c2640_writePtr*)((char*)*gLast + 0x10);
                     *gLast = writePtr;
                 }
-                srcBegin = srcVec->unk00;
+                srcBegin = srcVec->entries;
                 ++index;
                 byteOffset += 0x10;
-            } while (index < (unsigned __int64)((srcVec->unk08 - srcVec->unk00) >> 4));
+            } while (index < (unsigned __int64)((srcVec->entriesEnd - srcVec->entries) >> 4));
         }
     }
     return (__int64)writePtr;

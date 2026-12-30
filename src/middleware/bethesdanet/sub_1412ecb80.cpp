@@ -12,7 +12,7 @@ namespace {
 // Struct_1412ecb80_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ecb80_x {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ecb80_x) == 0x18, "Struct_1412ecb80_x layout");
 }
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1412ecb80_a3) == 0x14, "Struct_1412ecb80_a3 layout")
 namespace {
 // Struct_1412ecb80_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ecb80_ent {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int keyLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412ecb80_ent) == 0x10, "Struct_1412ecb80_ent layout");
@@ -39,11 +39,11 @@ static_assert(sizeof(Struct_1412ecb80_ent) == 0x10, "Struct_1412ecb80_ent layout
 namespace {
 // Struct_1412ecb80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ecb80_obj {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int keyLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned long long text;           // 10  src: GUESS (medium)
+    unsigned int textLength;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412ecb80_obj) == 0x20, "Struct_1412ecb80_obj layout");
@@ -178,8 +178,8 @@ extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const
                             f.vt = vtbl_1417e1408;
                             if (idx != 0xFFFFFFFFu) {
                                 Struct_1412ecb80_ent* ent = (Struct_1412ecb80_ent*)((unsigned long long)idx * 0x10 + *(long long*)entries);
-                                ent->unk00 = 0;
-                                ent->unk08 = 0;
+                                ent->key = 0;
+                                ent->keyLength = 0;
                                 BSString_Set_0d710(ent, p, 0);
                             }
                         }
@@ -187,18 +187,18 @@ extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const
                         const char* val = (str.cap < 0x10) ? str.buf : str.ptr;
                         Struct_1412ecb80_x* x = (Struct_1412ecb80_x*)FindByName_ed340((char*)p);
                         if (x) {
-                            BSString_Set_0d710((char*)&x->unk10, val, 0);
+                            BSString_Set_0d710((char*)&x->text, val, 0);
                         } else {
                             if (MemoryManager_Instance_uiinitFence != 2)
                                 MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                             Struct_1412ecb80_obj* obj = (Struct_1412ecb80_obj*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, false);
                             if (obj) {
-                                obj->unk00 = 0;
-                                obj->unk08 = 0;
+                                obj->key = 0;
+                                obj->keyLength = 0;
                                 BSString_Set_0d710(obj, p, 0);
-                                obj->unk10 = 0;
-                                obj->unk18 = 0;
-                                BSString_Set_0d710((char*)&obj->unk10, val, 0);
+                                obj->text = 0;
+                                obj->textLength = 0;
+                                BSString_Set_0d710((char*)&obj->text, val, 0);
                             }
                             Functor f2;
                             f2.vt = vtbl_1417e16e8;

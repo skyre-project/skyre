@@ -16,7 +16,7 @@ namespace {
 // Struct_141170220_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141170220_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141170220_obj) == 0xC, "Struct_141170220_obj layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_141170220_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141170220_old {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141170220_old) == 0x10, "Struct_141170220_old layout");
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_141170220_old) == 0x10, "Struct_141170220_old layout
 namespace {
 // Struct_141170220_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141170220_slot {
-    void* unk00;  // 00
+    void* loadTask;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141170220_slot) == 0x8, "Struct_141170220_slot layout");
 }
@@ -52,14 +52,14 @@ long long BSScaleformManager::UpdateRefCountedSlotAndNotify(void* slot__p, Stats
     obj = (Struct_141170220_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
     if (obj)
         obj = (Struct_141170220_obj*)BSScaleformMovieLoadTask_ctor(obj, (char*)initName, (void*)initParam, initParam2, initFlags, initScale);
-    old = (Struct_141170220_old*)slot->unk00;
+    old = (Struct_141170220_old*)slot->loadTask;
     // swap the slot; take a ref on the new object and release the old one
     if ((char*)old != (char*)obj) {
         if (obj)
-            _InterlockedIncrement((volatile long*)&obj->unk08);
-        slot->unk00 = obj;
-        if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+            _InterlockedIncrement((volatile long*)&obj->refCount);
+        slot->loadTask = obj;
+        if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
             ((PolymorphicObject*)old)->DeletingDtor(1);
     }
-    return ((long long (*)(void*, char*))(*(const IOManager_vtbl**)pIOManager)->AddTask)(pIOManager, (char*)slot->unk00);
+    return ((long long (*)(void*, char*))(*(const IOManager_vtbl**)pIOManager)->AddTask)(pIOManager, (char*)slot->loadTask);
 }

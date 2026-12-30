@@ -13,7 +13,7 @@ namespace {
 // Struct_140855240_nw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140855240_nw {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140855240_nw) == 0xC, "Struct_140855240_nw layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140855240_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140855240_ref2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140855240_ref2) == 0xC, "Struct_140855240_ref2 layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140855240_ref2) == 0xC, "Struct_140855240_ref2 layou
 namespace {
 // Struct_140855240_entries_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140855240_entries_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140855240_entries_el) == 0x18, "Struct_140855240_entries_el layout");
@@ -72,15 +72,15 @@ extern "C" char sub_140855240(clib::BSTScatterTableBody* map /* src: GUESS (medi
         BSTHashMap_u32_u64_grow_55510(map);
     }
     mask = map->capacity - 1;
-    slot = (Entry*)((Struct_140855240_entries_el*)entries)[((unsigned)hash & mask)].unk00;
+    slot = (Entry*)((Struct_140855240_entries_el*)entries)[((unsigned)hash & mask)].key;
     if (slot->next) {
-        Entry* it = (Entry*)((Struct_140855240_entries_el*)entries)[((unsigned)hash & (map->capacity - 1))].unk00;  // src: GUESS (medium)
+        Entry* it = (Entry*)((Struct_140855240_entries_el*)entries)[((unsigned)hash & (map->capacity - 1))].key;  // src: GUESS (medium)
         do {
             if (it->key == *key) {
                 char* old = it->val;  // src: GUESS (medium)
                 Struct_140855240_nw* nw = (Struct_140855240_nw*)value->ref;  // src: GUESS (medium)
                 if (old != (char*)nw) {
-                    if (nw) _InterlockedIncrement((volatile long*)&nw->unk08);
+                    if (nw) _InterlockedIncrement((volatile long*)&nw->refCount);
                     it->val = (char*)nw;
                     if (old) release(old);
                 }
@@ -96,14 +96,14 @@ extern "C" char sub_140855240(clib::BSTScatterTableBody* map /* src: GUESS (medi
         do {
             cursor = mask & (cursor - 1);
             map->good = cursor;
-            Entry* cand = (Entry*)((Struct_140855240_entries_el*)entries)[cursor].unk00;  // src: GUESS (medium)
+            Entry* cand = (Entry*)((Struct_140855240_entries_el*)entries)[cursor].key;  // src: GUESS (medium)
             if (cand->next) cand = freeSlot;
             freeSlot = cand;
         } while (!freeSlot);
         map->free = freeCount - 1;
         int hash2;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash2, slot->key);
-        Entry* home = (Entry*)((Struct_140855240_entries_el*)entries)[((unsigned)hash2 & (map->capacity - 1))].unk00;  // src: GUESS (medium)
+        Entry* home = (Entry*)((Struct_140855240_entries_el*)entries)[((unsigned)hash2 & (map->capacity - 1))].key;  // src: GUESS (medium)
         if (slot == home) {
             Entry* savedNext = slot->next;  // src: GUESS (medium)
             freeSlot->key = *key;
@@ -122,7 +122,7 @@ extern "C" char sub_140855240(clib::BSTScatterTableBody* map /* src: GUESS (medi
             slot->key = *key;
             slot->val = (char*)value->ref;
             Struct_140855240_ref2* ref2 = (Struct_140855240_ref2*)value->ref;  // src: GUESS (medium)
-            if (ref2) _InterlockedIncrement((volatile long*)&ref2->unk08);
+            if (ref2) _InterlockedIncrement((volatile long*)&ref2->refCount);
             slot->val = (char*)ref2;
             slot->next = sentinel;
         }

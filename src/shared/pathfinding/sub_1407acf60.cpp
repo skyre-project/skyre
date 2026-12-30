@@ -8,7 +8,7 @@
 namespace {
 // Struct_1407acf60_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407acf60_result {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long valueRef;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407acf60_result) == 0x10, "Struct_1407acf60_result layout");
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1407acf60_result) == 0x10, "Struct_1407acf60_result 
 namespace {
 // Struct_1407acf60_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407acf60_value {
-    void* unk00;  // 00
+    void* refCounted;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407acf60_value) == 0x8, "Struct_1407acf60_value layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1407acf60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407acf60_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long valueRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407acf60_entry) == 0x10, "Struct_1407acf60_entry layout");
 }
@@ -66,19 +66,19 @@ extern "C" __int64 sub_1407acf60(clib::BSScrapArray<void>* table /* src: GUESS (
             }
         }
         entry = (Struct_1407acf60_entry*)((long long)table->data + 0x10 * (__int64)index);
-        result = (Struct_1407acf60_result*)value->unk00;
-        oldValue = entry->unk08;
-        if ((long long)value->unk00 != oldValue) {
+        result = (Struct_1407acf60_result*)value->refCounted;
+        oldValue = entry->valueRef;
+        if ((long long)value->refCounted != oldValue) {
             if (result)
                 _InterlockedIncrement((volatile long*)&result->valueRef);
-            entry->unk08 = (__int64)result;
+            entry->valueRef = (__int64)result;
             if (oldValue)
                 goto LABEL_21;
         }
         return (__int64)result;
     }
 LABEL_12:
-    newValue = (long long)value->unk00;
+    newValue = (long long)value->refCounted;
     if (newValue)
         _InterlockedIncrement((volatile long*)(newValue + 8));
     newKey = *key;
@@ -92,7 +92,7 @@ LABEL_12:
             valueRef = newValue;
         }
         result = (Struct_1407acf60_result*)((long long)table->data + 0x10 * (__int64)(unsigned)(__int64)result);
-        result->unk00 = newKey;
+        result->key = newKey;
         result->valueRef = valueRef;
         if (valueRef) {
             _InterlockedIncrement((volatile long*)(valueRef + 8));

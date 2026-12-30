@@ -8,7 +8,7 @@ namespace {
 struct Struct_140b3cff0_block {
     unsigned char _pad_0[0x24];
     unsigned char subRecord[5];             // 24  start of the sub-record that is returned  src: GUESS (low)
-    unsigned char unk29;                // 29  offset from the sub-record back to the record (-0x24)
+    unsigned char recordOffset;                // 29  offset from the sub-record back to the record (-0x24)  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
     unsigned int unk30;  // 30  set to 1
     unsigned char _pad_34[0xC];
@@ -21,7 +21,7 @@ struct Struct_140b3cff0_block {
 };
 static_assert(sizeof(Struct_140b3cff0_block) == 0x68, "Struct_140b3cff0_block layout");
 static_assert(offsetof(Struct_140b3cff0_block, subRecord) == 0x24, "unk24 offset");
-static_assert(offsetof(Struct_140b3cff0_block, unk29) == 0x29, "unk29 offset");
+static_assert(offsetof(Struct_140b3cff0_block, recordOffset) == 0x29, "unk29 offset");
 static_assert(offsetof(Struct_140b3cff0_block, unk30) == 0x30, "unk30 offset");
 static_assert(offsetof(Struct_140b3cff0_block, unk40) == 0x40, "unk40 offset");
 static_assert(offsetof(Struct_140b3cff0_block, unk50) == 0x50, "unk50 offset");
@@ -42,6 +42,6 @@ extern "C" unsigned char* sub_140b3cff0(Struct_140b3cff0_block* block /* src: GU
 
     unsigned char* subRecord = block->subRecord;
     // the sub-record remembers how far back the record starts
-    block->unk29 = (unsigned char*)block - subRecord;
+    block->recordOffset = (unsigned char*)block - subRecord;
     return subRecord;
 }

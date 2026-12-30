@@ -180,7 +180,7 @@ namespace {
 // Struct_140ce60c0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce60c0_unk08 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce60c0_unk08) == 0x18, "Struct_140ce60c0_unk08 layout");
 }
@@ -188,7 +188,7 @@ namespace {
 // Struct_140ce60c0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce60c0_next {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce60c0_next) == 0x10, "Struct_140ce60c0_next layout");
 }
@@ -196,8 +196,8 @@ namespace {
 // Struct_140ce60c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce60c0_node {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long prev;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce60c0_node) == 0x18, "Struct_140ce60c0_node layout");
 }
@@ -205,7 +205,7 @@ namespace {
 // Struct_140ce6150_head_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce6150_head_2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce6150_head_2) == 0x10, "Struct_140ce6150_head_2 layout");
 }
@@ -225,8 +225,8 @@ namespace {
 // Struct_140ce6150_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce6150_head {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long prev;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce6150_head) == 0x18, "Struct_140ce6150_head layout");
 }
@@ -347,7 +347,7 @@ namespace {
 // Struct_140ce6fd0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce6fd0_v8 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce6fd0_v8) == 0x10, "Struct_140ce6fd0_v8 layout");
 }
@@ -355,15 +355,15 @@ namespace {
 // Struct_140ce6fd0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce6fd0_v9 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce6fd0_v9) == 0x18, "Struct_140ce6fd0_v9 layout");
 }
 namespace {
 // Struct_140ce6fd0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce6fd0_a2 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long sizeAndFlags;           // 00  src: GUESS (medium)
+    unsigned long long prevFree;           // 08  src: GUESS (medium)
     unsigned long long nextFree;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ce6fd0_a2) == 0x18, "Struct_140ce6fd0_a2 layout");
@@ -906,16 +906,16 @@ void CompactingStore__Store::RemoveFreeBlock(void* node__p, size_t size /* src: 
     else
         headp = (long long*)(&((unsigned long long*)self)[(unsigned long long)(cls + 7)]);
 
-    Struct_140ce60c0_next* next = (Struct_140ce60c0_next*)node->unk10;  // src: GUESS (high) next link
+    Struct_140ce60c0_next* next = (Struct_140ce60c0_next*)node->next;  // src: GUESS (high) next link
     if ((long long)next == (long long)node) {
         *headp = 0;  // node is the only entry in its list
     } else {
-        next->unk08 = node->unk08;
-        ((Struct_140ce60c0_unk08*)node->unk08)->unk10 = node->unk10;
+        next->prev = node->prev;
+        ((Struct_140ce60c0_unk08*)node->prev)->next = node->next;
         if (*headp == (long long)node)
-            *headp = node->unk10;
-        node->unk10 = 0xdecafbadLL;  // poison freed links
-        node->unk08 = 0xdecafbadLL;
+            *headp = node->next;
+        node->next = 0xdecafbadLL;  // poison freed links
+        node->prev = 0xdecafbadLL;
     }
     --self->numFreeBlocks;  // live node count
     if ((long long)node == self->nextMerge)
@@ -934,13 +934,13 @@ void CompactingStore__Store::InsertFreeBlock(void* node__p, size_t size /* src: 
 
     Struct_140ce6150_head_2* head = (Struct_140ce6150_head_2*)*(long long*)((char*)self + off);  // src: GUESS (high) current list head node
     if (head) {
-        node->unk10 = (long long)head;
-        node->unk08 = head->unk08;
+        node->next = (long long)head;
+        node->prev = head->prev;
         *(long long*)(*(long long*)(*(long long*)((char*)self + off) + 8) + 0x10) = (long long)node;
         *(long long*)(*(long long*)((char*)self + off) + 8) = (long long)node;
     } else {
-        node->unk08 = (long long)node;
-        node->unk10 = (long long)node;
+        node->prev = (long long)node;
+        node->next = (long long)node;
     }
     *(long long*)((char*)self + off) = (long long)node;
     ++self->numFreeBlocks;
@@ -1446,7 +1446,7 @@ bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
     SKD_FN(140ce6fd0);
     Struct_140ce70a0* object /* src: GUESS (low) */ = (Struct_140ce70a0*)this;
     Struct_140ce6fd0_a2* block = (Struct_140ce6fd0_a2*)a2__p;
-    uint64_t unk00 = block->unk00;
+    uint64_t unk00 = block->sizeAndFlags;
     uint64_t unk10 = object->unk10;
     if ((unk00 & 1) != 0) {
         if ((uint64_t)block < unk10)
@@ -1454,7 +1454,7 @@ bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
         uint64_t unk20 = (uint64_t)object->unk20;
         if ((uint64_t)block > unk20)
             return false;
-        uint64_t unk08 = block->unk08;
+        uint64_t unk08 = block->prevFree;
         uint64_t unk258 = object->unk258;
         if ((((uint8_t)unk08 - (uint8_t)unk258) & 0xF) != 0 || unk08 < unk258 || unk08 >= object->unk28)
             return false;
@@ -1478,12 +1478,12 @@ bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
         Struct_140ce6fd0_v8* nextFree = (Struct_140ce6fd0_v8*)block->nextFree;
         if ((uint64_t)nextFree < unk10 || (uint64_t)nextFree > unk20)
             return false;
-        Struct_140ce6fd0_v9* unk08 = (Struct_140ce6fd0_v9*)block->unk08;
+        Struct_140ce6fd0_v9* unk08 = (Struct_140ce6fd0_v9*)block->prevFree;
         if ((uint64_t)unk08 < unk10 || (uint64_t)unk08 > unk20)
             return false;
-        if ((uint64_t*)nextFree->unk08 != (uint64_t*)block)
+        if ((uint64_t*)nextFree->prev != (uint64_t*)block)
             return false;
-        if ((uint64_t*)unk08->unk10 != (uint64_t*)block)
+        if ((uint64_t*)unk08->next != (uint64_t*)block)
             return false;
         if ((*(uint8_t*)unk08 & 1) != 0)
             return false;

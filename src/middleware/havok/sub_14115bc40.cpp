@@ -7,14 +7,14 @@
 namespace {
 // Struct_14115bc40_bundle: four boxes, 0x30 apart, of which this function reads min and max; src: SHAPE (unk<offset>)
 struct Struct_14115bc40_bundle {
-    __m128 unk00;                       // 00  box 0 min  // src: GUESS (confidence: low)
-    __m128 unk10;                       // 10  box 0 max  // src: GUESS (confidence: low)
+    __m128 firstBoxMin;                       // 00  box 0 min  // src: GUESS (confidence: low); name src: GUESS (medium)
+    __m128 firstBoxMax;                       // 10  box 0 max  // src: GUESS (confidence: low); name src: GUESS (medium)
     __m128 unk20;                       // 20
-    __m128 unk30;                       // 30  box 1 min
-    __m128 unk40;                       // 40  box 1 max
+    __m128 secondBoxMin;                       // 30  box 1 min  src: GUESS (medium)
+    __m128 secondBoxMax;                       // 40  box 1 max  src: GUESS (medium)
     __m128 unk50;                       // 50
-    __m128 unk60;                       // 60  box 2 min
-    __m128 unk70;                       // 70  box 2 max
+    __m128 thirdBoxMin;                       // 60  box 2 min  src: GUESS (medium)
+    __m128 thirdBoxMax;                       // 70  box 2 max  src: GUESS (medium)
     __m128 unk80;                       // 80
     __m128 lastMin;                       // 90  box 3 min  src: GUESS (low)
     __m128 lastMax;                       // A0  box 3 max  src: GUESS (low)
@@ -49,12 +49,12 @@ static __forceinline Transposed Transpose(const __m128* rows, __m128 last) {
 extern "C" void sub_14115bc40(Struct_14115bc40_bundle* bundle /* src: GUESS (medium) */,
                               __m128* boundsA /* src: GUESS (medium) (mins per axis) */,
                               __m128* boundsB /* src: GUESS (medium) (maxes per axis) */) {
-    boundsA[0] = bundle->unk00;
-    boundsB[0] = bundle->unk10;
-    boundsA[1] = bundle->unk30;
-    boundsB[1] = bundle->unk40;
-    boundsA[2] = bundle->unk60;
-    boundsB[2] = bundle->unk70;
+    boundsA[0] = bundle->firstBoxMin;
+    boundsB[0] = bundle->firstBoxMax;
+    boundsA[1] = bundle->secondBoxMin;
+    boundsB[1] = bundle->secondBoxMax;
+    boundsA[2] = bundle->thirdBoxMin;
+    boundsB[2] = bundle->thirdBoxMax;
 
     const __m128 lastMin = bundle->lastMin;
     const __m128 lastMax = bundle->lastMax;

@@ -7,9 +7,9 @@
 namespace {
 // Struct_140b2e110_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b2e110_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2e110_a2) == 0x10, "Struct_140b2e110_a2 layout");
 }
@@ -29,11 +29,11 @@ extern "C" char* sub_140b2e110(hkDynamicClassNameRegistry* self, Struct_140b2e11
     char* result = hkCachedHashMap_isValid(unk18, (char*)&valid, (char*)iter);
     while (valid) {
         char* classData = hkCachedHashMap_getValue(unk18, (char*)iter);
-        if (classes->unk08 == (classes->unk0C & 0x3fffffff))
+        if (classes->count == (classes->capacityAndFlags & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)classes, 8);
-        char* unk00 = (char*)classes->unk00;
-        long long unk08 = classes->unk08;
-        classes->unk08 = unk08 + 1;
+        char* unk00 = (char*)classes->entries;
+        long long unk08 = classes->count;
+        classes->count = unk08 + 1;
         ((char**)unk00)[unk08] = classData;
         iter = hkCachedHashMap_hkStringMapOperations_getNext(unk18, (char*)iter);
         result = hkCachedHashMap_isValid(unk18, (char*)&valid, (char*)iter);

@@ -10,7 +10,7 @@ namespace {
 // Struct_141443a50_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141443a50_target_2 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char itemDetails[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141443a50_target_2) == 0x88, "Struct_141443a50_target_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_141443a50_unk23028: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141443a50_unk23028 {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long status;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141443a50_unk23028) == 0x98, "Struct_141443a50_unk23028 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_141443a50_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141443a50_target {
     unsigned char _pad_0[0x4C8];
-    unsigned char unk4C8;  // 4C8
+    unsigned char isDone;  // 4C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141443a50_target) == 0x4C9, "Struct_141443a50_target layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_141443a50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141443a50_a2 {
     Struct_141443a50_resultObj* resultObj;  // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* resultDeleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141443a50_a2) == 0x10, "Struct_141443a50_a2 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_141443a50_resultObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141443a50_resultObj {
     unsigned char _pad_0[0x4C8];
-    unsigned char unk4C8;  // 4C8
+    unsigned char isDone;  // 4C8  src: GUESS (low)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_141443a50_resultObj) == 0x4D0, "Struct_141443a50_resultObj layout");
@@ -180,14 +180,14 @@ extern "C" void** sub_141443a50(Struct_141443a50_a1* handler /* src: GUESS (low)
                 (*(void (**)(char*, void**, uint64_t))(*(char**)handler + 0x20))((char*)handler, (void**)output, parseErr);
             } else {
                 Struct_141443a50_target* target = (Struct_141443a50_target*)handler->unk23028;
-                ScopedPtr* targetPtr = reinterpret_cast<ScopedPtr*>((char*)((Struct_141443a50_target_2*)target)->unk80);
+                ScopedPtr* targetPtr = reinterpret_cast<ScopedPtr*>((char*)((Struct_141443a50_target_2*)target)->itemDetails);
                 guard.swap_and_reset(*targetPtr);
-                target->unk4C8 = 1;
-                ((Struct_141443a50_unk23028*)handler->unk23028)->unk90 = status;
+                target->isDone = 1;
+                ((Struct_141443a50_unk23028*)handler->unk23028)->status = status;
                 Struct_141443a50_resultObj* resultObj = (Struct_141443a50_resultObj*)handler->unk23028;
                 handler->unk23028 = nullptr;
                 output->resultObj = resultObj;
-                output->unk08 = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
+                output->resultDeleter = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
             }
         }
     }

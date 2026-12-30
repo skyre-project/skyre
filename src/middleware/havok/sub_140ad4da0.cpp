@@ -11,7 +11,7 @@ namespace {
 // Struct_140ad4da0_x50: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad4da0_x50 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* characterData;  // 40  src: GUESS (low)
 };
 }
 
@@ -19,8 +19,8 @@ namespace {
 // Struct_140ad4da0_x40: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad4da0_x40 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x58];          // 30
-    char* unk88;                        // 88
+    unsigned char upDirection[0x58];          // 30  src: GUESS (medium)
+    char* legSetup;                        // 88  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140ad4da0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad4da0_a3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad4da0_a3) == 0x18, "Struct_140ad4da0_a3 layout");
 }
@@ -37,8 +37,8 @@ namespace {
 // Struct_140ad4da0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad4da0_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char firstPoint[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondPoint[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad4da0_p) == 0x48, "Struct_140ad4da0_p layout");
 }
@@ -69,11 +69,11 @@ struct Opaque_140ad4da0_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium) */, void* owner /* src: GUESS (medium) */, Struct_140ad4da0_a3* hipPosition /* src: GUESS (medium) */, Opaque_140ad4da0_a4* refNormal /* src: GUESS (medium) */, __m128* normalOut /* src: GUESS (medium) */) {
     intptr_t count = character->unk18;
-    char* legSetup = ((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)owner + 0x50)))->unk40))->unk88;
+    char* legSetup = ((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)owner + 0x50)))->characterData))->legSetup;
 
     if ((int)count == 2) {
         Struct_140ad4da0_p* p = (Struct_140ad4da0_p*)character->unk10;
-        __m128 sum = _mm_add_ps(*(__m128*)&p->unk40, *(__m128*)&p->unk10);
+        __m128 sum = _mm_add_ps(*(__m128*)&p->secondPoint, *(__m128*)&p->firstPoint);
         __m128 sq = _mm_mul_ps(sum, sum);
         __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
         __m128 xy = _mm_add_ss(y, sq);
@@ -123,9 +123,9 @@ extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium)
     } else if (hkCharacter_FitPlaneToPoints(character, buf, count, refNormal, normalOut)) {
         sub_140ad5ac0(character, owner, hipPosition, normalOut);
     } else {
-        __m128 q = *(__m128*)&hipPosition->unk10;
+        __m128 q = *(__m128*)&hipPosition->rotation;
         __m128 qw = _mm_shuffle_ps(q, q, 0xFF);
-        __m128 v = *(__m128*)&((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)owner + 0x50)))->unk40))->unk30[0];
+        __m128 v = *(__m128*)&((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)owner + 0x50)))->characterData))->upDirection[0];
         __m128 prod = _mm_mul_ps(q, v);
         __m128 py = _mm_shuffle_ps(prod, prod, 0x55);
         __m128 pxy = _mm_add_ss(py, prod);

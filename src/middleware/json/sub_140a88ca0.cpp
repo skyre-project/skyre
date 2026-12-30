@@ -10,7 +10,7 @@ namespace {
 struct Struct_140a88ca0_commentsBefore {
     char* cstr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a88ca0_commentsBefore) == 0x20, "Struct_140a88ca0_commentsBefore layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // field names: those of Reader at the same offsets
 struct Struct_140a88ca0_self {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
+    unsigned long long nodesOffset;           // 18  src: GUESS (medium)
     unsigned long long nodesSize;           // 20  src: GUESS (medium)
     unsigned long long errors_proxy;           // 28
     unsigned char _pad_30[0x40];
@@ -41,8 +41,8 @@ struct Struct_140a88ca0_self {
     unsigned char commentsBefore[0x10];          // 98  src: SHAPE (embedded object: address only)
     unsigned long long length;           // A8  src: GUESS (low)
     unsigned char _pad_B0[0x8];
-    unsigned char unkB8;                // B8
-    unsigned char unkB9;                // B9
+    unsigned char allowComments;                // B8  src: GUESS (medium)
+    unsigned char isStrictRoot;                // B9  src: GUESS (medium)
     unsigned char _pad_BA[0x2];
     unsigned char collectComments;  // BC
     unsigned char _pad_BD[0x3];
@@ -103,7 +103,7 @@ struct StdString {
 extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc, const char* endDoc, Struct_140a88ca0_root* root, bool collectComments) {
     *(const char**)&self->begin = beginDoc;
     *(const char**)&self->end = endDoc;
-    self->collectComments = self->unkB8 ? (uint8_t)collectComments : 0;
+    self->collectComments = self->allowComments ? (uint8_t)collectComments : 0;
     *(const char**)&self->current = beginDoc;
     self->lastValueEnd = 0;
     self->lastValue = 0;
@@ -118,7 +118,7 @@ extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc,
             --nodesSize;
             self->nodesSize = nodesSize;
             if (nodesSize == 0) {
-                self->unk18 = 0;
+                self->nodesOffset = 0;
             }
         } while (nodesSize != 0);
     }
@@ -129,7 +129,7 @@ extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc,
     bool successful = Json_Reader_readValue(self);
 
     Token token;
-    if (self->unkB8) {
+    if (self->allowComments) {
         do {
             Json_Reader_readToken((Reader*)self, &token);
         } while (token.type == 12);
@@ -141,14 +141,14 @@ extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc,
         uint64_t len = self->length;
         if (len != 0) {
             char* cstr = (char*)commentsBefore;
-            if (commentsBefore->unk18 >= 0x10) {
+            if (commentsBefore->capacity >= 0x10) {
                 cstr = commentsBefore->cstr;
             }
             Json_Value_setComment((char*)root, cstr, len, 2);
         }
     }
 
-    if (self->unkB9) {
+    if (self->isStrictRoot) {
         uint8_t rootType = root->rootType;
         if ((uint8_t)(rootType - 6) > 1u) {
             token.type = 13;

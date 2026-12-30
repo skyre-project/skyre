@@ -19,8 +19,8 @@ namespace {
 // Struct_1404b7c60_inst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b7c60_inst {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    float unk30;                        // 30
+    char* boneNode;                        // 28  src: GUESS (medium)
+    float heightOffset;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404b7c60_inst) == 0x38, "Struct_1404b7c60_inst layout");
@@ -29,7 +29,7 @@ struct TES;
 namespace {
 // Struct_1404b7c60_instances: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404b7c60_instances {
-    Struct_1404b7c60_unk00_el* unk00;  // 00
+    Struct_1404b7c60_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -57,15 +57,15 @@ void BSTerrainEffect::SampleAdjustments(void* instances__p) {
     effectRot[7] = model->world.rotate.entry[1][2];
     effectRot[8] = model->world.rotate.entry[2][2];
     float baseHeight = model->world.translate.z;  // src: GUESS (low)
-    Struct_1404b7c60_inst* inst = (Struct_1404b7c60_inst*)(instances->count ? (char*)instances->unk00 : nullptr);  // src: GUESS (low)
+    Struct_1404b7c60_inst* inst = (Struct_1404b7c60_inst*)(instances->count ? (char*)instances->entries : nullptr);  // src: GUESS (low)
     for (;;) {
         unsigned count = instances->count;  // src: GUESS (low)
-        char* instEnd = count ? (char*)(instances->unk00)[(unsigned long long)count].unk00 : nullptr;  // src: GUESS (low)
+        char* instEnd = count ? (char*)(instances->entries)[(unsigned long long)count].unk00 : nullptr;  // src: GUESS (low)
         if ((char*)inst == instEnd) break;
         float height;  // src: GUESS (medium)
         // TES::GetLandHeight at the instance node's world translate
-        g_tes->GetLandHeight((float*)(inst->unk28 + 0xa0), (unsigned*)&height);
-        inst->unk30 = height - baseHeight;
+        g_tes->GetLandHeight((float*)(inst->boneNode + 0xa0), (unsigned*)&height);
+        inst->heightOffset = height - baseHeight;
         BSTerrainEffect_BoneAdjustment_SampleOrientation(inst, effectRot);
         ++inst;
     }

@@ -77,10 +77,10 @@ namespace {
 // Struct_140790ef0_rawObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140790ef0_rawObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x2B];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk83[0x5];           // 83  src: SHAPE (embedded object: address only)
+    unsigned char start[0x38];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char goal[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char end[0x2B];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flags[0x5];           // 83  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140790ef0_rawObj) == 0x88, "Struct_140790ef0_rawObj layout");
 }
@@ -216,13 +216,13 @@ namespace {
 // Struct_140791e60_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140791e60_record {
     void* unk00;                        // 00
-    long unk08;                         // 08
+    long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4C];
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
+    unsigned int goalX;                 // 58  src: GUESS (low)
+    unsigned int goalY;                 // 5C  src: GUESS (low)
+    unsigned int goalZ;                 // 60  src: GUESS (low)
     unsigned char _pad_64[0x1E];
-    unsigned char unk82;  // 82
+    unsigned char flags;  // 82  src: GUESS (medium)
     unsigned char _pad_83[0x5];
 };
 static_assert(sizeof(Struct_140791e60_record) == 0x88, "Struct_140791e60_record layout");
@@ -258,7 +258,7 @@ namespace {
 // Struct_140790180_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140790180_req {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140790180_req) == 0x10, "Struct_140790180_req layout");
 }
@@ -266,11 +266,11 @@ namespace {
 // Struct_140790180_reqBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140790180_reqBytes {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float goalAngle;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x8];
     float unk54;  // 54
     unsigned char _pad_58[0x2B];
-    char unk83;  // 83
+    char flags;  // 83  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_140790180_reqBytes) == 0x88, "Struct_140790180_reqBytes layout");
@@ -386,14 +386,14 @@ bool ActorMover::RequestRotateActor(float* targetPos /* src: GUESS (medium) */, 
 
     {
         TempRec tmp1(Pathing_pInstance, (char*)this->actor);
-        BSPathingLocation_assign((Rec*)((Struct_140790ef0_rawObj*)rawObj)->unk10, (const Rec*)&tmp1.storage);
+        BSPathingLocation_assign((Rec*)((Struct_140790ef0_rawObj*)rawObj)->start, (const Rec*)&tmp1.storage);
     }
 
     {
         TempRec tmp2(Pathing_pInstance, (char*)this->actor);
-        unsigned char savedByte = *((unsigned char*)((Struct_140790ef0_rawObj*)rawObj)->unk83);  // src: GUESS (low)
-        BSPathingLocation_assign((Rec*)((Struct_140790ef0_rawObj*)rawObj)->unk58, (const Rec*)&tmp2.storage);
-        *((unsigned char*)((Struct_140790ef0_rawObj*)rawObj)->unk83) = savedByte;
+        unsigned char savedByte = *((unsigned char*)((Struct_140790ef0_rawObj*)rawObj)->flags);  // src: GUESS (low)
+        BSPathingLocation_assign((Rec*)((Struct_140790ef0_rawObj*)rawObj)->end, (const Rec*)&tmp2.storage);
+        *((unsigned char*)((Struct_140790ef0_rawObj*)rawObj)->flags) = savedByte;
     }
 
     unsigned int flags = this->actor->actorState1.lifeState & 0x1C0000u;  // src: GUESS (medium)
@@ -409,7 +409,7 @@ bool ActorMover::RequestRotateActor(float* targetPos /* src: GUESS (medium) */, 
     params.z = targetPos[2];
     params.zero = 0.0f;
     params.angle = threshold;
-    BSPathingGoal_SetFaceTarget(((Struct_140790ef0_rawObj*)rawObj)->unk48, &params);
+    BSPathingGoal_SetFaceTarget(((Struct_140790ef0_rawObj*)rawObj)->goal, &params);
 
     RefObj* mgr = *(RefObj**)Actor_QMovementControllerNPC((char*)this->actor);  // src: GUESS (medium)
     SmartPtr<RefObj> mgrGuard(mgr);
@@ -495,14 +495,14 @@ unsigned char ActorMover::GetCurrentGoal(unsigned int* outRecord /* src: GUESS (
             char* recordOut = 0;  // src: GUESS (medium)
             char ok = queried->GetCurrentRequest(&recordOut);  // src: GUESS (medium)
             Struct_140791e60_record* record = (Struct_140791e60_record*)recordOut;  // src: GUESS (medium)
-            if (ok && (record->unk82 & 2) == 0) {
-                outRecord[0] = record->unk58;
-                outRecord[1] = record->unk5C;
-                outRecord[2] = record->unk60;
+            if (ok && (record->flags & 2) == 0) {
+                outRecord[0] = record->goalX;
+                outRecord[1] = record->goalY;
+                outRecord[2] = record->goalZ;
                 success = 1;
             }
             // Release the record reference taken by the query.
-            if (record && _InterlockedExchangeAdd(&record->unk08, -1) == 1)
+            if (record && _InterlockedExchangeAdd(&record->refCount, -1) == 1)
                 ((PolymorphicObject*)record)->DeletingDtor(1);
         }
     }
@@ -642,12 +642,12 @@ unsigned char ActorMover::SetGoalAndAngle_140790180(TESObjectREFR* request /* sr
         ActorMover::BuildRequest(actorBase, (char**)&req, (Struct_1411b6f20*)s.d, tolerance, (Opaque_140792650_trav__p*)trav);
     }
     Struct_140790180_reqBytes* reqBytes = (Struct_140790180_reqBytes*)req;  // src: GUESS (low)
-    reqBytes->unk83 = (reqBytes->unk83 & 0xF7) | 4;  // keeps flag bit 2 set, clears bit 3
-    reqBytes->unk48 = floatAt50;
+    reqBytes->flags = (reqBytes->flags & 0xF7) | 4;  // keeps flag bit 2 set, clears bit 3
+    reqBytes->goalAngle = floatAt50;
     reqBytes->unk54 = valueAt54;
     unsigned char result = ActorMover_SetGoal_8fca0(this, &req);  // src: GUESS (medium)
     void** reqObj = (void**)req;  // src: GUESS (low)
-    if (req && _InterlockedExchangeAdd((volatile long*)((Struct_140790180_req*)req)->unk08, -1) == 1)
+    if (req && _InterlockedExchangeAdd((volatile long*)((Struct_140790180_req*)req)->refCount, -1) == 1)
         ((PolymorphicObject*)reqObj)->DeletingDtor(1);
     return result;
 }

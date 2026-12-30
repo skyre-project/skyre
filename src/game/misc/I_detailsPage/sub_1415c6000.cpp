@@ -15,7 +15,7 @@ namespace {
 struct Struct_1415c6000_listVec {
     unsigned char _pad_0[0x8];
     void* listEnd;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c6000_listVec) == 0x18, "Struct_1415c6000_listVec layout");
 }
@@ -36,7 +36,7 @@ struct Struct_1415c6000_owner {
     void* bodyText;                          // 68  src: GUESS (low)
     Struct_1415c6000_owner_unk70* unk70;  // 70
     unsigned char _pad_78[0x188];
-    void* unk200;  // 200
+    void* dialog;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c6000_owner) == 0x208, "Struct_1415c6000_owner layout");
 }
@@ -95,7 +95,7 @@ extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (
     } else {
         yesNoDialog = nullptr;
     }
-    owner->unk200 = yesNoDialog;
+    owner->dialog = yesNoDialog;
 
     u64* nameStr = StringInternMap_GetOrInsert("CreationsSurePromptUpdate");  // src: GUESS (high)
     sizeCapacity = _mm_load_si128((const __m128i*)kInt4_0_0_f_0);
@@ -138,13 +138,13 @@ extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (
     const void* arg = Src;  // src: GUESS (medium)
     if (sizeCapacity.m128i_i64[1] >= 0x10)
         arg = Src[0];
-    result = UI_DialogYesNo_InitChildWidgets(owner->unk200, &dialogPos, arg, noCallbacks, yesCallbacks);
+    result = UI_DialogYesNo_InitChildWidgets(owner->dialog, &dialogPos, arg, noCallbacks, yesCallbacks);
 
-    UI_DialogYesNo* dialog = (UI_DialogYesNo*)owner->unk200;  // src: GUESS (medium)
+    UI_DialogYesNo* dialog = (UI_DialogYesNo*)owner->dialog;  // src: GUESS (medium)
     dialogSlot = dialog;
     Struct_1415c6000_listVec* listVec = (Struct_1415c6000_listVec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
     char* listEnd = (char*)listVec->listEnd;  // src: GUESS (medium)
-    if ((char*)listVec->unk10 == listEnd) {
+    if ((char*)listVec->capacityEnd == listEnd) {
         result = std_vector_EmplaceReallocate_2f9c0(listVec, listEnd, (void**)&dialogSlot);
     } else {
         *(void**)listEnd = dialog;

@@ -8,15 +8,15 @@ namespace {
 // Struct_140572570_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140572570_a1 {
     unsigned char _pad_0[0x68];
-    void* unk68;                        // 68
-    unsigned char unk70;                // 70
+    void* rootInterface;                        // 68  src: GUESS (medium)
+    unsigned char rootType;                // 70  src: GUESS (medium)
     unsigned char _pad_71[0x7];
-    char* unk78;  // 78
+    char* rootObject;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0xA0];
     unsigned int unk120;  // 120
     unsigned char _pad_124[0x4];
-    unsigned char unk128[0x10];         // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x8];          // 138  src: SHAPE (embedded object: address only)
+    unsigned char userName[0x10];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char loginArgument[0x8];          // 138  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140572570_a1) == 0x140, "Struct_140572570_a1 layout");
 }
@@ -82,13 +82,13 @@ extern "C" bool sub_140572570(Struct_140572570_a1* menu /* src: GUESS (medium) *
     {
         TempBSStr t1(userName);
         const char* src1 = t1.s.data ? t1.s.data : &str_Empty_19;
-        BSString_Set_0d710((BSStr*)&menu->unk128, src1, 0);
+        BSString_Set_0d710((BSStr*)&menu->userName, src1, 0);
     }
 
     {
         TempBSStr t2(argument);
         const char* src2 = t2.s.data ? t2.s.data : &str_Empty_19;
-        BSString_Set_0d710((BSStr*)&menu->unk138, src2, 0);
+        BSString_Set_0d710((BSStr*)&menu->loginArgument, src2, 0);
     }
 
     if (res != -1) {
@@ -98,8 +98,8 @@ extern "C" bool sub_140572570(Struct_140572570_a1* menu /* src: GUESS (medium) *
 
     if (menu->unk120 != 0) {
         GFxVal arg("BNET_UNKNOWN_ERROR");
-        bool resolve = (menu->unk70 & 0x8F) == 8;
-        GFxValue_ObjectInterface_Invoke((void**)menu->unk68, menu->unk78, 0, "ShowLoginScreen_AfterFailure", (char*)&arg, 1, resolve);
+        bool resolve = (menu->rootType & 0x8F) == 8;
+        GFxValue_ObjectInterface_Invoke((void**)menu->rootInterface, menu->rootObject, 0, "ShowLoginScreen_AfterFailure", (char*)&arg, 1, resolve);
     } else {
         ContentMenu_OnLoginError((char*)menu, 0x1E);
     }

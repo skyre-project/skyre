@@ -8,7 +8,7 @@ namespace {
 // Struct_1414603d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414603d0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414603d0_a1) == 0x28, "Struct_1414603d0_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1414603d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414603d0_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414603d0_a2) == 0x28, "Struct_1414603d0_a2 layout");
 }
@@ -40,7 +40,7 @@ extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* dest /* src: G
     ((unsigned long long*)dest)[1] = 0;
     ((unsigned long long*)dest)[2] = 0;
     ((unsigned long long*)dest)[3] = 0;
-    *(char*)&dest->unk20 = 0;
+    *(char*)&dest->inlineText = 0;
     ((unsigned long long*)dest)[1] = ((unsigned long long*)dest)[0];
     if (((unsigned long long*)other)[2] != ((unsigned long long*)other)[0]) {
         if ((unsigned long long*)dest != (unsigned long long*)other) {
@@ -55,7 +55,7 @@ extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* dest /* src: G
 
     } else {
         unsigned long long len = ((unsigned long long*)other)[3];
-        unsigned long long src = (unsigned long long)&other->unk20;
+        unsigned long long src = (unsigned long long)&other->inlineText;
         if (src == 0) {
             if (len) {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
@@ -78,14 +78,14 @@ extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* dest /* src: G
                     room = 0x3b;
                 room -= ((unsigned long long*)dest)[3];
                 if (len < room) room = len;
-                crt_memcpy_s_6e6c0((char*)&dest->unk20 + ((unsigned long long*)dest)[3], room, (const void*)src, room);
+                crt_memcpy_s_6e6c0((char*)&dest->inlineText + ((unsigned long long*)dest)[3], room, (const void*)src, room);
                 ((unsigned long long*)dest)[3] += room;
                 *((char*)dest + ((unsigned long long*)dest)[3] + 0x20) = 0;
             } else {
                 FixedString_resize_68070((unsigned long long*)dest, total + 1, (unsigned long long*)dest);
                 if (cap == 0) {
-                    crt_memcpy_s_6e6c0((void*)((unsigned long long*)dest)[0], ((unsigned long long*)dest)[2] - ((unsigned long long*)dest)[0], &dest->unk20, off);
-                    *(char*)&dest->unk20 = 0;
+                    crt_memcpy_s_6e6c0((void*)((unsigned long long*)dest)[0], ((unsigned long long*)dest)[2] - ((unsigned long long*)dest)[0], &dest->inlineText, off);
+                    *(char*)&dest->inlineText = 0;
                 }
                 unsigned long long base = ((unsigned long long*)dest)[0];
                 crt_memcpy_s_6e6c0((void*)(base + off), ((unsigned long long*)dest)[2] - base - off, (const void*)src, len);
@@ -95,7 +95,7 @@ extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* dest /* src: G
         }
     }
     ((unsigned long long*)other)[3] = 0;
-    *(char*)&other->unk20 = 0;
+    *(char*)&other->inlineText = 0;
     ((unsigned long long*)other)[1] = ((unsigned long long*)other)[0];
     return (unsigned long long*)dest;
 }

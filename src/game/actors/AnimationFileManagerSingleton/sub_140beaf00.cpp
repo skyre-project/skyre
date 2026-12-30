@@ -7,8 +7,8 @@ namespace {
 // Struct_140beaf00_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140beaf00_base {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int releaseStamp;                         // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140beaf00_base) == 0x22C, "Struct_140beaf00_base layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140beaf00_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140beaf00_refCounted {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int state;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140beaf00_refCounted) == 0x10, "Struct_140beaf00_refCounted layout");
 }
@@ -40,19 +40,19 @@ extern "C" long long sub_140beaf00(clib::BSTArray<void>* queue /* src: GUESS (me
                     Struct_140beaf00_refCounted* refCounted = (Struct_140beaf00_refCounted*)*(char**)entry;  // src: GUESS (medium)
                     if (refCounted) {
                         Struct_140beaf00_base* base = (Struct_140beaf00_base*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
-                        long observed = refCounted->unk0C;  // src: GUESS (medium)
+                        long observed = refCounted->state;  // src: GUESS (medium)
                         // drop one reference; when it was the last one, hand the object to sub_140bc8620 (QueueEntry)
                         do {
                             long expected;  // src: GUESS (medium)
                             for (;;) {
                                 expected = observed;
                                 if (observed == 0x30000001) break;
-                                observed = _InterlockedCompareExchange((volatile long*)&refCounted->unk0C, observed - 1, observed);
+                                observed = _InterlockedCompareExchange((volatile long*)&refCounted->state, observed - 1, observed);
                                 if (observed == expected) goto LABEL_9;
                             }
-                            observed = _InterlockedCompareExchange((volatile long*)&refCounted->unk0C, 0x40000000, 0x30000001);
+                            observed = _InterlockedCompareExchange((volatile long*)&refCounted->state, 0x40000000, 0x30000001);
                         } while (observed != 0x30000001);
-                        BSResource_EntryQueue_Push_c8620(&base->unk1F8, refCounted, base->unk228 + 1);
+                        BSResource_EntryQueue_Push_c8620(&base->releaseQueue, refCounted, base->releaseStamp + 1);
                     }
                 LABEL_9:
                     entry += 0x18;

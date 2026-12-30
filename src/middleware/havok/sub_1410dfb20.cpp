@@ -11,7 +11,7 @@ namespace {
 // Struct_1410dfb20_elem: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410dfb20_elem {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* rigidBody;  // 08  src: GUESS (low)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_1410dfb20_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dfb20_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dfb20_DAT_1420bce08) == 0x28, "Struct_1410dfb20_DAT_1420bce08 layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_1410dfb20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dfb20_obj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int shapeKind;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x34];
-    int unk48;  // 48
+    int childCount;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dfb20_obj) == 0x4C, "Struct_1410dfb20_obj layout");
 }
@@ -83,9 +83,9 @@ extern "C" void sub_1410dfb20(void* listener /* src: GUESS (medium) */, ahkpWorl
         intptr_t offset = 0;
         do {
             char* elem = arr.data + offset;
-            Struct_1410dfb20_obj* obj = (Struct_1410dfb20_obj*)((Struct_1410dfb20_elem*)(*(char**)elem))->unk08;
-            if (obj->unk10 == 0) {
-                int n = obj->unk48;
+            Struct_1410dfb20_obj* obj = (Struct_1410dfb20_obj*)((Struct_1410dfb20_elem*)(*(char**)elem))->rigidBody;
+            if (obj->shapeKind == 0) {
+                int n = obj->childCount;
                 SmallArr2 subArr;
                 subArr.data = nullptr;
                 subArr.size = 0;
@@ -141,7 +141,7 @@ extern "C" void sub_1410dfb20(void* listener /* src: GUESS (medium) */, ahkpWorl
 
                 subArr.size = 0;
                 if (subArr.capacityAndFlags >= 0) {
-                    (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410dfb20_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                    (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410dfb20_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                         &hkContainerHeapAllocator_s_alloc,
                         subArr.data,
                         2u * (subArr.capacityAndFlags & 0x3FFFFFFFu));
@@ -154,7 +154,7 @@ extern "C" void sub_1410dfb20(void* listener /* src: GUESS (medium) */, ahkpWorl
 
     arr.size = 0;
     if (arr.capacityAndFlags >= 0) {
-        (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410dfb20_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410dfb20_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             arr.data,
             (arr.capacityAndFlags & 0x3FFFFFFFu) << 4);

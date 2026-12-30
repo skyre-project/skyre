@@ -15,7 +15,7 @@ namespace {
 // Struct_1409f11e0_node: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409f11e0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_1409f11e0_outRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409f11e0_outRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_1409f11e0_node_2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1409f11e0_node_2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -208,23 +208,23 @@ char BSTCommonLLMessageQueue::DoTryPop(long long* outRef /* src: GUESS (medium) 
     long long oldObj = *outRef;  // src: GUESS (medium) ref previously in slot
     if (nodeObj != oldObj) {
         if (nodeObj)
-            _InterlockedIncrement((volatile long*)&((Struct_1409f11e0_node*)nodeObj)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1409f11e0_node*)nodeObj)->refCount[0]);
         *outRef = nodeObj;
         // release the previous ref in the slot
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)&((Struct_1409f11e0_outRef*)oldObj)->unk08[0], -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)&((Struct_1409f11e0_outRef*)oldObj)->refCount[0], -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
-    *(long long*)&this->head = ((Struct_1409f11e0_node_2*)node)->unk08;
+    *(long long*)&this->head = ((Struct_1409f11e0_node_2*)node)->next;
     long long heldObj = *node;  // src: GUESS (medium) ref to drop after unlink
     BSTStaticFreeList* list = this->freeList;  // src: GUESS (medium) spinlocked list object
     // drop the ref that was held by the unlinked node
-    if (heldObj && _InterlockedExchangeAdd((volatile long*)&((Struct_1409f11e0_node*)heldObj)->unk08[0], -1) == 1)
+    if (heldObj && _InterlockedExchangeAdd((volatile long*)&((Struct_1409f11e0_node*)heldObj)->refCount[0], -1) == 1)
         ((PolymorphicObject*)heldObj)->DeletingDtor(1);
     // acquire list spinlock
     while (_InterlockedCompareExchange((volatile long*)&list->lock, 1, 0));
     _mm_mfence();
     // push node onto list head
-    ((Struct_1409f11e0_node_2*)node)->unk08 = (long long)list->free;
+    ((Struct_1409f11e0_node_2*)node)->next = (long long)list->free;
     list->free = node;
     _mm_mfence();
     // release list spinlock

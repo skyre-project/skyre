@@ -9,7 +9,7 @@ namespace {
 // Struct_140ac0e50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac0e50_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMod;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac0e50_a2) == 0x10, "Struct_140ac0e50_a2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140ac0e50_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac0e50_a5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac0e50_a5) == 0xC, "Struct_140ac0e50_a5 layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140ac0e50_a5) == 0xC, "Struct_140ac0e50_a5 layout");
 namespace {
 // Struct_140ac0e50_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac0e50_v12 {
-    char* unk00;  // 00
+    char* typeNode;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int arraySize;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ac0e50_v12) == 0x20, "Struct_140ac0e50_v12 layout");
@@ -59,7 +59,7 @@ extern "C" long long sub_140ac0e50(Struct_140ac0c90* scanSnapshot, Struct_140ac0
     long long result;
 
     hkMapBase_unsigned_long_long_unsigned_long_long_clear(dontFollowMap);
-    rootBlocks->unk08 = 0;
+    rootBlocks->count = 0;
     hkMapBase_unsigned_long_long_unsigned_long_long_clear(parentMap);
     hkScanReportUtil_calcReferencedObjectRootBlocks(scanSnapshot, (char*)dontFollowMap, (char*)rootBlocks);
     sub_140ac0480((char*)scanSnapshot, (char*)rootBlocks, (char*)dontFollowMap, (char*)filter, parentMap);
@@ -71,7 +71,7 @@ extern "C" long long sub_140ac0e50(Struct_140ac0c90* scanSnapshot, Struct_140ac0
         offset = 0;
         do {
             object = (Struct_140ac0e50_v12*)*(char**)(offset + (long long)scanSnapshot->unk10);
-            if (hkMapBase_findKey((char*)dontFollowMap, (char*)object) > dontFollowMap->unk0C && object->unk18 < 0 && object->unk00 && *hkTrackerTypeTreeNode_isNamedType_bb5c0(object->unk00, (char*)&rootBlocks)) {
+            if (hkMapBase_findKey((char*)dontFollowMap, (char*)object) > dontFollowMap->hashMod && object->arraySize < 0 && object->typeNode && *hkTrackerTypeTreeNode_isNamedType_bb5c0(object->typeNode, (char*)&rootBlocks)) {
                 int n = arr.size;
                 if (arr.size == (arr.cap & 0x3fffffff)) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &arr, 8);

@@ -12,7 +12,7 @@ namespace {
 // Struct_1408dda00_curRef2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408dda00_curRef2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dda00_curRef2) == 0x10, "Struct_1408dda00_curRef2 layout");
 }
@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_1408dda00_curRef2) == 0x10, "Struct_1408dda00_curRef
 namespace {
 // Struct_1408dda00_curRef1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dda00_curRef1 {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dda00_curRef1) == 0xC, "Struct_1408dda00_curRef1 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 struct Struct_1408dda00_nodeRef2 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dda00_nodeRef2) == 0xC, "Struct_1408dda00_nodeRef2 layout");
 }
@@ -68,12 +68,12 @@ extern "C" unsigned char sub_1408dda00(clib::BSTScatterTableBody* map /* src: GU
         }
         volatile long* nodeRef1 = node->p1;  // src: GUESS (low)
         volatile Struct_1408dda00_curRef1* curRef1 = (Struct_1408dda00_curRef1*)*(volatile long**)refs;  // src: GUESS (medium) (currently held ref 1)
-        if (nodeRef1 != &curRef1->unk00) {
+        if (nodeRef1 != &curRef1->refCount) {
             if (nodeRef1)
                 _InterlockedIncrement(nodeRef1);
             *(volatile long**)refs = nodeRef1;
-            if (curRef1 && _InterlockedExchangeAdd(&curRef1->unk00, -1) == 1) {
-                ReleaseRefCountedArrayElements((int*)&curRef1->unk08);
+            if (curRef1 && _InterlockedExchangeAdd(&curRef1->refCount, -1) == 1) {
+                ReleaseRefCountedArrayElements((int*)&curRef1->elements);
                 operator_delete_sized((void*)curRef1, 0x30);
             }
         }
@@ -81,9 +81,9 @@ extern "C" unsigned char sub_1408dda00(clib::BSTScatterTableBody* map /* src: GU
         volatile Struct_1408dda00_curRef2* curRef2 = (Struct_1408dda00_curRef2*)*(volatile long**)&refs->unk08;  // src: GUESS (medium) (currently held ref 2)
         if (&nodeRef2->unk00 != (volatile long*)curRef2) {
             if (nodeRef2)
-                _InterlockedIncrement((volatile long*)&nodeRef2->unk08);
+                _InterlockedIncrement((volatile long*)&nodeRef2->refCount);
             *(volatile long**)&refs->unk08 = &nodeRef2->unk00;
-            if (curRef2 && _InterlockedExchangeAdd((volatile long*)curRef2->unk08, -1) == 1)
+            if (curRef2 && _InterlockedExchangeAdd((volatile long*)curRef2->refCount, -1) == 1)
                 ((PolymorphicObject*)curRef2)->DeletingDtor(1);
         }
         volatile long* nodeRef3 = node->p3;  // src: GUESS (low)

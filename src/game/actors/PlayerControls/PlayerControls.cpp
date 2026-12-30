@@ -301,17 +301,17 @@ namespace {
 // Struct_1407af6f0_listBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407af6f0_listBase {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407af6f0_listBase) == 0x18, "Struct_1407af6f0_listBase layout");
 }
 namespace {
 // Struct_1407af6f0_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407af6f0_guard {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407af6f0_guard) == 0x8, "Struct_1407af6f0_guard layout");
 }
@@ -360,7 +360,7 @@ namespace {
 // Struct_1407b0010_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b0010_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b0010_DAT_1431a5720) == 0x24, "Struct_1407b0010_DAT_1431a5720 layout");
 }
@@ -368,7 +368,7 @@ namespace {
 // Struct_1407b0010_entryNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b0010_entryNode {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCountAndIndex;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407b0010_entryNode) == 0x10, "Struct_1407b0010_entryNode layout");
@@ -377,7 +377,7 @@ namespace {
 // Struct_1407b0010_globalState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b0010_globalState {
     unsigned char _pad_0[0x160];
-    int unk160;  // 160
+    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
     unsigned char _pad_164[0x4];
 };
 static_assert(sizeof(Struct_1407b0010_globalState) == 0x168, "Struct_1407b0010_globalState layout");
@@ -385,7 +385,7 @@ static_assert(sizeof(Struct_1407b0010_globalState) == 0x168, "Struct_1407b0010_g
 namespace {
 // Struct_1407b0010_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b0010_entry {
-    unsigned int unk00;  // 00
+    unsigned int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* entryNode;  // 08  src: GUESS (low)
 };
@@ -1043,7 +1043,7 @@ unsigned PlayerControls::RegisterActor(unsigned* value /* src: GUESS (medium) */
     listBase = (Struct_1407af6f0_listBase*)&this->actionInterestedActor;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = listBase;
-    result = BSTArrayBase_AddUninitialized((unsigned*)&listBase->unk10, (IAllocatorFunctor*)&f, listBase->unk08, 4);
+    result = BSTArrayBase_AddUninitialized((unsigned*)&listBase->size, (IAllocatorFunctor*)&f, listBase->capacity, 4);
     if (result != 0xFFFFFFFF) {
         slot = *(unsigned**)listBase + result;
         result = *value;
@@ -1054,13 +1054,13 @@ unsigned PlayerControls::RegisterActor(unsigned* value /* src: GUESS (medium) */
         _mm_lfence();
         result = GetCurrentThreadId();
         // Recursive lock: owner thread id at +0, recursion count at +4.
-        if (lockState->unk00 == result) {
-            if (lockState->unk04 == 1) {
-                lockState->unk00 = 0;
+        if (lockState->owningThread == result) {
+            if (lockState->lockCount == 1) {
+                lockState->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockState->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockState->unk04);
+                _InterlockedDecrement((volatile long*)&lockState->lockCount);
             }
         }
     }
@@ -1267,22 +1267,22 @@ bool PlayerControls::ShouldProcessPlayerInput() {
     SKD_FN(1407b0010);
     PlayerControls* ctx /* src: GUESS (low) */ = this;
     Struct_1407b0010_globalState* globalState = (Struct_1407b0010_globalState*)UI_pInstance;  // src: GUESS (medium)
-    if (globalState->unk160 != 0)
+    if (globalState->numPausesGame != 0)
         return false;
     // sub_141169530 = TESObjectREFR::IsFlag40Set
     if (((bool (*)(void* self, void* p2))UI_GetMenuOpen_69530)(globalState, &g_pInterfaceStrings->faderMenu)) {
         unsigned playerFlags = g_pPlayer->cartHandle;  // src: GUESS (low)
         unsigned slotIndex = playerFlags & 0xfffff;  // src: GUESS (low)
         Struct_1407b0010_entry* entry = (Struct_1407b0010_entry*)(((char*)BSPointerHandleManager_5_HandleEntries) + ((size_t)slotIndex << 4));  // src: GUESS (low)
-        if (!(entry->unk00 & 0x4000000))
+        if (!(entry->handleBits & 0x4000000))
             return false;
-        if ((entry->unk00 ^ playerFlags) & 0x3f00000)
+        if ((entry->handleBits ^ playerFlags) & 0x3f00000)
             return false;
         Struct_1407b0010_entryNode* entryNode = (Struct_1407b0010_entryNode*)entry->entryNode;  // src: GUESS (low)
-        if ((entryNode->unk08 >> 0xb) != slotIndex)
+        if ((entryNode->refCountAndIndex >> 0xb) != slotIndex)
             return false;
     }
-    if (((Struct_1407b0010_DAT_1431a5720*)VATS_pInstance)->unk20 == 4)
+    if (((Struct_1407b0010_DAT_1431a5720*)VATS_pInstance)->mode == 4)
         return false;
     if (((bool (*)(PlayerCharacter* a))PlayerCharacter_TestAiControlledFromPos_56bf0)(g_pPlayer)) {
         // sub_1406abb10 = Actor::IsOnFlyingMount

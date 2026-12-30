@@ -9,7 +9,7 @@ namespace {
 // Struct_140c2c3f0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2c3f0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char classNameMap[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2c3f0_v9) == 0x18, "Struct_140c2c3f0_v9 layout");
 }
@@ -57,14 +57,14 @@ extern "C" void* sub_140c2c3f0(Opaque_140c2c3f0_a1* object /* src: GUESS (low) *
     void* result = 0;
     tab.n = 0;
     tab.m = 1;
-    char* iter = hkCachedHashMap_getIterator_b59a0((char*)&savedTypeReg->unk10);
-    hkCachedHashMap_isValid((char*)&savedTypeReg->unk10, (char*)&typeReg, iter);
+    char* iter = hkCachedHashMap_getIterator_b59a0((char*)&savedTypeReg->classNameMap);
+    hkCachedHashMap_isValid((char*)&savedTypeReg->classNameMap, (char*)&typeReg, iter);
     while ((char)typeReg) {
-        char* typeValue = hkCachedHashMap_getValue((char*)&savedTypeReg->unk10, iter);
-        char* key = hkCachedHashMap_getKey((char*)&savedTypeReg->unk10, iter);
+        char* typeValue = hkCachedHashMap_getValue((char*)&savedTypeReg->classNameMap, iter);
+        char* key = hkCachedHashMap_getKey((char*)&savedTypeReg->classNameMap, iter);
         hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&tab, key, typeValue);
-        iter = hkCachedHashMap_hkStringMapOperations_getNext((char*)&savedTypeReg->unk10, iter);
-        hkCachedHashMap_isValid((char*)&savedTypeReg->unk10, (char*)&typeReg, iter);
+        iter = hkCachedHashMap_hkStringMapOperations_getNext((char*)&savedTypeReg->classNameMap, iter);
+        hkCachedHashMap_isValid((char*)&savedTypeReg->classNameMap, (char*)&typeReg, iter);
     }
     void* packfileData = loadPackfile(object, details, errorOut, &reg, options);
     if (packfileData) {

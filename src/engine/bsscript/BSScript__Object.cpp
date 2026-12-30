@@ -90,9 +90,9 @@ namespace {
 // Struct_14148e2d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148e2d0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    void* type;                        // 08  src: GUESS (low) (field of BSScript__Object)
+    unsigned char currentState[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__Object)
+    unsigned char variables[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148e2d0_self) == 0x38, "Struct_14148e2d0_self layout");
 }
@@ -101,7 +101,7 @@ struct Opaque_14148e2d0_other;
 namespace {
 // Struct_14148e2d0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14148e2d0_owner {
-    unsigned char unk00;  // 00
+    unsigned char constructed;  // 00  src: GUESS (low) (field of BSScript__Object)
     unsigned char _pad_1[0x7];
     void* type;  // 08  // src: FO4_PDB (confidence: medium) (BSScript::Object::pType)
 };
@@ -185,14 +185,14 @@ namespace {
 // Struct_14148e8a0_ti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148e8a0_ti {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_14148e8a0_ti) == 0x10, "Struct_14148e8a0_ti layout");
 }
 namespace {
 // Struct_14148e8a0_scriptState_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148e8a0_scriptState_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char variable[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14148e8a0_scriptState_el) == 0x10, "Struct_14148e8a0_scriptState_el layout");
@@ -209,7 +209,7 @@ namespace {
 // Struct_14148e8a0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148e8a0_unk08 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148e8a0_unk08) == 0x10, "Struct_14148e8a0_unk08 layout");
 }
@@ -709,14 +709,14 @@ long long BSScript__Object::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadIn
     Struct_14148e2d0_owner* owner /* src: GUESS (low) */ = (Struct_14148e2d0_owner*)this;
     Struct_14148e2d0_self* self = (Struct_14148e2d0_self*)owner;
     Struct_1414aafe0* child = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface);  // src: GUESS (low)
-    BSScript_Internal_WritableStringTable_AddToStringTableCI(child, &self->unk10);
+    BSScript_Internal_WritableStringTable_AddToStringTableCI(child, &self->currentState);
     Opaque_14148e2d0_other* other = (Opaque_14148e2d0_other*)akSaveLoadInterface->GetWritableTypeTable2();  // src: GUESS (low)
-    long long status = BSScript_Internal_WritableTypeTable_AddToTypeTable(other, &self->unk08, akSaveLoadInterface);  // src: GUESS (low)
+    long long status = BSScript_Internal_WritableTypeTable_AddToTypeTable(other, &self->type, akSaveLoadInterface);  // src: GUESS (low)
     // Bit 0 of the owner's flag byte gates the record loop.
-    if (owner->unk00 & 1) {
-        status = BSScript_ObjectTypeInfo_GetVariableCount(self->unk08);  // src: GUESS (low)
+    if (owner->constructed & 1) {
+        status = BSScript_ObjectTypeInfo_GetVariableCount(self->type);  // src: GUESS (low)
         if ((unsigned int)status) {
-            char* rec = (char*)&self->unk30;  // src: GUESS (medium) first record of 0x10-byte array
+            char* rec = (char*)&self->variables;  // src: GUESS (medium) first record of 0x10-byte array
             unsigned int count = status;  // src: GUESS (medium) loop counter
             do {
                 status = BSScript_Variable_PreSave(rec, akSaveLoadInterface);  // src: GUESS (low)
@@ -1001,7 +1001,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
             buf1,
             0x400,
             "Failed to read basic script data for %s attached to %s",
-            (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08,
+            (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
             errStr.data);
         ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf1, 2);  // class: GUESS (confidence: medium) (read, not recorded)
     }
@@ -1024,7 +1024,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
         if (scriptState) {
             Struct_14148e8a0_ti* ti = (Struct_14148e8a0_ti*)(*(unsigned long long*)&scriptState->type);
             Opaque_14148e8a0_tbl* tbl = (Opaque_14148e8a0_tbl*)vm->GetReadableTypeTable();
-            foundType = BSScript_Internal_ReadableTypeTable_GetTypeIndexArray((void**)tbl, &ti->unk08, &idxArr);
+            foundType = BSScript_Internal_ReadableTypeTable_GetTypeIndexArray((void**)tbl, &ti->name, &idxArr);
             if (!foundType) {
                 BSFixedString_14148e8a0 errStr;
                 (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->ConvertHandleToString(scriptState->handle, &errStr);
@@ -1033,7 +1033,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                     buf2,
                     0x400,
                     "Could not find type %s in the type table in save",
-                    (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08);
+                    (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name);
                 ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf2, 1);  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
@@ -1049,7 +1049,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                         uint32_t idx = idxArr.data[i];
                         if (idx != BSScript_Internal_ReadableTypeTable_uiInvalidVariableIndexC) {
                             if (idx < varLimit) {
-                                BSScript_Variable_Assign((unsigned long long*)((Struct_14148e8a0_scriptState_el*)scriptState)[((uint64_t)idx + 3)].unk00, (unsigned long long*)&var);
+                                BSScript_Variable_Assign((unsigned long long*)((Struct_14148e8a0_scriptState_el*)scriptState)[((uint64_t)idx + 3)].variable, (unsigned long long*)&var);
                             } else {
                                 char buf3[1024];
                                 crt_sprintf_s_18990(
@@ -1057,7 +1057,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                                     0x400,
                                     "Variable index %u from variable index table on script %s loaded from save is out of range. Variable NOT loaded.",
                                     idx,
-                                    (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08);
+                                    (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name);
                                 ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf3, 1);  // class: GUESS (confidence: medium) (read, not recorded)
                             }
                         }
@@ -1071,7 +1071,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                         0x400,
                         "Failed to read variable data for variable %u on script %s attached to %s from save",
                         i,
-                        (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08,
+                        (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
                         errStr.data);
                     ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf4, 2);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
@@ -1091,7 +1091,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                 buf5,
                 0x400,
                 "Failed to read variable count for script %s attached to %s from save",
-                (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08,
+                (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
                 errStr.data);
             ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf5, 2);  // class: GUESS (confidence: medium) (read, not recorded)
         }

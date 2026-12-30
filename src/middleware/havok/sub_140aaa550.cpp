@@ -6,7 +6,7 @@ namespace {
 // Struct_140aaa550_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aaa550_v4 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* target;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aaa550_v4) == 0x20, "Struct_140aaa550_v4 layout");
 }
@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140aaa550_v4) == 0x20, "Struct_140aaa550_v4 layout")
 namespace {
 // Struct_140aaa550_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aaa550_a1 {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* next;                        // 10  src: GUESS (medium)
+    void* target;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aaa550_a1) == 0x20, "Struct_140aaa550_a1 layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140aaa550_a1) == 0x20, "Struct_140aaa550_a1 layout")
 namespace {
 // Struct_140aaa550_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aaa550_a2 {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aaa550_a2) == 0x18, "Struct_140aaa550_a2 layout");
 }
@@ -44,13 +44,13 @@ extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, v
 extern "C" void sub_140aaa550(Struct_140aaa550_a1* dstBase /* name src: FO4_PDB */, Struct_140aaa550_a2* srcBase /* name src: FO4_PDB */) {
     char buffer[40];
     hkCachedHashMap_ctor_b5560((void**)buffer);
-    for (; srcBase; srcBase = (Struct_140aaa550_a2*)srcBase->unk10)
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)buffer, (const char*)srcBase->unk00, srcBase);
-    for (; dstBase; dstBase = (Struct_140aaa550_a1*)dstBase->unk10) {
-        Struct_140aaa550_v4* sourceNode = (Struct_140aaa550_v4*)hkCachedHashMap_getWithDefault(buffer, dstBase->unk00, 0);
+    for (; srcBase; srcBase = (Struct_140aaa550_a2*)srcBase->next)
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)buffer, (const char*)srcBase->name, srcBase);
+    for (; dstBase; dstBase = (Struct_140aaa550_a1*)dstBase->next) {
+        Struct_140aaa550_v4* sourceNode = (Struct_140aaa550_v4*)hkCachedHashMap_getWithDefault(buffer, dstBase->name, 0);
         if (sourceNode) {
-            *(void**)dstBase->unk18 = *(void**)sourceNode->unk18;
-            void* object = *(void**)dstBase->unk18;
+            *(void**)dstBase->target = *(void**)sourceNode->target;
+            void* object = *(void**)dstBase->target;
             if (object)
                 sub_140aa2870((char*)object);
         }

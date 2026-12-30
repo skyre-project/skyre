@@ -39,9 +39,9 @@ namespace {
 // Struct_1404e28f0_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e28f0_resolved {
     unsigned char _pad_0[0x20];
-    Struct_1404e28f0_unkC0* unk20;      // 20
-    unsigned char unk28[0x98];          // 28  src: SHAPE (embedded object: address only)
-    Struct_1404e28f0_unkC0* unkC0;      // C0
+    Struct_1404e28f0_unkC0* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char handleRefCount[0x98];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_1404e28f0_unkC0* formVtable;      // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e28f0_resolved) == 0xC8, "Struct_1404e28f0_resolved layout");
 }
@@ -133,13 +133,13 @@ struct Opaque_140268210_owner;
 namespace {
 // Struct_140268210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140268210_self {
-    void* unk00;                        // 00
+    void* objectReference;                        // 00  src: GUESS (medium)
     long long unk08;                    // 08
     long long unk10;                    // 10
     long long unk18;                    // 18
     unsigned short unk20;               // 20
-    char unk22;                         // 22
-    char unk23;                         // 23
+    char isAlarmed;                         // 22  src: GUESS (medium)
+    char actorFlag;                         // 23  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140268210_self) == 0x28, "Struct_140268210_self layout");
@@ -284,13 +284,13 @@ long long PathingLockData::Visit(PathingStreamSaveGame* sink /* src: GUESS (low)
     Struct_1404e28f0_resolved* target = resolved;  // src: GUESS (low) object the handle points to
     long long result = ((long long (*)(void*, bool))(*(PathingStreamSaveGame_vtbl**)(sink))->DoWrite_A)(sink, target != 0);  // src: GUESS (low) call status from sink
     if (target) {
-        unsigned subValue = (*(unsigned (**)(void*))(target->unkC0)->unk08)(&target->unkC0);  // src: GUESS (low)
+        unsigned subValue = (*(unsigned (**)(void*))(target->formVtable)->unk08)(&target->formVtable);  // src: GUESS (low)
         ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(sink))->DoWriteNumericID)(sink, subValue);
         ((void (*)(void*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(sink))->DoWrite_A)(sink, this->respectMinUse);
         // Release the handle's refcount; destroy the object when the low bits reach zero.
-        result = (unsigned int)_InterlockedDecrement((volatile long*)&target->unk28);
+        result = (unsigned int)_InterlockedDecrement((volatile long*)&target->handleRefCount);
         if ((result & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&target->unk20)->DeleteThis)(&target->unk20);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&target->handleRefObject)->DeleteThis)(&target->handleRefObject);
     }
     return result;
 }
@@ -359,13 +359,13 @@ unsigned int PathingLockData::GetClassType() {
 void* PathingLockData::Construct_140268210(Actor* src) {
     SKD_FN(140268210);
     Struct_140268210_self* self = (Struct_140268210_self*)this;
-    self->unk00 = src->data.objectReference;
+    self->objectReference = src->data.objectReference;
     self->unk08 = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
-    self->unk22 = Actor_IsAlarmed(src);
-    self->unk23 = (src->boolBits >> 0x1e) & 1;
+    self->isAlarmed = Actor_IsAlarmed(src);
+    self->actorFlag = (src->boolBits >> 0x1e) & 1;
     // extraList sits at Actor+0x70; the owner lookup takes its address
     Opaque_140268210_owner* owner = (Opaque_140268210_owner*)ExtraDataList_GetInventoryChanges(&src->extraList);  // src: GUESS (medium)
     if (owner) sub_140234840(owner, self);

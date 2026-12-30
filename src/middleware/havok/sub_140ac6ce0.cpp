@@ -14,7 +14,7 @@ namespace {
 // Struct_140ac6ce0_unk80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac6ce0_unk80 {
     unsigned char _pad_0[0x88];
-    Struct_140ac6ce0_o* unk88;  // 88
+    Struct_140ac6ce0_o* setup;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac6ce0_unk80) == 0x90, "Struct_140ac6ce0_unk80 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140ac6ce0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac6ce0_o {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac6ce0_o) == 0x24, "Struct_140ac6ce0_o layout");
 }
@@ -61,8 +61,8 @@ extern "C" void sub_140ac6ce0(Struct_140ac6ce0* self, const char* highResPoseLoc
         else
             v->stack.cur = newCurrent;
         hkString_memCpy(current, (char*)highResPoseLocal, (char*)(uintptr_t)(0x30u * numTransforms));
-        Struct_140ac6ce0_o* o = ((Struct_140ac6ce0_unk80*)self->unk80)->unk88;
-        float f = o->unk20;
+        Struct_140ac6ce0_o* o = ((Struct_140ac6ce0_unk80*)self->unk80)->setup;
+        float f = o->scale;
         hkaSampleAndCombineUtils_scaleTranslations(f, current, numTransforms);
 
         hkMemoryRouter* w = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

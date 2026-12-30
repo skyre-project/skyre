@@ -30,7 +30,7 @@ namespace {
 // Struct_140c81ff0_cap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c81ff0_cap {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81ff0_cap) == 0x24, "Struct_140c81ff0_cap layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140c81ff0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c81ff0_v16 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81ff0_v16) == 0x38, "Struct_140c81ff0_v16 layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140c81ff0_v16) == 0x38, "Struct_140c81ff0_v16 layout
 namespace {
 // Struct_140c81ff0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c81ff0_a2 {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* rows;  // 10  src: GUESS (low)
 };
@@ -58,7 +58,7 @@ namespace {
 // Struct_140c81ff0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c81ff0_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81ff0_a3) == 0x14, "Struct_140c81ff0_a3 layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140c81ff0_sphData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c81ff0_sphData {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81ff0_sphData) == 0x24, "Struct_140c81ff0_sphData layout");
 }
@@ -118,7 +118,7 @@ inline float hsum3(__m128 v) {
 extern "C" void sub_140c81ff0(Struct_140c81ff0_a1* sphereA /* src: GUESS (low) */, Struct_140c81ff0_a2* capsuleB /* src: GUESS (low) */, Struct_140c81ff0_a3* settings /* src: GUESS (low) */, char** collector /* src: GUESS (low) */) {
     timerMark(str_TtSphereCapsule);
     __m128* rows = (__m128*)capsuleB->rows;
-    __m128* cap = (__m128*)capsuleB->unk00;
+    __m128* cap = (__m128*)capsuleB->shape;
     Struct_140c81ff0_sphData* sphData = (Struct_140c81ff0_sphData*)sphereA->sphData;
     Struct_140c81ff0_v16* sphBase = (Struct_140c81ff0_v16*)sphereA->sphBase;
     __m128 pts[2];  // pts[0] = point A, pts[1] = point B
@@ -131,13 +131,13 @@ extern "C" void sub_140c81ff0(Struct_140c81ff0_a1* sphereA /* src: GUESS (low) *
         }
     }
     __m128 closest;
-    hkLineSegmentUtil_ClosestPointLineSeg((const __m128*)&sphBase->unk30, &pts[0], &pts[1], &closest);
-    __m128 center = *(__m128*)&sphBase->unk30;
-    float capRadius = ((Struct_140c81ff0_cap*)cap)->unk20;
+    hkLineSegmentUtil_ClosestPointLineSeg((const __m128*)&sphBase->translation, &pts[0], &pts[1], &closest);
+    __m128 center = *(__m128*)&sphBase->translation;
+    float capRadius = ((Struct_140c81ff0_cap*)cap)->radius;
     __m128 diffVec = _mm_sub_ps(center, closest);
-    float radSum = capRadius + sphData->unk20;
+    float radSum = capRadius + sphData->radius;
     float distSq = hsum3(_mm_mul_ps(diffVec, diffVec));
-    float lim = radSum + settings->unk10;
+    float lim = radSum + settings->tolerance;
     if (distSq < lim * lim) {
         float dist = 0.0f;
         if (distSq > 0.0f) {

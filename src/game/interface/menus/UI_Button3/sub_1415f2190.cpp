@@ -10,7 +10,7 @@ struct Struct_1415f2190_peer {
     unsigned char _pad_0[0x98];
     int unk98;  // 98
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* cachedResource;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f2190_peer) == 0xE0, "Struct_1415f2190_peer layout");
 }
@@ -33,10 +33,10 @@ extern "C" void sub_1415f2190(Struct_1415f2190_self* self /* src: GUESS (high) *
         Struct_1415f2190_peer* peer = (Struct_1415f2190_peer*)self->peer;  // src: GUESS (medium) +0x68 peer object
         self->unk98 = newValue;
         if (peer && peer->unk98 != newValue) {
-            Opaque_1415f2190_oldPtr* oldPtr = (Opaque_1415f2190_oldPtr*)peer->unkD8;  // src: GUESS (medium) ptr at +0xd8, released below
+            Opaque_1415f2190_oldPtr* oldPtr = (Opaque_1415f2190_oldPtr*)peer->cachedResource;  // src: GUESS (medium) ptr at +0xd8, released below
             if (oldPtr)
                 GRefCountNTSImpl_Release(oldPtr);
-            peer->unkD8 = 0;
+            peer->cachedResource = 0;
             peer->unk98 = newValue;
         }
     }

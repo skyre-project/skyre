@@ -8,7 +8,7 @@ namespace {
 // Struct_1408dd840_oldRefB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dd840_oldRefB {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408dd840_oldRefB) == 0x10, "Struct_1408dd840_oldRefB layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_1408dd840_srcRefB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dd840_srcRefB {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dd840_srcRefB) == 0xC, "Struct_1408dd840_srcRefB layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_1408dd840_srcRefB) == 0xC, "Struct_1408dd840_srcRefB
 namespace {
 // Struct_1408dd840_oldRefA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dd840_oldRefA {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dd840_oldRefA) == 0xC, "Struct_1408dd840_oldRefA layout");
 }
@@ -55,12 +55,12 @@ extern "C" void* sub_1408dd840(Struct_1408dd840_self* dst /* src: GUESS (medium)
     // First field: refcount at +0 of the pointee, released via sub_14071c030 when it hits zero.
     volatile long* srcRefA = (volatile long*)srcObj->unk00;  // src: GUESS (medium)
     volatile Struct_1408dd840_oldRefA* oldRefA = (Struct_1408dd840_oldRefA*)self->refA;  // src: GUESS (medium)
-    if (srcRefA != &oldRefA->unk00) {
+    if (srcRefA != &oldRefA->refCount) {
         if (srcRefA)
             _InterlockedIncrement(srcRefA);
         *(volatile long**)&self->refA = srcRefA;
-        if (oldRefA && _InterlockedExchangeAdd(&oldRefA->unk00, -1) == 1) {
-            ReleaseRefCountedArrayElements((int*)&oldRefA->unk08);
+        if (oldRefA && _InterlockedExchangeAdd(&oldRefA->refCount, -1) == 1) {
+            ReleaseRefCountedArrayElements((int*)&oldRefA->elements);
             operator_delete_sized((void*)oldRefA, 0x30);
         }
     }
@@ -70,9 +70,9 @@ extern "C" void* sub_1408dd840(Struct_1408dd840_self* dst /* src: GUESS (medium)
     Struct_1408dd840_oldRefB* oldRefB = (Struct_1408dd840_oldRefB*)self->refB;  // src: GUESS (medium)
     if ((char*)srcRefB != (char*)oldRefB) {
         if (srcRefB)
-            _InterlockedIncrement((volatile long*)&srcRefB->unk08);
+            _InterlockedIncrement((volatile long*)&srcRefB->refCount);
         self->refB = srcRefB;
-        if (oldRefB && _InterlockedExchangeAdd((volatile long*)&oldRefB->unk08, -1) == 1)
+        if (oldRefB && _InterlockedExchangeAdd((volatile long*)&oldRefB->refCount, -1) == 1)
             ((PolymorphicObject*)oldRefB)->DeletingDtor(1);
     }
 

@@ -10,11 +10,11 @@ namespace {
 // Struct_140c8fb90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8fb90_a1 {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
-    int unk24;                          // 24
+    void* entries;                        // 18  src: GUESS (medium)
+    unsigned int entryCount;                 // 20  src: GUESS (medium)
+    int capacityAndFlags;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8fb90_a1) == 0x28, "Struct_140c8fb90_a1 layout");
 }
@@ -25,13 +25,13 @@ extern "C" char DAT_141820b98[];
 extern "C" DWORD DAT_14325a844;
 
 extern "C" void* sub_140c8fb90(Struct_140c8fb90_a1* self, char flags) {
-    int unk24 = self->unk24;
-    self->unk20 = 0;
+    int unk24 = self->capacityAndFlags;
+    self->entryCount = 0;
     if (unk24 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk18, (unk24 & 0x3fffffff) << 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->entries, (unk24 & 0x3fffffff) << 4);
     }
-    self->unk18 = 0;
-    self->unk24 = 0x80000000u;
+    self->entries = 0;
+    self->capacityAndFlags = 0x80000000u;
     self->unk00 = hkBaseObject_vftable;
     if ((flags & 1) == 0)
         return self;
@@ -39,7 +39,7 @@ extern "C" void* sub_140c8fb90(Struct_140c8fb90_a1* self, char flags) {
         ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0x68);
         return self;
     }
-    unsigned short unk08 = self->unk08;
+    unsigned short unk08 = self->memSize;
     unsigned int blockSize = (unk08 == 0xFFFF) ? 0x68u : (unsigned int)unk08;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;

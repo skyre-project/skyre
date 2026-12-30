@@ -5,9 +5,9 @@
 namespace {
 // Struct_14136a0d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136a0d0_a1 {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* begin;                        // 00  src: GUESS (medium)
+    char* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136a0d0_a1) == 0x18, "Struct_14136a0d0_a1 layout");
 }
@@ -16,25 +16,25 @@ extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" __int64 sub_14136a0d0(Struct_14136a0d0_a1* self /* src: GUESS (medium) */) {
-    char* b = self->unk00;
+    char* b = self->begin;
     if (!b)
         return 0;
-    char* e = self->unk08;
+    char* e = self->end;
     if (b != e) {
         do {
             if (b)
                 bnet_Mods_GetCuratedListResponse_dtor(b);
             b += 0xcf8;
         } while (b != e);
-        b = self->unk00;
+        b = self->begin;
     }
     if (g_bnet_ModDetails_dtor_pItem) {
         void* f = g_bnet_ModDetails_dtor_ptr;
         if (f)
             ((void (*)(void*))f)(b);
     }
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->begin = 0;
+    self->end = 0;
+    self->capacityEnd = 0;
     return 0;
 }

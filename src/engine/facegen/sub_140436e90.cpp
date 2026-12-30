@@ -8,8 +8,8 @@
 namespace {
 // Struct_140436e90_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140436e90_iter {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long currentEntry;           // 00  src: GUESS (medium)
+    unsigned long long endEntry;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140436e90_iter) == 0x10, "Struct_140436e90_iter layout");
 }
@@ -23,7 +23,7 @@ static __forceinline void RelNoexcept(void* p) noexcept { RcDec(p); }
 }
 
 extern "C" unsigned long long* sub_140436e90(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, Struct_140436e90_iter* result /* src: GUESS (medium) */, Struct_140436e90_iter* iter /* src: GUESS (medium) */) {
-    unsigned long long* node = (unsigned long long*)iter->unk00;  // src: GUESS (medium) iterator's current node
+    unsigned long long* node = (unsigned long long*)iter->currentEntry;  // src: GUESS (medium) iterator's current node
     if (node) {
         unsigned long long* next = (unsigned long long*)node[2];  // src: GUESS (medium) chain successor
         if (next) {
@@ -57,14 +57,14 @@ extern "C" unsigned long long* sub_140436e90(clib::BSTScatterTableBody* self /* 
         }
         char done = 0;  // src: GUESS (high) loop exit flag
         do {
-            if ((unsigned long long)node >= iter->unk08) break;
+            if ((unsigned long long)node >= iter->endEntry) break;
             if (node[2])
                 done = 1;
             else
                 node += 3;
         } while (!done);
     }
-    result->unk00 = (unsigned long long)node;
-    result->unk08 = iter->unk08;
+    result->currentEntry = (unsigned long long)node;
+    result->endEntry = iter->endEntry;
     return (unsigned long long*)result;
 }

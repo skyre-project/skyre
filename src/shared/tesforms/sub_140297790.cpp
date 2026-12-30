@@ -24,8 +24,8 @@ namespace {
 // Struct_140297790_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140297790_cur {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int refHandle;                 // 04  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140297790_cur) == 0x10, "Struct_140297790_cur layout");
 }
@@ -36,8 +36,8 @@ struct Struct_140297790_query {
     void* queryPos;                        // 00  src: GUESS (low)
     float radius;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    void* filter;                        // 10  src: GUESS (medium)
+    unsigned long long filterContext;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140297790_query) == 0x20, "Struct_140297790_query layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_140297790_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140297790_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140297790_table) == 0x28, "Struct_140297790_table layout");
 }
@@ -71,24 +71,24 @@ extern "C" unsigned int sub_140297790(Struct_140297790_table* table /* src: GUES
     Struct_140297790_cur* cur = 0;  // src: GUESS (medium)
     char* end = 0;  // src: GUESS (medium)
     char* endCheck = 0;  // src: GUESS (medium)
-    char* base = (char*)table->unk20;
+    char* base = (char*)table->entries;
     if (base) {
-        end = (char*)&((Struct_140297790_base_el*)base)[(unsigned long long)table->unk04];
+        end = (char*)&((Struct_140297790_base_el*)base)[(unsigned long long)table->capacity];
         bool foundEntry = false;  // src: GUESS (low)
         cur = (Struct_140297790_cur*)base;
         do {
             if ((char*)cur >= end) break;
-            if (cur->unk08)
+            if (cur->next)
                 foundEntry = true;
             else
                 ++cur;
         } while (!foundEntry);
-        endCheck = (char*)&((Struct_140297790_base_el*)base)[(unsigned long long)table->unk04];
+        endCheck = (char*)&((Struct_140297790_base_el*)base)[(unsigned long long)table->capacity];
     }
     unsigned int result = 1;  // src: GUESS (medium)
     while ((char*)cur != endCheck) {
         if (result != 1) break;
-        unsigned handle = cur->unk04;  // src: GUESS (medium)
+        unsigned handle = cur->refHandle;  // src: GUESS (medium)
         result = 1;
         char* entry = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &entry);
@@ -104,15 +104,15 @@ extern "C" unsigned int sub_140297790(Struct_140297790_table* table /* src: GUES
                      (entryF[0x16] - queryPos[1]) * (entryF[0x16] - queryPos[1]) +
                      (entryF[0x17] - queryPos[2]) * (entryF[0x17] - queryPos[2])) < radius * radius) {
                     unsigned char (*filter)(void*, unsigned long long) =  // src: GUESS (medium)
-                        (unsigned char (*)(void*, unsigned long long))query->unk10;
-                    if (!filter || filter(entry, query->unk18))
+                        (unsigned char (*)(void*, unsigned long long))query->filter;
+                    if (!filter || filter(entry, query->filterContext))
                         result = 0;
                 }
             }
         }
         do
             ++cur;
-        while ((char*)cur < end && !cur->unk08);
+        while ((char*)cur < end && !cur->next);
     }
     return result;
 }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140dfda60_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfda60_key {
-    void* unk00;  // 00
+    void* record;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dfda60_key) == 0x8, "Struct_140dfda60_key layout");
 }
@@ -30,7 +30,7 @@ struct Struct_140dfda60_rec {
 static_assert(sizeof(Struct_140dfda60_rec) == 0x20, "Struct_140dfda60_rec layout");
 }
 extern "C" unsigned long long sub_140dfda60(Opaque_140dfda60_unused* unused, Struct_140dfda60_key* key /* src: GUESS (medium) */) {
-    Struct_140dfda60_rec* rec = (Struct_140dfda60_rec*)key->unk00;  // src: GUESS (medium)
+    Struct_140dfda60_rec* rec = (Struct_140dfda60_rec*)key->record;  // src: GUESS (medium)
     unsigned short flags = rec->flags;  // src: GUESS (medium)
     unsigned char lowFlags = flags;  // src: GUESS (medium)
     unsigned long long hash = 0;  // src: GUESS (high)

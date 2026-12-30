@@ -7,14 +7,14 @@
 namespace {
 // Struct_140d70d40_unk60_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d70d40_unk60_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char inlineRecords[0x18];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d70d40_unk48_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d70d40_unk48_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char extraRecords[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140d70d40_unk48_el) == 0x18, "Struct_140d70d40_unk48_el layout");
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d70d40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d70d40_self {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char inlineRecords[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d70d40_self) == 0x68, "Struct_140d70d40_self layout");
 }
@@ -32,25 +32,25 @@ static_assert(sizeof(Struct_140d70d40_self) == 0x68, "Struct_140d70d40_self layo
 namespace {
 // Struct_140d70d40_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d70d40_slot {
-    int unk00;  // 00
+    int kind;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* formatter;                        // 08  src: GUESS (medium)
+    unsigned long long isAllocated;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d70d40_slot) == 0x18, "Struct_140d70d40_slot layout");
 }
 extern "C" void sub_140d70d40(Struct_140d70d40* self, char* obj, unsigned char flag) {
     unsigned long long n = self->unk18;
-    Struct_140d70d40_slot* slot = (Struct_140d70d40_slot*)((n < 0x10) ? (char*)&((Struct_140d70d40_unk60_el*)(((Struct_140d70d40_self*)self)->unk60))[n] : (char*)((Struct_140d70d40_unk48_el*)self->unk48)[n - 0x10].unk00);
+    Struct_140d70d40_slot* slot = (Struct_140d70d40_slot*)((n < 0x10) ? (char*)&((Struct_140d70d40_unk60_el*)(((Struct_140d70d40_self*)self)->inlineRecords))[n] : (char*)((Struct_140d70d40_unk48_el*)self->unk48)[n - 0x10].extraRecords);
     struct {
         long long a;
         unsigned long long b;
     } old;
-    old.a = (long long)slot->unk08;
-    old.b = slot->unk10;
-    slot->unk00 = 2;
-    slot->unk08 = obj;
-    slot->unk10 = flag;
+    old.a = (long long)slot->formatter;
+    old.b = slot->isAllocated;
+    slot->kind = 2;
+    slot->formatter = obj;
+    slot->isAllocated = flag;
     if ((char)old.b) {
         old.b &= 0xff;
         VF_(obj, 0x10, void (*)(void*, void*))(obj, &old);

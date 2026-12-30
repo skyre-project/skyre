@@ -5,12 +5,12 @@
 namespace {
 // Struct_1400e2d60_DAT_143272000: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1400e2d60_DAT_143272000 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* className;                        // 00  src: GUESS (medium)
+    void* scopedName;                        // 08  src: GUESS (medium)
+    void* finishFunction;                        // 10  src: GUESS (medium)
+    void* cleanupFunction;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
-    long long unk28;                    // 28
+    long long classSize;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400e2d60_DAT_143272000) == 0x30, "Struct_1400e2d60_DAT_143272000 layout");
 }
@@ -24,10 +24,10 @@ extern "C" char DAT_141a153f8[];
 extern "C" void* sub_1400e2d60() {
     void* r = GetGlobal_498a0();
     ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk20 = r;
-    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk00 = (void*)str_hkxSparselyAnimatedEnum;
-    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk08 = (void*)str_hkxSparselyAnimatedEnum_2;
-    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk10 = (void*)hkxSparselyAnimatedEnum_dtor_47070;
-    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk18 = (void*)sub_140c47090;
-    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk28 = 0x38;
+    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->className = (void*)str_hkxSparselyAnimatedEnum;
+    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->scopedName = (void*)str_hkxSparselyAnimatedEnum_2;
+    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->finishFunction = (void*)hkxSparselyAnimatedEnum_dtor_47070;
+    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->cleanupFunction = (void*)sub_140c47090;
+    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->classSize = 0x38;
     return r;
 }

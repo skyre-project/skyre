@@ -186,7 +186,7 @@ namespace {
 // Struct_140200b00_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140200b00_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140200b00_refObj) == 0x10, "Struct_140200b00_refObj layout");
 }
@@ -200,8 +200,8 @@ struct Struct_140200b00_self {
     int flags;                          // 00  src: GUESS (low)
     char unk04;                         // 04
     unsigned char _pad_5[0x3];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* owner;                        // 08  src: GUESS (medium)
+    void* refObject;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140200b00_self) == 0x18, "Struct_140200b00_self layout");
 }
@@ -403,12 +403,12 @@ void* BGSDecalEmitter::Construct_140200b00(void* refObj__p, void* owner__p, int 
     Opaque_140200b00_owner* owner /* src: GUESS (low) */ = (Opaque_140200b00_owner*)owner__p;
     try {
         // Clear the refcounted slot first, then take a reference if one was passed.
-        self->unk10 = 0;
+        self->refObject = 0;
         if (refObj) {
-            _InterlockedIncrement((volatile long*)((Struct_140200b00_refObj*)refObj)->unk08);
-            self->unk10 = refObj;
+            _InterlockedIncrement((volatile long*)((Struct_140200b00_refObj*)refObj)->refCount);
+            self->refObject = refObj;
         }
-        self->unk08 = owner;
+        self->owner = owner;
         self->flags = flags;
         self->unk04 = 0;
         return self;  // src: GUESS (low)

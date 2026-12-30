@@ -14,7 +14,7 @@ namespace {
 // Struct_14032aa70_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14032aa70_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032aa70_entries) == 0x18, "Struct_14032aa70_entries layout");
 }
@@ -42,10 +42,10 @@ extern "C" void sub_14032aa70(Struct_14032aa70_self* self /* src: GUESS (low) */
             if (count) {
                 do {
                     --count;
-                    if (entries->unk10) {
+                    if (entries->next) {
                         // Callee releases the entry's owned pointer; its name is not known yet.
                         EmptyFunction_2ac80(entries, ((Struct_14032aa70_entries_2*)entries)->unk08);
-                        entries->unk10 = 0;
+                        entries->next = 0;
                     }
                     ++entries;
                 } while (count);

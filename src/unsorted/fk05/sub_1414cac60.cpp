@@ -10,8 +10,8 @@ namespace {
 // Struct_1414cac60_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414cac60_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x20];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char visitedSet[0x20];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char objectMap[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414cac60_a1) == 0x40, "Struct_1414cac60_a1 layout");
 }
@@ -124,7 +124,7 @@ struct ScatterTable {
 }  // namespace
 
 extern "C" void sub_1414cac60(ScriptObjectTreeNode* node /* src: GUESS (low) */, Opaque_1414cac60_a2* lookupKey /* src: GUESS (low) */) {
-    if (sub_1414ca640(((Struct_1414cac60_a1*)node)->unk18, lookupKey))
+    if (sub_1414ca640(((Struct_1414cac60_a1*)node)->visitedSet, lookupKey))
         return;
 
     Ptr38 root;
@@ -180,7 +180,7 @@ extern "C" void sub_1414cac60(ScriptObjectTreeNode* node /* src: GUESS (low) */,
         } else {
         fallback:
             Ptr28 item;
-            bool ok = BSTHashMap_GetAt(((Struct_1414cac60_a1*)node)->unk38, lookupKey, &item.p);
+            bool ok = BSTHashMap_GetAt(((Struct_1414cac60_a1*)node)->objectMap, lookupKey, &item.p);
             if (ok && item.p) {
                 sub_1414c9000(node, &item.p);
             }

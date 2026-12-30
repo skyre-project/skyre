@@ -18,9 +18,9 @@ namespace {
 // Struct_141515780_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141515780_self {
     unsigned char _pad_0[0x30];
-    Struct_141515780_parent* unk30;  // 30
+    Struct_141515780_parent* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0xBC];
-    unsigned char unkF4;  // F4
+    unsigned char flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F5[0x3];
 };
 static_assert(sizeof(Struct_141515780_self) == 0xF8, "Struct_141515780_self layout");
@@ -31,9 +31,9 @@ namespace {
 struct Struct_141515780_parent {
     Struct_141515780_unk00* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x8];
     int index;  // 12C  src: GUESS (low)
 };
@@ -43,18 +43,18 @@ extern "C" char sub_141515780(Struct_141515780_self* self /* src: GUESS (medium)
 extern "C" char DAT_14331c670[];
 
 extern "C" char sub_141515780(Struct_141515780_self* self /* src: GUESS (medium) */) {
-    Struct_141515780_parent* parent = self->unk30;  // src: GUESS (medium)
-    unsigned char flagBit = self->unkF4 & 1;  // src: GUESS (low)
+    Struct_141515780_parent* parent = self->parent;  // src: GUESS (medium)
+    unsigned char flagBit = self->flags & 1;  // src: GUESS (low)
     if (parent && !flagBit) {
         if ((char*)(*(void* (**)(void*))(parent->unk00)->unk10)(parent) != NiSwitchNode_ms_RTTI)
             return sub_141515780((Struct_141515780_self*)parent);
         int index = parent->index;  // src: GUESS (medium)
         char* entry;  // src: GUESS (medium)
         // out-of-range index yields no entry
-        if (index < 0 || index >= (int)parent->unk122)
+        if (index < 0 || index >= (int)parent->childCount)
             entry = 0;
         else
-            entry = *(char**)((char*)parent->unk118 + 8 * index);
+            entry = *(char**)((char*)parent->children + 8 * index);
         if (entry == (char*)self)
             return sub_141515780((Struct_141515780_self*)parent);
         else

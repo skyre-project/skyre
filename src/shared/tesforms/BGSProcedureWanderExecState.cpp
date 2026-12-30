@@ -47,7 +47,7 @@ namespace {
 // Struct_140495370_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140495370_a0 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char preferredTrisOnly;  // 20  src: GUESS (medium)
 };
 }
 
@@ -55,7 +55,7 @@ namespace {
 // Struct_140495370_eff: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140495370_eff {
     unsigned char _pad_0[0x83];
-    signed char unk83;  // 83
+    signed char flags;  // 83  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140495370_eff) == 0x84, "Struct_140495370_eff layout");
 }
@@ -506,7 +506,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     actor->BuildRequest(&pathHolder, groundPoint, cell, worldSpace, arg, nullptr);
                     Release((char*)pathHolder);
                     char* eff = *(char**)&this->pathRequest;
-                    ((Struct_140495370_eff*)eff)->unk83 = (((Struct_140495370_eff*)eff)->unk83 & 0xfd) | 1;
+                    ((Struct_140495370_eff*)eff)->flags = (((Struct_140495370_eff*)eff)->flags & 0xfd) | 1;
                     BSPathingRequest* flagRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
                     SetFlag(flagRequest, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
 
@@ -568,7 +568,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                 BSPathingLocation_assign(&pathingRequestClosePoint->minDistLoc[0], minDistSource);
                 BSPathingLocation_dtor_b6ab0(evaluationContext);
                 pathingRequestClosePoint->maxDistance = maxDistance;
-                pathingRequestClosePoint->preferredTrisOnly = ((Struct_140495370_a0*)this)->unk20;
+                pathingRequestClosePoint->preferredTrisOnly = ((Struct_140495370_a0*)this)->preferredTrisOnly;
                 SetFlag(pathingRequestClosePoint, 0x10, sub_140673b20((char*)actor) != 0);
                 SetFlag(pathingRequestClosePoint, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
                 pathingRequestClosePoint->stochastic = 1;
@@ -607,7 +607,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
             actor->BuildRequest(&effectRequest, targetCoord, targetCell, targetWorld, searchRadius, nullptr);
             Release((char*)effectRequest);
             char* eff = *(char**)&this->pathRequest;
-            ((Struct_140495370_eff*)eff)->unk83 = (((Struct_140495370_eff*)eff)->unk83 & 0xfe) | 2;
+            ((Struct_140495370_eff*)eff)->flags = (((Struct_140495370_eff*)eff)->flags & 0xfe) | 2;
             BSPathingRequest* wanderRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
             SetFlag(wanderRequest, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
             BSPathingRequest* wanderHolder = (BSPathingRequest*)*(char**)&this->pathRequest;

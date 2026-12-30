@@ -13,7 +13,7 @@ namespace {
 // Struct_14064f600_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064f600_self {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int size;                          // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_14064f600_self) == 0x68, "Struct_14064f600_self layo
 namespace {
 // Struct_14064f600_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14064f600_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* storage;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14064f600_arr) == 0x18, "Struct_14064f600_arr layout");
@@ -51,23 +51,23 @@ extern "C" __int64 sub_14064f600(Struct_14064f600_self* self /* src: GUESS (high
     if (!size)
         return 0;
     unsigned lastIdx = size - 1;  // src: GUESS (high)
-    Struct_14064f600_arr* arr = (Struct_14064f600_arr*)&self->unk50;  // src: GUESS (medium)
+    Struct_14064f600_arr* arr = (Struct_14064f600_arr*)&self->entries;  // src: GUESS (medium)
     unsigned toRelease = 1;  // src: GUESS (medium)
-    unsigned remaining = arr->unk10 - lastIdx - 1;  // src: GUESS (medium)
+    unsigned remaining = arr->count - lastIdx - 1;  // src: GUESS (medium)
     if (remaining < toRelease)
         toRelease = remaining;
     {
         // Drop the reference held by the popped entry before the slot is overwritten.
-        RefRelease releaser{*ARRAY_ELEMENT(char*, arr->unk00, lastIdx)};  // src: GUESS (medium)
+        RefRelease releaser{*ARRAY_ELEMENT(char*, arr->storage, lastIdx)};  // src: GUESS (medium)
     }
-    BSTArrayBase_MoveItems(&arr->unk10, arr->unk00, lastIdx, arr->unk10 - toRelease, toRelease, 8);
-    --*(int*)&arr->unk10;
+    BSTArrayBase_MoveItems(&arr->count, arr->storage, lastIdx, arr->count - toRelease, toRelease, 8);
+    --*(int*)&arr->count;
     if (!self->size) {
         // Array is empty: reset the allocator with the default capacity.
         void* allocArgs[2];  // src: GUESS (medium)
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = arr;
-        BSTArrayBase_SetAllocSize(&arr->unk10, allocArgs, arr->unk08, 0x32, 8);
+        BSTArrayBase_SetAllocSize(&arr->count, allocArgs, arr->capacity, 0x32, 8);
     }
     return 1;
 }

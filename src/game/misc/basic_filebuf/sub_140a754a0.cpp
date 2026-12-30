@@ -15,10 +15,10 @@ namespace {
 // Struct_140a754a0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a754a0_base {
     unsigned char _pad_0[0x68];
-    void* unk68;                        // 68
-    unsigned char unk70[0x4];           // 70
-    unsigned char unk74[0xC];           // 74
-    void* unk80;                        // 80
+    void* codecvtFacet;                        // 68  src: GUESS (low) (field of basic_filebuf)
+    unsigned char pushbackChar[0x4];           // 70  src: GUESS (low) (field of basic_filebuf)
+    unsigned char conversionState[0xC];           // 74  src: GUESS (low) (field of basic_filebuf)
+    void* file;                        // 80  src: GUESS (medium)
     void* bufferBegin;                        // 88  src: GUESS (low)
     void* bufferEnd;                        // 90  src: GUESS (low)
 };
@@ -102,18 +102,18 @@ extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>*
     }
 
     Struct_140a754a0_base* base = (Struct_140a754a0_base*)self;
-    if (!base->unk80) {
+    if (!base->file) {
         return -1;
     }
 
-    if (self->eback() == (char*)&base->unk70) {
+    if (self->eback() == (char*)&base->pushbackChar) {
         Opaque_140a754a0_p1* bufferBegin = (Opaque_140a754a0_p1*)base->bufferBegin;
         Opaque_140a754a0_p2* bufferEnd = (Opaque_140a754a0_p2*)base->bufferEnd;
         self->setg((char*)bufferBegin, (char*)bufferBegin, (char*)bufferEnd);
     }
 
-    if (!base->unk68) {
-        int c = fgetc(base->unk80);
+    if (!base->codecvtFacet) {
+        int c = fgetc(base->file);
         if (c != -1) {
             return (unsigned char)c;
         }
@@ -124,7 +124,7 @@ extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>*
     int result;
 
     for (;;) {
-        int c = fgetc(base->unk80);
+        int c = fgetc(base->file);
         if (c == -1) {
             result = -1;
             break;
@@ -196,7 +196,7 @@ extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>*
         const char* p_end = (str.res >= 16) ? new_ptr : str.u.buf;
         const char* p_beg = (str.res >= 16) ? new_ptr : str.u.buf;
 
-        int cvt_res = (((std::codecvt<char, char, std::_Mbstatet>*)base->unk68))->in(*(std::_Mbstatet*)&base->unk74, p_beg, p_end + str.size, mid_src, &out_ch, &out_ch + 1, mid_dst);
+        int cvt_res = (((std::codecvt<char, char, std::_Mbstatet>*)base->codecvtFacet))->in(*(std::_Mbstatet*)&base->conversionState, p_beg, p_end + str.size, mid_src, &out_ch, &out_ch + 1, mid_dst);
 
         if (cvt_res < 0) {
             result = -1;
@@ -222,7 +222,7 @@ extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>*
                 const char* m = mid_src;
                 do {
                     --rem;
-                    ungetc((signed char)m[rem], base->unk80);
+                    ungetc((signed char)m[rem], base->file);
                 } while (rem > 0);
             }
             result = (unsigned char)out_ch;

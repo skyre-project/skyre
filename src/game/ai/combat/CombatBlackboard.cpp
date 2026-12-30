@@ -20,10 +20,10 @@ struct Struct_140810320_table_el {
 namespace {
 // Struct_140810320_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140810320_it {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     unsigned int slotOff;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140810320_it) == 0x18, "Struct_140810320_it layout");
 }
@@ -33,12 +33,12 @@ namespace {
 // Struct_140810320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140810320_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char map[0x4];           // 08  src: GUESS (low) (field of CombatBlackboard)
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     void* table;                        // 28  src: GUESS (low)
     void* blk;                        // 30  src: GUESS (low)
-    long long unk38;                    // 38
+    long long stackBufferSize;                    // 38  src: GUESS (low) (field of CombatBlackboard)
 };
 static_assert(sizeof(Struct_140810320_self) == 0x40, "Struct_140810320_self layout");
 }
@@ -128,12 +128,12 @@ void CombatBlackboard::Destruct_140810320() {
     unsigned __int64 end = 0;  // src: GUESS (medium) one-past-end of table
     __int64* tab = (long long*)self->table;  // src: GUESS (medium) offset table base
     if (tab) {
-        end = (unsigned __int64)(tab + 3 * self->unk0C);
+        end = (unsigned __int64)(tab + 3 * self->capacity);
         char found = 0;  // src: GUESS (low) occupied-slot flag
         it = (Struct_140810320_it*)tab;
         do {
             if ((unsigned __int64)it >= end) break;
-            if (it->unk10)
+            if (it->next)
                 found = 1;
             else
                 it += 1;
@@ -141,7 +141,7 @@ void CombatBlackboard::Destruct_140810320() {
     }
     for (;;) {
         char* table = (char*)self->table;  // src: GUESS (medium) offset table base
-        __int64* stop = table ? (__int64*)&((Struct_140810320_table_el*)table)[(unsigned __int64)self->unk0C] : 0;  // src: GUESS (medium) end cursor
+        __int64* stop = table ? (__int64*)&((Struct_140810320_table_el*)table)[(unsigned __int64)self->capacity] : 0;  // src: GUESS (medium) end cursor
         if ((__int64*)it == stop) break;
         CombatBlackboardKey* owner = 0;  // src: GUESS (medium) object owning the slot [retyped owner -> CombatBlackboardKey: GUESS (confidence: medium), read off the code]
         unsigned __int64 slotOff = 0;  // src: GUESS (low) slot's data offset
@@ -153,14 +153,14 @@ void CombatBlackboard::Destruct_140810320() {
         ((void (*)(void*, void*))(*(const CombatBlackboardKeyBase_vtbl**)owner)->DestroyObject)(owner, (char*)self->blk + slotOff);
         do
             it += 1;
-        while ((unsigned __int64)it < end && !it->unk10);
+        while ((unsigned __int64)it < end && !it->next);
     }
     Opaque_140810320_blk* blk = (Opaque_140810320_blk*)self->blk;  // src: GUESS (medium) block released below
     ((MemoryManager*)MM())->Deallocate(blk, 0);
     self->blk = 0;
-    self->unk38 = 0;
+    self->stackBufferSize = 0;
     ((MemoryManager*)MM())->Deallocate(0, 0);
-    sub_140810de0(&self->unk08);
+    sub_140810de0(&self->map);
 }
 
 // sub_140810470  name: CombatBlackboard::SaveGame  // src: FO4_PDB (?SaveGame@CombatBlackboard@@QEBAXPEAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

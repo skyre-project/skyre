@@ -48,7 +48,7 @@ namespace {
 // Struct_141210df0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210df0_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141210df0_data) == 0x10, "Struct_141210df0_data layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_141210df0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210df0_refObj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141210df0_refObj) == 0x10, "Struct_141210df0_refObj layout");
@@ -66,8 +66,8 @@ namespace {
 struct Struct_141210df0_entry {
     int aeResultToSend;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* door;                        // 08  src: GUESS (low)
+    int resultState;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141210df0_entry) == 0x18, "Struct_141210df0_entry layout");
@@ -151,7 +151,7 @@ namespace {
 // Struct_1412110c0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412110c0_inner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412110c0_inner) == 0x28, "Struct_1412110c0_inner layout");
 }
@@ -159,7 +159,7 @@ namespace {
 // Struct_1412110c0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412110c0_oldRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412110c0_oldRef) == 0xC, "Struct_1412110c0_oldRef layout");
 }
@@ -167,7 +167,7 @@ namespace {
 // Struct_1412110c0_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412110c0_unk28 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* boxShape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412110c0_unk28) == 0x18, "Struct_1412110c0_unk28 layout");
 }
@@ -175,14 +175,14 @@ namespace {
 // Struct_1412110c0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412110c0_unk30 {
     unsigned char _pad_0[0x10];
-    Struct_1412110c0_inner* unk10;  // 10
+    Struct_1412110c0_inner* phantom;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412110c0_unk30) == 0x18, "Struct_1412110c0_unk30 layout");
 }
 namespace {
 // Struct_1412110c0_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412110c0_h {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412110c0_h) == 0x8, "Struct_1412110c0_h layout");
 }
@@ -325,18 +325,18 @@ void MovementAvoidBoxManager::RemoveAllPendingOperations(int aeResultToSend /* n
             char* entries = (char*)self->unk10;  // src: GUESS (medium) element array base
             Struct_141210df0_entry* entry = (Struct_141210df0_entry*)((Struct_141210960_unk10_el*)entries)[(uintptr_t)i].unk48;  // src: GUESS (medium) element record
             // spin until the per-entry flag at +0x10 is acquired
-            while (_InterlockedCompareExchange((volatile long*)&entry->unk10, -1, 0) != 0) {
+            while (_InterlockedCompareExchange((volatile long*)&entry->resultState, -1, 0) != 0) {
             }
             entry->aeResultToSend = aeResultToSend;
-            Struct_141210df0_refObj* refObj = (Struct_141210df0_refObj*)entry->unk08;  // src: GUESS (medium) ref-counted sub-object
+            Struct_141210df0_refObj* refObj = (Struct_141210df0_refObj*)entry->door;  // src: GUESS (medium) ref-counted sub-object
             if (refObj) {
-                entry->unk08 = nullptr;
+                entry->door = nullptr;
                 // drop our reference; release through vtable when it was the last one
-                if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
                     ((PolymorphicObject*)refObj)->DeletingDtor(1);
                 }
             }
-            _InterlockedExchange((volatile long*)&entry->unk10, 1);
+            _InterlockedExchange((volatile long*)&entry->resultState, 1);
             ++i;
         } while (i < self->unk20);
     }
@@ -345,7 +345,7 @@ void MovementAvoidBoxManager::RemoveAllPendingOperations(int aeResultToSend /* n
     if (data) {
         unsigned int n = self->unk20;  // src: GUESS (medium) element count
         if (n) {
-            char* p = (char*)&data->unk08;  // src: GUESS (low) walks per-element sub-objects
+            char* p = (char*)&data->location;  // src: GUESS (low) walks per-element sub-objects
             u64 rem = n;  // src: GUESS (low) remaining iterations
             do {
                 BSPathingLocation_dtor_b6ab0(p);
@@ -428,13 +428,13 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
     Struct_1412110c0_oldRef* oldRef = hitResult->ref;  // src: GUESS (medium)
     if (oldRef) {
         hitResult->ref = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1) {
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
     }
 
     Struct_1412110c0_h* h = (Struct_1412110c0_h*)BSPathingLocation_GetCell((char*)xform);  // src: GUESS (low)
-    void* worldWrapper = ((BSPathingCell*)(h->unk00))->GetBhkWorld();  // src: GUESS (low)
+    void* worldWrapper = ((BSPathingCell*)(h->cell))->GetBhkWorld();  // src: GUESS (low)
     if (worldWrapper) {
         float r = xform[12];  // src: GUESS (low)
         float px = xform[0];  // src: GUESS (low)
@@ -448,7 +448,7 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
         ext[2] = scaledR;
         *(int*)&ext[3] = 0;
 
-        Opaque_1412110c0_shapeObj* shapeObj = (Opaque_1412110c0_shapeObj*)((Struct_1412110c0_unk28*)self->unk28)->unk10;  // src: GUESS (low)
+        Opaque_1412110c0_shapeObj* shapeObj = (Opaque_1412110c0_shapeObj*)((Struct_1412110c0_unk28*)self->unk28)->boxShape;  // src: GUESS (low)
         if (shapeObj) {
             hkpBoxShape_setHalfExtents(shapeObj, ext);
         }
@@ -492,8 +492,8 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
         hkpWorld* hkWorld = ((bhkSerializable*)worldWrapper)->GetWorld1();  // src: GUESS (medium)
         {
             WorldLock lock(worldWrapper);
-            Struct_1412110c0_inner* inner = ((Struct_1412110c0_unk30*)self->unk30)->unk10;  // src: GUESS (low)
-            char* collidable = inner ? (char*)&inner->unk20 : 0;  // src: GUESS (low)
+            Struct_1412110c0_inner* inner = ((Struct_1412110c0_unk30*)self->unk30)->phantom;  // src: GUESS (low)
+            char* collidable = inner ? (char*)&inner->collidable : 0;  // src: GUESS (low)
             hkpWorld_getPenetrations(hkWorld, collidable, (hkpCollisionInput*)hkWorld->collisionInput, &collector);
         }
 

@@ -36,14 +36,14 @@ namespace {
 // Struct_140404d20_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140404d20_unk10 {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140404d20_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140404d20_helper {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long referencedObject;  // 10  src: GUESS (low) (field of bhkRigidBody)
 };
 }
 namespace {
@@ -212,10 +212,10 @@ void TESHavokUtilities::AddVelocity(NiObject* self, const float* inVec /* src: G
         helper = (Struct_140404d20_helper*)bhkCollisionObject_func((bhkCollisionObject*)helper);
         if (helper != 0) {
             unsigned int classId;  // src: GUESS (medium)
-            if (helper->unk10 == 0)
+            if (helper->referencedObject == 0)
                 classId = 5;
             else
-                classId = ((Struct_140404d20_unk10*)helper->unk10)->unk160;
+                classId = ((Struct_140404d20_unk10*)helper->referencedObject)->motionType;
 
             if (IsDynamicMotionType(&classId)) {
                 float vec4[4];  // src: GUESS (medium)
@@ -225,10 +225,10 @@ void TESHavokUtilities::AddVelocity(NiObject* self, const float* inVec /* src: G
                 vec4[3] = 0.0f;
                 if (!applyOffset) {
                     const float* offset;  // src: GUESS (medium)
-                    if (helper->unk10 == 0)
+                    if (helper->referencedObject == 0)
                         offset = (const float*)kVec4_Zero_copy2;
                     else
-                        offset = (const float*)(helper->unk10 + 0x230);
+                        offset = (const float*)(helper->referencedObject + 0x230);
                     for (int k = 0; k < 4; ++k)  // src: GUESS (low)
                         vec4[k] += offset[k];
                 }

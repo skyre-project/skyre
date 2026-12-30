@@ -13,22 +13,22 @@ extern "C" char* DAT_14369add0;
 namespace {
 // Struct_1415d4d00_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d4d00_slot {
-    void* unk00;  // 00
+    void* texture;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d4d00_slot) == 0x8, "Struct_1415d4d00_slot layout");
 }
 
 extern "C" void sub_1415d4d00(Struct_1415d4d00_slot* slot /* src: GUESS (medium) */) {
-    void* obj = slot->unk00;  // src: GUESS (medium) (object held by slot)
+    void* obj = slot->texture;  // src: GUESS (medium) (object held by slot)
     if (obj == 0) {
         _ReadWriteBarrier();
-        slot->unk00 = 0;
+        slot->texture = 0;
         return;
     }
     unsigned long long i = 0;  // src: GUESS (high) (loop index over registry entries)
     unsigned long long n = (unsigned long long)(g_EraseElementShiftTail8_vector - g_StaticInit_FreeGlobalPtrVector_vector) >> 3;  // src: GUESS (medium) (entry count)
     if (n == 0) {
-        slot->unk00 = (void*)n;  // n is 0 on this path, so this clears the slot
+        slot->texture = (void*)n;  // n is 0 on this path, so this clears the slot
         return;
     }
     do {
@@ -38,10 +38,10 @@ extern "C" void sub_1415d4d00(Struct_1415d4d00_slot* slot /* src: GUESS (medium)
             crt_memmove(dst, src, g_EraseElementShiftTail8_vector - src);
             g_EraseElementShiftTail8_vector = g_EraseElementShiftTail8_vector - 8;
             sub_1401212b0(obj);
-            slot->unk00 = 0;
+            slot->texture = 0;
             return;
         }
         i = (unsigned)i + 1;
     } while (i < n);
-    slot->unk00 = 0;
+    slot->texture = 0;
 }

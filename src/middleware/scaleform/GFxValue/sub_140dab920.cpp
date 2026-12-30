@@ -8,7 +8,7 @@ namespace {
 // Struct_140dab920_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dab920_arr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab920_arr) == 0x10, "Struct_140dab920_arr layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_140dab920_e {
     unsigned char _pad_0[0x8];
     void* prev;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* pPrev;  // 18  src: GUESS (medium)
 };
@@ -35,18 +35,18 @@ extern "C" void sub_140dab920(Struct_140d59770* self, GRefCountCollector_323* po
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk98, (char*)pool);
     Struct_140dab920_arr* arr = (Struct_140dab920_arr*)self->unkB0;
     if (arr) {
-        unsigned long long n = arr->unk08;
+        unsigned long long n = arr->count;
         for (unsigned long long i = 0; i < n; ++i) {
             char* arr2 = self->unkB0;
             Struct_140dab920_e* e = (Struct_140dab920_e*)((char**)(*(char**)arr2))[i];
             if (e) {
-                unsigned int rc = --e->unk10;
+                unsigned int rc = --e->refCount;
                 if ((rc & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)e);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(pool, (char*)e);
-                    unsigned int v = e->unk10 | 0x4000000u;
-                    e->unk10 = v;
+                    unsigned int v = e->refCount | 0x4000000u;
+                    e->refCount = v;
                     if (((v >> 0x1b) & 1) == 0) {
                         GRefCountBaseGC_323* head = pool->pLastPtr;
                         GRefCountBaseGC_323* prev = (GRefCountBaseGC_323*)(void*)head->pNext;
@@ -55,7 +55,7 @@ extern "C" void sub_140dab920(Struct_140d59770* self, GRefCountCollector_323* po
                         *(void**)&prev->pPrev = e;
                         *(void**)&head->pNext = e;
                         pool->pLastPtr = (GRefCountBaseGC_323*)e;
-                        e->unk10 |= 0x8000000u;
+                        e->refCount |= 0x8000000u;
                     }
                 }
             }

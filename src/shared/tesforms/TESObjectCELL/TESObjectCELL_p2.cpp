@@ -84,7 +84,7 @@ namespace {
 // Struct_1402bd290_TimerUpdateMultibound: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402bd290_TimerUpdateMultibound {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
 };
 }
 
@@ -163,7 +163,7 @@ namespace {
 // Struct_1402c18e0_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402c18e0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -171,7 +171,7 @@ namespace {
 // Struct_1402cb870_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402cb870_base {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int formId;  // 08  src: GUESS (medium)
 };
 }
 
@@ -199,7 +199,7 @@ namespace {
 // Struct_1402cb870_extra: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402cb870_extra {
     unsigned char _pad_0[0x40];
-    signed char unk40;  // 40
+    signed char cellFlags;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cb870_extra) == 0x41, "Struct_1402cb870_extra layout");
 }
@@ -226,7 +226,7 @@ namespace {
 // Struct_1402ba8b0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ba8b0_e {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ba8b0_e) == 0x2C, "Struct_1402ba8b0_e layout");
 }
@@ -235,7 +235,7 @@ namespace {
 // Struct_1402ba8b0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ba8b0_elem {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ba8b0_elem) == 0x2C, "Struct_1402ba8b0_elem layout");
 }
@@ -302,10 +302,10 @@ namespace {
 // Struct_1402ba8b0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ba8b0_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18
+    unsigned char count[0x8];  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ba8b0_arr) == 0x20, "Struct_1402ba8b0_arr layout");
 }
@@ -326,9 +326,9 @@ namespace {
 // Struct_1402bd290_slotTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402bd290_slotTable {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_1402bd290_slotTable) == 0x128, "Struct_1402bd290_slotTable layout");
@@ -393,7 +393,7 @@ static_assert(sizeof(Struct_1402d9100_unk20) == 0x10, "Struct_1402d9100_unk20 la
 namespace {
 // Struct_1402bd290_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402bd290_slotObj {
-    void* unk00;                        // 00
+    void* portalGraph;                        // 00  src: GUESS (medium)
     char* slotTable;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402bd290_slotObj) == 0x10, "Struct_1402bd290_slotObj layout");
@@ -421,8 +421,8 @@ namespace {
 // Struct_1402c18e0_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c18e0_entryRef {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    long long handleRefBase;                    // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c18e0_entryRef) == 0x30, "Struct_1402c18e0_entryRef layout");
 }
@@ -430,8 +430,8 @@ static_assert(sizeof(Struct_1402c18e0_entryRef) == 0x30, "Struct_1402c18e0_entry
 namespace {
 // Struct_1402c4f50_spinLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c4f50_spinLock {
-    unsigned int unk00;                 // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c4f50_spinLock) == 0x8, "Struct_1402c4f50_spinLock layout");
 }
@@ -439,9 +439,9 @@ static_assert(sizeof(Struct_1402c4f50_spinLock) == 0x8, "Struct_1402c4f50_spinLo
 namespace {
 // Struct_1402cb870_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cb870_arr {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402cb870_arr) == 0x18, "Struct_1402cb870_arr layout");
@@ -535,7 +535,7 @@ namespace {
 // Struct_1402bd290_innerTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402bd290_innerTable {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402bd290_innerTable) == 0x120, "Struct_1402bd290_innerTable layout");
 }
@@ -653,10 +653,10 @@ namespace {
 // Struct_1402cb870_extraList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cb870_extraList {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* childFormIds;                        // 10  src: GUESS (medium)
     unsigned int childCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int enableParentId;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1402cb870_extraList) == 0x28, "Struct_1402cb870_extraList layout");
@@ -2561,22 +2561,22 @@ void TESObjectCELL::RunReferenceMovement(char* arr /* src: GUESS (high) */) {
                 int ny = gridOf(pos[1]);  // src: GUESS (medium) new grid y
                 if (ox != nx || oy != ny) {
                     Struct_1402ba8b0_elem* elem = (Struct_1402ba8b0_elem*)ref;  // src: GUESS (medium) scrap element
-                    _InterlockedIncrement((volatile long*)&elem->unk28);
+                    _InterlockedIncrement((volatile long*)&elem->refCount);
                     elem = (Struct_1402ba8b0_elem*)holder;
                     Functor f;  // src: GUESS (medium) allocator functor
                     f.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     f.arr = arr;
                     f.elem = &elem;
-                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&((Struct_1402ba8b0_arr*)arr)->unk18[0], &f, ((Struct_1402ba8b0_arr*)arr)->unk10, 8);  // src: GUESS (medium) scrap slot
+                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&((Struct_1402ba8b0_arr*)arr)->count[0], &f, ((Struct_1402ba8b0_arr*)arr)->capacity, 8);  // src: GUESS (medium) scrap slot
                     f.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (idx != 0xffffffffu) {
                         Struct_1402ba8b0_e* e = (Struct_1402ba8b0_e*)elem;  // src: GUESS (medium) scrap element
                         if (e)
-                            _InterlockedIncrement((volatile long*)&e->unk28);
-                        char** data = (char**)((Struct_1402ba8b0_arr*)arr)->unk08;  // src: GUESS (medium) scrap data
+                            _InterlockedIncrement((volatile long*)&e->refCount);
+                        char** data = (char**)((Struct_1402ba8b0_arr*)arr)->entries;  // src: GUESS (medium) scrap data
                         data[idx] = (char*)e;
                         if (e)
-                            _InterlockedIncrement((volatile long*)&e->unk28);
+                            _InterlockedIncrement((volatile long*)&e->refCount);
                         data[idx] = (char*)e;
                         if (e)
                             releaseSub((char*)e);
@@ -2971,7 +2971,7 @@ void TESObjectCELL::AttachToPortalGraph() {
 
     slotObj = nullptr;
     if (((Struct_UI3DSceneManager_shadowSceneNode*)(*(void**)&g_pMainShadowSceneNode))->unk122 > 5)
-        slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_x118*)(((Struct_1402bd290_TimerUpdateMultibound*)(*(void**)&g_pMainShadowSceneNode))->unk118))->unk28;
+        slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_x118*)(((Struct_1402bd290_TimerUpdateMultibound*)(*(void**)&g_pMainShadowSceneNode))->children))->unk28;
     owner->AddAlwaysRenderChild((NiNode*)slotObj);
 
     if (!(*(unsigned char*)&this->cellFlags & 1) && this->worldSpace &&
@@ -2984,7 +2984,7 @@ void TESObjectCELL::AttachToPortalGraph() {
                 if (ownerTable && ownerTable->unk124 > 2) {
                     Struct_1402bd290_innerTable* innerTable = ((Struct_1402bd290_unk118*)ownerTable->unk118)->unk10;  // src: GUESS (low) (nested slot table)
                     if (innerTable)
-                        slotEntry = (NiNode*)((char**)innerTable->unk118)[(size_t)slotIndex];
+                        slotEntry = (NiNode*)((char**)innerTable->children)[(size_t)slotIndex];
                 }
             }
             owner->AddAlwaysRenderChild(slotEntry);
@@ -3004,8 +3004,8 @@ void TESObjectCELL::AttachToPortalGraph() {
         slotObj = nullptr;
         if (tmpl) {
             Struct_1402bd290_slotTable* slotTable = (Struct_1402bd290_slotTable*)*(char**)&tmpl->sourceFiles.array;  // src: GUESS (low) (slot table of the template)
-            if (slotTable && slotTable->unk124 > 6)
-                slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_unk118_2*)slotTable->unk118)->unk30;
+            if (slotTable && slotTable->childCount > 6)
+                slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_unk118_2*)slotTable->children)->unk30;
         }
         ((NiNode*)slotObj)->AttachChild((NiAVObject*)owner->portalSharedNode, true);  // class: RECORDED (receiver seen in the original game)
     }
@@ -4021,7 +4021,7 @@ unsigned long TESObjectCELL::AttachLights(char flag /* src: GUESS (medium) */) {
             if ((unsigned long long)entry >= tableEnd)
                 break;
             foundLive = (unsigned char)foundLive;
-            if (((Struct_1402c18e0_entry*)entry)->unk08)
+            if (((Struct_1402c18e0_entry*)entry)->next)
                 foundLive = 1;
             else
                 entry += 2;
@@ -4035,7 +4035,7 @@ unsigned long TESObjectCELL::AttachLights(char flag /* src: GUESS (medium) */) {
             Struct_1402c18e0_entryRef* entryRef = (Struct_1402c18e0_entryRef*)*entry;  // src: GUESS (low)
             slot.v = (long long)entryRef;
             if (entryRef)
-                _InterlockedIncrement((volatile long*)&entryRef->unk28);
+                _InterlockedIncrement((volatile long*)&entryRef->refCount);
             slot.v = (long long)entryRef;
             if (entryRef) {
                 if (*flagPtr)
@@ -4044,11 +4044,11 @@ unsigned long TESObjectCELL::AttachLights(char flag /* src: GUESS (medium) */) {
                     TESObjectREFR_RemoveLight((char*)entryRef, 0);
                 entryRef = (Struct_1402c18e0_entryRef*)slot.v;
             }
-            if (entryRef && (_InterlockedDecrement((volatile long*)&entryRef->unk28) & 0x3FF) == 0)
-                ((void (*)(long long, long long))(*(const NiRefObject_vtbl**)((long long)&entryRef->unk20))->DeleteThis)((long long)&entryRef->unk20, foundLive);  // class: GUESS (confidence: high) (read, not recorded)
+            if (entryRef && (_InterlockedDecrement((volatile long*)&entryRef->refCount) & 0x3FF) == 0)
+                ((void (*)(long long, long long))(*(const NiRefObject_vtbl**)((long long)&entryRef->handleRefBase))->DeleteThis)((long long)&entryRef->handleRefBase, foundLive);  // class: GUESS (confidence: high) (read, not recorded)
             do
                 entry += 2;
-            while ((unsigned long long)entry < tableEnd && !((Struct_1402c18e0_entry*)entry)->unk08);
+            while ((unsigned long long)entry < tableEnd && !((Struct_1402c18e0_entry*)entry)->next);
         } while (entry != endEntry);
     }
     _mm_lfence();
@@ -4611,15 +4611,15 @@ long long TESObjectCELL::GetLootBag() {
     Opaque_1402c4f50_resultPtrPtr* resultPtrPtr = (Opaque_1402c4f50_resultPtrPtr*)&resultPtr;  // src: GUESS (low) out-param holder
     sub_1402cf710((char*)SCATTER_BODY(&this->references), &resultPtrPtr);
     _mm_lfence();
-    if (spinLock->unk00 == (unsigned)GetCurrentThreadId()) {
+    if (spinLock->ownerThread == (unsigned)GetCurrentThreadId()) {
         // owner matches current thread: unwind one recursion level
-        if (*(volatile long*)&spinLock->unk04 == 1) {
-            spinLock->unk00 = 0;
+        if (*(volatile long*)&spinLock->lockCount == 1) {
+            spinLock->ownerThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&spinLock->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&spinLock->lockCount, 0, 1);
             return result;
         }
-        _InterlockedDecrement((volatile long*)&spinLock->unk04);
+        _InterlockedDecrement((volatile long*)&spinLock->lockCount);
     }
     return result;
 }
@@ -5188,7 +5188,7 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
         }
         Struct_1402cb870_extraList* extraList = (Struct_1402cb870_extraList*)((BaseExtraList*)&refr->extraList)->GetExtraByType(0xB3);  // src: GUESS (medium)
         if (extraList) {
-            TESForm* linkedForm = TESForm_GetFormByNumericID(extraList->unk20);  // src: GUESS (medium)
+            TESForm* linkedForm = TESForm_GetFormByNumericID(extraList->enableParentId);  // src: GUESS (medium)
             if (linkedForm) {
                 TESObjectREFR* linkedRef = linkedForm->AsReference2();  // src: GUESS (medium)
                 if (linkedRef) {
@@ -5202,7 +5202,7 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
                 uintptr_t offset = 0;
                 uintptr_t count = childCount;
                 do {
-                    char* base = (extraList->childCount <= 1u) ? (char*)&extraList->unk10 : (char*)extraList->unk10;  // src: GUESS (low)
+                    char* base = (extraList->childCount <= 1u) ? (char*)&extraList->childFormIds : (char*)extraList->childFormIds;  // src: GUESS (low)
                     TESForm* childForm = TESForm_GetFormByNumericID(*(unsigned*)(base + offset));  // src: GUESS (low)
                     if (childForm) {
                         TESObjectREFR* childRef = childForm->AsReference2();  // src: GUESS (low)
@@ -5227,8 +5227,8 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
                 uintptr_t count = entryCount;
                 uintptr_t offset = 0;
                 do {
-                    char* base = (arr->unk10 <= 1u) ? (char*)arr : arr->unk00;  // src: GUESS (low)
-                    TESForm* pairForm = TESForm_GetFormByNumericID(((Struct_1402cb870_base*)((char*)base + offset))->unk08);  // src: GUESS (low)
+                    char* base = (arr->capacity <= 1u) ? (char*)arr : arr->entries;  // src: GUESS (low)
+                    TESForm* pairForm = TESForm_GetFormByNumericID(((Struct_1402cb870_base*)((char*)base + offset))->formId);  // src: GUESS (low)
                     if (pairForm) {
                         TESObjectREFR* pairRef = pairForm->AsReference2();  // src: GUESS (low)
                         if (pairRef) {
@@ -5245,7 +5245,7 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
             int* holder = (int*)TESObjectREFR_GetTeleport((char*)refr);  // src: GUESS (low)
             if (holder) {
                 TESForm* extra = DoorTeleportData_GetTeleportCell(holder);  // src: GUESS (low)
-                if (extra && (((Struct_1402cb870_extra*)extra)->unk40 & 1) != 0) {
+                if (extra && (((Struct_1402cb870_extra*)extra)->cellFlags & 1) != 0) {
                     TES_PreloadInterior(g_tes, extra);
                 }
             }

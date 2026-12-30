@@ -12,10 +12,10 @@ namespace {
 // Struct_14098f600_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098f600_self {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    unsigned char unk38;                // 38
+    void* listInterface;                        // 30  src: GUESS (medium)
+    unsigned char listType;                // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
-    char* unk40;  // 40
+    char* listHandle;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     unsigned long long unk50;           // 50
     unsigned long long unk58;           // 58
@@ -112,14 +112,14 @@ struct FillContext {  // record read by sub_140990f50
 }  // namespace
 
 extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* source /* src: GUESS (medium) */) {
-    if ((self->unk38 & 0x8F) == 0)
+    if ((self->listType & 0x8F) == 0)
         return;
 
     self->unk58 = 0;
     self->unk50 = 0;
     self->unk61 = 0;
     // list.dtor(): RemoveElements(0, -1)
-    GFxValue_ObjectInterface_RemoveElements(self->unk30, self->unk40, 0, -1);
+    GFxValue_ObjectInterface_RemoveElements(self->listInterface, self->listHandle, 0, -1);
 
     GFxValue idVal;
     idVal.obj = nullptr;
@@ -147,7 +147,7 @@ extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* sou
     entry.SetMember("flags", &flags);
 
     // list.PushBack(entry)
-    GFxValue_ObjectInterface_PushBack((void**)self->unk30, self->unk40, &entry);
+    GFxValue_ObjectInterface_PushBack((void**)self->listInterface, self->listHandle, &entry);
 
     FillContext ctx;
     ctx.movie = (void**)source;

@@ -225,7 +225,7 @@ namespace {
 // Struct_140432ca0_headPart: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140432ca0_headPart {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char morphModel[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140432ca0_headPart) == 0xC0, "Struct_140432ca0_headPart layout");
 }
@@ -236,8 +236,8 @@ namespace {
 // Struct_140432ca0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140432ca0_p {
     unsigned char _pad_0[0x128];
-    Struct_140432ca0_attachedCtrl* unk128;  // 128
-    void* unk130;                           // 130
+    Struct_140432ca0_attachedCtrl* shaderProperty;  // 128  src: GUESS (medium)
+    void* skinInstance;                           // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140432ca0_p) == 0x138, "Struct_140432ca0_p layout");
 }
@@ -881,7 +881,7 @@ void BSFaceGenManager::PrepareHeadPart(NiNode* parent /* src: GUESS (medium) */,
         if ((unsigned int)BSFixedString_length((char* const*)&headPart->model)) {
             void* modelComp = &static_cast<TESModelTextureSwap&>(*headPart);  // src: GUESS (low)
             if (((TESModelTextureSwap*)modelComp)->GetModel()) {
-                TESModel* effectComp = (TESModel*)((Struct_140432ca0_headPart*)headPart)->unkB8;  // src: GUESS (low)
+                TESModel* effectComp = (TESModel*)((Struct_140432ca0_headPart*)headPart)->morphModel;  // src: GUESS (low)
                 void* srcData = (void*)effectComp->GetModel();  // src: GUESS (low)
                 void* keyData = (void*)((TESModelTextureSwap*)modelComp)->GetModel();  // src: GUESS (low)
                 ((void (*)(char* self, void* key, void* src, RefObj_140432ca0** out, bool load, bool flag))BSFaceGenManager_GetFaceGenModel)((char*)((BGSHeadPart*)this), keyData, srcData, &loaded.p, true, false);
@@ -907,7 +907,7 @@ void BSFaceGenManager::PrepareHeadPart(NiNode* parent /* src: GUESS (medium) */,
                     LABEL_13:
                         if (node.p) {
                             NiObjectNET_SetName((char*)node.p, &headPart->formEditorID);
-                            Struct_140432ca0_attachedCtrl* attachedCtrl = ((Struct_140432ca0_p*)node.p)->unk128;  // src: GUESS (low)
+                            Struct_140432ca0_attachedCtrl* attachedCtrl = ((Struct_140432ca0_p*)node.p)->shaderProperty;  // src: GUESS (low)
                             if (attachedCtrl) {
                                 if ((char*)((NiObject*)attachedCtrl)->GetRTTI() == BSLightingShaderProperty_ms_RTTI) {
                                     BGSTextureSet* texSetRef = (BGSTextureSet*)(*(void**)&headPart->textureSet);  // src: GUESS (low)
@@ -936,15 +936,15 @@ void BSFaceGenManager::PrepareHeadPart(NiNode* parent /* src: GUESS (medium) */,
                                     }
                                 }
                             }
-                            RefObj_140432ca0* extraRef = (RefObj_140432ca0*)((Struct_140432ca0_p*)node.p)->unk130;  // src: GUESS (low)
+                            RefObj_140432ca0* extraRef = (RefObj_140432ca0*)((Struct_140432ca0_p*)node.p)->skinInstance;  // src: GUESS (low)
                             if (clearFlags) {
                                 if (extraRef) {
-                                    ((Struct_140432ca0_p*)node.p)->unk130 = nullptr;
+                                    ((Struct_140432ca0_p*)node.p)->skinInstance = nullptr;
                                     if (_InterlockedExchangeAdd(&extraRef->refCount, -1) == 1) {
                                         ((NiRefObject*)extraRef)->DeleteThis();
                                     }
                                 }
-                                BSShaderProperty* extraCtrl = (BSShaderProperty*)((Struct_140432ca0_p*)node.p)->unk128;  // src: GUESS (low)
+                                BSShaderProperty* extraCtrl = (BSShaderProperty*)((Struct_140432ca0_p*)node.p)->shaderProperty;  // src: GUESS (low)
                                 if (extraCtrl) {
                                     extraCtrl->SetFlags(1, 0);
                                     extraCtrl->SetFlags(0x11, 0);

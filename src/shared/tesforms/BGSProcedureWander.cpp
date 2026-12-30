@@ -18,7 +18,7 @@ namespace {
 // Struct_140494c00_arContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140494c00_arContext {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parameterContext;  // 10  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140494aa0_unk00_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140494aa0_unk00_v {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long parameterContext;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140494aa0_unk00_v) == 0x18, "Struct_140494aa0_unk00_v layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_140494c00_state_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140494c00_state_2 {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float minWanderDistance;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20;  // 20
+    unsigned char preferredTrisOnly;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x3];
 };
 static_assert(sizeof(Struct_140494c00_state_2) == 0x24, "Struct_140494c00_state_2 layout");
@@ -47,7 +47,7 @@ namespace {
 // Struct_140494aa0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140494aa0_ret {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140494aa0_ret) == 0x100, "Struct_140494aa0_ret layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140494aa0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140494aa0_unk00 {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34
+    int processLevel;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140494aa0_unk00) == 0x38, "Struct_140494aa0_unk00 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140494aa0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140494aa0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140494aa0_entry) == 0x10, "Struct_140494aa0_entry layout");
@@ -75,7 +75,7 @@ namespace {
 // Struct_140494c00_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140494c00_found {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float minDistance;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140494c00_found) == 0x18, "Struct_140494c00_found layout");
@@ -85,7 +85,7 @@ namespace {
 // Struct_140494b80_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140494b80_inner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* location;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140494b80_inner) == 0x10, "Struct_140494b80_inner layout");
 }
@@ -142,10 +142,10 @@ extern "C" char DAT_1418d2e08[];
 __int64 BGSProcedureWander::Process(Struct_140494aa0* arContext /* name src: FO4_PDB */) {
     SKD_FN(140494aa0);
     BGSProcedureWanderExecState* inner = (BGSProcedureWanderExecState*)arContext->unk08;  // src: GUESS (medium)
-    Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (Struct_14044bcd0*)((Struct_140494aa0_unk00_v*)arContext->unk00)->unk10);  // src: GUESS (medium)
+    Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (Struct_14044bcd0*)((Struct_140494aa0_unk00_v*)arContext->unk00)->parameterContext);  // src: GUESS (medium)
     bool flag;  // src: GUESS (medium)
     if (entry)
-        flag = ((entry->unk08) >> 1) & 1;
+        flag = ((entry->flags) >> 1) & 1;
     else
         flag = 0;
     IAIWorldLocation* child = inner->location;  // src: GUESS (medium)
@@ -155,8 +155,8 @@ __int64 BGSProcedureWander::Process(Struct_140494aa0* arContext /* name src: FO4
                                                                                                                 (child = inner->location) != 0 &&
                                                                                                                     (ret = ((unsigned char (*)(__int64))(*(IAIWorldLocation_vtbl**)child)->IsValid)((__int64)child), (unsigned char)ret))) {
         ret = *(long long*)arContext->unk00;
-        if (((Struct_140494aa0_ret*)ret)->unkF8) {
-            int mode = ((Struct_140494aa0_unk00*)arContext->unk00)->unk34;  // src: GUESS (medium)
+        if (((Struct_140494aa0_ret*)ret)->currentProcess) {
+            int mode = ((Struct_140494aa0_unk00*)arContext->unk00)->processLevel;  // src: GUESS (medium)
             if (mode) {
                 ret = (unsigned int)(mode - 1);
                 if ((unsigned int)ret <= 2)
@@ -190,10 +190,10 @@ void BGSProcedureWander::InitActorLocation(Struct_140494b80* arContext /* name s
     SKD_FN(140494b80);
     Struct_140494b80_inner* sub = (Struct_140494b80_inner*)arContext->execState;  // src: GUESS (medium) sub-object at +0x8 of target
     // the target gates both branches; it is read again after the slot-9 call
-    if (!sub->unk08 || !IsReady_140494b80(sub->unk08))
+    if (!sub->location || !IsReady_140494b80(sub->location))
         InitExecState_140494b80(this, arContext);
-    if (sub->unk08 && IsReady_140494b80(sub->unk08))
-        BGSVisitProceduresInitActorLocation_SetInitialLocation((long long)arVisitor, (long long)sub->unk08);
+    if (sub->location && IsReady_140494b80(sub->location))
+        BGSVisitProceduresInitActorLocation_SetInitialLocation((long long)arVisitor, (long long)sub->location);
 }
 
 // sub_140494c00  name: BGSProcedureWander::InitExecState  // src: LE_MAP (?InitExecState@BGSProcedureWander@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x9 of BGSProcedureWander)
@@ -205,18 +205,18 @@ void* BGSProcedureWander::InitExecState(void* arContext /* name src: FO4_PDB */)
     // Refresh the cached flag when there is no active child node.
     if (!child || !((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)child)->IsValid)(child)) {
         this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&state->unk08);
-        Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (Struct_14044bcd0*)((Struct_140494c00_arContext*)(*(char**)arContext))->unk10);  // src: GUESS (low)
+        Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (Struct_14044bcd0*)((Struct_140494c00_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (low)
         unsigned char flag = 0;  // src: GUESS (low)
         if (entry)
-            flag = (entry->unk08 >> 1) & 1;
-        (((Struct_140494c00_state_2*)state)->unk20) = flag;
+            flag = (entry->flags >> 1) & 1;
+        (((Struct_140494c00_state_2*)state)->preferredTrisOnly) = flag;
     }
     float fallback = fAIWanderDefaultMinDist_value;  // src: GUESS (low)
-    Struct_140494c00_found* found = (Struct_140494c00_found*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 3u, (Struct_14044bcd0*)((Struct_140494c00_arContext*)(*(char**)arContext))->unk10);  // src: GUESS (low)
+    Struct_140494c00_found* found = (Struct_140494c00_found*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 3u, (Struct_14044bcd0*)((Struct_140494c00_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (low)
     if (found)
-        (((Struct_140494c00_state_2*)state)->unk14) = found->unk10;
+        (((Struct_140494c00_state_2*)state)->minWanderDistance) = found->minDistance;
     else
-        (((Struct_140494c00_state_2*)state)->unk14) = fallback;
+        (((Struct_140494c00_state_2*)state)->minWanderDistance) = fallback;
     return found;  // src: GUESS (low)
 }
 

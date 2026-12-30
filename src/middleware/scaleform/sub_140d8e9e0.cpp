@@ -8,12 +8,12 @@ namespace {
 struct Struct_140d8e9e0_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x18];
-    int unk20;  // 20
+    int resourceKind;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* resource;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x30];
-    char* unk60;                        // 60
-    char* unk68;                        // 68
+    char* variableName;                        // 60  src: GUESS (low)
+    char* defaultText;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8e9e0_self) == 0x70, "Struct_140d8e9e0_self layout");
 }
@@ -26,18 +26,18 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140d8e9e0(void* charDef /* src: GUESS (medium) */, char flags) {
     Struct_140d8e9e0_self* self = (Struct_140d8e9e0_self*)charDef;
-    char* unk68 = self->unk68;
+    char* unk68 = self->defaultText;
     self->unk00 = GFxEditTextCharacterDef_vftable;
     if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)unk68 & ~(uintptr_t)3) + 8), -1) == 1) {
         void* g = GMemory_pGlobalHeap;
         ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((uintptr_t)unk68 & ~(uintptr_t)3));
     }
-    if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)(self->unk60) & ~(uintptr_t)3) + 8), -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)(self->variableName) & ~(uintptr_t)3) + 8), -1) == 1) {
         void* g = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((uintptr_t)(self->unk60) & ~(uintptr_t)3));
+        ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((uintptr_t)(self->variableName) & ~(uintptr_t)3));
     }
-    if (self->unk20 == 0) {
-        void* unk28 = self->unk28;
+    if (self->resourceKind == 0) {
+        void* unk28 = self->resource;
         if (unk28)
             GFxResource_Release_07fb0((void**)unk28);
     }

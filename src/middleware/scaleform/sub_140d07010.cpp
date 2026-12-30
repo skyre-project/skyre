@@ -10,7 +10,7 @@ namespace {
 // Struct_140d07010_key: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d07010_key {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* node;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d07010_key) == 0x10, "Struct_140d07010_key layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d07010_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d07010_cur {
     void* type;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* keyData;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07010_cur) == 0x10, "Struct_140d07010_cur layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140d07010_rec) == 0x38, "Struct_140d07010_rec layout
 }
 extern "C" unsigned long long sub_140d07010(GFxResourceWeakLib__ResourceNode__HashOp* hashOp /* src: GUESS (high) */, Struct_140d07010_key* key) {
     (void)(void*)hashOp;
-    Struct_140d07010_rec* rec = (Struct_140d07010_rec*)*(void***)&key->unk08;
+    Struct_140d07010_rec* rec = (Struct_140d07010_rec*)*(void***)&key->node;
     void* pair[2];  // rsp+0x20
     void* tmp[2];  // rsp+0x30 (kind 0: filled by the type object's vfunc[1])
     Struct_140d07010_cur* cur;
@@ -74,10 +74,10 @@ extern "C" unsigned long long sub_140d07010(GFxResourceWeakLib__ResourceNode__Ha
         flags = 2;
     }
     if (type) {
-        (*(void(__fastcall**)(void*, void*))(*(char**)type + 8))(type, cur->unk08);
+        (*(void(__fastcall**)(void*, void*))(*(char**)type + 8))(type, cur->keyData);
         type = cur->type;
     }
-    void* arg = cur->unk08;
+    void* arg = cur->keyData;
 
     if (flags & 2) {
         flags &= ~2u;

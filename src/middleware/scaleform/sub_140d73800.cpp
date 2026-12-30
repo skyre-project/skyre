@@ -8,7 +8,7 @@
 namespace {
 // Struct_140d73800_unk60_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d73800_unk60_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char inlineRecords[0x18];  // 00  src: GUESS (medium)
 };
 }
 
@@ -16,9 +16,9 @@ namespace {
 // Struct_140d73800_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d73800_p {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned long long heapCount;           // 50  src: GUESS (medium)
+    unsigned long long heapCapacity;           // 58  src: GUESS (medium)
+    unsigned char inlineRecords[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d73800_p) == 0x68, "Struct_140d73800_p layout");
 }
@@ -73,17 +73,17 @@ extern "C" void sub_140d73800(Struct_140d70d40* p, const char* s) {
                 e.arg = arg;
                 unsigned long long n = p->unk40;
                 if (n < 0x10) {
-                    *(Entry*)&((Struct_140d73800_unk60_el*)(((Struct_140d73800_p*)p)->unk60))[n].unk00[0] = e;
+                    *(Entry*)&((Struct_140d73800_unk60_el*)(((Struct_140d73800_p*)p)->inlineRecords))[n].inlineRecords[0] = e;
                 } else {
-                    unsigned long long sz = (((Struct_140d73800_p*)p)->unk50) + 1;
-                    unsigned long long cap = (((Struct_140d73800_p*)p)->unk58);
+                    unsigned long long sz = (((Struct_140d73800_p*)p)->heapCount) + 1;
+                    unsigned long long cap = (((Struct_140d73800_p*)p)->heapCapacity);
                     if (sz < sz - 1) {
                         if (sz < (cap >> 1)) GArrayDataBase_Reserve_741d0(&p->unk48, &p->unk48, sz);
                     } else if (sz >= cap) {
                         GArrayDataBase_Reserve_741d0(&p->unk48, &p->unk48, sz + (sz >> 2));
                     }
                     char* base = (char*)p->unk48;
-                    (((Struct_140d73800_p*)p)->unk50) = sz;
+                    (((Struct_140d73800_p*)p)->heapCount) = sz;
                     *(Entry*)(base + sz * 0x18 - 0x18) = e;
                 }
                 n = p->unk40 + 1;

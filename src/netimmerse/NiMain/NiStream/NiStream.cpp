@@ -101,7 +101,7 @@ namespace {
 struct Struct_140ee4da0_set {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee4da0_set) == 0x18, "Struct_140ee4da0_set layout");
 }
@@ -130,7 +130,7 @@ namespace {
 // Struct_140ee4da0_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee4da0_found {
     Struct_140ee4da0_found* next;      // 00  src: GUESS (medium)
-    void* unk08;                        // 08
+    void* key;                        // 08  src: GUESS (medium)
     unsigned int arraySize;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -141,7 +141,7 @@ namespace {
 // Struct_140ee4da0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee4da0_node {
     Struct_140ee4da0_node* next;       // 00  src: GUESS (medium)
-    void* unk08;                        // 08
+    void* key;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee4da0_node) == 0x10, "Struct_140ee4da0_node layout");
 }
@@ -272,10 +272,10 @@ namespace {
 // Struct_140ee51a0_countArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee51a0_countArr {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee51a0_countArr) == 0x20, "Struct_140ee51a0_countArr layout");
 }
@@ -283,10 +283,10 @@ namespace {
 // Struct_140ee51a0_valArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee51a0_valArr {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee51a0_valArr) == 0x20, "Struct_140ee51a0_valArr layout");
 }
@@ -705,9 +705,9 @@ char NiStream::RegisterFixedString(long long* fixedString__p /* src: GUESS (high
 char NiStream::RegisterSaveObject(NiObject* key /* src: GUESS (medium) */) {
     SKD_FN(140ee4da0);
     Struct_140ee4da0_set* set = (Struct_140ee4da0_set*)&this->registerMap;  // src: GUESS (medium) registerMap hash set
-    Struct_140ee4da0_node* node = (Struct_140ee4da0_node*)((void***)set->unk10)[((unsigned int (*)(void*, void*))(*(NiTMapBase_vtbl**)set)->KeyToHashIndex)(set, key)];  // src: GUESS (medium) bucket head
+    Struct_140ee4da0_node* node = (Struct_140ee4da0_node*)((void***)set->buckets)[((unsigned int (*)(void*, void*))(*(NiTMapBase_vtbl**)set)->KeyToHashIndex)(set, key)];  // src: GUESS (medium) bucket head
     if (node) {
-        while (!((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)set)->IsKeysEqual)(set, key, node->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
+        while (!((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)set)->IsKeysEqual)(set, key, node->key)) {  // class: GUESS (confidence: medium) (read, not recorded)
             node = node->next;
             if (!node)
                 goto L4;
@@ -719,7 +719,7 @@ L4: {
     unsigned long long bucketOff = 8ull * ((unsigned int (*)(void*, void*))(*(NiTMapBase_vtbl**)set)->KeyToHashIndex)(set, key);  // src: GUESS (medium) byte offset of bucket
     Struct_140ee4da0_found* found = (Struct_140ee4da0_found*)*(void***)(bucketOff + (char*)this->registerMap.unk10);  // src: GUESS (medium) existing node in bucket
     if (found) {
-        while (!((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)set)->IsKeysEqual)(set, key, found->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
+        while (!((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)set)->IsKeysEqual)(set, key, found->key)) {  // class: GUESS (confidence: medium) (read, not recorded)
             found = found->next;
             if (!found)
                 goto L7;
@@ -786,9 +786,9 @@ unsigned NiStream::ReadMultipleLinkIDs() {
         // count goes to the TLS scrap array at +0x9b8
         Struct_140ee51a0_countArr* countArr = (Struct_140ee51a0_countArr*)bsr34_tls9b8;  // src: GUESS (medium)
         Functor countFunctor(((char*)countArr));  // src: GUESS (low)
-        unsigned countIdx = BSTArrayBase_AddUninitialized(&countArr->unk18, &countFunctor, countArr->unk10, 4);  // src: GUESS (medium)
+        unsigned countIdx = BSTArrayBase_AddUninitialized(&countArr->count, &countFunctor, countArr->capacity, 4);  // src: GUESS (medium)
         if (countIdx != 0xFFFFFFFFu)
-            ((unsigned*)countArr->unk08)[countIdx] = count;
+            ((unsigned*)countArr->entries)[countIdx] = count;
     }
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high)
         unsigned value;  // src: GUESS (medium)
@@ -798,9 +798,9 @@ unsigned NiStream::ReadMultipleLinkIDs() {
         // each value goes to the TLS scrap array at +0x9c0
         Struct_140ee51a0_valArr* valArr = (Struct_140ee51a0_valArr*)bsr34_tls9c0;  // src: GUESS (medium)
         Functor valFunctor(((char*)valArr));  // src: GUESS (low)
-        unsigned valIdx = BSTArrayBase_AddUninitialized(&valArr->unk18, &valFunctor, valArr->unk10, 4);  // src: GUESS (medium)
+        unsigned valIdx = BSTArrayBase_AddUninitialized(&valArr->count, &valFunctor, valArr->capacity, 4);  // src: GUESS (medium)
         if (valIdx != 0xFFFFFFFFu)
-            ((unsigned*)valArr->unk08)[valIdx] = value;
+            ((unsigned*)valArr->entries)[valIdx] = value;
     }
     return count;
 }

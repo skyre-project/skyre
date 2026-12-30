@@ -240,8 +240,8 @@ struct BSResourceNiBinaryStream;
 namespace {
 // Struct_140bdd660_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdd660_lockOwner {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdd660_lockOwner) == 0x8, "Struct_140bdd660_lockOwner layout");
 }
@@ -520,13 +520,13 @@ unsigned char BSSpeedSamplerDBManager::LoadSampleData(clib::BSFixedString* key /
         Struct_140bdd660_lockOwner* lockOwner = (Struct_140bdd660_lockOwner*)guard[0];  // src: GUESS (medium) lock owner record
         if (lockOwner) {
             _mm_lfence();
-            if ((long)lockOwner->unk00 == (long)GetCurrentThreadId()) {
-                if ((long)lockOwner->unk04 == 1) {
-                    lockOwner->unk00 = 0;
+            if ((long)lockOwner->ownerThread == (long)GetCurrentThreadId()) {
+                if ((long)lockOwner->lockCount == 1) {
+                    lockOwner->ownerThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                    _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
                 }
             }
         }

@@ -35,21 +35,21 @@
 namespace {
 // Struct_140f55450_interpData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f55450_interpData {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140f55450_idTagData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f55450_idTagData {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140f55450_animNoteData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f55450_animNoteData {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 
@@ -96,7 +96,7 @@ namespace {
 // Struct_140f5b6e0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5b6e0_owner {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int activeSequenceCount;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5b6e0_owner) == 0x70, "Struct_140f5b6e0_owner layout");
 }
@@ -144,7 +144,7 @@ namespace {
 struct Struct_140f55450_item {
     unsigned char _pad_0[0x10];
     void* itemObj;                        // 10  src: GUESS (low)
-    unsigned char unk18;                // 18
+    unsigned char blendIndex;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140f55450_item) == 0x20, "Struct_140f55450_item layout");
@@ -165,9 +165,9 @@ namespace {
 struct Struct_140f55f10_entry {
     void* firstSlotRef;                        // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
-    unsigned char unk18;                // 18
-    unsigned char unk19;                // 19
+    void* blendInterpolator;                        // 10  src: GUESS (medium)
+    unsigned char blendIndex;                // 18  src: GUESS (medium)
+    unsigned char priority;                // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140f55f10_entry) == 0x20, "Struct_140f55f10_entry layout");
@@ -835,26 +835,26 @@ void** NiControllerSequence::ReleaseResources() {
             Struct_140f55450_item* item = &((Struct_140f55450_item*)this->interpArray.unk00)[(size_t)i];  // src: GUESS (medium)
             NiBlendInterpolator* itemObj = (NiBlendInterpolator*)item->itemObj;  // src: GUESS (low)
             if (itemObj)
-                itemObj->RemoveInterpInfo(item->unk18);
+                itemObj->RemoveInterpInfo(item->blendIndex);
         }
     }
     char* interpData = (char*)this->interpArray.unk00;  // src: GUESS (medium)
     if (interpData) {
         unsigned long long* interpHeader = (unsigned long long*)(interpData - 8);  // src: GUESS (medium)
-        CRT_EHVectorDestructorIterator(interpData, 0x20, ((Struct_140f55450_interpData*)interpData)[-1].unk00, (void (*)(void*))NiControllerSequence_ReleaseMembers);
+        CRT_EHVectorDestructorIterator(interpData, 0x20, ((Struct_140f55450_interpData*)interpData)[-1].count, (void (*)(void*))NiControllerSequence_ReleaseMembers);
         operator_delete_array_sized(interpHeader, 0x20ULL * *interpHeader + 8);
     }
     char* idTagData = (char*)this->idTagArray.unk00;  // src: GUESS (medium)
     if (idTagData) {
         unsigned long long* idTagHeader = (unsigned long long*)(idTagData - 8);  // src: GUESS (medium)
-        CRT_EHVectorDestructorIterator(idTagData, 0x28, ((Struct_140f55450_idTagData*)idTagData)[-1].unk00, (void (*)(void*))NiControllerSequence_IDTag_dtor);
+        CRT_EHVectorDestructorIterator(idTagData, 0x28, ((Struct_140f55450_idTagData*)idTagData)[-1].count, (void (*)(void*))NiControllerSequence_IDTag_dtor);
         operator_delete_array_sized(idTagHeader, 0x28ULL * *idTagHeader + 8);
     }
     if (this->numNotes) {
         char* animNoteData = (char*)this->animNotes.unk00;  // src: GUESS (medium)
         if (animNoteData) {
             unsigned long long* animNoteHeader = (unsigned long long*)(animNoteData - 8);  // src: GUESS (medium)
-            CRT_EHVectorDestructorIterator(animNoteData, 8, ((Struct_140f55450_animNoteData*)animNoteData)[-1].unk00, (void (*)(void*))NiPointerReleaseRef);
+            CRT_EHVectorDestructorIterator(animNoteData, 8, ((Struct_140f55450_animNoteData*)animNoteData)[-1].count, (void (*)(void*))NiPointerReleaseRef);
             operator_delete_array_sized(animNoteHeader, 8ULL * *animNoteHeader + 8);
         }
     }
@@ -894,9 +894,9 @@ void NiControllerSequence::ResetInterpEntry(unsigned int index /* src: GUESS (me
         if (_InterlockedExchangeAdd((volatile long*)&secondSlotRef->_refCount, -1) == 1)
             secondSlotRef->DeleteThis();
     }
-    entry->unk10 = 0;
-    entry->unk18 = kInt8_255;
-    entry->unk19 = 0xFF;
+    entry->blendInterpolator = 0;
+    entry->blendIndex = kInt8_255;
+    entry->priority = 0xFF;
     NiControllerSequence_IDTag_ClearValues(((Struct_140f55f10_unk00_el*)this->idTagArray.unk00)[(unsigned long long)index].unk00);  // src: GUESS (low)
     if (firstRef) {
         _InterlockedIncrement((volatile long*)&firstRef->_refCount);
@@ -1847,7 +1847,7 @@ void NiControllerSequence::SetState(int newState /* src: GUESS (medium) */) {
     if (wasInactive) {
         // owner is a NiControllerManager; its list fields are read by raw offset
         NiControllerManager* owner = this->owner;  // src: GUESS (medium)
-        unsigned int listCount = ((Struct_140f5b6e0_owner*)owner)->unk6C;  // src: GUESS (medium)
+        unsigned int listCount = ((Struct_140f5b6e0_owner*)owner)->activeSequenceCount;  // src: GUESS (medium)
         unsigned long long insertIdx = listCount;  // src: GUESS (low)
         bool found = false;  // src: GUESS (medium)
         for (u64 idx = 0; idx < listCount; idx++) {  // src: GUESS (medium)
@@ -1865,18 +1865,18 @@ void NiControllerSequence::SetState(int newState /* src: GUESS (medium) */) {
                     void** newList = 0;  // src: GUESS (medium)
                     if (listCount != 0) {
                         newList = (void**)crt_NiMalloc((unsigned long long)listCount << 3);
-                        for (u64 copyIdx = 0; copyIdx < ((Struct_140f5b6e0_owner*)owner)->unk6C; copyIdx++) {  // src: GUESS (medium)
+                        for (u64 copyIdx = 0; copyIdx < ((Struct_140f5b6e0_owner*)owner)->activeSequenceCount; copyIdx++) {  // src: GUESS (medium)
                             newList[copyIdx] = ((void**)owner->activeSequences.unk00)[copyIdx];
                         }
                     }
                     crt_NiFree(owner->activeSequences.unk00);
-                    insertIdx = ((Struct_140f5b6e0_owner*)owner)->unk6C;
+                    insertIdx = ((Struct_140f5b6e0_owner*)owner)->activeSequenceCount;
                     owner->activeSequences.unk00 = newList;
                     *(unsigned int*)&owner->activeSequences.unk08 = listCount;
                 }
             }
             ((void**)owner->activeSequences.unk00)[insertIdx] = this;
-            ((Struct_140f5b6e0_owner*)owner)->unk6C = ((Struct_140f5b6e0_owner*)owner)->unk6C + 1;
+            ((Struct_140f5b6e0_owner*)owner)->activeSequenceCount = ((Struct_140f5b6e0_owner*)owner)->activeSequenceCount + 1;
         }
     }
     if (newState == 1) {

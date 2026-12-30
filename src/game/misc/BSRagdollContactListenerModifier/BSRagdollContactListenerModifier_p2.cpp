@@ -20,8 +20,8 @@ namespace {
 // Struct_140bb2500_list: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb2500_list {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    int unk38;                          // 38
+    long long indices;                    // 30  src: GUESS (medium)
+    int indexCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bb2500_list) == 0x40, "Struct_140bb2500_list layout");
@@ -69,9 +69,9 @@ namespace {
 // Struct_140bb2500_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb2500_owner {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long rigidBodies;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    long long unk30;  // 30
+    long long boneMap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb2500_owner) == 0x38, "Struct_140bb2500_owner layout");
 }
@@ -186,18 +186,18 @@ void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHold
         if ((int)(this->ragdollRigidBodiesCapacityAndFlags & 0x3fffffff) < childCount) hkArrayUtil_reserve(vtbl_1420bce08, &this->ragdollRigidBodiesData, childCount, 8);
         Struct_140bb2500_list* list = (Struct_140bb2500_list*)*(long long*)&this->bones;  // src: GUESS (medium)
         int loopIdx = 0;  // src: GUESS (high)
-        if (0 < list->unk38) {
+        if (0 < list->indexCount) {
             long long byteOff = 0;  // src: GUESS (medium)
             do {
-                list = (Struct_140bb2500_list*)list->unk30;
+                list = (Struct_140bb2500_list*)list->indices;
                 Struct_140bb2500_owner* owner;  // src: GUESS (medium)
                 if (*(long long*)((long long)holder->character + 0x30) == 0)
                     owner = 0;
                 else
                     owner = (Struct_140bb2500_owner*)hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30));  // retail 0x140bb25c7: rcx = (*holder)+0x30 (src: GUESS (low))
-                int childIdx = *(int*)(owner->unk30 + (long long)*(short*)((long long)list + byteOff) * 4);  // src: GUESS (medium)
+                int childIdx = *(int*)(owner->boneMap + (long long)*(short*)((long long)list + byteOff) * 4);  // src: GUESS (medium)
                 hkpEntity* child;  // src: GUESS (medium)
-                if (-1 < childIdx && (child = (hkpEntity*)*(char**)(owner->unk10 + (long long)childIdx * 8)) != 0 && (child->memSizeAndFlags & 0x7fff) != 0) {
+                if (-1 < childIdx && (child = (hkpEntity*)*(char**)(owner->rigidBodies + (long long)childIdx * 8)) != 0 && (child->memSizeAndFlags & 0x7fff) != 0) {
                     if ((char)child->motion.type == 4) {
                         child->collidable.broadPhaseHandle.objectQualityType = 9;
                         if (child->world != nullptr) hkpWorld_updateCollisionFilterOnEntity(child->world, child, 0, 1);
@@ -211,7 +211,7 @@ void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHold
                 list = (Struct_140bb2500_list*)*(long long*)&this->bones;
                 loopIdx++;
                 byteOff += 2;
-            } while (loopIdx < list->unk38);
+            } while (loopIdx < list->indexCount);
         }
     }
 }

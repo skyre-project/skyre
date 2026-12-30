@@ -21,7 +21,7 @@ namespace {
 struct Struct_140fe4900_handleObj {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lockWord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe4900_handleObj) == 0x18, "Struct_140fe4900_handleObj layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140fe4900_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe4900_refObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lockWord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe4900_refObj) == 0x18, "Struct_140fe4900_refObj layout");
 }
@@ -151,23 +151,23 @@ BSOStream* BSOStream::OpenOStream(const char* name /* src: GUESS (medium) */, Op
     BSFixedString_ctor_b0f90(streamName, name);
     if (!BSResource_OpenFileAtLocation((void*)name, &handle, true, arg3)) {
         Struct_140fe4900_refObj* refObj = (Struct_140fe4900_refObj*)handle;  // src: GUESS (medium)
-        _m_prefetchw(&refObj->unk10);
+        _m_prefetchw(&refObj->lockWord);
         long lockWord;  // src: GUESS (medium)
         do {
-            lockWord = *(volatile long*)&refObj->unk10;
-        } while (lockWord != _InterlockedCompareExchange((volatile long*)&refObj->unk10, lockWord | 0xA, lockWord));
+            lockWord = *(volatile long*)&refObj->lockWord;
+        } while (lockWord != _InterlockedCompareExchange((volatile long*)&refObj->lockWord, lockWord | 0xA, lockWord));
         flagSet = (*(unsigned (**)(void*))(*(char**)refObj + 8))(refObj) == 0;
     }
     ((TOStream*)this)->Construct((void**)&handle);
     BSFixedString_Release((clib::BSFixedString*)streamName);
     Struct_140fe4900_handleObj* handleObj = (Struct_140fe4900_handleObj*)handle;  // src: GUESS (medium)
     if (handleObj) {
-        long cur = *(volatile long*)&handleObj->unk10;  // src: GUESS (medium)
+        long cur = *(volatile long*)&handleObj->lockWord;  // src: GUESS (medium)
         long prev, desired;  // src: GUESS (medium)
         do {
             prev = cur;
             desired = cur - 0x1000;
-            cur = _InterlockedCompareExchange((volatile long*)&handleObj->unk10, desired, cur);
+            cur = _InterlockedCompareExchange((volatile long*)&handleObj->lockWord, desired, cur);
         } while (cur != prev);
         if (((unsigned)desired & 0xFFFFF000u) == 0)
             ((PolymorphicObject*)handleObj)->DeletingDtor(1);

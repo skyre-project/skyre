@@ -366,8 +366,8 @@ namespace {
 // Struct_1401664d0_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401664d0_handleObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401664d0_handleObj) == 0x2C, "Struct_1401664d0_handleObj layout");
 }
@@ -377,9 +377,9 @@ namespace {
 // Struct_1401664d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401664d0_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int droppedHandles;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long nextNode;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401664d0_entry) == 0x20, "Struct_1401664d0_entry layout");
 }
@@ -1661,16 +1661,16 @@ void ExtraDataList::RemoveDroppedItem(long long handleRef /* src: GUESS (low) */
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)handleRef, &handleObj);
     if (handleObj) {
         // Drop the reference taken on handleObj; release it when the count hits a multiple of 0x400.
-        char* handleBase = (char*)&handleObj->unk20;  // src: GUESS (medium)
-        long newRefCount = _InterlockedExchangeAdd((volatile long*)&handleObj->unk28, -1) - 1;  // src: GUESS (high)
+        char* handleBase = (char*)&handleObj->handleRefBase;  // src: GUESS (medium)
+        long newRefCount = _InterlockedExchangeAdd((volatile long*)&handleObj->refCount, -1) - 1;  // src: GUESS (high)
         if ((newRefCount & 0x3ff) == 0)
             ((void (*)(char*))(*(const NiRefObject_vtbl**)handleBase)->DeleteThis)(handleBase);
     }
     if (handleObj) {
         Struct_1401664d0_entry* entry = (Struct_1401664d0_entry*)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(self, 0x39);  // src: GUESS (low)
         if (entry) {
-            ((void (*)(char* a, void* b, int c, Opaque_14017f180_callbackArg* d))BSSimpleList_BSPointerHandle_TESObjectREFR_Remove)((char*)&entry->unk10, (void*)handleRef, 0, 0);
-            if (!entry->unk18 && !entry->unk10)
+            ((void (*)(char* a, void* b, int c, Opaque_14017f180_callbackArg* d))BSSimpleList_BSPointerHandle_TESObjectREFR_Remove)((char*)&entry->droppedHandles, (void*)handleRef, 0, 0);
+            if (!entry->nextNode && !entry->droppedHandles)
                 ExtraDataList_RemoveExtra(self, entry, true);
         }
     }

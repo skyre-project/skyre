@@ -14,9 +14,9 @@ namespace {
 // Struct_1411693c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411693c0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* menu;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411693c0_entry) == 0x20, "Struct_1411693c0_entry layout");
 }
@@ -47,7 +47,7 @@ extern "C" long long sub_1411693c0(Struct_1411693c0* self /* src: GUESS (medium)
             // skip entries whose +0x18 slot is empty
             if ((char*)entry >= entryEnd)
                 break;
-            if (entry->unk18)
+            if (entry->next)
                 found = 1;
             else
                 ++entry;
@@ -60,19 +60,19 @@ extern "C" long long sub_1411693c0(Struct_1411693c0* self /* src: GUESS (medium)
             break;
         Opaque_1411693c0_sub* sub = 0;  // src: GUESS (low) object held by the entry
         if (entry) {
-            sub = (Opaque_1411693c0_sub*)entry->unk08;
+            sub = (Opaque_1411693c0_sub*)entry->menu;
             if (sub) {
-                RefCountImpl_AddRef(entry->unk08);
-                sub = (Opaque_1411693c0_sub*)entry->unk08;
+                RefCountImpl_AddRef(entry->menu);
+                sub = (Opaque_1411693c0_sub*)entry->menu;
                 if (sub)
-                    sub_14116f0e0(entry->unk08);
+                    sub_14116f0e0(entry->menu);
             }
         }
         if (sub)
             RefCountImpl_Release(sub);
         do {
             ++entry;
-        } while ((char*)entry < entryEnd && !entry->unk18);
+        } while ((char*)entry < entryEnd && !entry->next);
     }
     g_UIManager_ctor_pMenuCursorState = 0;
     BSTimer_dtor(&self->UITimer[0]);

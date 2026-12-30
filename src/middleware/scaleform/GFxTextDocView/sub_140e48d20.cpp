@@ -13,11 +13,11 @@ struct Struct_140e48d20_stateBlock {
     unsigned char _pad_A[0x6];
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned short unk24;               // 24
-    unsigned short unk26;               // 26
-    unsigned int unk28;                 // 28
+    unsigned int shadowBlur;                 // 1C  src: GUESS (medium)
+    unsigned int shadowColor;                 // 20  src: GUESS (medium)
+    unsigned short shadowOffsetX;               // 24  src: GUESS (medium)
+    unsigned short shadowOffsetY;               // 26  src: GUESS (medium)
+    unsigned int glowColor;                 // 28  src: GUESS (medium)
 };
 }
 extern "C" void Scaleform_Render_Text_DocView_Format(long long self);  // 140e4b740
@@ -54,8 +54,8 @@ extern "C" char sub_140e48d20(GFxTextDocView* docView /* src: GUESS (medium) */,
     flags19B = self->Filter_ShadowFlags;
     ((Struct_140e48d20_stateBlock*)stateBlock)->unk10 = 0;
     ((Struct_140e48d20_stateBlock*)stateBlock)->unk18 = 0;
-    *(unsigned long long*)&((Struct_140e48d20_stateBlock*)stateBlock)->unk1C = 0x100000;
-    *(unsigned int*)&((Struct_140e48d20_stateBlock*)stateBlock)->unk24 = 0;
+    *(unsigned long long*)&((Struct_140e48d20_stateBlock*)stateBlock)->shadowBlur = 0x100000;
+    *(unsigned int*)&((Struct_140e48d20_stateBlock*)stateBlock)->shadowOffsetX = 0;
 
     if ((flags19B & 1) == 0) {
         stateBlock[0x1C] = self->Filter_ShadowBlurX;
@@ -63,12 +63,12 @@ extern "C" char sub_140e48d20(GFxTextDocView* docView /* src: GUESS (medium) */,
         flagsLowCopy = flags19B & 0xFE;
         stateBlock[0x1D] = self->Filter_ShadowBlurY;
         stateBlock[0x1E] = self->Filter_ShadowStrength;
-        ((Struct_140e48d20_stateBlock*)stateBlock)->unk20 = self->Filter_ShadowColor;
-        ((Struct_140e48d20_stateBlock*)stateBlock)->unk24 = self->Filter_ShadowOffsetX;
-        ((Struct_140e48d20_stateBlock*)stateBlock)->unk26 = self->Filter_ShadowOffsetY;
+        ((Struct_140e48d20_stateBlock*)stateBlock)->shadowColor = self->Filter_ShadowColor;
+        ((Struct_140e48d20_stateBlock*)stateBlock)->shadowOffsetX = self->Filter_ShadowOffsetX;
+        ((Struct_140e48d20_stateBlock*)stateBlock)->shadowOffsetY = self->Filter_ShadowOffsetY;
         stateBlock[0x1B] = flagsLow;
     }
-    ((Struct_140e48d20_stateBlock*)stateBlock)->unk28 = self->Filter_GlowColor;
+    ((Struct_140e48d20_stateBlock*)stateBlock)->glowColor = self->Filter_GlowColor;
     stateBlock[0x2C] = self->Filter_GlowSize;
 
     flags1C6 = self->Flags;

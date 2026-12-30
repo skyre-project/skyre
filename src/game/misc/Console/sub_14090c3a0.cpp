@@ -14,7 +14,7 @@ namespace {
 // Struct_14090c3a0_condValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090c3a0_condValue {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double result;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090c3a0_condValue) == 0x10, "Struct_14090c3a0_condValue layout");
 }
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_14090c3a0_condValue) == 0x10, "Struct_14090c3a0_cond
 namespace {
 // Struct_14090c3a0_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090c3a0_lockGuard {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090c3a0_lockGuard) == 0x8, "Struct_14090c3a0_lockGuard layout");
 }
@@ -78,7 +78,7 @@ extern "C" long long sub_14090c3a0(TESObjectCELL* self, const char** args /* src
                     s64* condData = *(long long**)(*(long long*)args[1] + 0x18);  // src: GUESS (low)
                     if (condData) {
                         Struct_14090c3a0_condValue* condValue = (Struct_14090c3a0_condValue*)(*condData);  // src: GUESS (low)
-                        if (condValue && condValue->unk08 > 0.0)
+                        if (condValue && condValue->result > 0.0)
                             dispatch = 1;
                     }
                 }
@@ -99,15 +99,15 @@ extern "C" long long sub_14090c3a0(TESObjectCELL* self, const char** args /* src
     if (!owner)
         return 1;
     _mm_lfence();
-    if ((DWORD)owner->unk00 != GetCurrentThreadId())
+    if ((DWORD)owner->ownerThread != GetCurrentThreadId())
         return 1;
     s64 result = 1;  // src: GUESS (medium)
-    if (owner->unk04 == 1) {
-        owner->unk00 = 0;
+    if (owner->lockCount == 1) {
+        owner->ownerThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+        _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
         return 1;
     }
-    _InterlockedDecrement((volatile long*)&owner->unk04);
+    _InterlockedDecrement((volatile long*)&owner->lockCount);
     return result;
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140d16820_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d16820_cur {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d16820_cur) == 0x18, "Struct_140d16820_cur layout");
@@ -38,8 +38,8 @@ extern "C" void sub_140d16820(GASFunctionRefBase* dest /* src: GUESS (high) */, 
         return;
     }
     Struct_140d16820_cur* cur = (Struct_140d16820_cur*)dest->LocalFrame;
-    if (cur != 0 && !(dest->Flags & 1) && (cur->unk10 & 0x3ffffff)) {
-        cur->unk10 = cur->unk10 - 1;
+    if (cur != 0 && !(dest->Flags & 1) && (cur->refCount & 0x3ffffff)) {
+        cur->refCount = cur->refCount - 1;
         GRefCountBaseGC_323_ReleaseInternal(cur);
     }
     dest->Flags = dest->Flags & 0xfe;

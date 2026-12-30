@@ -7,13 +7,13 @@ namespace {
 // Struct_14060a060_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060a060_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int entryCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* altEntries;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int altEntryCount;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14060a060_self) == 0x58, "Struct_14060a060_self layout");
@@ -23,20 +23,20 @@ extern "C" __int64 sub_14060a060(Struct_14060a060_self* self /* src: GUESS (high
     unsigned int index = 0;  // src: GUESS (medium)
     unsigned int index2 = 0;  // src: GUESS (medium)
     // first table: names at +0x28, count at +0x38
-    if (self->unk38) {
+    if (self->entryCount) {
         do {
-            if (!_stricmp(*((const char***)self->unk28)[(size_t)index], name))
-                return ((__int64*)self->unk28)[(size_t)index];
+            if (!_stricmp(*((const char***)self->entries)[(size_t)index], name))
+                return ((__int64*)self->entries)[(size_t)index];
             ++index;
-        } while (index < self->unk38);
+        } while (index < self->entryCount);
     }
     // second table: names at +0x28, count at +0x50, values at +0x40
-    if (self->unk50) {
+    if (self->altEntryCount) {
         do {
-            if (!_stricmp(*((const char***)self->unk28)[(size_t)index2], name))
-                return ((__int64*)self->unk40)[(size_t)index2];
+            if (!_stricmp(*((const char***)self->entries)[(size_t)index2], name))
+                return ((__int64*)self->altEntries)[(size_t)index2];
             ++index2;
-        } while (index2 < self->unk50);
+        } while (index2 < self->altEntryCount);
     }
     return 0;
 }

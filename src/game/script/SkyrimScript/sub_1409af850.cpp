@@ -21,7 +21,7 @@ namespace {
 // Struct_1409af850_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409af850_buf {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409af850_buf) == 0x18, "Struct_1409af850_buf layout");
 }
@@ -29,12 +29,12 @@ static_assert(sizeof(Struct_1409af850_buf) == 0x18, "Struct_1409af850_buf layout
 namespace {
 // Struct_1409af850_streamBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409af850_streamBase {
-    Struct_1409af850_unk00* unk00;  // 00
+    Struct_1409af850_unk00* _refCount;  // 00  src: GUESS (low) (field of BSStorage)
     unsigned char _pad_8[0x4];
-    char unk0C;  // 0C
+    char swapBytes;  // 0C  src: GUESS (low) (field of BSStorage)
     unsigned char _pad_D[0x3];
     Struct_1409af850_buf* buffer;        // 10  src: GUESS (low)
-    char unk18;                         // 18
+    char useStreamBuffer;                         // 18  src: GUESS (low) (field of BSStorage)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409af850_streamBase) == 0x20, "Struct_1409af850_streamBase layout");
@@ -59,17 +59,17 @@ extern "C" unsigned char sub_1409af850(Struct_1409af850* self /* src: GUESS (med
 
     BSAutoLock_BSSpinLock_ctor(&guardLock, &self->unk10[0]);
     value = self->unk24 - self->unk28;
-    if (streamBase->unk0C)
+    if (streamBase->swapBytes)
         value = _byteswap_ulong(value);
-    if (streamBase->unk18 && streamBase->buffer) {
+    if (streamBase->useStreamBuffer && streamBase->buffer) {
         result = BSStorage_PrepareStreamBuffer(stream, 4u);
         if (!result) {
             Struct_1409af850_buf* buf = streamBase->buffer;  // src: GUESS (medium)
-            *(unsigned int*)buf->unk10 = value;
-            *(char**)&buf->unk10 += 4;
+            *(unsigned int*)buf->writeCursor = value;
+            *(char**)&buf->writeCursor += 4;
         }
     } else {
-        result = (*(int (**)(void*, unsigned int, unsigned int*))(streamBase->unk00)->unk28)(streamBase, 4u, &value);
+        result = (*(int (**)(void*, unsigned int, unsigned int*))(streamBase->_refCount)->unk28)(streamBase, 4u, &value);
     }
     ret = (result == 0);
     if (!result) {

@@ -9,8 +9,8 @@
 namespace {
 // Struct_1409d8520_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d8520_lockPtr {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d8520_lockPtr) == 0x8, "Struct_1409d8520_lockPtr layout");
 }
@@ -32,13 +32,13 @@ long long SkyrimVM::DispatchPostRenderCalls(float t /* src: GUESS (low) */) {
     *(long long*)&base->postRenderQueueToReadFrom = oldSlot;
     if (lockPtr) {
         _mm_lfence();
-        if (lockPtr->unk00 == GetCurrentThreadId()) {
-            if ((long)lockPtr->unk04 == 1) {
-                lockPtr->unk00 = 0;
+        if (lockPtr->owningThread == GetCurrentThreadId()) {
+            if ((long)lockPtr->lockCount == 1) {
+                lockPtr->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockPtr->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockPtr->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockPtr->unk04);
+                _InterlockedDecrement((volatile long*)&lockPtr->lockCount);
             }
         }
     }

@@ -20,7 +20,7 @@ namespace {
 // Struct_140ec8d00_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec8d00_a0 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* location;  // 18  src: GUESS (low)
 };
 }
 
@@ -28,8 +28,8 @@ namespace {
 // Struct_140ec8d00_DAT_14331b4c0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ec8d00_DAT_14331b4c0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x1C];          // 10
-    int unk2C;                          // 2C
+    unsigned char entryTree[0x1C];          // 10  src: GUESS (medium)
+    int treeDepth;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8d00_DAT_14331b4c0) == 0x30, "Struct_140ec8d00_DAT_14331b4c0 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140ec8d00_level: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec8d00_level {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8d00_level) == 0x400, "Struct_140ec8d00_level layout");
 }
@@ -49,8 +49,8 @@ namespace {
 // Struct_140ec8d00_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec8d00_record {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
+    int sizeAndFlags;                          // 0C  src: GUESS (medium)
+    unsigned int rawSize;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     void* stream;  // 20  src: GUESS (low)
 };
@@ -88,23 +88,23 @@ struct Req {
 
 extern "C" bool sub_140ec8d00(BPlusTreeCursorState* cursor /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (low) */, void* outStream /* src: GUESS (medium) */) {
     bool result = false;  // src: GUESS (high)
-    if (BSResource_BPlusTree_FindWithCursor(((Struct_140ec8d00_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk10, cursor, key)) {
-        int depth = ((Struct_140ec8d00_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk2C;  // src: GUESS (medium)
+    if (BSResource_BPlusTree_FindWithCursor(((Struct_140ec8d00_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->entryTree, cursor, key)) {
+        int depth = ((Struct_140ec8d00_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth;  // src: GUESS (medium)
         if (cursor->entryIndex == depth) {
             unsigned lastLevel = depth - 1;  // src: GUESS (medium)
             Struct_140ec8d00_level* level = (Struct_140ec8d00_level*)(F_(char*, cursor, 0x10 * (unsigned long long)lastLevel));  // src: GUESS (medium)
             unsigned slotId = F_(unsigned, cursor, 4 * (unsigned long long)lastLevel + 0x80);  // src: GUESS (medium)
-            if (slotId < (level->unk3FC & 0x7fffffffu)) {
+            if (slotId < (level->entryCount & 0x7fffffffu)) {
                 Struct_140ec8d00_record* record = (Struct_140ec8d00_record*)(F_(char*, level, 8 * (unsigned long long)slotId));  // src: GUESS (medium)
                 cursor->currentPage = record;
-                if (record->unk0C < 0) {
+                if (record->sizeAndFlags < 0) {
                     Ref handleRef;  // src: GUESS (medium)
                     handleRef.p = 0;
                     Req* req = 0;  // src: GUESS (medium)
                     if (!sub_140ecbb20(record->stream, &handleRef.p)) {
                         TagScope tag(8);
-                        req = new Req(&handleRef.p, (unsigned int)record->unk0C & 0x3fffffffu, record->unk10 & 0x7fffffffu,
-                                      ((Struct_140ec8d00_a0*)record->stream)->unk18);
+                        req = new Req(&handleRef.p, (unsigned int)record->sizeAndFlags & 0x3fffffffu, record->rawSize & 0x7fffffffu,
+                                      ((Struct_140ec8d00_a0*)record->stream)->location);
                         BSTSmartPointer_BSResource_Stream_assign_ca3f0(outStream, req);
                         result = true;
                     }

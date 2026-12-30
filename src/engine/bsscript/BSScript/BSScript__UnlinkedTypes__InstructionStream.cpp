@@ -24,7 +24,7 @@ namespace {
 // Struct_1414d7d00_bufBase_el: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_1414d7d00_bufBase_el {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nextWord;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_1414d72d0_data_el) == 0xC, "Struct_1414d72d0_data_el
 namespace {
 // Struct_1414d72d0_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d72d0_srcEntry {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned int opcode;                 // 00  src: GUESS (medium)
+    unsigned short argCount;               // 04  src: GUESS (medium)
     unsigned char _pad_6[0x2];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
@@ -128,7 +128,7 @@ namespace {
 // Struct_1414d76c0_descBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d76c0_descBase {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long localVarBitCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d76c0_descBase) == 0x18, "Struct_1414d76c0_descBase layout");
 }
@@ -150,8 +150,8 @@ static_assert(sizeof(Struct_1414d76c0_scriptData) == 0x10, "Struct_1414d76c0_scr
 namespace {
 // Struct_1414d76c0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d76c0_bucket {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int varIndex;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -162,9 +162,9 @@ namespace {
 struct Struct_1414d76c0_entry {
     unsigned char _pad_0[0x8];
     void* next;                        // 08  src: GUESS (medium)
-    unsigned int unk10;                 // 10
+    unsigned int argCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    Struct_1414d76c0_unk18_el* unk18;  // 18
+    Struct_1414d76c0_unk18_el* args;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d76c0_entry) == 0x20, "Struct_1414d76c0_entry layout");
 }
@@ -204,7 +204,7 @@ namespace {
 // Struct_1414d7d00_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d7d00_unk20_el {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int bitOffset;  // 08  src: GUESS (medium)
 };
 }
 // sub_1414d7d00 -- BSScript unlinked-types instruction packer: counts instruction/operand info
@@ -303,12 +303,12 @@ struct Opaque_1414d8e40_value;
 namespace {
 // Struct_1414d8e40_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d8e40_block {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* prev;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
     unsigned int used;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
+    void* entries;                        // 18  src: GUESS (medium)
+    unsigned char inlineStorage[0x1];           // 20 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d8e40_block) == 0x28, "Struct_1414d8e40_block layout");
 }
@@ -363,8 +363,8 @@ char* BSScript__UnlinkedTypes__InstructionStream::InstructionStream_1414d72d0(cl
         for (i = 0; i < entries->size; i++) {
             Struct_1414d72d0_srcEntry* srcEntry = (Struct_1414d72d0_srcEntry*)((Struct_1414d72d0_data_el*)entries->data)[i].unk00;  // src: GUESS (medium) 12-byte source record
             Struct_1414d72d0_srcEntry* dstEntry = (Struct_1414d72d0_srcEntry*)table->currentInstruction;  // src: GUESS (medium) current write slot
-            dstEntry->unk00 = srcEntry->unk00;
-            dstEntry->unk04 = srcEntry->unk04;
+            dstEntry->opcode = srcEntry->opcode;
+            dstEntry->argCount = srcEntry->argCount;
             dstEntry->unk08 = srcEntry->unk08;
             *(char**)&table->currentInstruction += 12;
         }
@@ -468,9 +468,9 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
     if (entry) {
         for (;;) {
             unsigned idx = 0;  // src: GUESS (medium)
-            if (entry->unk10) {
+            if (entry->argCount) {
                 for (;;) {
-                    BSScript__ByteCode__Argument* varRec = (BSScript__ByteCode__Argument*)(entry->unk18)[idx].unk00;  // src: GUESS (medium)
+                    BSScript__ByteCode__Argument* varRec = (BSScript__ByteCode__Argument*)(entry->args)[idx].unk00;  // src: GUESS (medium)
                     if (varRec->type == 1) {
                         FixStr fixName;  // src: GUESS (medium)
                         ((void (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&fixName, InputEvent_QUserEvent_7eed0());
@@ -496,8 +496,8 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
                                     if (buckets) {
                                         Struct_1414d76c0_bucket* bucket = &((Struct_1414d76c0_bucket*)buckets)[(hash & (unsigned)(classMap->capacity - 1))];  // src: GUESS (medium)
                                         for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)classMap->sentinel) {  // src: GUESS (medium)
-                                            if ((const char*)bucket->unk00 == fixName.p) {
-                                                unsigned need = bucket->unk08 + 2;  // src: GUESS (medium)
+                                            if ((const char*)bucket->key == fixName.p) {
+                                                unsigned need = bucket->varIndex + 2;  // src: GUESS (medium)
                                                 unsigned newMax = need;  // src: GUESS (medium)
                                                 if (maxFixCount > need) newMax = maxFixCount;
                                                 maxFixCount = newMax;
@@ -529,7 +529,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
                             log->RecordError(out, 2);
                         }
                     }
-                    if (++idx >= entry->unk10) break;
+                    if (++idx >= entry->argCount) break;
                 }
             }
             entry = (Struct_1414d76c0_entry*)entry->next;
@@ -541,13 +541,13 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
             }
         }
     }
-    descBase->unk10 = 0;
+    descBase->localVarBitCount = 0;
     if (scriptData->unk0A) {
         int bits = 0;  // src: GUESS (medium)
         do
             retVal = (unsigned)(1 << ++bits);
         while ((unsigned)retVal < maxLocalCount + 1);
-        *(int*)&descBase->unk10 = bits;
+        *(int*)&descBase->localVarBitCount = bits;
     }
     if (classMap) {
         do
@@ -718,15 +718,15 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
             u64* fixupWord = &((u64*)bufBase)[((i64)off >> 6)];  // src: GUESS (low)
             u64 fixupBit = off & 0x3F;
             u64 fixupRaw = *fixupWord >> (off & 0x3F);
-            if (fixupBit + (u64)selBits > 0x40) fixupRaw += ((Struct_1414d7d00_bufBase_el*)fixupWord)->unk08 << (0x40 - (off & 0x3F));
+            if (fixupBit + (u64)selBits > 0x40) fixupRaw += ((Struct_1414d7d00_bufBase_el*)fixupWord)->nextWord << (0x40 - (off & 0x3F));
             int resolvedTarget;
             if ((fixupRaw & selMask) >= self->unk08)
                 resolvedTarget = totalBits;
             else
-                resolvedTarget = ((Struct_1414d7d00_unk20_el*)self->unk20)[(fixupRaw & selMask)].unk08;  // src: GUESS (low)
+                resolvedTarget = ((Struct_1414d7d00_unk20_el*)self->unk20)[(fixupRaw & selMask)].bitOffset;  // src: GUESS (low)
             u64 encodedTarget = (unsigned)selMask & resolvedTarget;  // src: GUESS (low)
             *fixupWord = (encodedTarget << (off & 0x3F)) | (*fixupWord & ~(selMask << (off & 0x3F)));
-            if (fixupBit + (u64)selBits > 0x40) ((Struct_1414d7d00_bufBase_el*)fixupWord)->unk08 = (encodedTarget >> (0x40 - (unsigned char)fixupBit)) | (((Struct_1414d7d00_bufBase_el*)fixupWord)->unk08 & ~(selMask >> (0x40 - (unsigned char)fixupBit)));
+            if (fixupBit + (u64)selBits > 0x40) ((Struct_1414d7d00_bufBase_el*)fixupWord)->nextWord = (encodedTarget >> (0x40 - (unsigned char)fixupBit)) | (((Struct_1414d7d00_bufBase_el*)fixupWord)->nextWord & ~(selMask >> (0x40 - (unsigned char)fixupBit)));
             fixupByteOffset += 4;
             --fixupRemaining;
         } while (fixupRemaining);
@@ -826,7 +826,7 @@ unsigned char BSScript__UnlinkedTypes__InstructionStream::WriteToStorage(void* s
 namespace {
 // Struct_1414d8e40_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d8e40_unk18_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char variable[0xC];  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414d8e40_unk18_el) == 0xC, "Struct_1414d8e40_unk18_el layout");
 }
@@ -845,16 +845,16 @@ void* BSScript__UnlinkedTypes__InstructionStream::AddArgument(void* arArgument__
         // Tail block is missing or full (0x20 values): allocate and link a new one.
         block = (Struct_1414d8e40_block*)ScrapHeap_Allocate(self->scrapHeap, 0x1a0, 8);
         block->used = 0;
-        block->unk18 = &block->unk20;
-        block->unk08 = 0;
-        block->unk00 = self->current;
+        block->entries = &block->inlineStorage;
+        block->next = 0;
+        block->prev = self->current;
         *(char**)self->tail = (char*)block;
-        self->tail = &block->unk08;
+        self->tail = &block->next;
         self->current = block;
     }
     if (!self->head) self->head = block;
     unsigned used = block->used;  // src: GUESS (medium)
-    Opaque_1414d8e40_result* slot = (Opaque_1414d8e40_result*)ARRAY_ELEMENT(Struct_1414d8e40_unk18_el, block->unk18, used);  // src: GUESS (high)
+    Opaque_1414d8e40_result* slot = (Opaque_1414d8e40_result*)ARRAY_ELEMENT(Struct_1414d8e40_unk18_el, block->entries, used);  // src: GUESS (high)
     block->used = used + 1;
     Opaque_1414d8e40_result* result = (Opaque_1414d8e40_result*)BSScript_Variable_ctor(slot, arArgument);  // src: GUESS (low)
     ++self->numArguments;

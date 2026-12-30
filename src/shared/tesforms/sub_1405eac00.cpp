@@ -11,8 +11,8 @@ namespace {
 // Struct_1405eac00_storage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405eac00_storage {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char entryValue[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405eac00_storage) == 0x20, "Struct_1405eac00_storage layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_1405eac00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405eac00_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -37,14 +37,14 @@ extern "C" void sub_1405eac00(Struct_1405eac00_self* self /* src: GUESS (high) *
     Struct_1405eac00_storage* storage = (Struct_1405eac00_storage*)self->storage;  // src: GUESS (medium) element array base, also reused as cursor
     s64 zero = 0;  // src: GUESS (high) constant zero stored into cleared fields
     if (storage != 0) {
-        int remaining = self->unk04;  // src: GUESS (medium) element count
+        int remaining = self->capacity;  // src: GUESS (medium) element count
         if (remaining != 0) {
             do {
                 remaining = remaining - 1;
-                if (storage->unk10 != 0) {
+                if (storage->next != 0) {
                     // destroy the payload, then null the slot
-                    EmptyFunction_eb1d0(storage, &storage->unk08);
-                    storage->unk10 = zero;
+                    EmptyFunction_eb1d0(storage, &storage->entryValue);
+                    storage->next = zero;
                 }
                 storage = (Struct_1405eac00_storage*)(&storage->unk18);
             } while (remaining != 0);
@@ -53,11 +53,11 @@ extern "C" void sub_1405eac00(Struct_1405eac00_self* self /* src: GUESS (high) *
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // free the element storage through the memory manager
         MemoryManager_Instance_cbuffer.Deallocate(storage, 0);
-        *(long long*)&self->unk04 = zero;
+        *(long long*)&self->capacity = zero;
         self->storage = zero;
         self->unk0C = zero;
         return;
     }
-    *(long long*)&self->unk04 = zero;
+    *(long long*)&self->capacity = zero;
     self->unk0C = zero;
 }

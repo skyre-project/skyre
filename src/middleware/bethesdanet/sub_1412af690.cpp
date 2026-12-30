@@ -7,7 +7,7 @@ namespace {
 // Struct_1412af690_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412af690_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* owner;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412af690_a1) == 0x10, "Struct_1412af690_a1 layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1412af690_a1) == 0x10, "Struct_1412af690_a1 layout")
 namespace {
 // Struct_1412af690_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412af690_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long requestId;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long errorKey;           // 10  src: GUESS (medium)
     int unk18;                          // 18
     int unk1C;                          // 1C
     unsigned char unk20[0x210];         // 20  src: SHAPE (embedded object: address only)
@@ -31,7 +31,7 @@ namespace {
 // Struct_1412af690_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412af690_v5 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412af690_v5) == 0x88, "Struct_1412af690_v5 layout");
 }
@@ -46,8 +46,8 @@ extern "C" char DAT_14217baf8[];
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1412af690(Struct_1412af690_a1* self /* src: GUESS (medium) */, Struct_1412af690_a2* object /* src: GUESS (low) */) {
-    unsigned long long unk00 = object->unk00;
-    unsigned long long unk10 = object->unk10;
+    unsigned long long unk00 = object->requestId;
+    unsigned long long unk10 = object->errorKey;
     int errorPair[2];
     errorPair[0] = object->unk18;
     errorPair[1] = object->unk1C;
@@ -69,12 +69,12 @@ extern "C" void sub_1412af690(Struct_1412af690_a1* self /* src: GUESS (medium) *
     Struct_1412af690_v5* typedRequest = (Struct_1412af690_v5*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
     if (typedRequest) {
         int status = BSPlatform_GetBNetResultFromError(unk10);
-        char* unk80 = typedRequest->unk80;
+        char* unk80 = typedRequest->callback;
         if (unk80) {
             unsigned long long savedUnk00 = unk00;
             int savedStatus = status;
             (*(void (**)(char*, int*, unsigned long long*))(*(char**)unk80 + 0x10))(unk80, &savedStatus, &savedUnk00);
         }
     }
-    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->unk08, (char*)unk00);
+    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->owner, (char*)unk00);
 }

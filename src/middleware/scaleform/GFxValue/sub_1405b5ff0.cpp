@@ -37,12 +37,12 @@ struct Struct_1405b5ff0_modInfo {
     unsigned char _pad_0[0x18];
     char* description;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x78];
-    unsigned int unk98;  // 98
+    unsigned int releaseNoteCount;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4C];
     char* fallback;  // E8  src: GUESS (low)
     unsigned char _pad_F0[0x70];
-    long long unk160;                   // 160
-    long long unk168;                   // 168
+    long long favoriteCount;                   // 160  src: GUESS (medium)
+    long long downloadCount;                   // 168  src: GUESS (medium)
     unsigned char _pad_170[0x50];
     unsigned int numImages;  // 1C0  src: GUESS (low)
     unsigned char _pad_1C4[0x4];
@@ -56,7 +56,7 @@ struct Struct_1405b5ff0_p0 {
     unsigned char _pad_0[0x8];
     void* idStr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int status;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1405b5ff0_p0) == 0x20, "Struct_1405b5ff0_p0 layout");
@@ -243,7 +243,7 @@ extern "C" void sub_1405b5ff0(SharedPtrArg* request /* src: GUESS (medium) */, b
     request->rep = nullptr;
 
     Struct_1405b5ff0_p0* record = (Struct_1405b5ff0_p0*)guard.ptr;
-    unsigned int status = record->unk18;
+    unsigned int status = record->status;
     if (status != 0) {
         if (!BSPlatform_IsErrorResult(status)) {
             *succeeded = false;
@@ -263,17 +263,17 @@ extern "C" void sub_1405b5ff0(SharedPtrArg* request /* src: GUESS (medium) */, b
             GFxValue_ObjectInterface_SetMember(rootObj.pObjectInterface, (char*)rootObj.data.obj, "description", &strVal, (rootObj.type & 0x8F) == 8);
 
             {
-                GFxValue downloadsVal((double)(int64_t)modInfo->unk168);
+                GFxValue downloadsVal((double)(int64_t)modInfo->downloadCount);
                 GFxValue_ObjectInterface_SetMember(rootObj.pObjectInterface, (char*)rootObj.data.obj, "downloads", &downloadsVal, (rootObj.type & 0x8F) == 8);
             }
 
             {
-                GFxValue favoritesVal((double)(int64_t)modInfo->unk160);
+                GFxValue favoritesVal((double)(int64_t)modInfo->favoriteCount);
                 GFxValue_ObjectInterface_SetMember(rootObj.pObjectInterface, (char*)rootObj.data.obj, "favorites", &favoritesVal, (rootObj.type & 0x8F) == 8);
             }
 
             void* movie = g_pMovieView;
-            char* relNotes = BSPlatform_BSUserContent_GetReleaseNotes((char*)modInfo, modInfo->unk98 - 1);
+            char* relNotes = BSPlatform_BSUserContent_GetReleaseNotes((char*)modInfo, modInfo->releaseNoteCount - 1);
             GFxMovieView_CreateString(movie, &strVal, relNotes);
             GFxValue_ObjectInterface_SetMember(rootObj.pObjectInterface, (char*)rootObj.data.obj, "releaseNotes", &strVal, (rootObj.type & 0x8F) == 8);
 

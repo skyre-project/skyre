@@ -12,7 +12,7 @@ namespace {
 // Struct_14098ddd0_refcounted: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098ddd0_refcounted {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098ddd0_refcounted) == 0x10, "Struct_14098ddd0_refcounted layout");
 }
@@ -22,13 +22,13 @@ namespace {
 struct Struct_14098ddd0_rec {
     unsigned char _pad_0[0x10];
     void* refcounted;                        // 10  src: GUESS (low)
-    unsigned char unk18;                // 18
+    unsigned char messageType;                // 18  src: GUESS (low)
     unsigned char _pad_19[0x3];
     float threshold;                        // 1C  src: GUESS (low)
     float weight;                        // 20  src: GUESS (low)
     unsigned short unk24;               // 24
     unsigned char unk26;                // 26
-    unsigned char unk27;                // 27
+    unsigned char hasThreshold;                // 27  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14098ddd0_rec) == 0x28, "Struct_14098ddd0_rec layout");
 }
@@ -42,25 +42,25 @@ extern "C" void sub_14098ddd0(float weight /* src: GUESS (low) */, Struct_14098d
     rec->weight = weight;
     rec->unk24 = 0x100;
     rec->unk26 = 1;
-    rec->unk18 = 7;
+    rec->messageType = 7;
     if (refcounted) {
         // take a reference on the new holder, release the previous one
-        _InterlockedIncrement((volatile long*)refcounted->unk08);
+        _InterlockedIncrement((volatile long*)refcounted->refCount);
         Struct_14098ddd0_refcounted* oldPtr = (Struct_14098ddd0_refcounted*)rec->refcounted;  // src: GUESS (medium)
         if (refcounted != oldPtr) {
-            _InterlockedIncrement((volatile long*)refcounted->unk08);
+            _InterlockedIncrement((volatile long*)refcounted->refCount);
             rec->refcounted = refcounted;
             if (oldPtr) {
-                if (_InterlockedExchangeAdd((volatile long*)oldPtr->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)oldPtr->refCount, -1) == 1)
                     ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
             }
         }
-        if (_InterlockedExchangeAdd((volatile long*)refcounted->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)refcounted->refCount, -1) == 1)
             ((PolymorphicObject*)refcounted)->DeletingDtor(1);
     }
     if (threshold != 0.0f) {
         rec->threshold = threshold;
-        rec->unk27 = 1;
+        rec->hasThreshold = 1;
     }
     MenuManager_ShowFaderMenuMessage((IUIMessageData*)rec);
 }

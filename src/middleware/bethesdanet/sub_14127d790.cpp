@@ -17,8 +17,8 @@ namespace {
 // Struct_14127d790_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127d790_list {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    char* unk30;                        // 30
+    char* begin;                        // 28  src: GUESS (medium)
+    char* end;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127d790_list) == 0x38, "Struct_14127d790_list layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14127d790_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127d790_req {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127d790_req) == 0x88, "Struct_14127d790_req layout");
 }
@@ -135,8 +135,8 @@ extern "C" void sub_14127d790(uint64_t a1, uint64_t* rec /* src: GUESS (low) */)
             ContentArray arr;
             Struct_14127d790_list* list = (Struct_14127d790_list*)rec[1];
             if (!res && list) {
-                char* cur = list->unk28;
-                char* end = cur + 0x5768 * ((list->unk30 - cur) / 0x5768);
+                char* cur = list->begin;
+                char* end = cur + 0x5768 * ((list->end - cur) / 0x5768);
                 if (cur != end) {
                     uint64_t* pField = (uint64_t*)(cur + 0xd60);
                     do {
@@ -160,10 +160,10 @@ extern "C" void sub_14127d790(uint64_t a1, uint64_t* rec /* src: GUESS (low) */)
                         }
                         cur += 0x5768;
                         pField += 0xaed;
-                    } while (cur != list->unk28 + 0x5768 * ((list->unk30 - list->unk28) / 0x5768));
+                    } while (cur != list->begin + 0x5768 * ((list->end - list->begin) / 0x5768));
                 }
             }
-            void* fn = req->unk80;
+            void* fn = req->callback;
             if (fn) {
                 uint64_t keyArg = rec[0];
                 int resArg = res;

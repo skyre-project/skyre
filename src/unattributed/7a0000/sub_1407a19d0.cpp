@@ -5,9 +5,9 @@ namespace {
 // Struct_1407a19d0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a19d0_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a19d0_base) == 0x30, "Struct_1407a19d0_base layout");
 }
@@ -19,11 +19,11 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void sub_1407a19d0(int* rec /* src: GUESS (medium) */) {
     int flag = rec[0];  // src: GUESS (medium)
     Struct_1407a19d0_base* base = (Struct_1407a19d0_base*)rec;  // src: GUESS (medium)
-    void** items = (flag < 0) ? (void**)&base->unk08 : (void**)base->unk08;  // src: GUESS (medium)
-    int* count = (int*)&base->unk28;  // src: GUESS (medium)
+    void** items = (flag < 0) ? (void**)&base->entries : (void**)base->entries;  // src: GUESS (medium)
+    int* count = (int*)&base->count;  // src: GUESS (medium)
     if (items) {
         // invoke the per-element callback on each stored entry
-        void** element = (flag < 0) ? (void**)&base->unk08 : (void**)base->unk08;  // src: GUESS (medium)
+        void** element = (flag < 0) ? (void**)&base->entries : (void**)base->entries;  // src: GUESS (medium)
         unsigned remaining = *count;  // src: GUESS (medium)
         if (remaining) {
             do {

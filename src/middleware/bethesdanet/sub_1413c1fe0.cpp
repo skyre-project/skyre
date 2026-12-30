@@ -10,7 +10,7 @@ namespace {
 struct Struct_1413c1fe0_v10 {
     void* urlText;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c1fe0_v10) == 0x28, "Struct_1413c1fe0_v10 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_1413c1fe0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c1fe0_v12 {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
-    unsigned long long unk2B8;          // 2B8
-    char unk2C0;                        // 2C0
+    unsigned char errorText[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long errorLength;          // 2B8  src: GUESS (medium)
+    char inlineErrorText;                        // 2C0  src: GUESS (medium)
     unsigned char _pad_2C1[0x7];
 };
 static_assert(sizeof(Struct_1413c1fe0_v12) == 0x2C8, "Struct_1413c1fe0_v12 layout");
@@ -99,7 +99,7 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, 
 
         void* urlText = pathNode->urlText;
         if (*((void**)pathNode + 2) == urlText) {
-            urlText = &pathNode->unk20;
+            urlText = &pathNode->inlineText;
         }
 
         bnet_Request_ctor_d39a0(req, 1, urlText, 1, 0, 0);
@@ -121,11 +121,11 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, 
     if (*token == 0) {
         *(uint64_t*)&req->unk23038 = 0x1000000000001ULL;
         Struct_1413c1fe0_v12* errorOperation = (Struct_1413c1fe0_v12*)req->unk23028;
-        if (errorOperation->unk2B8 == 0) {
-            errorOperation->unk2B8 = 0;
-            errorOperation->unk2C0 = 0;
+        if (errorOperation->errorLength == 0) {
+            errorOperation->errorLength = 0;
+            errorOperation->inlineErrorText = 0;
             unsigned long long len = bnet_StringLength(str_MissingSessionIdSupplyAUserAuthenticated);
-            FixedString_Append_8baf0((char*)&errorOperation->unk2B0, str_MissingSessionIdSupplyAUserAuthenticated, len);
+            FixedString_Append_8baf0((char*)&errorOperation->errorText, str_MissingSessionIdSupplyAUserAuthenticated, len);
         }
     }
 

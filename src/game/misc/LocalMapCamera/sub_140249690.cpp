@@ -22,7 +22,7 @@ namespace {
 // Struct_140249690_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140249690_child {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140249690_child) == 0xF8, "Struct_140249690_child layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140249690_child) == 0xF8, "Struct_140249690_child la
 namespace {
 // Struct_140249690_camera: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140249690_camera {
-    Struct_140249690_unk00* unk00;      // 00
+    Struct_140249690_unk00* cullingProcess;      // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -97,12 +97,12 @@ extern "C" int sub_140249690(Struct_140249690_camera* camera /* src: GUESS (low)
                 child = nullptr;
             }
             if (child) {
-                uint8_t flag = *(uint8_t*)&child->unkF4 & 1;  // src: GUESS (medium)
-                child->unkF4 &= ~1u;
+                uint8_t flag = *(uint8_t*)&child->flags & 1;  // src: GUESS (medium)
+                child->flags &= ~1u;
 
                 JobData job;  // src: GUESS (medium)
 
-                RefNode* newRef = (RefNode*)camera->unk00->unk302C8;  // src: GUESS (low)
+                RefNode* newRef = (RefNode*)camera->cullingProcess->unk302C8;  // src: GUESS (low)
                 RefNode* oldRef = job.p20.p;  // src: GUESS (low)
                 if (oldRef != newRef) {
                     if (newRef) {
@@ -124,7 +124,7 @@ extern "C" int sub_140249690(Struct_140249690_camera* camera /* src: GUESS (low)
 
                 job.v80 = 0;
 
-                RefNode* newAux = (RefNode*)camera->unk00->unk302B8;  // src: GUESS (low)
+                RefNode* newAux = (RefNode*)camera->cullingProcess->unk302B8;  // src: GUESS (low)
                 RefNode* oldAux = job.p30.p;  // src: GUESS (low)
                 if (oldAux != newAux) {
                     if (newAux) {
@@ -137,9 +137,9 @@ extern "C" int sub_140249690(Struct_140249690_camera* camera /* src: GUESS (low)
                 BSCullingProcess_Process_2b740(&job, (int)(nullptr), (unsigned int)(nullptr));
 
                 if (flag) {
-                    child->unkF4 |= 1u;
+                    child->flags |= 1u;
                 } else {
-                    child->unkF4 &= ~1u;
+                    child->flags &= ~1u;
                 }
             }
         }

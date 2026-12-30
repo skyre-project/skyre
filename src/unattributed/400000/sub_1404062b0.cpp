@@ -15,9 +15,9 @@ namespace {
 // Struct_1404062b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404062b0_v11 {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float contactPosition;  // 1A0  src: GUESS (medium)
     unsigned char _pad_1A4[0x8C];
-    float unk230;  // 230
+    float contactVelocity;  // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404062b0_v11) == 0x234, "Struct_1404062b0_v11 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1404062b0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404062b0_unk10 {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float position;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404062b0_unk10) == 0x34, "Struct_1404062b0_unk10 layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_1404062b0_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404062b0_v9 {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404062b0_v9) == 0x60, "Struct_1404062b0_v9 layout");
 }
@@ -87,8 +87,8 @@ extern "C" void sub_1404062b0(TargetEntry* targetEntry /* src: GUESS (low) */, T
             _mm_storeu_ps((float*)arkPosition, _mm_loadu_ps((const float*)&targetEntry->hitPosition));
             return;
         }
-        _mm_storeu_ps((float*)arkVelocity, _mm_loadu_ps(&hitRec->unk230));
-        _mm_storeu_ps((float*)arkPosition, _mm_loadu_ps(&hitRec->unk1A0));
+        _mm_storeu_ps((float*)arkVelocity, _mm_loadu_ps(&hitRec->contactVelocity));
+        _mm_storeu_ps((float*)arkPosition, _mm_loadu_ps(&hitRec->contactPosition));
         char* actorObj = (((char*)targetObj)[0x1a] == 0x3e) ? (char*)targetObj : nullptr;
         if (!actorObj)
             return;
@@ -141,15 +141,15 @@ extern "C" void sub_1404062b0(TargetEntry* targetEntry /* src: GUESS (low) */, T
         if (((char)targetEntry->isHitProcessed & 1) == 0) {
             hitPosVec = _mm_loadu_ps((const float*)&targetEntry->hitPosition);
         } else {
-            hitPosVec = _mm_loadu_ps(&((Struct_1404062b0_unk10*)collidableRec->unk10)->unk30);
+            hitPosVec = _mm_loadu_ps(&((Struct_1404062b0_unk10*)collidableRec->unk10)->position);
         }
         _mm_storeu_ps((float*)arkPosition, hitPosVec);
 
         float scale = kFloat_0p0142875;
         float* a3_f = (float*)arkVelocity;
-        a3_f[0] = targetObj->unk54 * scale;
-        a3_f[1] = targetObj->unk58 * scale;
-        float z_val = targetObj->unk5C * scale;
+        a3_f[0] = targetObj->positionX * scale;
+        a3_f[1] = targetObj->positionY * scale;
+        float z_val = targetObj->positionZ * scale;
         ((int*)arkVelocity)[3] = 0;
 
         __m128 tmp = _mm_shuffle_ps(_mm_loadu_ps((float*)arkVelocity), _mm_loadu_ps((float*)arkVelocity), 0xd2);

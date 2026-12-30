@@ -20,7 +20,7 @@ namespace {
 // Struct_1409b01c0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b01c0_ctrl {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b01c0_ctrl) == 0xC, "Struct_1409b01c0_ctrl layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1409b01c0_newData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b01c0_newData {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b01c0_newData) == 0xC, "Struct_1409b01c0_newData layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1409b01c0_oldData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b01c0_oldData {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b01c0_oldData) == 0xC, "Struct_1409b01c0_oldData layout");
 }
@@ -48,7 +48,7 @@ namespace {
 struct Struct_1409b01c0_next {
     unsigned char _pad_0[0x8];
     void* ctrl;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b01c0_next) == 0x18, "Struct_1409b01c0_next layout");
 }
@@ -119,20 +119,20 @@ extern "C" void sub_1409b01c0(clib::BSTScatterTableBody* table /* src: GUESS (me
             Struct_1409b01c0_oldData* oldData = (Struct_1409b01c0_oldData*)entry[1];  // src: GUESS (medium)
             if ((char*)newData != (char*)oldData) {
                 if (newData)
-                    _InterlockedIncrement((volatile long*)&newData->unk08);
+                    _InterlockedIncrement((volatile long*)&newData->refCount);
                 entry[1] = (char*)newData;
-                if (oldData && _InterlockedExchangeAdd((volatile long*)&oldData->unk08, -1) == 1)
+                if (oldData && _InterlockedExchangeAdd((volatile long*)&oldData->refCount, -1) == 1)
                     ((PolymorphicObject*)oldData)->DeletingDtor(1);
             }
-            entry[2] = (char*)next->unk10;
+            entry[2] = (char*)next->next;
             if ((char**)next >= entry)
                 goto relink_done;
         }
         entry += 3;
     relink_done: {
         Struct_1409b01c0_ctrl* ctrl = (Struct_1409b01c0_ctrl*)next->ctrl;  // src: GUESS (medium)
-        next->unk10 = 0;
-        if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1)
+        next->next = 0;
+        if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->refCount, -1) == 1)
             ((PolymorphicObject*)ctrl)->DeletingDtor(1);
     }
         BSFixedString_Release(next);  // retail 0x1409b034f: rcx = rdi = the vacated entry

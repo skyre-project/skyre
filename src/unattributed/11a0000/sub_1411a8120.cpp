@@ -10,9 +10,9 @@
 namespace {
 // Struct_1411a8120_pass_width: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a8120_pass_width {
-    unsigned int unk00;  // 00
+    unsigned int width;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x7];
-    unsigned char unk0B[0x5];  // 0B  src: SHAPE (embedded object: address only)
+    unsigned char pixelDepth[0x5];  // 0B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a8120_pass_width) == 0x10, "Struct_1411a8120_pass_width layout");
 }
@@ -24,8 +24,8 @@ extern "C" void sub_1411a8120(Struct_141198920* png /* src: GUESS (high) */) {
     unsigned char pixel_tmp[8];  // src: GUESS (medium) (8-byte stack temp for memcpy)
     unsigned out_width;  // src: GUESS (high) (expanded row width = src_width * replicate)
     if (row_base != 0 && pass_width != 0) {
-        unsigned src_width = pass_width->unk00;  // src: GUESS (high)
-        unsigned char bit_depth = *(unsigned char*)&pass_width->unk0B;  // src: GUESS (high)
+        unsigned src_width = pass_width->width;  // src: GUESS (high)
+        unsigned char bit_depth = *(unsigned char*)&pass_width->pixelDepth;  // src: GUESS (high)
         unsigned replicate = kInt32_8[png->unk254];  // src: GUESS (medium)
         u64 replicate_left = replicate;  // src: GUESS (medium)
         out_width = src_width * replicate;
@@ -73,7 +73,7 @@ extern "C" void sub_1411a8120(Struct_141198920* png /* src: GUESS (high) */) {
                         src_bit = src_bit + step;
                     }
                     pixel_idx = pixel_idx + 1;
-                } while (pixel_idx < pass_width->unk00);
+                } while (pixel_idx < pass_width->width);
             }
             break;
         }
@@ -121,7 +121,7 @@ extern "C" void sub_1411a8120(Struct_141198920* png /* src: GUESS (high) */) {
                         sb = sb + step;
                     }
                     pixel_idx = pixel_idx + 1;
-                } while (pixel_idx < pass_width->unk00);
+                } while (pixel_idx < pass_width->width);
             }
             break;
         }
@@ -169,7 +169,7 @@ extern "C" void sub_1411a8120(Struct_141198920* png /* src: GUESS (high) */) {
                         sb = sb + step;
                     }
                     pixel_idx = pixel_idx + 1;
-                } while (pixel_idx < pass_width->unk00);
+                } while (pixel_idx < pass_width->width);
             }
             break;
         }
@@ -191,12 +191,12 @@ extern "C" void sub_1411a8120(Struct_141198920* png /* src: GUESS (high) */) {
                     }
                     src = (void*)((long long)src - bytes);
                     pixel_idx = pixel_idx + 1;
-                } while (pixel_idx < pass_width->unk00);
+                } while (pixel_idx < pass_width->width);
             }
         }
         }
-        bit_depth = *(unsigned char*)&pass_width->unk0B;
-        pass_width->unk00 = out_width;
+        bit_depth = *(unsigned char*)&pass_width->pixelDepth;
+        pass_width->width = out_width;
         if (bit_depth < 8)
             out_width = bit_depth * out_width + 7 >> 3;
         else

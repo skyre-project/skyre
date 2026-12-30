@@ -8,7 +8,7 @@ namespace {
 // Struct_1408054b0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408054b0_a1_3 {
     unsigned char _pad_0[0x50];
-    bool unk50;  // 50
+    bool isDeferring;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408054b0_a1_3) == 0x51, "Struct_1408054b0_a1_3 layout");
 }
@@ -17,10 +17,10 @@ namespace {
 // Struct_1408054b0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408054b0_a1_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingItems[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char activeItems[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char activeAllocator[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408054b0_a1_2) == 0x50, "Struct_1408054b0_a1_2 layout");
 }
@@ -98,10 +98,10 @@ extern "C" void sub_1408054b0(Struct_1408054b0_a1_2* owner /* src: GUESS (medium
     if (!item)
         return;
 
-    SpinLockGuard guard((volatile unsigned long*)owner->unk48);
+    SpinLockGuard guard((volatile unsigned long*)owner->lock);
 
-    if ((((Struct_1408054b0_a1_3*)owner)->unk50)) {
-        PtrArray* arr = (PtrArray*)owner->unk18;
+    if ((((Struct_1408054b0_a1_3*)owner)->isDeferring)) {
+        PtrArray* arr = (PtrArray*)owner->pendingItems;
         if (FindInArray(arr, item) == 0xFFFFFFFF) {
             BSTArray_PushValue8(arr, &item);
         }
@@ -112,7 +112,7 @@ extern "C" void sub_1408054b0(Struct_1408054b0_a1_2* owner /* src: GUESS (medium
         }
     }
 
-    PtrArray* active = (PtrArray*)owner->unk30;
+    PtrArray* active = (PtrArray*)owner->activeItems;
     unsigned int idx = 0xFFFFFFFF;
     unsigned int n = active->size;
     unsigned int i = 0;
@@ -130,7 +130,7 @@ extern "C" void sub_1408054b0(Struct_1408054b0_a1_2* owner /* src: GUESS (medium
             unsigned int count = 1;
             if (rem < 1)
                 count = rem;
-            BSTArrayBase_MoveItems(owner->unk40, active->data, idx, n - count, count, 8);
+            BSTArrayBase_MoveItems(owner->activeAllocator, active->data, idx, n - count, count, 8);
             --active->size;
         }
     }

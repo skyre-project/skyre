@@ -113,7 +113,7 @@ namespace {
 // Struct_1408d8620_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d8620_dst {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* potion;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d8620_dst) == 0x28, "Struct_1408d8620_dst layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_1408d8620_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d8620_other {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* potion;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d8620_other) == 0x18, "Struct_1408d8620_other layout");
 }
@@ -131,7 +131,7 @@ namespace {
 // Struct_1408d8620_recordPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d8620_recordPtr {
     void* recordBase;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int offset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408d8620_recordPtr) == 0x10, "Struct_1408d8620_recordPtr layout");
@@ -352,13 +352,13 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorContextUsePotion(
     typedef char** (*GetFn)(char*);
     other = (Struct_1408d8620_other*)*((GetFn)(((Struct_14055f2f0_this*)this)->memberFunction))(src);
     CombatBehaviorContextMagic_ctor((long long*)dst, (CombatInventoryItemMagicT*)other);
-    dst->unk20 = other->unk10;
+    dst->potion = other->potion;
 
     memcpy(saved, (char*)&((CombatBehaviorThread*)owner)->currentContextPtr.stack, 16);
     recordPtr = (Struct_1408d8620_recordPtr*)ByteBuffer_ReserveAdvance((void**)owner, (void**)scratch, 0x10);
     recordBase = (Struct_14055f2f0_handle*)recordPtr->recordBase;
     if (recordBase) {
-        dstRec = (char*)recordBase->inventoryItem + recordPtr->unk08;
+        dstRec = (char*)recordBase->inventoryItem + recordPtr->offset;
     }
     memcpy(dstRec, saved, 16);
     memcpy((char*)&((CombatBehaviorThread*)owner)->currentContextPtr.stack, tmp, 16);

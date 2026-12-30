@@ -7,10 +7,10 @@ namespace {
 // Struct_141387340_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387340_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38;                // 38
-    unsigned char unk39[0x57];          // 39  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char weakSession[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isBusy;                // 38  src: GUESS (low)
+    unsigned char isClaimed[0x57];          // 39  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387340_a1) == 0x98, "Struct_141387340_a1 layout");
 }
@@ -58,17 +58,17 @@ struct LockGuard {
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_141387340(Struct_141387340_a1* self /* src: GUESS (medium) */, bool claimFlag /* src: GUESS (medium) */) {
     SharedPtr sp;
-    WeakPtr_Lock_132d0(&self->unk28, &sp);
+    WeakPtr_Lock_132d0(&self->weakSession, &sp);
     bool result;
     if (!sp.ptr) {
         result = false;
     } else {
-        LockGuard guard((char*)&self->unk90);
-        if (claimFlag && self->unk38 != 0) {
+        LockGuard guard((char*)&self->lock);
+        if (claimFlag && self->isBusy != 0) {
             result = false;
         } else {
-            _InterlockedExchange8((volatile char*)&self->unk39, claimFlag);
-            result = *(volatile uint8_t*)&self->unk39 != 0;
+            _InterlockedExchange8((volatile char*)&self->isClaimed, claimFlag);
+            result = *(volatile uint8_t*)&self->isClaimed != 0;
         }
     }
     return (unsigned int)(bool)(result);

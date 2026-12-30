@@ -8,8 +8,8 @@ namespace {
 // Struct_140182bc0_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140182bc0_rhs {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
+    unsigned char linkedRefs[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraLinkedRef)
+    unsigned int linkedRefCount;                 // 28  src: GUESS (low) (field of ExtraLinkedRef)
 };
 static_assert(sizeof(Struct_140182bc0_rhs) == 0x2C, "Struct_140182bc0_rhs layout");
 }
@@ -67,22 +67,22 @@ ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(unsigned int flags /* src: GUESS (m
 // Returns true when the arrays differ. Element = two qwords compared pairwise.
 bool ExtraLinkedRef::IsNotEqual(BSExtraData* rhs /* src: GUESS (high) */) {
     SKD_FN(140182bc0);
-    if (this->linkedRefCount != ((Struct_140182bc0_rhs*)rhs)->unk28) {
+    if (this->linkedRefCount != ((Struct_140182bc0_rhs*)rhs)->linkedRefCount) {
         return true;
     }
     // 0x10 is the start of the BSTSmallArray header (this->linkedRefs) on both objects.
     QuickSortArray_8e190(&this->linkedRefs);
-    QuickSortArray_8e190(((Struct_140182bc0_rhs*)rhs)->unk10);
+    QuickSortArray_8e190(((Struct_140182bc0_rhs*)rhs)->linkedRefs);
     unsigned int n = this->linkedRefCount;  // src: GUESS (medium)
     bool same = false;  // src: GUESS (medium)
-    if (((Struct_140182bc0_rhs*)rhs)->unk28 == n) {
+    if (((Struct_140182bc0_rhs*)rhs)->linkedRefCount == n) {
         same = true;
         for (unsigned int i = 0; i < n; ++i) {  // src: GUESS (medium)
             if (!same) {
                 break;
             }
             Struct_140182bc0_ea* ea = (Struct_140182bc0_ea*)(e27b_elems((char*)&this->linkedRefs) + (unsigned long long)i * 0x10);  // src: GUESS (medium)
-            Struct_140182bc0_ea* eb = (Struct_140182bc0_ea*)(e27b_elems((char*)((Struct_140182bc0_rhs*)rhs)->unk10) + (unsigned long long)i * 0x10);  // src: GUESS (medium)
+            Struct_140182bc0_ea* eb = (Struct_140182bc0_ea*)(e27b_elems((char*)((Struct_140182bc0_rhs*)rhs)->linkedRefs) + (unsigned long long)i * 0x10);  // src: GUESS (medium)
             same = (ea->unk00 == eb->unk00) && (ea->unk08 == eb->unk08);
         }
     }

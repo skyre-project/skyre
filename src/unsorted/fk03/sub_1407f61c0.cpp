@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_1407f61c0_sub) == 0xC8, "Struct_1407f61c0_sub layout
 namespace {
 // Struct_1407f61c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f61c0_self {
-    char unk00;  // 00
+    char isDone;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x1];
     char unk02;  // 02
     unsigned char _pad_3[0x1];
-    float unk04;                        // 04
+    float remainingTime;                        // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x1C];
     void* unk28;  // 28
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_1407f61c0_self) == 0x30, "Struct_1407f61c0_self layo
 }
 
 extern "C" void sub_1407f61c0(Struct_1407f61c0_self* self) {
-    if (self->unk04 <= 0.0f) {
+    if (self->remainingTime <= 0.0f) {
         Struct_1407f61c0_sub* sub = (Struct_1407f61c0_sub*)self->unk28;
-        self->unk00 = 1;
+        self->isDone = 1;
         self->unk02 = 1;
         self->unk08 = sub->unkC0;
     }

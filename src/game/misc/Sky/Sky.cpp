@@ -68,7 +68,7 @@ namespace {
 // Struct_140411ec0_ret: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140411ec0_ret {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (medium)
 };
 }
 
@@ -134,7 +134,7 @@ namespace {
 // Struct_140411ec0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140411ec0_self_2 {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int lightingTransitionTimer;  // 3C  src: GUESS (low) (field of Sky)
 };
 static_assert(sizeof(Struct_140411ec0_self_2) == 0x40, "Struct_140411ec0_self_2 layout");
 }
@@ -191,7 +191,7 @@ namespace {
 // Struct_140411660_node10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140411660_node10 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140411660_node10) == 0xF8, "Struct_140411660_node10 layout");
 }
@@ -223,9 +223,9 @@ struct Opaque_140410900_newCopy;
 namespace {
 // Struct_140411ec0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140411ec0_v7 {
-    Struct_140411ec0_v7* unk00;         // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    Struct_140411ec0_v7* next;         // 00  src: GUESS (medium)
+    void* key;                        // 08  src: GUESS (medium)
+    unsigned int roomHandle;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140411ec0_v7) == 0x18, "Struct_140411ec0_v7 layout");
@@ -1134,11 +1134,11 @@ void Sky::SetMode(int newState /* src: GUESS (medium) */) {
         if (node80) {
             Struct_140411660_node10* node10 = (Struct_140411660_node10*)(*(char**)&node80->sunBaseNode);  // src: GUESS (low)
             if (node10) {
-                uint32_t bits = node10->unkF4;  // src: GUESS (low)
+                uint32_t bits = node10->flags;  // src: GUESS (low)
                 if (newState == 2)
-                    node10->unkF4 = bits | 1u;
+                    node10->flags = bits | 1u;
                 else
-                    node10->unkF4 = bits & ~1u;
+                    node10->flags = bits & ~1u;
             }
         }
     } else if ((uint32_t)(oldState - 2) <= 2 && (uint32_t)newState <= 1) {
@@ -1181,12 +1181,12 @@ void Sky::SetMode(int newState /* src: GUESS (medium) */) {
     Sun* node80 = this->sun;  // src: GUESS (low)
     if (node80) {
         Struct_140411660_node10* node18 = (Struct_140411660_node10*)(*(char**)&node80->sunGlareNode);  // src: GUESS (low)
-        uint32_t bits = node18->unkF4;  // src: GUESS (low)
+        uint32_t bits = node18->flags;  // src: GUESS (low)
         if (skipSubCleanup) {
-            node18->unkF4 = bits & ~1u;
+            node18->flags = bits & ~1u;
             goto after_cleanup;
         }
-        node18->unkF4 = bits | 1u;
+        node18->flags = bits | 1u;
     } else {
         if (skipSubCleanup)
             goto after_cleanup;
@@ -1243,14 +1243,14 @@ void Sky::Update(float delta /* src: GUESS (medium) */) {
         if (playerCell) {
             void** cellTable = (void**)sub_1402cb190(playerCell);
             unsigned int idx = ((unsigned int (*)(void*, char*))(*(NiTMapBase_vtbl**)cellTable)->KeyToHashIndex)(cellTable, lookupKey);
-            Struct_140411ec0_v7* tableEntry = (Struct_140411ec0_v7*)((void***)((Struct_140411ec0_ret*)cellTable)->unk10)[idx];
+            Struct_140411ec0_v7* tableEntry = (Struct_140411ec0_v7*)((void***)((Struct_140411ec0_ret*)cellTable)->buckets)[idx];
             if (tableEntry) {
-                while (!((bool (*)(void*, char*, void*))(*(NiTMapBase_vtbl**)cellTable)->IsKeysEqual)(cellTable, lookupKey, tableEntry->unk08)) {
-                    tableEntry = tableEntry->unk00;
+                while (!((bool (*)(void*, char*, void*))(*(NiTMapBase_vtbl**)cellTable)->IsKeysEqual)(cellTable, lookupKey, tableEntry->key)) {
+                    tableEntry = tableEntry->next;
                     if (!tableEntry)
                         goto after_lookup;
                 }
-                resolvedId = tableEntry->unk10;
+                resolvedId = tableEntry->roomHandle;
             }
         }
     }
@@ -1266,7 +1266,7 @@ after_lookup:
     } else if ((flags1DC & 0x100) != 0) {
         this->previousRoom = resolvedId;
         *idPtr = resolvedId;
-        ((Struct_140411ec0_self_2*)self)->unk3C = 0;
+        ((Struct_140411ec0_self_2*)self)->lightingTransitionTimer = 0;
         g_ImageSpaceEffectHDR_flag = 1;
         resetBlend = true;
         this->flags &= ~0x100u;

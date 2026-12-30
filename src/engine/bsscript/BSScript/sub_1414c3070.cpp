@@ -7,7 +7,7 @@ struct BSScript__ErrorLogger;
 namespace {
 // Struct_1414c3070_base_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c3070_base_el {
-    char* unk00;  // 00
+    char* stack;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1414c3070_base_el) == 0x10, "Struct_1414c3070_base_el layout");
@@ -17,9 +17,9 @@ namespace {
 // Struct_1414c3070_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c3070_base_2 {
     unsigned char _pad_0[0x810];
-    int unk810;  // 810
+    int count;  // 810  src: GUESS (medium)
     unsigned char _pad_814[0x4];
-    unsigned int unk818;  // 818
+    unsigned int head;  // 818  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c3070_base_2) == 0x81C, "Struct_1414c3070_base_2 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1414c3070_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c3070_entry {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int busyCount;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x24];
     int state;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
@@ -50,8 +50,8 @@ static_assert(sizeof(Struct_1414c3070_entry) == 0x88, "Struct_1414c3070_entry la
 namespace {
 // Struct_1414c3070_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c3070_args {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long stateTree;                    // 00  src: GUESS (low)
+    long long errorLogger;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c3070_args) == 0x10, "Struct_1414c3070_args layout");
 }
@@ -66,17 +66,17 @@ extern "C" unsigned int sub_1414c3070(BSTCommonStaticMessageQueue* self /* src: 
         ok = _InterlockedCompareExchange((volatile long*)&base->lock, 1, 0) == 0;  // spin lock acquire
     } while (!ok);
     _mm_mfence();
-    int remaining = (((Struct_1414c3070_base_2*)base)->unk810);  // src: GUESS (medium)
-    unsigned int head = (((Struct_1414c3070_base_2*)base)->unk818);  // src: GUESS (medium)
+    int remaining = (((Struct_1414c3070_base_2*)base)->count);  // src: GUESS (medium)
+    unsigned int head = (((Struct_1414c3070_base_2*)base)->head);  // src: GUESS (medium)
     if (remaining) {
         do {
             --remaining;
             unsigned long long k = (unsigned long long)head + 1;  // src: GUESS (low)
-            Struct_1414c3070_entry* entry = (Struct_1414c3070_entry*)((Struct_1414c3070_base_el*)base)[k].unk00;  // src: GUESS (medium)
-            if (!entry->unk58) {  // only entries with zero busy count are processed
+            Struct_1414c3070_entry* entry = (Struct_1414c3070_entry*)((Struct_1414c3070_base_el*)base)[k].stack;  // src: GUESS (medium)
+            if (!entry->busyCount) {  // only entries with zero busy count are processed
                 int state = entry->state;  // src: GUESS (low)
-                BSTBTree_Insert((void*)args->unk00, &state);
-                BSScript_Stack_DumpDebugInfo_a0170(((Struct_1414c3070_base_el*)base)[k].unk00, (char*)&base->lock + 0x10 * k, (BSScript__ErrorLogger*)args->unk08);
+                BSTBTree_Insert((void*)args->stateTree, &state);
+                BSScript_Stack_DumpDebugInfo_a0170(((Struct_1414c3070_base_el*)base)[k].stack, (char*)&base->lock + 0x10 * k, (BSScript__ErrorLogger*)args->errorLogger);
             }
             head = (head + 1) & 0x7f;  // ring of 128 entries
         } while (remaining);

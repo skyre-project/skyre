@@ -7,7 +7,7 @@ namespace {
 // Struct_140b1b4e0_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1b4e0_p0 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char behaviorGraph[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1b4e0_p0) == 0x60, "Struct_140b1b4e0_p0 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140b1b4e0_p0_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1b4e0_p0_2 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char behaviorGraph[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1b4e0_p0_2) == 0x60, "Struct_140b1b4e0_p0_2 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140b1b4e0_p58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1b4e0_p58 {
     unsigned char _pad_0[0xC8];
-    unsigned char unkC8[0x8];  // C8  src: SHAPE (embedded object: address only)
+    unsigned char variableIdMap[0x8];  // C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1b4e0_p58) == 0xD0, "Struct_140b1b4e0_p58 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140b1b4e0_p58_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1b4e0_p58_2 {
     unsigned char _pad_0[0xD8];
-    unsigned char unkD8[0x8];  // D8  src: SHAPE (embedded object: address only)
+    unsigned char variableValueSet[0x8];  // D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1b4e0_p58_2) == 0xE0, "Struct_140b1b4e0_p58_2 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140b1b4e0_pd8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1b4e0_pd8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char wordVariableValues[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1b4e0_pd8) == 0x18, "Struct_140b1b4e0_pd8 layout");
 }
@@ -110,14 +110,14 @@ extern "C" void sub_140b1b4e0(
     }
 
     Struct_140b1b4e0_p0* targetRoot = (Struct_140b1b4e0_p0*)(*targetRef);
-    Struct_140b1b4e0_p58* targetCtx = (Struct_140b1b4e0_p58*)*(char**)&targetRoot->unk58;
-    void* map = *(void**)&targetCtx->unkC8;
+    Struct_140b1b4e0_p58* targetCtx = (Struct_140b1b4e0_p58*)*(char**)&targetRoot->behaviorGraph;
+    void* map = *(void**)&targetCtx->variableIdMap;
     int32_t wordIdx = hkbSymbolIdMap_translateId(from, map, self->variableIndex);
     if (wordIdx != -1) {
         Struct_140b1b4e0_p0_2* p0_2 = (Struct_140b1b4e0_p0_2*)(*targetRef);
-        Struct_140b1b4e0_p58_2* p58_2 = (Struct_140b1b4e0_p58_2*)*(char**)&p0_2->unk58;
-        Struct_140b1b4e0_pd8* pd8 = (Struct_140b1b4e0_pd8*)*(char**)&p58_2->unkD8;
-        int32_t* values = *(int32_t**)&pd8->unk10;
+        Struct_140b1b4e0_p58_2* p58_2 = (Struct_140b1b4e0_p58_2*)*(char**)&p0_2->behaviorGraph;
+        Struct_140b1b4e0_pd8* pd8 = (Struct_140b1b4e0_pd8*)*(char**)&p58_2->variableValueSet;
+        int32_t* values = *(int32_t**)&pd8->wordVariableValues;
         values[wordIdx] = val;
     }
 }

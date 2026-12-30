@@ -26,7 +26,7 @@ extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);
 namespace {
 // Struct_140530140_DAT_143204098_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140530140_DAT_143204098_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char eventMember[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140530140_DAT_143204098_el) == 0x18, "Struct_140530140_DAT_143204098_el layout");
@@ -98,35 +98,35 @@ unsigned long long BGSKillActorEvent::CreateMembers() {
         entryIndex = BSTArrayBase_AddUninitialized(g_BGSKillActorEvent_CreateMembers_BSTArrayBase, &f, g_BGSKillActorEvent_CreateMembers_int, 0x18);  // src: GUESS (low)
         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (entryIndex != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].unk00, 0, str_Victim, str_R1);  // src: GUESS (low)
+            BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].eventMember, 0, str_Victim, str_R1);  // src: GUESS (low)
 
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray;
         entryIndex = BSTArrayBase_AddUninitialized(g_BGSKillActorEvent_CreateMembers_BSTArrayBase, &f, g_BGSKillActorEvent_CreateMembers_int, 0x18);  // src: GUESS (low)
         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (entryIndex != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].unk00, 0, str_Killer, str_R2);  // src: GUESS (low)
+            BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].eventMember, 0, str_Killer, str_R2);  // src: GUESS (low)
 
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray;
         entryIndex = BSTArrayBase_AddUninitialized(g_BGSKillActorEvent_CreateMembers_BSTArrayBase, &f, g_BGSKillActorEvent_CreateMembers_int, 0x18);  // src: GUESS (low)
         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (entryIndex != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].unk00, 2, str_Location, str_L1);  // src: GUESS (low)
+            BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].eventMember, 2, str_Location, str_L1);  // src: GUESS (low)
 
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray;
         entryIndex = BSTArrayBase_AddUninitialized(g_BGSKillActorEvent_CreateMembers_BSTArrayBase, &f, g_BGSKillActorEvent_CreateMembers_int, 0x18);  // src: GUESS (low)
         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (entryIndex != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].unk00, 3, str_CrimeStatus, str_V1);  // src: GUESS (low)
+            BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].eventMember, 3, str_CrimeStatus, str_V1);  // src: GUESS (low)
 
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray;
         entryIndex = BSTArrayBase_AddUninitialized(g_BGSKillActorEvent_CreateMembers_BSTArrayBase, &f, g_BGSKillActorEvent_CreateMembers_int, 0x18);  // src: GUESS (low)
         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (entryIndex != 0xFFFFFFFFu)
-            return (unsigned long long)BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].unk00, 3, str_RelationshipRankToKillerBeforeDeath, str_V2);  // src: GUESS (low)
+            return (unsigned long long)BGSStoryEventMember_ctor(((Struct_140530140_DAT_143204098_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray)[(unsigned long long)entryIndex].eventMember, 3, str_RelationshipRankToKillerBeforeDeath, str_V2);  // src: GUESS (low)
         return entryIndex;  // src: GUESS (low)
     } catch (...) {
         throw;

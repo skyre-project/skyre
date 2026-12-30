@@ -4,12 +4,12 @@
 namespace {
 // Struct_1405f2c50_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f2c50_base {
-    int unk00;  // 00
+    int typeId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long name;                    // 08  src: GUESS (medium)
+    int nameLength;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int initialValue;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
     long long unk28;                    // 28
     int unk30;                          // 30
@@ -22,11 +22,11 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 
 extern "C" void* sub_1405f2c50(Struct_1405f2c50_base* self, int id /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, int value /* src: GUESS (low) */) {
     Struct_1405f2c50_base* base = self;  // src: GUESS (low) raw object base; no header types yet
-    base->unk00 = id;
-    base->unk08 = 0;
-    base->unk10 = 0;
-    BSString_Set_0d710(&base->unk08, name, 0);  // src: GUESS (low)
-    base->unk18 = value;
+    base->typeId = id;
+    base->name = 0;
+    base->nameLength = 0;
+    BSString_Set_0d710(&base->name, name, 0);  // src: GUESS (low)
+    base->initialValue = value;
     base->unk28 = 0;
     base->unk30 = 0;
     return base;  // src: GUESS (low)

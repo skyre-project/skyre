@@ -5,9 +5,9 @@
 namespace {
 // Struct_1409cb510_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb510_old {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cb510_old) == 0x18, "Struct_1409cb510_old layout");
 }
@@ -19,9 +19,9 @@ struct Struct_1409cb510_node;
 namespace {
 // Struct_1409cb510_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb510_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* item;                        // 08  src: GUESS (medium)
     Struct_1409cb510_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cb510_node) == 0x18, "Struct_1409cb510_node layout");
@@ -39,21 +39,21 @@ extern "C" bool sub_1409cb510(clib::BSTScatterTable* self /* src: GUESS (medium)
         unsigned long long bucketIdx = (unsigned long long)(self->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         Struct_1409cb510_node* node = &((Struct_1409cb510_node*)buckets)[bucketIdx];  // src: GUESS (medium)
         if (node->next != nullptr) {
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return 0;
             }
-            volatile long* found = (volatile long*)node->unk08;  // src: GUESS (medium)
+            volatile long* found = (volatile long*)node->item;  // src: GUESS (medium)
             volatile Struct_1409cb510_old* old = (Struct_1409cb510_old*)*outRef;  // src: GUESS (medium)
-            if (found != &old->unk00) {
+            if (found != &old->refCount) {
                 if (found)
                     _InterlockedIncrement(found);
                 *outRef = found;
                 if (old) {
                     // Drop the old reference; destroy and free when the count hits zero.
-                    if (_InterlockedExchangeAdd(&old->unk00, -1) == 1) {
-                        ScatterTable_Clear_cae60((char*)&old->unk10);
+                    if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
+                        ScatterTable_Clear_cae60((char*)&old->table);
                         operator_delete_sized((void*)old, 0x38);
                     }
                 }

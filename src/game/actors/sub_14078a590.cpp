@@ -10,7 +10,7 @@
 namespace {
 // Struct_14078a590_unk20_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14078a590_unk20_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char entry[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_14078a590_entry_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14078a590_entry_b {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_14078a590_entry_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14078a590_entry_c {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -35,8 +35,8 @@ struct ProcessLists;
 namespace {
 // Struct_14078a590_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078a590_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long form;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078a590_entry) == 0x10, "Struct_14078a590_entry layout");
 }
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_14078a590_entry) == 0x10, "Struct_14078a590_entry la
 namespace {
 // Struct_14078a590_opts: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078a590_opts {
-    void* unk00;  // 00
+    void* flags;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078a590_opts) == 0x8, "Struct_14078a590_opts layout");
 }
@@ -64,9 +64,9 @@ static_assert(sizeof(Struct_14078a590_container) == 0x28, "Struct_14078a590_cont
 namespace {
 // Struct_14078a590_flags: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14078a590_flags {
-    char unk00;                         // 00
-    char unk01;                         // 01
-    char unk02;                         // 02
+    char isDemoting;                         // 00  src: GUESS (low)
+    char updateLastSeen;                         // 01  src: GUESS (medium)
+    char hasFailed;                         // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_14078a590_flags) == 0x8, "Struct_14078a590_flags layout");
@@ -91,7 +91,7 @@ extern "C" unsigned int sub_14078a590(Struct_14078a590_container* container /* s
         entry = (long long*)first;
         do {
             if ((unsigned long long)entry >= end) break;
-            if (((Struct_14078a590_entry_b*)entry)->unk08)
+            if (((Struct_14078a590_entry_b*)entry)->next)
                 found = true;
             else
                 entry += 2;
@@ -101,15 +101,15 @@ extern "C" unsigned int sub_14078a590(Struct_14078a590_container* container /* s
     if (entry != last) {
         do {
             if (result != 1) break;
-            Struct_14078a590_flags* flags = (Struct_14078a590_flags*)opts->unk00;  // src: GUESS (medium)
+            Struct_14078a590_flags* flags = (Struct_14078a590_flags*)opts->flags;  // src: GUESS (medium)
             result = 1;
             if (entry[0]) {
                 Actor* ref = nullptr;  // src: GUESS (medium)
-                if (((Struct_14078a590_entry_c*)entry[0])->unk1A == 0x3E) ref = (Actor*)entry[0];
+                if (((Struct_14078a590_entry_c*)entry[0])->formType == 0x3E) ref = (Actor*)entry[0];
                 if (ref) {
                     _InterlockedIncrement((volatile long*)&ref->_refCount);
-                    if (flags->unk01) ref->Actor::TryUpdateActorLastSeenTime();
-                    if (flags->unk00) {
+                    if (flags->updateLastSeen) ref->Actor::TryUpdateActorLastSeenTime();
+                    if (flags->isDemoting) {
                         if ((ref->formFlags & 0x820) != 0) {
                             if (ref->currentProcess) {
                                 ref->MovetoLow();
@@ -124,7 +124,7 @@ extern "C" unsigned int sub_14078a590(Struct_14078a590_container* container /* s
                             bool changed = false;  // src: GUESS (low)
                             if (!Actor_ChangeProcessLevel_88740(ref, &changed, true, false)) {
                                 result = 0;
-                                flags->unk02 = 1;
+                                flags->hasFailed = 1;
                             }
                         }
                     } else {
@@ -136,7 +136,7 @@ extern "C" unsigned int sub_14078a590(Struct_14078a590_container* container /* s
             }
             do
                 entry += 2;
-            while ((unsigned long long)entry < end && !((Struct_14078a590_entry_b*)entry)->unk08);
+            while ((unsigned long long)entry < end && !((Struct_14078a590_entry_b*)entry)->next);
         } while (entry != last);
         return result;
     }

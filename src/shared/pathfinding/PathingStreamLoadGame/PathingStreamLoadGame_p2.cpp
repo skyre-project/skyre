@@ -36,7 +36,7 @@ namespace {
 // Struct_14079adb0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14079adb0_result {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14079adb0_result) == 0x10, "Struct_14079adb0_result layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14079adb0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079adb0_held {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14079adb0_held) == 0x10, "Struct_14079adb0_held layout");
@@ -55,7 +55,7 @@ namespace {
 // Struct_14079adb0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079adb0_prev {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14079adb0_prev) == 0x10, "Struct_14079adb0_prev layout");
@@ -65,7 +65,7 @@ namespace {
 // Struct_14079adb0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079adb0_blk {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14079adb0_blk) == 0x2A10, "Struct_14079adb0_blk layout");
@@ -73,9 +73,9 @@ static_assert(sizeof(Struct_14079adb0_blk) == 0x2A10, "Struct_14079adb0_blk layo
 namespace {
 // Struct_14079adb0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14079adb0_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* creator;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14079adb0_entry) == 0x18, "Struct_14079adb0_entry layout");
@@ -114,7 +114,7 @@ char PathingStreamLoadGame::sub_14079adb0(void** cachedRef /* src: GUESS (medium
         result = 0;
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low) TLS slot table
         Struct_14079adb0_blk* blk = (Struct_14079adb0_blk*)tls[g_tls_index];  // src: GUESS (low) per-thread block
-        int tv = blk->unk2A08;  // src: GUESS (low) thread-local version
+        int tv = blk->initEpoch;  // src: GUESS (low) thread-local version
         // Rebuild the shared table once per version bump, under the guard lock.
         if (BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_guard > tv) {
             crt_Init_thread_header(&BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_guard);
@@ -134,12 +134,12 @@ char PathingStreamLoadGame::sub_14079adb0(void** cachedRef /* src: GUESS (medium
             entry = &((Struct_14079adb0_entry*)BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_3)[(size_t)idx];
             if (entry->next) {
                 // Walk the bucket chain until the key matches or the chain sentinel is hit.
-                while (entry->unk00 != key) {
+                while (entry->key != key) {
                     entry = (Struct_14079adb0_entry*)entry->next;
                     if ((void*)entry == BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_2)
                         goto LABEL_10;
                 }
-                obj = (IBSTCreator*)entry->unk08;
+                obj = (IBSTCreator*)entry->creator;
                 if (obj)
                     result = obj->CreateImpl();
             }
@@ -149,10 +149,10 @@ char PathingStreamLoadGame::sub_14079adb0(void** cachedRef /* src: GUESS (medium
         if (result != prev) {
             // Take a reference on the new result before dropping the old one.
             if (result)
-                _InterlockedIncrement((volatile long*)((Struct_14079adb0_result*)result)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_14079adb0_result*)result)->refCount);
             *cachedRef = result;
             if (prev) {
-                if (_InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
                     ((PolymorphicObject*)prev)->DeletingDtor(1);
             }
         }
@@ -163,7 +163,7 @@ char PathingStreamLoadGame::sub_14079adb0(void** cachedRef /* src: GUESS (medium
         // No key: release the currently cached reference, if any.
         if (held) {
             *cachedRef = 0;
-            if (_InterlockedDecrement((volatile long*)&held->unk08) == 0)
+            if (_InterlockedDecrement((volatile long*)&held->refCount) == 0)
                 ((PolymorphicObject*)held)->DeletingDtor(1);
         }
         return 1;

@@ -12,7 +12,7 @@ namespace {
 struct Struct_14127b630_asyncReq {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127b630_asyncReq) == 0x50, "Struct_14127b630_asyncReq layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14127b630_bnet: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127b630_bnet {
     unsigned char _pad_0[0xA];
-    unsigned char unk0A;  // 0A
+    unsigned char isEnabled;  // 0A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127b630_bnet) == 0xB, "Struct_14127b630_bnet layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_14127b630_fnDst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127b630_fnDst {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127b630_fnDst) == 0x40, "Struct_14127b630_fnDst layout");
 }
@@ -106,7 +106,7 @@ struct CallbackFrame {
 extern "C" uint64_t sub_14127b630(uint64_t contextKey /* src: GUESS (medium) */, Struct_14127b630_a2* callback /* src: GUESS (medium) */) {
     uint64_t reqId = 0xFFFFFFFFFFFFFFFFULL;
     Struct_14127b630_bnet* bnet = (Struct_14127b630_bnet*)g_pBSPlatform_BSBethesdaPlatform;
-    if (bnet && bnet->unk0A != 0) {
+    if (bnet && bnet->isEnabled != 0) {
         ReqResult req;
         ParamsBuf params;
         CallbackFrame cb;
@@ -152,20 +152,20 @@ extern "C" uint64_t sub_14127b630(uint64_t contextKey /* src: GUESS (medium) */,
             if (asyncReq) {
                 BSAsyncRequestBase_ctor((void**)asyncReq, (void**)&req);
                 asyncReq->unk00 = vtbl_141ad16e8;
-                Struct_14127b630_fnDst* fnDst = (Struct_14127b630_fnDst*)&asyncReq->unk48;
-                fnDst->unk38 = nullptr;
+                Struct_14127b630_fnDst* fnDst = (Struct_14127b630_fnDst*)&asyncReq->callback;
+                fnDst->impl = nullptr;
                 char* fnSrc = callback->fnSrc;
                 if (fnSrc) {
                     if (fnSrc == (char*)callback) {
                         void* cloned = (*(void* (**)(char*, char*))(*(uint64_t*)fnSrc + 0x8))(fnSrc, (char*)fnDst);
-                        fnDst->unk38 = cloned;
+                        fnDst->impl = cloned;
                         char* cur = callback->fnSrc;
                         if (cur) {
                             (*(void (**)(char*, bool))(*(uint64_t*)cur + 0x20))(cur, cur != (char*)callback);
                             callback->fnSrc = nullptr;
                         }
                     } else {
-                        fnDst->unk38 = fnSrc;
+                        fnDst->impl = fnSrc;
                         callback->fnSrc = nullptr;
                     }
                 }

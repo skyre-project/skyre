@@ -41,7 +41,7 @@ namespace {
 // Struct_141529790_material_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141529790_material_2 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char texCoord[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141529790_material_2) == 0x40, "Struct_141529790_material_2 layout");
 }
@@ -50,11 +50,11 @@ namespace {
 // Struct_141529790_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141529790_material {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x20];          // 48  src: SHAPE (embedded object: address only)
-    float unk68;                        // 68
+    unsigned char baseColor[0x20];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float colorScale;                        // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
-    void* unk70;                        // 70
-    void* unk78;                        // 78
+    void* texturePath;                        // 70  src: GUESS (medium)
+    void* extraTexturePath;                        // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141529790_material) == 0x80, "Struct_141529790_material layout");
 }
@@ -455,7 +455,7 @@ void BSEffectShaderProperty::SaveBinary(NiStream* stream /* src: GUESS (high) */
     SKD_FN(141529790);
     NiStream* streamBase = stream;  // src: GUESS (low)
     this->BSShaderProperty::SaveBinary(stream);
-    stream->SaveCString((const char*)((Struct_141529790_material*)this->material)->unk70);
+    stream->SaveCString((const char*)((Struct_141529790_material*)this->material)->texturePath);
     Struct_141529790_matBytes* matBytes = (Struct_141529790_matBytes*)this->material;  // src: GUESS (medium)
     NiBinaryStream* outStream = streamBase->oStr;  // src: GUESS (medium)
     int dataSize = 4;  // src: GUESS (medium)
@@ -466,8 +466,8 @@ void BSEffectShaderProperty::SaveBinary(NiStream* stream /* src: GUESS (high) */
     NiBinaryStream* outStream2 = streamBase->oStr;  // src: GUESS (medium)
     // odd-looking null-check expression on material+0x38 is kept verbatim (codegen-sensitive)
     *(int*)&outStream2->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))outStream2->_writeFn))(
-        outStream2, *(char**)this->material + 0x38 - 0 == 0 ? 0 : (char*)((Struct_141529790_material_2*)this->material)->unk38, 0x10, &dataSize, 1);
-    NiColorA_SaveBinary_f32b0(((Struct_141529790_material*)this->material)->unk48, stream);
+        outStream2, *(char**)this->material + 0x38 - 0 == 0 ? 0 : (char*)((Struct_141529790_material_2*)this->material)->texCoord, 0x10, &dataSize, 1);
+    NiColorA_SaveBinary_f32b0(((Struct_141529790_material*)this->material)->baseColor, stream);
     matBytes = (Struct_141529790_matBytes*)this->material;
     NiBinaryStream* outStream3 = streamBase->oStr;  // src: GUESS (medium)
     dataSize = 4;
@@ -476,9 +476,9 @@ void BSEffectShaderProperty::SaveBinary(NiStream* stream /* src: GUESS (high) */
     dataSize = 4;
     *(int*)&outStream3->_absoluteCurrentPos += written1;
     NiBinaryStream* outStream4 = streamBase->oStr;  // src: GUESS (medium)
-    floatValue = ((Struct_141529790_material*)this->material)->unk68;
+    floatValue = ((Struct_141529790_material*)this->material)->colorScale;
     *(int*)&outStream4->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))outStream4->_writeFn))(outStream4, &floatValue, 4, &dataSize, 1);
-    return (void)(stream->SaveCString((const char*)((Struct_141529790_material*)this->material)->unk78));
+    return (void)(stream->SaveCString((const char*)((Struct_141529790_material*)this->material)->extraTexturePath));
 }
 
 // sub_141529a00  name: BSEffectShaderProperty::BSEffectShaderProperty  // src: FO4_PDB (order: between 1415299a0 and 141529b40; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 93, here 121)

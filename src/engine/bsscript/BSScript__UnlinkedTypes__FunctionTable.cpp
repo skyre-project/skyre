@@ -9,11 +9,11 @@ namespace {
 // Struct_1414e2b80_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e2b80_table {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    long long unk20;                    // 20
+    unsigned char capacity[0x8];           // 04  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 0C  src: GUESS (medium)
+    void* sentinel;                        // 10  src: GUESS (medium)
+    void* heap;                        // 18  src: GUESS (medium)
+    long long entries;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e2b80_table) == 0x28, "Struct_1414e2b80_table layout");
 }
@@ -28,10 +28,10 @@ char* BSScript__UnlinkedTypes__FunctionTable::FunctionTable() {
     BSScript__UnlinkedTypes__FunctionTable* self = this;
     Struct_1414e2b80_table* table = (Struct_1414e2b80_table*)&self->unk08;  // src: GUESS (medium) embedded function table at +8 of holder
     void* volatile keep = table;  // src: GUESS (high) retail keeps the in-construction table address in its unwind slot
-    (*(long long*)&table->unk04) = 0;
-    table->unk0C = 0;
-    table->unk10 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_22;
-    table->unk18 = MMHeap();
-    table->unk20 = 0;
+    (*(long long*)&table->capacity) = 0;
+    table->lastFreeIndex = 0;
+    table->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_22;
+    table->heap = MMHeap();
+    table->entries = 0;
     return (char*)self;
 }

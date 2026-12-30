@@ -302,9 +302,9 @@ struct Opaque_140996b90_unusedCtx;
 namespace {
 // Struct_140996b90_outPos: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140996b90_outPos {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int x;                          // 00  src: GUESS (medium)
+    int y;                          // 04  src: GUESS (medium)
+    int z;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140996b90_outPos) == 0xC, "Struct_140996b90_outPos layout");
 }
@@ -664,12 +664,12 @@ float* MapCamera::GetMapPosition(void* outPos__p, unsigned* handle /* src: GUESS
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &refr);
     RelGuard guard{(char*)refr};  // releases the handle reference on exit (src: GUESS (low))
     ((float*)outPos)[0] = NiPoint3_INFINITY_POINT3;
-    *(float*)&outPos->unk04 = g_ConstructElem34Range_float;
-    *(float*)&outPos->unk08 = g_ConstructElem34Range_float_2;
+    *(float*)&outPos->y = g_ConstructElem34Range_float;
+    *(float*)&outPos->z = g_ConstructElem34Range_float_2;
     if (refr) {
-        outPos->unk00 = *(int*)&refr->data.location.x;
-        outPos->unk04 = *(int*)&refr->data.location.y;
-        outPos->unk08 = *(int*)&refr->data.location.z;
+        outPos->x = *(int*)&refr->data.location.x;
+        outPos->y = *(int*)&refr->data.location.y;
+        outPos->z = *(int*)&refr->data.location.z;
         if (refr->GetWorldSpace()) {
             TESWorldSpace* subWorld = refr->GetWorldSpace();  // src: GUESS (low) (return type from prototype)
             subWorld->AdjustMapMarkerCoord((float*)outPos, 0);  // src: GUESS (low)

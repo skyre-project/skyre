@@ -147,7 +147,7 @@ namespace {
 // Struct_140254de0_listHead: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140254de0_listHead {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char objects[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140254de0_listHead) == 0x10, "Struct_140254de0_listHead layout");
 }
@@ -156,8 +156,8 @@ struct Opaque_1402503d0_srcSub;
 namespace {
 // Struct_140254de0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140254de0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* grassObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140254de0_node) == 0x10, "Struct_140254de0_node layout");
 }
@@ -417,16 +417,16 @@ void TESRegionGrassObjectList::MergeLists(float percentA /* src: GUESS (low) */,
         percentB = percentB * 0.01f;
     if (listHead) {
         if (percentA >= 0.0f && percentA <= 1.0f && percentB >= 0.0f && percentB <= 1.0f) {
-            Struct_140254de0_node* node = (Struct_140254de0_node*)((Struct_140254de0_listHead*)listHead)->unk08;  // src: GUESS (medium)
+            Struct_140254de0_node* node = (Struct_140254de0_node*)((Struct_140254de0_listHead*)listHead)->objects;  // src: GUESS (medium)
             if (listHead != (void*)0xFFFFFFFFFFFFFFF8ULL) {  // -8 is a sentinel head value
                 do {
-                    if (!node->unk00)
+                    if (!node->grassObject)
                         break;
-                    if ((*(void* (**)(void*))(*(char**)node->unk00 + 0x10))(node->unk00)) {
-                        long long value = (*(long long (**)(void*, int))(*(char**)node->unk00 + 0x28))(node->unk00, 0);  // src: GUESS (low)
+                    if ((*(void* (**)(void*))(*(char**)node->grassObject + 0x10))(node->grassObject)) {
+                        long long value = (*(long long (**)(void*, int))(*(char**)node->grassObject + 0x28))(node->grassObject, 0);  // src: GUESS (low)
                         ((bool (*)(void* ctx, void* value /* src: GUESS (low) */))BSSimpleList_PushBackUnique)(ctx, (void*)value);
                     }
-                    node = (Struct_140254de0_node*)node->unk08;
+                    node = (Struct_140254de0_node*)node->next;
                 } while (node);
             }
         }

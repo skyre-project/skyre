@@ -8,8 +8,8 @@ namespace {
 // Struct_141398430_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141398430_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char sender[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char sharedControl[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141398430_a1) == 0x30, "Struct_141398430_a1 layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_141398430_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141398430_ctrl {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char weakCount[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141398430_ctrl) == 0x10, "Struct_141398430_ctrl layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_141398430_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141398430_target {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
+    unsigned char connection[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141398430_target) == 0x88, "Struct_141398430_target layout");
 }
@@ -88,12 +88,12 @@ struct TempArray {
 
 extern "C" void sub_141398430(Struct_141398430_a1* self /* src: GUESS (medium) */) {
     crt_Lock_shared_ptr_spin_lock();
-    Struct_141398430_ctrl* ctrl = (Struct_141398430_ctrl*)*(char**)&self->unk28;
+    Struct_141398430_ctrl* ctrl = (Struct_141398430_ctrl*)*(char**)&self->sharedControl;
     if (ctrl) {
-        _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&ctrl->unk08));
-        ctrl = (Struct_141398430_ctrl*)*(char**)&self->unk28;
+        _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&ctrl->refCount));
+        ctrl = (Struct_141398430_ctrl*)*(char**)&self->sharedControl;
     }
-    char* ptr = *(char**)&self->unk20;
+    char* ptr = *(char**)&self->sender;
     SharedPtrGuard sp{ptr, (char*)ctrl};
     crt_Unlock_shared_ptr_spin_lock();
 
@@ -110,10 +110,10 @@ extern "C" void sub_141398430(Struct_141398430_a1* self /* src: GUESS (medium) *
         view.m128i_u64[0] = reinterpret_cast<uint64_t>(data_ptr);
         view.m128i_u64[1] = arr.count;
 
-        Struct_141398430_target* target = (Struct_141398430_target*)*(char**)&self->unk20;
+        Struct_141398430_target* target = (Struct_141398430_target*)*(char**)&self->sender;
         {
-            SRWSharedGuard lockGuard((char*)&target->unk80);
-            void* cb = *(void**)&target->unk78;
+            SRWSharedGuard lockGuard((char*)&target->lock);
+            void* cb = *(void**)&target->connection;
             if (cb) {
                 __m128i view_copy = view;
                 bnet_Connection_StartSend(cb, &view_copy);

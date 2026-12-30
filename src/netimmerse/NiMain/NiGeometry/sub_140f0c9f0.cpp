@@ -17,7 +17,7 @@ namespace {
 // Struct_140f0c9f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f0c9f0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int entryCount;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f0c9f0_self) == 0x8, "Struct_140f0c9f0_self layout");
 }
@@ -37,7 +37,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_140f0c9f0(NiObjectNET* self) {
     Struct_140f0c9f0_entries* entries = (Struct_140f0c9f0_entries*)self->extra;  // src: GUESS (medium) first entry of the 0x18-byte array
     if (entries) {
-        int count = ((Struct_140f0c9f0_self*)self)->unk04;  // src: GUESS (medium) entry count, read from the header gap at +4
+        int count = ((Struct_140f0c9f0_self*)self)->entryCount;  // src: GUESS (medium) entry count, read from the header gap at +4
         if (count) {
             do {
                 --count;
@@ -53,11 +53,11 @@ extern "C" void sub_140f0c9f0(NiObjectNET* self) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-        *(unsigned long long*)&((Struct_140f0c9f0_self*)self)->unk04 = 0;
+        *(unsigned long long*)&((Struct_140f0c9f0_self*)self)->entryCount = 0;
         self->extra = 0;
         *(uint32_t*)&self->unk0C = 0;
     } else {
-        *(unsigned long long*)&((Struct_140f0c9f0_self*)self)->unk04 = 0;
+        *(unsigned long long*)&((Struct_140f0c9f0_self*)self)->entryCount = 0;
         *(uint32_t*)&self->unk0C = 0;
     }
 }

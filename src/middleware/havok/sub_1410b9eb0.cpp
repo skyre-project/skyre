@@ -9,9 +9,9 @@ namespace {
 // Struct_1410b9eb0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b9eb0_v4 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x38];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x4];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char firstFrame[0x30];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondFrame[0x38];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char maxFriction[0x4];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk9C[0x14];          // 9C  src: SHAPE (embedded object: address only)
     unsigned char unkB0[0x10];          // B0  src: SHAPE (embedded object: address only)
     unsigned char unkC0[0x4];           // C0  src: SHAPE (embedded object: address only)
@@ -31,12 +31,12 @@ extern "C" __int64 sub_1410b9eb0(hkRagdollLimitsConstraintCinfo* self /* src: GU
 
     obj = stream->iStr;
     componentSize = 0x30;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->unk30, 0x30, &componentSize, 1);
+    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->firstFrame, 0x30, &componentSize, 1);
     componentSize = 0x30;
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = stream->iStr;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->unk60, 0x30, &componentSize, 1);
+    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->secondFrame, 0x30, &componentSize, 1);
     componentSize = 4;
     *(int*)&obj->_absoluteCurrentPos += r;
 
@@ -56,7 +56,7 @@ extern "C" __int64 sub_1410b9eb0(hkRagdollLimitsConstraintCinfo* self /* src: GU
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = stream->iStr;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->unk98, 4, &componentSize, 1);
+    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->maxFriction, 4, &componentSize, 1);
     componentSize = 4;
     *(int*)&obj->_absoluteCurrentPos += r;
 

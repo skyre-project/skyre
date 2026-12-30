@@ -9,7 +9,7 @@ namespace {
 // Struct_14127d5f0_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14127d5f0_v9 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* title;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127d5f0_v9) == 0x10, "Struct_14127d5f0_v9 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14127d5f0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127d5f0_v10 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* message;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127d5f0_v10) == 0x20, "Struct_14127d5f0_v10 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14127d5f0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127d5f0_v5 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127d5f0_v5) == 0x88, "Struct_14127d5f0_v5 layout");
 }
@@ -72,7 +72,7 @@ extern "C" void* sub_14127d5f0(void* unusedArg /* src: GUESS (low) */, void** re
     typedef void* v18_ff_t[2];
     v18_ff_t& messagePair = *reinterpret_cast<v18_ff_t*>(v16_ff + 0x18);
     unsigned long long parsedId[10];
-    if (typedRequest && typedRequest->unk80) {
+    if (typedRequest && typedRequest->callback) {
         int status = BSPlatform_GetBNetResultFromError(requestArgs[3]);
         BSPlatform_ContentId_ctor_5ac80(idCopy);
         Rel16 g16{idCopy};
@@ -87,18 +87,18 @@ extern "C" void* sub_14127d5f0(void* unusedArg /* src: GUESS (low) */, void** re
             idCopy[1] = ((unsigned int*)contentId)[1];
             char* unk18 = str_Empty_19;
             char* chars = str_Empty_19;
-            if (contentId->unk08)
-                chars = *(char**)&contentId->unk08;
+            if (contentId->title)
+                chars = *(char**)&contentId->title;
             BSString_Set_0d710((BSStr*)titleText, chars, 0);
-            if (savedContentId->unk18)
-                unk18 = (char*)savedContentId->unk18;
+            if (savedContentId->message)
+                unk18 = (char*)savedContentId->message;
             BSString_Set_0d710((BSStr*)messagePair, unk18, 0);
             BSPlatform_ContentId_dtor((char*)parsedId);
         }
         char* contentCopy = (char*)BSPlatform_ContentId_ContentId_Copy((Rec*)parsedId, (Rec*)idCopy);
         messageText = (long long)requestArgs[0];
         copy = status;
-        void* unk80 = typedRequest->unk80;
+        void* unk80 = typedRequest->callback;
         if (!unk80) {
             std_Xbad_function_call();
         }

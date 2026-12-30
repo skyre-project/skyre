@@ -10,9 +10,9 @@ struct BSStorage;
 namespace {
 // Struct_1414ad650_innerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ad650_innerRef {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ad650_innerRef) == 0x10, "Struct_1414ad650_innerRef layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1414ad650_table_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ad650_table_owner {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     unsigned long long tableBase;  // 20  src: GUESS (low)
 };
@@ -114,7 +114,7 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
     uint64_t entryEnd = 0;  // src: GUESS (medium)
     uint64_t tableBase = table_owner->tableBase;  // src: GUESS (medium)
     if (tableBase) {
-        entryEnd = tableBase + 0x18ULL * table_owner->unk04;
+        entryEnd = tableBase + 0x18ULL * table_owner->capacity;
         bool found = false;
         entry = (uint64_t*)tableBase;
         do {
@@ -127,7 +127,7 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
         } while (!found);
     }
 
-    uint64_t* tableEnd = tableBase ? (uint64_t*)(tableBase + 0x18ULL * table_owner->unk04) : nullptr;  // src: GUESS (medium)
+    uint64_t* tableEnd = tableBase ? (uint64_t*)(tableBase + 0x18ULL * table_owner->capacity) : nullptr;  // src: GUESS (medium)
     unsigned int result = 1;  // src: GUESS (medium)
 
     while (entry != tableEnd) {
@@ -152,13 +152,13 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
 
         bool valueOk = false;  // src: GUESS (low)
         if (innerRef) {
-            refHeld = &innerRef->unk00;
-            _InterlockedIncrement(&innerRef->unk00);
-            rg.p = &innerRef->unk00;
+            refHeld = &innerRef->refCount;
+            _InterlockedIncrement(&innerRef->refCount);
+            rg.p = &innerRef->refCount;
             if (writer->unk10) {
                 char* s = *(char**)writer;
                 char* h = (char*)writer->unk08;
-                if (WriteStr(h, s, (void* const*)&innerRef->unk08))
+                if (WriteStr(h, s, (void* const*)&innerRef->name))
                     valueOk = true;
             }
         } else {

@@ -36,7 +36,7 @@ namespace {
 // Struct_1409bd3b0_srcRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409bd3b0_srcRef {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int dataSize;  // 10  src: GUESS (low)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_1409bd3b0_src_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409bd3b0_src_el {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char entries[0x8];  // 18  src: GUESS (low)
 };
 }
 
@@ -52,7 +52,7 @@ namespace {
 // Struct_1409bd3b0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bd3b0_elem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char propValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bd3b0_elem) == 0x10, "Struct_1409bd3b0_elem layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1409bd3b0_val: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1409bd3b0_val {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_1409bd3b0_val) == 0x20, "Struct_1409bd3b0_val layout");
@@ -92,7 +92,7 @@ namespace {
 // Struct_1409bd3b0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bd3b0_src {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int dataSize;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bd3b0_src) == 0x14, "Struct_1409bd3b0_src layout");
 }
@@ -122,8 +122,8 @@ static_assert(sizeof(Struct_1409bc830_node) == 0x10, "Struct_1409bc830_node layo
 namespace {
 // Struct_1409bc980_guardRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bc980_guardRec {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bc980_guardRec) == 0x8, "Struct_1409bc980_guardRec layout");
 }
@@ -140,8 +140,8 @@ static_assert(sizeof(Struct_1409bcba0_node) == 0x18, "Struct_1409bcba0_node layo
 namespace {
 // Struct_1409bce70_guardHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bce70_guardHolder {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bce70_guardHolder) == 0x8, "Struct_1409bce70_guardHolder layout");
 }
@@ -730,8 +730,8 @@ __forceinline void NoteThing(SkyrimScript__ObjectBindPolicy* self, BSScript__IOb
 namespace {
 // Struct_1409bc300_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bc300_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bc300_entry) == 0x8, "Struct_1409bc300_entry layout");
 }
@@ -888,13 +888,13 @@ void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (me
     }
 LABEL_17:
     guardRec = (Struct_1409bc980_guardRec*)guard[0];
-    if (guardRec && (_mm_lfence(), guardRec->unk00 == (int)GetCurrentThreadId())) {
-        if (guardRec->unk04 == 1) {
-            guardRec->unk00 = 0;
+    if (guardRec && (_mm_lfence(), guardRec->owningThread == (int)GetCurrentThreadId())) {
+        if (guardRec->lockCount == 1) {
+            guardRec->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&guardRec->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&guardRec->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&guardRec->unk04);
+            _InterlockedDecrement((volatile long*)&guardRec->lockCount);
         }
     }
 }
@@ -991,13 +991,13 @@ unsigned int SkyrimScript__ObjectBindPolicy::Reset() {
     }
     // lock owner record: thread id at +0, recursion count at +4
     Struct_1409bce70_guardHolder* owner = guardHolder;  // src: GUESS (medium)
-    if (owner && (_mm_lfence(), result = GetCurrentThreadId(), owner->unk00 == result)) {
-        if ((long)owner->unk04 == 1) {
-            owner->unk00 = 0;
+    if (owner && (_mm_lfence(), result = GetCurrentThreadId(), owner->owningThread == result)) {
+        if ((long)owner->lockCount == 1) {
+            owner->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&owner->unk04);
+            _InterlockedDecrement((volatile long*)&owner->lockCount);
         }
         result = restoreTag;
         *tlsTag = restoreTag;
@@ -1147,19 +1147,19 @@ void SkyrimScript__ObjectBindPolicy::RebuildAttachedTable(uint64_t keyArg /* src
     BSScript__IVirtualMachine* mgr = this->vm;  // src: GUESS (medium)
     bool ok = mgr->GetScriptObjectType1((void*)(*srcRef + 8), &sp.p);
     if (ok && sp.p) {
-        TempTable tmp(((Struct_1409bd3b0_srcRef*)(*srcRef))->unk10 >> 3);  // src: GUESS (medium)
+        TempTable tmp(((Struct_1409bd3b0_srcRef*)(*srcRef))->dataSize >> 3);  // src: GUESS (medium)
         {
             Visitor vis(keyArg, sp.p, (uint64_t)this->vm, (uint64_t)this->bindInterface, &tmp.t);  // src: GUESS (medium)
             Struct_1409bd3b0_src* src = (Struct_1409bd3b0_src*)*srcRef;  // src: GUESS (medium)
             int status = 1;  // src: GUESS (medium)
-            unsigned int total = src->unk10 >> 3;  // src: GUESS (medium)
+            unsigned int total = src->dataSize >> 3;  // src: GUESS (medium)
             unsigned int i = 0;  // src: GUESS (high)
             if (total) {
                 do {
                     if (status != 1)
                         break;
-                    Struct_1409bd3b0_elem* elem = (Struct_1409bd3b0_elem*)&((Struct_1409bd3b0_src_el*)src)[(uint64_t)i].unk18[0];  // src: GUESS (medium)
-                    status = SkyrimScript_ConvertPropertyFunctor_call(&vis, elem, &elem->unk08);
+                    Struct_1409bd3b0_elem* elem = (Struct_1409bd3b0_elem*)&((Struct_1409bd3b0_src_el*)src)[(uint64_t)i].entries[0];  // src: GUESS (medium)
+                    status = SkyrimScript_ConvertPropertyFunctor_call(&vis, elem, &elem->propValue);
                     ++i;
                 } while (i < total);
             }
@@ -1195,10 +1195,10 @@ void SkyrimScript__ObjectBindPolicy::RebuildAttachedTable(uint64_t keyArg /* src
                 Struct_1409bd3b0_val* val = (Struct_1409bd3b0_val*)(entries + 8);  // src: GUESS (medium)
                 do {
                     --cnt;
-                    if (val->unk10) {
+                    if (val->next) {
                         EntryKeyGuard kg{entries};
                         EmptyFunction_c1390(entries, val);
-                        val->unk10 = 0;
+                        val->next = 0;
                         BSScript_Variable_Cleanup((Variant*)val);
                     }
                     entries += 0x20;
@@ -1684,13 +1684,13 @@ unsigned long SkyrimScript__ObjectBindPolicy::StartSaveLoad() {
     if (entry) {
         _mm_lfence();
         status = GetCurrentThreadId();
-        if (entry->unk00 == status) {
-            if (entry->unk04 == 1) {
-                entry->unk00 = 0;
+        if (entry->owningThread == status) {
+            if (entry->lockCount == 1) {
+                entry->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&entry->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&entry->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&entry->unk04);
+                _InterlockedDecrement((volatile long*)&entry->lockCount);
             }
         }
     }

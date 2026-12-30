@@ -21,13 +21,13 @@ struct Struct_1415cc020_self {
     Struct_1415cc020_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x8];           // 0C
-    int unk14;                          // 14
+    int wrapWidth;                          // 14  src: GUESS (low)
     float ratio;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x34];
     int unk50;  // 50
     unsigned char _pad_54[0x4];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* bottomBar;                        // 58  src: GUESS (medium)
+    void* pageHost;                        // 60  src: GUESS (medium)
     unsigned char _pad_68[0x2A];
     char unk92;  // 92
     unsigned char _pad_93[0x5];
@@ -50,7 +50,7 @@ extern "C" UI_bottomBar* UI_bottomBar_ctor(void* self, void* parent);  // 1415e6
 extern "C" void CreationsMenu_RebuildBottomBar(UI_page* self);  // 1415f2570: CreationsMenu::RebuildBottomBar
 
 extern "C" void sub_1415cc020(Struct_1415cc020_self* self /* src: GUESS (high) */, MenuPageHost* parent /* src: GUESS (medium) */) {
-    self->unk60 = parent;
+    self->pageHost = parent;
     // ratio of two config values, rounded up when it is not already an integer
     float ratio /* src: GUESS (medium) */ = (float)*(int*)g_MenuManager_UpdateViewportLayout_int_3 / *(float*)g_MenuManager_UpdateViewportLayout_float;
     int truncated /* src: GUESS (medium) */ = ratio;
@@ -59,7 +59,7 @@ extern "C" void sub_1415cc020(Struct_1415cc020_self* self /* src: GUESS (high) *
     }
     void* child /* src: GUESS (medium) */ = 0;
     (*(unsigned long long*)&self->unk0C) = 0;
-    self->unk14 = 0x45700000;
+    self->wrapWidth = 0x45700000;
     self->ratio = ratio;
     self->unk50 = 0xA;
     self->unk92 = 0;
@@ -69,7 +69,7 @@ extern "C" void sub_1415cc020(Struct_1415cc020_self* self /* src: GUESS (high) *
     Opaque_1415cc020_mem* mem /* src: GUESS (medium) */ = (Opaque_1415cc020_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // MemoryManager::GetThreadScrapHeap
     if (mem)
         child = UI_bottomBar_ctor(mem, self);
-    self->unk58 = child;
+    self->bottomBar = child;
     UI_bottomBar_Initialize(child, parent);
     // if the vtable is the default one, call the direct handler; otherwise dispatch virtually
     if ((char*)self->unk00 == UI_detailsPage_vftable)

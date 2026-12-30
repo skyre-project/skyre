@@ -8,11 +8,11 @@
 namespace {
 // Struct_14090d120_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090d120_slot {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long nameChars;           // 00  src: GUESS (low)
+    unsigned int nameLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned long long commandChars;           // 10  src: GUESS (low)
+    unsigned int commandLength;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
@@ -44,10 +44,10 @@ extern "C" unsigned sub_14090d120(clib::BSTArray<void>* array /* src: GUESS (med
     }
     if (index != 0xFFFFFFFFu) {
         Struct_14090d120_slot* slot = (Struct_14090d120_slot*)(*(char**)array + 0x30LL * (unsigned)index);  // src: GUESS (medium) newly allocated 0x30-byte entry
-        slot->unk00 = 0;
-        slot->unk08 = 0;
-        slot->unk10 = 0;
-        slot->unk18 = 0;
+        slot->nameChars = 0;
+        slot->nameLength = 0;
+        slot->commandChars = 0;
+        slot->commandLength = 0;
         slot->unk20 = 7;
         slot->unk24 = 0xFFFFFFFFu;
         slot->unk28 = 0;

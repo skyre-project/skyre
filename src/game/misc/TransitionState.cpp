@@ -28,9 +28,9 @@ namespace {
 // Struct_140559570_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140559570_record {
     unsigned char _pad_0[0xA0];
-    int unkA0;                          // A0
-    int unkA4;                          // A4
-    int unkA8;                          // A8
+    int x;                          // A0  src: GUESS (medium)
+    int y;                          // A4  src: GUESS (medium)
+    int z;                          // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140559570_record) == 0xAC, "Struct_140559570_record layout");
 }
@@ -40,7 +40,7 @@ namespace {
 struct Struct_140559570_refRecord {
     long unk00;  // 00
     unsigned char _pad_4[0x44];
-    float unk48;  // 48
+    float rotation;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140559570_refRecord) == 0x4C, "Struct_140559570_refRecord layout");
 }
@@ -110,16 +110,16 @@ int TransitionState::UpdateTargetFromCameraRef() {
     // UpdateCameraRootRef fills refRecord from the camera; a nonzero result means it succeeded
     status = (char)this->camera->TESCamera::GetCameraRoot((NiNode**)&spcameraRoot);
     if ((char)status) {
-        NiQuaternion_FromRotation(&this->startRotation, (float*)&spcameraRoot->unk48);
+        NiQuaternion_FromRotation(&this->startRotation, (float*)&spcameraRoot->rotation);
         // flip the quaternion when its dot with the stored one is negative
         if ((this->endRotationX * this->unk24 + this->endRotation * this->startRotation) + this->unk38 * this->unk28 + this->unk3C * this->unk2C < 0.0f) {
             _mm_storeu_ps(&this->startRotation,
                           _mm_loadu_ps(NiQuaternion_Conjugate(&this->startRotation, scratch)));
         }
         record = &spcameraRoot->unk00;
-        *(int*)&this->startTranslation.x = ((Struct_140559570_record*)record)->unkA0;
-        *(int*)&this->startTranslation.y = ((Struct_140559570_record*)record)->unkA4;
-        *(int*)&this->startTranslation.z = ((Struct_140559570_record*)record)->unkA8;
+        *(int*)&this->startTranslation.x = ((Struct_140559570_record*)record)->x;
+        *(int*)&this->startTranslation.y = ((Struct_140559570_record*)record)->y;
+        *(int*)&this->startTranslation.z = ((Struct_140559570_record*)record)->z;
         status = appTimer;
         this->startTime = appTimer;
     } else {

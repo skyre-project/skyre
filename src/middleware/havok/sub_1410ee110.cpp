@@ -11,8 +11,8 @@ namespace {
 struct Struct_1410ee110_body {
     unsigned char _pad_0[0x150];
     unsigned char motion[0x90];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk1E0[0x60];         // 1E0  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x60];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ee110_body) == 0x248, "Struct_1410ee110_body layout");
 }
@@ -23,16 +23,16 @@ struct Struct_1410ee110_self {
     unsigned char _pad_0[0x30];
     void* body;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned char unk40;  // 40
+    unsigned char hingeAxis;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0xF];
-    unsigned char unk50;  // 50
+    unsigned char forwardAxis;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0xF];
-    unsigned char unk60;  // 60
+    unsigned char targetDirection;  // 60  src: GUESS (medium)
     unsigned char _pad_61[0xF];
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float angularGain;                        // 70  src: GUESS (medium)
+    float angularDamping;                        // 74  src: GUESS (medium)
     float angle;                        // 78  src: GUESS (low)
-    char unk7C;                         // 7C
+    char isActive;                         // 7C  src: GUESS (medium)
     unsigned char _pad_7D[0x3];
 };
 static_assert(sizeof(Struct_1410ee110_self) == 0x80, "Struct_1410ee110_self layout");
@@ -65,14 +65,14 @@ inline int MajorAxis(__m128 a)  // index of the largest of the three masked comp
 }
 
 extern "C" void sub_1410ee110(Struct_1410ee110_self* self, hkStepInfo* stepInfo) {
-    if (self->unk7C == 0) return;
+    if (self->isActive == 0) return;
 
     __m128 axisStore;  // rsp+0x20
     __m128 out;  // rsp+0x30
 
     Struct_1410ee110_body* body = (Struct_1410ee110_body*)self->body;
-    __m128 fwd = _mm_loadu_ps((float*)&self->unk50);
-    __m128 q = _mm_loadu_ps((float*)&body->unk1E0);
+    __m128 fwd = _mm_loadu_ps((float*)&self->forwardAxis);
+    __m128 q = _mm_loadu_ps((float*)&body->rotation);
     __m128 w = _mm_shuffle_ps(q, q, 0xFF);
     __m128 qc9 = _mm_shuffle_ps(q, q, 0xC9);
     __m128 qd2 = _mm_shuffle_ps(q, q, 0xD2);
@@ -85,11 +85,11 @@ extern "C" void sub_1410ee110(Struct_1410ee110_self* self, hkStepInfo* stepInfo)
                               _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(d, d, 0), q), _mm_mul_ps(ww, fwd)));
     fwdWs = _mm_add_ps(fwdWs, fwdWs);
 
-    __m128 hinge = _mm_loadu_ps((float*)&self->unk40);
+    __m128 hinge = _mm_loadu_ps((float*)&self->hingeAxis);
     d = Dot3(_mm_mul_ps(hinge, q));
     c = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(hinge, hinge, 0xD2), qc9),
                    _mm_mul_ps(_mm_shuffle_ps(hinge, hinge, 0xC9), qd2));
-    __m128 target = _mm_loadu_ps((float*)&self->unk60);
+    __m128 target = _mm_loadu_ps((float*)&self->targetDirection);
     __m128 axis = _mm_add_ps(_mm_mul_ps(c, w),
                              _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(d, d, 0), q), _mm_mul_ps(hinge, ww)));
     axis = _mm_add_ps(axis, axis);
@@ -132,9 +132,9 @@ extern "C" void sub_1410ee110(Struct_1410ee110_self* self, hkStepInfo* stepInfo)
     }
 
     float dt = stepInfo->invDeltaTime;
-    float a = (angle * self->unk70) * dt;
-    float dmp = dt * self->unk74;
-    out = _mm_sub_ps(_mm_mul_ps(_mm_set1_ps(a), axis), _mm_mul_ps(_mm_set1_ps(dmp), *(__m128*)&body->unk240));
+    float a = (angle * self->angularGain) * dt;
+    float dmp = dt * self->angularDamping;
+    out = _mm_sub_ps(_mm_mul_ps(_mm_set1_ps(a), axis), _mm_mul_ps(_mm_set1_ps(dmp), *(__m128*)&body->angularVelocity));
     hkpEntity_Activate(body);
     char* motion = (char*)&body->motion;
     (*(void (**)(char*, __m128*))(*(char**)motion + 0xa8))(motion, &out);

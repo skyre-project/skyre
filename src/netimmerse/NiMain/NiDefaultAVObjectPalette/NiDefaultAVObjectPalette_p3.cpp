@@ -10,7 +10,7 @@ struct MemoryManager;
 namespace {
 // Struct_140f00b50_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f00b50_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140f00b50_buckets_el) == 0x18, "Struct_140f00b50_buckets_el layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_140f00b50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f00b50_this {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f00b50_this) == 0x8, "Struct_140f00b50_this layout");
 }
@@ -45,7 +45,7 @@ struct HNode {
 // (retail's chained-scatter scheme), then frees the old array.
 void NiDefaultAVObjectPalette::Resize() {
     SKD_FN(140f00b50);
-    int oldCount = ((Struct_140f00b50_this*)this)->unk04;  // src: GUESS (medium)
+    int oldCount = ((Struct_140f00b50_this*)this)->capacity;  // src: GUESS (medium)
     HNode* oldBuckets = *(HNode**)&this->paletteMap.free;  // src: GUESS (medium)
     unsigned newCap = (unsigned)oldCount * 2;  // src: GUESS (medium)
     if (!oldCount)
@@ -54,7 +54,7 @@ void NiDefaultAVObjectPalette::Resize() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     HNode* newBuckets = (HNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newCap, 0, false);  // src: GUESS (low)
     *(HNode**)&this->paletteMap.free = newBuckets;
-    ((Struct_140f00b50_this*)this)->unk04 = newCap;
+    ((Struct_140f00b50_this*)this)->capacity = newCap;
     this->_refCount = newCap;
     *(uint32_t*)&this->unk0C = newCap;
     if (newBuckets && newCap) {
@@ -76,8 +76,8 @@ void NiDefaultAVObjectPalette::Resize() {
         HNode* buckets = *(HNode**)&this->paletteMap.free;  // src: GUESS (medium)
         if (!buckets)
             continue;
-        int mask = ((Struct_140f00b50_this*)this)->unk04 - 1;  // src: GUESS (medium)
-        HNode* home = (HNode*)((Struct_140f00b50_buckets_el*)buckets)[(hash1 & (unsigned)mask)].unk00;  // src: GUESS (medium)
+        int mask = ((Struct_140f00b50_this*)this)->capacity - 1;  // src: GUESS (medium)
+        HNode* home = (HNode*)((Struct_140f00b50_buckets_el*)buckets)[(hash1 & (unsigned)mask)].key;  // src: GUESS (medium)
         if (!home->next) {
             home->key = oldNode->key;
             home->val = oldNode->val;
@@ -92,7 +92,7 @@ void NiDefaultAVObjectPalette::Resize() {
             do {
                 freeCursor = (unsigned)mask & (freeCursor - 1);
                 *(uint32_t*)&this->unk0C = freeCursor;
-                HNode* candidate = (HNode*)((Struct_140f00b50_buckets_el*)buckets)[freeCursor].unk00;  // src: GUESS (low)
+                HNode* candidate = (HNode*)((Struct_140f00b50_buckets_el*)buckets)[freeCursor].key;  // src: GUESS (low)
                 if (candidate->next)
                     candidate = freeNode;
                 freeNode = candidate;
@@ -101,7 +101,7 @@ void NiDefaultAVObjectPalette::Resize() {
         }
         unsigned hash2;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash2, home->key);
-        HNode* chainHead = &((HNode*)buckets)[(hash2 & (unsigned)(((Struct_140f00b50_this*)this)->unk04 - 1))];  // src: GUESS (medium)
+        HNode* chainHead = &((HNode*)buckets)[(hash2 & (unsigned)(((Struct_140f00b50_this*)this)->capacity - 1))];  // src: GUESS (medium)
         if (home == chainHead) {
             if (freeNode) {
                 freeNode->key = oldNode->key;

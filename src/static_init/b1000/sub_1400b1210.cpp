@@ -10,7 +10,7 @@ namespace {
 // Struct_1400b1210_t_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1400b1210_t_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x30];          // 0C  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x30];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk3C[0x4];           // 3C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1400b1210_t_2) == 0x40, "Struct_1400b1210_t_2 layout");
@@ -20,10 +20,10 @@ namespace {
 // Struct_1400b1210_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1400b1210_t {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned int freeIndex;                 // 14  src: GUESS (low)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x14];
     unsigned int unk44;                 // 44
     void* unk48;                        // 48
@@ -69,10 +69,10 @@ extern "C" void sub_1400b1210()
             _Init_thread_header(&CombatBlackboardKey_ctor_f3270_guard);
             if (CombatBlackboardKey_ctor_f3270_guard == -1) {
                 Struct_1400b1210_t* t = (Struct_1400b1210_t*)g_CombatBlackboardKey;
-                *(unsigned long long*)((Struct_1400b1210_t_2*)t)->unk0C = 0;
-                t->unk14 = 0;
-                *(const void**)&t->unk18 = CombatBlackboardKey_ctor_f3270_static_data_2;
-                t->unk28 = 0;
+                *(unsigned long long*)((Struct_1400b1210_t_2*)t)->capacity = 0;
+                t->freeIndex = 0;
+                *(const void**)&t->sentinel = CombatBlackboardKey_ctor_f3270_static_data_2;
+                t->entries = 0;
                 *(unsigned long long*)((Struct_1400b1210_t_2*)t)->unk3C = 0;
                 t->unk44 = 0;
                 *(const void**)&t->unk48 = CombatBlackboardKey_ctor_f3270_static_data;

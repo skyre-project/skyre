@@ -71,8 +71,8 @@ static_assert(sizeof(Struct_1401d5130_node) == 0x10, "Struct_1401d5130_node layo
 namespace {
 // Struct_1401d5130_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d5130_cur {
-    Struct_1401d5130_cur* unk00;        // 00
-    unsigned int unk08;                 // 08
+    Struct_1401d5130_cur* next;        // 00  src: GUESS (medium)
+    unsigned int key;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401d5130_cur) == 0x10, "Struct_1401d5130_cur layout");
@@ -93,10 +93,10 @@ namespace {
 // Struct_1401d5130_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d5130_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0xC];
-    Struct_1401d5130_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_1401d5130_unk20* handleRefBase;      // 20  src: GUESS (medium)
+    long refCount;                         // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d5130_ref) == 0x30, "Struct_1401d5130_ref layout");
 }
@@ -195,7 +195,7 @@ extern "C" void sub_1401d5130() {
         }
         Struct_1401d5130_ref* ref = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&refHandle, (char**)&ref);
-        if (ref && !(ref->unk10 & 0x820)) {
+        if (ref && !(ref->formFlags & 0x820)) {
             TaskQueueInterface_QueueUpdateDestructibleObject(TaskQueueInterface_pInstance, ref, (float)(long long)(unsigned long long)amount * appTimer_2, 1, 0);
         } else {
             // dead or flagged handle: erase it from the map
@@ -204,34 +204,34 @@ extern "C" void sub_1401d5130() {
             unsigned idx = ((HashF)((const NiTMapBase_vtbl*)(mvt()))->KeyToHashIndex)(g_NiTMapBase_20_6_int, &eraseHash);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
             Struct_1401d5130_cur* headCell = (Struct_1401d5130_cur*)((char***)(buckets()))[(unsigned long long)idx];  // src: GUESS (medium)
             if (headCell) {
-                unsigned headKey = headCell->unk08;  // src: GUESS (medium)
+                unsigned headKey = headCell->key;  // src: GUESS (medium)
                 unsigned headQuery = refHandle;  // src: GUESS (medium)
                 if (((EqF)((const NiTMapBase_vtbl*)(mvt()))->IsKeysEqual)(g_NiTMapBase_20_6_int, &headQuery, &headKey)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                    ((char**)(buckets()))[(unsigned long long)idx] = (char*)headCell->unk00;
+                    ((char**)(buckets()))[(unsigned long long)idx] = (char*)headCell->next;
                     ((NodeF)((const NiTMapBase_vtbl*)(mvt()))->ClearValue)(g_NiTMapBase_20_6_int, headCell);  // class: GUESS (confidence: medium) (read, not recorded)
                     ((NodeF)((const NiTMapBase_vtbl*)(mvt()))->DeleteItem)(g_NiTMapBase_20_6_int, headCell);  // class: GUESS (confidence: medium) (read, not recorded)
                     --nitems();
                 } else {
-                    Struct_1401d5130_cur* cur = headCell->unk00;  // src: GUESS (medium)
+                    Struct_1401d5130_cur* cur = headCell->next;  // src: GUESS (medium)
                     char** prev = (char**)headCell;  // src: GUESS (medium)
                     while (cur) {
-                        unsigned chainKey = cur->unk08;  // src: GUESS (medium)
+                        unsigned chainKey = cur->key;  // src: GUESS (medium)
                         unsigned chainQuery = refHandle;  // src: GUESS (medium)
                         if (((EqF)((const NiTMapBase_vtbl*)(mvt()))->IsKeysEqual)(g_NiTMapBase_20_6_int, &chainQuery, &chainKey)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                            *prev = (char*)cur->unk00;
+                            *prev = (char*)cur->next;
                             ((NodeF)((const NiTMapBase_vtbl*)(mvt()))->ClearValue)(g_NiTMapBase_20_6_int, cur);  // class: GUESS (confidence: medium) (read, not recorded)
                             ((NodeF)((const NiTMapBase_vtbl*)(mvt()))->DeleteItem)(g_NiTMapBase_20_6_int, cur);  // class: GUESS (confidence: medium) (read, not recorded)
                             --nitems();
                             break;
                         }
                         prev = (char**)cur;
-                        cur = cur->unk00;
+                        cur = cur->next;
                     }
                 }
             }
         }
         // release the reference taken by the handle lookup
-        if (ref && (_InterlockedDecrement(&ref->unk28) & 0x3ff) == 0)
-            ((NiRefObject*)&ref->unk20)->DeleteThis();
+        if (ref && (_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
+            ((NiRefObject*)&ref->handleRefBase)->DeleteThis();
     } while (node);
 }

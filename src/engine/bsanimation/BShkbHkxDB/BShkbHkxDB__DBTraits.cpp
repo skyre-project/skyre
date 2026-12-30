@@ -25,7 +25,7 @@ namespace {
 // Struct_140bc4800_dbData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc4800_dbData {
     unsigned char _pad_0[0x160];
-    void* unk160;  // 160
+    void* projectData;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc4800_dbData) == 0x168, "Struct_140bc4800_dbData layout");
 }
@@ -47,10 +47,10 @@ struct Opaque_140bc4800_unusedArg;
 namespace {
 // Struct_140bc4800_opts: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc4800_opts {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* loadedFlag;                        // 00  src: GUESS (low)
+    char isProjectData;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x1];
-    char unk0A;  // 0A
+    char skipLoad;  // 0A  src: GUESS (low)
     unsigned char _pad_B[0x5];
 };
 static_assert(sizeof(Struct_140bc4800_opts) == 0x10, "Struct_140bc4800_opts layout");
@@ -86,9 +86,9 @@ void BShkbHkxDB__DBTraits::Create(void* loadParam__p, void* unusedArg__p, void* 
     Struct_140bc4800_resultOut* resultOut /* src: GUESS (medium) */ = (Struct_140bc4800_resultOut*)resultOut__p;
     TagScope tag(0x3a);
     resultOut->dbData = 0;
-    if (!opts->unk0A) {
+    if (!opts->skipLoad) {
         BShkbHkxDB__DBData* dbData;  // src: GUESS (medium)
-        if (opts->unk08) {
+        if (opts->isProjectData) {
             Struct_140bc4800_tls* tls = (Struct_140bc4800_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
             void* mgr = tls->mgr;  // src: GUESS (medium)
             BShkbHkxDB__ProjectDBData* obj = (BShkbHkxDB__ProjectDBData*)((hkMemoryAllocator*)mgr)->blockAlloc(0x180);  // src: GUESS (medium)
@@ -113,16 +113,16 @@ void BShkbHkxDB__DBTraits::Create(void* loadParam__p, void* unusedArg__p, void* 
             if (child) {
                 resultOut->dbData = dbData;
                 *resultCode = 0;
-                if (opts->unk08) {
+                if (opts->isProjectData) {
                     // full variant: attach an extra ref-counted child
                     Opaque_140bc4800_attached* attached = (Opaque_140bc4800_attached*)hkRootLevelContainer_findObjectByType(child, (void*)hkClass_getName(hkbProjectDataClass), 0);  // src: GUESS (medium)
-                    ((Struct_140bc4800_dbData*)dbData)->unk160 = attached;
+                    ((Struct_140bc4800_dbData*)dbData)->projectData = attached;
                     if (attached) {
                         hkReferencedObject_AddReference(attached);
-                        ((Struct_140bc4800_unk160*)(((Struct_140bc4800_dbData*)dbData)->unk160))->unk28 = 2;
+                        ((Struct_140bc4800_unk160*)(((Struct_140bc4800_dbData*)dbData)->projectData))->unk28 = 2;
                     }
                 }
-                char* flag = (char*)opts->unk00;  // src: GUESS (low)
+                char* flag = (char*)opts->loadedFlag;  // src: GUESS (low)
                 if (flag) *flag = 1;
             } else {
                 hkReferencedObject_RemoveReference(dbData);

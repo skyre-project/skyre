@@ -7,8 +7,8 @@ namespace {
 // Struct_14012a490_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14012a490_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char functionStorage[0x38];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* target;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012a490_a1) == 0x48, "Struct_14012a490_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14012a490_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012a490_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* target;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012a490_a3) == 0x40, "Struct_14012a490_a3 layout");
 }
@@ -53,7 +53,7 @@ struct ObjGuard {
 extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (low) */, unsigned eventId /* src: GUESS (low) */, Struct_14012a490_a3* source /* src: GUESS (low) */, unsigned a4) {
     Frame f;
     f.v16 = nullptr;
-    void** unk38 = (void**)source->unk38;
+    void** unk38 = (void**)source->target;
     void* clonedTarget = nullptr;
     if (unk38) {
         void** vt = (void**)*unk38;
@@ -61,13 +61,13 @@ extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (lo
         f.v16 = clonedTarget;
     }
     *(unsigned*)object = eventId;
-    object->unk40 = nullptr;
+    object->target = nullptr;
     if (clonedTarget) {
         void** vt = *(void***)clonedTarget;
-        object->unk40 = ((CloneFn)vt[0])(clonedTarget, (char*)object->unk08);
+        object->target = ((CloneFn)vt[0])(clonedTarget, (char*)object->functionStorage);
     }
     f.v18 = nullptr;
-    void** vtable = *(void***)&object->unk40;
+    void** vtable = *(void***)&object->target;
     if (vtable) {
         f.v18 = (*(CloneFn*)vtable[0])(vtable, f.v17);
     }
@@ -75,11 +75,11 @@ extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (lo
         ObjGuard g{f.v16, f.v15};
         RegisterEventCallbackIfReady(*(unsigned*)object, (long long*)f.v17, a4, (long long)object);
     }
-    char* c = (char*)source->unk38;
+    char* c = (char*)source->target;
     if (c) {
         void** vt = *(void***)c;
         ((ReleaseFn)vt[4])(c, c != (char*)source);
     }
-    source->unk38 = nullptr;
+    source->target = nullptr;
     return (unsigned*)object;
 }

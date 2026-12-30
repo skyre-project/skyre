@@ -27,7 +27,7 @@ namespace {
 // Struct_1408d0b00_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d0b00_owner {
     unsigned char _pad_0[0x158];
-    Struct_1408d0b00_unk158* unk158;  // 158
+    Struct_1408d0b00_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d0b00_owner) == 0x160, "Struct_1408d0b00_owner layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1408d0b00_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d0b00_tlsData {
     unsigned char _pad_0[0x6A0];
-    Struct_1408d0b00_owner* unk6A0;  // 6A0
+    Struct_1408d0b00_owner* combatThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d0b00_tlsData) == 0x6A8, "Struct_1408d0b00_tlsData layout");
 }
@@ -45,7 +45,7 @@ struct Struct_1408d0b00_info {
     unsigned char _pad_0[0x28];
     unsigned int pairA;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     long long pairB;  // D0  src: GUESS (low)
 };
@@ -84,12 +84,12 @@ long long* CombatBehaviorContextShout::Construct_1408d0b00(Struct_1408b3f80* src
     if (dst->unk18) {
         RefRel guard;  // src: GUESS (medium) (refcount release on scope exit)
         Struct_1408d0b00_tlsData* tlsData = (Struct_1408d0b00_tlsData*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_1408d0b00_owner* owner = tlsData->unk6A0;  // src: GUESS (low)
-        Struct_1408d0b00_info* info = (owner->unk158)->unk20;  // src: GUESS (low)
+        Struct_1408d0b00_owner* owner = tlsData->combatThread;  // src: GUESS (low)
+        Struct_1408d0b00_info* info = (owner->controller)->unk20;  // src: GUESS (low)
         long long refTemp = 0;  // src: GUESS (low)
         long long pairB;  // src: GUESS (low)
         unsigned pairA;  // src: GUESS (low)
-        if (info->unkC8) {
+        if (info->useActorPointers) {
             pairB = info->pairB;
             pairA = 0;
         } else {

@@ -19,7 +19,7 @@ namespace {
 // Struct_140adb4d0_unk150: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140adb4d0_unk150 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140adb4d0_unk150) == 0xC, "Struct_140adb4d0_unk150 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140adb4d0_unk140: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140adb4d0_unk140 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int count;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140adb4d0_unk140) == 0x24, "Struct_140adb4d0_unk140 layout");
 }
@@ -76,8 +76,8 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140adb4d0(Struct_140ad9980* world) {
-    if (((Struct_140adb4d0_unk150*)world->unk150)->unk08 > 0) {
-        unsigned int byteSize = hkMapBase_getSizeInBytesFor(((Struct_140adb4d0_unk140*)world->unk140)->unk20);
+    if (((Struct_140adb4d0_unk150*)world->unk150)->count > 0) {
+        unsigned int byteSize = hkMapBase_getSizeInBytesFor(((Struct_140adb4d0_unk140*)world->unk140)->count);
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocBytes = (byteSize + 0x7F) & 0xFFFFFF80;
         unsigned long long current = (unsigned long long)Value->stack.cur;

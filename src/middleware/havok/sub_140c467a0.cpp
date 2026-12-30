@@ -10,15 +10,15 @@
 namespace {
 // Struct_140c467a0_cursor_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c467a0_cursor_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char quad[0x10];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c467a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c467a0_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* elements;                        // 00  src: GUESS (medium)
+    unsigned int size;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c467a0_a2) == 0x10, "Struct_140c467a0_a2 layout");
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_140c467a0_a2) == 0x10, "Struct_140c467a0_a2 layout")
 namespace {
 // Struct_140c467a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c467a0_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* elements;                        // 00  src: GUESS (medium)
+    unsigned int size;                 // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c467a0_a1) == 0x10, "Struct_140c467a0_a1 layout");
 }
@@ -40,17 +40,17 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140c467a0(Struct_140c467a0_a1* self /* src: GUESS (medium) */, Struct_140c467a0_a2* object /* src: GUESS (low) */) {
-    self->unk08 = object->unk08;
-    self->unk0C = 0;
-    int unk08 = object->unk08;
+    self->size = object->size;
+    self->capacityAndFlags = 0;
+    int unk08 = object->size;
     if (unk08) {
         int numQuads = (unk08 + 3) >> 2;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
         char* cursor = (char*)((void* (*)(hkMemoryAllocator*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->blockAlloc)(obj, 0x10 * numQuads);
         char* dstEnd = (char*)ARRAY_ELEMENT(Struct_140c467a0_cursor_el, cursor, numQuads);
-        self->unk00 = cursor;
-        __m128* i = (__m128*)object->unk00;
+        self->elements = cursor;
+        __m128* i = (__m128*)object->elements;
         __m128 quad;
         char* dstQuad;
         for (; cursor != dstEnd; *(__m128*)dstQuad = quad) {
@@ -58,7 +58,7 @@ extern "C" char* sub_140c467a0(Struct_140c467a0_a1* self /* src: GUESS (medium) 
             dstQuad = cursor;
             cursor += 0x10;
         }
-        self->unk0C = 0x80000000u;
+        self->capacityAndFlags = 0x80000000u;
     }
     return (char*)self;
 }

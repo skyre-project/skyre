@@ -6,12 +6,12 @@ namespace {
 // Struct_1409146d0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409146d0_item {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* inventoryEntry;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    float unk30;                        // 30
-    int unk34;                          // 34
-    char unk38;                         // 38
-    bool unk39;                         // 39
+    float weightChange;                        // 30  src: GUESS (medium)
+    int valueChange;                          // 34  src: GUESS (medium)
+    char isQuestItem;                         // 38  src: GUESS (medium)
+    bool isIncluded;                         // 39  src: GUESS (low)
     unsigned char _pad_3A[0x6];
 };
 static_assert(sizeof(Struct_1409146d0_item) == 0x40, "Struct_1409146d0_item layout");
@@ -54,16 +54,16 @@ extern "C" void sub_1409146d0(Obj* list /* src: GUESS (medium) */, void* compare
     for (char* item : list->arr) {
         unsigned int id = ItemList_Item_GetFilterFlag(item);
         bool ok = sub_140940f40((char*)(uintptr_t)id);
-        ((Struct_1409146d0_item*)item)->unk39 = ok;
+        ((Struct_1409146d0_item*)item)->isIncluded = ok;
         if (ok) {
-            void* itemChange = ((Struct_1409146d0_item*)item)->unk08;
+            void* itemChange = ((Struct_1409146d0_item*)item)->inventoryEntry;
             unsigned int bits = 0x00800000;
             float val = *(float*)&bits;
             int count = 0;
             ItemCard_GetEquipValueAndWeightChange(compare, itemChange, &val, &count, true, false);
-            ((Struct_1409146d0_item*)item)->unk30 = val;
-            ((Struct_1409146d0_item*)item)->unk34 = count;
-            ((Struct_1409146d0_item*)item)->unk38 = ItemChange_IsQuestObject((char*)((Struct_1409146d0_item*)item)->unk08);
+            ((Struct_1409146d0_item*)item)->weightChange = val;
+            ((Struct_1409146d0_item*)item)->valueChange = count;
+            ((Struct_1409146d0_item*)item)->isQuestItem = ItemChange_IsQuestObject((char*)((Struct_1409146d0_item*)item)->inventoryEntry);
         }
     }
     uint32_t n = list->arr.size;

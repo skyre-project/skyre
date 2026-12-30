@@ -549,7 +549,7 @@ namespace {
 struct Struct_140697330_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x128];
-    void* unk130;  // 130
+    void* skinInstance;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140697330_obj) == 0x138, "Struct_140697330_obj layout");
 }
@@ -557,7 +557,7 @@ namespace {
 // Struct_140697330_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140697330_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -576,9 +576,9 @@ namespace {
 // Struct_140697330_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140697330_target {
     unsigned char _pad_0[0x10];
-    Struct_140697330_target_unk10* unk10;  // 10
+    Struct_140697330_target_unk10* skinData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* bones;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140697330_target) == 0x30, "Struct_140697330_target layout");
 }
@@ -1970,18 +1970,18 @@ char Actor::IsSkinnedToLimb_97330(void* obj__p, NiNode* ctxC /* src: GUESS (low)
                     unsigned childIdx = 0;  // src: GUESS (medium)
                     // recurse into each child node until one reports an excluded entry
                     do {
-                        if (Actor_IsSkinnedToLimb(this, (Struct_140697330_obj*)(((char**)node->unk118)[childIdx]), ctxC)) return 1;
+                        if (Actor_IsSkinnedToLimb(this, (Struct_140697330_obj*)(((char**)node->children)[childIdx]), ctxC)) return 1;
                         ++childIdx;
                     } while (childIdx < node->childCount);
                 }
             }
         } else {
             if (((void* (*)(void*))VSLOT(obj, 0x38))(obj) != 0) {
-                Struct_140697330_target* target = (Struct_140697330_target*)obj->unk130;  // src: GUESS (low)
+                Struct_140697330_target* target = (Struct_140697330_target*)obj->skinInstance;  // src: GUESS (low)
                 if (target) {
-                    void** entry = (void**)target->unk28;  // src: GUESS (low)
+                    void** entry = (void**)target->bones;  // src: GUESS (low)
                     unsigned entryIdx = 0;  // src: GUESS (medium)
-                    unsigned entryCount = target->unk10->unk58;  // src: GUESS (low)
+                    unsigned entryCount = target->skinData->unk58;  // src: GUESS (low)
                     if (entryCount != 0) {
                         // compare each entry against the global exclusion list
                         do {

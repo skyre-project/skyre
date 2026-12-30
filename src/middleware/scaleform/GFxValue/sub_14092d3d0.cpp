@@ -8,7 +8,7 @@ namespace {
 // Struct_14092d3d0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14092d3d0_a0 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 }
 
@@ -23,9 +23,9 @@ namespace {
 // Struct_14092d3d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092d3d0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092d3d0_arr) == 0x18, "Struct_14092d3d0_arr layout");
 }
@@ -35,10 +35,10 @@ namespace {
 // field names: those of FavoritesMenu at the same offsets
 struct Struct_14092d3d0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movieView;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x40];
     unsigned char favorites[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    int favoriteCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14092d3d0_a1) == 0x70, "Struct_14092d3d0_a1 layout");
@@ -47,9 +47,9 @@ static_assert(sizeof(Struct_14092d3d0_a1) == 0x70, "Struct_14092d3d0_a1 layout")
 namespace {
 // Struct_14092d3d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14092d3d0_a2 {
-    void* unk00;  // 00
+    void* objectInterface;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* objectHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092d3d0_a2) == 0x18, "Struct_14092d3d0_a2 layout");
 }
@@ -144,7 +144,7 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* favoritesMenu /* src: GUESS (m
     char Buffer[1024];
     do {
         void* favoriteExtraList = InventoryEntryData_GetFavoriteExtraList((char*)entry);
-        void* formByNumericID = TESForm_GetFormByNumericID(((Struct_14092d3d0_a0*)(*(char**)entry))->unk14);
+        void* formByNumericID = TESForm_GetFormByNumericID(((Struct_14092d3d0_a0*)(*(char**)entry))->formID);
         bool ok = (favoriteExtraList && formByNumericID);
         if (ok) {
             ll savedEntry = *entry;
@@ -152,7 +152,7 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* favoritesMenu /* src: GUESS (m
             GFxValue itemValue;
             GFxValue scratchValue;
 
-            void* view = favoritesMenu->unk10;
+            void* view = favoritesMenu->movieView;
             (*(void(__fastcall**)(void*, GFxValue*, void*, void*, unsigned int))(*(char**)view + 0x68))(
                 view, &itemValue, nullptr, nullptr, 0);
 
@@ -164,10 +164,10 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* favoritesMenu /* src: GUESS (m
                 labelText = ItemChange_GetDisplayFullName((void**)entry);
             }
 
-            GFxMovieView_CreateString(favoritesMenu->unk10, &scratchValue, labelText);
+            GFxMovieView_CreateString(favoritesMenu->movieView, &scratchValue, labelText);
             itemValue.SetMember("text", &scratchValue);
 
-            scratchValue.SetNumber(favoritesMenu->unk68);
+            scratchValue.SetNumber(favoritesMenu->favoriteCount);
             itemValue.SetMember("index", &scratchValue);
 
             char* form = *(char**)entry;
@@ -187,7 +187,7 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* favoritesMenu /* src: GUESS (m
             unsigned int idx;
             {
                 IAllocatorFunctor functor(((char*)arr));
-                idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->unk10, &functor, arr->unk08, 0x10);
+                idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->count, &functor, arr->capacity, 0x10);
             }
             if (idx != 0xFFFFFFFF) {
                 ll* elem = (ll*)&((Struct_14092d3d0_arr_el*)(*(char**)arr))[(unsigned long long)idx];
@@ -195,7 +195,7 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* favoritesMenu /* src: GUESS (m
                 elem[1] = (ll)entry;
             }
 
-            GFxValue_ObjectInterface_PushBack((void**)entryList->unk00, (char*)entryList->unk10, &itemValue);
+            GFxValue_ObjectInterface_PushBack((void**)entryList->objectInterface, (char*)entryList->objectHandle, &itemValue);
         } else {
             InventoryEntryData_dtor((Owner*)entry);
             operator_delete_sized(entry, 0x18);

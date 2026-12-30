@@ -20,8 +20,8 @@ struct Opaque_141372c80_res;
 namespace {
 // Struct_141372c80_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141372c80_a2 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long session;           // 00  src: GUESS (medium)
+    unsigned long long refBlock;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141372c80_a2) == 0x10, "Struct_141372c80_a2 layout");
 }
@@ -95,12 +95,12 @@ uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* ent
     bnet_Request_AddStandardHeaders(owner);
 
     SP sessionPtr = {nullptr, nullptr};
-    uint64_t sessionCtrl = clientPtr->unk08;
+    uint64_t sessionCtrl = clientPtr->refBlock;
     if (sessionCtrl) {
         _InterlockedIncrement((volatile long*)(sessionCtrl + 8));
-        sessionCtrl = clientPtr->unk08;
+        sessionCtrl = clientPtr->refBlock;
     }
-    sessionPtr.p = (void*)clientPtr->unk00;
+    sessionPtr.p = (void*)clientPtr->session;
     sessionPtr.ctrl = (void*)sessionCtrl;
     bnet_Request_AddSessionToken((Client*)owner, &sessionPtr, false);
 
@@ -109,12 +109,12 @@ uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* ent
     bnet_Request_AddGameSessionHeader(owner);
 
     SP sessionRef = {nullptr, nullptr};
-    uint64_t refCtrl = clientPtr->unk08;
+    uint64_t refCtrl = clientPtr->refBlock;
     if (refCtrl) {
         _InterlockedIncrement((volatile long*)(refCtrl + 8));
-        refCtrl = clientPtr->unk08;
+        refCtrl = clientPtr->refBlock;
     }
-    sessionRef.p = (void*)clientPtr->unk00;
+    sessionRef.p = (void*)clientPtr->session;
     sessionRef.ctrl = (void*)refCtrl;
     bnet_Request_AddPersistentUserIdHeader(owner, &sessionRef);
 
@@ -176,7 +176,7 @@ uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* ent
     sub_1412fe180(ctx);
     JsonWriter_EndObject(body);
 
-    volatile long* rc = (volatile long*)clientPtr->unk08;
+    volatile long* rc = (volatile long*)clientPtr->refBlock;
     if (rc) {
         if (_InterlockedExchangeAdd(rc + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(uint64_t*)rc))(rc);

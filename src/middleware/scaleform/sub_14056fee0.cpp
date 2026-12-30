@@ -11,8 +11,8 @@ struct Struct_14056fee0_a1 {
     unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk98[0xC0];          // 98  src: SHAPE (embedded object: address only)
     unsigned int unk158;                // 158
-    unsigned int unk15C;                // 15C
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    unsigned int flags;                // 15C  src: GUESS (medium)
+    unsigned char imageLoader[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14056fee0_a1) == 0x168, "Struct_14056fee0_a1 layout");
 }
@@ -43,8 +43,8 @@ extern "C" bool sub_14056fee0(Struct_14056fee0_a1* loginMenu /* src: GUESS (medi
     ((GFxVal*)&loginMenu->unk98)->SetNull();
     ((GFxVal*)&loginMenu->unk80)->SetNull();
     loginMenu->unk158 = 0;
-    bool res = sub_140576930((char*)&loginMenu->unk160);
+    bool res = sub_140576930((char*)&loginMenu->imageLoader);
     if (res)
-        loginMenu->unk15C |= 0x10u;
+        loginMenu->flags |= 0x10u;
     return res;
 }

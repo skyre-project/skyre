@@ -8,10 +8,10 @@
 namespace {
 // Struct_1405f7bc0_lockedList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f7bc0_lockedList {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
-    unsigned char unk10[0x28];          // 10
-    int unk38;                          // 38
+    void* head;                        // 00  src: GUESS (medium)
+    long long cancelledHead;                    // 08  src: GUESS (medium)
+    unsigned char lock[0x28];          // 10  src: GUESS (medium)
+    int requestCount;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1405f7bc0_lockedList) == 0x40, "Struct_1405f7bc0_lockedList layout");
@@ -51,8 +51,8 @@ struct CsLock {
 }  // namespace
 
 extern "C" void sub_1405f7bc0(Struct_1405f7bc0_lockedList* lockedList /* src: GUESS (medium) (head ptr at +0, lock at +0x10) */) {
-    CsLock lock((LPCRITICAL_SECTION)(&lockedList->unk10));
-    Node* cur = (Node*)lockedList->unk00;  // src: GUESS (medium) (list head, walked until null)
+    CsLock lock((LPCRITICAL_SECTION)(&lockedList->lock));
+    Node* cur = (Node*)lockedList->head;  // src: GUESS (medium) (list head, walked until null)
     if (cur) {
         Node* next;  // src: GUESS (medium) (saved before the node is freed)
         do {
@@ -63,7 +63,7 @@ extern "C" void sub_1405f7bc0(Struct_1405f7bc0_lockedList* lockedList /* src: GU
                     _InterlockedIncrement(&ctrl->uses);  // hold a strong ref while the callback runs
                 pair[0] = cur->cbPtr;
                 pair[1] = (long long)cur->cbCtrl;
-                BNETRequestList_AppendCancelled(cur->key, pair, &lockedList->unk08);
+                BNETRequestList_AppendCancelled(cur->key, pair, &lockedList->cancelledHead);
             } else {
                 BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, cur->key);
             }
@@ -82,6 +82,6 @@ extern "C" void sub_1405f7bc0(Struct_1405f7bc0_lockedList* lockedList /* src: GU
             cur = next;
         } while (next);
     }
-    lockedList->unk00 = nullptr;
-    lockedList->unk38 = 0;
+    lockedList->head = nullptr;
+    lockedList->requestCount = 0;
 }

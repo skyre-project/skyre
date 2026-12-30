@@ -5,7 +5,7 @@
 namespace {
 // Struct_140de9dd0_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140de9dd0_unk10_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char entries[0x20];  // 00  src: GUESS (low)
 };
 }
 
@@ -13,8 +13,8 @@ namespace {
 // Struct_140de9dd0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de9dd0_v3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de9dd0_v3) == 0x18, "Struct_140de9dd0_v3 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140de9dd0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de9dd0_a2 {
     long long foundMap;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long entryIndex;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de9dd0_a2) == 0x10, "Struct_140de9dd0_a2 layout");
 }
@@ -31,9 +31,9 @@ static_assert(sizeof(Struct_140de9dd0_a2) == 0x10, "Struct_140de9dd0_a2 layout")
 namespace {
 // Struct_140de9dd0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de9dd0_v9 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextIndex;           // 00  src: GUESS (medium)
+    unsigned long long hashValue;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de9dd0_v9) == 0x18, "Struct_140de9dd0_v9 layout");
 }
@@ -59,15 +59,15 @@ extern "C" long long* sub_140de9dd0(long long* hash /* src: GUESS (low) */, Stru
         b5 = key[5];
         b6 = key[6];
         b7 = key[7];
-        homeSlot = (b0 + 0x5D02F409D62AEE81ULL * b6 + 0xD7C3E496A311B1BFULL * b7 + 0x9B302C28162C613FULL * b5 + 0xFC5D1543EC5F01ULL * b4 + 0x1003FULL * (b1 + 0x1003FULL * (b2 + 0x1003FULL * b3)) - 0x514D9AFBC3E934FBULL) & table->unk08;
+        homeSlot = (b0 + 0x5D02F409D62AEE81ULL * b6 + 0xD7C3E496A311B1BFULL * b7 + 0x9B302C28162C613FULL * b5 + 0xFC5D1543EC5F01ULL * b4 + 0x1003FULL * (b1 + 0x1003FULL * (b2 + 0x1003FULL * b3)) - 0x514D9AFBC3E934FBULL) & table->sizeMask;
         unk00 = homeSlot;
-        entry = (Struct_140de9dd0_v9*)&((Struct_140de9dd0_unk10_el*)(&table->unk10))[homeSlot];
-        if (entry->unk00 != 0xFFFFFFFFFFFFFFFEULL && entry->unk08 == homeSlot) {
-            while (entry->unk08 != homeSlot || entry->unk10 != *(unsigned long long*)key) {
-                unk00 = entry->unk00;
+        entry = (Struct_140de9dd0_v9*)&((Struct_140de9dd0_unk10_el*)(&table->entries))[homeSlot];
+        if (entry->nextIndex != 0xFFFFFFFFFFFFFFFEULL && entry->hashValue == homeSlot) {
+            while (entry->hashValue != homeSlot || entry->key != *(unsigned long long*)key) {
+                unk00 = entry->nextIndex;
                 if (unk00 == -1)
                     goto LABEL_8;
-                entry = (Struct_140de9dd0_v9*)&((Struct_140de9dd0_unk10_el*)(&table->unk10))[(unsigned long long)unk00];
+                entry = (Struct_140de9dd0_v9*)&((Struct_140de9dd0_unk10_el*)(&table->entries))[(unsigned long long)unk00];
             }
         } else {
         LABEL_8:
@@ -84,6 +84,6 @@ extern "C" long long* sub_140de9dd0(long long* hash /* src: GUESS (low) */, Stru
         unk08 = 0;
     }
     out->foundMap = (long long)foundMap;
-    out->unk08 = unk08;
+    out->entryIndex = unk08;
     return result;
 }

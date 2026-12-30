@@ -11,8 +11,8 @@ namespace {
 // Struct_14108ff60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108ff60_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char bridgeAtom[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int strength;                 // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108ff60_a2) == 0x3C, "Struct_14108ff60_a2 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14108ff60_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108ff60_mem {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108ff60_mem) == 0xA, "Struct_14108ff60_mem layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_14108ff60_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108ff60_src {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* childData;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
-    unsigned int unk38;  // 38
+    unsigned int strength;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14108ff60_src) == 0x40, "Struct_14108ff60_src layout");
@@ -69,11 +69,11 @@ extern "C" void sub_14108ff60(hkMalleableConstraintCinfo* cinfoIn /* src: GUESS 
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* heap = tls->heap;
         Struct_14108ff60_mem* mem = (Struct_14108ff60_mem*)(char*)heap->blockAlloc(0x40);
-        mem->unk08 = 0x40;
+        mem->memSizeAndFlags = 0x40;
         dataOut = (Struct_14108ff60_a2*)ahkpMalleableConstraintData_ctor((char*)mem);
     }
 
-    char* sub = (char*)src->unk18;
+    char* sub = (char*)src->childData;
     if (sub) {
         char* cloned = (char*)bhkConstraintManager_Clone(sub, cloneOpts);
         if (cloned) {
@@ -82,7 +82,7 @@ extern "C" void sub_14108ff60(hkMalleableConstraintCinfo* cinfoIn /* src: GUESS 
         }
     }
 
-    dataOut->unk38 = src->unk38;
-    hkpBridgeConstraintAtom_init((char*)&dataOut->unk20, (char*)dataOut);
+    dataOut->strength = src->strength;
+    hkpBridgeConstraintAtom_init((char*)&dataOut->bridgeAtom, (char*)dataOut);
     ((void(__fastcall*)(char*, char*, char*))hkConstraintCinfo_CloneData)((char*)cinfoIn, (char*)dataOut, cloneOpts);
 }

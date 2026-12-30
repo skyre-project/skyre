@@ -41,7 +41,7 @@ namespace {
 // Struct_140258810_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140258810_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionObjectList)
 };
 static_assert(sizeof(Struct_140258810_self) == 0x10, "Struct_140258810_self layout");
 }
@@ -52,15 +52,15 @@ namespace {
 // Struct_140258810_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140258810_node {
     unsigned char _pad_0[0x8];
-    Struct_140258810_node* unk08;  // 08
+    Struct_140258810_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258810_node) == 0x10, "Struct_140258810_node layout");
 }
 namespace {
 // Struct_140258810_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140258810_slot {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* regionObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258810_slot) == 0x10, "Struct_140258810_slot layout");
 }
@@ -164,7 +164,7 @@ namespace {
 // Struct_140258d10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140258d10_unk00 {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long children;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258d10_unk00) == 0x48, "Struct_140258d10_unk00 layout");
 }
@@ -172,15 +172,15 @@ namespace {
 // Struct_140258d10_r2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140258d10_r2 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258d10_r2) == 0x18, "Struct_140258d10_r2 layout");
 }
 namespace {
 // Struct_140258d10_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140258d10_slot {
-    long long unk00;                    // 00
-    Struct_140258d10_slot* unk08;       // 08
+    long long regionObject;                    // 00  src: GUESS (medium)
+    Struct_140258d10_slot* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258d10_slot) == 0x10, "Struct_140258d10_slot layout");
 }
@@ -189,7 +189,7 @@ namespace {
 // Struct_140258ea0_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140258ea0_container {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionObjectList)
 };
 static_assert(sizeof(Struct_140258ea0_container) == 0x10, "Struct_140258ea0_container layout");
 }
@@ -198,8 +198,8 @@ struct Opaque_140258ea0_children;
 namespace {
 // Struct_140258ea0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140258ea0_cursor {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* regionObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258ea0_cursor) == 0x10, "Struct_140258ea0_cursor layout");
 }
@@ -210,7 +210,7 @@ struct Struct_140258ea0_node {
     void* form;  // 08  // src: FO4_PDB (confidence: high) (TESRegionObject::pForm)
     unsigned char _pad_10[0x8];
     short unk18;                        // 18
-    short unk1A;                        // 1A
+    short radius;                        // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x24];
     void* children;  // 40  src: GUESS (low)
 };
@@ -306,12 +306,12 @@ char TESRegionObjectList::Add(void* item /* src: GUESS (medium) */) {
     if (!item)
         return 0;
     Struct_140258810_node* node = (Struct_140258810_node*)self->unk10;  // src: GUESS (medium) first list node
-    Struct_140258810_slot* slot = (Struct_140258810_slot*)((Struct_140258810_self*)self)->unk08;  // src: GUESS (medium) link slot to fill
+    Struct_140258810_slot* slot = (Struct_140258810_slot*)((Struct_140258810_self*)self)->item;  // src: GUESS (medium) link slot to fill
     while (node) {
         slot = (Struct_140258810_slot*)node;
-        node = node->unk08;
+        node = node->next;
     }
-    if (slot->unk00) {
+    if (slot->regionObject) {
         // allocate a new link node when the tail slot is already occupied
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -319,12 +319,12 @@ char TESRegionObjectList::Add(void* item /* src: GUESS (medium) */) {
         if (newNode) {
             *newNode = item;
             newNode[1] = 0;
-            slot->unk08 = newNode;
+            slot->next = newNode;
         } else {
-            slot->unk08 = 0;
+            slot->next = 0;
         }
     } else {
-        slot->unk00 = item;
+        slot->regionObject = item;
     }
     ++self->unk1C;
     return 1;
@@ -447,20 +447,20 @@ long long TESRegionObjectList::FindByFormID(unsigned int key /* src: GUESS (medi
     Struct_140258d10_slot* slot = (Struct_140258d10_slot*)(node ? (long long*)(node + 8) : (long long*)0);  // src: GUESS (medium)
     if (!slot)
         return 0;
-    while (slot->unk00) {
-        void* obj = (void*)slot->unk00;  // src: GUESS (medium)
+    while (slot->regionObject) {
+        void* obj = (void*)slot->regionObject;  // src: GUESS (medium)
         long long r = (*(long long (**)(void*))(*(char**)obj + 0x10))(obj);  // src: GUESS (low)
         if (r) {
-            void* obj2 = (void*)slot->unk00;  // src: GUESS (medium)
+            void* obj2 = (void*)slot->regionObject;  // src: GUESS (medium)
             Struct_140258d10_r2* lookedNode = (Struct_140258d10_r2*)(*(long long (**)(void*))(*(char**)obj2 + 0x10))(obj2);  // src: GUESS (low)
-            if (lookedNode->unk14 == key)
-                return slot->unk00;  // src: GUESS (low)
+            if (lookedNode->formId == key)
+                return slot->regionObject;  // src: GUESS (low)
         }
         // recurse into this entry's child list at +0x40
-        long long res = TESRegionObjectList_FindByFormID(((Struct_140258d10_unk00*)slot->unk00)->unk40, key);  // src: GUESS (medium)
+        long long res = TESRegionObjectList_FindByFormID(((Struct_140258d10_unk00*)slot->regionObject)->children, key);  // src: GUESS (medium)
         if (res)
             return res;
-        slot = slot->unk08;
+        slot = slot->next;
         if (!slot)
             return 0;
     }
@@ -473,18 +473,18 @@ void* TESRegionObjectList::CheckForZeroRadius(void* parentNode__p) {
     SKD_FN(140258ea0);
     Opaque_140258ea0_children* container /* src: GUESS (medium) */ = (Opaque_140258ea0_children*)this;
     Struct_140258ea0_node* parentNode /* src: GUESS (medium) */ = (Struct_140258ea0_node*)parentNode__p;
-    Struct_140258ea0_cursor* cursor = (Struct_140258ea0_cursor*)((Struct_140258ea0_container*)container)->unk08;  // src: GUESS (medium) list head slot
+    Struct_140258ea0_cursor* cursor = (Struct_140258ea0_cursor*)((Struct_140258ea0_container*)container)->item;  // src: GUESS (medium) list head slot
     if (!container)
         cursor = 0;
     while (cursor) {
-        Struct_140258ea0_node* node = (Struct_140258ea0_node*)cursor->unk00;  // src: GUESS (medium) list entry
+        Struct_140258ea0_node* node = (Struct_140258ea0_node*)cursor->regionObject;  // src: GUESS (medium) list entry
         if (!node)
             break;
         TESForm* boundObj = (TESForm*)node->form;  // src: GUESS (medium) payload object
         if (boundObj) {
             // RTTI check: payload must be the bound-object type to be a candidate
             if (RTDynamicCast_a97da(boundObj, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0)) {
-                if (!node->unk1A)
+                if (!node->radius)
                     return node;  // src: GUESS (low) flag at +0x1A clear means direct match
                 if (parentNode) {
                     TESForm* parentBound = (TESForm*)parentNode->form;  // src: GUESS (medium) parent payload object
@@ -499,7 +499,7 @@ void* TESRegionObjectList::CheckForZeroRadius(void* parentNode__p) {
             if (found)
                 return found;  // src: GUESS (low) first match in subtree
         }
-        cursor = (Struct_140258ea0_cursor*)cursor->unk08;  // next entry
+        cursor = (Struct_140258ea0_cursor*)cursor->next;  // next entry
     }
     return 0;
 }

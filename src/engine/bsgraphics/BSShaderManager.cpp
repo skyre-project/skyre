@@ -359,7 +359,7 @@ namespace {
 struct Struct_1414ecbb0_self {
     Struct_1414ecbb0_unk00* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -899,7 +899,7 @@ long long BSShaderManager::RecursiveSetForcedDarkness(NiAVObject* apObj /* src: 
         unsigned int i = 0;  // src: GUESS (high)
         if ((unsigned short)i < self->childCount) {
             do {
-                Opaque_1414ecbb0_childObj* childObj = (Opaque_1414ecbb0_childObj*)*(void**)((char*)self->unk118 + i * 8);  // src: GUESS (medium)
+                Opaque_1414ecbb0_childObj* childObj = (Opaque_1414ecbb0_childObj*)*(void**)((char*)self->children + i * 8);  // src: GUESS (medium)
                 if (childObj)
                     BSShaderManager_RecursiveSetForcedDarkness((NiAVObject*)childObj, afForcedDarkness);
                 childCount = self->childCount;

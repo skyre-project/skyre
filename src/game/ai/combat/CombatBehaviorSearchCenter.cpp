@@ -14,7 +14,7 @@ namespace {
 // Struct_1408c7f50_unk158_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7f50_unk158_2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7f50_unk158_2) == 0x28, "Struct_1408c7f50_unk158_2 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1408c7f50_curCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7f50_curCtx {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7f50_curCtx) == 0x160, "Struct_1408c7f50_curCtx layout");
 }
@@ -43,18 +43,18 @@ namespace {
 // Struct_1408c7f50_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c7f50_threadCtx {
     unsigned char _pad_0[0x158];
-    Struct_1408c7f50_unk158* unk158;  // 158
+    Struct_1408c7f50_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7f50_threadCtx) == 0x160, "Struct_1408c7f50_threadCtx layout");
 }
 namespace {
 // Struct_1408c7f50_procObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c7f50_procObj {
-    void* unk00;  // 00
+    void* searchLocation;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
-    unsigned int unk28;  // 28
+    unsigned int actorHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* actor;  // D0  src: GUESS (low)
 };
@@ -135,15 +135,15 @@ void CombatBehaviorSearchCenter::Enter() {
     volatile long** out /* src: GUESS (medium) */ = (volatile long**)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block
     Struct_1408c7f50_threadCtx* threadCtx = (Struct_1408c7f50_threadCtx*)tls->unk6A0;  // src: GUESS (medium) per-thread context
-    Struct_1408c7f50_procObj* procObj = (threadCtx->unk158)->unk20;  // src: GUESS (low) owner object
+    Struct_1408c7f50_procObj* procObj = (threadCtx->controller)->unk20;  // src: GUESS (low) owner object
 
     Actor* actor;  // src: GUESS (medium) actor being resolved
     unsigned int handle;  // src: GUESS (medium) handle of actor
-    if (procObj->unkC8 != 0) {
+    if (procObj->useActorPointers != 0) {
         actor = (Actor*)procObj->actor;
         handle = 0;
     } else {
-        handle = procObj->unk28;
+        handle = procObj->actorHandle;
         actor = nullptr;
     }
 
@@ -159,7 +159,7 @@ void CombatBehaviorSearchCenter::Enter() {
     }
     refPair.ptr = (char*)actor;
 
-    Actor* procObj2 = (Actor*)(threadCtx->unk158)->unk20;  // src: GUESS (low) owner object
+    Actor* procObj2 = (Actor*)(threadCtx->controller)->unk20;  // src: GUESS (low) owner object
     Struct_1408c7f50_subObj* subObj = (Struct_1408c7f50_subObj*)*(char**)procObj2;  // src: GUESS (low) sub-object
 
     PosData pos;  // src: GUESS (medium) position and cell
@@ -185,7 +185,7 @@ void CombatBehaviorSearchCenter::Enter() {
                 pos.y = query.data[1];
                 pos.z = query.data[2];
                 Struct_1408c7f50_curCtx* curCtx = (Struct_1408c7f50_curCtx*)tls->unk6A0;  // src: GUESS (medium) per-thread context
-                Opaque_1408c7f50_curObj* curObj = (Opaque_1408c7f50_curObj*)((Struct_1408c7f50_unk158_2*)curCtx->unk158)->unk20;  // src: GUESS (low) owner object
+                Opaque_1408c7f50_curObj* curObj = (Opaque_1408c7f50_curObj*)((Struct_1408c7f50_unk158_2*)curCtx->controller)->combatController;  // src: GUESS (low) owner object
                 if (((CombatController*)curObj)->CheckMovement((Struct_1408c78c0*)&pos.x, 0.0f)) {
                     volatile long* pathRes = (volatile long*)CombatPathUtilities_CreatePath_ecad0((char*)actor, (int*)&pos.x, fCombatSearchCenterRadius, 1);  // src: GUESS (medium) path result
                     BSTSmartPointer_CombatPath_Set(out, pathRes);

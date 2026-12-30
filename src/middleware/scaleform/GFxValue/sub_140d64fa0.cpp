@@ -13,9 +13,9 @@ namespace {
 // Struct_140d64fa0_unk98_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d64fa0_unk98_b {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* pFilters;  // F8  src: GUESS (low) (field of GFxSprite)
     unsigned char _pad_100[0x248];
-    unsigned char unk348;  // 348
+    unsigned char flags;  // 348  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d64fa0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d64fa0_v10 {
     unsigned char _pad_0[0x19];
-    unsigned char unk19;  // 19
+    unsigned char hasTempFilter;  // 19  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d64fa0_v10) == 0x1A, "Struct_140d64fa0_v10 layout");
 }
@@ -67,7 +67,7 @@ extern "C" char sub_140d64fa0(GFxSprite* self, GFxSprite* poldChar, Struct_140d3
     GFxASCharacter_CopyPhysicalProperties(pnewChar, poldChar);
     if ((*(int (**)(void*))((Struct_140d64fa0_unk98*)pnewChar->unk98)->unk10)(&pnewChar->unk98) == 2 &&
         (*(int (**)(void*))((Struct_140d64fa0_unk98*)poldChar->unk98)->unk10)(&poldChar->unk98) == 2) {
-        ch = ((Struct_140d64fa0_unk98_b*)(GASObjectInterface_ToSprite_14810(&poldChar->unk98)))->unk348;
+        ch = ((Struct_140d64fa0_unk98_b*)(GASObjectInterface_ToSprite_14810(&poldChar->unk98)))->flags;
         GFxSprite* newSprite = GASObjectInterface_ToSprite_14810(&pnewChar->unk98);
         unk348 = newSprite->unk348;
         if (ch & 0x20)
@@ -75,9 +75,9 @@ extern "C" char sub_140d64fa0(GFxSprite* self, GFxSprite* poldChar, Struct_140d3
         else
             newFlags = unk348 & 0xDF;
         newSprite->unk348 = newFlags;
-        Struct_140d64fa0_v10* oldHandlers = (Struct_140d64fa0_v10*)((Struct_140d64fa0_unk98_b*)(GASObjectInterface_ToSprite_14810(&poldChar->unk98)))->unkF8;
+        Struct_140d64fa0_v10* oldHandlers = (Struct_140d64fa0_v10*)((Struct_140d64fa0_unk98_b*)(GASObjectInterface_ToSprite_14810(&poldChar->unk98)))->pFilters;
         if (oldHandlers) {
-            if (oldHandlers->unk19) {
+            if (oldHandlers->hasTempFilter) {
                 GArray_GFxFilterDesc_ctor(pheapAddr, oldHandlers);
                 GArrayData_Resize_36ed0(pheapAddr, pheapAddr[1] - 1);
                 Struct_140d64fa0* unk00 = (Struct_140d64fa0*)pnewChar->unk00;

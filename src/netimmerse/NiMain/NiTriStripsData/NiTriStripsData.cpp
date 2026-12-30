@@ -16,7 +16,7 @@
 namespace {
 // Struct_140f18540_stripLengths_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f18540_stripLengths_el {
-    unsigned char unk00[0x2];  // 00
+    unsigned char stripLength[0x2];  // 00  src: GUESS (medium)
 };
 }
 struct Opaque_140f18700_lists;
@@ -36,8 +36,8 @@ namespace {
 // Struct_140f18540_pool: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f18540_pool {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* nextFree;                        // 10  src: GUESS (medium)
+    int allocCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f18540_pool) == 0x20, "Struct_140f18540_pool layout");
@@ -108,9 +108,9 @@ void NiTriStripsData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
         char* stripLengths;  // src: GUESS (medium)
         if (allocator) {
             Struct_140f18540_pool* pool = (Struct_140f18540_pool*)self->GetGroup();  // src: GUESS (low)
-            stripLengths = (char*)pool->unk10;
-            ++pool->unk18;
-            pool->unk10 = (char*)&((Struct_140f18540_stripLengths_el*)stripLengths)[stripCount];
+            stripLengths = (char*)pool->nextFree;
+            ++pool->allocCount;
+            pool->nextFree = (char*)&((Struct_140f18540_stripLengths_el*)stripLengths)[stripCount];
         } else {
             stripLengths = (char*)crt_NiMalloc(2LL * stripCount);
         }
@@ -130,9 +130,9 @@ void NiTriStripsData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
             char* stripLists;  // src: GUESS (medium)
             if (self->GetGroup()) {
                 Struct_140f18540_pool* pool2 = (Struct_140f18540_pool*)self->GetGroup();  // src: GUESS (low)
-                stripLists = (char*)pool2->unk10;
-                ++pool2->unk18;
-                pool2->unk10 = stripLists + totalBytes;
+                stripLists = (char*)pool2->nextFree;
+                ++pool2->allocCount;
+                pool2->nextFree = stripLists + totalBytes;
             } else {
                 stripLists = (char*)crt_NiMalloc(2LL * totalCount);
             }

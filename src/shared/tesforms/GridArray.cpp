@@ -11,7 +11,7 @@ namespace {
 // Struct_1403dbcf0_cursor: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403dbcf0_cursor {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -30,9 +30,9 @@ namespace {
 // Struct_1403dbcf0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dbcf0_item {
     unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
+    unsigned char cellState;  // 44  src: GUESS (low)
     unsigned char _pad_45[0x4F];
-    unsigned int unk94;  // 94
+    unsigned int itemCapacity;  // 94  src: GUESS (medium)
     unsigned char _pad_98[0x18];
     long long itemList;  // B0  src: GUESS (low)
 };
@@ -83,7 +83,7 @@ LABEL_INNER:
     if (result != 1)
         goto LABEL_32;
     item = (Struct_1403dbcf0_item*)*(long long*)GridCellArray_Get((GridCellArray*)this, (char*)(unsigned long long)row, (char*)(unsigned long long)col);
-    if (item && item->unk44 == 7) {
+    if (item && item->cellState == 7) {
         if (!target)
             goto LABEL_9;
         if (target == (long long)item) {
@@ -114,18 +114,18 @@ LABEL_9:
     cursor = nullptr;
     itemList = item->itemList;
     if (itemList) {
-        rangeEnd = (unsigned long long)itemList + 0x10ULL * item->unk94;
+        rangeEnd = (unsigned long long)itemList + 0x10ULL * item->itemCapacity;
         stopScan = 0;
         cursor = (long long*)itemList;
         do {
             if ((unsigned long long)cursor >= rangeEnd)
                 break;
-            if (((Struct_1403dbcf0_cursor*)cursor)->unk08)
+            if (((Struct_1403dbcf0_cursor*)cursor)->next)
                 stopScan = 1;
             else
                 cursor += 2;
         } while (!stopScan);
-        cursorEnd = (long long*)&((Struct_1403dbcf0_itemList_el*)itemList)[item->unk94];
+        cursorEnd = (long long*)&((Struct_1403dbcf0_itemList_el*)itemList)[item->itemCapacity];
     } else {
         cursorEnd = nullptr;
     }
@@ -136,7 +136,7 @@ LABEL_9:
         result = CheckRefAgainstConditionsFunc_operator(ctxValue, (TESForm*)*cursor);
         do
             cursor += 2;
-        while ((unsigned long long)cursor < rangeEnd && !((Struct_1403dbcf0_cursor*)cursor)->unk08);
+        while ((unsigned long long)cursor < rangeEnd && !((Struct_1403dbcf0_cursor*)cursor)->next);
     }
     lockPtr = guard;
     if (lockPtr) {

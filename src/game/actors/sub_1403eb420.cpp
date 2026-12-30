@@ -9,8 +9,8 @@ namespace {
 // Struct_1403eb420_elements: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403eb420_elements {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    void* unk10;                        // 10
+    unsigned char mapped[0x8];  // +08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403eb420_elements) == 0x18, "Struct_1403eb420_elements layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1403eb420_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403eb420_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403eb420_self) == 0x8, "Struct_1403eb420_self layout");
 }
@@ -36,9 +36,9 @@ extern "C" void sub_1403eb420(clib::BSTScatterTableBody* self) noexcept {
       do {
         count--;
         // Only entries with a non-null chain link at +0x10 need teardown.
-        if (entry->unk10 != nullptr) {
-          EmptyFunction_ebe90(entry, entry->unk08);
-          entry->unk10 = nullptr;
+        if (entry->next != nullptr) {
+          EmptyFunction_ebe90(entry, entry->mapped);
+          entry->next = nullptr;
           BSFixedString_Release(entry);
         }
         ++entry;
@@ -48,11 +48,11 @@ extern "C" void sub_1403eb420(clib::BSTScatterTableBody* self) noexcept {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(entry, 0);
-    *(long long*)((Struct_1403eb420_self*)self)->unk04 = 0;
+    *(long long*)((Struct_1403eb420_self*)self)->capacityAndFree = 0;
     self->entries = 0;
     self->good = 0;
   } else {
-    *(long long*)((Struct_1403eb420_self*)self)->unk04 = 0;
+    *(long long*)((Struct_1403eb420_self*)self)->capacityAndFree = 0;
     self->good = 0;
   }
 }

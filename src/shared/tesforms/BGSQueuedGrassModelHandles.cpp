@@ -24,7 +24,7 @@ struct Struct_140206560_self {
     unsigned char _pad_8[0x30];
     void* unk38;  // 38
     unsigned char _pad_40[0x40];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140206560_self) == 0x88, "Struct_140206560_self layout");
 }
@@ -51,7 +51,7 @@ BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles::Construct(unsigned long 
         self->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
         // Initial state dword; 0x80000000 is the value the ctor sets.
         this->entryCapacity = 0x80000000u;
-        BSTArrayBase_ctor(&self->unk80);
+        BSTArrayBase_ctor(&self->entryArray);
         // Switch to the derived vtables.
         self->unk00 = BGSQueuedGrassModelHandles_vftable;
         self->unk38 = BGSQueuedGrassModelHandles_vftable_BSResource_IEntryDB_PostFlushNotify;

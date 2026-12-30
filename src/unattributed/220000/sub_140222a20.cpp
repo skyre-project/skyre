@@ -7,11 +7,11 @@ namespace {
 // Struct_140222a20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140222a20_self {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long primaryCount;                    // 10  src: GUESS (low)
+    long long secondaryItems;                    // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long secondaryCount;                    // 28  src: GUESS (low)
+    long long ownedHelper;                    // 30  src: GUESS (low)
     long long unk38;                    // 38
 };
 static_assert(sizeof(Struct_140222a20_self) == 0x40, "Struct_140222a20_self layout");
@@ -25,12 +25,12 @@ __forceinline void rel8(long long* o) {
 }
 }
 extern "C" void* sub_140222a20(Struct_140222a20_self* self, unsigned flags /* src: GUESS (medium) */) {
-    void** owned = (void**)self->unk30;  // src: GUESS (medium)
+    void** owned = (void**)self->ownedHelper;  // src: GUESS (medium)
     if (owned) ((PolymorphicObject*)owned)->DeletingDtor(1);
-    self->unk30 = 0;
+    self->ownedHelper = 0;
     self->unk38 = 0;
     unsigned index = 0;  // src: GUESS (high)
-    if ((int)self->unk10 != 0) {
+    if ((int)self->primaryCount != 0) {
         do {
             long long** slot = (long long**)(*(long long*)self + (unsigned long long)index * 8);  // src: GUESS (medium)
             long long* obj = *slot;  // src: GUESS (medium)
@@ -39,21 +39,21 @@ extern "C" void* sub_140222a20(Struct_140222a20_self* self, unsigned flags /* sr
                 rel8(obj);
             }
             ++index;
-        } while (index < *(unsigned int*)&self->unk10);
+        } while (index < *(unsigned int*)&self->primaryCount);
     }
     index = 0;
-    if ((int)self->unk28 != 0) {
+    if ((int)self->secondaryCount != 0) {
         do {
-            long long** slot = (long long**)(self->unk18 + (unsigned long long)index * 8);  // src: GUESS (medium)
+            long long** slot = (long long**)(self->secondaryItems + (unsigned long long)index * 8);  // src: GUESS (medium)
             long long* obj = *slot;  // src: GUESS (medium)
             if (obj) {
                 *slot = 0;
                 rel8(obj);
             }
             ++index;
-        } while (index < *(unsigned int*)&self->unk28);
+        } while (index < *(unsigned int*)&self->secondaryCount);
     }
-    BSTSmartPointerArray_dtor_22980(&self->unk18);
+    BSTSmartPointerArray_dtor_22980(&self->secondaryItems);
     BSTSmartPointerArray_dtor_22980(self);
     if (flags & 1) operator_delete_sized(self, 0x48);
     return self;

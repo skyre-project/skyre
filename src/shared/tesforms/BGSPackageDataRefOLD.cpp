@@ -70,9 +70,9 @@ namespace {
 struct Struct_14044dd90_form {
     Struct_14044dd90_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x48];
-    Struct_14044dd90_parent* unk60;  // 60
+    Struct_14044dd90_parent* parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044dd90_form) == 0x68, "Struct_14044dd90_form layout");
 }
@@ -226,15 +226,15 @@ void BGSPackageDataRefOLD::GetDescription(Opaque_14044dd90_out__p* out__p) {
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);
     Struct_14044dd90_form* form = (Struct_14044dd90_form*)ref.p;  // src: GUESS (medium)
     if (form) {
-        Struct_14044dd90_parent* parent = form->unk60;  // src: GUESS (medium)
+        Struct_14044dd90_parent* parent = form->parentCell;  // src: GUESS (medium)
         if (parent) {
             unsigned parentId = parent->parentId;  // src: GUESS (medium)
-            unsigned selfId = form->unk14;  // src: GUESS (medium)
+            unsigned selfId = form->formID;  // src: GUESS (medium)
             const char* parentName = (*(const char* (**)(char*))(parent->unk00)->unk190)((char*)parent);  // src: GUESS (low)
             const char* selfName = (*(const char* (**)(char*))(form->unk00)->unk190)((char*)form);  // src: GUESS (low)
             FormatString_27190(out, "%s (%08X) in %s (%08X)", selfName, selfId, parentName, parentId);
         } else {
-            unsigned selfId = form->unk14;  // src: GUESS (medium)
+            unsigned selfId = form->formID;  // src: GUESS (medium)
             const char* selfName = (*(const char* (**)(char*))(form->unk00)->unk190)((char*)form);  // src: GUESS (low)
             FormatString_27190(out, "%s (%08X)", selfName, selfId);
         }

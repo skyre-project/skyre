@@ -50,9 +50,9 @@ namespace {
 // Struct_140304450_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140304450_obj {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int entryCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140304450_obj) == 0x28, "Struct_140304450_obj layout");
@@ -166,12 +166,12 @@ BSExtraData* ExtraUsedMarkers::DeletingDtor(unsigned int freeSelf /* src: GUESS 
     SKD_FN(140304450);
     ExtraUsedMarkers* self = this;
     Struct_140304450_obj* obj = (Struct_140304450_obj*)self;  // src: GUESS (medium)
-    if (obj->unk10) {
-        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &obj->unk10);
-        obj->unk20 = 0;
+    if (obj->entries) {
+        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &obj->entries);
+        obj->entryCount = 0;
     }
-    CallNoexcept(BSTArrayBase_dtor_e0ca0, &obj->unk20);
-    CallNoexcept(BSTArrayHeapAllocator_dtor, &obj->unk10);
+    CallNoexcept(BSTArrayBase_dtor_e0ca0, &obj->entryCount);
+    CallNoexcept(BSTArrayHeapAllocator_dtor, &obj->entries);
     (*(void**)self) = BSExtraData_vftable;  // reset vtable to base
     if ((freeSelf & 1) != 0)
         CallNoexcept(operator_delete_sized, self, 0x28);

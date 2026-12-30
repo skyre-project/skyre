@@ -14,7 +14,7 @@ namespace {
 // Struct_140606ec0_cloned: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140606ec0_cloned {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140606ec0_cloned) == 0x28, "Struct_140606ec0_cloned layout");
@@ -24,8 +24,8 @@ namespace {
 // Struct_140606ec0_queueObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140606ec0_queueObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x370];         // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk378[0x8];          // 378  src: SHAPE (embedded object: address only)
+    unsigned char messages[0x370];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
+    unsigned char poolUsed[0x8];          // 378  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
 };
 static_assert(sizeof(Struct_140606ec0_queueObj) == 0x380, "Struct_140606ec0_queueObj layout");
 }
@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140606ec0_queueObj) == 0x380, "Struct_140606ec0_queu
 namespace {
 // Struct_140606ec0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140606ec0_slot {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long factory;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140606ec0_slot) == 0x18, "Struct_140606ec0_slot layout");
@@ -144,13 +144,13 @@ void noCreationsDownloadedCallback::Run(char mode /* src: GUESS (low) */) {
         if (slot->next != 0) {
             unsigned long long key = (uint64_t)lookupCtx->bsUIMessageData.data;
             void* sentinel = MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry;
-            while (slot->unk00 != key) {
+            while (slot->key != key) {
                 slot = (Struct_140606ec0_slot*)slot->next;
                 if (slot == sentinel) {
                     goto after_lookup;
                 }
             }
-            void* val = reinterpret_cast<void*>(slot->unk08);
+            void* val = reinterpret_cast<void*>(slot->factory);
             if (val) {
                 cloned = (Struct_140606ec0_cloned*)(*reinterpret_cast<char* (**)(void*, void*)>(*reinterpret_cast<char**>(val) + 0x8))(val, sentinel);
             }
@@ -159,11 +159,11 @@ void noCreationsDownloadedCallback::Run(char mode /* src: GUESS (low) */) {
 
 after_lookup:
     *(unsigned char*)&cloned->unk20 = 1;
-    BSFixedString_assign_b11e0(reinterpret_cast<char**>((char*)&cloned->unk18), reinterpret_cast<char**>((char*)&g_pInterfaceStrings->cancelLoading));
+    BSFixedString_assign_b11e0(reinterpret_cast<char**>((char*)&cloned->text), reinterpret_cast<char**>((char*)&g_pInterfaceStrings->cancelLoading));
 
     InterfaceStrings* srcCtx = g_pInterfaceStrings;
     Struct_140606ec0_queueObj* queueObj = (Struct_140606ec0_queueObj*)g_pUIMessageQueue;
-    unsigned int idx = *(unsigned int*)&queueObj->unk378;
+    unsigned int idx = *(unsigned int*)&queueObj->poolUsed;
 
     if (idx < 0x40) {
         QueueEntry* entry = reinterpret_cast<QueueEntry*>((char*)queueObj + ((static_cast<unsigned long long>(idx) + 0x1CULL) << 5));
@@ -173,10 +173,10 @@ after_lookup:
         entry->flag = 1;
 
         QueueEntry* arg = reinterpret_cast<QueueEntry*>(
-            (char*)queueObj + ((static_cast<unsigned long long>(*(unsigned int*)&queueObj->unk378) + 0x1CULL) << 5));
-        void* qIface = &queueObj->unk08;
+            (char*)queueObj + ((static_cast<unsigned long long>(*(unsigned int*)&queueObj->poolUsed) + 0x1CULL) << 5));
+        void* qIface = &queueObj->messages;
         (*reinterpret_cast<bool (**)(void*, QueueEntry**)>(*reinterpret_cast<char**>(qIface) + 0x8))(qIface, &arg);
-        ++*(unsigned int*)&queueObj->unk378;
+        ++*(unsigned int*)&queueObj->poolUsed;
     } else {
         QueueEntry* entry = new QueueEntry();
         QueueEntry* arg = entry;
@@ -185,7 +185,7 @@ after_lookup:
         entry->item = (char*)cloned;
         entry->flag = 0;
 
-        void* qIface = &queueObj->unk08;
+        void* qIface = &queueObj->messages;
         if (!(*reinterpret_cast<bool (**)(void*, QueueEntry**)>(*reinterpret_cast<char**>(qIface) + 0x8))(qIface, &arg)) {
             delete arg;
         }

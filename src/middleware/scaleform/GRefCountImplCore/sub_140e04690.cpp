@@ -8,13 +8,13 @@
 namespace {
 // Struct_140e04690_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e04690_v3 {
-    unsigned short unk00;  // 00
+    unsigned short typeAndFlags;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char imageMatrix[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e04690_v3) == 0x28, "Struct_140e04690_v3 layout");
 }
@@ -30,8 +30,8 @@ extern "C" GFxFillStyle* sub_140e04690(GFxLineStyle* self) {
     if (memory) {
         memory->unk10 = 0;
         memory->unk18 = 0;
-        GFxMatrix2D_SetIdentity(&memory->unk20);
-        fillStyle->unk00 = 0x200;
+        GFxMatrix2D_SetIdentity(&memory->imageMatrix);
+        fillStyle->typeAndFlags = 0x200;
         fillStyle->unk08 = 0;
         *(void**)&self->pComplexFill = fillStyle;
         return (GFxFillStyle*)fillStyle;

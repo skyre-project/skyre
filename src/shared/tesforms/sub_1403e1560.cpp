@@ -5,7 +5,7 @@ namespace {
 // Struct_1403e1560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e1560_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stageItems[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e1560_self) == 0x10, "Struct_1403e1560_self layout");
 }
@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1403e1560_self) == 0x10, "Struct_1403e1560_self layo
 namespace {
 // Struct_1403e1560_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e1560_head {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e1560_head) == 0x10, "Struct_1403e1560_head layout");
@@ -25,10 +25,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* BSSimpleList_TESQuestStageItem_dtor(void* p);  // 140383770
 
 extern "C" void* sub_1403e1560(Struct_1403e1560_self* self /* src: GUESS (medium) */) {
-    Struct_1403e1560_head* head = (Struct_1403e1560_head*)&self->unk08;  // src: GUESS (medium) list head stored at +8
+    Struct_1403e1560_head* head = (Struct_1403e1560_head*)&self->stageItems;  // src: GUESS (medium) list head stored at +8
     if (head) {
         while (!sub_1403e24c0(head)) {
-            long long child = head->unk00;  // src: GUESS (medium) first node of the list
+            long long child = head->item;  // src: GUESS (medium) first node of the list
             if (child) {
                 TESCondition_dtor((Node**)child);
                 operator_delete_sized((void*)child, 0x28);
@@ -36,12 +36,12 @@ extern "C" void* sub_1403e1560(Struct_1403e1560_self* self /* src: GUESS (medium
             Struct_1403e1560_head* next = (Struct_1403e1560_head*)head->next;  // src: GUESS (medium) node after the head
             if (next) {
                 head->next = next->next;
-                head->unk00 = next->unk00;
+                head->item = next->item;
                 next->next = 0;  // unlink before freeing
                 BSSimpleList_TESQuestStageItem_dtor(next);
                 operator_delete_sized(next, 0x10);
             } else {
-                head->unk00 = 0;
+                head->item = 0;
             }
         }
     }

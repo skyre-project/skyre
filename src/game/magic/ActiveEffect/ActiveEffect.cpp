@@ -287,16 +287,16 @@ namespace {
 // Struct_1405bc2d0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405bc2d0_item {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;            // 40
-    Struct_1405bc2d0_item_unk48* unk48;  // 48
+    unsigned long long spell;            // 40  src: GUESS (low) (field of ActiveEffect)
+    Struct_1405bc2d0_item_unk48* effect;  // 48  src: GUESS (low) (field of ActiveEffect)
 };
 static_assert(sizeof(Struct_1405bc2d0_item) == 0x50, "Struct_1405bc2d0_item layout");
 }
 namespace {
 // Struct_1405bc2d0_itemList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405bc2d0_itemList {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bc2d0_itemList) == 0x10, "Struct_1405bc2d0_itemList layout");
 }
@@ -1079,16 +1079,16 @@ void ActiveEffect::SaveActiveEffectList(BGSSaveGameBuffer* self /* src: GUESS (m
     BGSSaveGameBuffer* const saveBuf = self;  // src: GUESS (medium)
     unsigned recordCount = 0;  // src: GUESS (high)
     unsigned startPos = saveBuf->StartVariableSizedValue();  // src: GUESS (low) bracket open marker
-    for (; itemList; itemList = (Struct_1405bc2d0_itemList*)itemList->unk08) {
-        Struct_1405bc2d0_item* item = (Struct_1405bc2d0_item*)itemList->unk00;  // src: GUESS (medium)
+    for (; itemList; itemList = (Struct_1405bc2d0_itemList*)itemList->next) {
+        Struct_1405bc2d0_item* item = (Struct_1405bc2d0_item*)itemList->item;  // src: GUESS (medium)
         if (item) {
             ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)(
-                (char*)self, item->unk40, 0);
-            char flag = MagicItem_GetEffectItemIndex((MagicItem*)item->unk40,  // src: GUESS (low)
-                                                     item->unk48);  // src: GUESS (low)
+                (char*)self, item->spell, 0);
+            char flag = MagicItem_GetEffectItemIndex((MagicItem*)item->spell,  // src: GUESS (low)
+                                                     item->effect);  // src: GUESS (low)
             ((void (*)(BGSSaveGameBuffer*, const void*, unsigned int, int, int))BGSSaveGameBuffer_SaveDataEndian)(
                 self, &flag, 1, 1, 0);
-            BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, item->unk48->baseEffect->unkC0);
+            BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, item->effect->baseEffect->unkC0);
             unsigned itemStart = saveBuf->StartVariableSizedValue();  // src: GUESS (low) per-item open marker
             int posBefore = saveBuf->bufferPosition;  // src: GUESS (medium) buffer pos before record
             ActiveEffect* activeItem = (ActiveEffect*)item;  // src: GUESS (medium) vtbl slot 8 = SaveGame

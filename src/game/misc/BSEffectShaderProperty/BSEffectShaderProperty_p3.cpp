@@ -12,7 +12,7 @@ namespace {
 // Struct_14152aa80_material_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152aa80_material_2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char color[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152aa80_material_2) == 0x50, "Struct_14152aa80_material_2 layout");
 }
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_14152aa80_material) == 0x50, "Struct_14152aa80_mater
 namespace {
 // Struct_14152aa80_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14152aa80_src {
-    void* unk00;  // 00
+    void* color;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152aa80_src) == 0x8, "Struct_14152aa80_src layout");
 }
@@ -47,7 +47,7 @@ namespace {
 struct Struct_14152aa80_node {
     Struct_14152aa80_unk00* unk00;  // 00
     unsigned char _pad_8[0x120];
-    void* unk128;  // 128
+    void* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152aa80_node) == 0x130, "Struct_14152aa80_node layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_14152aa80_branch: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14152aa80_branch {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -128,18 +128,18 @@ unsigned int BSEffectShaderProperty::UpdateMaterialDataRecursive(void* src__p) {
     if (!node)
         return 0;
     if ((*(char* (**)(void*))(node->unk00)->unk38)(node)) {
-        char* shaderObj = (char*)node->unk128;  // src: GUESS (low)
+        char* shaderObj = (char*)node->shaderProperty;  // src: GUESS (low)
         if (shaderObj) {
             // RTTI check: only refresh when the attached object is the expected shader type
             if ((*(char* (**)(void*))(*(char**)shaderObj + 0x10))(shaderObj) == BSEffectShaderProperty_ms_RTTI) {
-                BSShaderProperty* shaderProp = (BSShaderProperty*)node->unk128;  // src: GUESS (medium)
+                BSShaderProperty* shaderProp = (BSShaderProperty*)node->shaderProperty;  // src: GUESS (medium)
                 if (shaderProp) {
                     BSShaderMaterial* material = shaderProp->material;  // src: GUESS (medium)
                     if (material->uniqueCode == 0) {
                         shaderProp->SetMaterial(material, true);
                         material = shaderProp->material;
                     }
-                    _mm_storeu_si128((__m128i*)&(*(unsigned char(*)[8])((Struct_14152aa80_material_2*)material)->unk48), _mm_loadu_si128((__m128i*)src->unk00));
+                    _mm_storeu_si128((__m128i*)&(*(unsigned char(*)[8])((Struct_14152aa80_material_2*)material)->color), _mm_loadu_si128((__m128i*)src->color));
                 }
             }
         }
@@ -152,7 +152,7 @@ unsigned int BSEffectShaderProperty::UpdateMaterialDataRecursive(void* src__p) {
     if (childCount) {
         unsigned long long childOffset = 0;
         while (status != 1) {
-            unsigned int childStatus = sub_14152aa80((Struct_14152aa80_node*)(*(char**)((char*)branch->unk118 + childOffset)), src);  // src: GUESS (low)
+            unsigned int childStatus = sub_14152aa80((Struct_14152aa80_node*)(*(char**)((char*)branch->children + childOffset)), src);  // src: GUESS (low)
             ++childIndex;
             childOffset += 8;
             status = childStatus;

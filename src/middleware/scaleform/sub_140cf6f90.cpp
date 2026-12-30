@@ -9,7 +9,7 @@ namespace {
 // Struct_140cf6f90_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf6f90_e {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int index;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -30,7 +30,7 @@ __forceinline unsigned char bit27(unsigned f) {
 }
 }
 extern "C" void sub_140cf6f90(GRefCountCollector_323* pool, Struct_140cf6f90_e* e) {
-    unsigned f = e->unk10;
+    unsigned f = e->refCount;
     if (hiBit(f) && !(bit27(f) & 1)) {
         unsigned idx = e->index;
         if ((unsigned long long)(idx + 1) != pool->unk10) {
@@ -40,8 +40,8 @@ extern "C" void sub_140cf6f90(GRefCountCollector_323* pool, Struct_140cf6f90_e* 
         } else {
             GArrayPagedBase_GRefCountBaseGC_323_Resize(&pool->unk10, idx);
         }
-        f = e->unk10 & 0x7fffffffu;
-        e->unk10 = f;
+        f = e->refCount & 0x7fffffffu;
+        e->refCount = f;
         if (!(bit27(f) & 1)) e->index = 0xffffffffu;
     }
 }

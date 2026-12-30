@@ -21,24 +21,24 @@ namespace {
 // Struct_14122f740_agentPtr: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14122f740_agentPtr {
     unsigned char _pad_0[0xC8];
-    char* unkC8;                        // C8
-    unsigned int unkD0;                 // D0
+    char* path;                        // C8  src: GUESS (medium)
+    unsigned int flags;                 // D0  src: GUESS (low)
     unsigned char _pad_D4[0x24];
-    char* unkF8;  // F8
+    char* parameters;  // F8  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14122f840_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14122f840_this {
-    unsigned char unk00[0x18];  // 00
+    unsigned char ownerBytes[0x18];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_14122f8f0_this_b: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_14122f8f0_this_b {
-    unsigned char unk00[0x18];  // 00
+    unsigned char ownerBytes[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_14122f740_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122f740_v8 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122f740_v8) == 0xC, "Struct_14122f740_v8 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_14122f740_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122f740_v9 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14122f740_v9) == 0x10, "Struct_14122f740_v9 layout");
@@ -75,7 +75,7 @@ namespace {
 // Struct_14122f8f0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122f8f0_slot {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14122f8f0_slot) == 0x10, "Struct_14122f8f0_slot layout");
@@ -94,8 +94,8 @@ namespace {
 // Struct_14122f840_outResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122f840_outResult {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    float unk38;                        // 38
+    unsigned char location[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float radius;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122f840_outResult) == 0x3C, "Struct_14122f840_outResult layout");
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_14122f8f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122f8f0_this {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int state;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122f8f0_this) == 0x1C, "Struct_14122f8f0_this layout");
 }
@@ -147,9 +147,9 @@ struct Struct_14122f740_a1 {
     unsigned char _pad_8[0x14];
     float deceleration;  // 1C  src: GUESS (low)
     unsigned char _pad_20[0x58];
-    unsigned char unk78[0x10];          // 78
+    unsigned char lock[0x10];          // 78  src: GUESS (medium)
     void* path;                        // 88  src: GUESS (low)
-    bool unk90;                         // 90
+    bool isPending;                         // 90  src: GUESS (low)
     unsigned char _pad_91[0x7];
 };
 static_assert(sizeof(Struct_14122f740_a1) == 0x98, "Struct_14122f740_a1 layout");
@@ -412,25 +412,25 @@ long long MovementPathManagerAgentAvoidBox::SetNewPath(void** agentPtr /* src: G
     Struct_14122f740_a1* pathManager = (Struct_14122f740_a1*)this;
     long long result;
     if (bUseActorAvoidBox_Pathfinding) {
-        LockGuard g((char*)&pathManager->unk78);
+        LockGuard g((char*)&pathManager->lock);
         ((IMovementPathManagerAgent*)pathManager)->ClearPath();
-        char* parameters = ((Struct_14122f740_agentPtr*)(*agentPtr))->unkF8;
+        char* parameters = ((Struct_14122f740_agentPtr*)(*agentPtr))->parameters;
         float deceleration;  // src: GUESS (confidence: high)
         if (parameters)
             deceleration = ((IMovementParameters*)parameters)->GetDeceleration();
         else
             deceleration = 2.0f;
         pathManager->deceleration = deceleration;
-        pathManager->unk90 = (((Struct_14122f740_agentPtr*)(*agentPtr))->unkD0 & 0xc) != 8;
+        pathManager->isPending = (((Struct_14122f740_agentPtr*)(*agentPtr))->flags & 0xc) != 8;
         result = (long long)(*agentPtr);
-        Struct_14122f740_v8* newPath = (Struct_14122f740_v8*)((Struct_14122f740_agentPtr*)(*agentPtr))->unkC8;
+        Struct_14122f740_v8* newPath = (Struct_14122f740_v8*)((Struct_14122f740_agentPtr*)(*agentPtr))->path;
         Struct_14122f740_v9* unk88 = (Struct_14122f740_v9*)pathManager->path;
         if ((char*)newPath != (char*)unk88) {
             if (newPath)
-                _InterlockedIncrement((volatile long*)&newPath->unk08);
+                _InterlockedIncrement((volatile long*)&newPath->refCount);
             pathManager->path = newPath;
             if (unk88) {
-                unsigned r = _InterlockedExchangeAdd((volatile long*)&unk88->unk08, -1);
+                unsigned r = _InterlockedExchangeAdd((volatile long*)&unk88->refCount, -1);
                 result = r;
                 if (r == 1)
                     ((PolymorphicObject*)unk88)->DeletingDtor(1);
@@ -447,7 +447,7 @@ void MovementPathManagerAgentAvoidBox::PathManagerUpdate(long long request /* sr
     *outResult = 0;
     if (bUseActorAvoidBox_Pathfinding) {
         // lock guards the record at unk78 while the callee runs
-        char* lockAddr = (char*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f840_this*)this)[-1].unk00[0])->lock;  // src: GUESS (medium)
+        char* lockAddr = (char*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f840_this*)this)[-1].ownerBytes[0])->lock;  // src: GUESS (medium)
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lockAddr);
         LockRel lockGuard = {lockAddr};  // src: GUESS (low)
         // this-0x18 steps back from the IMovementPathManagerAgent subobject to the owner
@@ -455,8 +455,8 @@ void MovementPathManagerAgentAvoidBox::PathManagerUpdate(long long request /* sr
         *outResult = result;
         if (result == 4) {
             // code 4 carries a record copy and a float payload
-            BSPathingLocation_assign((Rec*)((Struct_14122f840_outResult*)outResult)->unk08, (const Rec*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f840_this*)this)[-1].unk00[0])->unk38);
-            ((Struct_14122f840_outResult*)outResult)->unk38 = fDefaultAvoidBoxAvoidNodeRadius_Pathfinding;
+            BSPathingLocation_assign((Rec*)((Struct_14122f840_outResult*)outResult)->location, (const Rec*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f840_this*)this)[-1].ownerBytes[0])->unk38);
+            ((Struct_14122f840_outResult*)outResult)->radius = fDefaultAvoidBoxAvoidNodeRadius_Pathfinding;
         }
     }
 }
@@ -466,15 +466,15 @@ void MovementPathManagerAgentAvoidBox::PathManagerUpdate(long long request /* sr
 void MovementPathManagerAgentAvoidBox::ClearPath() {
     SKD_FN(14122f8f0);
     if (bUseActorAvoidBox_Pathfinding) {
-        Guard guard((char*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].unk00[0])->lock);  // lock at +0x78 (unk78) (src: GUESS (low))
+        Guard guard((char*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->lock);  // lock at +0x78 (unk78) (src: GUESS (low))
         BSReadWriteLock_LockForWrite((volatile unsigned long*)guard.p);  // src: GUESS (low)
-        if (((Struct_14122f8f0_this*)this)->unk18 == 1) {
+        if (((Struct_14122f8f0_this*)this)->state == 1) {
             if (MovementAvoidBoxManager_pInstance) {
-                if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, ((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].unk00[0])->unk20)) {
+                if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, ((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->unk20)) {
                     Out out;  // src: GUESS (low)
                     out.v3 = 0xFFFFFFFF;
                     out.v4 = 0;
-                    MovementAvoidBoxResultSignal_TryGet((char*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].unk00[0])->unk78, (char*)&out);  // src: GUESS (low)
+                    MovementAvoidBoxResultSignal_TryGet((char*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->unk78, (char*)&out);  // src: GUESS (low)
                     if (out.v4) {
                         if (_InterlockedExchangeAdd((volatile long*)(out.v4)->unk08, -1) == 1)
                             ((PolymorphicObject*)out.v4)->DeletingDtor(1);
@@ -482,11 +482,11 @@ void MovementPathManagerAgentAvoidBox::ClearPath() {
                 }
             }
         }
-        ((Struct_14122f8f0_this*)this)->unk18 = 0;
-        Struct_14122f8f0_slot* slot = (Struct_14122f8f0_slot*)((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].unk00[0])->lastDoor;  // src: GUESS (medium)
+        ((Struct_14122f8f0_this*)this)->state = 0;
+        Struct_14122f8f0_slot* slot = (Struct_14122f8f0_slot*)((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->lastDoor;  // src: GUESS (medium)
         if (slot) {
-            ((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].unk00[0])->lastDoor = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&slot->unk08, -1) == 1)
+            ((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->lastDoor = 0;
+            if (_InterlockedExchangeAdd((volatile long*)&slot->refCount, -1) == 1)
                 ((PolymorphicObject*)slot)->DeletingDtor(1);
         }
     }

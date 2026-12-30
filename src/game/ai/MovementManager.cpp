@@ -42,7 +42,7 @@ namespace {
 // Struct_1411fd7a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411fd7a0_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411fd7a0_obj) == 0x10, "Struct_1411fd7a0_obj layout");
@@ -303,24 +303,24 @@ void MovementManager::Destruct_1411fd7a0() {
     }
     // Refcount at +0x8 of each object; slot 0 is the release/destroy call at zero.
     obj = (Struct_1411fd7a0_obj*)self->movementBlockedMessage;
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
+    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     obj = (Struct_1411fd7a0_obj*)self->parametersMaxWeight;
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
+    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     obj = (Struct_1411fd7a0_obj*)self->vectorMaxWeight;
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
+    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     obj = (Struct_1411fd7a0_obj*)self->floatAverage;
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
+    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     obj = (Struct_1411fd7a0_obj*)self->vectorAdd;
     if (obj) {
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);  // src: GUESS (medium)
         if (oldRefCount == 1) {
             ((PolymorphicObject*)obj)->DeletingDtor(oldRefCount);
         }

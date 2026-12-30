@@ -9,8 +9,8 @@ namespace {
 // Struct_140c64f90_v5_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c64f90_v5_2 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long classRegistry;                    // 10  src: GUESS (medium)
+    long long typeRegistry;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c64f90_v5_2) == 0x20, "Struct_140c64f90_v5_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_140c64f90_v5 {
     unsigned char _pad_0[0x10];
     long long classRegistry;                    // 10  src: GUESS (low)
-    long long unk18;                    // 18
+    long long typeRegistry;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c64f90_v5) == 0x20, "Struct_140c64f90_v5 layout");
 }
@@ -46,14 +46,14 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c64f90(hkDataArrayNative* 
     if (t == 0x14) {
         unk10 = (Struct_140c64f90_v5*)p->unk10;
         classRegistry = unk10->classRegistry;
-        unk18 = unk10->unk18;
+        unk18 = unk10->typeRegistry;
         object = *(long long*)((char*)p->unk18 + (long long)(index * p->unk24));
         goto L7;
     }
     if (t == 0x19) {
         world = (long long)p->unk10;
-        classRegistry = ((Struct_140c64f90_v5_2*)world)->unk10;
-        unk18 = ((Struct_140c64f90_v5_2*)world)->unk18;
+        classRegistry = ((Struct_140c64f90_v5_2*)world)->classRegistry;
+        unk18 = ((Struct_140c64f90_v5_2*)world)->typeRegistry;
         object = (long long)p->unk18 + (long long)(index * p->unk24);
     L7:
         variantPair = _mm_loadu_si128((__m128i*)getVariantWithMostDerivedClass(variantStorage, (long long)p->unk30, object, unk18, classRegistry));

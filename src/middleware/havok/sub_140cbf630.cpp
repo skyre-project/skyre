@@ -12,7 +12,7 @@ namespace {
 // Struct_140cbf630_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cbf630_base {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int blockSize;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140cbf630_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cbf630_tls {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* heapAllocator;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbf630_tls) == 0x60, "Struct_140cbf630_tls layout");
 }
@@ -58,7 +58,7 @@ extern "C" void** sub_140cbf630(hkPackfileData* self) {
         do {
             void* text = *(void**)((char*)(void*)self->unk58 + offset);
             Struct_140cbf630_tls* tls = (Struct_140cbf630_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            hkMemoryAllocator_SizedHeaderFree(tls->unk58, text);
+            hkMemoryAllocator_SizedHeaderFree(tls->heapAllocator, text);
             ++index;
             offset += 8;
         } while (index < (int)self->unk60);
@@ -68,7 +68,7 @@ extern "C" void** sub_140cbf630(hkPackfileData* self) {
         long long entryOffset = 0;
         do {
             char* base = (char*)(void*)self->unk68;
-            unsigned entrySize = *(unsigned*)&((Struct_140cbf630_base*)((char*)base + entryOffset))->unk08;
+            unsigned entrySize = *(unsigned*)&((Struct_140cbf630_base*)((char*)base + entryOffset))->blockSize;
             void* blockMem = *(void**)(base + entryOffset);
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* o = tls->heap;
@@ -79,7 +79,7 @@ extern "C" void** sub_140cbf630(hkPackfileData* self) {
     }
     void* unk18 = (void*)self->unk18;
     Struct_140cbf630_tls* tls = (Struct_140cbf630_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator_SizedHeaderFree(tls->unk58, unk18);
+    hkMemoryAllocator_SizedHeaderFree(tls->heapAllocator, unk18);
 
     int unk94 = (int)self->unk94;
     self->unk90 = 0;

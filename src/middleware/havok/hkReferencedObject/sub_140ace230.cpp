@@ -20,12 +20,12 @@ namespace {
 // Struct_140ace230_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ace230_e {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* node;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x10];
-    int unk70;                          // 70
-    int unk74;                          // 74
+    int childCount;                          // 70  src: GUESS (medium)
+    int firstChildIndex;                          // 74  src: GUESS (medium)
     unsigned char _pad_78[0xD];
-    char unk85;  // 85
+    char isActive;  // 85  src: GUESS (medium)
     unsigned char _pad_86[0x2];
 };
 static_assert(sizeof(Struct_140ace230_e) == 0x88, "Struct_140ace230_e layout");
@@ -85,14 +85,14 @@ extern "C" char** sub_140ace230(hkbBehaviorGraph* self, float f, unsigned long l
                 Struct_140acbb50* activeNodes = self->activeNodes;
                 long long unk00 = (long long)activeNodes->unk00;
                 Struct_140ace230_e* e = (Struct_140ace230_e*)((char*)unk00 + position);
-                if (e->unk85) {
-                    Struct_140acbb50* obj = (Struct_140acbb50*)e->unk58;
+                if (e->isActive) {
+                    Struct_140acbb50* obj = (Struct_140acbb50*)e->node;
                     (*(void (**)(void*, float))((Struct_140ace230_unk00*)obj->unk00)->unkD8)(obj, f);
                 }
-                int unk70 = e->unk70;
+                int unk70 = e->childCount;
                 int i = 0;
                 while (i < unk70) {
-                    int childSlot = e->unk74 + i;
+                    int childSlot = e->firstChildIndex + i;
                     ++i;
                     int* arr = *(int**)(self->activeNodesChildrenIndices.unk00);
                     current[arr[childSlot]] = 1;

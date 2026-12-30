@@ -25,7 +25,7 @@ namespace {
 // Struct_141055410_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141055410_v11 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* childShape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141055410_v11) == 0x18, "Struct_141055410_v11 layout");
 }
@@ -153,7 +153,7 @@ extern "C" void sub_141055410(RefCountObj* owner /* src: GUESS (low) */, ArrayA2
              i != 0xFFFFFFFF;
              i = (*(unsigned int(__fastcall**)(char*, unsigned int))(*(char**)childList + 0x18))(childList, i)) {
             Struct_141055410_v11* childEntry = (Struct_141055410_v11*)(*(char*(__fastcall**)(char*, unsigned int, char*))(*(char**)childList + 0x28))(childList, i, buf);
-            RefCountObj* child = childEntry ? (RefCountObj*)childEntry->unk10 : nullptr;
+            RefCountObj* child = childEntry ? (RefCountObj*)childEntry->childShape : nullptr;
             sub_141055410(child, pairs, a3);
         }
     }

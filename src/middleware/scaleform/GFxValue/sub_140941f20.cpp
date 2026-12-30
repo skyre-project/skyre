@@ -21,7 +21,7 @@ struct Struct_140941f20_a1 {
     void* unkB0;                        // B0
     void* unkB8;                        // B8
     void* unkC0;                        // C0
-    unsigned char unkC8[0x100];         // C8  src: SHAPE (embedded object: address only)
+    unsigned char bestSlotEntries[0x100];         // C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk1C8;                       // 1C8
 };
 static_assert(sizeof(Struct_140941f20_a1) == 0x1D0, "Struct_140941f20_a1 layout");
@@ -63,7 +63,7 @@ extern "C" void sub_140941f20(Struct_140941f20_a1* player /* src: GUESS (medium)
     if (unkC0) visitBestInClass(unkC0, &interfacePtr);
     char* unk1C8 = (char*)player->unk1C8;
     if (unk1C8) visitBestInClass(unk1C8, &interfacePtr);
-    char* unkC8 = (char*)&player->unkC8;
+    char* unkC8 = (char*)&player->bestSlotEntries;
     int remaining = 0x20;
     do {
         if (*(void**)unkC8) visitBestInClass(*(char**)unkC8, &interfacePtr);

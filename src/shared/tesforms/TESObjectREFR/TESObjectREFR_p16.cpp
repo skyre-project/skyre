@@ -69,11 +69,11 @@ namespace {
 // Struct_140301b00_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140301b00_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x2C];
-    long long unk40;  // 40
+    long long baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140301b00_ref) == 0x78, "Struct_140301b00_ref layout");
 }
@@ -120,12 +120,12 @@ BSMultiBound* TESObjectREFR::GetMultiBound(unsigned* formId /* src: GUESS (high)
     BSPointerHandleManagerInterface_GetSmartPointer(formId, &ref);  // BSPointerHandle::GetAndInvalidate
     SP20nn guard;  // src: GUESS (low)
     guard.p = (char*)ref;
-    if ((ref->unk40 == pBoundMarker || ref->unk40 == pRoomMarker) && ((ref->unk10 >> 5) & 1) == 0) {
-        subObject = (BSMultiBound*)ExtraDataList_GetMultiBoundData(&ref->unk70);  // src: GUESS (low)
+    if ((ref->baseObject == pBoundMarker || ref->baseObject == pRoomMarker) && ((ref->formFlags >> 5) & 1) == 0) {
+        subObject = (BSMultiBound*)ExtraDataList_GetMultiBoundData(&ref->extraList);  // src: GUESS (low)
         if (subObject == 0) {
             unsigned lookupId = *formId;  // src: GUESS (medium)
             subObject = (BSMultiBound*)MultiBoundMarkerData_CreateMultiBoundForRef(&lookupId);  // src: GUESS (low)
-            ExtraDataList_SetMultiBound(&ref->unk70, subObject);  // src: GUESS (low)
+            ExtraDataList_SetMultiBound(&ref->extraList, subObject);  // src: GUESS (low)
         }
     }
     return subObject;  // src: GUESS (low)

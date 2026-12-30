@@ -116,7 +116,7 @@ namespace {
 // Struct_140547a50_outArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140547a50_outArr {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140547a50_outArr) == 0x1C, "Struct_140547a50_outArr layout");
 }
@@ -355,8 +355,8 @@ static_assert(sizeof(Struct_140a0b040_node) == 0x58, "Struct_140a0b040_node layo
 namespace {
 // Struct_140bc1100_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc1100_lockOwner {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc1100_lockOwner) == 0x8, "Struct_140bc1100_lockOwner layout");
 }
@@ -838,8 +838,8 @@ namespace {
 // Struct_140bc0bf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc0bf0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x90];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char boundChannels[0x90];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
+    unsigned char updateLock[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
 };
 static_assert(sizeof(Struct_140bc0bf0_self) == 0xA8, "Struct_140bc0bf0_self layout");
 }
@@ -850,8 +850,8 @@ struct Opaque_140bc0bf0_self;
 namespace {
 // Struct_140bc0bf0_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc0bf0_lockOwner {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc0bf0_lockOwner) == 0x8, "Struct_140bc0bf0_lockOwner layout");
 }
@@ -950,7 +950,7 @@ char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low)
                         Functor g;  // src: GUESS (medium) functor for the append reserve call
                         g.vt = vtbl_1417efb40;
                         g.owner = outArr;
-                        unsigned slot = BSTArrayBase_AddUninitialized(&((Struct_140547a50_outArr*)outArr)->unk18, &g, outArr->unk10, 0x20);  // src: GUESS (medium) index of appended slot
+                        unsigned slot = BSTArrayBase_AddUninitialized(&((Struct_140547a50_outArr*)outArr)->entryCount, &g, outArr->unk10, 0x20);  // src: GUESS (medium) index of appended slot
                         g.vt = vtbl_1417e1408;
                         if (slot != 0xFFFFFFFFu) {
                             Struct_140547a50_dst* dst = &((Struct_140547a50_dst*)outArr->unk08)[slot];  // src: GUESS (medium) destination record
@@ -1672,13 +1672,13 @@ bool BSAnimationGraphManager::Save(AnimationStreamSaveGame* visitor /* src: GUES
             Struct_140bc1100_lockOwner* lockOwner = owner;  // src: GUESS (medium)
             if (lockOwner) {
                 _mm_lfence();
-                if (*(volatile long*)&lockOwner->unk00 == (long)GetCurrentThreadId()) {
-                    if (*(volatile long*)&lockOwner->unk04 == 1) {
-                        lockOwner->unk00 = 0;
+                if (*(volatile long*)&lockOwner->ownerThread == (long)GetCurrentThreadId()) {
+                    if (*(volatile long*)&lockOwner->lockCount == 1) {
+                        lockOwner->ownerThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                        _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
                     }
                 }
             }
@@ -2097,21 +2097,21 @@ bool BSAnimationGraphManager::IsChannelRegistered(void* key__p) {
     Opaque_140bc0bf0_self* self /* src: GUESS (medium) */ = (Opaque_140bc0bf0_self*)this;
     Opaque_140bc0bf0_key* key /* src: GUESS (low) */ = (Opaque_140bc0bf0_key*)key__p;
     Struct_140bc0bf0_lockOwner* lockOwner;  // src: GUESS (medium) // written by BSAutoLock, holds the owner record
-    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockOwner, ((Struct_140bc0bf0_self*)self)->unkA0);
-    int lookupResult = FindAnimationGraphChannel(((Struct_140bc0bf0_self*)self)->unk10, key, 0, g_BSAnimationGraphManager_IsChannelRegistered_data);  // src: GUESS (low)
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockOwner, ((Struct_140bc0bf0_self*)self)->updateLock);
+    int lookupResult = FindAnimationGraphChannel(((Struct_140bc0bf0_self*)self)->boundChannels, key, 0, g_BSAnimationGraphManager_IsChannelRegistered_data);  // src: GUESS (low)
     Struct_140bc0bf0_lockOwner* ownerRecord = lockOwner;  // src: GUESS (medium)
     bool found = lookupResult != -1;  // src: GUESS (medium)
     if (ownerRecord) {
         _mm_lfence();
         // Owner record: [0] = thread id, [4] = recursion count
-        if (*(volatile long*)&ownerRecord->unk00 == (long)GetCurrentThreadId()) {
-            if (*(volatile long*)&ownerRecord->unk04 == 1) {
-                ownerRecord->unk00 = 0;
+        if (*(volatile long*)&ownerRecord->ownerThread == (long)GetCurrentThreadId()) {
+            if (*(volatile long*)&ownerRecord->lockCount == 1) {
+                ownerRecord->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&ownerRecord->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&ownerRecord->lockCount, 0, 1);
                 return found;  // src: GUESS (low)
             }
-            _InterlockedDecrement((volatile long*)&ownerRecord->unk04);
+            _InterlockedDecrement((volatile long*)&ownerRecord->lockCount);
         }
     }
     return found;  // src: GUESS (low)

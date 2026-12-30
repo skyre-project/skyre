@@ -22,10 +22,10 @@ namespace {
 // Struct_140791210_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140791210_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x2B];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk83[0x5];           // 83  src: SHAPE (embedded object: address only)
+    unsigned char start[0x38];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char goal[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char end[0x2B];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flags[0x5];           // 83  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140791210_p) == 0x88, "Struct_140791210_p layout");
 }
@@ -143,15 +143,15 @@ extern "C" bool sub_140791210(ActorMover* owner /* src: GUESS (low) */, float pa
                     {
                         Rec tmp1;
                         Rec* startRecord = (Rec*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &tmp1, owner->actor);
-                        BSPathingLocation_assign(((Struct_140791210_p*)obj.p)->unk10, startRecord);
+                        BSPathingLocation_assign(((Struct_140791210_p*)obj.p)->start, startRecord);
                     }
                     {
                         Rec tmp2;
                         Rec* endRecord = (Rec*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &tmp2, owner->actor);
                         // preserve the byte at +0x83 across the second record copy
-                        char saved = *((char*)((Struct_140791210_p*)obj.p)->unk83);
-                        BSPathingLocation_assign(((Struct_140791210_p*)obj.p)->unk58, endRecord);
-                        *((char*)((Struct_140791210_p*)obj.p)->unk83) = saved;
+                        char saved = *((char*)((Struct_140791210_p*)obj.p)->flags);
+                        BSPathingLocation_assign(((Struct_140791210_p*)obj.p)->end, endRecord);
+                        *((char*)((Struct_140791210_p*)obj.p)->flags) = saved;
                     }
 
                     ParamBlock pb;
@@ -161,7 +161,7 @@ extern "C" bool sub_140791210(ActorMover* owner /* src: GUESS (low) */, float pa
                     pb.f2 = g_ConstructElem34Range_float_2;
                     pb.f3 = param2;
                     pb.f4 = param3;
-                    BSPathingGoal_SetFaceTarget(((Struct_140791210_p*)obj.p)->unk48, &pb);
+                    BSPathingGoal_SetFaceTarget(((Struct_140791210_p*)obj.p)->goal, &pb);
 
                     {
                         SmartPtr<CreatedObj> arg(obj);

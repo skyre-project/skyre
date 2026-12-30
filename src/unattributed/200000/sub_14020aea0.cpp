@@ -11,7 +11,7 @@ namespace {
 // Struct_14020aea0_elems_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020aea0_elems_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020aea0_elems_2) == 0x10, "Struct_14020aea0_elems_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14020aea0_elems: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020aea0_elems {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020aea0_elems) == 0x18, "Struct_14020aea0_elems layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14020aea0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020aea0_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020aea0_self) == 0x8, "Struct_14020aea0_self layout");
 }
@@ -43,11 +43,11 @@ extern "C" void sub_14020aea0(clib::BSTScatterTableBody* self) {
         if (count) {
             do {
                 count--;
-                if (elems->unk10) {
+                if (elems->next) {
                     try {
-                        EmptyFunction_0c2f0(elems, ((Struct_14020aea0_elems_2*)elems)->unk08);
+                        EmptyFunction_0c2f0(elems, ((Struct_14020aea0_elems_2*)elems)->mappedItem);
                     } catch (...) { throw; }
-                    elems->unk10 = 0;
+                    elems->next = 0;
                 }
                 ++elems;
             } while (count);
@@ -61,11 +61,11 @@ extern "C" void sub_14020aea0(clib::BSTScatterTableBody* self) {
         try {
             MemoryManager_Instance_cbuffer.Deallocate(elems, 0);
         } catch (...) { throw; }
-        *(unsigned long long*)((Struct_14020aea0_self*)self)->unk04 = 0;
+        *(unsigned long long*)((Struct_14020aea0_self*)self)->capacityAndFree = 0;
         self->entries = 0;
         self->good = 0;
     } else {
-        *(unsigned long long*)((Struct_14020aea0_self*)self)->unk04 = 0;
+        *(unsigned long long*)((Struct_14020aea0_self*)self)->capacityAndFree = 0;
         self->good = 0;
     }
 }

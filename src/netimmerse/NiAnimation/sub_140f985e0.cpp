@@ -5,9 +5,9 @@
 namespace {
 // Struct_140f985e0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f985e0_src {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f985e0_src) == 0x10, "Struct_140f985e0_src layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_140f985e0_src) == 0x10, "Struct_140f985e0_src layout
 namespace {
 // Struct_140f985e0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f985e0_record {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f985e0_record) == 0x10, "Struct_140f985e0_record layout");
 }
@@ -35,12 +35,12 @@ extern "C" void* sub_140f985e0(Struct_140f985e0_src* src /* src: GUESS (medium) 
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_140f985e0_record* record = (Struct_140f985e0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
     if (record) {
-        record->unk08 = 0;
+        record->name = 0;
     } else {
         record = 0;
     }
     // copy the int key and construct the member at +8 from the source's member
-    record->unk00 = src->unk00;
-    BSFixedString_assign_b11e0(&record->unk08, &src->unk08);  // src: GUESS (low)
+    record->key = src->key;
+    BSFixedString_assign_b11e0(&record->name, &src->name);  // src: GUESS (low)
     return record;  // src: GUESS (low)
 }

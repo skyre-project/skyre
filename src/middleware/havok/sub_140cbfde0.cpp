@@ -7,7 +7,7 @@ namespace {
 // Struct_140cbfde0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cbfde0_a1 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char slots[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbfde0_a1) == 0x90, "Struct_140cbfde0_a1 layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_140cbfde0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cbfde0_p {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbfde0_p) == 0x10, "Struct_140cbfde0_p layout");
 }
@@ -38,12 +38,12 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 extern "C" long long sub_140cbfde0(Struct_140cbfde0_a1* resource /* src: GUESS (medium) */, long long slotKey /* src: GUESS (medium) */, long long slotValue /* src: GUESS (medium) */) {
-    Struct_140cbfde0_p* p = (Struct_140cbfde0_p*)&resource->unk88;
-    if (p->unk08 == (p->unk0C & 0x3fffffff))
+    Struct_140cbfde0_p* p = (Struct_140cbfde0_p*)&resource->slots;
+    if (p->count == (p->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)p, 0x10);
-    Struct_140cbfde0_slot* slot = &((Struct_140cbfde0_slot*)(*(char**)p))[(long long)p->unk08];
-    unsigned result = p->unk08 + 1;
-    p->unk08 = result;
+    Struct_140cbfde0_slot* slot = &((Struct_140cbfde0_slot*)(*(char**)p))[(long long)p->count];
+    unsigned result = p->count + 1;
+    p->count = result;
     slot->slotKey = slotKey;
     slot->slotValue = slotValue;
     return result;

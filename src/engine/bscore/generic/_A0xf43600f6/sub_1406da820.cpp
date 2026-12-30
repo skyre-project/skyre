@@ -9,7 +9,7 @@ namespace {
 // Struct_1406da820_Find: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406da820_Find {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int spellCount;  // 10  src: GUESS (medium)
 };
 }
 struct ActiveEffect;
@@ -19,8 +19,8 @@ struct SpellItem;
 namespace {
 // Struct_1406da820_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406da820_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* aliasSpells;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406da820_node) == 0x18, "Struct_1406da820_node layout");
@@ -37,7 +37,7 @@ extern "C" long long sub_1406da820(_A0xf43600f6__DispelAliasSpellVisitor* self /
     // Bail out unless the form is found in the lookup table.
     if (form->Find()) {
         if (*(void**)&self->unk08) {
-            unsigned int count = ((Struct_1406da820_Find*)(form->Find()))->unk10;  // src: GUESS (medium)
+            unsigned int count = ((Struct_1406da820_Find*)(form->Find()))->spellCount;  // src: GUESS (medium)
             if (count) {
                 size_t remaining = count;  // src: GUESS (medium)
                 size_t offset = 0;  // src: GUESS (medium)
@@ -51,12 +51,12 @@ extern "C" long long sub_1406da820(_A0xf43600f6__DispelAliasSpellVisitor* self /
                     if (g_BGSRefAlias_ptr_2) {
                         node = &((Struct_1406da820_node*)g_BGSRefAlias_ptr_2)[(unsigned long long)(hash & (g_BGSRefAlias_int_2 - 1))];
                         if (node->next) {
-                            while (node->unk00 != form) {
+                            while (node->key != form) {
                                 node = (Struct_1406da820_node*)node->next;
                                 if ((void*)node == g_BGSRefAlias_pScatterEntry_2)
                                     goto LABEL_11;
                             }
-                            entry = (u64*)node->unk08;
+                            entry = (u64*)node->aliasSpells;
                         }
                     }
                 LABEL_11:

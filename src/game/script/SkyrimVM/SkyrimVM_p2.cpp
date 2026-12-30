@@ -75,7 +75,7 @@ namespace {
 // Struct_1409dc4a0_targetObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409dc4a0_targetObj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1409dc4a0_targetObj) == 0x1B, "Struct_1409dc4a0_targetObj layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_1409dc4a0_vmBase: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_1409dc4a0_vmBase {
     unsigned char _pad_0[0x1A8];
-    void* unk1A8;  // 1A8
+    void* virtualMachine;  // 1A8  src: GUESS (medium)
     unsigned char _pad_1B0[0x120];
     unsigned char policy[0x8];  // 2D0  src: GUESS (low)
 };
@@ -95,7 +95,7 @@ namespace {
 // Struct_1409ddd80_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ddd80_a1_2 {
     unsigned char _pad_0[0x3B0];
-    unsigned char unk3B0[0x8];  // 3B0  src: SHAPE (embedded object: address only)
+    unsigned char fragmentSystem[0x8];  // 3B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ddd80_a1_2) == 0x3B8, "Struct_1409ddd80_a1_2 layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_1409ddd80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ddd80_a1 {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* virtualMachine;  // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ddd80_a1) == 0x140, "Struct_1409ddd80_a1 layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1409ddd80_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ddd80_actor {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ddd80_actor) == 0x1B, "Struct_1409ddd80_actor layout");
 }
@@ -1040,7 +1040,7 @@ __int64 SkyrimVM::ProcessEvent(TESEquipEvent* evt__p) {
     void* handle1 = (void*)((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(evt->actor->formType, (void*)evt->actor);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
 
     TESForm* obj2 = TESForm_GetFormByNumericID(evt->baseObject);
-    void* vm = vmBase->unk1A8;  // src: GUESS (medium)
+    void* vm = vmBase->virtualMachine;  // src: GUESS (medium)
 
     {
         ActorEquipArguments args(obj2, targetObj, vm);  // src: GUESS (medium)
@@ -1074,22 +1074,22 @@ __int64 SkyrimVM::ProcessEvent(TESEquipEvent* evt__p) {
             unsigned long long itemHandle = sub_1409ba460(
                 reinterpret_cast<char*>(static_cast<uintptr_t>(uid)),
                 reinterpret_cast<char*>(static_cast<uintptr_t>(actorFormId)));
-            void* itemVm = vmBase->unk1A8;  // src: GUESS (medium)
+            void* itemVm = vmBase->virtualMachine;  // src: GUESS (medium)
             SingleActorArgument args(((char*)evt->actor), itemVm);
             ((BSScript__IVirtualMachine*)itemVm)->SendEvent(itemHandle, (void*)&eventName2, (void*)&args);  // class: RECORDED (receiver seen in the original game)
         }
 
         if (targetObj) {
             char* policy2 = (char*)vmBase->policy;  // src: GUESS (medium)
-            void* handle2 = (void*)((BSScript__IObjectHandlePolicy*)policy2)->GetHandleForObject(((Struct_1409dc4a0_targetObj*)targetObj)->unk1A, (void*)targetObj);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+            void* handle2 = (void*)((BSScript__IObjectHandlePolicy*)policy2)->GetHandleForObject(((Struct_1409dc4a0_targetObj*)targetObj)->formType, (void*)targetObj);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (uid) {
-                void* relayVm = vmBase->unk1A8;  // src: GUESS (medium)
+                void* relayVm = vmBase->virtualMachine;  // src: GUESS (medium)
                 SingleActorArgument args(((char*)evt->actor), relayVm);
                 SkyrimVM_RelayEvent((SkyrimVM*)((char*)vmBase - 0x68), handle2, &eventName2, &args, nullptr);
             } else {
-                void* relayVm = vmBase->unk1A8;  // src: GUESS (medium)
+                void* relayVm = vmBase->virtualMachine;  // src: GUESS (medium)
                 SingleActorArgument args(((char*)evt->actor), relayVm);
-                void* sendVm = vmBase->unk1A8;  // src: GUESS (medium)
+                void* sendVm = vmBase->virtualMachine;  // src: GUESS (medium)
                 ((BSScript__IVirtualMachine*)sendVm)->SendEvent((uint64_t)handle2, (void*)&eventName2, (void*)&args);  // class: RECORDED (receiver seen in the original game)
                 SkyrimVM_RelayEvent((SkyrimVM*)((char*)vmBase - 0x68), handle2, &eventName2, &args, nullptr);
             }
@@ -1173,13 +1173,13 @@ __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
     unsigned int type = event->eventType;
     if (type == 0) {
         BSFixedString_assign_b11e0(&eventName.data, &g_strOnPackageStart);
-        hasScript = sub_1409b4dd0((char*)((Struct_1409ddd80_a1_2*)vmBase)->unk3B0, event->pkgFormID, &nameText.data, &valueText.data);
+        hasScript = sub_1409b4dd0((char*)((Struct_1409ddd80_a1_2*)vmBase)->fragmentSystem, event->pkgFormID, &nameText.data, &valueText.data);
     } else if (type == 1) {
         BSFixedString_assign_b11e0(&eventName.data, &g_strOnPackageEnd);
-        hasScript = sub_1409b4f30((char*)((Struct_1409ddd80_a1_2*)vmBase)->unk3B0, event->pkgFormID, &nameText.data, &valueText.data);
+        hasScript = sub_1409b4f30((char*)((Struct_1409ddd80_a1_2*)vmBase)->fragmentSystem, event->pkgFormID, &nameText.data, &valueText.data);
     } else {
         BSFixedString_assign_b11e0(&eventName.data, &g_strOnPackageChange);
-        hasScript = sub_1409b5090((char*)((Struct_1409ddd80_a1_2*)vmBase)->unk3B0, event->pkgFormID, &nameText.data, &valueText.data);
+        hasScript = sub_1409b5090((char*)((Struct_1409ddd80_a1_2*)vmBase)->fragmentSystem, event->pkgFormID, &nameText.data, &valueText.data);
     }
 
     TESForm* pkg = TESForm_GetFormByNumericID(event->pkgFormID);
@@ -1190,10 +1190,10 @@ __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
     {
         TagScope_1409ddd80 tag(0x14);
         if (hasScript && pkg) {
-            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)vmBase->unk138;
+            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)vmBase->virtualMachine;
             void* policy = vm->GetObjectHandlePolicy1();
             unsigned long long handle = ((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(pkg->formType, pkg);
-            BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)vmBase->unk138;
+            BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)vmBase->virtualMachine;
             RefPtr outObj;
             {
                 SingleActorArg actorArg(event->actor, sendVm);
@@ -1201,10 +1201,10 @@ __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
             }
         }
 
-        BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)vmBase->unk138;
+        BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)vmBase->virtualMachine;
         void* policy = vm->GetObjectHandlePolicy1();
-        unsigned long long actorHandle = ((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(((Struct_1409ddd80_actor*)event->actor)->unk1A, event->actor);
-        BSScript__IVirtualMachine* relayVm = (BSScript__IVirtualMachine*)vmBase->unk138;
+        unsigned long long actorHandle = ((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(((Struct_1409ddd80_actor*)event->actor)->formType, event->actor);
+        BSScript__IVirtualMachine* relayVm = (BSScript__IVirtualMachine*)vmBase->virtualMachine;
         {
             SinglePackageArg pkgArg(((char*)pkg), relayVm);
             relayVm->SendEvent(actorHandle, &eventName.data, &pkgArg);

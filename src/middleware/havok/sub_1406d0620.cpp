@@ -10,8 +10,8 @@ struct Struct_1406d0620_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
     void* hits;                        // 10
-    unsigned int unk18;                 // 18
-    int unk1C;                          // 1C
+    unsigned int hitCount;                 // 18  src: GUESS (medium)
+    int capacityAndFlags;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d0620_a1) == 0x20, "Struct_1406d0620_a1 layout");
 }
@@ -23,14 +23,14 @@ extern "C" char DAT_1420bce08[];
 extern "C" void** sub_1406d0620(Struct_1406d0620_a1* self) {
     try {
         self->unk00 = hkpAllCdBodyPairCollector_vftable;
-        self->unk18 = 0;
-        int unk1C = self->unk1C;
+        self->hitCount = 0;
+        int unk1C = self->capacityAndFlags;
         if (unk1C >= 0) {
             unsigned n = (unsigned)(unk1C & 0x3fffffff) * 0x20u;
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->hits, n);
         }
         self->hits = 0;
-        self->unk1C = 0x80000000u;
+        self->capacityAndFlags = 0x80000000u;
         self->unk00 = hkpCdBodyPairCollector_vftable;
         return (void**)hkpCdBodyPairCollector_vftable;
     } catch (...) {

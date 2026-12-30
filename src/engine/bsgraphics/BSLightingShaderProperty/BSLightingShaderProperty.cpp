@@ -132,8 +132,8 @@ struct Opaque_14151c400_ctx;
 namespace {
 // Struct_141518dd0_colorBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141518dd0_colorBlock {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long colorRedGreen;           // 00  src: GUESS (low)
+    unsigned int colorBlue;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141518dd0_colorBlock) == 0x10, "Struct_141518dd0_colorBlock layout");
@@ -573,8 +573,8 @@ BSLightingShaderProperty* BSLightingShaderProperty::Construct() {
     // allocate 0xC-byte color block, stored as emissiveColor
     Struct_141518dd0_colorBlock* colorBlock = (Struct_141518dd0_colorBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC, 0, 0);  // src: GUESS (low)
     if (colorBlock) {
-        colorBlock->unk00 = NiColor_BLACK;
-        colorBlock->unk08 = g_TESObjectLIGH_GenDynamic_float;
+        colorBlock->colorRedGreen = NiColor_BLACK;
+        colorBlock->colorBlue = g_TESObjectLIGH_GenDynamic_float;
     } else {
         colorBlock = nullptr;
     }

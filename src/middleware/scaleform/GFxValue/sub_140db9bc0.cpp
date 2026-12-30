@@ -20,10 +20,10 @@ struct Struct_140db9bc0_v8 {
     unsigned char _pad_0[0x10];
     unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    Struct_140db9bc0_unk20* unk20;  // 20
+    Struct_140db9bc0_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    void* unk70;                        // 70
-    int unk78;                          // 78
+    void* elements;                        // 70  src: GUESS (medium)
+    int elementCount;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140db9bc0_v8) == 0x80, "Struct_140db9bc0_v8 layout");
@@ -49,14 +49,14 @@ extern "C" char sub_140db9bc0(GASEnvironment* environment, GASEnvironment* pthis
             char result;
             unsigned int unk10;
             if (listenerList) {
-                if ((*(int (**)(char*))(object->unk20)->unk10)((char*)&object->unk20) == 7) {
+                if ((*(int (**)(char*))(object->objectInterface)->unk10)((char*)&object->objectInterface) == 7) {
                     unk10 = (object->refCount + 1) & 0x8fffffffu;
                     object->refCount = unk10;
-                    int start = object->unk78 - 1;
+                    int start = object->elementCount - 1;
                     long long lastIndex = start;
                     if (start >= 0) {
                         for (;;) {
-                            char* listenerEntry = (char*)((long long*)object->unk70)[lastIndex];
+                            char* listenerEntry = (char*)((long long*)object->elements)[lastIndex];
                             if (listenerEntry) {
                                 if (GASValue_ToObjectInterface(listenerEntry, (long long)environment) == (long long)plistener)
                                     break;

@@ -59,8 +59,8 @@ struct Struct_1411d9970_dispatcher {
 namespace {
 // Struct_1411d8d80_segments_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1411d8d80_segments_el {
-    unsigned char unk00[0x38];          // 00
-    unsigned char unk38[0x10];          // 38
+    unsigned char position[0x38];          // 00  src: GUESS (medium)
+    unsigned char tangent[0x10];          // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d8d80_segments_el) == 0x48, "Struct_1411d8d80_segments_el layout");
 }
@@ -101,8 +101,8 @@ namespace {
 struct Struct_1411d8d80_lastSegment {
     unsigned char _pad_0[0x38];
     int unk38;                          // 38
-    int unk3C;                          // 3C
-    int unk40;                          // 40
+    int tangentY;                          // 3C  src: GUESS (low)
+    int tangentZ;                          // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 }
@@ -421,9 +421,9 @@ bool BSPathingSolution::FindTangentOnPath(float param /* src: GUESS (medium) */,
         // BuildHermiteSegment over the two bounding segments
         BSPathingSpline_SetKeys(buf,
                       (float*)&((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)segIndex],
-                      (float*)((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)segIndex].unk38,
+                      (float*)((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)segIndex].tangent,
                       (float*)&((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)(segIndex + 1)],
-                      (float*)((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)(segIndex + 1)].unk38);
+                      (float*)((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)(segIndex + 1)].tangent);
         CubicSegment_EvaluateDerivative(buf, param - (float)segIndex, outTriple);  // src: GUESS (low)
         return true;
     }
@@ -433,8 +433,8 @@ bool BSPathingSolution::FindTangentOnPath(float param /* src: GUESS (medium) */,
     else
         lastSegment = 0;
     outTriple->unk00 = lastSegment->unk38;
-    outTriple->unk04 = lastSegment->unk3C;
-    outTriple->unk08 = lastSegment->unk40;
+    outTriple->unk04 = lastSegment->tangentY;
+    outTriple->unk08 = lastSegment->tangentZ;
     return segIndex == lastIndex && (param - (float)lastIndex) < kFloat_0p0001;  // src: GUESS (low)
 }
 

@@ -19,7 +19,7 @@ namespace {
 // Struct_14035f780_quest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035f780_quest {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char objectives[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035f780_quest) == 0x100, "Struct_14035f780_quest layout");
 }
@@ -42,7 +42,7 @@ struct Struct_14035f780_obj;
 namespace {
 // Struct_14035f780_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035f780_node {
-    Struct_14035f780_obj* unk00;        // 00
+    Struct_14035f780_obj* objective;        // 00  src: GUESS (medium)
     Struct_14035f780_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035f780_node) == 0x10, "Struct_14035f780_node layout");
@@ -52,9 +52,9 @@ namespace {
 // Struct_14035f780_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14035f780_obj {
     unsigned char _pad_0[0x1C];
-    unsigned short unk1C;  // 1C
+    unsigned short index;  // 1C  src: GUESS (medium)
     unsigned char _pad_1E[0x1];
-    unsigned char unk1F;  // 1F
+    unsigned char state;  // 1F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035f780_obj) == 0x20, "Struct_14035f780_obj layout");
 }
@@ -109,13 +109,13 @@ extern "C" bool sub_14035f780(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     }
 
     if (quest) {
-        Struct_14035f780_node* node = (Struct_14035f780_node*)&quest->unkF8;
+        Struct_14035f780_node* node = (Struct_14035f780_node*)&quest->objectives;
         while (node) {
-            Struct_14035f780_obj* obj = node->unk00;
+            Struct_14035f780_obj* obj = node->objective;
             if (!obj) {
                 break;
             }
-            uint8_t state = obj->unk1F;
+            uint8_t state = obj->state;
             const char* statusStr;
             if ((uint8_t)(state - 2) <= 1u) {
                 statusStr = "COMPLETED";
@@ -123,7 +123,7 @@ extern "C" bool sub_14035f780(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 statusStr = (((state - 1) & 0xFB) == 0) ? "DISPLAYED" : "DORMANT";
             }
             char* text = SkipIDTagPrefix((char**)obj);
-            ConsoleLog_PrintLine(g_pConsoleLog, "%i %s %s", (unsigned)obj->unk1C, text, statusStr);
+            ConsoleLog_PrintLine(g_pConsoleLog, "%i %s %s", (unsigned)obj->index, text, statusStr);
             node = node->next;
         }
     } else {

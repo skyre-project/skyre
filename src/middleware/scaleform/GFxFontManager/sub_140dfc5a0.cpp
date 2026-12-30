@@ -18,13 +18,13 @@ static_assert(sizeof(Struct_140dfc5a0_rec_2) == 0x28, "Struct_140dfc5a0_rec_2 la
 namespace {
 // Struct_140dfc5a0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dfc5a0_rec {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned int unk20;                 // 20
+    unsigned char name[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int scale;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     void* subB;                        // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
@@ -63,11 +63,11 @@ extern "C" long long sub_140dfc5a0(GFxFontManager* owner /* src: GUESS (low) */)
     Struct_140dfc5a0_rec* rec;  // src: GUESS (medium)
     if (ret) {
         rec = (Struct_140dfc5a0_rec*)ret;
-        rec->unk00 = 1;
+        rec->refCount = 1;
         rec->unk08 = 0;
         rec->unk10 = 0;
-        GStringLH_ctor_fd1b0(&rec->unk18);
-        rec->unk20 = 0x3F800000;
+        GStringLH_ctor_fd1b0(&rec->name);
+        rec->scale = 0x3F800000;
         if (subB)
             GFxResource_AddRef_077d0(subB);
         rec->subB = subB;

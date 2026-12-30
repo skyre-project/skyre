@@ -8,9 +8,9 @@ struct Struct_14055b740_node;
 namespace {
 // Struct_14055b740_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055b740_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];
-    Struct_14055b740_node* unk18;  // 18
+    Struct_14055b740_node* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055b740_node) == 0x20, "Struct_14055b740_node layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_14055b740_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055b740_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;  // 28  src: GUESS (low)
 };
@@ -39,12 +39,12 @@ extern "C" bool sub_14055b740(Struct_14055b740_self* table /* src: GUESS (medium
     bool found = false;  // src: GUESS (high) (result flag returned to caller)
     char* buckets = (char*)self->buckets;  // src: GUESS (medium) (bucket array base)
     if (buckets) {
-        uint64_t bucketIndex = hash & (self->unk0C - 1);  // src: GUESS (medium) (mask by bucket count - 1)
+        uint64_t bucketIndex = hash & (self->capacity - 1);  // src: GUESS (medium) (mask by bucket count - 1)
         Struct_14055b740_node* node = (Struct_14055b740_node*)(buckets + (bucketIndex << 5));  // src: GUESS (medium) (32-byte bucket entries)
-        if (node->unk18) {
-            while (node->unk00 != key) {
-                node = node->unk18;  // src: GUESS (medium) (chain next pointer)
-                if ((char*)node == (char*)self->unk18) {  // src: GUESS (medium) (chain sentinel/end)
+        if (node->next) {
+            while (node->key != key) {
+                node = node->next;  // src: GUESS (medium) (chain next pointer)
+                if ((char*)node == (char*)self->sentinel) {  // src: GUESS (medium) (chain sentinel/end)
                     found = false;
                     return found;  // src: GUESS (low)
                 }

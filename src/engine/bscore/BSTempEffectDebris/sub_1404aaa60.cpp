@@ -35,7 +35,7 @@ namespace {
 // Struct_1404aaa60_obj3DCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404aaa60_obj3DCopy {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char localRotate[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404aaa60_obj3DCopy) == 0x60, "Struct_1404aaa60_obj3DCopy layout");
@@ -48,9 +48,9 @@ namespace {
 struct Struct_1404aaa60_obj3D {
     unsigned char _pad_0[0x68];
     int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
+    int posX;                          // 6C  src: GUESS (low)
+    int posY;                          // 70  src: GUESS (low)
+    int posZ;                          // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404aaa60_obj3D) == 0x78, "Struct_1404aaa60_obj3D layout");
 }
@@ -141,11 +141,11 @@ extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* actor /* src: GUE
                 }
             }
             Struct_1404aaa60_obj3D* obj3D = (Struct_1404aaa60_obj3D*)*debrisSlot;  // src: GUESS (medium)
-            obj3D->unk6C = pos[0];
-            obj3D->unk70 = pos[1];
-            obj3D->unk74 = pos[2];
+            obj3D->posX = pos[0];
+            obj3D->posY = pos[1];
+            obj3D->posZ = pos[2];
             Struct_1404aaa60_obj3DCopy* obj3DCopy = (Struct_1404aaa60_obj3DCopy*)*debrisSlot;  // src: GUESS (medium)
-            (*(__m128*)&obj3DCopy->unk48) = *(__m128*)matrix;
+            (*(__m128*)&obj3DCopy->localRotate) = *(__m128*)matrix;
             *(__m128*)&obj3DCopy->unk58 = *(__m128*)matrix->unk10;
             F_(int, obj3DCopy, 0x68) = F_(int, matrix, 0x20);
             F_(float, *debrisSlot, 0x78) = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(scale), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));

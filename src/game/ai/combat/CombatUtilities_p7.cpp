@@ -33,7 +33,7 @@ namespace {
 // Struct_14086b020_weapon_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086b020_weapon_h {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68
+    unsigned char variations[0x8];  // 68  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ struct Struct_14086a000_meshData_el {
 namespace {
 // Struct_14086b020_weapon_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086b020_weapon_el {
-    char* unk00;                        // 00
+    char* spell;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -225,7 +225,7 @@ namespace {
 // Struct_14086b020_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086b020_ref {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086b020_ref) == 0xC0, "Struct_14086b020_ref layout");
 }
@@ -233,7 +233,7 @@ namespace {
 // Struct_14086b020_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086b020_target {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* enchantment;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086b020_target) == 0x98, "Struct_14086b020_target layout");
 }
@@ -286,11 +286,11 @@ static_assert(sizeof(Struct_140869400_unk10) == 0x30, "Struct_140869400_unk10 la
 namespace {
 // Struct_140869400_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140869400_self {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float locationX;                        // 00  src: GUESS (medium)
+    float locationY;                        // 04  src: GUESS (medium)
+    float locationZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    Struct_140869400_unk10* unk10;  // 10
+    Struct_140869400_unk10* navMesh;  // 10  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_18[0x10];
     unsigned short flags;  // 28  src: GUESS (low)
     unsigned char _pad_2A[0x6];
@@ -329,13 +329,13 @@ namespace {
 // Struct_14086b1b0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086b1b0_self_h {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68
+    unsigned char variations[0x8];  // 68  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14086b1b0_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086b1b0_self_el {
-    char* unk00;                        // 00
+    char* spell;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -343,13 +343,13 @@ namespace {
 // Struct_14086b1b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086b1b0_self {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x55];
-    int unk70;  // 70
+    int hostileCount;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x1C];
-    char* unk90;  // 90
+    char* enchantment;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x105];
-    unsigned char unk19D;  // 19D
+    unsigned char animationType;  // 19D  src: GUESS (medium)
     unsigned char _pad_19E[0x2];
 };
 static_assert(sizeof(Struct_14086b1b0_self) == 0x1A0, "Struct_14086b1b0_self layout");
@@ -358,7 +358,7 @@ namespace {
 // Struct_14086b1b0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086b1b0_child {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int hostileCount;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086b1b0_child) == 0x74, "Struct_14086b1b0_child layout");
 }
@@ -970,7 +970,7 @@ float CombatUtilities::CalculateItemDPS(TESObjectREFR* ref /* src: GUESS (medium
     char* target = (char*)weapon;  // src: GUESS (medium)
     float damageRatio = 0.0f;  // src: GUESS (medium)
     if (!weapon) {
-        char* c = (char*)((Struct_14086b020_ref*)ref)->unkB8;  // src: GUESS (low)
+        char* c = (char*)((Struct_14086b020_ref*)ref)->actorValueOwner;  // src: GUESS (low)
         if (!ref) c = 0;
         return CombatFormulas_CalcWeaponDamagePerSecond(c, 0, 0);
     }
@@ -981,20 +981,20 @@ float CombatUtilities::CalculateItemDPS(TESObjectREFR* ref /* src: GUESS (medium
         if (formTypeId != 0x77) return 0.0f;
         {
             int entryIdx = TESShout_GetHighestVariation((TESShout*)weapon);  // src: GUESS (low)
-            target = ((Struct_14086b020_weapon_el*)((Struct_14086b020_weapon_h*)weapon)->unk68)[(long long)entryIdx].unk00;
+            target = ((Struct_14086b020_weapon_el*)((Struct_14086b020_weapon_h*)weapon)->variations)[(long long)entryIdx].spell;
         }
         goto L10;
     }
     if (!ammo && ((unsigned char)(weapon->weaponData.animationType - 7) & 0xfd) == 0)
         ammo = ref->GetCurrentAmmo();
     if (((TESObjectWEAP*)target)->weaponData.animationType == 8) {
-        target = ((Struct_14086b020_target*)target)->unk90;
+        target = ((Struct_14086b020_target*)target)->enchantment;
         goto L10;
     }
     if (!ammo || ammo->formType != 0x2a)
         ammo = 0;
     {
-        char* refSubObject = (char*)((Struct_14086b020_ref*)ref)->unkB8;  // src: GUESS (low)
+        char* refSubObject = (char*)((Struct_14086b020_ref*)ref)->actorValueOwner;  // src: GUESS (low)
         if (!ref) refSubObject = 0;
         return ((Fn3)CombatFormulas_CalcWeaponDamagePerSecond)(refSubObject, target, (char*)ammo);
     }
@@ -1229,15 +1229,15 @@ unsigned char CombatUtilities::CheckPathingLineOfSight(void* self__p, long long 
     if (((unsigned char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self) && BSPathingLocation_HasNavMeshData(self)) {
         Guard56 g;  // src: GUESS (low) (stack guard object, destructor calls sub_1411b6ab0)
         unsigned short flags = self->flags;  // src: GUESS (medium)
-        long long cellRef = self->unk10->unk28;  // src: GUESS (medium)
+        long long cellRef = self->navMesh->unk28;  // src: GUESS (medium)
         // the start of the query is the same 0x28 record as the hit: {mesh, poly @8, edge = -1 @0x10, point @0x18} (retail rbp-0x11)
         Out start;  // src: GUESS (medium)
         start.v11 = cellRef;
         start.v12 = flags;
         start.edge = -1;
-        *(float*)&start.v13 = self->unk00;
-        *((float*)&start.v13 + 1) = self->unk04;
-        *(float*)&start.v14 = self->unk08;
+        *(float*)&start.v13 = self->locationX;
+        *((float*)&start.v13 + 1) = self->locationY;
+        *(float*)&start.v14 = self->locationZ;
         Out out;  // src: GUESS (medium) (navmesh hit record filled by sub_14086c310)
         long long& hitXY = out.v13;  // src: GUESS (medium) (retail: the hit point lives in the record at +0x18 (rsp0-0x90))
         int& hitZ = out.v14;  // src: GUESS (low)
@@ -1267,15 +1267,15 @@ bool CombatUtilities::IsOffensiveItem(void* self__p) {
     SKD_FN(14086b1b0);
     Struct_14086b1b0_self* self /* src: GUESS (low) */ = (Struct_14086b1b0_self*)self__p;
     bool isActive = false;  // src: GUESS (low) (default result when no branch matches)
-    unsigned char kind = self->unk1A;  // src: GUESS (medium)
+    unsigned char kind = self->formType;  // src: GUESS (medium)
     if (kind >= 0x15) {
         if (kind <= 0x17)
-            return self->unk70 > 0;
+            return self->hostileCount > 0;
         if (kind == 0x29) {
             isActive = true;
-            if (self->unk19D == 8) {
-                Struct_14086b1b0_child* child = (Struct_14086b1b0_child*)self->unk90;  // src: GUESS (low)
-                if (!child || child->unk70 <= 0)
+            if (self->animationType == 8) {
+                Struct_14086b1b0_child* child = (Struct_14086b1b0_child*)self->enchantment;  // src: GUESS (low)
+                if (!child || child->hostileCount <= 0)
                     return false;
             }
             return isActive;  // src: GUESS (low)
@@ -1285,10 +1285,10 @@ bool CombatUtilities::IsOffensiveItem(void* self__p) {
         if (kind != 0x77)
             return isActive;  // src: GUESS (low)
         int slot = TESShout_GetHighestVariation((TESShout*)self);  // src: GUESS (low)
-        Struct_14086b1b0_child* child = (Struct_14086b1b0_child*)((Struct_14086b1b0_self_el*)((Struct_14086b1b0_self_h*)self)->unk68)[(long long)slot].unk00;  // src: GUESS (low)
+        Struct_14086b1b0_child* child = (Struct_14086b1b0_child*)((Struct_14086b1b0_self_el*)((Struct_14086b1b0_self_h*)self)->variations)[(long long)slot].spell;  // src: GUESS (low)
         if (!child)
             return false;
-        return child->unk70 > 0;
+        return child->hostileCount > 0;
     }
     return isActive;  // src: GUESS (low)
 }

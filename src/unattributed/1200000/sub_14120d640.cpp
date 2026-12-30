@@ -12,7 +12,7 @@ namespace {
 // Struct_14120d640_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14120d640_a4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int turnSide;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120d640_a4) == 0x14, "Struct_14120d640_a4 layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_14120d640_walker: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14120d640_walker {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
+    unsigned char firstFlag;                // 04  src: GUESS (low)
+    unsigned char secondFlag;                // 05  src: GUESS (low)
+    unsigned char thirdFlag;                // 06  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120d640_walker) == 0x7, "Struct_14120d640_walker layout");
 }
@@ -59,7 +59,7 @@ struct Walk {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* walkContext /* src: GUESS (medium) */, Rec* startLoc /* src: GUESS (medium) */, float* startPos /* src: GUESS (medium) */, Struct_14120d640_a4* dirVec /* src: GUESS (medium) */, Rec* outLoc /* src: GUESS (medium) */) {
     unsigned char res = 0;
-    float ang = (dirVec->unk10 != 0) ? -0.2617993950843811f : 0.2617993950843811f;
+    float ang = (dirVec->turnSide != 0) ? -0.2617993950843811f : 0.2617993950843811f;
     __m128 sc = sincosf_a8050(ang);
     float sn = _mm_cvtss_f32(sc);
     float cs = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
@@ -100,7 +100,7 @@ extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* walkContext /* 
         for (;;) {
             float* P = (float*)dirVec;
             float* Qv = (float*)dirVec + 2;
-            if (dirVec->unk10 != 0) {
+            if (dirVec->turnSide != 0) {
                 P = (float*)dirVec + 2;
                 Qv = (float*)dirVec;
             }
@@ -143,9 +143,9 @@ extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* walkContext /* 
                 W.q = &L;
                 L.d = 0xFFFFFFFFu;
                 W.p = to;
-                fl[0] = walker->unk04;
-                fl[1] = walker->unk05;
-                fl[2] = walker->unk06;
+                fl[0] = walker->firstFlag;
+                fl[1] = walker->secondFlag;
+                fl[2] = walker->thirdFlag;
             }
             char ok = CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&outq, fl, (long long*)&R);
             hitX = R.x;
@@ -197,9 +197,9 @@ exitLoop:
         L.d = 0xFFFFFFFFu;
         finalTarget[1] = t * ((float*)dirVec)[3] + curY;
         W.p = finalTarget;
-        fl[0] = walker->unk04;
-        fl[1] = walker->unk05;
-        fl[2] = walker->unk06;
+        fl[0] = walker->firstFlag;
+        fl[1] = walker->secondFlag;
+        fl[2] = walker->thirdFlag;
         res = CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&outq, fl, (long long*)&R);
         hitX = R.x;
         hitY = R.y;

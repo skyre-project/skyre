@@ -7,9 +7,9 @@ namespace {
 // Struct_1414e1d10_strArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e1d10_strArray {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long strings;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414e1d10_strArray) == 0x20, "Struct_1414e1d10_strArray layout");
@@ -21,7 +21,7 @@ extern "C" void sub_1414e1d10(Struct_1414e1d10_strArray* strArray /* src: GUESS 
         unsigned int leftIdx = first;  // src: GUESS (medium)
         unsigned int pivotIdx;  // src: GUESS (medium)
         do {
-            __int64 strTable = strArray->unk08;  // src: GUESS (medium)
+            __int64 strTable = strArray->strings;  // src: GUESS (medium)
             unsigned int i = leftIdx;  // src: GUESS (medium)
             __int64 j = leftIdx;  // src: GUESS (medium)
             pivotIdx = last;
@@ -30,15 +30,15 @@ extern "C" void sub_1414e1d10(Struct_1414e1d10_strArray* strArray /* src: GUESS 
             const char** pivotStr = (const char**)(leftByteOff + strTable);  // src: GUESS (medium)
             if (leftIdx < last) {
                 do {
-                    while (_stricmp(((const char**)strArray->unk08)[pivotIdx], *pivotStr) <= 0) {
+                    while (_stricmp(((const char**)strArray->strings)[pivotIdx], *pivotStr) <= 0) {
                         __int64 off = 8 * j;  // src: GUESS (low)
-                        while (_stricmp(*(const char**)(off + strArray->unk08), *pivotStr) <= 0) {
+                        while (_stricmp(*(const char**)(off + strArray->strings), *pivotStr) <= 0) {
                             ++i;
                             off += 8;
                             if (i >= pivotIdx)
                                 goto LABEL_6;
                         }
-                        __int64 strsCur = strArray->unk08;  // src: GUESS (low)
+                        __int64 strsCur = strArray->strings;  // src: GUESS (low)
                         j = i;
                         __int64 tmp = ((__int64*)strsCur)[i];  // src: GUESS (medium)
                         ((__int64*)strsCur)[i] = ((__int64*)strsCur)[pivotIdx];
@@ -47,7 +47,7 @@ extern "C" void sub_1414e1d10(Struct_1414e1d10_strArray* strArray /* src: GUESS 
                     --pivotIdx;
                 } while (i < pivotIdx);
             LABEL_6:
-                strTable = strArray->unk08;
+                strTable = strArray->strings;
                 leftByteOff = leftByteOffSaved;
             }
             // Move the pivot string into its final slot.
@@ -57,7 +57,7 @@ extern "C" void sub_1414e1d10(Struct_1414e1d10_strArray* strArray /* src: GUESS 
             *pivotSlot = leftVal;
             if (pivotIdx)
                 sub_1414e1d10(strArray, unused, leftIdx, pivotIdx - 1);
-            if (pivotIdx >= strArray->unk18 - 1)
+            if (pivotIdx >= strArray->count - 1)
                 break;
             leftIdx = pivotIdx + 1;
         } while (pivotIdx + 1 < last);

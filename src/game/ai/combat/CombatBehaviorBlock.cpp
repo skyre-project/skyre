@@ -115,7 +115,7 @@ namespace {
 // Struct_140880320_ctxAfter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140880320_ctxAfter {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140880320_ctxAfter) == 0x130, "Struct_140880320_ctxAfter layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_140880320_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140880320_ctx {
     unsigned char _pad_0[0x158];
-    Struct_140880320_unk158* unk158;  // 158
+    Struct_140880320_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140880320_ctx) == 0x160, "Struct_140880320_ctx layout");
 }
@@ -136,7 +136,7 @@ struct Struct_140880320_subA {
     unsigned int handleA;                 // 28  src: GUESS (low)
     unsigned int handleB;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* refA;                        // D0  src: GUESS (low)
     void* refB;                        // D8  src: GUESS (low)
@@ -296,11 +296,11 @@ void CombatBehaviorBlock::Update() {
     TimerData* timer /* src: GUESS (medium) */ = (TimerData*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
     Struct_140880320_ctx* ctx = (Struct_140880320_ctx*)tlsBase->unk6A0;  // src: GUESS (low)
-    Struct_140880320_subA* subA = (ctx->unk158)->unk20;  // src: GUESS (low)
+    Struct_140880320_subA* subA = (ctx->controller)->unk20;  // src: GUESS (low)
 
     char* refA;  // src: GUESS (low)
     unsigned int handleA;  // src: GUESS (low)
-    if (subA->unkC8 != 0) {
+    if (subA->useActorPointers != 0) {
         refA = (char*)subA->refA;
         handleA = 0;
     } else {
@@ -322,10 +322,10 @@ void CombatBehaviorBlock::Update() {
         guardA.ptr = refA;
     }
 
-    Struct_140880320_subA* subB = (ctx->unk158)->unk20;  // src: GUESS (low)
+    Struct_140880320_subA* subB = (ctx->controller)->unk20;  // src: GUESS (low)
     Actor* refB;  // src: GUESS (low) [retyped refB -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int handleB;  // src: GUESS (low)
-    if (subB->unkC8 != 0) {
+    if (subB->useActorPointers != 0) {
         refB = (Actor*)subB->refB;
         handleB = 0;
     } else {
@@ -370,7 +370,7 @@ void CombatBehaviorBlock::Update() {
     }
 
     Struct_140880320_ctxAfter* ctxAfter = (Struct_140880320_ctxAfter*)tlsBase->unk6A0;  // src: GUESS (low)
-    ScrapBuf sb = *(ScrapBuf*)ctxAfter->unk128;  // src: GUESS (low)
+    ScrapBuf sb = *(ScrapBuf*)ctxAfter->contextStack;  // src: GUESS (low)
     Opaque_140880320_elem* elem = nullptr;  // src: GUESS (low)
     if (sb.base != nullptr) {
         elem = (Opaque_140880320_elem*)(*sb.base + sb.offset);

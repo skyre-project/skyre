@@ -17,7 +17,7 @@ namespace {
 // Struct_14037cde0_settings: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14037cde0_settings {
     Struct_14037cde0_unk00* unk00;      // 00
-    char unk08;                         // 08
+    char isEnabled;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14037cde0_settings) == 0x10, "Struct_14037cde0_settings layout");
@@ -27,7 +27,7 @@ extern "C" char* DAT_1431dfb70;
 
 extern "C" char sub_14037cde0() {
     Struct_14037cde0_settings* settings = (Struct_14037cde0_settings*)*(char**)(((char*)ImageSpaceManager_pInstance->effects.data) + 0x10);  // src: GUESS (low)
-    settings->unk08 = (*(unsigned char (**)(void*))(settings->unk00)->unk30)(settings) == 0;
+    settings->isEnabled = (*(unsigned char (**)(void*))(settings->unk00)->unk30)(settings) == 0;
     ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
     const char* stateText = (*(unsigned char (**)(void*))(settings->unk00)->unk30)(settings) ? "ON" : "OFF";  // src: GUESS (high)
     logger->PrintLine("FXAA is now %s", stateText);

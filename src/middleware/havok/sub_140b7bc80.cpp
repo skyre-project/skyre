@@ -9,9 +9,9 @@
 namespace {
 // Struct_140b7bc80_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7bc80_arr {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7bc80_arr) == 0x10, "Struct_140b7bc80_arr layout");
 }
@@ -22,11 +22,11 @@ extern "C" void sub_140b7bc80(hkpSimulationIsland* self, hkpRigidBody* obj) {
     *(char**)&obj->simulationIsland = (char*)self;
     Struct_140b7bc80_arr* arr = (Struct_140b7bc80_arr*)&self->entities.unk00;
     obj->storageIndex = *(unsigned short*)&self->entities.unk08;
-    if (arr->unk08 == (int)(arr->unk0C & 0x3fffffff)) {
+    if (arr->count == (int)(arr->capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);
     } else {
         _ReadWriteBarrier();
     }
-    ((void**)arr->unk00)[arr->unk08] = obj;
-    arr->unk08 = arr->unk08 + 1;
+    ((void**)arr->entries)[arr->count] = obj;
+    arr->count = arr->count + 1;
 }

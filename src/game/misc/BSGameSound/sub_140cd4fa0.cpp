@@ -7,7 +7,7 @@ namespace {
 // Struct_140cd4fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd4fa0_node {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* reference;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd4fa0_node) == 0x20, "Struct_140cd4fa0_node layout");
 }
@@ -33,22 +33,22 @@ extern "C" PoolNode* sub_140cd4fa0(Struct_140cd50a0* self /* src: GUESS (medium)
     char* current = (char*)node;  // src: GUESS (medium)
     for (node = (Struct_140cd4fa0_node*)current; current; node = (Struct_140cd4fa0_node*)current) {
         if (node) {
-            long long nodeRef = (long long)node->unk18;  // src: GUESS (medium)
+            long long nodeRef = (long long)node->reference;  // src: GUESS (medium)
             if (nodeRef) {
-                long long refCopy = (long long)node->unk18;  // src: GUESS (medium)
+                long long refCopy = (long long)node->reference;  // src: GUESS (medium)
                 _InterlockedIncrement((volatile long*)&((NiRefObject*)nodeRef)->_refCount);
                 QueueNiRefObjectForDeferredRelease(&refCopy);
                 long long ref = refCopy;  // src: GUESS (medium)
                 if (refCopy && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refCopy)->_refCount, -1) == 1)
                     ((NiRefObject*)ref)->DeleteThis();
-                NiRefObject* ptrA = (NiRefObject*)node->unk18;  // src: GUESS (medium)
+                NiRefObject* ptrA = (NiRefObject*)node->reference;  // src: GUESS (medium)
                 if (ptrA) {
-                    node->unk18 = 0;
+                    node->reference = 0;
                     if (_InterlockedExchangeAdd((volatile long*)&ptrA->_refCount, -1) == 1)
                         ptrA->DeleteThis();
                 }
             }
-            NiRefObject* ptrB = (NiRefObject*)node->unk18;  // src: GUESS (medium)
+            NiRefObject* ptrB = (NiRefObject*)node->reference;  // src: GUESS (medium)
             if (ptrB && _InterlockedExchangeAdd((volatile long*)&ptrB->_refCount, -1) == 1)
                 ptrB->DeleteThis();
             operator_delete_sized(node, 0x40);

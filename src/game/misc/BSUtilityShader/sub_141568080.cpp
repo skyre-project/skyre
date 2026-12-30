@@ -9,15 +9,15 @@ namespace {
 // Struct_141568080_base_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141568080_base_h {
     unsigned char _pad_0[0x20A0];
-    unsigned char unk20A0[0x8];  // 20A0
+    unsigned char depthStencils[0x8];  // 20A0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141568080_base_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141568080_base_el {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long depthView;           // 00  src: GUESS (medium)
+    unsigned long long stencilView;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x88];        // 10
 };
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_141568080_elem1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141568080_elem1 {
     unsigned char _pad_0[0x148];
-    Struct_141568080_subObj* unk148;  // 148
+    Struct_141568080_subObj* shadowMap;  // 148  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141568080_elem1) == 0x150, "Struct_141568080_elem1 layout");
 }
@@ -103,7 +103,7 @@ extern "C" void sub_141568080(BSRenderPass* state /* src: GUESS (low) */, uint32
     uint8_t flag = state->numLights;  // src: GUESS (medium) gates the entry array
     char** arr1 = flag ? (char**)state->sceneLights : nullptr;  // src: GUESS (medium) entry array
     Struct_141568080_elem1* elem1 = (Struct_141568080_elem1*)arr1[index];  // src: GUESS (medium) entry at index
-    Struct_141568080_subObj* subObj = elem1->unk148;  // src: GUESS (low) sub-object of entry
+    Struct_141568080_subObj* subObj = elem1->shadowMap;  // src: GUESS (low) sub-object of entry
     int64_t idx = subObj->index;  // src: GUESS (medium) texture slot index
 
     char** arr2 = flag ? (char**)state->sceneLights : nullptr;  // src: GUESS (medium) entry array
@@ -113,7 +113,7 @@ extern "C" void sub_141568080(BSRenderPass* state /* src: GUESS (low) */, uint32
 
     if (elem2 && elem2->hasFocusShadows != 0) {
         int slotId = GetDepthStencilTarget_MAIN();  // src: GUESS (medium) texture slot id, -1 when none
-        uint64_t view5 = (slotId == -1) ? 0 : *(uint64_t*)&((Struct_141568080_base_el*)((Struct_141568080_base_h*)base)->unk20A0)[(int64_t)slotId].unk08;  // src: GUESS (low) SRV for slot
+        uint64_t view5 = (slotId == -1) ? 0 : *(uint64_t*)&((Struct_141568080_base_el*)((Struct_141568080_base_h*)base)->depthStencils)[(int64_t)slotId].stencilView;  // src: GUESS (low) SRV for slot
         if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != view5) {
             g_BSGraphics_Renderer_Init_07b70_index |= 0x20u;
             g_BSGraphics_RenderLocalMap_pStateCache |= 1u;
@@ -133,7 +133,7 @@ extern "C" void sub_141568080(BSRenderPass* state /* src: GUESS (low) */, uint32
     }
 
     if (g_BSUtilityShader_int != 0) {
-        uint64_t view4 = ((int32_t)idx == -1) ? 0 : *(uint64_t*)&((Struct_141568080_base_el*)((Struct_141568080_base_h*)base)->unk20A0)[idx].unk00;  // src: GUESS (low) SRV for slot
+        uint64_t view4 = ((int32_t)idx == -1) ? 0 : *(uint64_t*)&((Struct_141568080_base_el*)((Struct_141568080_base_h*)base)->depthStencils)[idx].depthView;  // src: GUESS (low) SRV for slot
         if (g_BSGraphics_Renderer_Init_07b70_ptr_5 != view4) {
             g_BSGraphics_Renderer_Init_07b70_ptr_5 = view4;
             g_BSGraphics_Renderer_Init_07b70_index |= 0x10u;
@@ -141,7 +141,7 @@ extern "C" void sub_141568080(BSRenderPass* state /* src: GUESS (low) */, uint32
         }
         SetPSSampler(4, 0, 4);
     } else {
-        uint64_t view3 = ((int32_t)idx == -1) ? 0 : *(uint64_t*)&((Struct_141568080_base_el*)((Struct_141568080_base_h*)base)->unk20A0)[idx].unk00;  // src: GUESS (low) SRV for slot
+        uint64_t view3 = ((int32_t)idx == -1) ? 0 : *(uint64_t*)&((Struct_141568080_base_el*)((Struct_141568080_base_h*)base)->depthStencils)[idx].depthView;  // src: GUESS (low) SRV for slot
         if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != view3) {
             g_BSGraphics_Renderer_Init_07b70_ptr_4 = view3;
             g_BSGraphics_Renderer_Init_07b70_index |= 0x8u;

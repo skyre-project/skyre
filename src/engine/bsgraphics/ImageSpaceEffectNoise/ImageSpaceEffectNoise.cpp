@@ -16,8 +16,8 @@ namespace {
 // Struct_141585440_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141585440_data {
     unsigned char _pad_0[0x2F8];
-    char* unk2F8;                       // 2F8
-    char* unk300;                       // 300
+    char* noiseScrollShader;                       // 2F8  src: GUESS (low)
+    char* noiseBlendShader;                       // 300  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141585440_data) == 0x308, "Struct_141585440_data layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_141585740_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141585740_data {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* noiseTexture;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141585740_data) == 0x10, "Struct_141585740_data layout");
 }
@@ -44,10 +44,10 @@ namespace {
 // Struct_141585440_rtBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141585440_rtBase {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0xB8];          // 90  src: SHAPE (embedded object: address only)
-    int unk148;                         // 148
+    unsigned char imageSpaceEffect[0xB8];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int vertexConstantCount;                         // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int pixelConstantCount;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141585440_rtBase) == 0x164, "Struct_141585440_rtBase layout");
 }
@@ -239,11 +239,11 @@ void ImageSpaceEffectNoise::Setup(ImageSpaceManager* renderCtx__p /* src: GUESS 
     ImageSpaceShaderParam* helperA = 0;  // src: GUESS (medium) first render-target helper
     if (mem)
         helperA = mem->Construct();
-    char* rtRaw = ((Struct_141585440_data*)renderCtx->effects.data)->unk2F8;  // src: GUESS (medium) render-target slot
+    char* rtRaw = ((Struct_141585440_data*)renderCtx->effects.data)->noiseScrollShader;  // src: GUESS (medium) render-target slot
     Struct_141585440_rtBase* rtBase = (Struct_141585440_rtBase*)(rtRaw - 0x90);  // src: GUESS (medium) RT object base
     if (!rtRaw)
         rtBase = 0;
-    helperA->AllocateConstantGroups(rtBase->unk148 - 1, rtBase->unk160);
+    helperA->AllocateConstantGroups(rtBase->vertexConstantCount - 1, rtBase->pixelConstantCount);
     Struct_14153d860* slots;  // src: GUESS (medium) effectParams data array
     if (this->effectParams.freeIdx) {
         slots = (Struct_14153d860*)this->effectParams.data;
@@ -261,18 +261,18 @@ void ImageSpaceEffectNoise::Setup(ImageSpaceManager* renderCtx__p /* src: GUESS 
         slots = (Struct_14153d860*)this->effectParams.data;
     }
     slots->unk00 = helperA;
-    void* rtArg = rtBase ? (char*)&rtBase->unk90 : 0;  // src: GUESS (low) render-target argument
+    void* rtArg = rtBase ? (char*)&rtBase->imageSpaceEffect : 0;  // src: GUESS (low) render-target argument
     this->SetEffect(0, (__int64)rtArg, helperA, 0);
 
     mem = (ImageSpaceShaderParam*)MMAlloc(0x80);
     ImageSpaceShaderParam* helperB = 0;  // src: GUESS (medium) second render-target helper
     if (mem)
         helperB = mem->Construct();
-    rtRaw = ((Struct_141585440_data*)renderCtx->effects.data)->unk300;
+    rtRaw = ((Struct_141585440_data*)renderCtx->effects.data)->noiseBlendShader;
     rtBase = (Struct_141585440_rtBase*)(rtRaw - 0x90);
     if (!rtRaw)
         rtBase = 0;
-    helperB->AllocateConstantGroups(rtBase->unk148 - 1, rtBase->unk160);
+    helperB->AllocateConstantGroups(rtBase->vertexConstantCount - 1, rtBase->pixelConstantCount);
     if (this->effectParams.freeIdx > 1) {
         slots = (Struct_14153d860*)this->effectParams.data;
         if (!helperB) {
@@ -289,7 +289,7 @@ void ImageSpaceEffectNoise::Setup(ImageSpaceManager* renderCtx__p /* src: GUESS 
         slots = (Struct_14153d860*)this->effectParams.data;
     }
     slots->unk08 = helperB;
-    rtArg = rtBase ? (char*)&rtBase->unk90 : 0;
+    rtArg = rtBase ? (char*)&rtBase->imageSpaceEffect : 0;
     return (void)(this->SetEffect(1, (__int64)rtArg, helperB, 0));
 }
 
@@ -314,10 +314,10 @@ void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry /* name src: FO4_PDB *
     firstParams->SetPixelConstant(5, (*(float*)&ImageSpaceEffectNoise_fAmplitude), g_ImageSpaceEffectNoise_Render_float_5, (*(float*)&g_ImageSpaceEffectNoise_float_2), 0.0f);
 
     firstEffect->SetEffectTexture(0, (char*)&this->texBuffer, 0);
-    firstEffect->SetEffectTexture(1, (char*)*(void**)&((Struct_141585740_data*)this->effectTextures.data)->unk08, 1);
+    firstEffect->SetEffectTexture(1, (char*)*(void**)&((Struct_141585740_data*)this->effectTextures.data)->noiseTexture, 1);
 
     sub_141555130(*(char**)this->effectTextures.data, 3);
-    sub_141555130(((Struct_141585740_data*)this->effectTextures.data)->unk08, 3);
+    sub_141555130(((Struct_141585740_data*)this->effectTextures.data)->noiseTexture, 3);
 
     firstEffect->Render(apGeometry, firstParams);
 
@@ -334,7 +334,7 @@ void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry /* name src: FO4_PDB *
     secondEffect->SetEffectTexture(1, (char*)&this->texBuffer, 0);
 
     sub_141555130(*(char**)this->effectTextures.data, 3);
-    sub_141555130(((Struct_141585740_data*)this->effectTextures.data)->unk08, 3);
+    sub_141555130(((Struct_141585740_data*)this->effectTextures.data)->noiseTexture, 3);
 
     secondEffect->Render(apGeometry, secondParams);
 }

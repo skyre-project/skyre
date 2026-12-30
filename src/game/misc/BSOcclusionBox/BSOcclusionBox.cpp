@@ -24,14 +24,14 @@ namespace {
 // Struct_140fe7840_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fe7840_this_h {
     unsigned char _pad_0[0xB4];
-    unsigned char unkB4[0x8];  // B4
+    unsigned char visibleEdges[0x8];  // B4  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140fe7840_cachedVertices_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fe7840_cachedVertices_el {
-    float unk00;                        // 00
+    float x;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -39,7 +39,7 @@ struct Struct_140fe7840_cachedVertices_el {
 namespace {
 // Struct_140fe7840_y_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fe7840_y_el {
-    float unk00;                        // 00
+    float y;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -47,7 +47,7 @@ struct Struct_140fe7840_y_el {
 namespace {
 // Struct_140fe7840_z_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fe7840_z_el {
-    float unk00;                        // 00
+    float z;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -55,7 +55,7 @@ struct Struct_140fe7840_z_el {
 namespace {
 // Struct_140fe7840_this_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140fe7840_this_el {
-    unsigned char unk00[0x70];  // 00
+    unsigned char planeBits[0x70];  // 00  src: GUESS (low)
 };
 }
 
@@ -561,9 +561,9 @@ bool BSOcclusionBox::UpdateForViewPlanes(float* cam) {
     float v[24];
     unsigned oc[12];
     for (int i = 0; i < 8; i++) {
-        v[i * 3 + 0] = ARRAY_ELEMENT(Struct_140fe7840_cachedVertices_el, (&this->cachedVertices[0]), i)->unk00 - cx;
-        v[i * 3 + 1] = ARRAY_ELEMENT(Struct_140fe7840_y_el, (&this->cachedVertices[0].y), i)->unk00 - cy;
-        v[i * 3 + 2] = ARRAY_ELEMENT(Struct_140fe7840_z_el, (&this->cachedVertices[0].z), i)->unk00 - cz;
+        v[i * 3 + 0] = ARRAY_ELEMENT(Struct_140fe7840_cachedVertices_el, (&this->cachedVertices[0]), i)->x - cx;
+        v[i * 3 + 1] = ARRAY_ELEMENT(Struct_140fe7840_y_el, (&this->cachedVertices[0].y), i)->y - cy;
+        v[i * 3 + 2] = ARRAY_ELEMENT(Struct_140fe7840_z_el, (&this->cachedVertices[0].z), i)->z - cz;
     }
     for (int i = 0; i < 12; i++) oc[i] = 0;
     unsigned nv = this->hullLength;
@@ -595,7 +595,7 @@ bool BSOcclusionBox::UpdateForViewPlanes(float* cam) {
                 unsigned w = i / 6;
                 unsigned bi = i - w * 6;
                 unsigned j = (i + 1) % n;
-                unsigned* word = (unsigned*)ARRAY_ELEMENT(Struct_140fe7840_this_el, ((Struct_140fe7840_this_h*)this)->unkB4, (unsigned long long)w);
+                unsigned* word = (unsigned*)ARRAY_ELEMENT(Struct_140fe7840_this_el, ((Struct_140fe7840_this_h*)this)->visibleEdges, (unsigned long long)w);
                 i++;
                 if ((oc[i - 1] & oc[j]) == 0) {
                     unsigned diff = oc[j] ^ oc[i - 1];
@@ -666,7 +666,7 @@ bool BSOcclusionBox::UpdateForViewPlanes(float* cam) {
             q[10] = v[k3 * 3 + 1];
             if (BSOcclusionShape_TestQuadVisible(BSOcclusionShape_kAdjustedViewPlanes, q, &p) != 0) {
                 isVisible = true;
-                unsigned* word = (unsigned*)ARRAY_ELEMENT(Struct_140fe7840_this_el, ((Struct_140fe7840_this_h*)this)->unkB4, (unsigned long long)(unsigned)(id >> 8));
+                unsigned* word = (unsigned*)ARRAY_ELEMENT(Struct_140fe7840_this_el, ((Struct_140fe7840_this_h*)this)->visibleEdges, (unsigned long long)(unsigned)(id >> 8));
                 *word |= 1u << ((unsigned char)id & 0x1f);
             }
         }

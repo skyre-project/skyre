@@ -6,14 +6,14 @@ namespace {
 // Struct_140bd91d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd91d0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long firstData;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int firstCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    long long unk28;                    // 28
+    unsigned char secondArray[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long secondData;                    // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    int unk38;  // 38
+    int secondCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bd91d0_self) == 0x40, "Struct_140bd91d0_self layout");
@@ -21,16 +21,16 @@ static_assert(sizeof(Struct_140bd91d0_self) == 0x40, "Struct_140bd91d0_self layo
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void sub_140bd91d0(Struct_140bd91d0_self* self) {
-    if (self->unk28 != 0) {
-        BSScrapArrayAllocator_Deallocate(&self->unk20);
-        self->unk38 = 0;
+    if (self->secondData != 0) {
+        BSScrapArrayAllocator_Deallocate(&self->secondArray);
+        self->secondCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&self->unk38);
+        BSTArrayBase_dtor_e0ca0(&self->secondCount);
     }
-    if (self->unk08 != 0) {
+    if (self->firstData != 0) {
         BSScrapArrayAllocator_Deallocate(self);
-        self->unk18 = 0;
+        self->firstCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&self->unk18);
+        BSTArrayBase_dtor_e0ca0(&self->firstCount);
     }
 }

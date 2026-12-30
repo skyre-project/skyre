@@ -43,7 +43,7 @@ namespace {
 // Struct_1406867e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406867e0_p {
     unsigned char _pad_0[0xD0];
-    unsigned int unkD0;  // D0
+    unsigned int pathingFlags;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406867e0_p) == 0xD4, "Struct_1406867e0_p layout");
 }
@@ -58,7 +58,7 @@ struct Opaque_1406867e0_v32;
 namespace {
 // Struct_1406867e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406867e0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long handler;           // 08  src: GUESS (low)
     Struct_1406867e0_entry* next;      // 10  src: GUESS (medium)
 };
@@ -305,15 +305,15 @@ extern "C" void sub_1406867e0(Actor* pathActor /* src: GUESS (low) */, bool rest
 
                         TESRace* proc1f8 = pathActor->race;
                         if (((proc1f8->data.flags >> 8) & 1) != 0)
-                            ((Struct_1406867e0_p*)reqPtr.p)->unkD0 |= 0x10u;
+                            ((Struct_1406867e0_p*)reqPtr.p)->pathingFlags |= 0x10u;
                         else
-                            ((Struct_1406867e0_p*)reqPtr.p)->unkD0 &= ~0x10u;
+                            ((Struct_1406867e0_p*)reqPtr.p)->pathingFlags &= ~0x10u;
 
                         PathingTemp* rsiReq = reqPtr.p;
                         if (Actor_IsAllowedToSwim(pathActor))
-                            ((Struct_1406867e0_p*)rsiReq)->unkD0 |= 0x20u;
+                            ((Struct_1406867e0_p*)rsiReq)->pathingFlags |= 0x20u;
                         else
-                            ((Struct_1406867e0_p*)rsiReq)->unkD0 &= ~0x20u;
+                            ((Struct_1406867e0_p*)rsiReq)->pathingFlags &= ~0x20u;
 
                         bool hasA3 = (outPathRequest != nullptr);
                         if (!outPathRequest)
@@ -374,7 +374,7 @@ extern "C" void sub_1406867e0(Actor* pathActor /* src: GUESS (low) */, bool rest
                         if (entry->next) {
                             unsigned long long key = *qTypePtr;
                             Opaque_140669920_sentinel* sentinel = (Opaque_140669920_sentinel*)AIProcess_ProcessLand_High_static_ptr;
-                            while (entry->unk00 != key) {
+                            while (entry->key != key) {
                                 entry = entry->next;
                                 if ((void*)entry == sentinel)
                                     goto done_lookup;

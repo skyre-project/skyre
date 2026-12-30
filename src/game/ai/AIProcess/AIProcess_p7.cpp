@@ -110,9 +110,9 @@ namespace {
 // Struct_14072b3f0_p7: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14072b3f0_p7 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long rigidBody;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x1E4];
-    unsigned int unk204;  // 204
+    unsigned int actorFlags;  // 204  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072b3f0_p7) == 0x208, "Struct_14072b3f0_p7 layout");
 }
@@ -621,7 +621,7 @@ namespace {
 // Struct_1407276d0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407276d0_refA {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407276d0_refA) == 0xC, "Struct_1407276d0_refA layout");
 }
@@ -629,7 +629,7 @@ namespace {
 // Struct_1407276d0_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407276d0_refB {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407276d0_refB) == 0xC, "Struct_1407276d0_refB layout");
 }
@@ -641,8 +641,8 @@ struct Struct_1407276d0_rec {
     int recordKind;                          // 04  src: GUESS (low)
     void* refA;                        // 08  src: GUESS (low)
     void* refB;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
-    char unk20;                         // 20
+    void* next;                        // 18  src: GUESS (medium)
+    char isDeferred;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1407276d0_rec) == 0x28, "Struct_1407276d0_rec layout");
@@ -781,7 +781,7 @@ namespace {
 // Struct_14072b3f0_l6b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072b3f0_l6b {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072b3f0_l6b) == 0x50, "Struct_14072b3f0_l6b layout");
 }
@@ -791,7 +791,7 @@ namespace {
 // Struct_14072b3f0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072b3f0_e {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long parentType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072b3f0_e) == 0x10, "Struct_14072b3f0_e layout");
 }
@@ -799,7 +799,7 @@ namespace {
 // Struct_14072b3f0_p9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072b3f0_p9 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long referencedObject;  // 10  src: GUESS (low) (field of bhkRigidBody)
 };
 static_assert(sizeof(Struct_14072b3f0_p9) == 0x18, "Struct_14072b3f0_p9 layout");
 }
@@ -829,7 +829,7 @@ namespace {
 // Struct_14072fee0_pkg_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072fee0_pkg_2 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char crimeList[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072fee0_pkg_2) == 0xE8, "Struct_14072fee0_pkg_2 layout");
 }
@@ -846,10 +846,10 @@ namespace {
 // Struct_14072fee0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072fee0_entry {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int crimeType;                          // 04  src: GUESS (low)
+    int criminalHandle;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char unk10;  // 10
+    char hasNotified;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14072fee0_entry) == 0x18, "Struct_14072fee0_entry layout");
@@ -857,7 +857,7 @@ static_assert(sizeof(Struct_14072fee0_entry) == 0x18, "Struct_14072fee0_entry la
 namespace {
 // Struct_14072fee0_entryNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072fee0_entryNode {
-    void* unk00;                        // 00
+    void* crime;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072fee0_entryNode) == 0x10, "Struct_14072fee0_entryNode layout");
@@ -1000,7 +1000,7 @@ namespace {
 // Struct_140732460_qword_1431DF408: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140732460_qword_1431DF408 {
     unsigned char _pad_0[0xB1];
-    char unkB1;  // B1
+    char menuOpen;  // B1  src: GUESS (low) (field of MenuTopicManager)
 };
 static_assert(sizeof(Struct_140732460_qword_1431DF408) == 0xB2, "Struct_140732460_qword_1431DF408 layout");
 }
@@ -1008,9 +1008,9 @@ namespace {
 // Struct_140732460_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140732460_p {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140732460_p) == 0x60, "Struct_140732460_p layout");
 }
@@ -1021,7 +1021,7 @@ namespace {
 // Struct_140732460_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140732460_p_2 {
     unsigned char _pad_0[0xF8];
-    Struct_140732460_otherData* unkF8;  // F8
+    Struct_140732460_otherData* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140732460_p_2) == 0x100, "Struct_140732460_p_2 layout");
 }
@@ -1029,7 +1029,7 @@ namespace {
 // Struct_140732460_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140732460_controller {
     unsigned char _pad_0[0x24];
-    char unk24;  // 24
+    char procedureType;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140732460_controller) == 0x25, "Struct_140732460_controller layout");
 }
@@ -1756,12 +1756,12 @@ void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, 
         }
         rec->unk00 = 0;
         rec->recordKind = recordKind;
-        rec->unk20 = flag;
+        rec->isDeferred = flag;
         NiRefObject* oldA = (NiRefObject*)rec->refA;  // src: GUESS (medium)
         if (((char*)oldA) != (char*)refA) {
             // take a ref on the new pointer, then drop the old one (vtable slot 1 frees at zero)
             if (refA)
-                _InterlockedIncrement((volatile long*)&refA->unk08);
+                _InterlockedIncrement((volatile long*)&refA->refCount);
             rec->refA = refA;
             if (oldA && _InterlockedExchangeAdd((volatile long*)&oldA->_refCount, -1) == 1)
                 oldA->DeleteThis();
@@ -1770,7 +1770,7 @@ void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, 
         if (((char*)oldB) != (char*)refB) {
             // same ref swap as refA
             if (refB)
-                _InterlockedIncrement((volatile long*)&refB->unk08);
+                _InterlockedIncrement((volatile long*)&refB->refCount);
             rec->refB = refB;
             if (oldB) {
                 if (_InterlockedExchangeAdd((volatile long*)&oldB->_refCount, -1) == 1)
@@ -1778,7 +1778,7 @@ void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, 
             }
         }
         // push the new record onto the owner's list head at +0x198
-        rec->unk18 = ownerHolder->middleHigh->headDeferredHideLimb;
+        rec->next = ownerHolder->middleHigh->headDeferredHideLimb;
         ownerHolder->middleHigh->headDeferredHideLimb = (DeferredHideLimb*)rec;
     }
 }
@@ -2057,7 +2057,7 @@ void AIProcess::SetupCharacterControllerForSitSleep(TESObjectREFR* obj /* src: G
             wornFlag = 0;
             goto L4e2;
         }
-        unsigned u = ((Struct_14072b3f0_p7*)characterBody)->unk204 >> 1;
+        unsigned u = ((Struct_14072b3f0_p7*)characterBody)->actorFlags >> 1;
         wornFlag = u & 1;
         if ((u & 1) == 0) goto L4e2;
         targetOk = false;
@@ -2103,7 +2103,7 @@ L45d:
                 long long* shapeObject = (long long*)bodyObject->world;
                 if (shapeObject != 0) {
                     bool found = false;
-                    for (Struct_14072b3f0_e* e = (Struct_14072b3f0_e*)((long long*)((NiObject*)shapeObject)->GetRTTI()); e != 0; e = (Struct_14072b3f0_e*)e->unk08) {  // class: GUESS (confidence: medium) (read, not recorded)
+                    for (Struct_14072b3f0_e* e = (Struct_14072b3f0_e*)((long long*)((NiObject*)shapeObject)->GetRTTI()); e != 0; e = (Struct_14072b3f0_e*)e->parentType) {  // class: GUESS (confidence: medium) (read, not recorded)
                         if ((char*)e == bhkRigidBody_ms_RTTI) {
                             found = true;
                             break;
@@ -2112,9 +2112,9 @@ L45d:
                     Struct_14072b3f0_p9* rigidBody = 0;
                     if (found) rigidBody = (Struct_14072b3f0_p9*)shapeObject;
                     if (rigidBody != 0) {
-                        long long l6b = rigidBody->unk10;
+                        long long l6b = rigidBody->referencedObject;
                         variantKey = baseKey;
-                        if (l6b != 0 && l6b != -0x20) variantKey = ((Struct_14072b3f0_l6b*)l6b)->unk4C;
+                        if (l6b != 0 && l6b != -0x20) variantKey = ((Struct_14072b3f0_l6b*)l6b)->collisionFilterInfo;
                         variantKey = variantKey >> 0x10;
                     }
                 }
@@ -2133,16 +2133,16 @@ L45d:
         TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, node, 4, 0);  // retail r9d = 0
     else
         bhkWorld_SetMotion(node, 4, 1, 0, 1);
-    if (characterBody == 0 || ((Struct_14072b3f0_p7*)characterBody)->unk18 == 0) {
+    if (characterBody == 0 || ((Struct_14072b3f0_p7*)characterBody)->rigidBody == 0) {
     L6cd:
         if (altPath != 0) {
             bhkUtilFunctions::SetLayerAndGroup(node, 0x21, variantKey);
             goto L70e;
         }
     } else {
-        char* bodyObject = (char*)((Struct_14072b3f0_p7*)characterBody)->unk18;
+        char* bodyObject = (char*)((Struct_14072b3f0_p7*)characterBody)->rigidBody;
         long long layerRecord = (long long)((bhkWorldObject*)bodyObject)->referencedObject;
-        if (layerRecord != 0 && layerRecord != -0x20) baseKey = ((Struct_14072b3f0_l6b*)layerRecord)->unk4C;
+        if (layerRecord != 0 && layerRecord != -0x20) baseKey = ((Struct_14072b3f0_l6b*)layerRecord)->collisionFilterInfo;
         unsigned filterKey = baseKey | 0x8000;
         if ((baseKey & 0x7f) != 0x1e) filterKey = baseKey;
         if (altPath != 0) {
@@ -2187,24 +2187,24 @@ int AIProcess::ProcessAlarm_MiddleHigh(Actor* actor /* src: GUESS (high) */) {
     if ((unsigned char)(actor->boolBits >> 30) & 1) {
         cancelMode = 1;
     } else {
-        Struct_14072fee0_entryNode* entryNode = (Struct_14072fee0_entryNode*)&(*(unsigned char(*)[8])((Struct_14072fee0_pkg_2*)pkg)->unkE0);  // src: GUESS (medium) -- head of pending-entry list
+        Struct_14072fee0_entryNode* entryNode = (Struct_14072fee0_entryNode*)&(*(unsigned char(*)[8])((Struct_14072fee0_pkg_2*)pkg)->crimeList);  // src: GUESS (medium) -- head of pending-entry list
         if (entryNode) {
             do {
-                Struct_14072fee0_entry* entry = (Struct_14072fee0_entry*)entryNode->unk00;  // src: GUESS (medium) -- current pending entry
+                Struct_14072fee0_entry* entry = (Struct_14072fee0_entry*)entryNode->crime;  // src: GUESS (medium) -- current pending entry
                 if (!entry) break;
                 char* matchedRef = 0;  // src: GUESS (low)
-                int key = entry->unk08;  // src: GUESS (low) -- handle key for the lookup
+                int key = entry->criminalHandle;  // src: GUESS (low) -- handle key for the lookup
                 RefG b;  // src: GUESS (low) -- holder for the resolved reference
                 b.p = 0;
                 ((void (*)(void*, char**))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&key, &b.p);
                 char* ref = b.p;  // src: GUESS (low) -- resolved reference
                 if (ref && *(char*)((char*)ref + 0x1a) == 0x3E) matchedRef = ref;
-                if (!entry->unk10) {
+                if (!entry->hasNotified) {
                     float radius = (float)iCrimeAlarmRecDistance;  // src: GUESS (low)
                     TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, actor->parentCell, &actor->data.location, radius, &actor->data.location, radius, (void*)sub_140734ab0, entry);
                 }
                 if (!reacted) {
-                    if (entry->unk04 <= 2) {
+                    if (entry->crimeType <= 2) {
                         reacted = actor->IsHostileToActorWithThreshold(target, 0) != 0;
                     } else if (matchedRef) {
                         reacted = actor->IsHostileToActorWithThreshold(target, 0xFF) != 0;
@@ -2271,15 +2271,15 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* actor /* src: GUESS (medium) *
     ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer)((void*)((long long)this + 0x114), &trackedRef.p);
 
     if (this->target == hPlayer) {
-        if (!((Struct_140732460_qword_1431DF408*)MenuTopicManager_pInstance)->unkB1) {
+        if (!((Struct_140732460_qword_1431DF408*)MenuTopicManager_pInstance)->menuOpen) {
             ((long long (*)(long long))(*(const Actor_vtbl**)(actor))->EndDialogue)((long long)actor);
             ((long long (*)(long long, bool, bool, int))(*(const Actor_vtbl**)(actor))->SetDialogueWithPlayer)((long long)actor, true, true, 0);
         } else if (Actor_CanRotate(actor)) {
             if (trackedRef.p) {
                 float pos[3];  // src: GUESS (medium) - tracked position copy
-                pos[0] = ((Struct_140732460_p*)trackedRef.p)->unk54;
-                pos[1] = ((Struct_140732460_p*)trackedRef.p)->unk58;
-                pos[2] = ((Struct_140732460_p*)trackedRef.p)->unk5C;
+                pos[0] = ((Struct_140732460_p*)trackedRef.p)->posX;
+                pos[1] = ((Struct_140732460_p*)trackedRef.p)->posY;
+                pos[2] = ((Struct_140732460_p*)trackedRef.p)->posZ;
                 Actor_RequestRotate_a5bf0(actor, pos, kFloat_Neg1);
             }
         }
@@ -2296,16 +2296,16 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* actor /* src: GUESS (medium) *
             BGSScene* scene = actor->GetCurrentScene();  // src: GUESS (medium) - current scene of actor
             bool done = false;  // src: GUESS (medium) - set once the controller branch has run
             if (targetRef.p) {
-                Struct_140732460_otherData* targetData = ((Struct_140732460_p_2*)targetRef.p)->unkF8;  // src: GUESS (low)
+                Struct_140732460_otherData* targetData = ((Struct_140732460_p_2*)targetRef.p)->currentProcess;  // src: GUESS (low)
                 if (targetData && otherRef.p) {
-                    Struct_140732460_otherData* otherData = ((Struct_140732460_p_2*)otherRef.p)->unkF8;  // src: GUESS (low)
+                    Struct_140732460_otherData* otherData = ((Struct_140732460_p_2*)otherRef.p)->currentProcess;  // src: GUESS (low)
                     if (otherData) {
                         Struct_140732460_controller* controller;  // src: GUESS (low)
                         if (targetRef.p == (long long)actor)
                             controller = otherData->controller;
                         else
                             controller = targetData->controller;
-                        if (!controller || controller->unk24 == 0x1C) {
+                        if (!controller || controller->procedureType == 0x1C) {
                             if (scene && scene->isPaused && !Actor_IsPathing(targetRef.p) &&
                                 ((float (*)(long long, TESObjectREFR*, int, int))TESObjectREFR_GetDistanceSqFromReference)(targetRef.p, actor, 0, 0) < range * range)
                                 scene->isPaused = 0;

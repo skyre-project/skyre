@@ -17,7 +17,7 @@ namespace {
 // Struct_1410c2700_stream1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c2700_stream1_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char readCallback[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c2700_stream1_2) == 0x18, "Struct_1410c2700_stream1_2 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1410c2700_stream1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c2700_stream1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int byteCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c2700_stream1) == 0xC, "Struct_1410c2700_stream1 layout");
 }
@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_1410c2700_stream1) == 0xC, "Struct_1410c2700_stream1
 namespace {
 // Struct_1410c2700_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c2700_v22 {
-    Struct_1410c2700_unk00_el* unk00;   // 00
-    unsigned int unk08;                 // 08
+    Struct_1410c2700_unk00_el* items;   // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int want;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -266,7 +266,7 @@ void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
     // first stream read: bone count is written into tmp1 and reused below
     Struct_1410c2700_stream1* stream1 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
     unsigned tmp1 = 4;  // src: GUESS (low)
-    stream1->unk08 += (*(unsigned(__fastcall**)(char*, char*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream1)->unk10)(
+    stream1->byteCount += (*(unsigned(__fastcall**)(char*, char*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream1)->readCallback)(
         (char*)stream1, (char*)&this->numBones, 4, &tmp1, 1);
 
     unsigned count1 = this->numBones;  // src: GUESS (medium)
@@ -280,7 +280,7 @@ void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
 
     Struct_1410c2700_stream1* stream2 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
     tmp1 = 4;
-    stream2->unk08 += (*(unsigned(__fastcall**)(char*, char*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream2)->unk10)(
+    stream2->byteCount += (*(unsigned(__fastcall**)(char*, char*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream2)->readCallback)(
         (char*)stream2, (char*)&this->numPose, 4, &tmp1, 1);
 
     unsigned count2 = this->numPose;  // src: GUESS (medium)
@@ -297,14 +297,14 @@ void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
 
         Struct_1410c2700_stream1* stream3 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
         unsigned tmp2 = 4;  // src: GUESS (low)
-        stream3->unk08 += (*(unsigned(__fastcall**)(char*, unsigned*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream3)->unk10)(
+        stream3->byteCount += (*(unsigned(__fastcall**)(char*, unsigned*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream3)->readCallback)(
             (char*)stream3, &tmp1, 4, &tmp2, 1);
 
         // resize the element array to 'want' entries, reusing the existing buffer when possible
         unsigned want = tmp1;  // src: GUESS (medium)
         unsigned curSize;  // src: GUESS (low)
         unsigned curCap;  // src: GUESS (low)
-        if (!want || (curSize = poseItem->want, want == curSize) || (curCap = poseItem->unk08, want <= curCap) || (curCap ? BSTArrayHeapAllocator_Reallocate((void**)poseItem, want, curSize, 0, 0, 0x30) : BSTArrayHeapAllocator_Allocate((void**)poseItem, want, 0x30))) {
+        if (!want || (curSize = poseItem->want, want == curSize) || (curCap = poseItem->capacity, want <= curCap) || (curCap ? BSTArrayHeapAllocator_Reallocate((void**)poseItem, want, curSize, 0, 0, 0x30) : BSTArrayHeapAllocator_Allocate((void**)poseItem, want, 0x30))) {
             poseItem->want = want;
         }
 
@@ -312,7 +312,7 @@ void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
         if (n) {
             unsigned k = 0;  // src: GUESS (medium)
             do {
-                sub_141094f30(loadStream, (__m128*)(poseItem->unk00)[k].unk00);
+                sub_141094f30(loadStream, (__m128*)(poseItem->items)[k].unk00);
                 ++k;
             } while (k < tmp1);
         }

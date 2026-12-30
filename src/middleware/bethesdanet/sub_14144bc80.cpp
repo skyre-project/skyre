@@ -8,13 +8,13 @@ namespace {
 // Struct_14144bc80_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14144bc80_a2 {
     long long converted;                    // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int limit;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long seed;           // 10  src: GUESS (low)
-    unsigned char unk18;                // 18
+    unsigned char hasSeedTime;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
-    unsigned int unk20;                 // 20
-    unsigned char unk24;                // 24
+    unsigned int userRemaining;                 // 20  src: GUESS (medium)
+    unsigned char hasUserRemaining;                // 24  src: GUESS (medium)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_14144bc80_a2) == 0x28, "Struct_14144bc80_a2 layout");
@@ -170,20 +170,20 @@ extern "C" void sub_14144bc80(const char* json /* src: GUESS (low) */, Struct_14
         return;
     }
 
-    out->unk08 = val;
+    out->limit = val;
 
     if (bnet_Json_ReadNumberMember(ctx1, "user_remaining", &val, 1, 0)) {
-        bool was_zero = out->unk24 == 0;
-        out->unk20 = val;
+        bool was_zero = out->hasUserRemaining == 0;
+        out->userRemaining = val;
         if (was_zero)
-            out->unk24 = 1;
+            out->hasUserRemaining = 1;
     }
 
     unsigned long long seed = 0;
     if (ReadJsonTime(ctx3, "seed_time", &seed, 1, 1)) {
-        bool was_zero = out->unk18 == 0;
+        bool was_zero = out->hasSeedTime == 0;
         out->seed = seed;
         if (was_zero)
-            out->unk18 = 1;
+            out->hasSeedTime = 1;
     }
 }

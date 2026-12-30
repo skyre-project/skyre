@@ -13,8 +13,8 @@ namespace {
 // Struct_140b55e60_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b55e60_v5 {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;                       // 2A0
-    unsigned short unk2A8;              // 2A8
+    void* actions;                       // 2A0  src: GUESS (medium)
+    unsigned short actionCount;              // 2A8  src: GUESS (medium)
     unsigned char _pad_2AA[0x6];
 };
 static_assert(sizeof(Struct_140b55e60_v5) == 0x2B0, "Struct_140b55e60_v5 layout");
@@ -52,22 +52,22 @@ extern "C" long long sub_140b55e60(ahkpWorld* self, hkpConstraintChainInstanceAc
         do {
             Struct_140b55e60_v5* entity = (Struct_140b55e60_v5*)*(long long*)&arr.data[offset];
             long long actionIndex = 0;
-            if (entity->unk2A8) {
-                long long** unk2A0 = (long long**)entity->unk2A0;
+            if (entity->actionCount) {
+                long long** unk2A0 = (long long**)entity->actions;
                 while (*unk2A0 != (long long*)action) {
                     ++actionIndex;
                     ++unk2A0;
-                    if (actionIndex >= entity->unk2A8)
+                    if (actionIndex >= entity->actionCount)
                         goto LABEL_7;
                 }
             } else {
             LABEL_7:
                 actionIndex = -1LL;
             }
-            entity->unk2A8 += (unsigned short)0xFFFF;
+            entity->actionCount += (unsigned short)0xFFFF;
             ++index;
             offset += 8;
-            ((long long*)entity->unk2A0)[actionIndex] = ((long long*)entity->unk2A0)[entity->unk2A8];
+            ((long long*)entity->actions)[actionIndex] = ((long long*)entity->actions)[entity->actionCount];
         } while (index < arr.size);
     }
     hkpSimulationIsland* island = action->island;

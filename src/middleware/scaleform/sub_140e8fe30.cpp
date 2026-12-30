@@ -29,7 +29,7 @@ namespace {
 // Struct_140e8fe30_currentChain: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e8fe30_currentChain {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int style;  // 2C  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140e8fe30_unk220_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e8fe30_unk220_el {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int vertex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140e8fe30_unk220_el) == 0x18, "Struct_140e8fe30_unk220_el layout");
@@ -47,7 +47,7 @@ namespace {
 // Struct_140e8fe30_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e8fe30_unk08 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int style;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8fe30_unk08) == 0x18, "Struct_140e8fe30_unk08 layout");
 }
@@ -55,10 +55,10 @@ static_assert(sizeof(Struct_140e8fe30_unk08) == 0x18, "Struct_140e8fe30_unk08 la
 namespace {
 // Struct_140e8fe30_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8fe30_v16 {
-    unsigned long long unk00;           // 00
+    unsigned long long head;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int style;                 // 14  src: GUESS (medium)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140e8fe30_v16) == 0x20, "Struct_140e8fe30_v16 layout");
@@ -90,16 +90,16 @@ extern "C" unsigned int* sub_140e8fe30(GTessellator* self, GTessellator__ScanCha
     unsigned int style = upperBase[1];
     unsigned int endVertex = upperBase[3];
     unsigned int chainIndex = upperBase[4];
-    unsigned int unk10 = ((Struct_140e8fe30_unk220_el*)self->ChainsAbove)[chainIndex].unk10;
-    unsigned int unk14 = ((Struct_140e8fe30_unk08*)(void*)chain->monotone)->unk14;
+    unsigned int unk10 = ((Struct_140e8fe30_unk220_el*)self->ChainsAbove)[chainIndex].vertex;
+    unsigned int unk14 = ((Struct_140e8fe30_unk08*)(void*)chain->monotone)->style;
     char* newMonotone = GTessellator_startMonotone_92f80((char*)self, 0);
     Struct_140e900e0* headMonotone = (Struct_140e900e0*)(void*)chain->monotone;
     *(B32*)newMonotone = *(B32*)headMonotone;
     Struct_140e8fe30_v16* clearedMonotone = (Struct_140e8fe30_v16*)(void*)chain->monotone;
-    clearedMonotone->unk00 = 0;
+    clearedMonotone->head = 0;
     clearedMonotone->unk08 = 0xFFFFFFFFFFFFFFFFull;
     clearedMonotone->unk10 = 0xFFFFFFFFu;
-    clearedMonotone->unk14 = unk14;
+    clearedMonotone->style = unk14;
     clearedMonotone->unk18 = 0;
     int curRemaining = remaining;
     unsigned int leftStyle = unk14;
@@ -145,7 +145,7 @@ extern "C" unsigned int* sub_140e8fe30(GTessellator* self, GTessellator__ScanCha
             unk10 = ((Struct_140e8e3c0_unk220_el*)tbl)[(cur + 1)].unk10;
         else
             unk10 = endVertex;
-        style = ((Struct_140e8fe30_currentChain*)(*(void**)currentChain))->unk2C;
+        style = ((Struct_140e8fe30_currentChain*)(*(void**)currentChain))->style;
         leftStyle = unk14;
     }
     upperBase[5] = 0;

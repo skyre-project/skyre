@@ -9,14 +9,14 @@ namespace {
 struct Struct_140c45090_self {
     void* refObjB;                        // 00  src: GUESS (low)
     void* refObjA;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* unmappedBones;                        // 10  src: GUESS (low)
+    int unmappedBoneCount;                          // 18  src: GUESS (low)
     int arrayCCap;                          // 1C  src: GUESS (low)
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* chainMappings;                        // 20  src: GUESS (medium)
+    int chainMappingCount;                          // 28  src: GUESS (medium)
     int arrayBCap;                          // 2C  src: GUESS (low)
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* partitionMap;                        // 30  src: GUESS (low)
+    int partitionMapCount;                          // 38  src: GUESS (low)
     int arrayACap;                          // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c45090_self) == 0x40, "Struct_140c45090_self layout");
@@ -31,27 +31,27 @@ void hkaSkeletonMapperData::Destruct_140c45090() {
     Struct_140c45090_self* self /* src: GUESS (high) */ = (Struct_140c45090_self*)this;
     // Each array: zero its count, free the buffer if owned (capacity sign bit clear), then reset capacity to the "not owned" flag.
     int arrayACap = self->arrayACap;  // src: GUESS (low)
-    self->unk38 = 0;
+    self->partitionMapCount = 0;
     if (arrayACap >= 0)
         ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-            hkContainerHeapAllocator_s_alloc, self->unk30, 2u * ((unsigned)arrayACap & 0x3FFFFFFFu));
-    self->unk30 = 0;
+            hkContainerHeapAllocator_s_alloc, self->partitionMap, 2u * ((unsigned)arrayACap & 0x3FFFFFFFu));
+    self->partitionMap = 0;
     self->arrayACap = 0x80000000;
 
     int arrayBCap = self->arrayBCap;  // src: GUESS (low)
-    self->unk28 = 0;
+    self->chainMappingCount = 0;
     if (arrayBCap >= 0)
         ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-            hkContainerHeapAllocator_s_alloc, self->unk20, 0x70u * ((unsigned)arrayBCap & 0x3FFFFFFFu));
-    self->unk20 = 0;
+            hkContainerHeapAllocator_s_alloc, self->chainMappings, 0x70u * ((unsigned)arrayBCap & 0x3FFFFFFFu));
+    self->chainMappings = 0;
     self->arrayBCap = 0x80000000;
 
     int arrayCCap = self->arrayCCap;  // src: GUESS (low)
-    self->unk18 = 0;
+    self->unmappedBoneCount = 0;
     if (arrayCCap >= 0)
         ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-            hkContainerHeapAllocator_s_alloc, self->unk10, (unsigned)arrayCCap << 6);
-    self->unk10 = 0;
+            hkContainerHeapAllocator_s_alloc, self->unmappedBones, (unsigned)arrayCCap << 6);
+    self->unmappedBones = 0;
     self->arrayCCap = 0x80000000;
 
     // Release the two ref-counted objects held at +0x8 and +0x0.

@@ -6,7 +6,7 @@ namespace {
 // Struct_1410e60e0_unk98_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e60e0_unk98_el {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int materialIndex;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -40,15 +40,15 @@ struct Struct_1410e60e0_a1 {
     unsigned char _pad_40[0x5];
     unsigned char materialType;  // 45
     unsigned char _pad_46[0x2];
-    unsigned long long unk48;  // 48
+    unsigned long long intIndices;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    unsigned long long unk58;  // 58
+    unsigned long long shortIndices;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned long long unk68;  // 68
+    unsigned long long byteIndices;  // 68  src: GUESS (medium)
     unsigned char _pad_70[0x28];
-    unsigned long long unk98;  // 98
+    unsigned long long triangles;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x8];
-    unsigned long long unkA8;  // A8
+    unsigned long long sections;  // A8  src: GUESS (low)
     unsigned char _pad_B0[0x48];
     unsigned long long meshMaterials;           // F8
     unsigned short materialStriding;              // 100
@@ -65,11 +65,11 @@ extern "C" char* sub_1410e60e0(const Struct_1410e60e0_a1* table /* src: GUESS (l
         unsigned int high = lookupKey >> shift;
         int idx;
         if (!high) {
-            idx = ((Struct_1410e60e0_unk98_el*)table->unk98)[low].unk08;
+            idx = ((Struct_1410e60e0_unk98_el*)table->triangles)[low].materialIndex;
             return base + idx * (int)(const uint16_t)table->materialStriding;
         }
         if (high != (1u << (32 - shift)) - 1) {
-            const char* arr = (const char* const)table->unkA8;
+            const char* arr = (const char* const)table->sections;
             const Struct_1410e60e0_elem* elem = (Struct_1410e60e0_elem*)&((Struct_1410e60e0_arr_el*)arr)[(int)(high - 1)];
             uint16_t redirect = elem->redirect;
             if (redirect != 0xFFFF)
@@ -79,13 +79,13 @@ extern "C" char* sub_1410e60e0(const Struct_1410e60e0_a1* table /* src: GUESS (l
             case 1:
                 return base + idx * (int)(const uint16_t)table->materialStriding;
             case 2:
-                idx = *(const uint8_t*)((const char* const)table->unk68 + (idx + low));
+                idx = *(const uint8_t*)((const char* const)table->byteIndices + (idx + low));
                 return base + idx * (int)(const uint16_t)table->materialStriding;
             case 3:
-                idx = ((const uint16_t*)table->unk58)[(idx + low)];
+                idx = ((const uint16_t*)table->shortIndices)[(idx + low)];
                 return base + idx * (int)(const uint16_t)table->materialStriding;
             case 4:
-                idx = ((const int*)table->unk48)[(idx + low)];
+                idx = ((const int*)table->intIndices)[(idx + low)];
                 return base + idx * (int)(const uint16_t)table->materialStriding;
             }
         }

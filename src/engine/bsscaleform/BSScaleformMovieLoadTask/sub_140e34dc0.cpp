@@ -10,8 +10,8 @@ struct Opaque_140e34dc0_data;
 namespace {
 // Struct_140e34dc0_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e34dc0_buffer {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned long long count;           // 08  src: GUESS (medium)
     unsigned long long capacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e34dc0_buffer) == 0x18, "Struct_140e34dc0_buffer layout");
@@ -24,25 +24,25 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140e34dc0(void* unused /* src: GUESS (high) */, Struct_140e34dc0_buffer* buffer /* src: GUESS (medium) */) {
     (void)unused;
     unsigned long long capacity = buffer->capacity;  // src: GUESS (medium)
-    if (buffer->unk08 > 0) {
+    if (buffer->count > 0) {
         if ((capacity & ~1ULL) != 0) {
-            Opaque_140e34dc0_data* data = (Opaque_140e34dc0_data*)buffer->unk00;  // src: GUESS (medium)
+            Opaque_140e34dc0_data* data = (Opaque_140e34dc0_data*)buffer->entries;  // src: GUESS (medium)
             if (data) {
                 GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (medium)
                 allocator->vtbl->Free(allocator, data);
-                buffer->unk00 = 0;
+                buffer->entries = 0;
             }
             buffer->capacity = 0;
-            buffer->unk08 = 0;
+            buffer->count = 0;
             return;
         }
-        buffer->unk08 = 0;
+        buffer->count = 0;
         return;
     }
     if (capacity == 0) {
         GArrayDataBase_Reserve_37760(buffer, buffer, 0);
-        buffer->unk08 = 0;
+        buffer->count = 0;
         return;
     }
-    buffer->unk08 = 0;
+    buffer->count = 0;
 }

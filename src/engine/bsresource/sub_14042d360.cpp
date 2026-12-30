@@ -12,17 +12,17 @@ namespace {
 // Struct_14042d360_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14042d360_self_h {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char lanes[0x8];  // 128  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14042d360_self_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14042d360_self_el {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
+    unsigned char head[0x8];           // 08  src: GUESS (medium)
+    unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_14042d360_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042d360_node {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042d360_node) == 0x20, "Struct_14042d360_node layout");
 }
@@ -49,27 +49,27 @@ extern "C" char sub_14042d360(char* self /* src: GUESS (high) */) {
 
     Struct_14042d360_node* node = 0;  // src: GUESS (medium)
     // Head pointer of the selected stripe's list.
-    s64* head = (s64*)&((Struct_14042d360_self_el*)((Struct_14042d360_self_h*)self)->unk128)[idx].unk08[0];  // src: GUESS (medium)
+    s64* head = (s64*)&((Struct_14042d360_self_el*)((Struct_14042d360_self_h*)self)->lanes)[idx].head[0];  // src: GUESS (medium)
     char hasNode;  // src: GUESS (medium)
     for (;;) {
         // Spin on the stripe lock word.
-        while (_InterlockedCompareExchange((volatile long*)&((Struct_14042d360_self_el*)((Struct_14042d360_self_h*)self)->unk128)[idx], 1, 0))
+        while (_InterlockedCompareExchange((volatile long*)&((Struct_14042d360_self_el*)((Struct_14042d360_self_h*)self)->lanes)[idx], 1, 0))
             Sleep(0);
         _mm_mfence();
         Struct_14042d360_node* popped = (Struct_14042d360_node*)(*head);  // src: GUESS (medium)
         if (popped) {
             node = popped;
-            *head = popped->unk18;
+            *head = popped->next;
             hasNode = 1;
-            popped->unk18 = 0;
+            popped->next = 0;
             // List became empty: the tail pointer must point back at the head slot.
             if (!*head)
-                *(long long**)&((Struct_14042d360_self_el*)((Struct_14042d360_self_h*)self)->unk128)[idx].unk10[0] = head;
+                *(long long**)&((Struct_14042d360_self_el*)((Struct_14042d360_self_h*)self)->lanes)[idx].tail[0] = head;
         } else {
             hasNode = 0;
         }
         // Release the stripe lock.
-        *(volatile long*)&((Struct_14042d360_self_el*)((Struct_14042d360_self_h*)self)->unk128)[idx].unk00 = 0;
+        *(volatile long*)&((Struct_14042d360_self_el*)((Struct_14042d360_self_h*)self)->lanes)[idx].lock = 0;
         _mm_mfence();
         if (!hasNode)
             break;

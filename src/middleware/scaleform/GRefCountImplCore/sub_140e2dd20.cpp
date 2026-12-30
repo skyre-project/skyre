@@ -9,11 +9,11 @@ namespace {
 // Struct_140e2dd20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2dd20_a1 {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned int maxWidth;                 // 50  src: GUESS (medium)
+    unsigned int maxHeight;                 // 54  src: GUESS (medium)
     unsigned char _pad_58[0x10];
     unsigned long long count;           // 68  src: GUESS (low)
-    unsigned long long unk70;           // 70
+    unsigned long long rectPageCount;           // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
     void* blocks;                        // 80  src: GUESS (low)
     unsigned long long unk88;           // 88
@@ -24,7 +24,7 @@ struct Struct_140e2dd20_a1 {
     void* spanBlocks;                        // C0  src: GUESS (low)
     unsigned long long unkC8;           // C8
     unsigned char _pad_D0[0x18];
-    unsigned long long unkE8;  // E8
+    unsigned long long failedRects;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2dd20_a1) == 0xF0, "Struct_140e2dd20_a1 layout");
 }
@@ -72,7 +72,7 @@ extern "C" unsigned int sub_140e2dd20(
     packerState->unk88 = 0;
     packerState->numPages = 0;
     packerState->unkC8 = 0;
-    packerState->unkE8 = 0;
+    packerState->failedRects = 0;
 
     if (startIndex < end) {
         do {
@@ -86,11 +86,11 @@ extern "C" unsigned int sub_140e2dd20(
                 float fy = floorf(item->minY);
                 unsigned int h = (unsigned int)(int)(cy - fy);
 
-                if (w != 0 && h != 0 && w <= packerState->unk50 && h <= packerState->unk54) {
+                if (w != 0 && h != 0 && w <= packerState->maxWidth && h <= packerState->maxHeight) {
                     uint64_t wh = ((uint64_t)h << 32) | (uint64_t)w;
                     uint64_t cnt = packerState->count;
                     uint64_t blk = cnt >> 8;
-                    if (blk >= packerState->unk70) {
+                    if (blk >= packerState->rectPageCount) {
                         GArrayPagedBase_GRectPacker_RectType_allocatePage(&packerState->count, blk);
                     }
                     uint64_t cur = packerState->count;
@@ -100,7 +100,7 @@ extern "C" unsigned int sub_140e2dd20(
                     dst->idx = i;
                     ++packerState->count;
                 } else {
-                    Struct_140e2ce70* arr = (Struct_140e2ce70*)&packerState->unkE8;
+                    Struct_140e2ce70* arr = (Struct_140e2ce70*)&packerState->failedRects;
                     uint64_t cnt = arr->unk00;
                     uint64_t blk = cnt >> 6;
                     if (blk >= arr->unk08) {
@@ -116,7 +116,7 @@ extern "C" unsigned int sub_140e2dd20(
         } while (i < end);
     }
 
-    GRectPacker_Pack(&packerState->unk50);
+    GRectPacker_Pack(&packerState->maxWidth);
 
     uint64_t numPages = packerState->numPages;
     unsigned int pageIdx = 0;

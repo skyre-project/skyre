@@ -40,9 +40,9 @@ struct Struct_141086720_triangleRef {
     unsigned short vertex1;             // 02  // src: GUESS (confidence: medium) (index of the second vertex)
     unsigned short vertex2;             // 04  // src: GUESS (confidence: medium) (index of the third vertex)
     unsigned char _pad_6[0x2];
-    float unk08;                        // 08  // src: GUESS (confidence: low) (extra vector, x component)
-    float unk0C;                        // 0C  // src: GUESS (confidence: low) (extra vector, y component)
-    float unk10;                        // 10  // src: GUESS (confidence: low) (extra vector, z component)
+    float normalX;                        // 08  // src: GUESS (confidence: low) (extra vector, x component); name src: GUESS (medium)
+    float normalY;                        // 0C  // src: GUESS (confidence: low) (extra vector, y component); name src: GUESS (medium)
+    float normalZ;                        // 10  // src: GUESS (confidence: low) (extra vector, z component); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141086720_triangleRef) == 0x14, "Struct_141086720_triangleRef layout");
 
@@ -82,25 +82,25 @@ static_assert(sizeof(Struct_141086720_vertex) == 0x10, "Struct_141086720_vertex 
 // Struct_141086720_triangleShape: the triangle shape this function fills in; src: SHAPE (layout as written here)
 struct Struct_141086720_triangleShape {
     void* vtbl;                         // 00  // src: GUESS (confidence: medium) (vtable name from the Hex-Rays text: hkNormalTriangleShape)
-    unsigned int unk08;                 // 08  // src: GUESS (confidence: low) (written as 0x1FFFF)
+    unsigned int memSizeAndFlags;                 // 08  // src: GUESS (confidence: low) (written as 0x1FFFF); name src: GUESS (medium)
     unsigned char _pad_0C[0x4];
-    void* unk10;                        // 10  // src: GUESS (confidence: low) (written as null)
-    unsigned int unk18;                 // 18  // src: GUESS (confidence: low) (written as 3)
+    void* userData;                        // 10  // src: GUESS (confidence: low) (written as null); name src: GUESS (low)
+    unsigned int shapeType;                 // 18  // src: GUESS (confidence: low) (written as 3); name src: GUESS (low)
     unsigned char _pad_1C[0x4];
     float radius;  // 20  // src: GUESS (confidence: medium)
     unsigned char _pad_24[0x4];
-    unsigned int unk28;  // 28  // src: GUESS (confidence: low) (written as 0x60000)
+    unsigned int weldingInfo;  // 28  // src: GUESS (confidence: low) (written as 0x60000); name src: GUESS (low)
     unsigned char _pad_2C[0x4];
     Struct_141086720_vertex vertex[3];  // 30  // src: GUESS (confidence: medium) (the three corners of the triangle)
-    float unk60[4];                     // 60  // src: GUESS (confidence: low) (zeroed)
-    float unk70[4];                     // 70  // src: GUESS (confidence: low) (extra vector from the triangle ref; lane 3 is zero)
+    float extrusion[4];                     // 60  // src: GUESS (confidence: low) (zeroed); name src: GUESS (medium)
+    float normal[4];                     // 70  // src: GUESS (confidence: low) (extra vector from the triangle ref; lane 3 is zero); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141086720_triangleShape) == 0x80, "Struct_141086720_triangleShape layout");
 static_assert(offsetof(Struct_141086720_triangleShape, radius) == 0x20, "radius offset");
-static_assert(offsetof(Struct_141086720_triangleShape, unk28) == 0x28, "unk28 offset");
+static_assert(offsetof(Struct_141086720_triangleShape, weldingInfo) == 0x28, "unk28 offset");
 static_assert(offsetof(Struct_141086720_triangleShape, vertex) == 0x30, "vertex offset");
-static_assert(offsetof(Struct_141086720_triangleShape, unk60) == 0x60, "unk60 offset");
-static_assert(offsetof(Struct_141086720_triangleShape, unk70) == 0x70, "unk70 offset");
+static_assert(offsetof(Struct_141086720_triangleShape, extrusion) == 0x60, "unk60 offset");
+static_assert(offsetof(Struct_141086720_triangleShape, normal) == 0x70, "unk70 offset");
 
 __forceinline Struct_141086720_threadBlock* CurrentThreadBlock() {
     char* threadStorage = (char*)__readgsqword(0x58);
@@ -135,11 +135,11 @@ extern "C" void* sub_141086720(hkPackedNiTriStripsShape* self /* src: GUESS (hig
 
     if (triangleShape) {
         triangleShape->radius = self->unk90;
-        _mm_storeu_ps(triangleShape->unk60, _mm_setzero_ps());
-        triangleShape->unk08 = 0x1FFFF;
-        triangleShape->unk10 = nullptr;
-        triangleShape->unk18 = 3;
-        triangleShape->unk28 = 0x60000;
+        _mm_storeu_ps(triangleShape->extrusion, _mm_setzero_ps());
+        triangleShape->memSizeAndFlags = 0x1FFFF;
+        triangleShape->userData = nullptr;
+        triangleShape->shapeType = 3;
+        triangleShape->weldingInfo = 0x60000;
         triangleShape->vtbl = &vtbl_141a83bf0;
     }
 
@@ -158,9 +158,9 @@ extern "C" void* sub_141086720(hkPackedNiTriStripsShape* self /* src: GUESS (hig
     }
 
     // The extra vector: unk08, unk0C, unk10, then zero.
-    __m128 extra = _mm_set_ps(0.0f, triangle->unk10, triangle->unk0C, 0.0f);
-    extra = _mm_move_ss(extra, _mm_load_ss(&triangle->unk08));
-    _mm_storeu_ps(triangleShape->unk70, extra);
+    __m128 extra = _mm_set_ps(0.0f, triangle->normalZ, triangle->normalY, 0.0f);
+    extra = _mm_move_ss(extra, _mm_load_ss(&triangle->normalX));
+    _mm_storeu_ps(triangleShape->normal, extra);
 
     threadBlock->threadMarker = savedMarker;
     return triangleShape;

@@ -205,8 +205,8 @@
 namespace {
 // Struct_1405e8840_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e8840_entry {
-    int unk00;                          // 00
-    unsigned int unk04;                 // 04
+    int speakerHandle;                          // 00  src: GUESS (medium)
+    unsigned int soundID;                 // 04  src: GUESS (medium)
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x3];
     int unk0C;                          // 0C
@@ -216,7 +216,7 @@ struct Struct_1405e8840_entry {
 // Struct_1405e8840_functor: a record only this function uses (allocator callback: vtable, context); fields as it accesses them (unk<offset>); src: SHAPE (class not known)
 struct Struct_1405e8840_functor {
     void* unk00;                        // 00  vtable
-    void* unk08;                        // 08  context
+    void* targetArray;                        // 08  context  src: GUESS (low)
 };
 namespace {
 struct IAllocatorFunctor {
@@ -609,12 +609,12 @@ unsigned long TESAudio::CategorizeVoice(Actor* self, Struct_1405e8840* handle /*
 
     Struct_1405e8840_functor functor;  // src: GUESS (low) array allocator callback args
     functor.unk00 = vtbl_1417e16e8;
-    functor.unk08 = g_ReinitStaticHolder_data;
+    functor.targetArray = g_ReinitStaticHolder_data;
     unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)g_ReinitStaticHolder_BSTArrayBase, (IAllocatorFunctor*)&functor, g_TESAudio_CategorizeVoice_int_2, 0x18);  // src: GUESS (medium) array index or -1
     if (slot != 0xFFFFFFFFu) {
         Struct_1405e8840_entry* entry = &((Struct_1405e8840_entry*)(*(char**)g_ReinitStaticHolder_data))[(unsigned long long)slot];  // src: GUESS (medium) 0x18-byte element
-        entry->unk00 = rec.id;
-        entry->unk04 = rec.a;
+        entry->speakerHandle = rec.id;
+        entry->soundID = rec.a;
         entry->unk08 = rec.b;
         entry->unk0C = rec.c;
         entry->stamp = rec.stamp;

@@ -8,7 +8,7 @@ namespace {
 // Struct_140201c10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140201c10_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* heldRef;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140201c10_entry) == 0x18, "Struct_140201c10_entry layout");
 }
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140201c10_entry) == 0x18, "Struct_140201c10_entry la
 namespace {
 // Struct_140201c10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140201c10_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140201c10_self) == 0x18, "Struct_140201c10_self layout");
@@ -29,21 +29,21 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" void sub_140201c10(Struct_140201c10_self* obj /* src: GUESS (medium) */, char freeData /* src: GUESS (low) */) {
     Struct_140201c10_self* self = obj;  // src: GUESS (high)
-    unsigned n = self->unk10;  // src: GUESS (medium) element count
+    unsigned n = self->count;  // src: GUESS (medium) element count
     if (n) {
-        char** it = (char**)self->unk00;  // src: GUESS (medium) element array cursor
+        char** it = (char**)self->entries;  // src: GUESS (medium) element array cursor
         char** end = it + n;  // src: GUESS (medium) one past last element
         if (it != end) {
             do {
                 Struct_140201c10_entry* entry = (Struct_140201c10_entry*)*it;  // src: GUESS (medium)
                 if (entry) {
-                    NiRefObject* refA = (NiRefObject*)entry->unk10;  // src: GUESS (low)
+                    NiRefObject* refA = (NiRefObject*)entry->heldRef;  // src: GUESS (low)
                     if (refA) {
-                        entry->unk10 = 0;
+                        entry->heldRef = 0;
                         if (_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
                             refA->DeleteThis();
                     }
-                    NiRefObject* refB = (NiRefObject*)entry->unk10;  // src: GUESS (low)
+                    NiRefObject* refB = (NiRefObject*)entry->heldRef;  // src: GUESS (low)
                     if (refB && _InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
                         refB->DeleteThis();
                     operator_delete_sized(entry, 0x18);
@@ -52,9 +52,9 @@ extern "C" void sub_140201c10(Struct_140201c10_self* obj /* src: GUESS (medium) 
             } while (it != end);
         }
     }
-    if (self->unk00) {
+    if (self->entries) {
         if (freeData)
             BSTArrayHeapAllocator_Deallocate(self);
-        self->unk10 = 0;
+        self->count = 0;
     }
 }

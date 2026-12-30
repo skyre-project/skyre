@@ -69,7 +69,7 @@ namespace {
 struct Struct_14046acf0_this {
     unsigned char _pad_0[0x3C];
     unsigned char unk3C[0x2D];          // 3C  src: SHAPE (embedded object: address only)
-    unsigned char unk69[0x1];           // 69  src: SHAPE (embedded object: address only)
+    unsigned char isExterior[0x1];           // 69  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk6A[0x1];           // 6A  src: SHAPE (embedded object: address only)
     unsigned char unk6B[0x5];           // 6B  src: SHAPE (embedded object: address only)
 };
@@ -104,7 +104,7 @@ namespace {
 // Struct_14046acf0_scatterTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14046acf0_scatterTable {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x180];
@@ -672,7 +672,7 @@ void BGSProcedureFleeExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
         BSCRC32_CRC_8Bytes(&hash, fs.data);
         ScatterEntry* entries = (ScatterEntry*)scatterTable->entries;  // src: GUESS (medium)
         if (entries) {
-            unsigned mask = scatterTable->unk0C - 1;  // src: GUESS (medium)
+            unsigned mask = scatterTable->bucketCount - 1;  // src: GUESS (medium)
             ScatterEntry* e = &entries[hash & mask];  // src: GUESS (medium)
             if (e->next) {
                 ScatterEntry* sentinel = (ScatterEntry*)scatterTable->sentinel;  // src: GUESS (medium)
@@ -758,7 +758,7 @@ after_resize:
     stream->LoadFormID_14017a940(&this->teleportDoorHandle);
     stream->LoadFormID_14017a940(&this->refFleeToHandle);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk68, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_14046acf0_this*)this)->unk69, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_14046acf0_this*)this)->isExterior, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_14046acf0_this*)this)->unk6A, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_14046acf0_this*)this)->unk6B, 1, 1);
 

@@ -26,8 +26,8 @@ namespace {
 // Struct_14064e290_pendingItem: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14064e290_pendingItem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08
-    long long unk18;                    // 18
+    unsigned char refCount[0x10];          // 08  src: GUESS (medium)
+    long long backLink;                    // 18  src: GUESS (medium)
 };
 }
 
@@ -79,8 +79,8 @@ struct TESDataHandler;
 namespace {
 // Struct_14064e290_dedupArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064e290_dedupArr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* storage;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -330,7 +330,7 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
         if (count) {
             while (matchIdx == 0xFFFFFFFFu) {
                 matchIdx = i;
-                if (((long long*)dedupArr->unk00)[i] != *pendingItem) matchIdx = 0xFFFFFFFFu;
+                if (((long long*)dedupArr->storage)[i] != *pendingItem) matchIdx = 0xFFFFFFFFu;
                 if (++i >= count) {
                     if (matchIdx != 0xFFFFFFFFu) break;
                     goto insert;
@@ -340,12 +340,12 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
         insert:
             long long item = *pendingItem;  // src: GUESS (medium) -- value to insert
             Functor_14064e290 functor = {vtbl_1417e16e8, (char*)dedupArr};  // src: GUESS (medium) -- growth functor for the array
-            unsigned idx = BSTArrayBase_AddUninitialized(&dedupArr->count, &functor, dedupArr->unk08, 8);  // src: GUESS (medium) -- slot index
+            unsigned idx = BSTArrayBase_AddUninitialized(&dedupArr->count, &functor, dedupArr->capacity, 8);  // src: GUESS (medium) -- slot index
             if (idx != 0xFFFFFFFFu) {
-                ((long long*)dedupArr->unk00)[idx] = item;
-                if (item) _InterlockedIncrement((volatile long*)&((Struct_14064e290_pendingItem*)item)->unk08[0]);  // take a reference on the stored item
+                ((long long*)dedupArr->storage)[idx] = item;
+                if (item) _InterlockedIncrement((volatile long*)&((Struct_14064e290_pendingItem*)item)->refCount[0]);  // take a reference on the stored item
             }
-            ((Struct_14064e290_pendingItem*)(*pendingItem))->unk18 = 0;  // clear back link
+            ((Struct_14064e290_pendingItem*)(*pendingItem))->backLink = 0;  // clear back link
         }
     }
     *pendingItem = 0;

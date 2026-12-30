@@ -9,7 +9,7 @@ namespace {
 // Struct_140e6e9e0_t_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e6e9e0_t_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char entries[0x8];  // 20  src: GUESS (low)
 };
 }
 
@@ -33,14 +33,14 @@ namespace {
 // Struct_140e6e9e0_tabSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e6e9e0_tabSlot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e6e9e0_t_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e6e9e0_t_el {
-    void* unk00;                        // 00
+    void* fontResource;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140e6e9e0_it: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e6e9e0_it {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_140e6e9e0_it_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e6e9e0_it_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char nextIndex[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -65,8 +65,8 @@ namespace {
 // Struct_140e6e9e0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6e9e0_t {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    long long sizeMask;                    // 08  src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6e9e0_t) == 0x18, "Struct_140e6e9e0_t layout");
 }
@@ -118,7 +118,7 @@ extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* cache /* src: GUESS (low)
     cache->unk70 = 0;
     void** it = 0;
     if ((*tabSlot)) {
-        unsigned long long cnt = ((Struct_140e6e9e0_tabSlot*)(*tabSlot))->unk08;
+        unsigned long long cnt = ((Struct_140e6e9e0_tabSlot*)(*tabSlot))->sizeMask;
         unsigned long long* m = (unsigned long long*)((char*)*tabSlot + 0x10);
         do {
             if (*m != 0xFFFFFFFFFFFFFFFEULL) break;
@@ -129,11 +129,11 @@ extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* cache /* src: GUESS (low)
     }
     while (it) {
         Struct_140e6e9e0_t* t = (Struct_140e6e9e0_t*)*it;
-        if (!t || (long long)idx > t->unk08) break;
-        GFxFontResource_RemoveDisposeHandler(((Struct_140e6e9e0_t_el*)((Struct_140e6e9e0_t_h*)t)->unk20)[idx].unk00, &cache->FontDisposer);
-        unsigned long long cnt = ((Struct_140e6e9e0_it*)(*it))->unk08;
+        if (!t || (long long)idx > t->sizeMask) break;
+        GFxFontResource_RemoveDisposeHandler(((Struct_140e6e9e0_t_el*)((Struct_140e6e9e0_t_h*)t)->entries)[idx].fontResource, &cache->FontDisposer);
+        unsigned long long cnt = ((Struct_140e6e9e0_it*)(*it))->sizeMask;
         if ((long long)idx <= (long long)cnt && ++idx <= cnt) {
-            unsigned long long* m = (unsigned long long*)&((Struct_140e6e9e0_it_el*)(*it))[idx].unk10[0];
+            unsigned long long* m = (unsigned long long*)&((Struct_140e6e9e0_it_el*)(*it))[idx].nextIndex[0];
             do {
                 if (*m != 0xFFFFFFFFFFFFFFFEULL) break;
                 ++idx;

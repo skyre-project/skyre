@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_141246250_unk90_el) == 0x48, "Struct_141246250_unk90
 namespace {
 // Struct_141245e80_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141245e80_newRef {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* _refCount;                        // 00  src: GUESS (low) (field of MovementParameters)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141245e80_newRef) == 0x10, "Struct_141245e80_newRef layout");
@@ -46,7 +46,7 @@ namespace {
 // Struct_141245e80_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141245e80_unk20 {
     unsigned char _pad_0[0xA0];
-    int unkA0;  // A0
+    int pointCount;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141245e80_unk20) == 0xA4, "Struct_141245e80_unk20 layout");
 }
@@ -114,7 +114,7 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     ICheckEndReachedFunctor* doneHelper = this->endReachedFunctor;  // src: GUESS (medium)
     if (doneHelper && ((unsigned char (*)(char*))(*(ICheckEndReachedFunctor_vtbl**)(doneHelper))->IsEndReached)((char*)doneHelper))
         return 1;
-    if (!((Struct_141245e80_unk20*)followState->pathingSolution)->unkA0)
+    if (!((Struct_141245e80_unk20*)followState->pathingSolution)->pointCount)
         return 0;
     float X[3];  // 12-byte out vector written by sub_141246500  // src: GUESS (medium)
     X[0] = 0.0f;
@@ -135,18 +135,18 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     pathResult->unk10 = nodeValue;
     Struct_141245e80_newRef* newRef = (Struct_141245e80_newRef*)*(char**)&((BSPathingRequest*)followState->pathingRequest)->defaultParameters;  // src: GUESS (low)
     if (newRef)
-        _InterlockedIncrement((volatile long*)&newRef->unk08);
+        _InterlockedIncrement((volatile long*)&newRef->refCount);
     pathResult->unk28 = 0x3F800000;
     MovementParameters* oldRef = (MovementParameters*)pathResult->unk30;  // src: GUESS (low) [retyped oldRef -> MovementParameters: GUESS (confidence: medium), read off the code]
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk08);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         pathResult->unk30 = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     if (newRef) {
-        if (_InterlockedExchangeAdd((volatile long*)&newRef->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&newRef->refCount, -1) == 1)
             ((PolymorphicObject*)newRef)->DeletingDtor(1);
     }
     pathResult->unk14 = 0x3F000000;
@@ -157,7 +157,7 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     float limit;  // src: GUESS (low)
     bool clampToEnd;  // src: GUESS (low)
     if ((((BSPathingRequest*)followState->pathingRequest)->goal.location.clientData & 3) == 1) {
-        limit = (float)(long long)(unsigned)(((Struct_141245e80_unk20*)followState->pathingSolution)->unkA0 - 1);
+        limit = (float)(long long)(unsigned)(((Struct_141245e80_unk20*)followState->pathingSolution)->pointCount - 1);
         clampToEnd = true;
     } else {
         limit = this->nextNodeParameter;

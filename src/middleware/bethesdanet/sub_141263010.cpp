@@ -4,11 +4,11 @@
 namespace {
 // Struct_141263010_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141263010_self {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20;                // 20
+    long long begin;                    // 00  src: GUESS (low)
+    long long end;                    // 08  src: GUESS (low)
+    long long capacityEnd;                    // 10  src: GUESS (low)
+    long long length;                    // 18  src: GUESS (low)
+    unsigned char inlineText;                // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141263010_self) == 0x28, "Struct_141263010_self layout");
@@ -17,12 +17,12 @@ extern "C" void FixedString_Append_70a00(long long* target, long long from, unsi
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141263010(Struct_141263010_self* self, long long* source /* src: GUESS (medium) */) {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk08 = self->unk00;
+    self->begin = 0;
+    self->end = 0;
+    self->capacityEnd = 0;
+    self->length = 0;
+    self->inlineText = 0;
+    self->end = self->begin;
     long long size = source[3];
     long long* text = (long long*)source[0];
     if ((long long*)source[2] == text)

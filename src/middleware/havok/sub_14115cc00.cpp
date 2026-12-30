@@ -31,12 +31,12 @@ static_assert(sizeof(Struct_14115cc00_entry) == 0x30, "Struct_14115cc00_entry la
 // the tree object; src: SHAPE
 struct Struct_14115cc00_tree {
     unsigned char _pad_0[0x10];
-    Struct_14115cc00_volume* unk10;  // 10  // src: GUESS (confidence: medium) (root volume)
+    Struct_14115cc00_volume* rootNode;  // 10  // src: GUESS (confidence: medium) (root volume); name src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  // src: GUESS (confidence: medium) (node storage, passed to the node lookup)
+    unsigned char nodeManager[0x8];  // 20  // src: GUESS (confidence: medium) (node storage, passed to the node lookup); name src: GUESS (medium)
 };
-static_assert(offsetof(Struct_14115cc00_tree, unk10) == 0x10, "unk10");
-static_assert(offsetof(Struct_14115cc00_tree, unk20) == 0x20, "unk20");
+static_assert(offsetof(Struct_14115cc00_tree, rootNode) == 0x10, "unk10");
+static_assert(offsetof(Struct_14115cc00_tree, nodeManager) == 0x20, "unk20");
 
 // thread LIFO allocator (hkLifoAllocator fields this code touches); src: SHAPE
 struct Struct_14115cc00_lifo {
@@ -124,7 +124,7 @@ extern "C" void sub_14115cc00(Struct_14115cc00_tree* tree /* src: GUESS (high) *
     int size = 1;
     if (stack)
         stack[0].volume.unk18 = 0;
-    stack[0].volume = *tree->unk10;
+    stack[0].volume = *tree->rootNode;
     stack[0].node = nullptr;
     stack[0].side = 0;
     stack[0].count = count;
@@ -152,14 +152,14 @@ extern "C" void sub_14115cc00(Struct_14115cc00_tree* tree /* src: GUESS (high) *
         if (found[0]) {
             Struct_14115cc00_entry* slot = PushSlot(stack, size);
             slot->volume = children[0];
-            slot->node = hkAabbTreeNodeManager_getNode_Aabb16_35e30(tree->unk20, entry.volume.unk12);
+            slot->node = hkAabbTreeNodeManager_getNode_Aabb16_35e30(tree->nodeManager, entry.volume.unk12);
             slot->side = 0;
             slot->count = found[0];
         }
         if (found[1]) {
             Struct_14115cc00_entry* slot = PushSlot(stack, size);
             slot->volume = children[1];
-            slot->node = entry.volume.unk1A == 0x7FFF ? nullptr : hkAabbTreeNodeManager_getNode_Aabb16_35e30(tree->unk20, entry.volume.unk1A);
+            slot->node = entry.volume.unk1A == 0x7FFF ? nullptr : hkAabbTreeNodeManager_getNode_Aabb16_35e30(tree->nodeManager, entry.volume.unk1A);
             slot->side = 1;
             slot->count = found[1];
         }

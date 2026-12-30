@@ -9,7 +9,7 @@ namespace {
 // Struct_1409eb170_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409eb170_cur {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eb170_cur) == 0x18, "Struct_1409eb170_cur layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1409eb170_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eb170_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* records;  // 20  src: GUESS (low)
 };
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1409eb170_table) == 0x28, "Struct_1409eb170_table la
 namespace {
 // Struct_1409eb170_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eb170_writer {
-    unsigned char unk00;  // 00
+    unsigned char isSuccess;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
     void* sink;  // 08  src: GUESS (low)
 };
@@ -95,21 +95,21 @@ extern "C" unsigned int sub_1409eb170(Struct_1409eb170_table* table /* src: GUES
 
     if (records) {
         cur = (Struct_1409eb170_cur*)records;
-        end = records + 0x18ULL * table->unk04;
+        end = records + 0x18ULL * table->capacity;
         do {
             if ((char*)cur >= end) break;
-            if (cur->unk10)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
         } while (!found);
-        stop = records + 0x18ULL * table->unk04;
+        stop = records + 0x18ULL * table->capacity;
     }
 
     if ((char*)cur != stop) {
         for (;;) {
             if (result != 1) return result;
-            if (!writer->unk00) goto L38;
+            if (!writer->isSuccess) goto L38;
             str = *(char**)cur;
             sink = (SaveStorageWrapper*)writer->sink;
             if (str) {
@@ -169,11 +169,11 @@ extern "C" unsigned int sub_1409eb170(Struct_1409eb170_table* table /* src: GUES
         L37:
             ok = 1;
         L39:
-            writer->unk00 = ok;
+            writer->isSuccess = ok;
             result = ok;
             do
                 ++cur;
-            while ((char*)cur < end && !cur->unk10);
+            while ((char*)cur < end && !cur->next);
             if ((char*)cur == stop) return result;
         }
     }

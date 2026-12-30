@@ -7,9 +7,9 @@ struct Opaque_1402515a0_callbackArg;
 namespace {
 // Struct_140251130_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140251130_list {
-    void* unk00;                        // 00
+    void* item;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
-    char unk10;                         // 10
+    char ownsItems;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140251130_list) == 0x18, "Struct_140251130_list layout");
@@ -23,7 +23,7 @@ extern "C" char sub_140251130(Struct_140251130_list* list /* src: GUESS (medium)
     void* target;  // src: GUESS (medium)
     for (;; atEnd = (node == 0)) {
         if (atEnd) return 0;
-        target = node->unk00;
+        target = node->item;
         if (target) {
             if ((*(unsigned (**)(void*))(*(char**)target + 0x18))(target) == (unsigned)aRemove) break;
         }
@@ -31,10 +31,10 @@ extern "C" char sub_140251130(Struct_140251130_list* list /* src: GUESS (medium)
     }
     if (!target) return 0;
     Struct_140251130_list* next = (Struct_140251130_list*)list->next;  // src: GUESS (medium)
-    if (next || list->unk00) {
+    if (next || list->item) {
         Struct_140251130_list* cur = list;  // src: GUESS (medium)
         Struct_140251130_list* prev = list;  // src: GUESS (medium)
-        while (cur->unk00 != target) {
+        while (cur->item != target) {
             prev = cur;
             cur = (Struct_140251130_list*)cur->next;
             if (!cur) goto LABEL_19;
@@ -49,17 +49,17 @@ extern "C" char sub_140251130(Struct_140251130_list* list /* src: GUESS (medium)
         }
         if (next) {
             list->next = next->next;
-            list->unk00 = next->unk00;
+            list->item = next->item;
             next->next = 0;
             DrainList((void**)next, 0, 0);
             operator_delete_sized(next, 0x10);
             goto LABEL_19;
         }
-        list->unk00 = 0;
+        list->item = 0;
     }
 LABEL_19:
     // flag at byte offset 16 of the list head selects whether the matched object is deleted
-    if (list->unk10)
+    if (list->ownsItems)
         ((PolymorphicObject*)target)->DeletingDtor(1);
     return 1;
 }

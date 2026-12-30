@@ -9,8 +9,8 @@ namespace {
 // Struct_1408d6c50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d6c50_this {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    unsigned int unk2C;                 // 2C
+    float repeatDuration;                        // 28  src: GUESS (low)
+    unsigned int flags;                 // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d6c50_this) == 0x30, "Struct_1408d6c50_this layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1408d6c50_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d6c50_blk {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* currentThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d6c50_blk) == 0x6A8, "Struct_1408d6c50_blk layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_1408d6c50_blk) == 0x6A8, "Struct_1408d6c50_blk layou
 namespace {
 // Struct_1408d6c50_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d6c50_dst {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
+    unsigned int flags;                 // 00  src: GUESS (low)
+    float repeatDuration;                        // 04  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_1408d6c50_dst) == 0x10, "Struct_1408d6c50_dst layout");
@@ -62,12 +62,12 @@ void CombatBehaviorTreeNodeObject2::Enter_CombatBehaviorRepeat(void** buf /* src
     Out loc;  // src: GUESS (low)
     // ByteBuffer::ReserveAdvance: reserves 0x10 bytes, returns the write offset in loc
     ByteBuffer_ReserveAdvance(buf, &loc, 0x10);
-    float value = ((Struct_1408d6c50_this*)this)->unk28;  // src: GUESS (medium)
+    float value = ((Struct_1408d6c50_this*)this)->repeatDuration;  // src: GUESS (medium)
     Struct_1408d6c50_dst* dst = (Struct_1408d6c50_dst*)((char*)*buf + loc.idx);  // src: GUESS (medium)
-    dst->unk00 = ((Struct_1408d6c50_this*)this)->unk2C;
-    dst->unk04 = value;
+    dst->flags = ((Struct_1408d6c50_this*)this)->flags;
+    dst->repeatDuration = value;
     dst->unk08 = 0;
     Opaque_1408d6c50_tls* tls = (Opaque_1408d6c50_tls*)__readgsqword(0x58);  // src: GUESS (high) TLS block pointer
     Struct_1408d6c50_blk* blk = (Struct_1408d6c50_blk*)((char**)tls)[g_tls_index];  // src: GUESS (medium) per-thread data block
-    CombatBehaviorThread_Descend(blk->unk6A0, 0);
+    CombatBehaviorThread_Descend(blk->currentThread, 0);
 }

@@ -11,7 +11,7 @@ struct Struct_1415f52d0_obj {
     char unkB9;                         // B9
     char unkBA;                         // BA
     unsigned char _pad_BB[0x1D];
-    void* unkD8;  // D8
+    void* cachedLayout;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f52d0_obj) == 0xE0, "Struct_1415f52d0_obj layout");
 }
@@ -20,10 +20,10 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void sub_1415f52d0(Struct_1415f52d0_obj* self, char newState /* src: GUESS (medium) new state value */) {
     Struct_1415f52d0_obj* obj = self;  // src: GUESS (medium) byte view of self for raw offsets
     if (obj->unkBA != newState) {
-        Opaque_1415f52d0_held* held = (Opaque_1415f52d0_held*)obj->unkD8;  // src: GUESS (low) owned sub-object at 0xd8
+        Opaque_1415f52d0_held* held = (Opaque_1415f52d0_held*)obj->cachedLayout;  // src: GUESS (low) owned sub-object at 0xd8
         if (held)
             GRefCountNTSImpl_Release(held);
-        obj->unkD8 = 0;
+        obj->cachedLayout = 0;
         obj->unkBA = newState;
         obj->unkB9 = newState;  // mirrors the state written to 0xba
     }

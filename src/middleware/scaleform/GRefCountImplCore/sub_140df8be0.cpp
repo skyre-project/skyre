@@ -8,10 +8,10 @@ namespace {
 // Struct_140df8be0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df8be0_s {
     unsigned char _pad_0[0x350];
-    unsigned long long unk350;          // 350
+    unsigned long long importCount;          // 350  src: GUESS (medium)
     unsigned int unk358;                // 358
     unsigned char _pad_35C[0xC];
-    unsigned long long unk368;  // 368
+    unsigned long long importHead;  // 368  src: GUESS (medium)
     unsigned char _pad_370[0x10];
     unsigned long long unk380;  // 380
 };
@@ -25,7 +25,7 @@ struct Struct_140df8be0_v4 {
     unsigned long long fontDataCount;           // 08  src: GUESS (medium)
     unsigned int resourceDataCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
+    unsigned long long importHead;           // 18  src: GUESS (medium)
     unsigned long long pFontData;           // 20  src: GUESS (medium)
     unsigned long long pResourceData;           // 28  src: GUESS (medium)
     unsigned long long unk30;           // 30
@@ -50,20 +50,20 @@ extern "C" void* sub_140df8be0(GFxLoadProcess* self) {
     }
     recordEntry->fontDataCount = 0;
     recordEntry->resourceDataCount = 0;
-    recordEntry->unk18 = 0;
+    recordEntry->importHead = 0;
     recordEntry->pFontData = 0;
     recordEntry->pResourceData = 0;
     recordEntry->unk00 = 0;
     recordEntry->unk30 = 0;
-    *((unsigned int*)recordEntry + 3) = *(unsigned int*)&(((Struct_140df8be0_s*)s)->unk350);
-    recordEntry->unk18 = (((Struct_140df8be0_s*)s)->unk368);
+    *((unsigned int*)recordEntry + 3) = *(unsigned int*)&(((Struct_140df8be0_s*)s)->importCount);
+    recordEntry->importHead = (((Struct_140df8be0_s*)s)->importHead);
     *(unsigned int*)&recordEntry->fontDataCount = (s->FontDataCount);
     recordEntry->pFontData = ((unsigned long long)s->pFontData);
     recordEntry->resourceDataCount = s->ResourceDataCount;
     recordEntry->pResourceData = (uint64_t)s->pResourceData;
-    ((Struct_140df8be0_s*)s)->unk350 = 0;
+    ((Struct_140df8be0_s*)s)->importCount = 0;
     s->FontDataCount = 0;
-    ((Struct_140df8be0_s*)s)->unk368 = 0;
+    ((Struct_140df8be0_s*)s)->importHead = 0;
     s->pResourceData = 0;
     s->pFontData = 0;
     return recordEntry;

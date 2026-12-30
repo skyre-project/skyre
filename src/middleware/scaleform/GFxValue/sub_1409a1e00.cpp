@@ -14,7 +14,7 @@ namespace {
 // Struct_1409a1e00_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a1e00_unk08 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESQuest)
 };
 static_assert(sizeof(Struct_1409a1e00_unk08) == 0x18, "Struct_1409a1e00_unk08 layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1409a1e00_unk08) == 0x18, "Struct_1409a1e00_unk08 la
 namespace {
 // Struct_1409a1e00_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a1e00_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char objective[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1409a1e00_data_el) == 0x10, "Struct_1409a1e00_data_el layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_1409a1e00_handler: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a1e00_handler {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char rootObject[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a1e00_handler) == 0x20, "Struct_1409a1e00_handler layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1409a1e00_eq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a1e00_eq {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int currentInstanceID;  // 50  src: GUESS (low) (field of TESQuest)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1409a1e00_eq) == 0x58, "Struct_1409a1e00_eq layout");
@@ -226,7 +226,7 @@ extern "C" void sub_1409a1e00(FxDelegateArgs* self) {
     // 0x1409a1e5f: mov eax,[rcx+0x20] (type); 0x1409a1e78: mov rdx,[rcx+0x28] (value); 0x1409a1e7c:
     // mov rcx,[rcx+0x18] (object interface). The old code used the handler itself as the GFxValue, so its
     // vtable pointer went to sub_140cf5a40 as the object interface (play-test crash 9).
-    GFxVal* args = (GFxVal*)((Struct_1409a1e00_handler*)self->_handler)->unk18;
+    GFxVal* args = (GFxVal*)((Struct_1409a1e00_handler*)self->_handler)->rootObject;
     GFxVal selectedEntry;
     GFxVal tempVal;
     uint32_t formID = 0;
@@ -259,7 +259,7 @@ extern "C" void sub_1409a1e00(FxDelegateArgs* self) {
 
         PlayerCharacter* mgr = (PlayerCharacter*)g_pPlayer;
         uint32_t count = mgr->objectives.size;
-        ObjEntry* cur = count ? (ObjEntry*)((Struct_1409a1e00_data_el*)mgr->objectives.data)[count - 1].unk00 : nullptr;
+        ObjEntry* cur = count ? (ObjEntry*)((Struct_1409a1e00_data_el*)mgr->objectives.data)[count - 1].objective : nullptr;
 
         while (true) {
             PlayerCharacter* mgrNow = (PlayerCharacter*)g_pPlayer;
@@ -300,13 +300,13 @@ extern "C" void sub_1409a1e00(FxDelegateArgs* self) {
 
                             if (isAll) {
                                 Struct_1409a1e00_eq* eq = (Struct_1409a1e00_eq*)(entry.ptr)->unk08;
-                                bool active = TESQuest_GetActive((char*)eq) && eq->unk50 == entry.instance;
+                                bool active = TESQuest_GetActive((char*)eq) && eq->currentInstanceID == entry.instance;
                                 propVal.SetBool(active);
                                 objVal.SetMember("active", &propVal);
 
                                 // FIX (UNVERIFIED): unsigned -> double. Retail 0x1409a237d: mov edi,[rcx+0x14];
                                 // 0x1409a23b3: cvtsi2sd xmm0,rdi (64-bit source, zero-extended).
-                                uint32_t qFormID = ((Struct_1409a1e00_unk08*)entry.ptr->unk08)->unk14;
+                                uint32_t qFormID = ((Struct_1409a1e00_unk08*)entry.ptr->unk08)->formID;
                                 propVal.SetNumber(qFormID);
                                 objVal.SetMember("formID", &propVal);
 

@@ -13,7 +13,7 @@ namespace {
 // Struct_1406e0300_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e0300_held {
     unsigned char _pad_0[0xDC];
-    int unkDC;  // DC
+    int refCount;  // DC  src: GUESS (low) (field of TESPackage)
 };
 static_assert(sizeof(Struct_1406e0300_held) == 0xE0, "Struct_1406e0300_held layout");
 }
@@ -70,7 +70,7 @@ void ActorPackage::NullOut() {
             g_pPlayer->closestConversation = nullptr;
             held = (Struct_1406e0300_held*)self->package;
         }
-        if (_InterlockedExchangeAdd((volatile long*)&held->unkDC, -1) == 1 &&
+        if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1 &&
             TESPackage_GetIsCreated((TESPackage*)self->package)) {
             void* released = self->package;  // src: GUESS (medium) object to release
             self->package = 0;

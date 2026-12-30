@@ -55,15 +55,15 @@ namespace {
 struct Struct_140bb8370_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    unsigned long long unk30;  // 30
+    unsigned long long userData;  // 30  src: GUESS (low) (field of BSInterpValueModifier)
     unsigned char _pad_38[0x10];
     char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    int unk50;                          // 50
-    int unk54;                          // 54
-    int unk58;                          // 58
-    int unk5C;                          // 5C
-    int unk60;                          // 60
+    int source;                          // 50  src: GUESS (low) (field of BSInterpValueModifier)
+    int target;                          // 54  src: GUESS (low) (field of BSInterpValueModifier)
+    int result;                          // 58  src: GUESS (low) (field of BSInterpValueModifier)
+    int gain;                          // 5C  src: GUESS (low) (field of BSInterpValueModifier)
+    int timeStep;                          // 60  src: GUESS (low) (field of BSInterpValueModifier)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140bb8370_self) == 0x68, "Struct_140bb8370_self layout");
@@ -169,12 +169,12 @@ void* BSInterpValueModifier::Construct_140bb8370(BSInterpValueModifier* mod /* n
     self->unk00 = hkbModifier_vftable;
     self->enable = mod->enable;
     self->unk00 = BSInterpValueModifier_vftable;
-    self->unk50 = *(int*)&mod->source;
-    self->unk54 = *(int*)&mod->target;
-    self->unk58 = *(int*)&mod->result;
-    self->unk5C = *(int*)&mod->gain;
+    self->source = *(int*)&mod->source;
+    self->target = *(int*)&mod->target;
+    self->result = *(int*)&mod->result;
+    self->gain = *(int*)&mod->gain;
     int copiedField60 = *(int*)&mod->timeStep;  // src: GUESS (low) (value is read before the flag update and stored back)
-    self->unk30 |= 2ULL;  // sets bit 1 of the 64-bit flags at +0x30
-    self->unk60 = copiedField60;
+    self->userData |= 2ULL;  // sets bit 1 of the 64-bit flags at +0x30
+    self->timeStep = copiedField60;
     return self;
 }

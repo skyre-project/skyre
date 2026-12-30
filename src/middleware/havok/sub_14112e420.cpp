@@ -8,7 +8,7 @@ namespace {
 // Struct_14112e420_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14112e420_a3 {
     unsigned char _pad_0[0x44];
-    int unk44;  // 44
+    int properties;  // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112e420_a3) == 0x48, "Struct_14112e420_a3 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14112e420_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14112e420_unk20 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int size;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112e420_unk20) == 0x18, "Struct_14112e420_unk20 layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_14112e420_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14112e420_a2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
-    char* unk68;                        // 68
+    unsigned char propertyCount[0x38];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* primitives;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112e420_a2) == 0x70, "Struct_14112e420_a2 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14112e420_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14112e420_a4 {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34
+    int baseId;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112e420_a4) == 0x38, "Struct_14112e420_a4 layout");
 }
@@ -49,7 +49,7 @@ extern "C" void hkpMoppDefaultAssembler_addProperty(hkpMoppDefaultAssembler* sel
 
 extern "C" int sub_14112e420(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, Struct_14112e420_a2* leftNode /* src: GUESS (medium) */, Struct_14112e420_a3* rightNode /* src: GUESS (medium) */, Struct_14112e420_a4* parentNode /* src: GUESS (medium) */) {
     hkpMoppCodeGenerator* unk20 = (hkpMoppCodeGenerator*)self->unk20;
-    int diff = *(int*)(leftNode->unk68) - parentNode->unk34;
+    int diff = *(int*)(leftNode->primitives) - parentNode->baseId;
     int r12 = unk20->unk14;
     if ((unsigned int)diff < 0x20) {
         *(char*)((char*)unk20->unk18 - (long long)r12 + (long long)unk20->unk10 - 1) = diff + 0x30;
@@ -65,10 +65,10 @@ extern "C" int sub_14112e420(hkpMoppDefaultAssembler* self /* src: GUESS (medium
         hkpMoppCodeGenerator_addCommand32(unk20, 0x53, diff);
     }
     int r = 0;
-    int* lim = (int*)&leftNode->unk30;
+    int* lim = (int*)&leftNode->propertyCount;
     if (*lim > 0) {
         long long leftOffset = (long long)leftNode - (long long)rightNode;
-        int* p = &rightNode->unk44;
+        int* p = &rightNode->properties;
         do {
             if (*(int*)((char*)p + leftOffset - 0x10) && *p)
                 hkpMoppDefaultAssembler_addProperty(self, r, *(int*)((char*)p + leftOffset - 0x10));  // retail r8d = the tested value
@@ -76,5 +76,5 @@ extern "C" int sub_14112e420(hkpMoppDefaultAssembler* self /* src: GUESS (medium
             ++p;
         } while (r < *lim);
     }
-    return ((Struct_14112e420_unk20*)self->unk20)->unk14 - r12;
+    return ((Struct_14112e420_unk20*)self->unk20)->size - r12;
 }

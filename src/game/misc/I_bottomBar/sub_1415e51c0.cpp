@@ -7,7 +7,7 @@ namespace {
 // Struct_1415e51c0_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e51c0_elemPtr {
     void* elemForm;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int flags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415e51c0_elemPtr) == 0x10, "Struct_1415e51c0_elemPtr layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_1415e51c0_elemForm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e51c0_elemForm {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int kind;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x14];
     void* nameStringObj;  // 68  src: GUESS (low)
 };
@@ -30,7 +30,7 @@ struct Struct_1415e51c0_nameStringObj {
     unsigned char _pad_0[0x58];
     void* nameCStr;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x10];
-    unsigned long long unk70;  // 70
+    unsigned long long nameCapacity;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e51c0_nameStringObj) == 0x78, "Struct_1415e51c0_nameStringObj layout");
 }
@@ -41,7 +41,7 @@ struct Struct_1415e51c0_self {
     unsigned char _pad_0[0x78];
     void* ownerSubList;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
-    unsigned int unk88;  // 88
+    unsigned int subListCount;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_1415e51c0_self) == 0x90, "Struct_1415e51c0_self layout");
@@ -60,7 +60,7 @@ extern "C" char sub_1415e51c0(Struct_1415e51c0_self* self /* src: GUESS (medium)
     Struct_1415e51c0_nameStringObj* nameStringObj;  // src: GUESS (medium)
     const char* nameCStr;  // src: GUESS (medium)
     listIndex = 0;
-    if (self->unk88 == 0)
+    if (self->subListCount == 0)
         return 0;
     for (;;) {
         ownerSubList = (char*)self->ownerSubList;
@@ -73,11 +73,11 @@ extern "C" char sub_1415e51c0(Struct_1415e51c0_self* self /* src: GUESS (medium)
                 if (elemPtr) {
                     elemForm = (Struct_1415e51c0_elemForm*)elemPtr->elemForm;
                     if (elemForm) {
-                        if (elemForm->unk50 == 1) {
+                        if (elemForm->kind == 1) {
                             nameStringObj = (Struct_1415e51c0_nameStringObj*)elemForm->nameStringObj;
                             if (nameStringObj) {
                                 nameCStr = (char*)&nameStringObj->nameCStr;
-                                if (nameStringObj->unk70 >= 0x10u)
+                                if (nameStringObj->nameCapacity >= 0x10u)
                                     nameCStr = (const char*)nameStringObj->nameCStr;
                             } else {
                                 nameCStr = str_Empty_19;
@@ -93,10 +93,10 @@ extern "C" char sub_1415e51c0(Struct_1415e51c0_self* self /* src: GUESS (medium)
             }
         }
         listIndex = (unsigned int)(listIndex + 1);
-        if ((unsigned int)listIndex >= self->unk88)
+        if ((unsigned int)listIndex >= self->subListCount)
             return 0;
     }
 found:
-    matchedElem->unk08 &= ~0x800u;
+    matchedElem->flags &= ~0x800u;
     return 1;
 }

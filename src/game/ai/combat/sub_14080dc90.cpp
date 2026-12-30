@@ -19,7 +19,7 @@ namespace {
 // Struct_14080dc90_singleton: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080dc90_singleton {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xC];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char creators[0xC];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int unk14;                          // 14
     void* unk18;                        // 18
     unsigned char _pad_20[0x1800];
@@ -43,7 +43,7 @@ extern "C" void* sub_14080dc90(void) {
         _Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard);
         if (AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard == -1) {
             Struct_14080dc90_singleton* singleton = (Struct_14080dc90_singleton*)g_BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_CombatObject_256_data;  // src: GUESS (high)
-            memset(&singleton->unk08, 0, 0x1820);
+            memset(&singleton->creators, 0, 0x1820);
             _ReadWriteBarrier();
             *(long long*)((Struct_14080dc90_singleton_2*)singleton)->unk0C = 0;
             singleton->unk14 = 0;

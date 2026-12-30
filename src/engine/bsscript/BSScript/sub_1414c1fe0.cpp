@@ -16,7 +16,7 @@
 namespace {
 // Struct_1414c1fe0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c1fe0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char stackEntry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1414c1fe0_data_el) == 0x10, "Struct_1414c1fe0_data_el layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_1414c1fe0_first: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c1fe0_first {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int stackID;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c1fe0_first) == 0x84, "Struct_1414c1fe0_first layout");
 }
@@ -34,9 +34,9 @@ static_assert(sizeof(Struct_1414c1fe0_first) == 0x84, "Struct_1414c1fe0_first la
 namespace {
 // Struct_1414c1fe0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c1fe0_cur {
-    unsigned int unk00;  // 00
+    unsigned int stackID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* stack;                        // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c1fe0_cur) == 0x18, "Struct_1414c1fe0_cur layout");
@@ -48,7 +48,7 @@ struct Struct_1414c1fe0_frame {
     unsigned char _pad_0[0x8];
     Struct_1414c1fe0_frame* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char variable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c1fe0_frame) == 0x30, "Struct_1414c1fe0_frame layout");
 }
@@ -77,9 +77,9 @@ struct Opaque_1414c1fe0_obj;
 namespace {
 // Struct_1414c1fe0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c1fe0_node {
-    unsigned int unk00;  // 00
+    unsigned int stackID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* stack;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c1fe0_node) == 0x18, "Struct_1414c1fe0_node layout");
@@ -276,7 +276,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                 unsigned idx = BSTArrayBase_AddUninitialized(&outStacks->size, &func, outStacks->capacity, 0x10);
                 func.vtbl = vtbl_1417e1408;
                 if (idx != 0xFFFFFFFF) {
-                    StackEntry* dst = (StackEntry*)((Struct_1414c1fe0_data_el*)outStacks->data)[(size_t)idx].unk00;
+                    StackEntry* dst = (StackEntry*)((Struct_1414c1fe0_data_el*)outStacks->data)[(size_t)idx].stackEntry;
                     dst->first = entry.first;
                     if (entry.first) {
                         _InterlockedIncrement((volatile long*)entry.first);
@@ -291,7 +291,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             vm->PostErrorToLogger_3("Failed to read suspended stack from save game", 2);
             *outValid = false;
             if (entry.first) {
-                unsigned stackId = ((Struct_1414c1fe0_first*)entry.first)->unk80;
+                unsigned stackId = ((Struct_1414c1fe0_first*)entry.first)->stackID;
                 IAllocatorFunctor func;
                 func.vtbl = vtbl_1417efb40;
                 func.alloc = &failedIds;
@@ -317,14 +317,14 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                 if (node->next != nullptr) {
                     char* sentinel = (char*)vm->allRunningStacks.sentinel;
                     for (;;) {
-                        if (node->unk00 == key) {
-                            Struct_14149c7d0* val = (Struct_14149c7d0*)node->unk08;
+                        if (node->stackID == key) {
+                            Struct_14149c7d0* val = (Struct_14149c7d0*)node->stack;
                             if (val) {
                                 _InterlockedIncrement((volatile long*)val);
                                 stackPtr.p = (char*)val;
 
                                 for (Struct_1414c1fe0_frame* frame = (Struct_1414c1fe0_frame*)*(char**)&val->unk60; frame;) {
-                                    Opaque_1414c1fe0_obj* obj = (Opaque_1414c1fe0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)&frame->unk28);
+                                    Opaque_1414c1fe0_obj* obj = (Opaque_1414c1fe0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)&frame->variable);
                                     if (obj) {
                                         BSScript_Object_UnlockForRunning(obj, val);
                                     }
@@ -341,7 +341,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                     if (cur->next != nullptr) {
                                         Struct_1414c1fe0_prev* prev = nullptr;
                                         bool found = true;
-                                        while (cur->unk00 != key) {
+                                        while (cur->stackID != key) {
                                             prev = (Struct_1414c1fe0_prev*)cur;
                                             cur = (Struct_1414c1fe0_cur*)cur->next;
                                             if ((char*)cur == (char*)vm->allRunningStacks.sentinel) {
@@ -357,14 +357,14 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                                     prev->endSentinel = endSentinel;
                                                 }
                                                 cur->next = nullptr;
-                                                char* oldVal = cur->unk08;
+                                                char* oldVal = cur->stack;
                                                 if (oldVal && _InterlockedExchangeAdd((volatile long*)oldVal, -1) == 1) {
                                                     BSScript_Stack_Dtor(oldVal);
                                                     operator_delete_sized(oldVal, 0xA0);
                                                 }
                                             } else {
                                                 cur->next = nullptr;
-                                                char* oldVal = cur->unk08;
+                                                char* oldVal = cur->stack;
                                                 if (oldVal && _InterlockedExchangeAdd((volatile long*)oldVal, -1) == 1) {
                                                     BSScript_Stack_Dtor(oldVal);
                                                     operator_delete_sized(oldVal, 0xA0);
@@ -374,7 +374,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                                     *(uint64_t*)&cur->next = next->next;
                                                 } else {
                                                     *(uint64_t*)cur = 0;
-                                                    cur->unk08 = 0;
+                                                    cur->stack = 0;
                                                     cur->next = 0;
                                                     *_errno() = 0x16;
                                                     _invalid_parameter_noinfo();

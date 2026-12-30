@@ -21,7 +21,7 @@ namespace {
 // Struct_1415c9b00_ui: a record only this function uses (the object at self->unk60); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1415c9b00_ui {
     unsigned char _pad_0[0x40];
-    Opaque_1415c9b00_list* unk40;  // 40
+    Opaque_1415c9b00_list* loadOrder;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c9b00_ui) == 0x48, "Struct_1415c9b00_ui layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1415c9b00_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c9b00_slotObj {
     unsigned char _pad_0[0x94];
-    int unk94;  // 94
+    int color;  // 94  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c9b00_slotObj) == 0x98, "Struct_1415c9b00_slotObj layout");
 }
@@ -107,20 +107,20 @@ extern "C" void* sub_1415c9b00(Struct_1415c5d40* self /* src: GUESS (high) */,
     if (MarketplaceItem_HasID(self->unk68, &nameStr)) {
         // First match on a new item: refresh the list and dialog state.
         if (!self->unk20B) {
-            LoadOrder_RefreshList((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->unk40);
+            LoadOrder_RefreshList((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->loadOrder);
             sub_1415c5d40(self);
-            LoadOrder_ApplyIfChanged((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->unk40);
+            LoadOrder_ApplyIfChanged((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->loadOrder);
         }
         UI_detailsPage_SetItem(self, self->unk68);
-        sub_1415f8750((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->unk40, self->unk68, true);
+        sub_1415f8750((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->loadOrder, self->unk68, true);
         if (((char*)self->unk68)[0xdf]) {
             ((char*)self->unk188)[0x70] = 0;
             IDetailsPage_UpdateActionButtons((DetailsPageState*)self);
             Struct_1415c9b00_pageObj* pageObj = (Struct_1415c9b00_pageObj*)self->unk70;  // src: GUESS (low)
             self->unk20A = 1;
             Struct_1415c9b00_slotObj* slotObj = pageObj->slotObj;  // src: GUESS (low)
-            if (slotObj->unk94 != -1) {
-                slotObj->unk94 = -1;
+            if (slotObj->color != -1) {
+                slotObj->color = -1;
                 pageObj = (Struct_1415c9b00_pageObj*)self->unk70;
             }
             UI_Button3_SetState_f2190(pageObj->slotObj, 0x89ffffff);

@@ -26,9 +26,9 @@ namespace {
 // Struct_140dc2040_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc2040_e {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* managedValue;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc2040_e) == 0x18, "Struct_140dc2040_e layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140dc2040_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc2040_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc2040_v8) == 0x14, "Struct_140dc2040_v8 layout");
 }
@@ -47,9 +47,9 @@ namespace {
 struct Struct_140dc2040_name {
     long long nameText;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140dc2040_name) == 0x20, "Struct_140dc2040_name layout");
@@ -88,7 +88,7 @@ extern "C" void sub_140dc2040(GASFnCall* fnCall /* src: GUESS (medium) */) {
     ScopeFunctionTimer_ctor((char*)timerBuffer, root->AdvanceStats, 1, 0x15, 1);
     unsigned int count = 0;
     Struct_140dc2040_name* name = (Struct_140dc2040_name*)*(long long*)&fnCall->Env->StringContext_pContext->Builtins;
-    ++name->unk10;
+    ++name->refCount;
     unsigned long long stackBuf[30];  // 10 x 0x18-byte values
     char* buf = (char*)stackBuf;
     if (fnCall->NArgs >= 1) {
@@ -96,7 +96,7 @@ extern "C" void sub_140dc2040(GASFnCall* fnCall /* src: GUESS (medium) */) {
         long long argString;
         GASValue_ToStringImpl(GASFnCall_Arg((char*)fnCall, 0), &argString, (long long)env, -1, 0);
         Struct_140dc2040_v8* argNode = (Struct_140dc2040_v8*)argString;
-        ++argNode->unk10;
+        ++argNode->refCount;
         DecStr((long long)name);
         name = (Struct_140dc2040_name*)argNode;
         DecStr(argString);
@@ -114,7 +114,7 @@ extern "C" void sub_140dc2040(GASFnCall* fnCall /* src: GUESS (medium) */) {
             ++i;
             char* arg = GASFnCall_Arg((char*)fnCall, i);
             *(long long*)e = 0;
-            e->unk08 = 0;
+            e->valueType = 0;
             GFxMovieRoot_ASValue2GFxValue(root, fnCall->Env, (const unsigned char*)arg, (char*)e);
             ++e;
         } while (i < count);
@@ -122,7 +122,7 @@ extern "C" void sub_140dc2040(GASFnCall* fnCall /* src: GUESS (medium) */) {
     GASValue_DropRefs(&root->ExternalIntfRetVal_T);
     long long nameText = 0;
     root->ExternalIntfRetVal_T = 0;
-    if (name->unk18) nameText = name->nameText;
+    if (name->length) nameText = name->nameText;
     FxDelegate* handler = (FxDelegate*)root->pExtIntfHandler;
     handler->Callback((GFxMovieView*)root, (const char*)nameText, buf, count);
     GASValue_assign((unsigned char*)fnCall->Result, &root->ExternalIntfRetVal_T);
@@ -130,8 +130,8 @@ extern "C" void sub_140dc2040(GASFnCall* fnCall /* src: GUESS (medium) */) {
         Struct_140dc2040_e* e = (Struct_140dc2040_e*)buf;
         unsigned long long n = count;
         do {
-            if (((e->unk08) >> 6) & 1) {
-                GFxValue_ObjectInterface_ObjectRelease(*(void**)e, (char*)e, (int*)e->unk10);
+            if (((e->valueType) >> 6) & 1) {
+                GFxValue_ObjectInterface_ObjectRelease(*(void**)e, (char*)e, (int*)e->managedValue);
                 *(long long*)e = 0;
             }
             ++e;

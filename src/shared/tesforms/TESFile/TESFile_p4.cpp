@@ -49,9 +49,9 @@ namespace {
 // Struct_1401c9d00_tbl: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1401c9d00_tbl {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c9d00_tbl) == 0x18, "Struct_1401c9d00_tbl layout");
 }
@@ -430,15 +430,15 @@ namespace {
 // Struct_1401cf0f0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cf0f0_p {
     unsigned char _pad_0[0x29];
-    char unk29;  // 29
+    char isInMemory;  // 29  src: GUESS (low) (field of TESFile)
     unsigned char _pad_2A[0x25A];
-    unsigned int unk284;  // 284
+    unsigned int currentForm;  // 284  src: GUESS (medium)
     unsigned char _pad_288[0x4];
-    unsigned char unk28C[0x7];          // 28C
-    unsigned char unk293;               // 293
-    unsigned char unk294[0x8];          // 294
+    unsigned char formFlags[0x7];          // 28C  src: GUESS (low)
+    unsigned char masterIndex;               // 293  src: GUESS (medium)
+    unsigned char versionControl[0x8];          // 294  src: GUESS (medium)
     unsigned char _pad_29C[0x4D];
-    char unk2E9;  // 2E9
+    char isBigEndian;  // 2E9  src: GUESS (low) (field of TESFile)
     unsigned char _pad_2EA[0x6];
 };
 static_assert(sizeof(Struct_1401cf0f0_p) == 0x2F0, "Struct_1401cf0f0_p layout");
@@ -843,9 +843,9 @@ void TESFile::Destruct_1401c9d00() noexcept {
     *slot = 100;
     if (Struct_1401c9d00_tbl* h = (Struct_1401c9d00_tbl*)((char*)this->threadSafeFileMap)) {  // src: GUESS (medium) (child hash table)
         HNode* it = 0;  // src: GUESS (medium)
-        u32 n = h->unk08;  // src: GUESS (medium) (bucket count)
+        u32 n = h->bucketCount;  // src: GUESS (medium) (bucket count)
         if (n) {
-            HNode** bk = (HNode**)h->unk10;  // src: GUESS (medium) (bucket array)
+            HNode** bk = (HNode**)h->buckets;  // src: GUESS (medium) (bucket array)
             for (u32 i = 0; i < n; ++i)  // src: GUESS (high)
                 if ((it = bk[i]) != 0) break;
         }
@@ -855,9 +855,9 @@ void TESFile::Destruct_1401c9d00() noexcept {
             HNode* nx = it->next;  // src: GUESS (medium)
             if (!nx) {
                 u32 b = ((u32(*)(char*, u32))(*(const NiTMapBase_vtbl**)tbl)->KeyToHashIndex)((char*)tbl, it->key) + 1;  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-                u32 cnt = ((Struct_1401c9d00_tbl*)tbl)->unk08;  // src: GUESS (medium)
+                u32 cnt = ((Struct_1401c9d00_tbl*)tbl)->bucketCount;  // src: GUESS (medium)
                 for (; b < cnt; ++b)
-                    if ((nx = ((HNode**)((Struct_1401c9d00_tbl*)tbl)->unk10)[b]) != 0) break;
+                    if ((nx = ((HNode**)((Struct_1401c9d00_tbl*)tbl)->buckets)[b]) != 0) break;
                 if (b >= cnt) nx = 0;
             }
             if (child) {
@@ -1880,16 +1880,16 @@ unsigned long long TESFile::ReadFormHeader() {
     SKD_FN(1401cf0f0);
     Struct_1401cf0f0_p* p = (Struct_1401cf0f0_p*)this;
     TESFile* const self = (TESFile*)p;  // src: GUESS (high) (the TESFile the function works on)
-    unsigned int* recordWords = &p->unk284;  // src: GUESS (medium) (points at currentform, read as dwords)
+    unsigned int* recordWords = &p->currentForm;  // src: GUESS (medium) (points at currentform, read as dwords)
     BSFile* recordSource;  // src: GUESS (medium) (file or buffer chosen by flag)
-    if (bLoadEsmInMemory_Archive == 0 || p->unk29 == 0) {
+    if (bLoadEsmInMemory_Archive == 0 || p->isInMemory == 0) {
         recordSource = self->file;
     } else {
         recordSource = (BSFile*)*(void**)&self->memoryBuffer;
     }
     if (recordSource == 0) return 0;
     int bytesRead;  // src: GUESS (medium) (result of the 0x18-byte read)
-    if (bLoadEsmInMemory_Archive == 0 || p->unk29 == 0) {
+    if (bLoadEsmInMemory_Archive == 0 || p->isInMemory == 0) {
         if (self->file == nullptr) goto fail;
         bytesRead = self->file->BSFile::ReadF(recordWords, 0x18);
     } else {
@@ -1906,11 +1906,11 @@ unsigned long long TESFile::ReadFormHeader() {
     fail:
         recordWords[0] = 0;
         recordWords[1] = 0;
-        *(unsigned long long*)&p->unk28C = 0;
-        (*(unsigned long long*)&p->unk294) = 0;
+        *(unsigned long long*)&p->formFlags = 0;
+        (*(unsigned long long*)&p->versionControl) = 0;
         return 0;
     }
-    if (p->unk2E9 != 0) {
+    if (p->isBigEndian != 0) {
         recordWords[0] = bswap32_(recordWords[0]);
         self->currentform.length = bswap32_(self->currentform.length);
         self->currentform.flags = bswap32_(self->currentform.flags);
@@ -1924,14 +1924,14 @@ unsigned long long TESFile::ReadFormHeader() {
     TESFile* owner = 0;  // src: GUESS (medium) (file whose record flags and compile index apply)
     if (self->masterPtrs == nullptr) {
         if (owner != 0) goto L234;
-    } else if ((unsigned int)p->unk293 + 1 <= self->masterCount) {
-        owner = self->masterPtrs[(unsigned long long)p->unk293];
+    } else if ((unsigned int)p->masterIndex + 1 <= self->masterCount) {
+        owner = self->masterPtrs[(unsigned long long)p->masterIndex];
         if (owner != 0) goto L234;
     }
     owner = (TESFile*)p;
 L234:
     if (!TESForm_IsDefaultForm_e6600(self->currentform.formID)) {
-        p->unk293 = 0;
+        p->masterIndex = 0;
         if (((owner->recordFlags) >> 9 & 1) != 0) {
             unsigned int newFormID = (self->currentform.formID & 0xfffu) | 0xfe000000u;  // src: GUESS (medium) (temp form ID with 0xfe prefix)
             self->currentform.formID = newFormID;

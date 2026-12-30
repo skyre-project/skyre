@@ -7,7 +7,7 @@
 namespace {
 // Struct_14115a590_unk18_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14115a590_unk18_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char entry[0x18];  // 00  src: GUESS (medium)
 };
 }
 
@@ -18,8 +18,8 @@ struct Struct_14115a590_a1 {
     int freeTag;  // 10
     unsigned char _pad_14[0x4];
     char* name2creationFunction;                        // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int entryCount;                          // 20  src: GUESS (medium)
+    int capacityAndFlags;                          // 24  src: GUESS (medium)
     unsigned char criticalSection[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14115a590_a1) == 0x30, "Struct_14115a590_a1 layout");
@@ -29,8 +29,8 @@ namespace {
 // Struct_14115a590_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14115a590_v11 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* creationFunction;                        // 08  src: GUESS (medium)
+    int tag;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14115a590_v11) == 0x18, "Struct_14115a590_v11 layout");
@@ -48,7 +48,7 @@ extern "C" unsigned int sub_14115a590(Struct_14115a590_a1* factory /* src: GUESS
     EnterCriticalSection(*(LPCRITICAL_SECTION*)&factory->criticalSection);
     int matchIdx = 0;
     Struct_14115a590_v11* entryRef;
-    if (factory->unk20 <= 0)
+    if (factory->entryCount <= 0)
         goto L11;
     {
         intptr_t byteOff = 0;
@@ -71,13 +71,13 @@ extern "C" unsigned int sub_14115a590(Struct_14115a590_a1* factory /* src: GUESS
         next:
             ++matchIdx;
             byteOff += 0x18;
-            if (matchIdx >= factory->unk20)
+            if (matchIdx >= factory->entryCount)
                 break;
         }
     }
 L11: {
-    int cnt0 = factory->unk20;
-    int cap = factory->unk24 & 0x3FFFFFFF;
+    int cnt0 = factory->entryCount;
+    int cap = factory->capacityAndFlags & 0x3FFFFFFF;
     int newCap = cnt0 + 1;
     if (cap < newCap) {
         int doubledCap = 2 * cap;
@@ -85,17 +85,17 @@ L11: {
             newCap = doubledCap;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&factory->name2creationFunction, newCap, 0x18);
     }
-    char* e = (char*)&((Struct_14115a590_unk18_el*)factory->name2creationFunction)[factory->unk20];
+    char* e = (char*)&((Struct_14115a590_unk18_el*)factory->name2creationFunction)[factory->entryCount];
     if (e)
         hkStringPtr_ctor_a76c0(e);
-    ++factory->unk20;
+    ++factory->entryCount;
     entryRef = (Struct_14115a590_v11*)&((Struct_14115a590_unk18_el*)factory->name2creationFunction)[cnt0];
     hkStringPtr_ctor_a77f0(entryRef, viewerName);
-    entryRef->unk08 = creationFunction;
-    entryRef->unk10 = factory->freeTag;
+    entryRef->creationFunction = creationFunction;
+    entryRef->tag = factory->freeTag;
     ++factory->freeTag;
 }
 L18:
     LeaveCriticalSection(*(LPCRITICAL_SECTION*)&factory->criticalSection);
-    return entryRef->unk10;
+    return entryRef->tag;
 }

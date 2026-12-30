@@ -15,7 +15,7 @@ namespace {
 // Struct_140a46de0_entries: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140a46de0_entries {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a46de0_buf: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a46de0_buf {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140a46de0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a46de0_unk40 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a46de0_unk40) == 0x1B, "Struct_140a46de0_unk40 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140a46de0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a46de0_form {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long leveledList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a46de0_form) == 0x38, "Struct_140a46de0_form layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140a46de0_placedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a46de0_placedRef {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a46de0_placedRef) == 0x48, "Struct_140a46de0_placedRef layout");
 }
@@ -118,13 +118,13 @@ extern "C" TESObjectREFR* /* src: LE_MAP */ sub_140a46de0(BSScript__Internal__Vi
         scrapFunctor[1] = &scrap;
         BSTArrayBase_InitialReserve(scrap.sz, (void***)scrapFunctor, 0x10, 0x28);
         scrapFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        TESLeveledList_CalculateCurrentFormList(&((Struct_140a46de0_form*)form)->unk30, listLevel, remaining, (long long)&scrap, 0, 1);
+        TESLeveledList_CalculateCurrentFormList(&((Struct_140a46de0_form*)form)->leveledList, listLevel, remaining, (long long)&scrap, 0, 1);
         unsigned entryIdx = 0;  // src: GUESS (medium)
         char* entries = scrap.buf;  // src: GUESS (medium)
         if (scrap.sz[0]) {
             do {
                 unsigned long long entryOff = 0x28ull * entryIdx;  // src: GUESS (medium)
-                if (*(long long*)(entryOff + entries) && ((Struct_140a46de0_entries*)((char*)entries + entryOff))->unk08 > 0) {
+                if (*(long long*)(entryOff + entries) && ((Struct_140a46de0_entries*)((char*)entries + entryOff))->count > 0) {
                     do {
                         char* cellPtr = (char*)placeAt->parentCell;  // src: GUESS (medium)
                         long long dataHandler = g_pTESDataHandler;  // src: GUESS (medium)
@@ -132,9 +132,9 @@ extern "C" TESObjectREFR* /* src: LE_MAP */ sub_140a46de0(BSScript__Internal__Vi
                         unsigned placeTmp;  // src: GUESS (low)
                         lastHandle = *TESDataHandler_CreateReferenceAtLocation(dataHandler, &placeTmp, *(char**)(entryOff + entries), &placeAt->data.location.x,
                                                                                (unsigned*)&placeAt->data.angle.x, cellPtr, worldPtr, 0, 0, 0, jitterFlag, 1);  // src: GUESS (confidence: medium) (read off the code: member none)
-                        --((Struct_140a46de0_buf*)((char*)scrap.buf + entryOff))->unk08;
+                        --((Struct_140a46de0_buf*)((char*)scrap.buf + entryOff))->count;
                         entries = scrap.buf;
-                    } while (((Struct_140a46de0_entries*)((char*)entries + entryOff))->unk08 > 0);
+                    } while (((Struct_140a46de0_entries*)((char*)entries + entryOff))->count > 0);
                 }
                 ++entryIdx;
             } while (entryIdx < scrap.sz[0]);
@@ -164,7 +164,7 @@ extern "C" TESObjectREFR* /* src: LE_MAP */ sub_140a46de0(BSScript__Internal__Vi
         BSPointerHandleManagerInterface_GetSmartPointer(&lastHandle, (char**)&placedRef);
         placed = (char*)placedRef;
         if (placedRef && wantNotify) {
-            if (((Struct_140a46de0_unk40*)placedRef->unk40)->unk1A == 0x57)
+            if (((Struct_140a46de0_unk40*)placedRef->baseObject)->formType == 0x57)
                 SkyrimScript_LogFormError((TESForm*)placedRef, str_CannotBeInitiallyDisabledAsItIsAnExplosion, self, notifyArg, 1);
             else
                 ((TESObjectREFR*)placedRef)->Disable();  // class: RECORDED (receiver seen in the original game)

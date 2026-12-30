@@ -24,8 +24,8 @@ namespace {
 // Struct_140c75700_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c75700_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xC];           // 08  src: SHAPE (embedded object: address only)
-    int unk14;                          // 14
+    unsigned char sectionHeaders[0xC];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int headerCapacity;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c75700_a2) == 0x18, "Struct_140c75700_a2 layout");
 }
@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140c75700_a2) == 0x18, "Struct_140c75700_a2 layout")
 namespace {
 // Struct_140c75700_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c75700_v2 {
-    Struct_140c75700_unk00_el* unk00;   // 00
-    int unk08;                          // 08
+    Struct_140c75700_unk00_el* entries;   // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c75700_v2) == 0x10, "Struct_140c75700_v2 layout");
@@ -48,8 +48,8 @@ extern "C" unsigned int sub_140c76590(char* a);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c75700(hkBinaryPackfileWriter* self, Struct_140c75700_a2* object /* src: GUESS (low) */) {
-    Struct_140c75700_v2* unk08 = (Struct_140c75700_v2*)&object->unk08;
-    int capacity = object->unk14 & 0x3FFFFFFF;
+    Struct_140c75700_v2* unk08 = (Struct_140c75700_v2*)&object->sectionHeaders;
+    int capacity = object->headerCapacity & 0x3FFFFFFF;
     int size = self->knownSections.size;
     if (capacity < size) {
         int doubledCapacity = 2 * capacity;
@@ -58,8 +58,8 @@ extern "C" void* sub_140c75700(hkBinaryPackfileWriter* self, Struct_140c75700_a2
             reloadedSize = doubledCapacity;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)unk08, reloadedSize, 0x30);
     }
-    long long firstIdx = unk08->unk08;
-    char* unk00 = (char*)(unk08->unk00)[firstIdx].unk00;
+    long long firstIdx = unk08->count;
+    char* unk00 = (char*)(unk08->entries)[firstIdx].unk00;
     if (size - (int)firstIdx > 0) {
         int remaining = size - (int)firstIdx;
         do {
@@ -69,18 +69,18 @@ extern "C" void* sub_140c75700(hkBinaryPackfileWriter* self, Struct_140c75700_a2
             --remaining;
         } while (remaining);
     }
-    unk08->unk08 = size;
+    unk08->count = size;
     unsigned int tableBytes = sub_140c76590((char*)unk08);
-    hkString_memSet((char*)unk08->unk00, (char*)(unsigned long long)0xFFFFFFFFu, (char*)(unsigned long long)tableBytes);
+    hkString_memSet((char*)unk08->entries, (char*)(unsigned long long)0xFFFFFFFFu, (char*)(unsigned long long)tableBytes);
     int index = 0;
     if (self->knownSections.size > 0) {
         long long offset = 0;
         do {
-            hkString_strNcpy((char*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)unk08->unk00)[index++],
+            hkString_strNcpy((char*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)unk08->entries)[index++],
                              *(char**)((char*)self->knownSections.data + offset),
                              (char*)(unsigned long long)0x13u);
             offset += 8;
         } while (index < self->knownSections.size);
     }
-    return unk08->unk00;
+    return unk08->entries;
 }

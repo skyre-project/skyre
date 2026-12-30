@@ -13,7 +13,7 @@ namespace {
 // Struct_141329fa0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141329fa0_p {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userKey;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141329fa0_p) == 0x4C0, "Struct_141329fa0_p layout");
 }
@@ -33,11 +33,11 @@ struct Struct_141329fa0_a3 {
     void* unk00;                        // 00
     unsigned char midSession;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* contentIds;                        // 10  src: GUESS (medium)
+    void* contentIdsEnd;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    char* unk28;                        // 28
-    char* unk30;                        // 30
+    char* modsBegin;                        // 28  src: GUESS (medium)
+    char* modsEnd;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141329fa0_a3) == 0x38, "Struct_141329fa0_a3 layout");
 }
@@ -114,7 +114,7 @@ __forceinline const char* TextData(long long* t) {
 extern "C" void* sub_141329fa0(void* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, Struct_141329fa0_a3* info /* src: GUESS (medium) */, void** factory /* src: GUESS (medium) */) {
     FnPair cb;
     (*(void* (**)(void*, FnPair*))(*(char**)factory + 0x18))(factory, &cb);
-    ((Struct_141329fa0_p*)cb.p)->unk4B8 = key;
+    ((Struct_141329fa0_p*)cb.p)->userKey = key;
     SP sp;
     bnet_UserRegistry_Find(&sp, key);
     SP spCopy = {0, 0};
@@ -150,7 +150,7 @@ extern "C" void* sub_141329fa0(void* out /* src: GUESS (medium) */, unsigned lon
         FreeText(tmp);
     }
     JsonWriter_BeginArray_Named((char*)json, "content_ids");
-    for (const char **it = (const char**)info->unk10, **end = (const char**)info->unk18; it != end; ++it) {
+    for (const char **it = (const char**)info->contentIds, **end = (const char**)info->contentIdsEnd; it != end; ++it) {
         const char* id = *it;
         JsonWriter_BeginMember((char*)json);
         unsigned long long tmp[230];
@@ -162,7 +162,7 @@ extern "C" void* sub_141329fa0(void* out /* src: GUESS (medium) */, unsigned lon
     JsonWriter_BeginArray_Named((char*)json, "legacy_content_ids");
     JsonWriter_EndArray((char*)json);
     JsonWriter_BeginArray_Named((char*)json, "non_bnet_mods");
-    for (char *it = info->unk28, *end = info->unk30; it != end; it += 0x88) {
+    for (char *it = info->modsBegin, *end = info->modsEnd; it != end; it += 0x88) {
         const char* name = TextData((long long*)it);
         JsonWriter_BeginMember((char*)json);
         unsigned long long tmp[230];

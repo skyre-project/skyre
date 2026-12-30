@@ -28,10 +28,10 @@ namespace {
 struct Struct_140904f70_item {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* objectInterface;                        // 18  src: GUESS (medium)
+    unsigned int valueType;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* managedValue;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140904f70_item) == 0x30, "Struct_140904f70_item layout");
 }
@@ -82,9 +82,9 @@ void ItemList::ClearItems() {
             if (item) {
                 ItemList_Item_FreeEntryData((StandardItemData*)item);
                 // flag 0x40 marks a secondary object that must be released first
-                if (item->unk20 & 0x40) {
-                    GFxValue_ObjectInterface_ObjectRelease(item->unk18, &item->unk18, item->unk28);
-                    item->unk18 = 0;
+                if (item->valueType & 0x40) {
+                    GFxValue_ObjectInterface_ObjectRelease(item->objectInterface, &item->objectInterface, item->managedValue);
+                    item->objectInterface = 0;
                 }
                 item->unk00 = StandardItemData_vftable;
                 operator_delete_sized(item, 0x40);

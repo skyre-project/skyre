@@ -9,7 +9,7 @@ namespace {
 // Struct_140e60440_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e60440_j {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char chars;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140e60440_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e60440_a1 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int rootCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e60440_a1) == 0x24, "Struct_140e60440_a1 layout");
 }
@@ -84,10 +84,10 @@ extern "C" void sub_140e60440(GFxAmpFunctionTreeStats* stats /* src: GUESS (medi
 
     writeString((char*)text, (unsigned long long*)&stats->ViewName);
 
-    *(uint32_t*)&buf = ((Struct_140e60440_a1*)stats)->unk20;
+    *(uint32_t*)&buf = ((Struct_140e60440_a1*)stats)->rootCount;
     (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 4);
 
-    for (uint64_t i = 0; i < *(uint64_t*)&((Struct_140e60440_a1*)stats)->unk20; ++i) {
+    for (uint64_t i = 0; i < *(uint64_t*)&((Struct_140e60440_a1*)stats)->rootCount; ++i) {
         void* elem = ((void**)(*(uint64_t*)&stats->FunctionRoots))[i];
         FuncTreeItem_Write(elem, text, version);
     }
@@ -111,7 +111,7 @@ extern "C" void sub_140e60440(GFxAmpFunctionTreeStats* stats /* src: GUESS (medi
         (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 4);
 
         for (uint64_t j = 0; j < GString_GetLength(strPtr); ++j) {
-            *(uint8_t*)&buf = *(uint8_t*)&((Struct_140e60440_j*)((char*)j + (*strPtr & ~3ULL)))->unk0C;
+            *(uint8_t*)&buf = *(uint8_t*)&((Struct_140e60440_j*)((char*)j + (*strPtr & ~3ULL)))->chars;
             (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 1);
         }
 

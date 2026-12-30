@@ -9,9 +9,9 @@
 namespace {
 // Struct_140ab9b20_typeName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ab9b20_typeName {
-    int unk00;  // 00
+    int start;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int end;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab9b20_typeName) == 0xC, "Struct_140ab9b20_typeName layout");
 }
@@ -51,7 +51,7 @@ extern "C" long long hkTrackerTypeTreeParser_parseType_b9aa0(char* a, long long 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkTrackerTypeTreeNode* /* src: FO4_PDB */ sub_140ab9b20(Struct_140ab9b20_typeName* typeName /* name src: FO4_PDB */, long long cache /* name src: FO4_PDB */) {
-    int nameLength = typeName->unk08 - typeName->unk00;
+    int nameLength = typeName->end - typeName->start;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedLen = (nameLength + 0x80) & 0xFFFFFF80;
     char* current = (char*)Value->stack.cur;
@@ -60,8 +60,8 @@ extern "C" hkTrackerTypeTreeNode* /* src: FO4_PDB */ sub_140ab9b20(Struct_140ab9
         current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, alignedLen);
     else
         Value->stack.cur = newCurrent;
-    hkString_strNcpy(current, *(char**)typeName, (char*)(size_t)(unsigned)(typeName->unk08 - typeName->unk00));
-    current[typeName->unk08 - typeName->unk00] = 0;
+    hkString_strNcpy(current, *(char**)typeName, (char*)(size_t)(unsigned)(typeName->end - typeName->start));
+    current[typeName->end - typeName->start] = 0;
     long long parseType = hkTrackerTypeTreeParser_parseType_b9aa0(current, cache);
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (alignedLen + 0xF) & 0xFFFFFFF0;

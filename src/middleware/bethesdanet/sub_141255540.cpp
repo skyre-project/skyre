@@ -5,7 +5,7 @@ namespace {
 // Struct_141255540_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255540_a1 {
     unsigned char _pad_0[0xC8];
-    char* unkC8;  // C8
+    char* platform;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141255540_a1) == 0xD0, "Struct_141255540_a1 layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_141255540_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255540_a2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141255540_a2) == 0x40, "Struct_141255540_a2 layout");
 }
@@ -26,22 +26,22 @@ extern "C" long long sub_141255540(Struct_141255540_a1* platform /* src: GUESS (
     alignas(16) char buf[64];  // (fix 2026-10-27 split-local: retail buf @rsp+0x28 size 0x40 as ONE object)
     try {
         if (((char*)platform)[9]) {
-            char* c = platform->unkC8;
+            char* c = platform->platform;
             if (c) {
                 volatile long long& callbackResult = *reinterpret_cast<volatile long long*>(buf + 0x38);
                 callbackResult = 0;
-                char* o = callback->unk38;
+                char* o = callback->callback;
                 if (o) {
                     callbackResult = (*(long long (**)(void*, void*))(*(char**)o))(o, buf);
-                    c = platform->unkC8;
+                    c = platform->platform;
                 }
                 status = BSPlatform_BSBethesdaPlatform_QueryAuthoredContent_bde20(c, buf);
             }
         }
-        char* v = callback->unk38;
+        char* v = callback->callback;
         if (v) {
             (*(void (**)(void*, bool))(*(char**)v + 0x20))(v, v != (char*)callback);
-            callback->unk38 = 0;
+            callback->callback = 0;
         }
     } catch (...) {
         throw;

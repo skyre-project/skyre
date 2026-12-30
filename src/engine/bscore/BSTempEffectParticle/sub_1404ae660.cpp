@@ -11,7 +11,7 @@ namespace {
 // Struct_1404ae660_spawnNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ae660_spawnNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ae660_spawnNode) == 0x10, "Struct_1404ae660_spawnNode layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1404ae660_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ae660_self {
     unsigned char _pad_0[0x50];
-    long long unk50;                    // 50
+    long long particleEffectTransform;                    // 50  src: GUESS (low) (field of BSTempEffectParticle)
     long long unk58;                    // 58
     long long unk60;                    // 60
     long long unk68;                    // 68
@@ -56,7 +56,7 @@ extern "C" BSTempEffectParticle* sub_1404ae660(
     self->particleEffectTransform.scale = 1.0f;
     *(void**)&self->spawnNode = spawnNode;
     if (spawnNode)
-        _InterlockedIncrement((volatile long*)((Struct_1404ae660_spawnNode*)spawnNode)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1404ae660_spawnNode*)spawnNode)->refCount);
     *(long long*)&self->spawnNodeTransform.translate.x = 0;
     *(int*)&self->spawnNodeTransform.translate.z = 0;
     self->impactData = nullptr;
@@ -67,7 +67,7 @@ extern "C" BSTempEffectParticle* sub_1404ae660(
     *(char*)&self->sound2.assumeSuccess = 0;
     self->sound2.state = 0;
     self->unkE8 = 0;
-    ((Struct_1404ae660_self*)self)->unk50 = 0x3F800000;
+    ((Struct_1404ae660_self*)self)->particleEffectTransform = 0x3F800000;
     ((Struct_1404ae660_self*)self)->unk58 = 0;
     ((Struct_1404ae660_self*)self)->unk60 = 0x3F800000;
     ((Struct_1404ae660_self*)self)->unk68 = 0;

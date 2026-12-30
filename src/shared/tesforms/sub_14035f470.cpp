@@ -36,9 +36,9 @@ namespace {
 struct Struct_14035f470_actor {
     Struct_14035f470_unk00* unk00;  // 00
     unsigned char _pad_8[0xB0];
-    Struct_14035f470_unkB8* unkB8;  // B8
+    Struct_14035f470_unkB8* actorValueOwner;  // B8  src: GUESS (medium)
     unsigned char _pad_C0[0x38];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14035f470_actor) == 0x100, "Struct_14035f470_actor layout");
 }
@@ -74,10 +74,10 @@ extern "C" char sub_14035f470(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         // Clamp to zero from below.
         refraction = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(capped), _mm_setzero_ps()));
         Struct_14035f470_actor* actor = (Struct_14035f470_actor*)RTDynamicCast_a97da(ref, 0, desc_1420de278, desc_1420df628, 0);  // src: GUESS (medium)
-        if (actor && actor->unkF8) {
-            AIProcess_SetMiddleHigh_ScriptRefractPower(actor->unkF8, refraction);
+        if (actor && actor->currentProcess) {
+            AIProcess_SetMiddleHigh_ScriptRefractPower(actor->currentProcess, refraction);
             // Slot 1 of the sub-object at +0xb8 queried with id 0x36; result drives the weight.
-            float rawValue = (*(float (**)(void*, int))(actor->unkB8)->unk08)(&actor->unkB8, 0x36);  // src: GUESS (low)
+            float rawValue = (*(float (**)(void*, int))(actor->actorValueOwner)->unk08)(&actor->actorValueOwner, 0x36);  // src: GUESS (low)
             // Clamp the weight into [0, DAT_141b5be28].
             float weight = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(rawValue), _mm_setzero_ps()), _mm_set_ss(kFloat_1_copy10)));  // src: GUESS (medium)
             if (weight > 0.0f && (char*)actor == g_pPlayer) {

@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1414dd270_unk00) == 0x2A0C, "Struct_1414dd270_unk00 
 namespace {
 // Struct_1414dd270_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dd270_tls {
-    Struct_1414dd270_unk00* unk00;  // 00
+    Struct_1414dd270_unk00* tlsBlock;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414dd270_tls) == 0x8, "Struct_1414dd270_tls layout");
 }
@@ -34,9 +34,9 @@ struct Opaque_1414dd270_initObj;
 namespace {
 // Struct_1414dd270_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dd270_src {
-    Struct_1414dd270_unk00_el* unk00;  // 00
+    Struct_1414dd270_unk00_el* names;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2];
-    unsigned short unk0A;  // 0A
+    unsigned short nameCount;  // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414dd270_src) == 0x10, "Struct_1414dd270_src layout");
@@ -78,7 +78,7 @@ char* BSScript__Internal__StackIndexMap::StackIndexMap(void* src__p) {
         unsigned countCopy;  // src: GUESS (low) copy of entry count
 
         table->slots = 0;
-        entryCount = src->unk0A;
+        entryCount = src->nameCount;
         if (entryCount) {
             capacity = 1;
             shiftsLeft = 0x1F;
@@ -102,13 +102,13 @@ char* BSScript__Internal__StackIndexMap::StackIndexMap(void* src__p) {
             for (idx = 0; idx < table->capacity; ++idx)
                 ((unsigned int*)table->slots)[idx] = 0x1ffff;
             entryIdx = 0;
-            count = src->unk0A;
+            count = src->nameCount;
             if (count) {
                 Struct_1414dd270_tls* tls = (Struct_1414dd270_tls*)((char*)__readgsqword(0x58) + 8ull * g_tls_index);  // src: GUESS (medium) TLS slot
                 do {
                     char** keyRef;  // src: GUESS (medium) pointer to entry key
                     if (entryIdx >= count) {
-                        if (BSScript_Internal_StackIndexMap_GetIndex_guard > tls->unk00->unk2A08) {
+                        if (BSScript_Internal_StackIndexMap_GetIndex_guard > tls->tlsBlock->unk2A08) {
                             crt_Init_thread_header((int*)&BSScript_Internal_StackIndexMap_GetIndex_guard);
                             if (BSScript_Internal_StackIndexMap_GetIndex_guard == -1) {
                                 Opaque_1414dd270_initObj* initObj = (Opaque_1414dd270_initObj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
@@ -120,7 +120,7 @@ char* BSScript__Internal__StackIndexMap::StackIndexMap(void* src__p) {
                         }
                         keyRef = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
                     } else {
-                        keyRef = (char**)(src->unk00)[entryIdx].unk00;
+                        keyRef = (char**)(src->names)[entryIdx].unk00;
                     }
                     BSCRC32_GenerateCRC_e2240(&hash, *keyRef, 2);
                     hash &= mask;
@@ -131,7 +131,7 @@ char* BSScript__Internal__StackIndexMap::StackIndexMap(void* src__p) {
                         bucket = &((unsigned int*)table->slots)[probe];
                     }
                     *bucket = entryIdx++;
-                    count = src->unk0A;
+                    count = src->nameCount;
                 } while (entryIdx < count);
             }
         }

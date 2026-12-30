@@ -5,8 +5,8 @@ namespace {
 // Struct_1412855c0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412855c0_v4 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412855c0_v4) == 0x10, "Struct_1412855c0_v4 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1412855c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412855c0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* titleStorage;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412855c0_a1) == 0x10, "Struct_1412855c0_a1 layout");
 }
@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_1412855c0_a1) == 0x10, "Struct_1412855c0_a1 layout")
 namespace {
 // Struct_1412855c0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412855c0_a3 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* statusBuffer;                        // 00  src: GUESS (low)
+    void* controlBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412855c0_a3) == 0x10, "Struct_1412855c0_a3 layout");
 }
@@ -32,14 +32,14 @@ static_assert(sizeof(Struct_1412855c0_a3) == 0x10, "Struct_1412855c0_a3 layout")
 extern "C" void BSPlatform_BSTitleStorage_ParseStatus(void* obj, int idx, void* p);  // 14127cd00
 
 extern "C" void sub_1412855c0(Struct_1412855c0_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, Struct_1412855c0_a3* object /* src: GUESS (low) */) {
-    char* unk00 = (char*)object->unk00;
-    volatile Struct_1412855c0_v4* unk08 = (Struct_1412855c0_v4*)object->unk08;
-    object->unk00 = 0;
-    object->unk08 = 0;
-    BSPlatform_BSTitleStorage_ParseStatus(self->unk08, *keyId, unk00);
-    if (unk08 && _InterlockedExchangeAdd((volatile long*)&unk08->unk08, -1) == 1) {
+    char* unk00 = (char*)object->statusBuffer;
+    volatile Struct_1412855c0_v4* unk08 = (Struct_1412855c0_v4*)object->controlBlock;
+    object->statusBuffer = 0;
+    object->controlBlock = 0;
+    BSPlatform_BSTitleStorage_ParseStatus(self->titleStorage, *keyId, unk00);
+    if (unk08 && _InterlockedExchangeAdd((volatile long*)&unk08->useCount, -1) == 1) {
         (*(*(void (***)(void*))unk08))((void*)unk08);
-        if (_InterlockedExchangeAdd((volatile long*)&unk08->unk0C, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&unk08->weakCount, -1) == 1)
             (*(*(void (***)(void*))unk08 + 1))((void*)unk08);
     }
 }

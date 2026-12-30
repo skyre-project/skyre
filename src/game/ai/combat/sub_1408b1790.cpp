@@ -7,10 +7,10 @@ namespace {
 // Struct_1408b1790_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b1790_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* childThread;                        // 08  src: GUESS (medium)
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char timer[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b1790_self) == 0x20, "Struct_1408b1790_self layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_1408b1790_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b1790_threadCtx {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* currentNode;  // 138  src: GUESS (low) (field of CombatBehaviorThread)
     unsigned char _pad_140[0x18];
-    long long unk158;  // 158
+    long long controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408b1790_threadCtx) == 0x160, "Struct_1408b1790_threadCtx layout");
 }
@@ -42,7 +42,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" long long sub_1408b1790(Struct_1408b1790_self* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     stream->LoadDataEndian(&self->unk10, 4);
     stream->LoadDataEndian(&self->unk14, 4);
-    AITimer_LoadGame(&self->unk18, stream);
+    AITimer_LoadGame(&self->timer, stream);
     unsigned slot = g_tls_index;  // src: GUESS (medium) TLS slot index
     char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (high) TLS array from gs:0x58
     Struct_1408b1790_threadCtx* threadCtx = (Struct_1408b1790_threadCtx*)*(long long*)(*(char**)(tlsArray + (unsigned long long)slot * 8) + 0x6a0);  // src: GUESS (low) per-thread context
@@ -50,8 +50,8 @@ extern "C" long long sub_1408b1790(Struct_1408b1790_self* self /* src: GUESS (me
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
     void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, 0);  // src: GUESS (medium) 0x198-byte object
     if (obj)
-        obj = CombatBehaviorThread_ctor((void**)obj, threadCtx->unk158, threadCtx);
-    self->unk08 = obj;
-    CombatBehaviorThread_SetCurrentNode(obj, threadCtx->unk138);
-    return CombatBehaviorThread_Load(stream, (long long)self->unk08);
+        obj = CombatBehaviorThread_ctor((void**)obj, threadCtx->controller, threadCtx);
+    self->childThread = obj;
+    CombatBehaviorThread_SetCurrentNode(obj, threadCtx->currentNode);
+    return CombatBehaviorThread_Load(stream, (long long)self->childThread);
 }

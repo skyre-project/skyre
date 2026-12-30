@@ -13,7 +13,7 @@ namespace {
 // Struct_140a3e790_stack: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3e790_stack {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3e790_stack) == 0x3C, "Struct_140a3e790_stack layout");
 }
@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_140a3e790_dispatcher3Vtbl) == 0x48, "Struct_140a3e79
 namespace {
 // Struct_140a3e790_entry2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a3e790_entry2 {
-    unsigned int unk00;  // 00
+    unsigned int typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3e790_entry2) == 0x10, "Struct_140a3e790_entry2 layout");
 }
@@ -99,7 +99,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESNPC(int* frameArgs /* src: 
     SKD_FN(140a3e790);
     unsigned int firstIdx = BSScript_Stack_GetPageForFrame(*stack, stack);  // src: GUESS (low)
     unsigned int baseIdx = firstIdx;  // src: GUESS (low)
-    unsigned int count = ((Struct_140a3e790_stack*)stack)->unk38;  // src: GUESS (medium)
+    unsigned int count = ((Struct_140a3e790_stack*)stack)->argCount;  // src: GUESS (medium)
     Opaque_140a3e790_callbackArg* callbackArg = 0;  // src: GUESS (low)
 
     if (count != 0) {
@@ -134,19 +134,19 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESNPC(int* frameArgs /* src: 
                 }
             }
         }
-        count = ((Struct_140a3e790_stack*)stack)->unk38;
+        count = ((Struct_140a3e790_stack*)stack)->argCount;
     }
 
     bool boolArg = false;  // src: GUESS (medium)
     if (count > 1) {
         Struct_140a3e790_entry2* entry2 = (Struct_140a3e790_entry2*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*stack, stack, (void*)1, baseIdx);  // src: GUESS (medium)
-        unsigned typeTag2 = entry2->unk00;  // src: GUESS (medium)
+        unsigned typeTag2 = entry2->typeTag;  // src: GUESS (medium)
         if (typeTag2 >= 0x10) {
             bool narrowFlag2 = (unsigned int)(typeTag2 - 0xB) <= 4 || (typeTag2 & 1) != 0;  // src: GUESS (low)
             typeTag2 = narrowFlag2 ? 0xB : 1;
         }
         if (typeTag2 == 5) {
-            boolArg = entry2->unk08 != 0;
+            boolArg = entry2->boolValue != 0;
         }
     }
 

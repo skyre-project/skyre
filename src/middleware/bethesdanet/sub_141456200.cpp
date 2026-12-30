@@ -6,9 +6,9 @@
 namespace {
 // Struct_141456200_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141456200_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* first;                        // 00  src: GUESS (medium)
+    void* last;                        // 08  src: GUESS (medium)
+    void* end;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141456200_a1) == 0x18, "Struct_141456200_a1 layout");
 }
@@ -18,16 +18,16 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" __int64 sub_141456200(Struct_141456200_a1* self /* src: GUESS (high) */) {
-    if (self->unk00) {
-        std_Destroy_range_0x70_50310(self->unk00, self->unk08, self);
+    if (self->first) {
+        std_Destroy_range_0x70_50310(self->first, self->last, self);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* f = g_bnet_ModDetails_dtor_ptr;
             if (f)
-                ((void (*)(void*))f)(self->unk00);
+                ((void (*)(void*))f)(self->first);
         }
-        self->unk00 = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
+        self->first = 0;
+        self->last = 0;
+        self->end = 0;
         return 0;
     }
     return 0;

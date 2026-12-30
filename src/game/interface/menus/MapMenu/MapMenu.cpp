@@ -93,7 +93,7 @@ namespace {
 // Struct_14099ac90_DAT_143210e38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099ac90_DAT_143210e38 {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float cursorSensitivity;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099ac90_DAT_143210e38) == 0x20, "Struct_14099ac90_DAT_143210e38 layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_14099ac90_s8f: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099ac90_s8f {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099ac90_s8f) == 0x38, "Struct_14099ac90_s8f layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_14099ac90_s87: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099ac90_s87 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099ac90_s87) == 0x28, "Struct_14099ac90_s87 layout");
 }
@@ -223,7 +223,7 @@ namespace {
 struct Struct_14099f000_retval {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099f000_retval) == 0x30, "Struct_14099f000_retval layout");
 }
@@ -233,13 +233,13 @@ namespace {
 struct Struct_14099f000_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0x14];          // 1C  src: SHAPE (embedded object: address only)
+    unsigned char uiMovie[0xC];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMenu)
+    unsigned char menuFlags[0x14];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMenu)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
     unsigned char moveHandler[0x8];           // 40  src: SHAPE (embedded object: address only)
     unsigned char lookHandler[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x303D8];       // 50  src: SHAPE (embedded object: address only)
+    unsigned char zoomHandler[0x303D8];       // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMenu)
     unsigned int unk30428;              // 30428
     unsigned char _pad_3042C[0x123];
     unsigned char unk3054F;  // 3054F
@@ -300,7 +300,7 @@ namespace {
 // Struct_14099f000_cacheObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099f000_cacheObj {
     unsigned char _pad_0[0x60];
-    long long unk60;  // 60
+    long long parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14099f000_cacheObj) == 0x68, "Struct_14099f000_cacheObj layout");
 }
@@ -1144,7 +1144,7 @@ MapMenu* MapMenu::Construct() {
     } else {
         fVal = kFloat_1_copy9;
     }
-    ((Struct_14099ac90_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk1C = fVal;
+    ((Struct_14099ac90_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorSensitivity = fVal;
 
     char* ws = WorldCameraMode_DetermineMapWorld();
     *(char**)&this->worldSpace = ws;
@@ -1160,13 +1160,13 @@ MapMenu* MapMenu::Construct() {
     TESForm* s8f = BGSDefaultObjectManager_GetDefaultObject(0x8F);
     if (s8f) {
         SoundTemp tmp;
-        InitPointerHolder((char*)&tmp, (char*)((Struct_14099ac90_s8f*)s8f)->unk30);
+        InitPointerHolder((char*)&tmp, (char*)((Struct_14099ac90_s8f*)s8f)->soundCategory);
         BSSoundCategoryHandle_Pause((void**)&tmp, uiMuteMusicPauseTime);
     }
 
     TESForm* loopSoundForm = BGSDefaultObjectManager_GetDefaultObject(0x87);
     if (loopSoundForm) {
-        Obj140ccb320* o = (Obj140ccb320*)((Struct_14099ac90_s87*)loopSoundForm)->unk20;
+        Obj140ccb320* o = (Obj140ccb320*)((Struct_14099ac90_s87*)loopSoundForm)->soundDescriptor;
         BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
         mgr->GetSoundHandle((int*)&this->unk30574, o, 0);
         unsigned short fadeTime = BSAudioUtil_ClampFadeTimeSeconds(fMapLoopFadeTimeSeconds_MapMenu);
@@ -2061,14 +2061,14 @@ long long MapMenu::OnWorldStateEnter() {
         Struct_14099f000_cacheObj* cacheObj = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&self->unk30428, (char**)&cacheObj);
         retval = (long long)cacheObj;
-        if (cacheObj && cacheObj->unk60 == (long long)g_pPlayer->parentCell) {
+        if (cacheObj && cacheObj->parentCell == (long long)g_pPlayer->parentCell) {
             MapMenu_SetRenderLocalMap((MapMenu*)((char*)self - 0x38), 1);
             LocalMapMenu_FocusOnTarget(&((MapMenu*)((char*)this - 0x38))->localMapMenu, (char**)&cacheObj);
             retval = (long long)cacheObj;
         }
         if (retval) {
             char* cacheRef = (char*)((Struct_14099f000_retval*)retval)->unk20;  // src: GUESS (medium)
-            retval = (unsigned int)_InterlockedDecrement((volatile long*)((Struct_14099f000_retval*)retval)->unk28);
+            retval = (unsigned int)_InterlockedDecrement((volatile long*)((Struct_14099f000_retval*)retval)->refCount);
             if ((retval & 0x3FF) == 0)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)cacheRef)->DeleteThis)(cacheRef);
         }

@@ -8,10 +8,10 @@ namespace {
 // Struct_140e64000_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e64000_v4 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* buffer;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* cacheEntry;                        // 30  src: GUESS (medium)
+    void* cacheData;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e64000_v4) == 0x40, "Struct_140e64000_v4 layout");
 }
@@ -31,12 +31,12 @@ extern "C" long long sub_140e64000(GFxCachedStroke* self) {
     self->CoordsCache_hData = 0;
     Struct_140e64000_v4* cachedMesh = (Struct_140e64000_v4*)self->pCachedMesh;
     if (cachedMesh) {
-        void* unk30 = cachedMesh->unk30;
+        void* unk30 = cachedMesh->cacheEntry;
         if (unk30)
-            (*(void (**)(void*, void*, int))(*(char**)unk30 + 0xE8))(unk30, &cachedMesh->unk30, 2);
-        cachedMesh->unk30 = 0;
-        cachedMesh->unk38 = 0;
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, cachedMesh->unk18);
+            (*(void (**)(void*, void*, int))(*(char**)unk30 + 0xE8))(unk30, &cachedMesh->cacheEntry, 2);
+        cachedMesh->cacheEntry = 0;
+        cachedMesh->cacheData = 0;
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, cachedMesh->buffer);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, cachedMesh);
     }
     sub_140e86b10((char*)&self->Vertices_Size);

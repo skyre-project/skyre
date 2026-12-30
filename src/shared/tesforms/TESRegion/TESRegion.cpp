@@ -25,7 +25,7 @@ namespace {
 // Struct_14024f070_j: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024f070_j {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024f070_j) == 0x10, "Struct_14024f070_j layout");
 }
@@ -220,7 +220,7 @@ void TESRegion::Destruct() {
         }
         if (groupHead) {
             for (Struct_14024f070_j* j = (Struct_14024f070_j*)groupHead->unk08; j; *(void**)& groupHead->unk08 = j) {
-                void** nextSlot = (void**)&j->unk08;
+                void** nextSlot = (void**)&j->next;
                 j = (Struct_14024f070_j*)*nextSlot;
                 *nextSlot = 0;
                 Struct_14024edc0* dataGroup = groupHead->unk08;

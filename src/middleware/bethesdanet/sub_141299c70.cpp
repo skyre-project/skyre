@@ -6,11 +6,11 @@ namespace {
 // Struct_141299c70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141299c70_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* resource;                        // 08  src: GUESS (low)
+    long long deleter;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x68];
-    void* unk80;                        // 80
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    void* otherResource;                        // 80  src: GUESS (low)
+    unsigned char otherDeleter[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141299c70_a1) == 0x90, "Struct_141299c70_a1 layout");
 }
@@ -19,14 +19,14 @@ typedef __int64 (*ResultFn)(void*);
 
 extern "C" __int64 sub_141299c70(Struct_141299c70_a1* self) {
     try {
-        ReleaseFn function = *(ReleaseFn*)&self->unk88;
+        ReleaseFn function = *(ReleaseFn*)&self->otherDeleter;
         if (function)
-            function(self->unk80);
-        self->unk80 = 0;
-        __int64 result = self->unk10;
+            function(self->otherResource);
+        self->otherResource = 0;
+        __int64 result = self->deleter;
         if (result)
-            result = ((ResultFn)result)(self->unk08);
-        self->unk08 = 0;
+            result = ((ResultFn)result)(self->resource);
+        self->resource = 0;
         return result;
     } catch (...) {
         throw;

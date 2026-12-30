@@ -9,7 +9,7 @@ namespace {
 // Struct_140dbfc60_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbfc60_a3 {
     unsigned char _pad_0[0xA78];
-    void* unkA78;  // A78
+    void* mouseListener;  // A78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbfc60_a3) == 0xA80, "Struct_140dbfc60_a3 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140dbfc60_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbfc60_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dbfc60_v11) == 0x18, "Struct_140dbfc60_v11 layout");
@@ -28,7 +28,7 @@ namespace {
 // Struct_140dbfc60_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbfc60_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dbfc60_v9) == 0x18, "Struct_140dbfc60_v9 layout");
@@ -69,7 +69,7 @@ extern "C" GASMouseCtorFunction* sub_140dbfc60(GASMouseCtorFunction* self, long 
     self->SetCursorTypeFunc_Flags = 0;
     self->SetCursorTypeFunc_Function = 0;
     self->SetCursorTypeFunc_LocalFrame = 0;
-    proot->unkA78 = &self->unk70;
+    proot->mouseListener = &self->unk70;
     GASAsBroadcaster_InitializeInstance_b95c0(stringContext, &self->unk20);
     GASMouseCtorFunction_UpdateListenersArray(self, stringContext, 0);
     GASNameFunction_AddConstMembers(&self->unk20, stringContext, (long long*)DAT_141a35b00, 7);
@@ -80,9 +80,9 @@ extern "C" GASMouseCtorFunction* sub_140dbfc60(GASMouseCtorFunction* self, long 
     if ((f & 2) == 0) {
         Struct_140dbfc60_v9* firstHeld = (Struct_140dbfc60_v9*)L.v14;
         if (firstHeld) {
-            int c = firstHeld->unk10;
+            int c = firstHeld->refCount;
             if (c & 0x3ffffff) {
-                firstHeld->unk10 = c - 1;
+                firstHeld->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)firstHeld);
                 f = L.v16;
             }
@@ -92,9 +92,9 @@ extern "C" GASMouseCtorFunction* sub_140dbfc60(GASMouseCtorFunction* self, long 
     if ((f & 1) == 0) {
         Struct_140dbfc60_v11* secondHeld = (Struct_140dbfc60_v11*)L.v15;
         if (secondHeld) {
-            int c = secondHeld->unk10;
+            int c = secondHeld->refCount;
             if (c & 0x3ffffff) {
-                secondHeld->unk10 = c - 1;
+                secondHeld->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)secondHeld);
             }
         }

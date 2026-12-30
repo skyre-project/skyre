@@ -387,16 +387,16 @@ struct LockGuard_1411f6150 {
 namespace {
 // Struct_1411f6230_lockState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f6230_lockState {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f6230_lockState) == 0x8, "Struct_1411f6230_lockState layout");
 }
 namespace {
 // Struct_1411f6330_recLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f6330_recLock {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f6330_recLock) == 0x8, "Struct_1411f6330_recLock layout");
 }
@@ -815,13 +815,13 @@ bool PathManagerImpl::Resume() {
     }
     if (lockState) {
         _mm_lfence();
-        if ((DWORD)lockState->unk00 == GetCurrentThreadId()) {  // owner thread id
-            if (lockState->unk04 == 1) {
-                lockState->unk00 = 0;
+        if ((DWORD)lockState->ownerThread == GetCurrentThreadId()) {  // owner thread id
+            if (lockState->lockCount == 1) {
+                lockState->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockState->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockState->unk04);
+                _InterlockedDecrement((volatile long*)&lockState->lockCount);
             }
         }
     }
@@ -920,13 +920,13 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
         if (recLock) {
             _mm_lfence();
             result = GetCurrentThreadId();
-            if (recLock->unk00 == result) {
-                if (recLock->unk04 == 1) {
-                    recLock->unk00 = 0;
+            if (recLock->ownerThread == result) {
+                if (recLock->lockCount == 1) {
+                    recLock->ownerThread = 0;
                     _mm_mfence();
-                    result = _InterlockedCompareExchange((volatile long*)&recLock->unk04, 0, 1);
+                    result = _InterlockedCompareExchange((volatile long*)&recLock->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&recLock->unk04);
+                    _InterlockedDecrement((volatile long*)&recLock->lockCount);
                 }
             }
         }

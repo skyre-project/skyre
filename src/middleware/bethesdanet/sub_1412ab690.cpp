@@ -8,7 +8,7 @@ namespace {
 struct Struct_1412ab690_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ab690_self) == 0x50, "Struct_1412ab690_self layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1412ab690_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ab690_d {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ab690_d) == 0x40, "Struct_1412ab690_d layout");
 }
@@ -39,14 +39,14 @@ extern "C" void** sub_1412ab690(void** object /* src: GUESS (low) */, void* owne
     try {
         BSAsyncRequestBase_ctor(object, owner);
         self->unk00 = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_vftable;
-        Struct_1412ab690_d* d = (Struct_1412ab690_d*)&self->unk48;
-        d->unk38 = 0;
+        Struct_1412ab690_d* d = (Struct_1412ab690_d*)&self->callback;
+        d->impl = 0;
         char* unk38 = source->function;
         if (unk38) {
             if (unk38 != (char*)source) {
-                d->unk38 = unk38;
+                d->impl = unk38;
             } else {
-                d->unk38 = (*(void* (**)(char*, char*))(*(char**)unk38 + 8))(unk38, (char*)d);
+                d->impl = (*(void* (**)(char*, char*))(*(char**)unk38 + 8))(unk38, (char*)d);
                 char* function = source->function;
                 if (function) {
                     (*(void (**)(char*, char))(*(char**)function + 0x20))(function, function != (char*)source);

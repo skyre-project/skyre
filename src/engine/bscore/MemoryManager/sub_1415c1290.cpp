@@ -9,8 +9,8 @@ namespace {
 // Struct_1415c1290_DAT_14369ad38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c1290_DAT_14369ad38 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* parent;                        // 08  src: GUESS (medium)
+    char* right;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c1290_DAT_14369ad38) == 0x18, "Struct_1415c1290_DAT_14369ad38 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1415c1290_sentinel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c1290_sentinel {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* parent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c1290_sentinel) == 0x10, "Struct_1415c1290_sentinel layout");
 }
@@ -42,10 +42,10 @@ extern "C" void sub_1415c1290() {
     g_Marketplace_Initialize_ptr_2 = 0;
     if (oldPtr) SharedPtrControlBlock_Decref(oldPtr);
     Struct_1415c1290_sentinel* sentinel = (Struct_1415c1290_sentinel*)g_pNode_3;  // src: GUESS (medium) tree head node, self-linked below
-    std_Tree_Erase_14110(oldPtr, sentinel->unk08);
-    ((Struct_1415c1290_DAT_14369ad38*)g_pNode_3)->unk08 = (char*)sentinel;
+    std_Tree_Erase_14110(oldPtr, sentinel->parent);
+    ((Struct_1415c1290_DAT_14369ad38*)g_pNode_3)->parent = (char*)sentinel;
     *(char**)g_pNode_3 = (char*)sentinel;
-    ((Struct_1415c1290_DAT_14369ad38*)g_pNode_3)->unk10 = (char*)sentinel;
+    ((Struct_1415c1290_DAT_14369ad38*)g_pNode_3)->right = (char*)sentinel;
     g_std_Tree_clear_13b70_ptr = 0;
     Struct_1415c1120* ptrVec = (Struct_1415c1120*)g_Marketplace_Initialize_ptr_3;  // src: GUESS (medium) vector {begin, end, capacity}
     if (ptrVec) {

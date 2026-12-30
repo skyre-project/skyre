@@ -7,7 +7,7 @@ namespace {
 // Struct_140254ff0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140254ff0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140254ff0_node) == 0x10, "Struct_140254ff0_node layout");
 }
@@ -20,7 +20,7 @@ extern "C" void sub_140254ff0(Struct_1402549f0* listHead /* src: GUESS (medium) 
     Struct_140254ff0_node* node = (Struct_140254ff0_node*)listHead->unk08;  // src: GUESS (medium)
     if (node) {
         do {
-            void** nextLink = (void**)&node->unk08;  // src: GUESS (medium)
+            void** nextLink = (void**)&node->next;  // src: GUESS (medium)
             node = (Struct_140254ff0_node*)*nextLink;
             *nextLink = 0;
             if (callback) {

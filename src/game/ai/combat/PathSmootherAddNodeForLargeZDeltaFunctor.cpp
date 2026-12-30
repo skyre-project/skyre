@@ -6,26 +6,26 @@ struct BSNavmesh;
 namespace {
 // Struct_141241580_recIn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141241580_recIn {
-    long long unk00;                    // 00
+    long long navMesh;                    // 00  src: GUESS (medium)
     unsigned short flags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141241580_recIn) == 0x20, "Struct_141241580_recIn layout");
 }
 namespace {
 // Struct_141241580_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141241580_slot {
-    long long unk00;                    // 00
+    long long navMesh;                    // 00  src: GUESS (medium)
     unsigned short flags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float locationX;                        // 18  src: GUESS (medium)
+    float locationY;                        // 1C  src: GUESS (medium)
+    float locationZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141241580_slot) == 0x28, "Struct_141241580_slot layout");
@@ -55,10 +55,10 @@ char PathSmootherAddNodeForLargeZDeltaFunctor::sub_141241580(void* recIn__p) {
     clib::BSScrapArray<void>* scrap /* src: GUESS (medium) */ = (clib::BSScrapArray<void>*)this;
     Struct_141241580_recIn* recIn /* src: GUESS (medium) */ = (Struct_141241580_recIn*)recIn__p;
     Rec rec;  // src: GUESS (medium) (record copied out of recIn)
-    rec.handle = recIn->unk00;
+    rec.handle = recIn->navMesh;
     rec.flags = recIn->flags;
     rec.field10 = recIn->unk10;
-    float* srcPos = (float*)&recIn->unk18;  // src: GUESS (medium) (float triple at +0x18)
+    float* srcPos = (float*)&recIn->location;  // src: GUESS (medium) (float triple at +0x18)
     rec.pos[0] = srcPos[0];
     rec.pos[1] = srcPos[1];
     rec.pos[2] = srcPos[2];
@@ -68,12 +68,12 @@ char PathSmootherAddNodeForLargeZDeltaFunctor::sub_141241580(void* recIn__p) {
     unsigned slotIndex = BSTArrayBase_AddUninitialized(&scrap->size, &alloc, scrap->capacity, 0x28);  // src: GUESS (medium) (reserve one 0x28-byte slot)
     if (slotIndex != 0xffffffffu) {
         Struct_141241580_slot* slot = &((Struct_141241580_slot*)scrap->data)[slotIndex];  // src: GUESS (medium) (target slot)
-        slot->unk00 = rec.handle;
+        slot->navMesh = rec.handle;
         slot->flags = rec.flags;
         slot->unk10 = rec.field10;
-        slot->unk18 = rec.pos[0];
-        slot->unk1C = rec.pos[1];
-        slot->unk20 = rec.pos[2];
+        slot->locationX = rec.pos[0];
+        slot->locationY = rec.pos[1];
+        slot->locationZ = rec.pos[2];
     }
     return 1;
 }

@@ -5,7 +5,7 @@ namespace {
 // Struct_141378c70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141378c70_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x20420];       // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x20420];       // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk20440;                 // 20440
     unsigned char _pad_20448[0x1E0];
     long long unk20628;  // 20628
@@ -26,7 +26,7 @@ extern "C" long long sub_141378c70(Struct_141378c70_a1* self /* src: GUESS (medi
         self->unk20810 = 0;
         self->unk20628 = 0;
         self->unk20440 = 0;
-        void* elements = &self->unk20;
+        void* elements = &self->entries;
         bnet_FixedVector_clear_7a2a0(elements);
         return std_vector_dtor_7a220(elements);
     } catch (...) {

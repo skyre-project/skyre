@@ -7,13 +7,13 @@
 namespace {
 // Struct_1406436a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406436a0_self {
-    void* unk00;                        // 00
+    void* items;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk28;                // 28
+    unsigned char lock[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isInitialized;                // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1406436a0_self) == 0x30, "Struct_1406436a0_self layout");
@@ -60,11 +60,11 @@ struct TagScope {
 
 // Offsets 0x8/0x10 hold capacity/size, 0x18 the lock, 0x28 the init flag; not all are in the header.
 extern "C" void sub_1406436a0(Struct_1406436a0_self* self /* src: GUESS (high) */, unsigned int wantCount /* src: GUESS (medium) */) {
-    LockGuard lockGuard((unsigned*)&self->unk18);  // src: GUESS (medium)
-    if (!self->unk28) {
+    LockGuard lockGuard((unsigned*)&self->lock);  // src: GUESS (medium)
+    if (!self->isInitialized) {
         TagScope tagScope(7);  // src: GUESS (medium)
         if (wantCount != 0) {
-            unsigned int curSize = self->unk10;  // src: GUESS (medium)
+            unsigned int curSize = self->count;  // src: GUESS (medium)
             if (wantCount != curSize) {
                 unsigned int cap = self->capacity;  // src: GUESS (medium)
                 if (wantCount > cap) {
@@ -75,14 +75,14 @@ extern "C" void sub_1406436a0(Struct_1406436a0_self* self /* src: GUESS (high) *
                         ok = BSTArrayHeapAllocator_Reallocate(self, wantCount, curSize, 0, 0, 0x20);
                     }
                     if (!ok) {
-                        self->unk28 = 1;
+                        self->isInitialized = 1;
                         return;
                     }
-                    unsigned int oldSize = self->unk10;  // src: GUESS (medium)
+                    unsigned int oldSize = self->count;  // src: GUESS (medium)
                     ZeroFillElementRange_44140(self, oldSize, wantCount - oldSize);
                 } else if (wantCount >= curSize) {
                     unsigned int diff = wantCount - curSize;  // src: GUESS (medium)
-                    uint64_t* ptr = (uint64_t*)((char*)self->unk00 + ((uint64_t)curSize << 5));  // src: GUESS (medium)
+                    uint64_t* ptr = (uint64_t*)((char*)self->items + ((uint64_t)curSize << 5));  // src: GUESS (medium)
                     if (diff != 0) {
                         size_t count = diff;  // src: GUESS (low)
                         do {
@@ -97,7 +97,7 @@ extern "C" void sub_1406436a0(Struct_1406436a0_self* self /* src: GUESS (high) *
                 }
             }
         }
-        self->unk10 = wantCount;
-        self->unk28 = 1;
+        self->count = wantCount;
+        self->isInitialized = 1;
     }
 }

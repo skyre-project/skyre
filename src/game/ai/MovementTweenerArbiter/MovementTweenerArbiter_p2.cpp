@@ -13,7 +13,7 @@ namespace {
 // Struct_141232870_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141232870_elem {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* agent;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141232870_elem) == 0x40, "Struct_141232870_elem layout");
 }
@@ -34,12 +34,12 @@ namespace {
 // Struct_141232870_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141232870_src {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned char rotationRows[0x10];          // 10  src: GUESS (low)
+    unsigned int rotationLast;                 // 20  src: GUESS (low)
+    unsigned int translationX;                 // 24  src: GUESS (low)
     unsigned int translationY;                 // 28  src: GUESS (medium)
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int translationZ;                 // 2C  src: GUESS (low)
+    unsigned int scale;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141232870_src) == 0x38, "Struct_141232870_src layout");
@@ -79,18 +79,18 @@ long long MovementTweenerArbiter::SetInitialAgentXForms(Struct_141232870* record
     Struct_141232870_src* record /* src: GUESS (medium) */ = (Struct_141232870_src*)record__p;
     Struct_141232870_src* src = record;  // src: GUESS (medium)
     _mm_storeu_si128((__m128i*)&this->unk90[0], _mm_loadu_si128((const __m128i*)src));
-    _mm_storeu_si128((__m128i*)&this->unk90[16], _mm_loadu_si128((const __m128i*)&src->unk10));  // src: GUESS (confidence: low) (read off the code: member none)
-    this->unkB0 = src->unk20;
-    this->unkB4 = src->unk24;
+    _mm_storeu_si128((__m128i*)&this->unk90[16], _mm_loadu_si128((const __m128i*)&src->rotationRows));  // src: GUESS (confidence: low) (read off the code: member none)
+    this->unkB0 = src->rotationLast;
+    this->unkB4 = src->translationX;
     this->initialTranslationY = src->translationY;
-    this->unkBC = src->unk2C;
-    unsigned int tail = src->unk30;  // src: GUESS (medium) trailing field of the record
+    this->unkBC = src->translationZ;
+    unsigned int tail = src->scale;  // src: GUESS (medium) trailing field of the record
     this->initialScale = tail;
     long long ret = tail;  // src: GUESS (medium) return accumulator
     unsigned int i = 0;  // src: GUESS (high) loop index
     for (; i < this->agentsA.size; ++i) {
         Struct_141232870_elem* elem = &((Struct_141232870_elem*)(*(void**)&this->agentsA))[(unsigned long long)i];  // src: GUESS (high) 0x40-byte entry
-        char* obj = (char*)elem->unk38;  // src: GUESS (medium) entry's object
+        char* obj = (char*)elem->agent;  // src: GUESS (medium) entry's object
         ret = ((long long (*)(void*, void*, void*))(*(const IMovementTweenerAgent_vtbl**)obj)->GetInitialXForm)(obj, src, elem);
     }
     return ret;  // src: GUESS (low)

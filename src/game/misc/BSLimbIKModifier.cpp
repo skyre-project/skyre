@@ -303,14 +303,14 @@ struct Struct_140bb9aa0_self {
     unsigned char _pad_8[0x40];
     unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned int limitAngleDegrees;                 // 50  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned int currentAngle;                 // 54  src: GUESS (low) (field of BSLimbIKModifier)
     unsigned short startBoneIndex;               // 58  src: GUESS (medium)
     unsigned short endBoneIndex;               // 5A  src: GUESS (medium)
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
+    unsigned int gain;                 // 5C  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned int boneRadius;                 // 60  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned int castOffset;                 // 64  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned int timeStep;                 // 68  src: GUESS (low) (field of BSLimbIKModifier)
     unsigned char _pad_6C[0x4];
     unsigned long long skeletonMemory;  // 70  // src: FO4_PDB (confidence: medium) (BSLimbIKModifier::m_pSkeletonMemory)
 };
@@ -684,14 +684,14 @@ void* BSLimbIKModifier::Construct_140bb9aa0(BSLimbIKModifier* mod /* name src: F
     self->unk00 = hkbModifier_vftable;
     self->enable = mod->enable;
     self->unk00 = BSLimbIKModifier_vftable;
-    self->unk50 = *(uint32_t*)&mod->limitAngleDegrees;
-    self->unk54 = *(uint32_t*)&mod->currentAngle;
+    self->limitAngleDegrees = *(uint32_t*)&mod->limitAngleDegrees;
+    self->currentAngle = *(uint32_t*)&mod->currentAngle;
     self->startBoneIndex = mod->startBoneIndex;
     self->endBoneIndex = mod->endBoneIndex;
-    self->unk5C = *(uint32_t*)&mod->gain;
-    self->unk60 = *(uint32_t*)&mod->boneRadius;
-    self->unk64 = *(uint32_t*)&mod->castOffset;
-    self->unk68 = *(uint32_t*)&mod->timeStep;
+    self->gain = *(uint32_t*)&mod->gain;
+    self->boneRadius = *(uint32_t*)&mod->boneRadius;
+    self->castOffset = *(uint32_t*)&mod->castOffset;
+    self->timeStep = *(uint32_t*)&mod->timeStep;
     self->skeletonMemory = 0;
     return self;
 }

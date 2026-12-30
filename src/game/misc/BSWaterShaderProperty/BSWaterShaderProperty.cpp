@@ -147,9 +147,9 @@ namespace {
 // Struct_14152cde0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14152cde0_p {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* renderPasses;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x30];
-    unsigned char unk88;  // 88
+    unsigned char waterFlags;  // 88  src: GUESS (low) (field of BSWaterShaderProperty)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_14152cde0_p) == 0x90, "Struct_14152cde0_p layout");
@@ -611,11 +611,11 @@ BSWaterShaderProperty* BSWaterShaderProperty::Create() {
 char* BSWaterShaderProperty::GetEmbeddedData() {
     SKD_FN(14152cde0);
     Struct_14152cde0_p* p = (Struct_14152cde0_p*)this;
-    if (p->unk88 & 2)
-        return (char*)&p->unk50;
-    if (!p->unk50)
-        ((BSRenderPass * (*)(void* a, BSShader* b, BSShaderProperty* c, BSGeometry* d, int e, char f, void* g, void* h, void* i, void* j)) BSShaderProperty_RenderPassArray_Add)(&p->unk50, 0, 0, 0, 0, false, 0, 0, 0, 0);
-    return (char*)&p->unk50;
+    if (p->waterFlags & 2)
+        return (char*)&p->renderPasses;
+    if (!p->renderPasses)
+        ((BSRenderPass * (*)(void* a, BSShader* b, BSShaderProperty* c, BSGeometry* d, int e, char f, void* g, void* h, void* i, void* j)) BSShaderProperty_RenderPassArray_Add)(&p->renderPasses, 0, 0, 0, 0, false, 0, 0, 0, 0);
+    return (char*)&p->renderPasses;
 }
 
 // sub_14152d1e0  name: BSWaterShaderProperty::PrecacheVariantKeys  // src: GUESS (confidence: low) (loops over 0x800 keys and a bit-packed key grid, calling IncrementCount on each; self only passed th)

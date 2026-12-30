@@ -120,8 +120,8 @@ namespace {
 // Struct_14094d840_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094d840_obj {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float value;                        // 28  src: GUESS (low) (field of ButtonEvent)
+    float heldDownSecs;                        // 2C  src: GUESS (low) (field of ButtonEvent)
 };
 static_assert(sizeof(Struct_14094d840_obj) == 0x30, "Struct_14094d840_obj layout");
 }
@@ -704,37 +704,37 @@ char LockpickingMenu::ProcessButton(char* obj /* src: GUESS (medium) */) {
     float scratch;  // src: GUESS (low)
     ButtonEvent* ev = (ButtonEvent*)obj;  // src: GUESS (confidence: medium) (read off the code: vcall ButtonEvent)
     if (*(void**)(ev->QUserEvent()) == ((void*)g_strRotateLock)) {
-        threshold = ((Struct_14094d840_obj*)obj)->unk28;
+        threshold = ((Struct_14094d840_obj*)obj)->value;
         LockpickingMenu_RotateLockInputHelper((char*)self - 0x30, threshold);
         return 1;
     }
     if (*(void**)(ev->QUserEvent()) == ((void*)g_strSixaxisEngageLockL) && bRequireSixaxisLockpickingEngageLeft_Controls) {
-        threshold = ((Struct_14094d840_obj*)obj)->unk28;
+        threshold = ((Struct_14094d840_obj*)obj)->value;
         if (threshold == 0.0f)
             goto L9;
-        if (((Struct_14094d840_obj*)obj)->unk2C == 0.0f) {
+        if (((Struct_14094d840_obj*)obj)->heldDownSecs == 0.0f) {
             ((char*)self)[0xC4] = 1;
             return 0;
         }
         if (threshold == 0.0f) {
         L9:
-            if (((Struct_14094d840_obj*)obj)->unk2C >= 0.0f) {
+            if (((Struct_14094d840_obj*)obj)->heldDownSecs >= 0.0f) {
                 ((char*)self)[0xC4] = 0;
                 (*(unsigned int*)&self->pickBreak) = 0;
                 *(unsigned int*)&self->pickKeyTime = (((Struct_14094d840_self_3*)self)->unkAC);
             }
         }
     } else if (*(void**)(ev->QUserEvent()) == ((void*)g_strSixaxisEngageLockR)) {
-        threshold = ((Struct_14094d840_obj*)obj)->unk28;
+        threshold = ((Struct_14094d840_obj*)obj)->value;
         if (threshold == 0.0f)
             goto L16;
-        if (((Struct_14094d840_obj*)obj)->unk2C == 0.0f) {
+        if (((Struct_14094d840_obj*)obj)->heldDownSecs == 0.0f) {
             ((char*)self)[0xC5] = 1;
             return 0;
         }
         if (threshold == 0.0f) {
         L16:
-            if (((Struct_14094d840_obj*)obj)->unk2C >= 0.0f) {
+            if (((Struct_14094d840_obj*)obj)->heldDownSecs >= 0.0f) {
                 ((char*)self)[0xC5] = 0;
                 LockpickingMenu_RotateLockInputHelper((char*)self - 0x30, 0.0f);
                 *(unsigned long long*)((Struct_14094d840_self_2*)self)->unkBC = 0;

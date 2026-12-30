@@ -12,7 +12,7 @@ namespace {
 // Struct_140d6c040_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6c040_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6c040_obj) == 0xC, "Struct_140d6c040_obj layout");
 }
@@ -21,10 +21,10 @@ namespace {
 // Struct_140d6c040_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6c040_self {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
+    void* entries;                        // 70  src: GUESS (medium)
     unsigned long long count;           // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* joinedString;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6c040_self) == 0x90, "Struct_140d6c040_self layout");
 }
@@ -36,20 +36,20 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140d6c040(Struct_140d6c040_self* self) {
     size_t count = self->count;
     for (size_t i = 0; i < count; ++i) {
-        void* p = ((void**)self->unk70)[i];
+        void* p = ((void**)self->entries)[i];
         if (p) {
             GASValue_DropRefs_IfNeeded(p);
         }
-        void* elem = ((void**)self->unk70)[i];
+        void* elem = ((void**)self->entries)[i];
         void* mgr = GMemory_pGlobalHeap;
         ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, elem);
     }
     {
         void* mgr = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, self->unk70);
+        ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, self->entries);
     }
-    Struct_140d6c040_obj* obj = (Struct_140d6c040_obj*)((uintptr_t)self->unk88 & ~(uintptr_t)3);
-    if (_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
+    Struct_140d6c040_obj* obj = (Struct_140d6c040_obj*)((uintptr_t)self->joinedString & ~(uintptr_t)3);
+    if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
         void* mgr = GMemory_pGlobalHeap;
         ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, obj);
     }

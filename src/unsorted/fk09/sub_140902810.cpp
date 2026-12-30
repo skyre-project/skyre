@@ -20,7 +20,7 @@ namespace {
 // Struct_140902810_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140902810_p {
     unsigned char _pad_0[0x168];
-    Struct_140902810_f168* unk168;  // 168
+    Struct_140902810_f168* vendorFaction;  // 168  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140902810_p) == 0x170, "Struct_140902810_p layout");
 }
@@ -40,7 +40,7 @@ struct Opaque_140902810_pRef;
 namespace {
 // Struct_140902810_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140902810_arr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -141,11 +141,11 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
 
     __int64* firstItem = nullptr;
     if (arr->count)
-        firstItem = (long long*)arr->unk00;
+        firstItem = (long long*)arr->entries;
 
     while (true) {
         unsigned int cnt = arr->count;
-        __int64* end = cnt ? ((long long*)arr->unk00 + cnt) : nullptr;
+        __int64* end = cnt ? ((long long*)arr->entries + cnt) : nullptr;
         if (firstItem == end)
             break;
         __int64 val = *firstItem;
@@ -170,11 +170,11 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
 
     __int64* itemCursor = nullptr;
     if (arr->count)
-        itemCursor = (long long*)arr->unk00;
+        itemCursor = (long long*)arr->entries;
 
     while (true) {
         unsigned int cnt = arr->count;
-        __int64* end = cnt ? ((long long*)arr->unk00 + cnt) : nullptr;
+        __int64* end = cnt ? ((long long*)arr->entries + cnt) : nullptr;
         if (itemCursor == end)
             break;
 
@@ -209,7 +209,7 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
                 TESForm* itemObj = (TESForm*)(entry->obj);
                 if (ok && !ItemChange_IsQuestObject((char*)entry) &&
                     Actor_CalculateSellsBuysObject(ctx.ref.p, itemObj, ctx.flag0 == 0, 0, 1, ctx.flag2)) {
-                    Struct_140902810_f168* extraBlock = ((Struct_140902810_p*)ctx.ref.p)->unk168;
+                    Struct_140902810_f168* extraBlock = ((Struct_140902810_p*)ctx.ref.p)->vendorFaction;
                     if (!extraBlock || extraBlock->unkB0 != 0 || ctx.flag1) {
                         char* res = Menu_AddListEntry((char*)sub30, *cur, &pRef);
                         ItemList_WriteSoulLevel((long long*)*cur, res + 0x18);
@@ -285,7 +285,7 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
         ++itemCursor;
     }
 
-    if (arr->unk00) {
+    if (arr->entries) {
         BSTArrayHeapAllocator_Deallocate(arr);
         arr->count = 0;
     }

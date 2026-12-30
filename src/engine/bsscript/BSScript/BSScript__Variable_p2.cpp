@@ -9,7 +9,7 @@ namespace {
 // Struct_141491b00_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_141491b00_a0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (medium)
 };
 }
 
@@ -154,7 +154,7 @@ void BSScript__Variable::Assign(unsigned long long* src /* src: GUESS (high) */)
                 _Init_thread_footer(&BSScript_Variable_Assign_guard);
             }
         }
-        void** slot = IsArrayType(*src) ? (void**)&((Struct_141491b00_a0*)src)->unk08 : &BSScript_Variable_Assign_static_data;  // src: GUESS (medium)
+        void** slot = IsArrayType(*src) ? (void**)&((Struct_141491b00_a0*)src)->payload : &BSScript_Variable_Assign_static_data;  // src: GUESS (medium)
         ArrRef tmp(*slot);  // src: GUESS (medium)
         ((Struct_Arr_data_2*)dst)->unk08 = (unsigned long long)tmp.p;
         if (tmp.p) _InterlockedIncrement((volatile long*)tmp.p);
@@ -166,7 +166,7 @@ void BSScript__Variable::Assign(unsigned long long* src /* src: GUESS (high) */)
         ((Struct_Arr_data_2*)dst)->unk08 = (unsigned long long)tmp.p;
         if (tmp.p) BSScript_Object_IncRef(tmp.p);
     } else {
-        ((Struct_Arr_data_2*)dst)->unk08 = ((Struct_141491b00_a0*)src)->unk08;
+        ((Struct_Arr_data_2*)dst)->unk08 = ((Struct_141491b00_a0*)src)->payload;
     }
     *dst = *src;
 }

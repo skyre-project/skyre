@@ -16,11 +16,11 @@ namespace {
 // Struct_14117d4c0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is GMemoryHeapPT, field names from there)
 struct Struct_14117d4c0_self {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long extraUsedSize;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x68];
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
-    void* unk90;                        // 90
-    unsigned char unk98[0x30];          // 98  src: SHAPE (embedded object: address only)
+    unsigned char childList[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* firstChild;                        // 90  src: GUESS (medium)
+    unsigned char lock[0x30];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pEngine;                        // C8
 };
 static_assert(sizeof(Struct_14117d4c0_self) == 0xD0, "Struct_14117d4c0_self layout");
@@ -41,16 +41,16 @@ struct Node {
 }
 
 extern "C" bool sub_14117d4c0(Struct_14117d4c0_self* self) {
-    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&self->unk98;
+    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&self->lock;
     EnterCriticalSection(cs);
     GHeapPT_AllocEngine_GetFootprint(self->pEngine);
     Scaleform_HeapPT_AllocEngine_GetUsedSpace(self->pEngine);
     long long buf[4];
     GHeapPT_AllocEngine_GetHeapOtherStats(self->pEngine, buf);
-    buf[1] += self->unk18;
+    buf[1] += self->extraUsedSize;
 
-    char* list_base = (char*)&self->unk88;
-    Node* cur = (Node*)self->unk90;
+    char* list_base = (char*)&self->childList;
+    Node* cur = (Node*)self->firstChild;
     Node* end = list_base ? (Node*)(list_base - 8) : nullptr;
     while (cur != end) {
         if ((cur->flags & 0x1000) == 0) {

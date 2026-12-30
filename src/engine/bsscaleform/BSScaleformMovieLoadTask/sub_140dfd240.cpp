@@ -5,7 +5,7 @@ namespace {
 // Struct_140dfd240_unk00: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140dfd240_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -13,7 +13,7 @@ namespace {
 // Struct_140dfd240_base_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dfd240_base_el {
     unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    unsigned long long unk10;           // 10
+    unsigned long long nextSlot;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfd240_base_el) == 0x18, "Struct_140dfd240_base_el layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140dfd240_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dfd240_base_2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfd240_base_2) == 0x10, "Struct_140dfd240_base_2 layout");
 }
@@ -62,7 +62,7 @@ extern "C" int* sub_140dfd240(Struct_140dfd240_table* table /* src: GUESS (mediu
     u64 newcnt = 8;  // src: GUESS (medium) initial capacity
     bool grow = true;  // src: GUESS (medium) first insert always grows
     if (hdr) {
-        u64 mask = ((Struct_140dfd240_unk00*)hdr)->unk08;  // src: GUESS (medium) bucket mask
+        u64 mask = ((Struct_140dfd240_unk00*)hdr)->sizeMask;  // src: GUESS (medium) bucket mask
         grow = 5ULL * hdr[0] > 4 * mask + 4;  // src: GUESS (medium) load-factor check
         newcnt = 2 * mask + 2;
     }
@@ -70,7 +70,7 @@ extern "C" int* sub_140dfd240(Struct_140dfd240_table* table /* src: GUESS (mediu
         BSTHashMap_Resize_00b00(table, ctx, newcnt);
 
     Struct_140dfd240_base_2* base = (Struct_140dfd240_base_2*)table->hdr;  // src: GUESS (medium) bucket array base
-    u64 idx = base->unk08 & hash;  // src: GUESS (medium) bucket index
+    u64 idx = base->sizeMask & hash;  // src: GUESS (medium) bucket index
     ++*(u64*)base;
     base = (Struct_140dfd240_base_2*)table->hdr;
     Struct_140dfd240_freeSlot* slot = (Struct_140dfd240_freeSlot*)((Struct_140dfd240_base_el*)base)[idx].unk00;  // src: GUESS (medium) slot for idx
@@ -87,8 +87,8 @@ extern "C" int* sub_140dfd240(Struct_140dfd240_table* table /* src: GUESS (mediu
     } else {
         u64 probe = idx;  // src: GUESS (medium) free-slot search index
         do {
-            probe = base->unk08 & (probe + 1);
-        } while (((Struct_140dfd240_base_el*)base)[probe].unk10 != 0xFFFFFFFFFFFFFFFEULL);
+            probe = base->sizeMask & (probe + 1);
+        } while (((Struct_140dfd240_base_el*)base)[probe].nextSlot != 0xFFFFFFFFFFFFFFFEULL);
         Struct_140dfd240_freeSlot* freeSlot = (Struct_140dfd240_freeSlot*)((Struct_140dfd240_base_el*)base)[probe].unk00;  // src: GUESS (medium) free slot
         u64 chain = slot->index;  // src: GUESS (medium) chain link of slot
         if (chain == idx) {
@@ -103,9 +103,9 @@ extern "C" int* sub_140dfd240(Struct_140dfd240_table* table /* src: GUESS (mediu
             inserted = GFxTextFormatPtrWrapper_GFxTextFormat_assign(&slot->inserted, value);
             slot->probe = probe;
         } else {
-            u64* link = &((Struct_140dfd240_base_el*)base)[chain].unk10;  // src: GUESS (medium) walks chain to predecessor
+            u64* link = &((Struct_140dfd240_base_el*)base)[chain].nextSlot;  // src: GUESS (medium) walks chain to predecessor
             while ((u64)(*link) != idx)
-                link = &((Struct_140dfd240_base_el*)base)[((u64)(*link))].unk10;
+                link = &((Struct_140dfd240_base_el*)base)[((u64)(*link))].nextSlot;
             freeSlot->probe = cur;
             freeSlot->index = slot->index;
             void* obj = slot->inserted;  // src: GUESS (medium) refcounted value

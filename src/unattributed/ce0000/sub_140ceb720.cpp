@@ -17,10 +17,10 @@ namespace {
 // Struct_140ceb720_a0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ceb720_a0 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];  // +18
-    unsigned char unk30[0x18];  // +30
-    unsigned char unk48[0x8];  // +48
-    signed char unk50;  // 50
+    unsigned char pendingRegisters[0x18];  // +18  src: GUESS (medium)
+    unsigned char pendingUnregisters[0x18];  // +30  src: GUESS (medium)
+    unsigned char lock[0x8];  // +48  src: GUESS (medium)
+    signed char isNotifying;  // 50  src: GUESS (medium)
 };
 }
 
@@ -79,11 +79,11 @@ __forceinline unsigned IndexOf(Arr* a /* src: GUESS (high) */, void** pv /* src:
 
 extern "C" void sub_140ceb720(char* self /* src: GUESS (high) */, Opaque_140ceb720_ev* ev /* src: GUESS (medium) */) {
     Arr* sinks = (Arr*)self;  // src: GUESS (high)
-    Arr* adds = (Arr*)&((Struct_140ceb720_a0*)self)->unk18[0];  // src: GUESS (high)
-    Arr* rems = (Arr*)&((Struct_140ceb720_a0*)self)->unk30[0];  // src: GUESS (high)
-    AutoLock lock((char*)&((Struct_140ceb720_a0*)self)->unk48[0]);  // src: GUESS (high)
-    char wasNotifying = ((Struct_140ceb720_a0*)self)->unk50;  // src: GUESS (high)
-    ((Struct_140ceb720_a0*)self)->unk50 = 1;
+    Arr* adds = (Arr*)&((Struct_140ceb720_a0*)self)->pendingRegisters[0];  // src: GUESS (high)
+    Arr* rems = (Arr*)&((Struct_140ceb720_a0*)self)->pendingUnregisters[0];  // src: GUESS (high)
+    AutoLock lock((char*)&((Struct_140ceb720_a0*)self)->lock[0]);  // src: GUESS (high)
+    char wasNotifying = ((Struct_140ceb720_a0*)self)->isNotifying;  // src: GUESS (high)
+    ((Struct_140ceb720_a0*)self)->isNotifying = 1;
     // Flush pending adds only in the outermost call.
     if (!wasNotifying && adds->size) {
         void** p = adds->data;  // src: GUESS (medium)
@@ -108,7 +108,7 @@ extern "C" void sub_140ceb720(char* self /* src: GUESS (high) */, Opaque_140ceb7
             } while (e != p);
         }
     }
-    ((Struct_140ceb720_a0*)self)->unk50 = wasNotifying;
+    ((Struct_140ceb720_a0*)self)->isNotifying = wasNotifying;
     // Flush pending removes only in the outermost call.
     if (!wasNotifying && rems->size) {
         void** p = rems->data;  // src: GUESS (medium)

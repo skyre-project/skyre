@@ -12,7 +12,7 @@ namespace {
 // Struct_1415f1cd0_content_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f1cd0_content_2 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f1cd0_content_2) == 0x38, "Struct_1415f1cd0_content_2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 struct Struct_1415f1cd0_content {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f1cd0_content) == 0x38, "Struct_1415f1cd0_content layout");
 }
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_1415f1cd0_content) == 0x38, "Struct_1415f1cd0_conten
 namespace {
 // Struct_1415f1cd0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f1cd0_vec {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long first;                    // 00  src: GUESS (medium)
+    long long last;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f1cd0_vec) == 0x18, "Struct_1415f1cd0_vec layout");
 }
@@ -50,17 +50,17 @@ extern "C" void sub_1415f1cd0(UI_Button3* self, Struct_1415f1cd0_content_2* cont
         self->image3 = content;
         if (content != 0) {
             Struct_1415f1cd0_vec* vec = (Struct_1415f1cd0_vec*)&self->childrenBegin;  // src: GUESS (medium) children vector {first, last, end}
-            content->unk30 = self;
-            long long* last = (long long*)vec->unk08;  // src: GUESS (high) vector end-of-used pointer
-            long long* first = (long long*)vec->unk00;  // src: GUESS (high) vector begin pointer
+            content->parent = self;
+            long long* last = (long long*)vec->last;  // src: GUESS (high) vector end-of-used pointer
+            long long* first = (long long*)vec->first;  // src: GUESS (high) vector begin pointer
             UI_image* local = (UI_image*)content;  // src: GUESS (low) spill of content for by-reference insert
-            if ((long long*)vec->unk10 != last) {
+            if ((long long*)vec->capacityEnd != last) {
                 if (first == last) {
                     *last = (long long)content;
-                    vec->unk08 = vec->unk08 + 8;
+                    vec->last = vec->last + 8;
                 } else {
                     *last = last[-1];
-                    vec->unk08 = vec->unk08 + 8;
+                    vec->last = vec->last + 8;
                     unsigned long long size = (long long)last - 8 - (long long)first;  // src: GUESS (medium) bytes to shift
                     crt_memmove((char*)last - size, first, size);
                     *first = (long long)content;

@@ -6,7 +6,7 @@ namespace {
 // Struct_1413f90a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f90a0_p {
     unsigned char _pad_0[0xED0];
-    unsigned char unkED0[0x5A8];        // ED0  src: SHAPE (embedded object: address only)
+    unsigned char mediaInfo[0x5A8];        // ED0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk1478;                  // 1478
     long long unk1480;                  // 1480
     long long unk1488;                  // 1488
@@ -23,8 +23,8 @@ extern "C" void bnet_Mods_MediaInfo_ctor(void*);  // 14134ddb0
 extern "C" long long sub_1413f90a0(long long a1, Struct_1413f90a0_p* p) {
     memset(p, 0, 0x2B40);
     bnet_Mods_CollectionInfo_ctor(p);
-    memset(&p->unkED0, 0, 0x5A8);
-    bnet_Mods_MediaInfo_ctor(&p->unkED0);
+    memset(&p->mediaInfo, 0, 0x5A8);
+    bnet_Mods_MediaInfo_ctor(&p->mediaInfo);
     p->unk1478 = 0;
     p->unk1480 = 0;
     p->unk1488 = 0;

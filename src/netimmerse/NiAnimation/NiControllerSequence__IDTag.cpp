@@ -34,11 +34,11 @@ typedef char* (*cleanup_fn)(char**);
 namespace {
 // Struct_140f5b430_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5b430_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* avObjectName;                        // 00  src: GUESS (low) (field of NiControllerSequence__IDTag)
+    void* propertyType;                        // 08  src: GUESS (low) (field of NiControllerSequence__IDTag)
+    void* ctlrType;                        // 10  src: GUESS (low) (field of NiControllerSequence__IDTag)
+    void* ctlrID;                        // 18  src: GUESS (low) (field of NiControllerSequence__IDTag)
+    void* interpolatorID;                        // 20  src: GUESS (low) (field of NiControllerSequence__IDTag)
 };
 static_assert(sizeof(Struct_140f5b430_self) == 0x28, "Struct_140f5b430_self layout");
 }
@@ -157,17 +157,17 @@ char** NiControllerSequence__IDTag::IDTag() {
     Struct_140f5b430_self* self /* src: GUESS (medium) */ = (Struct_140f5b430_self*)this;
     try {
         // Null the five string slots before the base init and the assignments below.
-        self->unk00 = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
+        self->avObjectName = 0;
+        self->propertyType = 0;
+        self->ctlrType = 0;
+        self->ctlrID = 0;
+        self->interpolatorID = 0;
         NiControllerSequence_IDTag_ClearValues(self);
         BSFixedString_assign_b11e0(self, g_EmptyFS);
-        BSFixedString_assign_b11e0(&self->unk08, g_EmptyFS);
-        BSFixedString_assign_b11e0(&self->unk10, g_EmptyFS);
-        BSFixedString_assign_b11e0(&self->unk18, g_EmptyFS);
-        return (char**)BSFixedString_assign_b11e0(&self->unk20, g_EmptyFS);
+        BSFixedString_assign_b11e0(&self->propertyType, g_EmptyFS);
+        BSFixedString_assign_b11e0(&self->ctlrType, g_EmptyFS);
+        BSFixedString_assign_b11e0(&self->ctlrID, g_EmptyFS);
+        return (char**)BSFixedString_assign_b11e0(&self->interpolatorID, g_EmptyFS);
     } catch (...) {
         throw;
     }

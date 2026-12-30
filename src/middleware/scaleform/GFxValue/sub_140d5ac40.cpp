@@ -19,7 +19,7 @@ namespace {
 // Struct_140d5ac40_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5ac40_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5ac40_unk00) == 0x10, "Struct_140d5ac40_unk00 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d5ac40_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5ac40_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5ac40_v9) == 0x14, "Struct_140d5ac40_v9 layout");
 }
@@ -82,7 +82,7 @@ LABEL_9: {
         --rootNode->SpriteRefCount;
         Struct_140d5a340* reloadedRootNode = (Struct_140d5a340*)self->pRootNode;
         if (!reloadedRootNode->unk10) {
-            ((Struct_140d5ac40_unk00*)reloadedRootNode->unk00)->unk08 = reloadedRootNode->unk08;
+            ((Struct_140d5ac40_unk00*)reloadedRootNode->unk00)->prev = reloadedRootNode->unk08;
             *(void**)reloadedRootNode->unk08 = reloadedRootNode->unk00;
             GFxMovieDefRootNode* nodeToFree = self->pRootNode;
             if (nodeToFree) {
@@ -101,7 +101,7 @@ LABEL_9: {
         Struct_140d66970* userData = (Struct_140d66970*)self->pUserData;
         if (userData) {
             Struct_140d5ac40_v9* unk00 = (Struct_140d5ac40_v9*)userData->unk00;
-            if ((unk00->unk10)-- == 1)
+            if ((unk00->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)unk00);
             MMFree(userData);
         }

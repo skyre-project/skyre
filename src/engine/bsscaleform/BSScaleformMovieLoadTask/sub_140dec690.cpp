@@ -15,7 +15,7 @@ namespace {
 // Struct_140dec690_e_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dec690_e_2 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long name;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dec690_e_2) == 0x30, "Struct_140dec690_e_2 layout");
 }
@@ -26,7 +26,7 @@ struct Struct_140dec690_e {
     unsigned char _pad_0[0x10];
     unsigned long long eMPTY;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long key;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dec690_e) == 0x28, "Struct_140dec690_e layout");
 }
@@ -47,7 +47,7 @@ typedef void (*FreeFn)(Alloc*, void*);
 static const unsigned long long EMPTY = 0xFFFFFFFFFFFFFFFEULL;
 
 static __forceinline void releaseValue(unsigned char* e) {
-    void* obj = (void*)(((Struct_140dec690_e_2*)e)->unk28 & 0xFFFFFFFFFFFFFFFCULL);
+    void* obj = (void*)(((Struct_140dec690_e_2*)e)->name & 0xFFFFFFFFFFFFFFFCULL);
     if (_InterlockedExchangeAdd((volatile long*)((char*)obj + 8), -1) == 1)
         ((FreeFn)GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, obj);
 }
@@ -97,7 +97,7 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
             Struct_140dec690_e* e = (Struct_140dec690_e*)((unsigned char*)table->unk00 + off);
             if (e->eMPTY != EMPTY) {
                 unsigned long long h =
-                    (unsigned long long)*(unsigned char*)&e->unk20 + 0xFC5D1543EC5F01ULL * ((unsigned char*)e)[0x24] + 0x5D02F409D62AEE81ULL * ((unsigned char*)e)[0x26] + 0xD7C3E496A311B1BFULL * ((unsigned char*)e)[0x27] + 0x1003FULL * ((unsigned long long)((unsigned char*)e)[0x21] + 0x1003FULL * ((unsigned long long)((unsigned char*)e)[0x22] + 0x1003FULL * ((unsigned char*)e)[0x23])) - 0x64CFD3D7E9D39EC1ULL * ((unsigned char*)e)[0x25] - 0x514D9AFBC3E934FBULL;
+                    (unsigned long long)*(unsigned char*)&e->key + 0xFC5D1543EC5F01ULL * ((unsigned char*)e)[0x24] + 0x5D02F409D62AEE81ULL * ((unsigned char*)e)[0x26] + 0xD7C3E496A311B1BFULL * ((unsigned char*)e)[0x27] + 0x1003FULL * ((unsigned long long)((unsigned char*)e)[0x21] + 0x1003FULL * ((unsigned long long)((unsigned char*)e)[0x22] + 0x1003FULL * ((unsigned char*)e)[0x23])) - 0x64CFD3D7E9D39EC1ULL * ((unsigned char*)e)[0x25] - 0x514D9AFBC3E934FBULL;
                 BSScatterTable_CheckGrow(&tmp, heap);
                 s64 mask = tmp[1];
                 ++tmp[0];
@@ -107,8 +107,8 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
                 u64 cur = T[hi + 2];
                 if (cur == EMPTY) {
                     T[hi + 2] = -1;
-                    T[hi + 4] = e->unk20;
-                    GString_ctor_fc640((GString*)((char*)T + hi * 8 + 0x28), &((Struct_140dec690_e_2*)e)->unk28);
+                    T[hi + 4] = e->key;
+                    GString_ctor_fc640((GString*)((char*)T + hi * 8 + 0x28), &((Struct_140dec690_e_2*)e)->name);
                 } else {
                     unsigned long long free_ = home;
                     do
@@ -121,8 +121,8 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
                         T[fi + 3] = T[hi + 3];
                         T[fi + 4] = T[hi + 4];
                         GString_ctor_fc640((GString*)((char*)T + fi * 8 + 0x28), (char*)T + hi * 8 + 0x28);
-                        T[hi + 4] = e->unk20;
-                        GString_assign_fd1f0((char*)T + hi * 8 + 0x28, &((Struct_140dec690_e_2*)e)->unk28);
+                        T[hi + 4] = e->key;
+                        GString_assign_fd1f0((char*)T + hi * 8 + 0x28, &((Struct_140dec690_e_2*)e)->name);
                         T[hi + 2] = free_;
                     } else {
                         s64* prev = &tmp[4 * natural + 2];
@@ -136,8 +136,8 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
                         T[fi + 4] = T[hi + 4];
                         GString_ctor_fc640((GString*)((char*)T + fi * 8 + 0x28), (char*)T + hi * 8 + 0x28);
                         *prev = free_;
-                        T[hi + 4] = e->unk20;
-                        GString_assign_fd1f0((char*)T + hi * 8 + 0x28, &((Struct_140dec690_e_2*)e)->unk28);
+                        T[hi + 4] = e->key;
+                        GString_assign_fd1f0((char*)T + hi * 8 + 0x28, &((Struct_140dec690_e_2*)e)->name);
                         T[hi + 2] = -1;
                     }
                 }

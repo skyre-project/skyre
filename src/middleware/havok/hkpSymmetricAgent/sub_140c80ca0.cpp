@@ -14,7 +14,7 @@ struct Struct_140c80ca0_s {
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char castPath[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c80ca0_s) == 0x78, "Struct_140c80ca0_s layout");
@@ -41,13 +41,13 @@ extern "C" void* sub_140c80ca0(long long agent /* src: GUESS (medium) */, long l
     swappedInput[3] = *(__m128*)s->unk30;
     swappedInput[4] = *(__m128*)s->unk40;
     swappedInput[5] = *(__m128*)s->unk50;
-    swappedInput[6] = _mm_xor_ps(*(__m128*)s->unk60, *(__m128*)kMask_AllS);
+    swappedInput[6] = _mm_xor_ps(*(__m128*)s->castPath, *(__m128*)kMask_AllS);
     swappedInput[7] = *(__m128*)s->unk70;
 
     Blk a;
     a.vt = (void**)hkpSymmetricAgentFlipCastCollector_vftable;
     a.f = 0x7F7FFFEE;
-    a.x = *(__m128*)s->unk60;
+    a.x = *(__m128*)s->castPath;
     a.y = collector;
 
     if (!startCollector) {

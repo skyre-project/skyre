@@ -15,7 +15,7 @@ namespace {
 // Struct_1401998c0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401998c0_unk08 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int priorityKey;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401998c0_unk08) == 0x14, "Struct_1401998c0_unk08 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1401998c0_probe: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401998c0_probe {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401998c0_probe) == 0x18, "Struct_1401998c0_probe layout");
 }
@@ -42,8 +42,8 @@ namespace {
 // Struct_1401998c0_ref: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectREFR, field names from there)
 struct Struct_1401998c0_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* parentCell;                        // 60
 };
 static_assert(sizeof(Struct_1401998c0_ref) == 0x68, "Struct_1401998c0_ref layout");
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_1401998c0_ref) == 0x68, "Struct_1401998c0_ref layout
 namespace {
 // Struct_1401998c0_activeWorldCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401998c0_activeWorldCell {
-    void* unk00;  // 00
+    void* activeCell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401998c0_activeWorldCell) == 0x8, "Struct_1401998c0_activeWorldCell layout");
 }
@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_1401998c0(clib::BSTScatterTableBody* queue /* 
             scanPos = probe;
             if (entryEnd <= probe) break;
             scanPos = probe + 6;
-            if (((Struct_1401998c0_probe*)probe)->unk10 != 0) {
+            if (((Struct_1401998c0_probe*)probe)->next != 0) {
                 found = true;
                 scanPos = probe;
             }
@@ -99,9 +99,9 @@ extern "C" unsigned long long sub_1401998c0(clib::BSTScatterTableBody* queue /* 
         if (ref != 0)
             owner = (unsigned int*)ref->parentCell;
         if (owner != 0) {
-            unsigned curLod = ((Struct_1401998c0_unk08*)entry->queued)->unk10;  // src: GUESS (medium)
+            unsigned curLod = ((Struct_1401998c0_unk08*)entry->queued)->priorityKey;  // src: GUESS (medium)
             unsigned wantedLod;  // src: GUESS (medium)
-            if (owner == (unsigned*)activeWorldCell->unk00 && TESObjectREFR_Is3DCritical((TESObjectREFR*)ref) != 0)
+            if (owner == (unsigned*)activeWorldCell->activeCell && TESObjectREFR_Is3DCritical((TESObjectREFR*)ref) != 0)
                 wantedLod = 0;
             else
                 wantedLod = g_tes->GetCellPriority((TESObjectCELL*)owner, 0);
@@ -113,9 +113,9 @@ extern "C" unsigned long long sub_1401998c0(clib::BSTScatterTableBody* queue /* 
 
         if (ref != 0) {
             // drop the reference taken by GetSmartPointer
-            long prevRefCount = _InterlockedExchangeAdd((long*)&ref->unk28, -1);  // src: GUESS (medium)
+            long prevRefCount = _InterlockedExchangeAdd((long*)&ref->refCount, -1);  // src: GUESS (medium)
             if (((prevRefCount - 1) & 0x3ff) == 0) {
-                long long refHandle = (long long)&ref->unk20;  // src: GUESS (low)
+                long long refHandle = (long long)&ref->handleRefObject;  // src: GUESS (low)
                 ((NiRefObject*)refHandle)->DeleteThis();
             }
         }

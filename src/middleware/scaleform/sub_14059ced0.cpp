@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14059ced0_a2) == 0x20, "Struct_14059ced0_a2 layout")
 namespace {
 // Struct_14059ced0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059ced0_v12 {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10;  // 10
     unsigned char _pad_11[0x3];
@@ -68,8 +68,8 @@ extern "C" char sub_14059ced0(char* String2, Struct_14059ced0_a2* out /* src: GU
 found: {
     long long foundOffset = 0x20LL * index;
     Struct_14059ced0_v12* foundEntry = (Struct_14059ced0_v12*)((char*)g_pSourceEntry + foundOffset);
-    if (foundEntry->unk00)
-        unk00 = (const char*)foundEntry->unk00;
+    if (foundEntry->name)
+        unk00 = (const char*)foundEntry->name;
     BSString_Set_0d710((BSStr*)out, unk00, 0);
     out->unk10 = foundEntry->unk10;
     out->unk14 = foundEntry->unk14;

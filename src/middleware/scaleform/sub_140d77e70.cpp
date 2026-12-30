@@ -9,15 +9,15 @@ namespace {
 // Struct_140d77e70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d77e70_p {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int parseFlags;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
     unsigned short unk28;  // 28
     unsigned char _pad_2A[0x16];
     int unk40;                          // 40
     unsigned char unk44[0x8];           // 44  src: SHAPE (embedded object: address only)
-    int unk4C;                          // 4C
-    int unk50;                          // 50
-    int unk54;                          // 54
+    int position;                          // 4C  src: GUESS (medium)
+    int dataSize;                          // 50  src: GUESS (medium)
+    int endOffset;                          // 54  src: GUESS (low)
     unsigned char unk58;                // 58
     unsigned char _pad_59[0x3];
 };

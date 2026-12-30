@@ -111,7 +111,7 @@ namespace {
 // Struct_140185ce0_dstScan: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140185ce0_dstScan {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char rank;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140185ce0_dstScan) == 0x9, "Struct_140185ce0_dstScan layout");
 }
@@ -119,17 +119,17 @@ namespace {
 // Struct_140185ce0_dstIt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140185ce0_dstIt {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char rank;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140185ce0_dstIt) == 0x18, "Struct_140185ce0_dstIt layout");
 }
 namespace {
 // Struct_140185ce0_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140185ce0_newEntry {
-    long long unk00;                    // 00
-    unsigned char unk08;                // 08
+    long long faction;                    // 00  src: GUESS (medium)
+    unsigned char rank;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140185ce0_newEntry) == 0x10, "Struct_140185ce0_newEntry layout");
@@ -325,8 +325,8 @@ void ExtraFactionChanges::ExpelFromAllFactions(TESNPC* src /* src: GUESS (medium
                     long long dstEnd = (this->factionChanges.size == 0) ? 0  // src: GUESS (medium)
                                                                         : (long long)((unsigned long long)this->factionChanges.size * 0x10 + (long long)this->factionChanges.data);
                     if (dstEnd == (long long)dstIt) break;
-                    dstIt->unk08 = 0xff;
-                    dstIt = (Struct_140185ce0_dstIt*)(&dstIt->unk10);
+                    dstIt->rank = 0xff;
+                    dstIt = (Struct_140185ce0_dstIt*)(&dstIt->nextEntry);
                 }
                 *tagSlot = savedTag;
                 return;
@@ -354,7 +354,7 @@ void ExtraFactionChanges::ExpelFromAllFactions(TESNPC* src /* src: GUESS (medium
                         break;
                     }
                     foundKey = (*dstScan == key);
-                    if (foundKey) ((Struct_140185ce0_dstScan*)dstScan)->unk08 = 0xff;
+                    if (foundKey) ((Struct_140185ce0_dstScan*)dstScan)->rank = 0xff;
                     dstScan = dstScan + 2;
                 } while (true);
 
@@ -365,8 +365,8 @@ void ExtraFactionChanges::ExpelFromAllFactions(TESNPC* src /* src: GUESS (medium
                     unsigned newIndex = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&this->factionChanges.size, &allocFn, this->factionChanges.capacity, 0x10);  // src: GUESS (medium)
                     if (newIndex != 0xffffffff) {
                         Struct_140185ce0_newEntry* newEntry = (Struct_140185ce0_newEntry*)((unsigned long long)newIndex * 0x10 + *dstBase);  // src: GUESS (medium)
-                        newEntry->unk00 = key;
-                        newEntry->unk08 = 0xff;
+                        newEntry->faction = key;
+                        newEntry->rank = 0xff;
                     }
                 }
             }

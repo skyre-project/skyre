@@ -10,8 +10,8 @@ struct Struct_1409929e0_listHead;
 namespace {
 // Struct_1409929e0_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409929e0_guard {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409929e0_guard) == 0x8, "Struct_1409929e0_guard layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1409929e0_guard) == 0x8, "Struct_1409929e0_guard lay
 namespace {
 // Struct_1409929e0_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409929e0_listHead {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409929e0_listHead) == 0x8, "Struct_1409929e0_listHead layout");
 }
@@ -39,19 +39,19 @@ extern "C" bool sub_1409929e0(Struct_1409929e0_self* self /* src: GUESS (medium)
     Struct_1409929e0_guard* guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard, self);
     Struct_1409929e0_listHead* listHead = self->listHead;  // src: GUESS (medium)
-    bool isEmpty = !listHead || listHead->unk00 == (void*)listHead;  // src: GUESS (medium)
+    bool isEmpty = !listHead || listHead->next == (void*)listHead;  // src: GUESS (medium)
     Struct_1409929e0_guard* lockState = guard;  // src: GUESS (medium)
     if (lockState) {
         _mm_lfence();
         // Owner thread id at +0, recursion count at +4.
-        if (lockState->unk00 == GetCurrentThreadId()) {
-            if ((long)lockState->unk04 == 1) {
-                lockState->unk00 = 0;
+        if (lockState->ownerThread == GetCurrentThreadId()) {
+            if ((long)lockState->lockCount == 1) {
+                lockState->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockState->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
                 return isEmpty;  // src: GUESS (low)
             }
-            _InterlockedDecrement((volatile long*)&lockState->unk04);
+            _InterlockedDecrement((volatile long*)&lockState->lockCount);
         }
     }
     return isEmpty;  // src: GUESS (low)

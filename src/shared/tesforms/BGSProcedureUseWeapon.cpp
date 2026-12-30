@@ -22,7 +22,7 @@ namespace {
 // Struct_140491770_actionData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140491770_actionData {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long execState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_1404916f0_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404916f0_link {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* location;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404916f0_link) == 0x10, "Struct_1404916f0_link layout");
 }
@@ -135,10 +135,10 @@ __forceinline bool TargetReady_1404916f0(void* target) {
 void BGSProcedureUseWeapon::InitActorLocation(Struct_1404916f0* target /* src: GUESS (low) */, void* dest /* src: GUESS (low) */) {
     SKD_FN(1404916f0);
     Struct_1404916f0_link* link = (Struct_1404916f0_link*)target->unk08;  // src: GUESS (low)
-    if (!link->unk08 || !TargetReady_1404916f0(link->unk08))
+    if (!link->location || !TargetReady_1404916f0(link->location))
         ((void (*)(void*, void*))(*(const BGSProcedureUseWeapon_vtbl**)this)->InitExecState)(this, target);
-    if (link->unk08 && TargetReady_1404916f0(link->unk08))
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(dest, link->unk08);
+    if (link->location && TargetReady_1404916f0(link->location))
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(dest, link->location);
 }
 
 // sub_140491770  name: BGSProcedureUseWeapon::Process  // src: LE_MAP (?Process@BGSProcedureUseWeapon@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureUseWeapon)
@@ -164,7 +164,7 @@ void BGSProcedureUseWeapon::Process(long long* actionData /* src: GUESS (low) */
     if (actorRef->currentProcess == nullptr)
         return;
 
-    Struct_140491990* slot = (Struct_140491990*)((Struct_140491770_actionData*)actionData)->unk08;  // src: GUESS (low) (queue slot holding object at +0x08)
+    Struct_140491990* slot = (Struct_140491990*)((Struct_140491770_actionData*)actionData)->execState;  // src: GUESS (low) (queue slot holding object at +0x08)
     IAIWorldLocation* obj = (IAIWorldLocation*)slot->unk08;  // src: GUESS (medium) (object stored in queue slot)
     if (!obj || !((bool (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->IsValid)(obj)) {
         ((void (*)(void*, long long*))(*(const BGSProcedureUseWeapon_vtbl**)this)->InitExecState)(this, actionData);

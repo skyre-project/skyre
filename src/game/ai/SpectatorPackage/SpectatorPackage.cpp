@@ -57,16 +57,16 @@ static_assert(sizeof(Struct_1407c1890_unk20) == 0x10, "Struct_1407c1890_unk20 la
 namespace {
 // Struct_1407c1f40_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c1f40_e {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned int targetHandle;                 // 00  src: GUESS (low)
+    unsigned int spectatorHandle;                 // 04  src: GUESS (low)
+    unsigned char threatLevel[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int startTick;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x4];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0xC];           // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0xC];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0x1];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk35[0x3];           // 35  src: SHAPE (embedded object: address only)
+    unsigned char radius[0x4];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char targetPosition[0xC];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char spectatorPosition[0xC];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasTarget[0x1];           // 34  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasSpectator[0x3];           // 35  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407c1f40_e) == 0x38, "Struct_1407c1f40_e layout");
 }
@@ -75,14 +75,14 @@ namespace {
 // Struct_1407c2210_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c2210_entry {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unk10;           // 10
-    unsigned char unk18[0x4];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0xC];           // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0xC];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0x1];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk35[0x3];           // 35  src: SHAPE (embedded object: address only)
+    unsigned char spectatorHandle[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char threatLevel[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long startTick;           // 10  src: GUESS (medium)
+    unsigned char radius[0x4];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char targetPosition[0xC];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char spectatorPosition[0xC];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasTarget[0x1];           // 34  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasSpectator[0x3];           // 35  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407c2210_entry) == 0x38, "Struct_1407c2210_entry layout");
 }
@@ -331,22 +331,22 @@ void SpectatorPackage::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) sa
     u64 left = count;  // src: GUESS (medium) entries remaining
     do {
         Struct_1407c1f40_e* e = (Struct_1407c1f40_e*)(*arr + off);  // src: GUESS (medium) current 0x40-byte entry
-        BGSSaveGameBuffer_SaveDataEndian(buf, &e->unk08, 4, 4, 0);
-        unsigned tick = GetTickCount() - e->unk10;  // src: GUESS (medium) entry age in ticks
+        BGSSaveGameBuffer_SaveDataEndian(buf, &e->threatLevel, 4, 4, 0);
+        unsigned tick = GetTickCount() - e->startTick;  // src: GUESS (medium) entry age in ticks
         BGSSaveGameBuffer_SaveDataEndian(buf, &tick, 4, 4, 0);
-        BGSSaveGameBuffer_SaveDataEndian(buf, &e->unk18, 4, 4, 0);
-        BGSSaveGameBuffer_SaveDataEndian(buf, &e->unk1C, 0xc, 4, 0);
-        BGSSaveGameBuffer_SaveDataEndian(buf, &e->unk28, 0xc, 4, 0);
-        BGSSaveGameBuffer_SaveDataEndian(buf, &e->unk34, 1, 1, 0);
-        BGSSaveGameBuffer_SaveDataEndian(buf, &e->unk35, 1, 1, 0);
+        BGSSaveGameBuffer_SaveDataEndian(buf, &e->radius, 4, 4, 0);
+        BGSSaveGameBuffer_SaveDataEndian(buf, &e->targetPosition, 0xc, 4, 0);
+        BGSSaveGameBuffer_SaveDataEndian(buf, &e->spectatorPosition, 0xc, 4, 0);
+        BGSSaveGameBuffer_SaveDataEndian(buf, &e->hasTarget, 1, 1, 0);
+        BGSSaveGameBuffer_SaveDataEndian(buf, &e->hasSpectator, 1, 1, 0);
         {
-            unsigned handle = e->unk00;  // src: GUESS (medium) first reference handle
+            unsigned handle = e->targetHandle;  // src: GUESS (medium) first reference handle
             RefPtr ref;  // src: GUESS (medium) resolved first reference
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ref.p);
             BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)ref.p, 0);
         }
         {
-            unsigned handle = e->unk04;  // src: GUESS (medium) second reference handle
+            unsigned handle = e->spectatorHandle;  // src: GUESS (medium) second reference handle
             RefPtr ref;  // src: GUESS (medium) resolved second reference
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ref.p);
             BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)ref.p, 0);
@@ -376,17 +376,17 @@ long long SpectatorPackage::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
         unsigned long long offset = 0;  // src: GUESS (medium) (byte offset of current entry)
         do {
             Struct_1407c2210_entry* entry = (Struct_1407c2210_entry*)(*arrayPtrSlot + offset);  // src: GUESS (medium) (current 0x40-byte entry)
-            stream->LoadDataEndian(&entry->unk08, 4);
+            stream->LoadDataEndian(&entry->threatLevel, 4);
             int32_t startTick = 0;  // src: GUESS (low) (tick value subtracted from GetTickCount)
             stream->LoadDataEndian(&startTick, 4);
-            entry->unk10 = (unsigned long)(GetTickCount() - startTick);
-            stream->LoadDataEndian(&entry->unk18, 4);
-            stream->LoadDataEndian(&entry->unk1C, 0xC);
-            stream->LoadDataEndian(&entry->unk28, 0xC);
-            stream->LoadDataEndian(&entry->unk34, 1);
-            stream->LoadDataEndian(&entry->unk35, 1);
+            entry->startTick = (unsigned long)(GetTickCount() - startTick);
+            stream->LoadDataEndian(&entry->radius, 4);
+            stream->LoadDataEndian(&entry->targetPosition, 0xC);
+            stream->LoadDataEndian(&entry->spectatorPosition, 0xC);
+            stream->LoadDataEndian(&entry->hasTarget, 1);
+            stream->LoadDataEndian(&entry->hasSpectator, 1);
             stream->LoadFormID_140442b40((unsigned int*)entry);
-            result = BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &entry->unk04);
+            result = BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &entry->spectatorHandle);
             offset += 0x40;
             --entryCount;
         } while (entryCount);

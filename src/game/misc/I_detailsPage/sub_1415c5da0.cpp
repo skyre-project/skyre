@@ -16,7 +16,7 @@ namespace {
 struct Struct_1415c5da0_creationName {
     Struct_1415c5da0_creationName* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c5da0_creationName) == 0x20, "Struct_1415c5da0_creationName layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_1415c5da0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c5da0_vec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c5da0_vec) == 0x18, "Struct_1415c5da0_vec layout");
 }
@@ -155,7 +155,7 @@ extern "C" void sub_1415c5da0(Struct_1415c5da0_page* page /* src: GUESS (low) ow
     std_string_append_14530((u64*)&str, str_Space_4, 1);
 
     const Struct_1415c5da0_creationName* creationName = (Struct_1415c5da0_creationName*)page->creationName;  // src: GUESS (low) name of the creation being deleted
-    if ((u64)creationName->unk18 >= 0x10)
+    if ((u64)creationName->capacity >= 0x10)
         creationName = creationName->next;
     u64 nameLen = -1;  // src: GUESS (medium) length of the creation name
     do {
@@ -196,11 +196,11 @@ extern "C" void sub_1415c5da0(Struct_1415c5da0_page* page /* src: GUESS (low) ow
 
     UI_DialogYesNo* val = (UI_DialogYesNo*)page->dlg;  // src: GUESS (medium) dialog to enqueue
     Struct_1415c5da0_vec* vec = (Struct_1415c5da0_vec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (low) dialog queue vector
-    char* end = (char*)vec->unk08;  // src: GUESS (medium) queue end pointer
-    if ((char*)vec->unk10 == end) {
+    char* end = (char*)vec->end;  // src: GUESS (medium) queue end pointer
+    if ((char*)vec->capacityEnd == end) {
         std_vector_EmplaceReallocate_2f9c0((Vec3*)vec, end, (void**)&val);
     } else {
         *(void**)end = val;
-        *(u64*)&vec->unk08 += 8;
+        *(u64*)&vec->end += 8;
     }
 }

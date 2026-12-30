@@ -33,7 +33,7 @@ namespace {
 // Struct_140864840_resArr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140864840_resArr {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float damage;  // 34  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1420b9de0[];
@@ -224,7 +224,7 @@ namespace {
 // Struct_140864840_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140864840_elem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of CombatThreat)
 };
 static_assert(sizeof(Struct_140864840_elem) == 0xC, "Struct_140864840_elem layout");
 }
@@ -232,7 +232,7 @@ namespace {
 // Struct_140864840_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140864840_target {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864840_target) == 0xC0, "Struct_140864840_target layout");
 }
@@ -242,7 +242,7 @@ struct Struct_140864840_results {
     unsigned char _pad_0[0x8];
     void* resArr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140864840_results) == 0x20, "Struct_140864840_results layout");
@@ -283,13 +283,13 @@ struct FilterContext {
 namespace {
 // Struct_140864a40_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140864a40_params {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    unsigned int shapeType;                 // 00  src: GUESS (low)
+    float startX;                        // 04  src: GUESS (low)
+    float startY;                        // 08  src: GUESS (low)
+    float startZ;                        // 0C  src: GUESS (low)
+    float endX;                        // 10  src: GUESS (low)
+    float endY;                        // 14  src: GUESS (low)
+    float endZ;                        // 18  src: GUESS (low)
     unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140864a40_params) == 0x20, "Struct_140864a40_params layout");
@@ -584,16 +584,16 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
     CombatThreatMap* const threatData = threat;  // src: GUESS (medium)
     char** arr = (char**)results->resArr;  // src: GUESS (medium)
     if (arr) {
-        unsigned count = results->unk18;  // src: GUESS (medium)
+        unsigned count = results->count;  // src: GUESS (medium)
         if (count) {
             for (uintptr_t i = count; i != 0; --i, ++arr) {  // src: GUESS (low)
                 Struct_140864840_elem* elem = (Struct_140864840_elem*)*arr;  // src: GUESS (medium)
-                if (elem && _InterlockedExchangeAdd((volatile long*)&elem->unk08, -1) == 1) {
+                if (elem && _InterlockedExchangeAdd((volatile long*)&elem->_refCount, -1) == 1) {
                     ((NiRefObject*)elem)->DeleteThis();
                 }
             }
         }
-        results->unk18 = 0;
+        results->count = 0;
     }
 
     float sum = 0.0f;  // src: GUESS (medium)
@@ -637,15 +637,15 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
 
     sub_1408655b0(&threat->threatMap.pad08, &ctx);
 
-    unsigned resCount = results->unk18;  // src: GUESS (medium)
+    unsigned resCount = results->count;  // src: GUESS (medium)
     if (resCount) {
         char** resArr = (char**)results->resArr;  // src: GUESS (medium)
         for (uintptr_t i = resCount; i != 0; --i, ++resArr) {  // src: GUESS (low)
-            sum += ((Struct_140864840_resArr*)(*resArr))->unk34;
+            sum += ((Struct_140864840_resArr*)(*resArr))->damage;
         }
     }
 
-    ActorValueOwner* avOwner = (ActorValueOwner*)((Struct_140864840_target*)target)->unkB8;  // src: GUESS (medium)
+    ActorValueOwner* avOwner = (ActorValueOwner*)((Struct_140864840_target*)target)->actorValueOwner;  // src: GUESS (medium)
     float div = avOwner->GetActorValue(0x18);  // src: GUESS (low)
     return sum / div;
 }
@@ -675,13 +675,13 @@ double CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed 
     if (self->threatMap.capacity == self->threatMap.free)
         return 0.0;
     char params[0x24];  // src: GUESS (medium) parameter block passed to both callees
-    ((Struct_140864a40_params*)params)->unk00 = (*(unsigned int*)&g_InitCollisionPairDispatchTable_index_2);
-    ((Struct_140864a40_params*)params)->unk04 = NiPoint3_ZERO;
-    ((Struct_140864a40_params*)params)->unk08 = g_HighProcessData_ctor_float;
-    ((Struct_140864a40_params*)params)->unk0C = g_HighProcessData_ctor_float_2;
-    ((Struct_140864a40_params*)params)->unk10 = NiPoint3_ZERO;
-    ((Struct_140864a40_params*)params)->unk14 = g_HighProcessData_ctor_float;
-    ((Struct_140864a40_params*)params)->unk18 = g_HighProcessData_ctor_float_2;
+    ((Struct_140864a40_params*)params)->shapeType = (*(unsigned int*)&g_InitCollisionPairDispatchTable_index_2);
+    ((Struct_140864a40_params*)params)->startX = NiPoint3_ZERO;
+    ((Struct_140864a40_params*)params)->startY = g_HighProcessData_ctor_float;
+    ((Struct_140864a40_params*)params)->startZ = g_HighProcessData_ctor_float_2;
+    ((Struct_140864a40_params*)params)->endX = NiPoint3_ZERO;
+    ((Struct_140864a40_params*)params)->endY = g_HighProcessData_ctor_float;
+    ((Struct_140864a40_params*)params)->endZ = g_HighProcessData_ctor_float_2;
     *(unsigned long long*)((Struct_140864a40_params*)params)->unk1C = 0;
     CombatMathUtilities_CreateCapsule(targetCtx, outVec, params);
     return CombatThreatMap_CheckLocationForThreats(self, targetCtx, params, range, refHolder);

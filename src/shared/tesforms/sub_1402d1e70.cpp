@@ -20,9 +20,9 @@ namespace {
 // Struct_1402d1e70_listData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d1e70_listData {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d1e70_listData) == 0x18, "Struct_1402d1e70_listData layout");
 }
@@ -31,8 +31,8 @@ namespace {
 // Struct_1402d1e70_refHeld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d1e70_refHeld {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefBase;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d1e70_refHeld) == 0x30, "Struct_1402d1e70_refHeld layout");
 }
@@ -91,15 +91,15 @@ extern "C" long long sub_1402d1e70(s64* list /* src: GUESS (medium) */,
                 allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocator.arg = (long long)listData;
                 // Returns the slot index, or -1 when no slot could be taken.
-                unsigned index = BSTArrayBase_AddUninitialized(&listData->unk10, &allocator,  // src: GUESS (low)
-                                                               listData->unk08, 8);  // src: GUESS (medium)
+                unsigned index = BSTArrayBase_AddUninitialized(&listData->count, &allocator,  // src: GUESS (low)
+                                                               listData->capacity, 8);  // src: GUESS (medium)
                 if (index != 0xFFFFFFFFu) {
                     Struct_1402d1e70_refHeld* refHeld = (Struct_1402d1e70_refHeld*)guard.p;  // src: GUESS (medium)
                     if (refHeld)
-                        _InterlockedIncrement((volatile long*)&refHeld->unk28);
+                        _InterlockedIncrement((volatile long*)&refHeld->refCount);
                     *(long long*)(*(long long*)listData + 8LL * index) = (long long)refHeld;
-                    if (refHeld && (_InterlockedDecrement((volatile long*)&refHeld->unk28) & 0x3FF) == 0)
-                        ((NiRefObject*)&refHeld->unk20)->DeleteThis();
+                    if (refHeld && (_InterlockedDecrement((volatile long*)&refHeld->refCount) & 0x3FF) == 0)
+                        ((NiRefObject*)&refHeld->handleRefBase)->DeleteThis();
                 }
             }
         }

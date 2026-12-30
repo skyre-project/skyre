@@ -14,9 +14,9 @@ namespace {
 // Struct_1405b3840_btnArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b3840_btnArr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b3840_btnArr) == 0x18, "Struct_1405b3840_btnArr layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_1405b3840_msg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b3840_msg {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char bodyText[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char buttonTexts[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0xC];
     unsigned int unk48;  // 48
@@ -213,13 +213,13 @@ extern "C" unsigned char sub_1405b3840(void* stream /* src: GUESS (medium) */) {
             if (!TESFile_CheckMastersPresent((char*)file)) {
                 ok = 0;
                 Struct_1405b3840_msg* msg = (Struct_1405b3840_msg*)new MsgBoxData();
-                BSString_Set_0d710((BSStr*)&msg->unk10, sCantInstallModDependency, 0);
+                BSString_Set_0d710((BSStr*)&msg->bodyText, sCantInstallModDependency, 0);
                 char* btnText = sOk;
-                Struct_1405b3840_btnArr* btnArr = (Struct_1405b3840_btnArr*)&msg->unk20;
+                Struct_1405b3840_btnArr* btnArr = (Struct_1405b3840_btnArr*)&msg->buttonTexts;
                 unsigned idx;
                 {
                     ScopedFunctor fn(((char*)btnArr));
-                    idx = BSTArrayBase_AddUninitialized((unsigned*)&btnArr->unk10, &fn, btnArr->unk08, 0x10);
+                    idx = BSTArrayBase_AddUninitialized((unsigned*)&btnArr->count, &fn, btnArr->capacity, 0x10);
                 }
                 if (idx != 0xFFFFFFFFu) {
                     BSStr* elem = &((BSStr*)(*(char**)btnArr))[(uintptr_t)idx];

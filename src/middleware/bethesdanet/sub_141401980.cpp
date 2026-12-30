@@ -5,12 +5,12 @@ namespace {
 // Struct_141401980_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141401980_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char downloads[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char enableds[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char likes[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char subscribes[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char views[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rating[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141401980_a2) == 0x38, "Struct_141401980_a2 layout");
 }
@@ -25,17 +25,17 @@ extern "C" bool sub_141401980(void* json /* src: GUESS (high) */, Struct_1414019
     v[0] = "ConvertStatsData";
     bool result = bnet_Json_ReadNumberMember(v, "bookmarks", stats, false, false);
     if (result) {
-        result = bnet_Json_ReadNumberMember(v, "downloads", &stats->unk08, false, false);
+        result = bnet_Json_ReadNumberMember(v, "downloads", &stats->downloads, false, false);
         if (result) {
-            result = bnet_Json_ReadNumberMember(v, "enableds", &stats->unk10, false, false);
+            result = bnet_Json_ReadNumberMember(v, "enableds", &stats->enableds, false, false);
             if (result) {
-                result = bnet_Json_ReadNumberMember(v, "likes", &stats->unk18, false, false);
+                result = bnet_Json_ReadNumberMember(v, "likes", &stats->likes, false, false);
                 if (result) {
-                    result = bnet_Json_ReadNumberMember(v, "subscribes", &stats->unk20, false, false);
+                    result = bnet_Json_ReadNumberMember(v, "subscribes", &stats->subscribes, false, false);
                     if (result) {
-                        result = bnet_Json_ReadNumberMember(v, "views", &stats->unk28, false, false);
+                        result = bnet_Json_ReadNumberMember(v, "views", &stats->views, false, false);
                         if (result) {
-                            return bnet_Json_ReadNumberMember(v, "rating", &stats->unk30, true, false);
+                            return bnet_Json_ReadNumberMember(v, "rating", &stats->rating, true, false);
                         }
                     }
                 }

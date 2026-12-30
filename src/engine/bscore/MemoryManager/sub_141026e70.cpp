@@ -6,7 +6,7 @@ namespace {
 // Struct_141026e70_outStruct_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141026e70_outStruct_2 {
     unsigned char _pad_0[0x2C];
-    int unk2C;  // 2C
+    int format;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141026e70_outStruct_2) == 0x30, "Struct_141026e70_outStruct_2 layout");
 }
@@ -19,11 +19,11 @@ namespace {
 struct Struct_141026e70_outStruct {
     unsigned long long queryA;           // 00  src: GUESS (low)
     unsigned long long queryB;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long depth;           // 10  src: GUESS (low)
     unsigned long long slotCount;           // 18  src: GUESS (low)
-    unsigned long long unk20;           // 20
+    unsigned long long mipLevels;           // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long dimension;           // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141026e70_outStruct) == 0x38, "Struct_141026e70_outStruct layout");
 }
@@ -43,9 +43,9 @@ extern "C" int sub_141026e70(unsigned int flags /* src: GUESS (medium) (tested a
     outStruct->queryB = 0;
     outStruct->slotCount = 0;
     outStruct->unk28 = 0;
-    outStruct->unk30 = 3;
-    outStruct->unk10 = 1;
-    outStruct->unk20 = 1;
+    outStruct->dimension = 3;
+    outStruct->depth = 1;
+    outStruct->mipLevels = 1;
     unsigned int queryA;  // src: GUESS (low) (first value from queryObjB)
     unsigned int queryB;  // src: GUESS (low) (second value from queryObjB)
     unsigned int countOut;  // src: GUESS (medium) (count from queryObjA when flag 0x10 set)
@@ -64,7 +64,7 @@ extern "C" int sub_141026e70(unsigned int flags /* src: GUESS (medium) (tested a
         hr = (*(int (**)(void*, unsigned char*))(*(char**)queryObjB + 0x20))(queryObjB, infoBuf);
         if (hr >= 0) {
             int subResult = DirectX_DetermineFormat(infoBuf, flags, outCtx);  // src: GUESS (medium) (result stored at +0x2c)
-            ((Struct_141026e70_outStruct_2*)outStruct)->unk2C = subResult;
+            ((Struct_141026e70_outStruct_2*)outStruct)->format = subResult;
             if (!subResult)
                 return 0x80070032;
             return okValue;  // src: GUESS (low)

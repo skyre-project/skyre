@@ -18,7 +18,7 @@ namespace {
 // Struct_1403a2860_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a2860_entries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a2860_entries) == 0x18, "Struct_1403a2860_entries layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1403a2860_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a2860_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -45,14 +45,14 @@ extern "C" void sub_1403a2860(Struct_1403a2860_self* self) {
         u64 zero = 0;  // src: GUESS (high) (value stored to reset slots)
         Struct_1403a2860_entries* entries = (Struct_1403a2860_entries*)self->entries;  // src: GUESS (medium) (array base at self+0x20)
         if (entries) {
-            int remaining = self->unk04;  // src: GUESS (medium) (element count at self+4)
+            int remaining = self->capacity;  // src: GUESS (medium) (element count at self+4)
             if (remaining) {
                 do {
                     --remaining;
-                    if (entries->unk10 != zero) {
+                    if (entries->next != zero) {
                         // release the entry's owned payload before clearing its slot
                         EmptyFunction_a2f60(entries, ((Struct_1403a2860_entries_2*)entries)->unk08);
-                        entries->unk10 = zero;
+                        entries->next = zero;
                     }
                     ++entries;
                 } while (remaining);
@@ -63,11 +63,11 @@ extern "C" void sub_1403a2860(Struct_1403a2860_self* self) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // MemoryManager::Deallocate(entries)
             MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-            *(uint64_t*)&self->unk04 = 0;
+            *(uint64_t*)&self->capacity = 0;
             self->entries = 0;
             self->unk0C = 0;
         } else {
-            *(uint64_t*)&self->unk04 = 0;
+            *(uint64_t*)&self->capacity = 0;
             self->unk0C = 0;
         }
     } catch (...) {

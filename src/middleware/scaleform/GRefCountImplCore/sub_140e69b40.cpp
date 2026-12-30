@@ -9,10 +9,10 @@ struct Struct_140e69b40_a1 {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long buffer;           // 20  src: GUESS (low)
     int unk28;                          // 28
     int unk2C;                          // 2C
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char elements[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e69b40_a1) == 0x38, "Struct_140e69b40_a1 layout");
 }
@@ -20,14 +20,14 @@ extern "C" void GArrayData_Resize_6baa0(char* self, unsigned long long n);  // 1
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e69b40(Struct_140e69b40_a1* arrayState /* src: GUESS (low) */) {
-    if (arrayState->unk20) {
+    if (arrayState->buffer) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        obj->vtbl->Free(obj, (void*)(arrayState->unk20));
+        obj->vtbl->Free(obj, (void*)(arrayState->buffer));
     }
     arrayState->unk2C = 1;
     arrayState->unk10 = 0;
     arrayState->unk18 = 0;
-    arrayState->unk20 = 0;
+    arrayState->buffer = 0;
     arrayState->unk28 = 0;
-    GArrayData_Resize_6baa0((char*)&arrayState->unk30, 0);
+    GArrayData_Resize_6baa0((char*)&arrayState->elements, 0);
 }

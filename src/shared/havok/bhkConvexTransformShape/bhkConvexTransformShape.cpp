@@ -80,7 +80,7 @@ namespace {
 // Struct_1410ad170_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ad170_ctx {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ad170_ctx) == 0x6C, "Struct_1410ad170_ctx layout");
 }
@@ -98,9 +98,9 @@ namespace {
 // Struct_1410ad170_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ad170_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* childShape;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ad170_node) == 0x48, "Struct_1410ad170_node layout");
 }
@@ -456,14 +456,14 @@ long long bhkConvexTransformShape::CopyMembers(bhkConvexTransformShape* extra /*
     char slot;  // src: GUESS (low) -- out-buffer passed to Unk_2F
     Struct_1410ad170_node* node = (Struct_1410ad170_node*)this->CreateCinfo((bool*)&slot);  // src: GUESS (medium)
     Struct_1410aca70_resultSlot* root = (Struct_1410aca70_resultSlot*)node;  // src: GUESS (medium)
-    NiObject* child = (NiObject*)node->unk08;  // src: GUESS (medium)
+    NiObject* child = (NiObject*)node->childShape;  // src: GUESS (medium)
     if (child)
         child = (NiObject*)*(char**)&((uint64_t)((bhkRefObject*)child)->referencedObject);
-    float scale = ((Struct_1410ad170_ctx*)ctx)->unk68;  // src: GUESS (medium)
+    float scale = ((Struct_1410ad170_ctx*)ctx)->scale;  // src: GUESS (medium)
     if (scale != 1.0f) {
         // non-unit scale: scale the 4-float block at node+0x40 and re-link
         __m128 scaleVec = _mm_set1_ps(scale);  // src: GUESS (low)
-        *(__m128*)&node->unk40 = _mm_mul_ps(scaleVec, *(__m128*)&node->unk40);
+        *(__m128*)&node->translation = _mm_mul_ps(scaleVec, *(__m128*)&node->translation);
         goto L7;
     }
     if (child && !((unsigned char (*)(char*, void*))(*(const bhkShape_vtbl**)child)->CanShare)((char*)child, ctx))  // class: GUESS (confidence: medium) (read, not recorded)

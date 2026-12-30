@@ -10,7 +10,7 @@ namespace {
 // Struct_1410f26e0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f26e0_data {
     unsigned char _pad_0[0x1C4];
-    unsigned char unk1C4;  // 1C4
+    unsigned char hasMassCenter;  // 1C4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f26e0_data) == 0x1C5, "Struct_1410f26e0_data layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1410f26e0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f26e0_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f26e0_DAT_1420bce08) == 0x28, "Struct_1410f26e0_DAT_1420bce08 layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_1410f26e0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410f26e0_v3 {
     unsigned char _pad_0[0x1C0];
-    int unk1C0;  // 1C0
+    int dimensions;  // 1C0  src: GUESS (low)
     unsigned char _pad_1C4[0x2];
-    unsigned char unk1C6;  // 1C6
+    unsigned char hasIndices;  // 1C6  src: GUESS (medium)
     unsigned char _pad_1C7[0x1];
 };
 static_assert(sizeof(Struct_1410f26e0_v3) == 0x1C8, "Struct_1410f26e0_v3 layout");
@@ -95,12 +95,12 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* hull /* src: GUESS (medium) *
     Struct_1410f26e0_v3* hullImpl = (Struct_1410f26e0_v3*)hull->data;
     __m128 clampDist = _mm_set_ss(tolerance);
 
-    if (!hullImpl->unk1C6) {
+    if (!hullImpl->hasIndices) {
         void* ostream[3];
         char buf[512];
         hkErrStream_ctor(ostream, buf, 0x200);
         char* s1 = hkOstream_write_char_const((char*)ostream, "No index available (");
-        char* s2 = hkOstream_write_unsigned_int(s1, hullImpl->unk1C0);
+        char* s2 = hkOstream_write_unsigned_int(s1, hullImpl->dimensions);
         hkOstream_write_char_const(s2, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         void* errObj = hkSingleton_hkError_s_instance;
         if (((hkError*)errObj)->message(3, 0x79F9D886u, buf, "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\TESV\\2010_2_Release_NewRSYS\\Source\\Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHullInternals.h", 0x167)) {
@@ -110,7 +110,7 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* hull /* src: GUESS (medium) *
     }
 
     __m128* centerRef;
-    if (((Struct_1410f26e0_data*)hull->data)->unk1C4)
+    if (((Struct_1410f26e0_data*)hull->data)->hasMassCenter)
         centerRef = (__m128*)hkgpConvexHull_getCenterOfMass(hull);
     else
         centerRef = (__m128*)sub_1410f4120((char*)hull);
@@ -274,14 +274,14 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* hull /* src: GUESS (medium) *
 
                 arr89.size = 0;
                 if (arr89.capAndFlags >= 0) {
-                    (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                    (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                         (void***)(&hkContainerHeapAllocator_s_alloc), arr89.data, (arr89.capAndFlags & 0x3FFFFFFF) << 4);
                 }
             }
 
             arr87.size = 0;
             if (arr87.capAndFlags >= 0) {
-                (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     (void***)(&hkContainerHeapAllocator_s_alloc), arr87.data, (arr87.capAndFlags & 0x3FFFFFFF) << 4);
             }
             arr87.data = nullptr;
@@ -289,7 +289,7 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* hull /* src: GUESS (medium) *
 
             arr93.size = 0;
             if (arr93.capAndFlags >= 0) {
-                (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     (void***)(&hkContainerHeapAllocator_s_alloc), arr93.data, (arr93.capAndFlags & 0x3FFFFFFF) << 4);
             }
         }
@@ -385,7 +385,7 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* hull /* src: GUESS (medium) *
 
         arr87.size = 0;
         if (arr87.capAndFlags >= 0) {
-            (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 (void***)(&hkContainerHeapAllocator_s_alloc), arr87.data, (arr87.capAndFlags & 0x3FFFFFFF) << 4);
         }
     }

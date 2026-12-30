@@ -8,7 +8,7 @@ namespace {
 // Struct_1405773c0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405773c0_elem {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405773c0_elem) == 0x18, "Struct_1405773c0_elem layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_1405773c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405773c0_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* entries;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -48,14 +48,14 @@ struct LockGuard {
 }
 
 extern "C" void sub_1405773c0(Struct_1405773c0_a1* listOwner /* src: GUESS (medium) */, const char* nameFilter /* src: GUESS (medium) */) {
-    LockGuard guard((char*)&listOwner->unk38);
+    LockGuard guard((char*)&listOwner->lock);
 
     unsigned int idx = 0;
     if (listOwner->count > 0) {
         while (true) {
-            char** arr = (char**)listOwner->unk40;
+            char** arr = (char**)listOwner->entries;
             Struct_1405773c0_elem* elem = (Struct_1405773c0_elem*)arr[idx];
-            const char* str = elem->unk10;
+            const char* str = elem->name;
             const char* s1 = str ? str : &str_Empty_19;
             bool match;
             if (nameFilter) {
@@ -72,18 +72,18 @@ extern "C" void sub_1405773c0(Struct_1405773c0_a1* listOwner /* src: GUESS (medi
             }
         }
 
-        char* elem = ((char**)listOwner->unk40)[idx];
+        char* elem = ((char**)listOwner->entries)[idx];
         if (elem) {
             BSImageLoader_Entry_delete(elem, 1);
         }
 
         unsigned int count = listOwner->count;
         if (count == 1) {
-            if (listOwner->unk40) {
+            if (listOwner->entries) {
                 listOwner->count = 0;
             }
         } else {
-            BSTArrayBase_MoveItems(&listOwner->count, (char*)listOwner->unk40, idx, idx + 1, count - idx - 1, 8);
+            BSTArrayBase_MoveItems(&listOwner->count, (char*)listOwner->entries, idx, idx + 1, count - idx - 1, 8);
             --listOwner->count;
         }
     }

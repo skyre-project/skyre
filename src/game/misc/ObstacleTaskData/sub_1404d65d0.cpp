@@ -13,9 +13,9 @@ struct Struct_140beb790_unk00_el {
 namespace {
 // Struct_1404d65d0_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d65d0_records {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d65d0_records) == 0x18, "Struct_1404d65d0_records layout");
@@ -28,39 +28,39 @@ extern "C" void sub_1404d65d0(Struct_1404d65d0_records* records /* src: GUESS (m
         unsigned rangeEnd = hi;  // src: GUESS (medium)
         unsigned left = lo;  // src: GUESS (medium)
         do {
-            long long base = records->unk00;  // src: GUESS (medium)
+            long long base = records->entries;  // src: GUESS (medium)
             unsigned i = left;  // src: GUESS (medium)
             unsigned j = rangeEnd;  // src: GUESS (medium)
             long long pivotOff = 0x18LL * left;  // src: GUESS (medium)
-            long long pivot = records->unk00 + pivotOff;  // src: GUESS (medium)
+            long long pivot = records->entries + pivotOff;  // src: GUESS (medium)
             if (left < rangeEnd) {
                 do {
                     long long offJ, offI;  // src: GUESS (low)
                     while (1) {
                         offJ = 0x18LL * j;
-                        if (compare(offJ + records->unk00, pivot) > 0)
+                        if (compare(offJ + records->entries, pivot) > 0)
                             break;
                         while (1) {
                             offI = 0x18LL * i;
-                            if (compare(offI + records->unk00, pivot) > 0)
+                            if (compare(offI + records->entries, pivot) > 0)
                                 break;
                             if (++i >= j)
                                 goto LABEL_6;
                         }
                         char tmp1[24];
-                        MemSwapViaTemp((void*)(records->unk00 + offI), (void*)(records->unk00 + offJ), tmp1, 0x18u);
+                        MemSwapViaTemp((void*)(records->entries + offI), (void*)(records->entries + offJ), tmp1, 0x18u);
                     }
                     --j;
                 } while (i < j);
             LABEL_6:
-                base = records->unk00;
+                base = records->entries;
                 rangeEnd = hi;
             }
             char tmp2[32];
             MemSwapViaTemp((void*)(base + pivotOff), (void*)&((Struct_140beb790_unk00_el*)base)[j], tmp2, 0x18u);
             if (j)
                 sub_1404d65d0(records, compare, left, j - 1);
-            if (j >= records->unk10 - 1)
+            if (j >= records->count - 1)
                 break;
             left = j + 1;
         } while (left < rangeEnd);

@@ -20,7 +20,7 @@ namespace {
 // Struct_1406ceb40_objB_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ceb40_objB_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ceb40_objB_2) == 0x28, "Struct_1406ceb40_objB_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1406ceb40_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ceb40_objB {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ceb40_objB) == 0x28, "Struct_1406ceb40_objB layout");
 }
@@ -37,17 +37,17 @@ static_assert(sizeof(Struct_1406ceb40_objB) == 0x28, "Struct_1406ceb40_objB layo
 namespace {
 // Struct_1406ceb40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ceb40_self {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float posX;                        // 00  src: GUESS (medium)
+    float posY;                        // 04  src: GUESS (medium)
+    float posZ;                        // 08  src: GUESS (medium)
+    float rotX;                        // 0C  src: GUESS (medium)
+    float rotY;                        // 10  src: GUESS (medium)
+    float rotZ;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
     unsigned int handleA;                 // 1C  src: GUESS (low)
     unsigned int handleB;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x2C];
-    float unk50;  // 50
+    float force;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1406ceb40_self) == 0x58, "Struct_1406ceb40_self layout");
@@ -80,15 +80,15 @@ extern "C" void sub_1406ceb40(Character* ctx /* src: GUESS (low) */, Struct_1406
         bool useFlag = (objB != 0 && ((TESObjectREFR*)objB)->AsProjectile() != nullptr) || forceFlag;  // src: GUESS (low)
         float posBlock[3];  // src: GUESS (low)
         float rotBlock[3];  // src: GUESS (low)
-        posBlock[0] = self->unk00;
-        posBlock[1] = self->unk04;
-        posBlock[2] = self->unk08;
-        rotBlock[0] = self->unk0C;
-        rotBlock[1] = self->unk10;
-        rotBlock[2] = self->unk14;
-        objA->DoWeaponKillForce(ctx, self->unk50, kFloat_1_copy10, rotBlock, posBlock, useFlag, (Struct_1404048e0*)self);
+        posBlock[0] = self->posX;
+        posBlock[1] = self->posY;
+        posBlock[2] = self->posZ;
+        rotBlock[0] = self->rotX;
+        rotBlock[1] = self->rotY;
+        rotBlock[2] = self->rotZ;
+        objA->DoWeaponKillForce(ctx, self->force, kFloat_1_copy10, rotBlock, posBlock, useFlag, (Struct_1404048e0*)self);
         if (objB) {
-            release_ref((char*)((Struct_1406ceb40_objB_2*)objB)->unk20 - 0x20, (char*)&objB->unk20);
+            release_ref((char*)((Struct_1406ceb40_objB_2*)objB)->handleRefObject - 0x20, (char*)&objB->handleRefObject);
             objA = resolvedA;
         }
     }

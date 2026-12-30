@@ -10,8 +10,8 @@ namespace {
 // Struct_14019e980_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019e980_unk00 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* hazardSlots;                        // 20  src: GUESS (medium)
+    void* threadCount;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019e980_unk00) == 0x30, "Struct_14019e980_unk00 layout");
 }
@@ -35,13 +35,13 @@ extern "C" unsigned sub_14019e980(Struct_14019c840* self) {
     unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS alloc tag slot)
     unsigned old = *slot;  // src: GUESS (medium) (saved tag to restore)
     *slot = 4;
-    unsigned count = 2 * *(unsigned int*)((Struct_14019e980_unk00*)self->unk00)->unk28;  // src: GUESS (medium) (scratch element count)
+    unsigned count = 2 * *(unsigned int*)((Struct_14019e980_unk00*)self->unk00)->threadCount;  // src: GUESS (medium) (scratch element count)
     unsigned long long bytes = (unsigned long long)count << 3;  // src: GUESS (medium) (scratch size in bytes)
     {
         Scrap scrap;  // src: GUESS (medium) (scope guard for the scratch copy)
         MemoryManager_AutoScrapBuffer_ctor(&scrap.buf, bytes, 8);
         unsigned long long* scratchCopy = (unsigned long long*)scrap.buf;  // src: GUESS (medium) (copy of owner's pointer array)
-        crt_memcpy(scrap.buf, ((Struct_14019e980_unk00*)self->unk00)->unk20, bytes);
+        crt_memcpy(scrap.buf, ((Struct_14019e980_unk00*)self->unk00)->hazardSlots, bytes);
 
         unsigned long long kept = 0;  // src: GUESS (high) (head of rebuilt list)
         int nkept = 0;  // src: GUESS (high) (number of kept nodes)

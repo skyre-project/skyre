@@ -9,7 +9,7 @@ namespace {
 // Struct_140d9df60_unkD8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d9df60_unkD8 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int mouseY;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d9df60_unkD8) == 0x8, "Struct_140d9df60_unkD8 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d9df60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d9df60_self {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9df60_self) == 0x60, "Struct_140d9df60_self layout");
 }
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140d9df60_self) == 0x60, "Struct_140d9df60_self layo
 namespace {
 // Struct_140d9df60_settings: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9df60_settings {
-    double unk00;                       // 00
-    double unk08;                       // 08
+    double x;                       // 00  src: GUESS (medium)
+    double y;                       // 08  src: GUESS (medium)
     unsigned char _pad_10[0xD0];
     unsigned short flags;  // E0  src: GUESS (low)
     unsigned char _pad_E2[0x6];
@@ -46,24 +46,24 @@ extern "C" float* sub_140d9df60(GFxEditTextCharacter* self /* src: GUESS (medium
     float adjusted[2];  // src: GUESS (medium)
     // Bit 2 selects a scaled double for y, otherwise the stored int is used.
     if (flags & 2)
-        y = settings->unk08 * 20.0;
+        y = settings->y * 20.0;
     else
-        y = ((Struct_140d9df60_unkD8*)self->unkD8)->unk04;
+        y = ((Struct_140d9df60_unkD8*)self->unkD8)->mouseY;
     // Bit 1 selects a scaled double for x, otherwise the stored int is used.
     if (flags & 1)
-        x = settings->unk00 * 20.0;
+        x = settings->x * 20.0;
     else
         x = *(int*)self->unkD8;
     out[0] = x;
     out[1] = y;
-    GMatrix2D_TransformByInverse(((Struct_140d9df60_self*)self)->unk58, adjusted, out);
+    GMatrix2D_TransformByInverse(((Struct_140d9df60_self*)self)->transform, adjusted, out);
     out[0] = adjusted[0];
     out[1] = adjusted[1];
     float* origin = GFxTextDocView_GetViewRect(self->unk118);  // src: GUESS (medium)
     float diffY = out[1] - origin[1];  // src: GUESS (medium)
     out[0] = out[0] - origin[0];
     out[1] = diffY;
-    GMatrix2D_Transform(((Struct_140d9df60_self*)self)->unk58, adjusted, out);
+    GMatrix2D_Transform(((Struct_140d9df60_self*)self)->transform, adjusted, out);
     // Undo the x20 scale applied to the inputs above.
     out[0] = adjusted[0] / 20.0f;
     out[1] = adjusted[1] / 20.0f;

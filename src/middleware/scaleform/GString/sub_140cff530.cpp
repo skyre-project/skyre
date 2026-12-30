@@ -11,7 +11,7 @@ namespace {
 // Struct_140cff530_sliceData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cff530_sliceData {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cff530_sliceData) == 0x10, "Struct_140cff530_sliceData layout");
 }
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_140cff530_sliceData) == 0x10, "Struct_140cff530_slic
 namespace {
 // Struct_140cff530_strData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cff530_strData {
-    long long unk00;  // 00
+    long long length;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cff530_strData) == 0x10, "Struct_140cff530_strData layout");
 }
@@ -41,11 +41,11 @@ extern "C" void* sub_140cff530(GString* str /* src: GUESS (medium) */, void** ou
         unsigned long long sliceLen = end - start;  // src: GUESS (medium)
         // Low two bits of the tagged value are flags; mask them off to get the data block.
         Struct_140cff530_strData* strData = (Struct_140cff530_strData*)(str->_dataDesc.unk00 & 0xFFFFFFFFFFFFFFFCULL);  // src: GUESS (medium)
-        if (strData->unk00 >= 0) {
+        if (strData->length >= 0) {
             // Non-negative header: convert char indices to byte offsets before slicing.
-            Struct_140cff530_sliceData* sliceData = (Struct_140cff530_sliceData*)((char*)strData + UTF8Util_GetByteIndex(start, &strData->unk0C, 0xFFFFFFFFFFFFFFFFULL));  // src: GUESS (medium)
-            unsigned long long copyLen = UTF8Util_GetByteIndex(sliceLen, &sliceData->unk0C, 0xFFFFFFFFFFFFFFFFULL);  // src: GUESS (low)
-            GString_ctor_fc900(out, &sliceData->unk0C, copyLen);
+            Struct_140cff530_sliceData* sliceData = (Struct_140cff530_sliceData*)((char*)strData + UTF8Util_GetByteIndex(start, &strData->chars, 0xFFFFFFFFFFFFFFFFULL));  // src: GUESS (medium)
+            unsigned long long copyLen = UTF8Util_GetByteIndex(sliceLen, &sliceData->chars, 0xFFFFFFFFFFFFFFFFULL);  // src: GUESS (low)
+            GString_ctor_fc900(out, &sliceData->chars, copyLen);
         } else {
             // Negative header: data is addressed directly by the start offset.
             GString_ctor_fc900(out, (char*)strData + start + 0xC, sliceLen);

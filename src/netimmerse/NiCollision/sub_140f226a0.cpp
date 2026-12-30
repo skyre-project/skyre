@@ -8,7 +8,7 @@ namespace {
 // Struct_140f226a0_left: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f226a0_left {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* bvhRoot;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f226a0_left) == 0x48, "Struct_140f226a0_left layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_140f226a0_paramsA {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int maxDepth;                          // 18  src: GUESS (medium)
     int unk1C;                          // 1C
 };
 static_assert(sizeof(Struct_140f226a0_paramsA) == 0x20, "Struct_140f226a0_paramsA layout");
@@ -29,8 +29,8 @@ extern "C" void NiCollisionData_CreateOBB(NiCollisionData*, unsigned int);  // 1
 extern "C" long long NiCollisionData_TestOBBCollisions(void* self, float deltaTime, void* pkTestData, void* a4, void* a5, int iMaxDepth, int iTestMaxDepth);  // 140f24010
 
 extern "C" __int64 sub_140f226a0(float scale /* src: GUESS (low) */, Struct_140f226a0_left* left /* src: GUESS (medium) */, Struct_140f226a0_left* right /* src: GUESS (medium) */, Struct_140f226a0_paramsA* paramsA /* src: GUESS (medium) */, Struct_140f226a0_paramsA* paramsB /* src: GUESS (medium) */) {
-    CollisionBvhNode* leftChild = (CollisionBvhNode*)left->unk40;  // src: GUESS (medium)
-    Struct_140f22760* rightChild = (Struct_140f22760*)right->unk40;  // src: GUESS (medium)
+    CollisionBvhNode* leftChild = (CollisionBvhNode*)left->bvhRoot;  // src: GUESS (medium)
+    Struct_140f22760* rightChild = (Struct_140f22760*)right->bvhRoot;  // src: GUESS (medium)
     // Lazily initialise each child when its slot at 0x60 is still empty.
     if (!leftChild->worldVertices) NiCollisionData_CreateWorldVertices(leftChild);
     if (!rightChild->unk60) NiCollisionData_CreateWorldVertices(rightChild);
@@ -39,5 +39,5 @@ extern "C" __int64 sub_140f226a0(float scale /* src: GUESS (low) */, Struct_140f
     ((void (*)(char*, int))NiCollisionData_CreateOBB)((char*)leftChild, paramsA->unk1C);
     ((void (*)(char*, int))NiCollisionData_CreateOBB)((char*)rightChild, paramsB->unk1C);
     return NiCollisionData_TestOBBCollisions(leftChild, scale, rightChild, paramsA->unk10, paramsB->unk10,
-                                             paramsA->unk18, paramsB->unk18);
+                                             paramsA->maxDepth, paramsB->maxDepth);
 }

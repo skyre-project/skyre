@@ -8,7 +8,7 @@ namespace {
 // Struct_140dc40f0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc40f0_r {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc40f0_r) == 0x28, "Struct_140dc40f0_r layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_140dc40f0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc40f0_unkF0 {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
     unsigned char _pad_500[0x58];
-    char unk558;  // 558
+    char gfxExtensions;  // 558  src: GUESS (medium)
     unsigned char _pad_559[0x7];
 };
 static_assert(sizeof(Struct_140dc40f0_unkF0) == 0x560, "Struct_140dc40f0_unkF0 layout");
@@ -38,8 +38,8 @@ namespace {
 // Struct_140dc40f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc40f0_owner {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x498];         // B8  src: SHAPE (embedded object: address only)
-    char* unk550;                       // 550
+    unsigned char selectionName[0x498];         // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* globalObject;                       // 550  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc40f0_owner) == 0x558, "Struct_140dc40f0_owner layout");
 }
@@ -89,14 +89,14 @@ extern "C" void sub_140dc40f0(GASEnvironment* environment, const GFxASCharacter*
     char focusSlot[32];
     buffer[0] = 0;
     Struct_140dc40f0_owner* owner = (Struct_140dc40f0_owner*)(*(int64_t*)&environment->StringContext_pContext);
-    char* obj = owner->unk550 + 0x20;
-    if ((*(char (**)(char*, char*, char*, char*))(*(char**)obj + 0x58))(obj, (char*)&environment->StringContext_pContext, (char*)&owner->unkB8, buffer)) {
+    char* obj = owner->globalObject + 0x20;
+    if ((*(char (**)(char*, char*, char*, char*))(*(char**)obj + 0x58))(obj, (char*)&environment->StringContext_pContext, (char*)&owner->selectionName, buffer)) {
         Struct_140dc40f0_r* r = (Struct_140dc40f0_r*)GASValue_ToObject(buffer, (char*)environment);
         if (r) {
-            char* pthis = (char*)&r->unk20;
+            char* pthis = (char*)&r->objectInterface;
             if (pthis) {
                 int count = 2;
-                if (((Struct_140dc40f0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk558 == 1) {
+                if (((Struct_140dc40f0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->gfxExtensions == 1) {
                     Struct_140dc40f0_top* top = (Struct_140dc40f0_top*)pushSlot((char*)environment);
                     top->controllerIndex = (double)(long long)(unsigned)controllerIdx;
                     count = 3;
@@ -122,7 +122,7 @@ extern "C" void sub_140dc40f0(GASEnvironment* environment, const GFxASCharacter*
                 }
                 int firstArgBottomIndex = ((long long)(*(void**)&environment->Stack) - (long long)environment->Stack_pPageStart) >> 5;
                 firstArgBottomIndex += (int)((unsigned)(*(uint64_t*)&environment->Stack_Pages_Size) << 5) - 0x20;
-                unsigned* constStringNode = GASStringManager_CreateConstStringNode(((Struct_140dc40f0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F8, "onSetFocus", 10, 0);
+                unsigned* constStringNode = GASStringManager_CreateConstStringNode(((Struct_140dc40f0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->stringManager, "onSetFocus", 10, 0);
                 ++constStringNode[4];
                 GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, &constStringNode, count, firstArgBottomIndex);
                 unsigned* nameNode = constStringNode;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140da8bf0_unk290: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140da8bf0_unk290 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da8bf0_unk290) == 0x10, "Struct_140da8bf0_unk290 layout");
 }
@@ -37,8 +37,8 @@ namespace {
 // Struct_140da8bf0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da8bf0_v5 {
     unsigned char _pad_0[0x288];
-    unsigned long long unk288;          // 288
-    unsigned long long unk290;          // 290
+    unsigned long long protoName;          // 288  src: GUESS (medium)
+    unsigned long long constructorName;          // 290  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da8bf0_v5) == 0x298, "Struct_140da8bf0_v5 layout");
 }
@@ -56,9 +56,9 @@ extern "C" unsigned long long sub_140da8bf0(long long objectInterface /* src: GU
             GASString_ResolveLowercase_Impl((unsigned long long*)name->pNode);
             node = name->pNode;
         }
-        zf = ((Struct_140da8bf0_unk290*)context->unk290)->unk08 == (unsigned long long)node->pLower;
+        zf = ((Struct_140da8bf0_unk290*)context->constructorName)->lowercaseNode == (unsigned long long)node->pLower;
     } else {
-        zf = context->unk290 == (unsigned long long)node;
+        zf = context->constructorName == (unsigned long long)node;
     }
     bp = zf;
     if (zf)
@@ -69,9 +69,9 @@ extern "C" unsigned long long sub_140da8bf0(long long objectInterface /* src: GU
             GASString_ResolveLowercase_Impl((unsigned long long*)node);
             node = name->pNode;
         }
-        zf = ((Struct_140da8bf0_unk290*)context->unk288)->unk08 == (unsigned long long)node->pLower;
+        zf = ((Struct_140da8bf0_unk290*)context->protoName)->lowercaseNode == (unsigned long long)node->pLower;
     } else {
-        zf = context->unk288 == (unsigned long long)node;
+        zf = context->protoName == (unsigned long long)node;
     }
     if (zf)
         return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0x48, objectInterface - 0x20, (long long)stringContext, (long long*)name, value, bp);

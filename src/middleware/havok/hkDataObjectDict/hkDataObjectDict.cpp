@@ -17,9 +17,9 @@ namespace {
 // Struct_140c5ed20_level: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5ed20_level {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* parentLevel;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
-    Struct_140c5ed20_matched* unk40;    // 40
+    Struct_140c5ed20_matched* entries;    // 40  src: GUESS (medium)
     int levelCount;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
@@ -99,13 +99,13 @@ unsigned int hkDataObjectDict::_hasMember(s64 key /* src: GUESS (medium) */) {
                 return 1;
     }
     // walk the parent-level chain; each level keeps its 0x28-byte entries at +0x40
-    for (Struct_140c5ed20_level* level = (Struct_140c5ed20_level*)self->memberDataData; level; level = (Struct_140c5ed20_level*)level->unk28) {  // src: GUESS (medium) parent level chain
+    for (Struct_140c5ed20_level* level = (Struct_140c5ed20_level*)self->memberDataData; level; level = (Struct_140c5ed20_level*)level->parentLevel) {  // src: GUESS (medium) parent level chain
         int levelCount = level->levelCount;  // src: GUESS (medium) entry count of parent level
         int entryIndex = 0;  // src: GUESS (high) entry index
-        long long* entry = (long long*)level->unk40;  // src: GUESS (medium) 0x28-byte entry array
+        long long* entry = (long long*)level->entries;  // src: GUESS (medium) 0x28-byte entry array
         for (long long i = 0; i < levelCount; ++i, ++entryIndex, entry += 5) {  // src: GUESS (high) loop index
             if (*entry == key) {
-                Struct_140c5ed20_matched* matched = &level->unk40[(long long)entryIndex];  // src: GUESS (medium) matched entry
+                Struct_140c5ed20_matched* matched = &level->entries[(long long)entryIndex];  // src: GUESS (medium) matched entry
                 if (!matched)
                     return 0;
                 return matched->unk20 != 0;

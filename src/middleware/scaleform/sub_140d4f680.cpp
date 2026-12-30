@@ -26,9 +26,9 @@ namespace {
 struct Struct_140d4f680_v1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x88];
-    void* unkC0;  // C0
+    void* nextUnloaded;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4f680_v1) == 0xC8, "Struct_140d4f680_v1 layout");
 }
@@ -40,11 +40,11 @@ extern "C" long long sub_140d4f680(GFxMovieRoot* self) {
     long long result = 0;
     if (unloadListHead) {
         do {
-            unkC0 = (char*)unloadListHead->unkC0;
+            unkC0 = (char*)unloadListHead->nextUnloaded;
             Struct_140d4f680_vt* vt = (Struct_140d4f680_vt*)unloadListHead->unk00;
-            unloadListHead->unkC0 = 0;
+            unloadListHead->nextUnloaded = 0;
             (*(void (**)(void*))vt->unk110)(unloadListHead);
-            char* unk30 = (char*)unloadListHead->unk30;
+            char* unk30 = (char*)unloadListHead->parent;
             if (unk30) {
                 Struct_140d4f680_vt5* vt5 = (Struct_140d4f680_vt5*)*(void***)unk30;
                 (*(void (**)(void*, void*))vt5->unk120)(unk30, unloadListHead);

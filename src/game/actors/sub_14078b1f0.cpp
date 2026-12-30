@@ -12,7 +12,7 @@ namespace {
 // Struct_14078b1f0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14078b1f0_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_14078b1f0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078b1f0_DAT_143230778 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078b1f0_DAT_143230778) == 0x30, "Struct_14078b1f0_DAT_143230778 layout");
 }
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_14078b1f0_DAT_143230778) == 0x30, "Struct_14078b1f0_
 namespace {
 // Struct_14078b1f0_bestRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078b1f0_bestRef {
-    float unk00;  // 00
+    float distanceSquared;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* refSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078b1f0_bestRef) == 0x10, "Struct_14078b1f0_bestRef layout");
 }
@@ -72,12 +72,12 @@ extern "C" long long sub_14078b1f0(ProcessLists* handleList /* src: GUESS (mediu
                 float dz = ((TESObjectREFR*)cand)->data.location.z - searchPos[2];
                 distSq = distSq + dz * dz;
             }
-            if (distSq < searchRadius * searchRadius && distSq < bestRef->unk00) {
-                bestRef->unk00 = distSq;
-                char** slot = (char**)bestRef->unk08;  // src: GUESS (medium)
+            if (distSq < searchRadius * searchRadius && distSq < bestRef->distanceSquared) {
+                bestRef->distanceSquared = distSq;
+                char** slot = (char**)bestRef->refSlot;  // src: GUESS (medium)
                 char* old = *slot;
                 if (old != h.p) {
-                    _InterlockedIncrement((volatile long*)&((Struct_14078b1f0_p*)h.p)->unk28[0]);
+                    _InterlockedIncrement((volatile long*)&((Struct_14078b1f0_p*)h.p)->refCount[0]);
                     *slot = h.p;
                     if (old)
                         release_obj((TESObjectREFR*)old);
@@ -96,11 +96,11 @@ extern "C" long long sub_14078b1f0(ProcessLists* handleList /* src: GUESS (mediu
     if (playerDistSq < searchRadius * searchRadius) {
         PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium)
         if (g_pPlayer)
-            _InterlockedIncrement((volatile long*)((Struct_14078b1f0_DAT_143230778*)g_pPlayer)->unk28);
+            _InterlockedIncrement((volatile long*)((Struct_14078b1f0_DAT_143230778*)g_pPlayer)->refCount);
         result = playerRef;
-        if (playerDistSq < bestRef->unk00) {
-            bestRef->unk00 = playerDistSq;
-            char** slot = (char**)bestRef->unk08;  // src: GUESS (medium)
+        if (playerDistSq < bestRef->distanceSquared) {
+            bestRef->distanceSquared = playerDistSq;
+            char** slot = (char**)bestRef->refSlot;  // src: GUESS (medium)
             char* oldRef = *slot;  // src: GUESS (medium)
             if (oldRef != (char*)result) {
                 if (result) {

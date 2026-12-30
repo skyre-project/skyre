@@ -12,9 +12,9 @@ namespace {
 // Struct_1402a2400_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a2400_held {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (low) (field of CellLoaderTask)
     unsigned char _pad_C[0x2C];
-    int unk38;  // 38
+    int state;  // 38  src: GUESS (low) (field of CellLoaderTask)
 };
 static_assert(sizeof(Struct_1402a2400_held) == 0x3C, "Struct_1402a2400_held layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1402a2400_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a2400_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (low) (field of CellLoaderTask)
 };
 static_assert(sizeof(Struct_1402a2400_obj) == 0xC, "Struct_1402a2400_obj layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1402a2400_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a2400_prev {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (low) (field of CellLoaderTask)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1402a2400_prev) == 0x10, "Struct_1402a2400_prev layout");
@@ -42,8 +42,8 @@ namespace {
 // Struct_1402a2400_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a2400_cursor {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* task;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a2400_cursor) == 0x18, "Struct_1402a2400_cursor layout");
 }
@@ -76,7 +76,7 @@ extern "C" void sub_1402a2400(ExteriorCellLoader* self /* src: GUESS (medium) */
         do {
             if ((char*)cursor >= tableEnd)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 found = 1;
             else
                 ++cursor;
@@ -92,27 +92,27 @@ extern "C" void sub_1402a2400(ExteriorCellLoader* self /* src: GUESS (medium) */
     *busyFlag = 1;
     while ((char*)cursor != end) {
         if (cursor) {
-            Struct_1402a2400_obj* obj = (Struct_1402a2400_obj*)cursor->unk08;  // src: GUESS (medium) refcounted object of this entry
+            Struct_1402a2400_obj* obj = (Struct_1402a2400_obj*)cursor->task;  // src: GUESS (medium) refcounted object of this entry
             if ((char*)held != (char*)obj) {
                 Struct_1402a2400_prev* prev = (Struct_1402a2400_prev*)held;  // src: GUESS (medium) previously held object
-                held = (Struct_1402a2400_held*)cursor->unk08;
+                held = (Struct_1402a2400_held*)cursor->task;
                 if (obj)
-                    _InterlockedIncrement((volatile long*)&obj->unk08);
+                    _InterlockedIncrement((volatile long*)&obj->refCount);
                 nextObj = (char*)obj;
                 if (prev) {
-                    if (_InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
                         ((PolymorphicObject*)prev)->DeletingDtor(1);
                     held = (Struct_1402a2400_held*)nextObj;
                 }
             }
         }
-        unsigned int state = (unsigned int)_InterlockedCompareExchange((volatile long*)&held->unk38, 3, 2) - 2;  // src: GUESS (low) entry state transition
+        unsigned int state = (unsigned int)_InterlockedCompareExchange((volatile long*)&held->state, 3, 2) - 2;  // src: GUESS (low) entry state transition
         held = (Struct_1402a2400_held*)nextObj;
         if (state > 1) {
             cursor = (Struct_1402a2400_cursor*)range[0];
             do
                 ++cursor;
-            while ((char*)cursor < range[1] && !cursor->unk10);
+            while ((char*)cursor < range[1] && !cursor->next);
             range[0] = (char*)cursor;
         } else {
             ((CellLoaderTask*)nextObj)->PostProcess();  // class: GUESS (confidence: medium) (read, not recorded)
@@ -123,6 +123,6 @@ extern "C" void sub_1402a2400(ExteriorCellLoader* self /* src: GUESS (medium) */
         }
     }
     *busyFlag = 0;
-    if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+    if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
         ((PolymorphicObject*)nextObj)->DeletingDtor(1);
 }

@@ -13,7 +13,7 @@ namespace {
 // Struct_140d94da0_unk110: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d94da0_unk110 {
     unsigned char _pad_0[0x70];
-    unsigned short unk70;  // 70
+    unsigned short flags;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d94da0_unk110) == 0x72, "Struct_140d94da0_unk110 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d94da0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d94da0_unkF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d94da0_unkF0) == 0x500, "Struct_140d94da0_unkF0 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140d94da0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d94da0_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d94da0_v16) == 0x14, "Struct_140d94da0_v16 layout");
 }
@@ -61,7 +61,7 @@ extern "C" bool sub_140d94da0(GFxEditTextCharacter* self) {
     if (c)
         t = c->unk88;
     else
-        t = (((Struct_140d94da0_unk110*)self->unk110)->unk70) >> 3;
+        t = (((Struct_140d94da0_unk110*)self->unk110)->flags) >> 3;
     if (t & 1)
         return false;
     unsigned int characterFlags = *(unsigned int*)&self->unkE8;
@@ -72,10 +72,10 @@ extern "C" bool sub_140d94da0(GFxEditTextCharacter* self) {
             buffer[0] = 0;
             GASEnvironment* environment = (GASEnvironment*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
             Struct_140d94da0_v16* constStringNode = (Struct_140d94da0_v16*)GASStringManager_CreateConstStringNode(
-                ((Struct_140d94da0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F8, str_tabEnabled, 10, 0);
-            ++constStringNode->unk10;
+                ((Struct_140d94da0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->stringManager, str_tabEnabled, 10, 0);
+            ++constStringNode->refCount;
             unsigned char memberFound = (*(unsigned char (**)(char*, char*, unsigned long long**, char*))((Struct_140d94da0_objectPtr*)unkA8->objectPtr)->unk58)((char*)&unkA8->objectPtr, (char*)&environment->StringContext_pContext, (unsigned long long**)&constStringNode, buffer);
-            if (--constStringNode->unk10 == 0)
+            if (--constStringNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)constStringNode);
             if (memberFound && buffer[0] && (unsigned char)buffer[0] != 0xa) {
                 bool result = GASValue_ToBool(buffer, environment);

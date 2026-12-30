@@ -9,7 +9,7 @@ namespace {
 // Struct_140768410_elements_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140768410_elements_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140768410_elements_2) == 0x10, "Struct_140768410_elements_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140768410_elements: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140768410_elements {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140768410_elements) == 0x20, "Struct_140768410_elements layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140768410_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140768410_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140768410_self) == 0x8, "Struct_140768410_self layout");
 }
@@ -43,9 +43,9 @@ extern "C" void sub_140768410(clib::BSTScatterTableBody* self /* src: GUESS (med
             if (remaining) {
                 do {
                     --remaining;
-                    if (elements->unk18) {
-                        EmptyFunction_6b160(elements, ((Struct_140768410_elements_2*)elements)->unk08);
-                        elements->unk18 = 0;
+                    if (elements->next) {
+                        EmptyFunction_6b160(elements, ((Struct_140768410_elements_2*)elements)->mappedItem);
+                        elements->next = 0;
                     }
                     ++elements;
                 } while (remaining);
@@ -55,11 +55,11 @@ extern "C" void sub_140768410(clib::BSTScatterTableBody* self /* src: GUESS (med
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(elements, false);
-            *(unsigned long long*)((Struct_140768410_self*)self)->unk04 = 0;
+            *(unsigned long long*)((Struct_140768410_self*)self)->capacityAndFree = 0;
             self->entries = 0;
             self->good = 0;
         } else {
-            *(unsigned long long*)((Struct_140768410_self*)self)->unk04 = 0;
+            *(unsigned long long*)((Struct_140768410_self*)self)->capacityAndFree = 0;
             self->good = 0;
         }
     } catch (...) {

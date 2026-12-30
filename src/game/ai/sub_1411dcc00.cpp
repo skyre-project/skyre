@@ -18,7 +18,7 @@ namespace {
 // Struct_1411dcc00_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411dcc00_cursor_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dcc00_cursor_2) == 0x18, "Struct_1411dcc00_cursor_2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1411dcc00_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dcc00_cand {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dcc00_cand) == 0x18, "Struct_1411dcc00_cand layout");
 }
@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_1411dcc00_cursor) == 0x18, "Struct_1411dcc00_cursor 
 namespace {
 // Struct_1411dcc00_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dcc00_slot {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     unsigned long long freeSlot;  // 10  src: GUESS (low)
 };
@@ -106,14 +106,14 @@ extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
                                 self->unk0C = freeIdx;
                                 cand = (Struct_1411dcc00_cand*)(newBuckets + 0x18ULL * freeIdx);
-                                if (cand->unk10)
+                                if (cand->next)
                                     cand = (Struct_1411dcc00_cand*)freeSlot;
                                 freeSlot = (Struct_1411dcc00_cursor*)cand;
                             } while (!cand);
                             self->unk08 = freeCount - 1;
                         }
                         unsigned slotHash;  // src: GUESS (low)
-                        BSCRC32_CRC_4Bytes(&slotHash, slot->unk00);
+                        BSCRC32_CRC_4Bytes(&slotHash, slot->key);
                         Struct_1411dcc00_home* home = (Struct_1411dcc00_home*)(newBuckets + 0x18ULL * (slotHash & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium)
                         if ((char*)slot == (char*)home) {
                             if (freeSlot) {
@@ -130,7 +130,7 @@ extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS
                                 slot->freeSlot = 0;
                             }
                         } else {
-                            for (Struct_1411dcc00_cursor_2* cursor = (Struct_1411dcc00_cursor_2*)home->freeSlot; (char*)cursor != (char*)slot; cursor = (Struct_1411dcc00_cursor_2*)cursor->unk10)  // src: GUESS (medium)
+                            for (Struct_1411dcc00_cursor_2* cursor = (Struct_1411dcc00_cursor_2*)home->freeSlot; (char*)cursor != (char*)slot; cursor = (Struct_1411dcc00_cursor_2*)cursor->next)  // src: GUESS (medium)
                                 home = (Struct_1411dcc00_home*)cursor;
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)slot));

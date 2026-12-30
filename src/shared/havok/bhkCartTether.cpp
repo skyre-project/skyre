@@ -22,7 +22,7 @@ namespace {
 // Struct_1403f7f80_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f7f80_node_2 {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float localRotation;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7f80_node_2) == 0x4C, "Struct_1403f7f80_node_2 layout");
 }
@@ -33,9 +33,9 @@ struct Struct_1403f7f80_node {
     unsigned char _pad_0[0x30];
     char* unk30;  // 30
     unsigned char _pad_38[0x34];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7f80_node) == 0x78, "Struct_1403f7f80_node layout");
 }
@@ -169,12 +169,12 @@ namespace {
 // Struct_1403f83c0_node2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f83c0_node2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char localRotation[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     unsigned char unk68[0x4];           // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk6C[0x4];           // 6C  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x4];           // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk74[0x4];           // 74  src: SHAPE (embedded object: address only)
+    unsigned char translateX[0x4];           // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char translateY[0x4];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char translateZ[0x4];           // 74  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f83c0_node2) == 0x78, "Struct_1403f83c0_node2 layout");
 }
@@ -410,9 +410,9 @@ void bhkCartTether::Update(long long ctx /* src: GUESS (low) */) {
     A.pos[2] = (((px * M.m[2]) + (py * M.m[5])) + (pz * M.m[8])) * invScale;
     NiTransform_times((float*)&A, (float*)&M, (float*)&sceneObj->world);  // src: GUESS (low)
 
-    float dx = (M.pos[0] - node->unk6C) * 0.0142875f;  // src: GUESS (medium)
-    float dy = (M.pos[1] - node->unk70) * 0.0142875f;  // src: GUESS (medium)
-    float dz = ((M.pos[2] - node->unk74) + this->poleZOffset) * 0.0142875f;  // src: GUESS (medium)
+    float dx = (M.pos[0] - node->translateX) * 0.0142875f;  // src: GUESS (medium)
+    float dy = (M.pos[1] - node->translateY) * 0.0142875f;  // src: GUESS (medium)
+    float dz = ((M.pos[2] - node->translateZ) + this->poleZOffset) * 0.0142875f;  // src: GUESS (medium)
     ((int*)&tmpVec)[3] = 0;
     __m128 delta = _mm_set_ps(0.0f, dz, dy, dx);  // src: GUESS (medium) (node-relative offset vector)
     __m128 len2 = Splat(Sum3(_mm_mul_ps(delta, delta)));  // src: GUESS (low)
@@ -429,7 +429,7 @@ void bhkCartTether::Update(long long ctx /* src: GUESS (low) */) {
     q[3] = ((float*)&quatOut)[2];
     q[0] = ((float*)&quatOut)[3];
     NiQuaternion_ToRotation(q, rot);
-    float* d = &((Struct_1403f7f80_node_2*)node)->unk48;  // src: GUESS (medium) (node rotation block)
+    float* d = &((Struct_1403f7f80_node_2*)node)->localRotation;  // src: GUESS (medium) (node rotation block)
     for (int i = 0; i < 9; ++i) d[i] = rot[i];  // src: GUESS (low)
 }
 
@@ -506,13 +506,13 @@ void bhkCartTether::Create(TESObjectREFR* cartRef /* src: GUESS (high) */, TESOb
     if (!node2)
         return;
 
-    *reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->unk6C) = pos.x;
-    *reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->unk70) = pos.y;
-    *reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->unk74) = pos.z;
+    *reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->translateX) = pos.x;
+    *reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->translateY) = pos.y;
+    *reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->translateZ) = pos.z;
 
     NiMatrix3 matBuf;
     float* mat = static_cast<float*>(TESObjectREFR_GetOrientation(horseRef, &matBuf));
-    _mm_storeu_ps(reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->unk48), _mm_loadu_ps(mat));
+    _mm_storeu_ps(reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->localRotation), _mm_loadu_ps(mat));
     _mm_storeu_ps(reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->unk58), _mm_loadu_ps(mat + 4));
     *reinterpret_cast<uint32_t*>((char*)((Struct_1403f83c0_node2*)node2)->unk68) = *reinterpret_cast<uint32_t*>(mat + 8);
 

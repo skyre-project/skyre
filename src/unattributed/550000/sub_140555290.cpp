@@ -10,7 +10,7 @@ namespace {
 // Struct_140555290_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140555290_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140555290_refObj) == 0x10, "Struct_140555290_refObj layout");
@@ -20,12 +20,12 @@ namespace {
 // Struct_140555290_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140555290_target {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int capacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    char* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    char* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char updateLock[0x10];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int index;                 // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
@@ -79,10 +79,10 @@ extern "C" bool sub_140555290(void* self /* src: GUESS (high) */, Opaque_1405552
         int prevTag = *tlsSlot;  // src: GUESS (medium)
         *tlsSlot = 0x3A;
         {
-            LockGuard lockGuard((void*)&target->unkA0);  // src: GUESS (medium)
+            LockGuard lockGuard((void*)&target->updateLock);  // src: GUESS (medium)
             unsigned int index = target->index;  // src: GUESS (medium)
-            if (index < target->unk50) {
-                Opaque_140555290_items* items = (Opaque_140555290_items*)((target->unk40 >= 0) ? target->unk48 : (char*)&target->unk48);  // src: GUESS (medium)
+            if (index < target->graphCount) {
+                Opaque_140555290_items* items = (Opaque_140555290_items*)((target->capacity >= 0) ? target->graphs : (char*)&target->graphs);  // src: GUESS (medium)
                 BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((void**)items)[index]);  // src: GUESS (medium)
                 if (entry)
                     result = BShkbAnimationGraph_GetVariableImpl_d35a0(entry, ctx, extra) != 0;
@@ -91,7 +91,7 @@ extern "C" bool sub_140555290(void* self /* src: GUESS (high) */, Opaque_1405552
         *tlsSlot = prevTag;
     }
     Struct_140555290_refObj* refObj = (Struct_140555290_refObj*)handle;  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     return result;
 }

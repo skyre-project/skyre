@@ -9,8 +9,8 @@ namespace {
 // Struct_1402aa120_src_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402aa120_src_3 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    void* payload;                        // 20  src: GUESS (medium)
+    unsigned int payloadSize;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1402aa120_src_3) == 0x30, "Struct_1402aa120_src_3 layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_1402aa120_src_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402aa120_src_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char header[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402aa120_src_2) == 0x18, "Struct_1402aa120_src_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1402aa120_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402aa120_block {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402aa120_block) == 0x18, "Struct_1402aa120_block layout");
 }
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1402aa120_block) == 0x18, "Struct_1402aa120_block la
 namespace {
 // Struct_1402aa120_outBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402aa120_outBlock {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402aa120_outBlock) == 0x8, "Struct_1402aa120_outBlock layout");
 }
@@ -84,16 +84,16 @@ extern "C" unsigned char sub_1402aa120(long long reserved /* src: GUESS (low) */
     TagScope tag((int*)(tlsArr[tlsSlot] + tagOffset), 0x39);  // src: GUESS (medium)
     unsigned char success = 0;  // src: GUESS (medium)
     if (outBlock && src) {
-        unsigned int payloadSize = (((Struct_1402aa120_src_3*)src)->unk28);  // src: GUESS (medium)
+        unsigned int payloadSize = (((Struct_1402aa120_src_3*)src)->payloadSize);  // src: GUESS (medium)
         unsigned int allocSize = payloadSize + 0x10;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_1402aa120_block* block = (Struct_1402aa120_block*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
-        outBlock->unk00 = block;
+        outBlock->buffer = block;
         *outSize = allocSize;
         if (block) {
-            *(Oword*)block = *(Oword*)src->unk10;
-            crt_memcpy(&block->unk10, ((Struct_1402aa120_src_3*)src)->unk20, payloadSize);
+            *(Oword*)block = *(Oword*)src->header;
+            crt_memcpy(&block->payload, ((Struct_1402aa120_src_3*)src)->payload, payloadSize);
             success = 1;
         }
     }

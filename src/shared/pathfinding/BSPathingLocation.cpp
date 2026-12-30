@@ -64,14 +64,14 @@ extern "C" Pathing* DAT_1431ec8d8;
 namespace {
 // Struct_1411b65c0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b65c0_base {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
+    unsigned long long navMesh;           // 10  src: GUESS (low) (field of BSPathingLocation)
+    unsigned long long navMeshes;           // 18  src: GUESS (low) (field of BSPathingLocation)
+    unsigned long long pathingCell;           // 20  src: GUESS (low) (field of BSPathingLocation)
+    unsigned int triangle;                 // 28  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411b65c0_base) == 0x30, "Struct_1411b65c0_base layout");
@@ -142,14 +142,14 @@ static_assert(sizeof(Struct_1411b68b0_target) == 0x40, "Struct_1411b68b0_target 
 namespace {
 // Struct_1411b68b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b68b0_self {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
+    void* navMesh;                        // 10  src: GUESS (low) (field of BSPathingLocation)
+    long long navMeshes;                    // 18  src: GUESS (low) (field of BSPathingLocation)
     void* targetObj;                        // 20  src: GUESS (low)
-    unsigned int unk28;                 // 28
+    unsigned int triangle;                 // 28  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411b68b0_self) == 0x30, "Struct_1411b68b0_self layout");
@@ -157,15 +157,15 @@ static_assert(sizeof(Struct_1411b68b0_self) == 0x30, "Struct_1411b68b0_self layo
 namespace {
 // Struct_1411b6900_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6900_self {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
+    void* navMesh;                        // 10  src: GUESS (low) (field of BSPathingLocation)
+    long long navMeshes;                    // 18  src: GUESS (low) (field of BSPathingLocation)
     void* refTarget;                        // 20  src: GUESS (low)
     unsigned short handleFlags;               // 28  src: GUESS (low)
-    unsigned short unk2A;               // 2A
+    unsigned short flags;               // 2A  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411b6900_self) == 0x30, "Struct_1411b6900_self layout");
@@ -176,7 +176,7 @@ namespace {
 // Struct_1411b6950_oldHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6950_oldHandle {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b6950_oldHandle) == 0xC, "Struct_1411b6950_oldHandle layout");
 }
@@ -184,9 +184,9 @@ namespace {
 // Struct_1411b6950_context: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6950_context {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long navMeshInfo;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* pathingCell;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b6950_context) == 0x28, "Struct_1411b6950_context layout");
 }
@@ -444,9 +444,9 @@ struct Opaque_1411b81e0_newObj;
 namespace {
 // Struct_1411b81e0_resolved: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b81e0_resolved {
-    long long unk00;  // 00
+    long long navMeshes;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411b81e0_resolved) == 0x18, "Struct_1411b81e0_resolved layout");
@@ -456,14 +456,14 @@ namespace {
 // field names: those of BSPathingLocation at the same offsets
 struct Struct_1411b81e0_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04
-    unsigned char unk08[0x8];           // 08
+    unsigned char y[0x4];           // 04  src: GUESS (medium)
+    unsigned char z[0x8];           // 08  src: GUESS (medium)
     void* navMesh;                      // 10  // src: FO4_PDB (confidence: medium) (BSPathingLocation::pNavMesh)
     void* navMeshInfoArray;                        // 18
     void* pathingCell;                        // 20
     unsigned short triangle;            // 28  // src: FO4_PDB (confidence: medium) (BSPathingLocation::usTriangle)
     unsigned char flags[0x1];           // 2A
-    unsigned char unk2B[0x5];           // 2B
+    unsigned char clientData[0x5];           // 2B  src: GUESS (low) (field of BSPathingLocation)
 };
 static_assert(sizeof(Struct_1411b81e0_self) == 0x30, "Struct_1411b81e0_self layout");
 }
@@ -528,13 +528,13 @@ void* BSPathingLocation::Construct_1411b65c0() {
     void* self /* src: GUESS (medium) */ = (void*)this;
     Struct_1411b65c0_base* base = (Struct_1411b65c0_base*)self;  // src: GUESS (medium)
     // three FLT_MAX floats stored as raw bit patterns
-    base->unk00 = 0x7F7FFFFFu;
-    base->unk04 = 0x7F7FFFFFu;
-    base->unk08 = 0x7F7FFFFFu;
-    base->unk10 = 0;
-    base->unk18 = 0;
-    base->unk20 = 0;
-    base->unk28 = 0xFFFFu;
+    base->x = 0x7F7FFFFFu;
+    base->y = 0x7F7FFFFFu;
+    base->z = 0x7F7FFFFFu;
+    base->navMesh = 0;
+    base->navMeshes = 0;
+    base->pathingCell = 0;
+    base->triangle = 0xFFFFu;
     return self;  // src: GUESS (low)
 }
 
@@ -605,17 +605,17 @@ char* BSPathingLocation::Construct_1411b68b0(unsigned* srcData /* src: GUESS (me
     SKD_FN(1411b68b0);
     Struct_1411b68b0_self* self = (Struct_1411b68b0_self*)this;
     Struct_1411b68b0_target* target /* src: GUESS (medium) */ = (Struct_1411b68b0_target*)target__p;
-    self->unk00 = srcData[0];
-    self->unk04 = srcData[1];
-    self->unk08 = srcData[2];
-    self->unk10 = target;
-    self->unk18 = 0;
+    self->x = srcData[0];
+    self->y = srcData[1];
+    self->z = srcData[2];
+    self->navMesh = target;
+    self->navMeshes = 0;
     NiRefObject* targetObj = (NiRefObject*)(target->targetObj);  // src: GUESS (medium)
     self->targetObj = targetObj;
     targetObj = (NiRefObject*)(target->targetObj);
     if (targetObj)
         _InterlockedIncrement((volatile long*)&targetObj->_refCount);
-    self->unk28 = 0x1FFFF;
+    self->triangle = 0x1FFFF;
     return (char*)self;
 }
 
@@ -624,18 +624,18 @@ char* BSPathingLocation::Construct_1411b68b0(unsigned* srcData /* src: GUESS (me
 char* BSPathingLocation::Construct_1411b6900(unsigned* src /* src: GUESS (medium) */, Struct_141208400* owner /* src: GUESS (medium) */, unsigned short handleFlags /* src: GUESS (low) */) {
     SKD_FN(1411b6900);
     Struct_1411b6900_self* self /* src: GUESS (high) */ = (Struct_1411b6900_self*)this;
-    self->unk00 = src[0];
-    self->unk04 = src[1];
-    self->unk08 = src[2];
-    self->unk10 = owner;
-    self->unk18 = 0;
+    self->x = src[0];
+    self->y = src[1];
+    self->z = src[2];
+    self->navMesh = owner;
+    self->navMeshes = 0;
     char* refTarget = (char*)owner->unk38;  // src: GUESS (medium)
     self->refTarget = refTarget;
     refTarget = (char*)owner->unk38;
     if (refTarget)
         _InterlockedIncrement((volatile long*)&((Struct_141208400_unk38*)refTarget)->unk08[0]);
     self->handleFlags = handleFlags;
-    self->unk2A = 1;
+    self->flags = 1;
     return (char*)self;
 }
 
@@ -658,23 +658,23 @@ unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (
     ((unsigned*)record)[10] = 0xffff;
 
     s64* navNode = 0;  // src: GUESS (medium) navmesh node out-param, refcounted
-    if (context->unk10 != 0) {
-        BSNavmeshInfo_GetNavMesh(context->unk10, &navNode, (long long)context, worldspace);
+    if (context->navMeshInfo != 0) {
+        BSNavmeshInfo_GetNavMesh(context->navMeshInfo, &navNode, (long long)context, worldspace);
         if (navNode != 0) {
             // retail calls the thunk sub_1411e2eb0, which sets r8 = (*(long long*)&DAT_1431ec8d8) + 8 and jumps here
             short triIndex = BSNavmesh_FindClosestValidTriangle(navNode, (BSPathingLocation*)point, (FindTriangleForLocationFilterCheckDeltaZ*)&((Pathing*)(*(long long*)&BSPathing_pInstance))->__vftable_BSTSingletonExplicit_);  // src: GUESS (medium) containing triangle index, -1 if none
             (*(short*)&record->triangle) = triIndex;
             if (triIndex != -1) {
-                (*(long long*)&record->navMesh) = context->unk10;
+                (*(long long*)&record->navMesh) = context->navMeshInfo;
                 (*(long long*)&record->navMeshes) = 0;
-                long long* newHandle = (long long*)context->unk20;  // src: GUESS (medium) new refcounted handle
+                long long* newHandle = (long long*)context->pathingCell;  // src: GUESS (medium) new refcounted handle
                 Struct_1411b6950_oldHandle* oldHandle = (Struct_1411b6950_oldHandle*)*(long long**)&(*(long long*)&record->pathingCell);  // src: GUESS (medium) previously held handle
                 if (newHandle != (long long*)oldHandle) {
                     if (newHandle != 0)
                         _InterlockedExchangeAdd((long*)&((BSPathingCell*)newHandle)->_refCount, 1);
                     *(long long**)&(*(long long*)&record->pathingCell) = newHandle;
                     if (oldHandle != 0) {
-                        int refBefore = _InterlockedExchangeAdd((long*)&oldHandle->unk08, -1);  // src: GUESS (medium) release old handle
+                        int refBefore = _InterlockedExchangeAdd((long*)&oldHandle->refCount, -1);  // src: GUESS (medium) release old handle
                         if (refBefore == 1)
                             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
                     }
@@ -683,9 +683,9 @@ unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (
         }
     }
 
-    if ((*(short*)&record->triangle) == -1 && context->unk20 != nullptr) {
+    if ((*(short*)&record->triangle) == -1 && context->pathingCell != nullptr) {
         char found = ((VF)(*(const BSPathingCellManager_vtbl**)BSPathingCellManager_pInstance)->GetPathingCell)(  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-            BSPathingCellManager_pInstance, point, (long long*)&context->unk20, (unsigned int*)&(*(long long*)&record->pathingCell));  // src: GUESS (medium) global navmesh info lookup
+            BSPathingCellManager_pInstance, point, (long long*)&context->pathingCell, (unsigned int*)&(*(long long*)&record->pathingCell));  // src: GUESS (medium) global navmesh info lookup
         if (found != '\0') {
             long long navInfo = ((VF)(*(const BSPathing_vtbl**)(*(long long*)&BSPathing_pInstance))->GetPotentialNavMeshInfoForLocation)(  // class: GUESS (confidence: medium) (read, not recorded)
                 (*(long long*)&BSPathing_pInstance), (*(long long*)&record->pathingCell));  // src: GUESS (medium) navmesh info from global map
@@ -1230,8 +1230,8 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
     Struct_1411b81e0_resolved* resolved;  // src: GUESS (medium)
 
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, self);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->unk04);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->unk08);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->y);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->z);
     BSTPathingFactoryManager_Read(aStream, &self->pathingCell);
 
     // Drop the ref at +0x20 if the handle is no longer valid (vslot 0x38 check).
@@ -1259,7 +1259,7 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
 
     aStream->DoRead_6(&self->triangle);
     aStream->DoRead_8(&self->flags);
-    status = ((__int64 (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_8)(aStream, &self->unk2B);
+    status = ((__int64 (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_8)(aStream, &self->clientData);
 
     if (self->navMesh)
         goto LABEL_14;
@@ -1271,8 +1271,8 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
         resolved = (Struct_1411b81e0_resolved*)(*(void* (**)(void*, void*))(*(char**)obj + 8))(obj, self->pathingCell);  // retail 0x1411b82f3: rdx = [a1+0x20] (tested non-null)
     }
     self->navMeshInfoArray = resolved;
-    if (resolved && resolved->unk10 == 1) {
-        status = resolved->unk00;
+    if (resolved && resolved->count == 1) {
+        status = resolved->navMeshes;
         self->navMesh = *(void**)status;
     LABEL_14:
         self->navMeshInfoArray = 0;

@@ -7,10 +7,10 @@ namespace {
 // Struct_140d15900_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d15900_p {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* nextRoot;                        // 08  src: GUESS (medium)
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    char* unk18;  // 18
+    char* prevRoot;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d15900_p) == 0x20, "Struct_140d15900_p layout");
 }
@@ -23,26 +23,26 @@ extern "C" long long sub_140d15900(GVClass_141a288b0* self, GRefCountCollector_3
     {
         Struct_140d15900_p* p = (Struct_140d15900_p*)self->unk68;
         if (p) {
-            if ((--p->unk10 & 0x8000000u) == 0) {
-                p->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                p->unk08 = (char*)prcc->pLastPtr->pNext;
+            if ((--p->refCount & 0x8000000u) == 0) {
+                p->prevRoot = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                p->nextRoot = (char*)prcc->pLastPtr->pNext;
                 *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)p;
                 *(char**)&prcc->pLastPtr->pNext = (char*)p;
                 prcc->pLastPtr = (GRefCountBaseGC_323*)p;
-                p->unk10 |= 0x8000000u;
+                p->refCount |= 0x8000000u;
             }
         }
     }
     {
         Struct_140d15900_p* p = (Struct_140d15900_p*)self->unk70;
         if (p) {
-            if ((--p->unk10 & 0x8000000u) == 0) {
-                p->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                p->unk08 = (char*)prcc->pLastPtr->pNext;
+            if ((--p->refCount & 0x8000000u) == 0) {
+                p->prevRoot = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                p->nextRoot = (char*)prcc->pLastPtr->pNext;
                 *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)p;
                 *(char**)&prcc->pLastPtr->pNext = (char*)p;
                 prcc->pLastPtr = (GRefCountBaseGC_323*)p;
-                p->unk10 |= 0x8000000u;
+                p->refCount |= 0x8000000u;
             }
         }
     }

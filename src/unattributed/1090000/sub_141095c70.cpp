@@ -7,9 +7,9 @@ namespace {
 // Struct_141095c70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141095c70_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC00];
     void* bucketTable;  // C20  src: GUESS (low)
 };
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_141095c70_self) == 0xC28, "Struct_141095c70_self lay
 namespace {
 // Struct_141095c70_bucketNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141095c70_bucketNode {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* ref;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -36,14 +36,14 @@ extern "C" bool sub_141095c70(Struct_141095c70_self* self /* src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, key->unk00);
     char* bucketTable = (char*)self->bucketTable;  // src: GUESS (medium)
     if (bucketTable) {
-        unsigned long long bucketMask = (unsigned)(self->unk0C - 1);  // src: GUESS (medium)
+        unsigned long long bucketMask = (unsigned)(self->capacity - 1);  // src: GUESS (medium)
         unsigned long long bucketIndex = (unsigned long long)hash & bucketMask;  // src: GUESS (medium)
         Struct_141095c70_bucketNode* bucketNode = &((Struct_141095c70_bucketNode*)bucketTable)[bucketIndex];  // src: GUESS (medium)
         if (bucketNode->next != 0) {
             // Walk the chain until the node with a matching key; stop at the chain end.
-            while (bucketNode->unk00 != key->unk00) {
+            while (bucketNode->key != key->unk00) {
                 bucketNode = (Struct_141095c70_bucketNode*)bucketNode->next;
-                if ((char*)bucketNode == (char*)self->unk18)
+                if ((char*)bucketNode == (char*)self->sentinel)
                     return false;
             }
             volatile long* newRef = (volatile long*)bucketNode->ref;  // src: GUESS (medium)

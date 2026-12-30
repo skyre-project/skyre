@@ -13,9 +13,9 @@ struct Struct_140d16250_a1 {
     void* __vftable_GASObjectInterface;  // 20
     unsigned char _pad_28[0x40];
     void* __vftable_GASPrototypeBase;                        // 68
-    long long unk70;                    // 70
-    long long unk78;                    // 78
-    char unk80;                         // 80
+    long long constructorFunction;                    // 70  src: GUESS (medium)
+    long long constructorFrame;                    // 78  src: GUESS (low)
+    char constructorFlags;                         // 80  src: GUESS (low)
     unsigned char _pad_81[0x7];
     long long unk88;                    // 88
     long long unk90;                    // 90
@@ -39,9 +39,9 @@ extern "C" char DAT_141a283d0[];
 
 extern "C" char* sub_140d16250(Struct_140d16250_a1* self, long long** stringContext /* src: GUESS (medium) */, void* prototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */, char initFuncs /* src: GUESS (medium) */) {
     GASObject_ctor_11080((char*)self, (char*)stringContext, prototype);
-    self->unk80 = 0;
-    self->unk70 = 0;
-    self->unk78 = 0;
+    self->constructorFlags = 0;
+    self->constructorFunction = 0;
+    self->constructorFrame = 0;
     self->unk98 = 0;
     self->unk88 = 0;
     self->unk90 = 0;

@@ -8,7 +8,7 @@ namespace {
 // Struct_141334610_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141334610_rdi {
     char* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141334610_rdi) == 0x10, "Struct_141334610_rdi layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141334610_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141334610_a1 {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* callback;                        // 38  src: GUESS (medium)
     void* unk40;                        // 40
 };
 static_assert(sizeof(Struct_141334610_a1) == 0x48, "Struct_141334610_a1 layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_141334610_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141334610_rbx {
     unsigned char _pad_0[0x38];
-    long long unk38;                    // 38
+    long long callback;                    // 38  src: GUESS (medium)
     void* unk40;                        // 40
 };
 static_assert(sizeof(Struct_141334610_rbx) == 0x48, "Struct_141334610_rbx layout");
@@ -47,11 +47,11 @@ extern "C" void* sub_141334610(Struct_141334610_a1* source /* src: GUESS (medium
     char* result;
     try {
         rdi->unk00 = std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-        Struct_141334610_rbx* rbx = (Struct_141334610_rbx*)&rdi->unk08;
-        rbx->unk38 = 0;
-        char* obj = source->unk38;
+        Struct_141334610_rbx* rbx = (Struct_141334610_rbx*)&rdi->callable;
+        rbx->callback = 0;
+        char* obj = source->callback;
         if (obj) {
-            *(void**)&rbx->unk38 = (*(void* (**)(void*, void*))(*(char**)obj))(obj, rbx);
+            *(void**)&rbx->callback = (*(void* (**)(void*, void*))(*(char**)obj))(obj, rbx);
         }
         rbx->unk40 = source->unk40;
         result = (char*)rdi;

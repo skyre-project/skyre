@@ -30,12 +30,12 @@ struct Struct_140bc87e0_cache {
     unsigned char _pad_0[0x40];
     void* slots;                        // 40  src: GUESS (low)
     int probesLeft;                          // 48  src: GUESS (low)
-    int unk4C;                          // 4C
-    int unk50;                          // 50
+    int tombstoneCount;                          // 4C  src: GUESS (medium)
+    int count;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x8];
-    unsigned int unk5C;  // 5C
+    unsigned int lock;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0xC8];
-    unsigned char unk128[0x1];  // 128 only its address is used: extent unknown
+    unsigned char releaseQueue[0x1];  // 128 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc87e0_cache) == 0x130, "Struct_140bc87e0_cache layout");
 }
@@ -55,8 +55,8 @@ extern char DAT_1420c5a50[];  // tombstone marker
 extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (medium) */,
                                    BSResourceCacheEntry* entry /* src: GUESS (medium) */,
                                    int generation /* src: GUESS (low) */) {
-    if (_InterlockedCompareExchange((volatile long*)&cache->unk5C, 0x80000000, 0)) {
-        BSResource_EntryQueue_Push_c8620(&cache->unk128, entry, generation + 1);
+    if (_InterlockedCompareExchange((volatile long*)&cache->lock, 0x80000000, 0)) {
+        BSResource_EntryQueue_Push_c8620(&cache->releaseQueue, entry, generation + 1);
         return 0;
     }
 
@@ -70,8 +70,8 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
         for (;;) {
             if (((char**)slots)[slotIndex] == (char*)entry) {
                 ((char**)slots)[slotIndex] = g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry;  // replace entry with tombstone
-                ++cache->unk4C;
-                --cache->unk50;
+                ++cache->tombstoneCount;
+                --cache->count;
                 retireState = 0;
                 break;
             }
@@ -80,10 +80,10 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
         }
         _mm_mfence();
     }
-    cache->unk5C = 0;  // release try-lock
+    cache->lock = 0;  // release try-lock
     if (retireState) {
         if (retireState != 3 || _InterlockedCompareExchange((volatile long*)&entry->refCount, 0x70000000, 0x40000000) != 0x40000000) {
-            BSResource_EntryQueue_Push_c8620(&cache->unk128, entry, generation + 1);
+            BSResource_EntryQueue_Push_c8620(&cache->releaseQueue, entry, generation + 1);
             return 0;
         }
     }

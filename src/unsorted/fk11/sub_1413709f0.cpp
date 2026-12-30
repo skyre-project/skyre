@@ -8,8 +8,8 @@ namespace {
 // Struct_1413709f0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413709f0_dst_2 {
     unsigned char _pad_0[0x8B0];
-    unsigned char unk8B0[0x210];        // 8B0  src: SHAPE (embedded object: address only)
-    unsigned char unkAC0[0x8];          // AC0  src: SHAPE (embedded object: address only)
+    unsigned char message[0x210];        // 8B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraMessage[0x8];          // AC0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413709f0_dst_2) == 0xAC8, "Struct_1413709f0_dst_2 layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_1413709f0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413709f0_dst {
     unsigned char _pad_0[0x8A8];
-    int unk8A8;                         // 8A8
-    int unk8AC;                         // 8AC
+    int status;                         // 8A8  src: GUESS (medium)
+    int errorCode;                         // 8AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413709f0_dst) == 0x8B0, "Struct_1413709f0_dst layout");
 }
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1413709f0_dst) == 0x8B0, "Struct_1413709f0_dst layou
 namespace {
 // Struct_1413709f0_vp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413709f0_vp {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413709f0_vp) == 0x10, "Struct_1413709f0_vp layout");
 }
@@ -103,8 +103,8 @@ extern "C" __int64 sub_1413709f0(void** client /* src: GUESS (medium) */, HttpRe
     Struct_1413709f0_vp* vp = (Struct_1413709f0_vp*)bnet_HttpResponse_GetErrorMessage(reply, view);
 
     FixedStr512 decoded;
-    const char* p = (const char*)vp->unk00;
-    const char* end = p + vp->unk08;
+    const char* p = (const char*)vp->text;
+    const char* end = p + vp->length;
     bool esc = false;
 
     for (; p != end; ++p) {
@@ -137,11 +137,11 @@ extern "C" __int64 sub_1413709f0(void** client /* src: GUESS (medium) */, HttpRe
     TempRecord rec(reply->status, reply->code, decoded);
 
     Struct_1413709f0_dst* dst = (Struct_1413709f0_dst*)client[0x4605];
-    dst->unk8A8 = rec.f0;
-    dst->unk8AC = rec.f4;
-    ((FixedStr512*)((Struct_1413709f0_dst_2*)dst)->unk8B0)->copy_from(rec.s1);
+    dst->status = rec.f0;
+    dst->errorCode = rec.f4;
+    ((FixedStr512*)((Struct_1413709f0_dst_2*)dst)->message)->copy_from(rec.s1);
     rec.s1.clear();
-    ((FixedStr512*)((Struct_1413709f0_dst_2*)dst)->unkAC0)->copy_from(rec.s2);
+    ((FixedStr512*)((Struct_1413709f0_dst_2*)dst)->extraMessage)->copy_from(rec.s2);
 
     Struct_1413709f0_vtbl* vtbl = (Struct_1413709f0_vtbl*)*client;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(

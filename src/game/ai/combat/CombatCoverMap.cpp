@@ -67,8 +67,8 @@ namespace {
 struct Struct_140812370_val {
     unsigned char _pad_0[0x54];
     float maxSpan;                        // 54  src: GUESS (low)
-    void* unk58;                        // 58
-    unsigned int unk60;                 // 60
+    void* reservations;                        // 58  src: GUESS (medium)
+    unsigned int capacity;                 // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     unsigned int count;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
@@ -78,7 +78,7 @@ static_assert(sizeof(Struct_140812370_val) == 0x70, "Struct_140812370_val layout
 namespace {
 // Struct_140812370_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140812370_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* coverEntry;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -277,7 +277,7 @@ Struct_1408141f0* CombatCoverMap::ReserveCover(Struct_140812370* edge /* src: GU
         Struct_140812370_entry* entry = &((Struct_140812370_entry*)table)[(hash & (self->unk0C - 1))];
         if (entry->next != nullptr) {
             for (;;) {
-                if (entry->unk00 == key) {
+                if (entry->key == key) {
                     coverEntry = (Struct_140812370_val*)entry->coverEntry;
                     goto found;
                 }
@@ -307,12 +307,12 @@ found:
         temp.ptr = nullptr;
         unsigned int idx;
         {
-            FunctorGuard func((char*)&coverEntry->unk58);
-            idx = BSTArrayBase_AddUninitialized(&coverEntry->count, &func, coverEntry->unk60, 0x10);
+            FunctorGuard func((char*)&coverEntry->reservations);
+            idx = BSTArrayBase_AddUninitialized(&coverEntry->count, &func, coverEntry->capacity, 0x10);
         }
         temp.minVal = 0.0f;
         temp.maxVal = maxSpan;
-        Elem10* arr = (Elem10*)coverEntry->unk58;
+        Elem10* arr = (Elem10*)coverEntry->reservations;
         arr[idx] = temp;
         count = coverEntry->count;
     }
@@ -321,7 +321,7 @@ found:
     unsigned int i = 0;
     if (count) {
         do {
-            Elem10* arr = (Elem10*)coverEntry->unk58;
+            Elem10* arr = (Elem10*)coverEntry->reservations;
             if (arr[i].ptr == nullptr) {
                 float half = reserveWidth * kFloat_0p5_copy3;
                 if (offset - half >= arr[i].minVal && half + offset <= arr[i].maxVal) {

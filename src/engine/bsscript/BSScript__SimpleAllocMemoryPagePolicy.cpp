@@ -13,8 +13,8 @@ struct Opaque_1414a3d60_lockHolder;
 namespace {
 // Struct_1414a3c20_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a3c20_lockOwner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a3c20_lockOwner) == 0x8, "Struct_1414a3c20_lockOwner layout");
 }
@@ -134,13 +134,13 @@ LABEL_15:
     lockRecord = lockOwner;
     if (lockRecord) {
         _mm_lfence();
-        if ((unsigned long)lockRecord->unk00 == GetCurrentThreadId()) {
-            if ((long)lockRecord->unk04 == 1) {
-                lockRecord->unk00 = 0;
+        if ((unsigned long)lockRecord->owningThread == GetCurrentThreadId()) {
+            if ((long)lockRecord->lockCount == 1) {
+                lockRecord->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((long volatile*)&lockRecord->unk04, 0, 1);
+                _InterlockedCompareExchange((long volatile*)&lockRecord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((long volatile*)&lockRecord->unk04);
+                _InterlockedDecrement((long volatile*)&lockRecord->lockCount);
             }
         }
     }

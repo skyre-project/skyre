@@ -12,9 +12,9 @@ namespace {
 // Struct_141129570_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141129570_unk10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int splitCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x8];
-    unsigned char unk14;  // 14
+    unsigned char isFixedPool;  // 14  src: GUESS (low)
     unsigned char _pad_15[0x3];
 };
 static_assert(sizeof(Struct_141129570_unk10) == 0x18, "Struct_141129570_unk10 layout");
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_141129570_unk10) == 0x18, "Struct_141129570_unk10 la
 namespace {
 // Struct_141129570_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141129570_a6 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* primitives;                        // 00  src: GUESS (low)
+    void* nodeBuffer;                        // 08  src: GUESS (medium)
+    void* otherNodeBuffer;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141129570_a6) == 0x18, "Struct_141129570_a6 layout");
 }
@@ -59,7 +59,7 @@ extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (m
     Frame f;
     f.v22 = numPrimitives;
     f.v23 = unk04;
-    f.v21 = object->unk00;
+    f.v21 = object->primitives;
     int shiftedCount = numPrimitives;
     splitter->unk70 = 0;
     if (numPrimitives) {
@@ -71,12 +71,12 @@ extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (m
         splitter->unk70 = cnt;
     }
     int nodeCount = 0x1000;
-    if (!((Struct_141129570_unk10*)splitter->unk10)->unk14)
+    if (!((Struct_141129570_unk10*)splitter->unk10)->isFixedPool)
         nodeCount = unk04 + (int)numPrimitives;
 
     splitter->unk20 = 0;
     splitter->unk28 = 0;
-    char* p = (char*)object->unk08;
+    char* p = (char*)object->nodeBuffer;
     unsigned count = 0;
     if (nodeCount > 0) {
         count = nodeCount;
@@ -91,7 +91,7 @@ extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (m
 
     splitter->unk30 = 0;
     splitter->unk38 = 0;
-    char* q = (char*)object->unk10;
+    char* q = (char*)object->otherNodeBuffer;
     if (nodeCount > 0) {
         count = nodeCount;
         do {
@@ -106,7 +106,7 @@ extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (m
     splitter->unk60 = (*(int (**)(void*, unsigned, unsigned))((char*)*nodeAlloc + 0x18))(nodeAlloc, count, numPrimitives);
     splitter->unk68 = (*(void* (**)(void*))((char*)*nodeAlloc + 0x20))(nodeAlloc);
 
-    int numSplitCosts = ((Struct_141129570_unk10*)splitter->unk10)->unk08 + 2;
+    int numSplitCosts = ((Struct_141129570_unk10*)splitter->unk10)->splitCount + 2;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     f.v25 = hkMemoryRouter_easyAlloc((void**)Value->heap, 8 * numSplitCosts);
     f.v24[1] = numSplitCosts;

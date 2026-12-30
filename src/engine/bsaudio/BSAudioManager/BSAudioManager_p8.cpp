@@ -16,7 +16,7 @@ namespace {
 // Struct_140ccb9a0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ccb9a0_self_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char messageQueues[0x8];  // 08  src: GUESS (low) (field of BSAudioManager)
 };
 }
 struct BSAudioManager;
@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_140ccb9a0_event) == 0x40, "Struct_140ccb9a0_event la
 namespace {
 // Struct_140ccb9a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ccb9a0_self {
-    int unk00;  // 00
+    int frontQueue;  // 00  src: GUESS (low) (field of BSAudioManager)
     unsigned char _pad_4[0x168];
-    unsigned char unk16C;  // 16C
+    unsigned char flags;  // 16C  src: GUESS (low) (field of BSAudioManager)
     unsigned char _pad_16D[0x3];
 };
 static_assert(sizeof(Struct_140ccb9a0_self) == 0x170, "Struct_140ccb9a0_self layout");
@@ -157,7 +157,7 @@ void BSAudioManager::FadeTo(int payload /* src: GUESS (low) */, unsigned short p
     SKD_FN(140ccb9a0);
     Struct_140ccb9a0_self* self = (Struct_140ccb9a0_self*)this;
     // flag bit0 at +0x16c gates whether events are queued
-    if ((self->unk16C & 1) != 0) {
+    if ((self->flags & 1) != 0) {
         GLock g;
         Struct_140ccb9a0_event* event = (Struct_140ccb9a0_event*)BSAudioManager_AllocMessage((BSAudioManager*)self, 0);  // src: GUESS (medium)
         ((unsigned*)event)[0] = 0x12;
@@ -169,7 +169,7 @@ void BSAudioManager::FadeTo(int payload /* src: GUESS (low) */, unsigned short p
         event->unk38 = 0;
         event->timeValue = timeValue;
         *(long long*)event->unk24 = 0;
-        AppendNodeToList_d4e30((void*)((long long*)((Struct_140ccb9a0_self_h*)self)->unk08)[(long long)self->unk00], event);
+        AppendNodeToList_d4e30((void*)((long long*)((Struct_140ccb9a0_self_h*)self)->messageQueues)[(long long)self->frontQueue], event);
     }
 }
 

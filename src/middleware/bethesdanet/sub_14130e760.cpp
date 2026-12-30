@@ -6,7 +6,7 @@ namespace {
 // Struct_14130e760_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130e760_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* state;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130e760_a1) == 0x10, "Struct_14130e760_a1 layout");
 }
@@ -15,8 +15,8 @@ namespace {
 // Struct_14130e760_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130e760_p {
     unsigned char _pad_0[0x160];
-    float unk160;                       // 160
-    float unk164;                       // 164
+    float budget;                       // 160  src: GUESS (low)
+    float budgetIncrement;                       // 164  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130e760_p) == 0x168, "Struct_14130e760_p layout");
 }
@@ -42,10 +42,10 @@ extern "C" long long sub_14130e760(Struct_14130e760_a1* self /* src: GUESS (medi
     copy[67] = (void*)source[0x44];
     bnet_DownloadParams_DownloadParams_Move(v6, (char*)(source + 0x45));
     tail = source[0xCA];
-    Struct_14130e760_p* p = (Struct_14130e760_p*)self->unk08;
-    p->unk160 = p->unk164 + p->unk160;
+    Struct_14130e760_p* p = (Struct_14130e760_p*)self->state;
+    p->budget = p->budgetIncrement + p->budget;
     long long result = (unsigned int)_InterlockedExchangeAdd(
-        (volatile long*)(self->unk08 + 0x168), -1);
+        (volatile long*)(self->state + 0x168), -1);
     if (copy[0] && g_bnet_ModDetails_dtor_pItem) {
         typedef long long (*fn_t)(void*);
         result = (long long)g_bnet_ModDetails_dtor_ptr;

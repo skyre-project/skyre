@@ -28,16 +28,16 @@ namespace {
 // Struct_1408f5b60_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f5b60_DAT_143230778 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char graphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f5b60_DAT_143230778) == 0x40, "Struct_1408f5b60_DAT_143230778 layout");
 }
 namespace {
 // Struct_1408f5b60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f5b60_entry {
-    unsigned int unk00;  // 00
+    unsigned int handleFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1408f5b60_unk08* unk08;  // 08
+    Struct_1408f5b60_unk08* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f5b60_entry) == 0x10, "Struct_1408f5b60_entry layout");
 }
@@ -81,8 +81,8 @@ void FirstPersonState::UpdatePitchOffset() {
         unsigned playerFlags = g_pPlayer->cartHandle;  // src: GUESS (low)
         unsigned flagIndex = playerFlags & 0xfffff;  // src: GUESS (low)
         Struct_1408f5b60_entry* entry = (Struct_1408f5b60_entry*)(BSPointerHandleManager_5_HandleEntries + ((unsigned long long)flagIndex << 4));  // src: GUESS (low)
-        bool skipUpdate = ((entry->unk00 & 0x4000000) != 0)  // src: GUESS (low)
-                          && ((((playerFlags ^ entry->unk00)) & 0x3f00000) == 0) && ((entry->unk08->unk08 >> 11) == flagIndex);
+        bool skipUpdate = ((entry->handleFlags & 0x4000000) != 0)  // src: GUESS (low)
+                          && ((((playerFlags ^ entry->handleFlags)) & 0x3f00000) == 0) && ((entry->refObject->unk08 >> 11) == flagIndex);
         if (!skipUpdate) {
             if (this->sittingRotation == 0.0f) {
                 float yaw;  // src: GUESS (low)
@@ -93,7 +93,7 @@ void FirstPersonState::UpdatePitchOffset() {
                 pitch = pitch + offset;
                 this->targetPitchOffset = (pitch * this->currPitchOffsetMult) * -57.295776f;
                 sub_1408f5c40(this);
-                IAnimationGraphManagerHolder_SetGraphVariable((IAnimationGraphManagerHolder*)((Struct_1408f5b60_DAT_143230778*)g_pPlayer)->unk38, g_strPitchOffset, this->currentPitchOffset);
+                IAnimationGraphManagerHolder_SetGraphVariable((IAnimationGraphManagerHolder*)((Struct_1408f5b60_DAT_143230778*)g_pPlayer)->graphHolder, g_strPitchOffset, this->currentPitchOffset);
             }
         }
     }

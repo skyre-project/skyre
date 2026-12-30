@@ -211,7 +211,7 @@ namespace {
 // Struct_1406a7100_pathData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a7100_pathData {
     unsigned char _pad_0[0x8];
-    Struct_1406a7100_pathData_unk08* unk08;  // 08
+    Struct_1406a7100_pathData_unk08* locations;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -322,7 +322,7 @@ namespace {
 // Struct_1406ae9c0_mounter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ae9c0_mounter {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ae9c0_mounter) == 0x28, "Struct_1406ae9c0_mounter layout");
 }
@@ -330,9 +330,9 @@ namespace {
 // Struct_1406ae9c0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ae9c0_cur {
     unsigned char _pad_0[0x200];
-    unsigned int unk200;  // 200
+    unsigned int wantState;  // 200  src: GUESS (low)
     unsigned char _pad_204[0x18];
-    unsigned int unk21C;  // 21C
+    unsigned int currentState;  // 21C  src: GUESS (low)
     unsigned char _pad_220[0x2C];
     unsigned int markerId;  // 24C  src: GUESS (low)
 };
@@ -351,7 +351,7 @@ struct Struct_1406ae9c0_self {
     unsigned char _pad_0[0x50];
     unsigned int markerExtra;  // 50  src: GUESS (low)
     unsigned char _pad_54[0xC];
-    Struct_1406ae9c0_unk60* unk60;  // 60
+    Struct_1406ae9c0_unk60* parentCell;  // 60  src: GUESS (low) (field of Actor)
     unsigned char _pad_68[0x60];
     unsigned int flags;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x2C];
@@ -715,8 +715,8 @@ int Actor::FindClosestReachableLocation(void* pathData__p) {
         float posX = ((TESObjectREFR*)this)->data.location.x;  // src: GUESS (medium)
         float posY = ((TESObjectREFR*)this)->data.location.y;  // src: GUESS (medium)
         float posZ = ((TESObjectREFR*)this)->data.location.z;  // src: GUESS (medium)
-        float* recA = (float*)&pathData->unk08->unk08;  // src: GUESS (low)
-        float* recB = (float*)&pathData->unk08->unk38;  // src: GUESS (low)
+        float* recA = (float*)&pathData->locations->unk08;  // src: GUESS (low)
+        float* recB = (float*)&pathData->locations->unk38;  // src: GUESS (low)
         // Unrolled 4-wide scan over 0x30-byte records.
         do {
             int i = idx;
@@ -749,7 +749,7 @@ int Actor::FindClosestReachableLocation(void* pathData__p) {
     }
     if ((unsigned)idx < count) {
         // Tail: remaining records one at a time.
-        float* rec = (float*)&((float(*)[12])pathData->unk08)[idx];  // src: GUESS (medium)
+        float* rec = (float*)&((float(*)[12])pathData->locations)[idx];  // src: GUESS (medium)
         int prevIndex = bestIndex;  // src: GUESS (medium)
         do {
             float dy = rec[1] - ((TESObjectREFR*)this)->data.location.y;
@@ -887,8 +887,8 @@ long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long lon
     }
     Struct_1406ae9c0_cur* cur;  // src: GUESS (medium) 3D object pointer
     if (self->currentProcess != 0 && (cur = (Struct_1406ae9c0_cur*)AIProcess_GetCharController(self->currentProcess), cur != 0)) {
-        cur->unk21C = flag3D;
-        cur->unk200 = flag3D;
+        cur->currentState = flag3D;
+        cur->wantState = flag3D;
     }
     {
         Struct_1406ae9c0_movementController* movementController = self->movementController;  // src: GUESS (medium) MovementControllerNPC
@@ -897,8 +897,8 @@ long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long lon
     cur = (Struct_1406ae9c0_cur*)((TESObjectREFR*)self)->GetWorldSpace();
     if (cur != 0) {
         unsigned char isInterior = 0;  // src: GUESS (low) bit 0x2000 of parent cell formFlags
-        if (self->unk60 != 0)
-            isInterior = (unsigned char)(self->unk60->unk10 >> 0xd) & 1;
+        if (self->parentCell != 0)
+            isInterior = (unsigned char)(self->parentCell->unk10 >> 0xd) & 1;
         if ((self->flags & 0x1c0000) == 0) {
             if (isInterior != 0) {
                 TESWorldSpace_RemoveFromSky((long long)cur, (long long)self);
@@ -909,7 +909,7 @@ long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long lon
                 if (mounter != 0) {
                     int refCountOld = _InterlockedExchangeAdd((long*)&((Struct_VATS_target*)mounter)->unk28[0], -1);  // src: GUESS (medium) release ref
                     if (((unsigned)(refCountOld - 1) & 0x3ff) == 0)
-                        ((VF)(*(const NiRefObject_vtbl**)((long long)&mounter->unk20))->DeleteThis)((long long)&mounter->unk20);
+                        ((VF)(*(const NiRefObject_vtbl**)((long long)&mounter->handleRefObject))->DeleteThis)((long long)&mounter->handleRefObject);
                 }
             }
         } else if (isInterior == 0) {
@@ -921,7 +921,7 @@ long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long lon
             if (mounter != 0) {
                 int refCountOld = _InterlockedExchangeAdd((long*)&((Struct_VATS_target*)mounter)->unk28[0], -1);  // src: GUESS (medium) release ref
                 if (((unsigned)(refCountOld - 1) & 0x3ff) == 0)
-                    ((VF)(*(const NiRefObject_vtbl**)((long long)&mounter->unk20))->DeleteThis)((long long)&mounter->unk20);
+                    ((VF)(*(const NiRefObject_vtbl**)((long long)&mounter->handleRefObject))->DeleteThis)((long long)&mounter->handleRefObject);
             }
         }
     }

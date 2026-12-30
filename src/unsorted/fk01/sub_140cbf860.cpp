@@ -8,8 +8,8 @@ namespace {
 // Struct_140cbf860_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cbf860_self_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char keyMap[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char cachedMap[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cbf860_self_2) == 0x38, "Struct_140cbf860_self_2 layout");
 }
@@ -20,9 +20,9 @@ struct Struct_140cbf860_self {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x20];
-    int unk38;  // 38
+    int entryCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x14];
-    int unk50;  // 50
+    int cachedCount;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140cbf860_self) == 0x58, "Struct_140cbf860_self layout");
@@ -50,8 +50,8 @@ struct HashMap {
 }  // namespace
 
 extern "C" void sub_140cbf860(Struct_140cbf860_self* self) {
-    if (self->unk50 != 0 && self->unk38 > 0) {
-        HashMap* map1 = (HashMap*)((Struct_140cbf860_self_2*)self)->unk20;
+    if (self->cachedCount != 0 && self->entryCount > 0) {
+        HashMap* map1 = (HashMap*)((Struct_140cbf860_self_2*)self)->keyMap;
         int64_t last = map1->lastFree;
         int32_t idx = 0;
         if ((int32_t)last >= 0) {
@@ -67,7 +67,7 @@ extern "C" void sub_140cbf860(Struct_140cbf860_self* self) {
         int64_t cur = idx;
         if ((int32_t)cur <= map1->lastFree) {
             do {
-                Opaque_140cbf860_found* found = (Opaque_140cbf860_found*)hkCachedHashMap_getWithDefault(((Struct_140cbf860_self_2*)self)->unk30, map1->entries[cur].val, nullptr);
+                Opaque_140cbf860_found* found = (Opaque_140cbf860_found*)hkCachedHashMap_getWithDefault(((Struct_140cbf860_self_2*)self)->cachedMap, map1->entries[cur].val, nullptr);
                 if (found) {
                     sub_140c01330(found, (char*)map1->entries[cur].key);
                 }
@@ -90,6 +90,6 @@ extern "C" void sub_140cbf860(Struct_140cbf860_self* self) {
         }
     }
     self->unk10 = 0;
-    hkMapBase_unsigned_long_long_unsigned_long_long_clear(((Struct_140cbf860_self_2*)self)->unk20);
-    hkCachedHashMap_clear(((Struct_140cbf860_self_2*)self)->unk30);
+    hkMapBase_unsigned_long_long_unsigned_long_long_clear(((Struct_140cbf860_self_2*)self)->keyMap);
+    hkCachedHashMap_clear(((Struct_140cbf860_self_2*)self)->cachedMap);
 }

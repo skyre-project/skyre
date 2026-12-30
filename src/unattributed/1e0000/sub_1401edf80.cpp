@@ -21,7 +21,7 @@ namespace {
 struct Struct_1401edf80_node {
     Struct_1401edf80_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long leafKey;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401edf80_node) == 0x18, "Struct_1401edf80_node layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1401edf80_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401edf80_group {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -53,7 +53,7 @@ extern "C" unsigned sub_1401edf80(Struct_1401edf80_node* node /* src: GUESS (med
         if (group) {
             unsigned childCount = group->childCount;  // src: GUESS (medium)
             for (unsigned i = 0; i < childCount; ++i) {  // src: GUESS (high)
-                Opaque_1401edf80_child* child = (Opaque_1401edf80_child*)((char**)group->unk118)[i];  // src: GUESS (medium)
+                Opaque_1401edf80_child* child = (Opaque_1401edf80_child*)((char**)group->children)[i];  // src: GUESS (medium)
                 if (child) {
                     ++tls_depth_tls5e0;
                     unsigned childResult = sub_1401edf80((Struct_1401edf80_node*)child, key);  // src: GUESS (medium)
@@ -66,7 +66,7 @@ extern "C" unsigned sub_1401edf80(Struct_1401edf80_node* node /* src: GUESS (med
         } else {
             if ((*(char* (**)(char*))(node->unk00)->unk38)((char*)node)) {  // src: GUESS (medium)
                 unsigned leafIndex = tls_index_tls5e4;  // src: GUESS (medium)
-                if (node->unk10 == *key) {
+                if (node->leafKey == *key) {
                     tls_index_tls5e4 = 0;
                     return leafIndex;  // src: GUESS (low)
                 }

@@ -11,7 +11,7 @@
 namespace {
 // Struct_1414df3e0_unk30_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414df3e0_unk30_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char name[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_1414df3e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414df3e0_this {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* loadedParents;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414df3e0_this) == 0x38, "Struct_1414df3e0_this layout");
 }
@@ -27,12 +27,12 @@ static_assert(sizeof(Struct_1414df3e0_this) == 0x38, "Struct_1414df3e0_this layo
 namespace {
 // Struct_1414de410_classRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414de410_classRecord {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     long long unk10;                    // 10
     unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
+    unsigned int linkStateFlags;                 // 20  src: GUESS (low)
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
@@ -43,12 +43,12 @@ static_assert(sizeof(Struct_1414de410_classRecord) == 0x38, "Struct_1414de410_cl
 namespace {
 // Struct_1414de410_newRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414de410_newRecord {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
+    unsigned char name[0x8];           // 08  src: GUESS (medium)
     long long unk10;                    // 10
     unsigned char unk18[0x8];           // 18
-    unsigned int unk20;                 // 20
+    unsigned int linkStateFlags;                 // 20  src: GUESS (low)
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
@@ -102,8 +102,8 @@ namespace {
 // Struct_1414df3e0_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414df3e0_link {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* name;                        // 08  src: GUESS (medium)
+    void* parentType;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414df3e0_link) == 0x18, "Struct_1414df3e0_link layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_1414e1430_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e1430_self {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* objectsToTypecheck;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e1430_self) == 0x58, "Struct_1414e1430_self layout");
 }
@@ -122,9 +122,9 @@ namespace {
 // Struct_1414e1430_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e1430_map {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* bucketArr;  // 28  src: GUESS (low)
 };
@@ -133,7 +133,7 @@ static_assert(sizeof(Struct_1414e1430_map) == 0x30, "Struct_1414e1430_map layout
 namespace {
 // Struct_1414e1430_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e1430_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* info;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -252,11 +252,11 @@ unsigned char BSScript__LinkerProcessor::ResolveTypeName(void* typeName /* src: 
     if (!classRecord) {
         Struct_1414de410_newRecord* newRecord = (Struct_1414de410_newRecord*)MemoryManager_Allocate_0b9f0(0x38);  // src: GUESS (medium)
         if (newRecord) {
-            newRecord->unk00 = 0;
-            BSFixedString_ctor_b1040(&newRecord->unk08, &name);
+            newRecord->refCount = 0;
+            BSFixedString_ctor_b1040(&newRecord->name, &name);
             newRecord->unk10 = 0;
             BSFixedString_ctor_b1040(&newRecord->unk18, InputEvent_QUserEvent_7eed0());
-            newRecord->unk20 &= 0xFF000000u;
+            newRecord->linkStateFlags &= 0xFF000000u;
             newRecord->unk24 &= 0xE0000000u;
             newRecord->unk28 &= 0xFE000000u;
             newRecord->unk30 = 0;
@@ -269,7 +269,7 @@ unsigned char BSScript__LinkerProcessor::ResolveTypeName(void* typeName /* src: 
         BSTHashMap_Insert_c5840((long long)this->classMap + 8, &name, &classRecord);
         BSScript_LinkerProcessor_AllocateScrapEntry((clib::BSScrapArray<void>*)&this->processQueue, (void**)&name);
         usable = true;
-    } else if ((classRecord->unk20 & 3) != 2) {
+    } else if ((classRecord->linkStateFlags & 3) != 2) {
         usable = true;
     }
     if (usable) {
@@ -319,14 +319,14 @@ unsigned char BSScript__LinkerProcessor::LinkParent(void* link__p, void** classN
     unsigned i;  // src: GUESS (medium)
 
     if ((char*)*className != *(char**)GetEmptyUserEvent()) {
-        BSScript_LinkerProcessor_AllocateScrapEntry((clib::BSScrapArray<void>*)(&this->loadedParents), &link->unk08);
+        BSScript_LinkerProcessor_AllocateScrapEntry((clib::BSScrapArray<void>*)(&this->loadedParents), &link->name);
         found = 0xFFFFFFFF;
         count = this->loadedParentsSize;
         i = 0;
         if (count) {
             while (found == 0xFFFFFFFF) {
                 found = i;
-                if (((char**)((Struct_1414df3e0_this*)this)->unk30)[i] != (char*)*className)
+                if (((char**)((Struct_1414df3e0_this*)this)->loadedParents)[i] != (char*)*className)
                     found = 0xFFFFFFFF;
                 if (++i >= count) {
                     if (found == 0xFFFFFFFF)
@@ -336,7 +336,7 @@ unsigned char BSScript__LinkerProcessor::LinkParent(void* link__p, void** classN
             }
             crt_sprintf_s_18990(errorBuf, 0x400u,
                                 "Error: Class \"%s\" found more then once in objects derived from \"%s\" - circular inheritance isn't allowed.",
-                                (char*)*className, (char*)link->unk08);
+                                (char*)*className, (char*)link->name);
             msg = errorBuf;
         } else {
         LABEL_9:
@@ -347,13 +347,13 @@ unsigned char BSScript__LinkerProcessor::LinkParent(void* link__p, void** classN
                                                                                                                                                                                                                            (((unsigned*)parentFound)[8] & 3) == 3)) {
             LABEL_15:
                 // pop the class-name stack: release the BSFixedString slot itself (retail passes its address, lea rcx)
-                BSFixedString_Release((clib::BSFixedString*)ARRAY_ELEMENT(Struct_1414df3e0_unk30_el, (((Struct_1414df3e0_this*)this)->unk30), (unsigned)(this->loadedParentsSize - 1)));
+                BSFixedString_Release((clib::BSFixedString*)ARRAY_ELEMENT(Struct_1414df3e0_unk30_el, (((Struct_1414df3e0_this*)this)->loadedParents), (unsigned)(this->loadedParentsSize - 1)));
                 --this->loadedParentsSize;
                 if (!result)
                     goto LABEL_23;
                 goto LABEL_16;
             }
-            crt_sprintf_s_18990(errorBuf2, 0x400u, "Error: Unable to link \"%s\" - the parent of \"%s\".", (char*)*className, (char*)link->unk08);
+            crt_sprintf_s_18990(errorBuf2, 0x400u, "Error: Unable to link \"%s\" - the parent of \"%s\".", (char*)*className, (char*)link->name);
             msg = errorBuf2;
         }
         BSScript_ErrorLogger_PostError_99d90((char*)self->errorHandler, msg, 2u);
@@ -362,13 +362,13 @@ unsigned char BSScript__LinkerProcessor::LinkParent(void* link__p, void** classN
     }
 LABEL_16:
     // swap the refcounted parent slot: take a ref on the new parent, release the old one
-    oldParent = (volatile long*)link->unk10;
+    oldParent = (volatile long*)link->parentType;
     if (newParent != oldParent) {
         if (newParent) {
             _InterlockedIncrement(newParent);
             newParent = parentFound;
         }
-        *(volatile long**)&link->unk10 = newParent;
+        *(volatile long**)&link->parentType = newParent;
         if (oldParent) {
             if (_InterlockedExchangeAdd(oldParent, 0xFFFFFFFF) == 1) {
                 ((BSScript__ObjectTypeInfo*)oldParent)->Destruct_141491e00();
@@ -405,17 +405,17 @@ void BSScript__LinkerProcessor::TypeCheckObjects() {
     for (unsigned i = 0; i < this->objectsToTypechecksSize; ++i) {
         Ref entryRef;  // src: GUESS (medium)
         entryRef.p = 0;
-        u64* keyPtr = &((u64*)(((Struct_1414e1430_self*)this)->unk50))[i];  // src: GUESS (medium)
+        u64* keyPtr = &((u64*)(((Struct_1414e1430_self*)this)->objectsToTypecheck))[i];  // src: GUESS (medium)
         Struct_1414e1430_map* map = (Struct_1414e1430_map*)this->classMap;  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, *keyPtr);
         char* bucketArr = (char*)map->bucketArr;  // src: GUESS (medium)
         if (!bucketArr) continue;
-        Struct_1414e1430_entry* entry = &((Struct_1414e1430_entry*)bucketArr)[(hash & (map->unk0C - 1))];  // src: GUESS (medium)
+        Struct_1414e1430_entry* entry = &((Struct_1414e1430_entry*)bucketArr)[(hash & (map->capacity - 1))];  // src: GUESS (medium)
         if (!entry->next) continue;
-        while (entry->unk00 != *keyPtr) {
+        while (entry->key != *keyPtr) {
             entry = (Struct_1414e1430_entry*)entry->next;
-            if ((char*)entry == (char*)map->unk18) goto next;
+            if ((char*)entry == (char*)map->sentinel) goto next;
         }
         {
             BSScript__ObjectTypeInfo* info = (BSScript__ObjectTypeInfo*)entry->info;  // src: GUESS (medium)

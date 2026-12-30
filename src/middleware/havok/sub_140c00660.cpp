@@ -6,9 +6,9 @@
 namespace {
 // Struct_140c00660_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c00660_v6 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c00660_v6) == 0x10, "Struct_140c00660_v6 layout");
 }
@@ -23,8 +23,8 @@ extern "C" void* sub_140c00660(void** self, const Opaque_140c00660_a2* data, int
     long long byteCount = size;
     hkaQuantizedAnimationBuilder_align_005d0(self, byteCount);
     Struct_140c00660_v6* object = (Struct_140c00660_v6*)*self;
-    int unk08 = (int)byteCount + object->unk08;
-    int capacity = object->unk0C & 0x3fffffff;
+    int unk08 = (int)byteCount + object->count;
+    int capacity = object->capacityAndFlags & 0x3fffffff;
     if (capacity < unk08) {
         int doubledCapacity = 2 * capacity;
         int newCapacity = unk08;
@@ -32,8 +32,8 @@ extern "C" void* sub_140c00660(void** self, const Opaque_140c00660_a2* data, int
             newCapacity = doubledCapacity;
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, object, newCapacity, 1);
     }
-    object->unk08 = unk08;
+    object->count = unk08;
     Struct_140c00660_v6* d2 = (Struct_140c00660_v6*)*self;
-    char* p = (char*)d2->unk00 + (long long)d2->unk08 - byteCount;
+    char* p = (char*)d2->entries + (long long)d2->count - byteCount;
     return hkString_memCpy(p, data, byteCount);
 }

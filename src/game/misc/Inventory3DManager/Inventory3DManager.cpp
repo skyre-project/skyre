@@ -97,7 +97,7 @@ namespace {
 // Struct_14093e1c0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093e1c0_refObj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14093e1c0_refObj) == 0x10, "Struct_14093e1c0_refObj layout");
@@ -115,7 +115,7 @@ namespace {
 // Struct_14093e1c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093e1c0_entry {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093e1c0_entry) == 0xF8, "Struct_14093e1c0_entry layout");
 }
@@ -295,7 +295,7 @@ namespace {
 struct Struct_14093eb20_req {
     void* resolved;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* modelNode;                        // 10  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -635,7 +635,7 @@ unsigned int Inventory3DManager::UnloadInventoryItem() {
         if (refObj) {
             this->loadTask = nullptr;
             // refcount at +8; last reference drops the object
-            if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                 ((PolymorphicObject*)refObj)->DeletingDtor(1);
         }
     } else if (this->loadedModelCount) {
@@ -644,7 +644,7 @@ unsigned int Inventory3DManager::UnloadInventoryItem() {
             entryBase = (char*)this->loadedModels.unk08;  // heap-allocated array pointer
         unsigned long long lastIdx = (unsigned long long)(unsigned int)((int)this->loadedModelCount - 1);  // src: GUESS (medium) (last entry index)
         Struct_14093e1c0_entry* entry = (Struct_14093e1c0_entry*)*(char**)(entryBase + (lastIdx << 5) + 0x10);  // src: GUESS (medium) (entry object)
-        entry->unkF4 |= 1u;
+        entry->flags |= 1u;
     }
     BSReadWriteLock_LockForWrite((volatile unsigned long*)&this->originalExtra._lock);  // BSReadWriteLock::LockForWrite
     BaseExtraList_RemoveAll((char*)&this->originalExtra, 1);  // BaseExtraList::RemoveAll
@@ -863,7 +863,7 @@ __int64 Inventory3DManager::UnloadModel(void* req__p) {
         resolved = (Struct_14093eb20_resolved*)resolved->unk120;
     }
 
-    NiObject* owner = (NiObject*)req->unk10;  // src: GUESS (medium) refcounted owner
+    NiObject* owner = (NiObject*)req->modelNode;  // src: GUESS (medium) refcounted owner
     if (owner) {
         BSFadeNode* ownerBase = owner->AsFadeNode();  // src: GUESS (low)
         if (ownerBase)
@@ -884,9 +884,9 @@ __int64 Inventory3DManager::UnloadModel(void* req__p) {
         ((TESObject*)resolved)->UnClone3D(arg);
     }
 LABEL_22:
-    UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager_pInstance, (NiNode*)req->unk10, req->unk18);
+    UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager_pInstance, (NiNode*)req->modelNode, req->unk18);
 
-    NiObject* rcPtr = (NiObject*)req->unk10;  // src: GUESS (medium) refcount holder copy
+    NiObject* rcPtr = (NiObject*)req->modelNode;  // src: GUESS (medium) refcount holder copy
     if (rcPtr)
         _InterlockedIncrement((volatile long*)&rcPtr->_refCount);
     __int64 ret = QueueNiRefObjectForDeferredRelease(&rcPtr);  // src: GUESS (low) return value of the bind call
@@ -898,9 +898,9 @@ LABEL_22:
             ret = ((__int64 (*)(__int64))(*(NiObject_vtbl**)rcCopy)->DeleteThis)((long long)rcCopy);
     }
 
-    volatile long* rcOld = (volatile long*)req->unk10;  // src: GUESS (medium)
+    volatile long* rcOld = (volatile long*)req->modelNode;  // src: GUESS (medium)
     if (rcOld) {
-        req->unk10 = 0;
+        req->modelNode = 0;
         if (_InterlockedExchangeAdd(rcOld + 2, 0xFFFFFFFF) == 1)
             return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)rcOld)->DeleteThis)(rcOld);
     }

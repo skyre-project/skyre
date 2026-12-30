@@ -10,13 +10,13 @@ namespace {
 // Struct_1413e07b0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is HttpResponse, field names from there)
 struct Struct_1413e07b0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int state;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x14];
     long long cached;                    // 20  src: GUESS (low)
-    unsigned char unk28[0x620];         // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk648[0x1790];       // 648  src: SHAPE (embedded object: address only)
-    unsigned char unk1DD8[0x50];        // 1DD8  src: SHAPE (embedded object: address only)
-    long long unk1E28;                  // 1E28
+    unsigned char cachedText[0x620];         // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char document[0x1790];       // 648  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rootNode[0x50];        // 1DD8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long fallbackText;                  // 1E28  src: GUESS (low)
     long long context;                  // 1E30
 };
 static_assert(sizeof(Struct_1413e07b0_self) == 0x1E38, "Struct_1413e07b0_self layout");
@@ -30,18 +30,18 @@ extern "C" long long* sub_1413e07b0(Struct_1413e07b0_self* self, long long* out)
     long long cached = self->cached;
     if (cached != 0) {
         out[1] = cached;
-        out[0] = (long long)&self->unk28;
+        out[0] = (long long)&self->cachedText;
         return out;
     }
     volatile long long tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
-    bnet_JsonDocument_Parse(&self->unk648);
-    if (bnet_JsonNode_ReadStringView(&self->unk1DD8, str_platformMessage, (void*)tmp) != 0) {
-        bnet_JsonDocument_Parse(&self->unk648);
-        if (bnet_JsonNode_ReadStringView(&self->unk1DD8, str_message, (void*)tmp) != 0) {
-            if (self->unk08 > 2) {
-                long long a = self->unk1E28;
+    bnet_JsonDocument_Parse(&self->document);
+    if (bnet_JsonNode_ReadStringView(&self->rootNode, str_platformMessage, (void*)tmp) != 0) {
+        bnet_JsonDocument_Parse(&self->document);
+        if (bnet_JsonNode_ReadStringView(&self->rootNode, str_message, (void*)tmp) != 0) {
+            if (self->state > 2) {
+                long long a = self->fallbackText;
                 long long b = self->context;
                 out[0] = a;
                 out[1] = b;

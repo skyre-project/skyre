@@ -336,18 +336,18 @@ struct Struct_1407d8b60_animContainer {
     unsigned char _pad_0[0x8];
     Struct_1407d8b60_unk08_el* animObject;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int objectCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d8b60_animContainer) == 0x28, "Struct_1407d8b60_animContainer layout");
 }
 namespace {
 // Struct_1407d8b60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407d8b60_entry {
-    int unk00;  // 00
+    int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* animObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d8b60_entry) == 0x10, "Struct_1407d8b60_entry layout");
 }
@@ -660,16 +660,16 @@ volatile long* AnimationObjects::ShowDebugText(void* logger__p, int* filterType 
     SKD_FN(1407d8b60);
     Struct_1407d8b60_animContainer* animContainer /* src: GUESS (medium) */ = (Struct_1407d8b60_animContainer*)this;
     Struct_1407d8b60_logger* logger /* src: GUESS (medium) */ = (Struct_1407d8b60_logger*)logger__p;
-    volatile long* lock = (volatile long*)&animContainer->unk20;  // src: GUESS (medium) spin lock at +0x20
+    volatile long* lock = (volatile long*)&animContainer->lock;  // src: GUESS (medium) spin lock at +0x20
     SpinGuard g{lock};  // src: GUESS (low)
     while (_InterlockedCompareExchange(lock, 1, 0))
         ((void (*)(unsigned long))Sleep)(0);
     _mm_mfence();
-    for (unsigned int i = 0; i < animContainer->unk18; i++) {
+    for (unsigned int i = 0; i < animContainer->objectCount; i++) {
         Struct_1407d8b60_entry* entry = (Struct_1407d8b60_entry*)(animContainer->animObject)[(unsigned long long)i].unk00;  // src: GUESS (medium) 0x28-byte entries
-        if (entry->unk00 == *filterType) {
+        if (entry->handle == *filterType) {
             Struct_1407d8b60_vtbl* vtbl = logger->unk00;  // src: GUESS (medium) logger's vtable pointer
-            void* obj = entry->unk08;
+            void* obj = entry->animObject;
             void* objName = (*(void* (**)(void*))(*(char**)obj + 0x190))(obj);  // src: GUESS (low) name getter, slot 0x190
             (*(void (**)(void*, int, int, const char*, ...))vtbl->unk30)(logger, 0, 1, "AnimObj - '%s'", objName);
         }

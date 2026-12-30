@@ -64,7 +64,7 @@ namespace {
 // Struct_1404158d0_prevWeather_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404158d0_prevWeather_h {
     unsigned char _pad_0[0x7D8];
-    unsigned char unk7D8[0x8];  // 7D8
+    unsigned char imageSpaces[0x8];  // 7D8  src: GUESS (low) (field of TESWeather)
 };
 }
 
@@ -79,7 +79,7 @@ struct Struct_140415b80_lastWeather_h {
 namespace {
 // Struct_140418f10_140418f10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140418f10_140418f10_el {
-    unsigned int unk00;                 // 00
+    unsigned int refHandle;                 // 00  src: GUESS (medium)
     unsigned char unk04;                // 04
     unsigned char _pad_5[0x3];          // 05
 };
@@ -116,7 +116,7 @@ namespace {
 // Struct_1404158d0_is: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404158d0_is {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char data[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESImageSpace)
 };
 static_assert(sizeof(Struct_1404158d0_is) == 0x28, "Struct_1404158d0_is layout");
 }
@@ -181,7 +181,7 @@ namespace {
 // Struct_140416a20_colorOut: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140416a20_colorOut {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lastColors;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140416a20_colorOut) == 0x10, "Struct_140416a20_colorOut layout");
 }
@@ -589,10 +589,10 @@ extern "C" void operator_delete_sized(void* p, unsigned int size);  // 1415a743c
 namespace {
 // Struct_140418f10_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140418f10_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x1];  // 10 only its address is used: extent unknown
+    unsigned char count[0x1];  // 10 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140418f10_arr) == 0x18, "Struct_140418f10_arr layout");
 }
@@ -947,26 +947,26 @@ void Sky::BlendWeatherImageSpaces(unsigned idx1 /* src: GUESS (medium) (first im
 
     Struct_1404158d0_is* is = (Struct_1404158d0_is*)WeatherImageSpaceInlined((char*)this->currentWeather, idx1);  // src: GUESS (high) (image space pointer from weather table)
     if (is)
-        ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->unk20, timePct * this->currentWeatherPct);
+        ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->data, timePct * this->currentWeatherPct);
 
     if (blendTime) {
         is = (Struct_1404158d0_is*)WeatherImageSpaceInlined((char*)this->currentWeather, idx2);
         if (is)
-            ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->unk20, (1.0f - timePct) * this->currentWeatherPct);
+            ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->data, (1.0f - timePct) * this->currentWeatherPct);
     }
 
     char* prevWeather = (char*)this->lastWeather;  // src: GUESS (medium) (previous weather record)
     if (prevWeather && 1.0f > this->currentWeatherPct) {
-        is = (Struct_1404158d0_is*)((char**)((Struct_1404158d0_prevWeather_h*)prevWeather)->unk7D8)[(uintptr_t)idx1];
+        is = (Struct_1404158d0_is*)((char**)((Struct_1404158d0_prevWeather_h*)prevWeather)->imageSpaces)[(uintptr_t)idx1];
         if (is || (is = (Struct_1404158d0_is*)DefaultImageSpace()) != nullptr || (is = (Struct_1404158d0_is*)DefaultImageSpace()) != nullptr)
-            ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->unk20, (1.0f - this->currentWeatherPct) * timePct);
+            ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->data, (1.0f - this->currentWeatherPct) * timePct);
 
         if (blendTime) {
             is = (Struct_1404158d0_is*)((TESForm*)this->lastWeather)->GetImageSpace(idx2);
             if (!is)
                 is = (Struct_1404158d0_is*)DefaultImageSpace();
             if (is)
-                ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->unk20, (1.0f - timePct) * (1.0f - this->currentWeatherPct));
+                ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->data, (1.0f - timePct) * (1.0f - this->currentWeatherPct));
         }
     }
 }
@@ -1243,7 +1243,7 @@ namespace {
 // Struct_140416a20_srcA_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140416a20_srcA_a {
     unsigned char _pad_0[0x698];
-    int unk698[1];  // 698
+    int colorData[1];  // 698  src: GUESS (medium)
 };
 }
 
@@ -1251,7 +1251,7 @@ namespace {
 // Struct_140416a20_srcB_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140416a20_srcB_a {
     unsigned char _pad_0[0x698];
-    int unk698[1];  // 698
+    int colorData[1];  // 698  src: GUESS (medium)
 };
 }
 
@@ -1265,14 +1265,14 @@ unsigned int Sky::FillColorBlendColors(int* colorOut /* src: GUESS (medium) */, 
     unsigned int ret = 0;  // src: GUESS (medium)
     if (srcA) {
         long long base = 4LL * baseIndex;  // src: GUESS (medium)
-        colorOut[0] = ((Struct_140416a20_srcA_a*)srcA)->unk698[(base + *idxA)];
-        colorOut[1] = ((Struct_140416a20_srcA_a*)srcA)->unk698[(base + *idxB)];
+        colorOut[0] = ((Struct_140416a20_srcA_a*)srcA)->colorData[(base + *idxA)];
+        colorOut[1] = ((Struct_140416a20_srcA_a*)srcA)->colorData[(base + *idxB)];
         if (srcB) {
-            colorOut[2] = ((Struct_140416a20_srcB_a*)srcB)->unk698[(base + *idxA)];
-            ret = colorOut[3] = ((Struct_140416a20_srcB_a*)srcB)->unk698[(base + *idxB)];
+            colorOut[2] = ((Struct_140416a20_srcB_a*)srcB)->colorData[(base + *idxA)];
+            ret = colorOut[3] = ((Struct_140416a20_srcB_a*)srcB)->colorData[(base + *idxB)];
         } else {
             // null second source: clear the upper two slots and bail out
-            ((Struct_140416a20_colorOut*)colorOut)->unk08 = 0;
+            ((Struct_140416a20_colorOut*)colorOut)->lastColors = 0;
             return 0;
         }
     }
@@ -1895,16 +1895,16 @@ void Sky::AddSkyStaticReference(unsigned* idp /* src: GUESS (medium) form id */)
         unsigned idx;  // src: GUESS (medium) index returned by search, 0xffffffff if absent
         {
             Functor f(((char*)arr));  // src: GUESS (low) comparison functor for search
-            idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+            idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);
         }
         if (idx != 0xffffffff) {
-            char* d = (char*)arr->unk00;  // src: GUESS (medium) array data buffer
-            *(unsigned*)&((Struct_140418f10_140418f10_el*)d)[(unsigned long long)idx].unk00 = id;
+            char* d = (char*)arr->entries;  // src: GUESS (medium) array data buffer
+            *(unsigned*)&((Struct_140418f10_140418f10_el*)d)[(unsigned long long)idx].refHandle = id;
             ((Struct_140418f10_140418f10_el*)d)[(unsigned long long)idx].unk04 = 0;
         }
         unsigned fl = this->flags;  // src: GUESS (high) saved flags before clearing bit 22
         this->flags = fl & 0xffbfffff;
-        this->UpdateSkyStaticReference((int*)&((unsigned long long*)arr->unk00)[(unsigned long long)idx]);
+        this->UpdateSkyStaticReference((int*)&((unsigned long long*)arr->entries)[(unsigned long long)idx]);
         if ((fl >> 0x16) & 1)
             this->flags |= 0x400000;
         else

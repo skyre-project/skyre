@@ -18,7 +18,7 @@ namespace {
 // Struct_141160d80_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141160d80_body {
     unsigned char _pad_0[0xC8];
-    unsigned long long unkC8;  // C8
+    unsigned long long broadPhaseSpace;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141160d80_body) == 0xD0, "Struct_141160d80_body layout");
 }
@@ -36,11 +36,11 @@ struct Struct_141160d80_a2 {
     unsigned char _pad_8[0x8];
     unsigned long long transform;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20;  // 20
+    unsigned char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0xF];
-    unsigned int unk30;  // 30
+    unsigned int boundsMinX;  // 30  src: GUESS (low)
     unsigned char _pad_34[0xC];
-    unsigned int unk40;  // 40
+    unsigned int boundsMaxX;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_141160d80_a2) == 0x48, "Struct_141160d80_a2 layout");
@@ -63,18 +63,18 @@ void hkpCollidableMediator::projectPrimitive_141160d80(void* a2__p, uint16_t* qu
     (void)a1;
     QuantizedAabb q;
 
-    if ((const uint32_t)primitive->unk30 <= (const uint32_t)primitive->unk40) {
+    if ((const uint32_t)primitive->boundsMinX <= (const uint32_t)primitive->boundsMaxX) {
         q = *(const QuantizedAabb*)((const char*)primitive + 0x30);
     } else {
         __m128 aabb[2];
         Struct_141160d80_shape* shape = primitive->shape;
         const Opaque_141160d80_transform* transform = (Opaque_141160d80_transform*)primitive->transform;
-        const Struct_141160d80_body* body = (Struct_141160d80_body*)*(const char* const*)((const char*)&primitive->transform + (const int8_t)primitive->unk20);
+        const Struct_141160d80_body* body = (Struct_141160d80_body*)*(const char* const*)((const char*)&primitive->transform + (const int8_t)primitive->ownerOffset);
 
         typedef void (*GetAabbFn)(void*, const void*, float, __m128*);
         (*(GetAabbFn*)(shape->unk00)->unk38)(shape, transform, 0.0f, aabb);
 
-        const __m128* space = (const __m128* const)body->unkC8;
+        const __m128* space = (const __m128* const)body->broadPhaseSpace;
         __m128 minV = _mm_mul_ps(_mm_add_ps(space[3], aabb[0]), space[5]);
         __m128 maxV = _mm_mul_ps(_mm_add_ps(space[4], aabb[1]), space[5]);
         minV = _mm_max_ps(_mm_min_ps(minV, hkVector4Util_hkAabbUint32MaxVal), kVec4_Zero_copy2);

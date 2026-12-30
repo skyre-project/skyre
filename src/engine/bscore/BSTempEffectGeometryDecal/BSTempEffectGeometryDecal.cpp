@@ -35,10 +35,10 @@ namespace {
 // Struct_1404aaed0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404aaed0_node {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0xC];           // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0xC];           // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk94[0xC];           // 94  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char rotateRowX[0xC];           // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotateRowY[0xC];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotateRowZ[0xC];           // 94  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char worldTranslate[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404aaed0_node) == 0xA8, "Struct_1404aaed0_node layout");
 }
@@ -47,8 +47,8 @@ namespace {
 // Struct_1404aaed0_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404aaed0_request {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long texSet;           // 38  src: GUESS (medium)
+    unsigned long long altTexSet;           // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404aaed0_request) == 0x48, "Struct_1404aaed0_request layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_1404aaed0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404aaed0_target {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404aaed0_target) == 0x38, "Struct_1404aaed0_target layout");
 }
@@ -221,8 +221,8 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
     this->attachedGeometryParent = nullptr;
     this->decalNode = nullptr;
     this->queuedDecal = nullptr;
-    *(uint64_t*)&this->texSet = ((Struct_1404aaed0_request*)request)->unk38;
-    *(uint64_t*)&this->texSet2 = ((Struct_1404aaed0_request*)request)->unk40;
+    *(uint64_t*)&this->texSet = ((Struct_1404aaed0_request*)request)->texSet;
+    *(uint64_t*)&this->texSet2 = ((Struct_1404aaed0_request*)request)->altTexSet;
     *(uint64_t*)&this->origin.x = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
     *(uint64_t*)&this->origin.z = 0;
     *(uint64_t*)&this->direction.y = 0;
@@ -231,17 +231,17 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
     *(uint8_t*)&this->fading = 0;
 
     Assign((RefObj**)&this->attachedGeometry, target);
-    Assign((RefObj**)&this->attachedGeometryParent, (RefObj*)((Struct_1404aaed0_target*)target)->unk30);
+    Assign((RefObj**)&this->attachedGeometryParent, (RefObj*)((Struct_1404aaed0_target*)target)->parent);
     this->width = width;
 
     const Struct_1404aaed0_node* node = (Struct_1404aaed0_node*)this->attachedGeometry;  // src: GUESS (medium)
-    __m128 nodePos = LoadVec3(&node->unkA0);  // src: GUESS (medium)
+    __m128 nodePos = LoadVec3(&node->worldTranslate);  // src: GUESS (medium)
 
     Mat4 m;  // src: GUESS (low)
     m.r3 = kVec4_0_0_0_1_copy4;
-    m.r0 = LoadVec3(&node->unk7C);
-    m.r1 = LoadVec3(&node->unk88);
-    m.r2 = LoadVec3(&node->unk94);
+    m.r0 = LoadVec3(&node->rotateRowX);
+    m.r1 = LoadVec3(&node->rotateRowY);
+    m.r2 = LoadVec3(&node->rotateRowZ);
 
     __m128 scratch[11];  // src: GUESS (low) retail [rsp+0x70]: the determinant out slot
     Mat4 inv = InvertMatrix4(scratch, m);  // src: GUESS (medium)

@@ -21,18 +21,18 @@ struct Struct_NiPSysData_particleInfo_el {
 namespace {
 // Struct_140fb74c0_position_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140fb74c0_position_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140fb74c0_position: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140fb74c0_position {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -121,11 +121,11 @@ char NiPSysPositionModifier::Update(float time /* src: GUESS (medium) */, NiPSys
         u64 vec = 3 * vertex;  // src: GUESS (low)
         float elapsed = time - particle[5];  // src: GUESS (medium)
         float clampedTime = (elapsed > 0.0f) ? elapsed : 0.0f;  // src: GUESS (medium)
-        float newX = (clampedTime * particle[0]) + ((Struct_140fb74c0_position_el*)position)[vertex].unk00;  // src: GUESS (medium)
-        float newZ = (particle[2] * clampedTime) + ((Struct_140fb74c0_position_el*)position)[vertex].unk08;  // src: GUESS (medium)
-        ((Struct_140fb74c0_position*)(&((unsigned int*)position)[vec]))->unk04 = (particle[1] * clampedTime) + ((Struct_140fb74c0_position_el*)position)[vertex].unk04;
-        ((Struct_140fb74c0_position*)(&((unsigned int*)position)[vec]))->unk00 = newX;
-        ((Struct_140fb74c0_position*)(&((unsigned int*)position)[vec]))->unk08 = newZ;
+        float newX = (clampedTime * particle[0]) + ((Struct_140fb74c0_position_el*)position)[vertex].x;  // src: GUESS (medium)
+        float newZ = (particle[2] * clampedTime) + ((Struct_140fb74c0_position_el*)position)[vertex].z;  // src: GUESS (medium)
+        ((Struct_140fb74c0_position*)(&((unsigned int*)position)[vec]))->y = (particle[1] * clampedTime) + ((Struct_140fb74c0_position_el*)position)[vertex].y;
+        ((Struct_140fb74c0_position*)(&((unsigned int*)position)[vec]))->x = newX;
+        ((Struct_140fb74c0_position*)(&((unsigned int*)position)[vec]))->z = newZ;
         particle[5] = time;  // record the time this particle was last integrated
     }
     return 1;

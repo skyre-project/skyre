@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140ac0630_a2) == 0x10, "Struct_140ac0630_a2 layout")
 namespace {
 // Struct_140ac0630_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac0630_o {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* textData;                        // 00  src: GUESS (medium)
+    int textSize;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac0630_o) == 0x10, "Struct_140ac0630_o layout");
 }
@@ -45,9 +45,9 @@ extern "C" void* sub_140ac0630(Opaque_140ac0630_a1* a1, Struct_140ac0630_a2* sou
     sb.data = sb.inl;
     sb.inl[0] = 0;
     Struct_140ac0630_o* o = (Struct_140ac0630_o*)ReturnArgument_aebb0((char*)&sb);
-    o->unk00 = sb.inl2;
-    o->unk08 = 0x80;
-    o->unk0C = 0x80000080;
+    o->textData = sb.inl2;
+    o->textSize = 0x80;
+    o->capacityAndFlags = 0x80000080;
     hkScanReportUtil_memorySizeToText(source->unk00, source->unk08, &sb);
     hkOstream_isOk(a1, &sb);
     sb.size = 0;

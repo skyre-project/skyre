@@ -22,8 +22,8 @@ namespace {
 // Struct_140450620_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140450620_self {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 08  src: GUESS (medium)
+    unsigned long long target;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140450620_self) == 0x18, "Struct_140450620_self layout");
 }
@@ -48,15 +48,15 @@ extern "C" char DAT_1418c4b18[];
 void* BGSPackageDataPointerTemplate::Destruct_IPackageData() {
     SKD_FN(140450620);
     Struct_140450620_self* self /* src: GUESS (medium) */ = (Struct_140450620_self*)this;
-    uintptr_t heldBlock = self->unk10;  // src: GUESS (low)
+    uintptr_t heldBlock = self->target;  // src: GUESS (low)
     self->unk00 = (uintptr_t)BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName_vftable;
     if (heldBlock) {
         PackageTarget_dtor((void*)heldBlock);
         operator_delete_sized((void*)heldBlock, 0x18);
     }
-    self->unk08 &= ~(uintptr_t)3;
+    self->name &= ~(uintptr_t)3;
     self->unk00 = (uintptr_t)BGSNamedPackageData_IPackageData_vftable;
-    BSFixedString_Release(&self->unk08);
+    BSFixedString_Release(&self->name);
     self->unk00 = (uintptr_t)IPackageData_vftable;
     return IPackageData_vftable;
 }

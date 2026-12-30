@@ -7,8 +7,8 @@ namespace {
 // Struct_140b3c8d0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3c8d0_v9 {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[0x400];        // 2B0  src: SHAPE (embedded object: address only)
-    unsigned char unk6B0[0x8];          // 6B0  src: SHAPE (embedded object: address only)
+    unsigned char primaryTypes[0x400];        // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char alternateTypes[0x8];          // 6B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b3c8d0_v9) == 0x6B8, "Struct_140b3c8d0_v9 layout");
 }
@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_140b3c8d0_v9) == 0x6B8, "Struct_140b3c8d0_v9 layout"
 namespace {
 // Struct_140b3c8d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3c8d0_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* firstBody;                        // 00  src: GUESS (low)
+    void* secondBody;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* table;                        // 18  src: GUESS (low)
-    void* unk20;                        // 20
+    void* collector;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b3c8d0_a1) == 0x28, "Struct_140b3c8d0_a1 layout");
 }
@@ -39,14 +39,14 @@ extern "C" void* sub_140b3c8d0(Struct_140b3c8d0_a1* input /* src: GUESS (medium)
     *statusFlags &= 8u;
     *statusFlags |= 6u;
     Struct_140b3c8d0_tbl* tbl = (Struct_140b3c8d0_tbl*)input->table;
-    char* unk00 = (char*)input->unk00;
-    char* unk08 = (char*)input->unk08;
-    void* unk20 = input->unk20;
+    char* unk00 = (char*)input->firstBody;
+    char* unk08 = (char*)input->secondBody;
+    void* unk20 = input->collector;
     Struct_140b3c8d0_v9* dispatcher = (Struct_140b3c8d0_v9*)tbl->dispatcher;
     long long typeA = *(int*)(*(char**)unk00 + 0x18);
-    char* unk6B0 = (char*)&dispatcher->unk6B0;
+    char* unk6B0 = (char*)&dispatcher->alternateTypes;
     if (!tbl->unk28)
-        unk6B0 = (char*)&dispatcher->unk2B0;
+        unk6B0 = (char*)&dispatcher->primaryTypes;
     unsigned char kind = *(unsigned char*)(unk6B0 + 0x20 * typeA + (long long)*(int*)(*(char**)unk08 + 0x18));
     typedef long long (*Handler)(void*, void*, void*, void*);
     Handler fn = *(Handler*)((char*)dispatcher + 0x28 * (unsigned long long)kind + 0xAB0);

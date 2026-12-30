@@ -7,7 +7,7 @@ namespace {
 // Struct_1405276f0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405276f0_item {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionLayer;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405276f0_item) == 0x30, "Struct_1405276f0_item layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1405276f0_item) == 0x30, "Struct_1405276f0_item layo
 namespace {
 // Struct_1405276f0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405276f0_list {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08
+    unsigned char entries[0x10];          // 08  src: GUESS (medium)
     unsigned int elemCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -46,9 +46,9 @@ extern "C" void sub_1405276f0(Struct_1405276f0_list* list /* src: GUESS (low) */
     uintptr_t elemCount = list->elemCount;  // src: GUESS (medium)
     if (!elemCount)
         return;
-    char** begin = (char**)(&list->unk08);  // src: GUESS (medium)
+    char** begin = (char**)(&list->entries);  // src: GUESS (medium)
     char** it = begin;  // src: GUESS (medium)
-    if (list->unk00 >= 0) {
+    if (list->capacity >= 0) {
         it = (char**)*begin;
         begin = it;
     }
@@ -56,7 +56,7 @@ extern "C" void sub_1405276f0(Struct_1405276f0_list* list /* src: GUESS (low) */
     while (it != last) {
         if (target->unk21) {
             Struct_1405276f0_item* item = (Struct_1405276f0_item*)*it;  // src: GUESS (medium)
-            if ((item->unk2C & 0x7F) == 0x24) {
+            if ((item->collisionLayer & 0x7F) == 0x24) {
                 IAllocatorFunctor func;
                 func.vt = vtbl_1417efb40;
                 func.alloc = (char*)target;

@@ -105,7 +105,7 @@ namespace {
 // Struct_1408354c0_ptr2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408354c0_ptr2_2 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408354c0_ptr2_2) == 0xC0, "Struct_1408354c0_ptr2_2 layout");
 }
@@ -114,7 +114,7 @@ namespace {
 struct Struct_1408354c0_a1 {
     unsigned char _pad_0[0x24];
     float totalMagnitude;                        // 24
-    unsigned int unk28;                 // 28
+    unsigned int actorValue;                 // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408354c0_a1) == 0x2C, "Struct_1408354c0_a1 layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_1408354c0_ptr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408354c0_ptr2 {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408354c0_ptr2) == 0xCC, "Struct_1408354c0_ptr2 layout");
 }
@@ -429,13 +429,13 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* controller 
     }
 
     if (ptr2) {
-        int av = self->unk28;
-        if (av != 0x18 || (ptr2->unkC8 & 0x1E00000) != 0x1000000) {
+        int av = self->actorValue;
+        if (av != 0x18 || (ptr2->stateFlags & 0x1E00000) != 0x1000000) {
             float mult = CombatAIFormulas_CalcRestorePercentage(ptr1, av) + fCombatRestoreStopCastThreshold;
-            char* avOwner = (char*)((Struct_1408354c0_ptr2_2*)ptr2)->unkB8;
-            float cur = (*(float (**)(char*, unsigned int))(*(char**)avOwner + 0x18))(avOwner, self->unk28);
+            char* avOwner = (char*)((Struct_1408354c0_ptr2_2*)ptr2)->actorValueOwner;
+            float cur = (*(float (**)(char*, unsigned int))(*(char**)avOwner + 0x18))(avOwner, self->actorValue);
             if (magnitude + self->totalMagnitude > cur * mult) {
-                float val = CombatAIFormulas_CalcRestoreRestrictTime(self->unk28);
+                float val = CombatAIFormulas_CalcRestoreRestrictTime(self->actorValue);
                 EventPair pair;
                 pair.a = AITimer_fTimer;
                 pair.b = val;

@@ -5,10 +5,10 @@
 namespace {
 // Struct_14011f560_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011f560_a1 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011f560_a1) == 0x18, "Struct_14011f560_a1 layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14011f560_a1) == 0x18, "Struct_14011f560_a1 layout")
 namespace {
 // Struct_14011f560_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011f560_a2 {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -35,23 +35,23 @@ extern "C" char DAT_1417e1408[];
 extern "C" char* sub_14011f560(Struct_14011f560_a1* arrayRoot /* src: GUESS (medium) */, Struct_14011f560_a2* sourceList /* src: GUESS (medium) */) {
   void* functorBuf[6];
   BSTArrayHeapAllocator_ctor((char*)arrayRoot);
-  BSTArrayBase_ctor((char*)&arrayRoot->unk10);
+  BSTArrayBase_ctor((char*)&arrayRoot->count);
   functorBuf[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
   functorBuf[1] = arrayRoot;
-  BSTArrayBase_InitialReserve((char*)&arrayRoot->unk10, (void***)functorBuf, sourceList->count, 8);
+  BSTArrayBase_InitialReserve((char*)&arrayRoot->count, (void***)functorBuf, sourceList->count, 8);
   unsigned int cnt = sourceList->count;
   if (cnt) {
-    void** p = (void**)sourceList->unk00;
+    void** p = (void**)sourceList->entries;
     void** e = p + cnt;
     if (p != e) {
       do {
         functorBuf[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functorBuf[1] = arrayRoot;
-        unsigned int idx = BSTArrayBase_AddUninitialized((unsigned*)&arrayRoot->unk10, (IAllocatorFunctor*)functorBuf,
-                                         arrayRoot->unk08, 8);
+        unsigned int idx = BSTArrayBase_AddUninitialized((unsigned*)&arrayRoot->count, (IAllocatorFunctor*)functorBuf,
+                                         arrayRoot->capacity, 8);
         functorBuf[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         if (idx != 0xFFFFFFFFu) {
-          void** slot = (void**)(arrayRoot->unk00) + idx;
+          void** slot = (void**)(arrayRoot->entries) + idx;
           *slot = *p;
         }
         ++p;

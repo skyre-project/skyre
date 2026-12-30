@@ -7,9 +7,9 @@
 namespace {
 // Struct_140de7760_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de7760_p {
-    long long unk00;                    // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    long long startTicks;                    // 00  src: GUESS (medium)
+    void* statistics;                        // 08  src: GUESS (medium)
+    unsigned int statId;                 // 10  src: GUESS (low)
     unsigned int unk14;                 // 14
 };
 static_assert(sizeof(Struct_140de7760_p) == 0x18, "Struct_140de7760_p layout");
@@ -20,8 +20,8 @@ extern "C" void sub_140dea9b0(void*, unsigned int, unsigned int, long long);
 
 extern "C" void sub_140de7760(Struct_140de7760_p* timer /* src: GUESS (low) */) {
     Struct_140de7760_p* p = timer;
-    if (p->unk08) {
+    if (p->statistics) {
         s64 v = GTimer_GetProfileTicks();
-        sub_140dea9b0(p->unk08, p->unk10, p->unk14, v - p->unk00);
+        sub_140dea9b0(p->statistics, p->statId, p->unk14, v - p->startTicks);
     }
 }

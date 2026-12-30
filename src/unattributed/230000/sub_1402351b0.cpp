@@ -16,9 +16,9 @@ namespace {
 // Struct_1402351b0_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402351b0_o {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESBoundObject)
     unsigned char _pad_1B[0x101];
-    float unk11C;  // 11C
+    float damage;  // 11C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402351b0_o) == 0x120, "Struct_1402351b0_o layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_1402351b0_o) == 0x120, "Struct_1402351b0_o layout");
 namespace {
 // Struct_1402351b0_co: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402351b0_co {
-    int unk00;  // 00
+    int count;  // 00  src: GUESS (low) (field of ContainerObject)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* object;  // 08  src: GUESS (low) (field of ContainerObject)
 };
 static_assert(sizeof(Struct_1402351b0_co) == 0x10, "Struct_1402351b0_co layout");
 }
@@ -82,8 +82,8 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
             Struct_1402351b0_co* co = (Struct_1402351b0_co*)*it;  // ContainerObject {int count; TESBoundObject* obj}
             if (!co)
                 continue;
-            Struct_1402351b0_o* o = (Struct_1402351b0_o*)co->unk08;  // src: GUESS (high) (candidate object)
-            if (o->unk1A != 0x2a || !o || !KindOk((char*)o, bolt))
+            Struct_1402351b0_o* o = (Struct_1402351b0_o*)co->object;  // src: GUESS (high) (candidate object)
+            if (o->formType != 0x2a || !o || !KindOk((char*)o, bolt))
                 continue;
             Node* nd = (Node*)self->entryList;  // src: GUESS (medium) (change list cursor)
             bool cand = true;  // src: GUESS (medium) (candidate flag)
@@ -99,16 +99,16 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
                         break;
                 }
                 if (nd && nd->item) {
-                    int c = co->unk00;  // src: GUESS (medium) (container count)
+                    int c = co->count;  // src: GUESS (medium) (container count)
                     if (c + ((Entry*)nd->item)->delta <= 0 && c >= 0)
                         cand = false;
                 }
             }
             if (cand) {
-                float v = o->unk11C;  // src: GUESS (high) (sort key)
+                float v = o->damage;  // src: GUESS (high) (sort key)
                 if (v < best) {
                     best = v;
-                    found = (TESBoundObject*)co->unk08;
+                    found = (TESBoundObject*)co->object;
                 }
             }
         }
@@ -118,7 +118,7 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
         if (!e)
             continue;
         Struct_1402351b0_o* o = (Struct_1402351b0_o*)e->obj;  // src: GUESS (medium) (candidate object)
-        if (o->unk1A != 0x2a || !o || !KindOk((char*)o, bolt))
+        if (o->formType != 0x2a || !o || !KindOk((char*)o, bolt))
             continue;
         unsigned char worn = 0;  // src: GUESS (medium) (extra list is worn)
         for (Node* x = e->extra;;) {  // src: GUESS (medium) (extra list cursor)
@@ -136,7 +136,7 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
         TESObjectREFR* owner = self->owner;  // src: GUESS (high) (owner ref at +8)
         if (TESContainer_HasItem((char*)(owner ? owner->GetContainer() : 0), o))
             continue;
-        float v = o->unk11C;  // src: GUESS (high) (sort key)
+        float v = o->damage;  // src: GUESS (high) (sort key)
         if (v < best) {
             best = v;
             found = (TESBoundObject*)o;

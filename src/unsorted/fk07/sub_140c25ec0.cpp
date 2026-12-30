@@ -18,7 +18,7 @@ namespace {
 // Struct_140c25ec0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c25ec0_p_2 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c25ec0_p_2) == 0x58, "Struct_140c25ec0_p_2 layout");
 }
@@ -54,7 +54,7 @@ extern "C" void* sub_140c25ec0(const Struct_140c25ec0_a1* object /* src: GUESS (
     p->unk38 = object->unk04;
     p->unk3C = object->unk10;
     p->unk40 = object->unk14;
-    char* next = (char*)((Struct_140c25ec0_p_2*)p)->unk50;
+    char* next = (char*)((Struct_140c25ec0_p_2*)p)->nextCommand;
     cursorHolder->next = next;
     return next;
 }

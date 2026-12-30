@@ -6,12 +6,12 @@
 namespace {
 // Struct_1400e2bc0_DAT_143272f30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1400e2bc0_DAT_143272f30 {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    char* className;                        // 00  src: GUESS (medium)
+    char* scopedName;                        // 08  src: GUESS (medium)
+    void* finishFunction;                        // 10  src: GUESS (medium)
+    void* cleanupFunction;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
-    long long unk28;                    // 28
+    long long classSize;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400e2bc0_DAT_143272f30) == 0x30, "Struct_1400e2bc0_DAT_143272f30 layout");
 }
@@ -24,10 +24,10 @@ extern "C" char DAT_143272f30[];
 extern "C" void* sub_1400e2bc0() {
     void* r = GetGlobal_49880();
     ((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->unk20 = r;
-    *(const char**)&((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->unk00 = "hkxSkinBinding";
-    *(const char**)&((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->unk08 = "!hkxSkinBinding";
-    ((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->unk10 = (void*)hkxSkinBinding_dtor_479e0;
-    ((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->unk18 = (void*)sub_140c47a00;
-    ((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->unk28 = 0x80;
+    *(const char**)&((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->className = "hkxSkinBinding";
+    *(const char**)&((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->scopedName = "!hkxSkinBinding";
+    ((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->finishFunction = (void*)hkxSkinBinding_dtor_479e0;
+    ((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->cleanupFunction = (void*)sub_140c47a00;
+    ((Struct_1400e2bc0_DAT_143272f30*)hkxSkinBindingTypeInfo)->classSize = 0x80;
     return r;
 }

@@ -61,7 +61,7 @@ namespace {
 // Struct_140acc590_graphHolder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acc590_graphHolder {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* graphData;  // 58  src: GUESS (low)
 };
 }
 
@@ -144,9 +144,9 @@ static_assert(sizeof(Struct_140acc490_arr_unk00) == 0xB, "Struct_140acc490_arr_u
 namespace {
 // Struct_140acc490_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acc490_arr {
-    Struct_140acc490_arr_unk00* unk00;  // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    Struct_140acc490_arr_unk00* children;  // 00  src: GUESS (medium)
+    int childCount;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acc490_arr) == 0x10, "Struct_140acc490_arr layout");
 }
@@ -254,9 +254,9 @@ struct Struct_140acc590_self {
     unsigned char _pad_0[0x68];
     unsigned int remappedIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x8];
-    int unk74;  // 74
+    int sourceIndex;  // 74  src: GUESS (low)
     unsigned char _pad_78[0x11];
-    char unk89;  // 89
+    char isRemapped;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140acc590_self) == 0x90, "Struct_140acc590_self layout");
@@ -267,7 +267,7 @@ struct Struct_140acc590_ownerData {
     unsigned char _pad_0[0x98];
     void* list;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x8];
-    void* unkA8;  // A8
+    void* indexMap;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acc590_ownerData) == 0xB0, "Struct_140acc590_ownerData layout");
 }
@@ -400,19 +400,19 @@ void hkbBehaviorGraph::Deactivate(hkbContext* evalContext /* src: FO4_PDB */) {
 __int64 hkbBehaviorGraph::getChildren(char flags /* src: GUESS (medium) */, char* record /* src: GUESS (medium) */) {
     SKD_FN(140acc490);
     Struct_140acc490_arr* arr = (Struct_140acc490_arr*)*(char**)record;  // src: GUESS (medium) array header behind the record pointer
-    int capacity = arr->unk0C & 0x3fffffff;  // src: GUESS (medium)
+    int capacity = arr->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium)
     if (capacity < 1) {
         int newCapacity = 1;  // src: GUESS (medium)
         capacity += capacity;
         if (capacity > newCapacity) newCapacity = capacity;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, newCapacity, 16);
     }
-    arr->unk08 = 1;
+    arr->childCount = 1;
     __int64 value = (long long)this->rootGenerator;  // src: GUESS (medium) root generator handle
-    *(__int64*)(arr->unk00) = value;
+    *(__int64*)(arr->children) = value;
     if ((flags & 1) != 0) {
         value = *(__int64*)record;
-        arr->unk00->unk0A = 1;
+        arr->children->unk0A = 1;
         *(char*)&((Struct_140acc490_record*)record)->unk0A = 1;
     }
     return value;  // src: GUESS (low)
@@ -713,9 +713,9 @@ struct EntryList_140acc590 {
 void hkbBehaviorGraph::UpdateSync_140acc590(char*** graphHolder /* src: GUESS (medium) */, void* self__p) {
     SKD_FN(140acc590);
     Struct_140acc590_self* self /* src: GUESS (medium) */ = (Struct_140acc590_self*)self__p;
-    Struct_140acc590_ownerData* ownerData = (Struct_140acc590_ownerData*)((Struct_140acc590_graphHolder*)(*graphHolder))->unk58;  // src: GUESS (medium)
-    long long remappedIdx = ((int*)(*(char**)ownerData->unkA8))[self->unk74];  // src: GUESS (medium)
-    self->unk89 = 1;
+    Struct_140acc590_ownerData* ownerData = (Struct_140acc590_ownerData*)((Struct_140acc590_graphHolder*)(*graphHolder))->graphData;  // src: GUESS (medium)
+    long long remappedIdx = ((int*)(*(char**)ownerData->indexMap))[self->sourceIndex];  // src: GUESS (medium)
+    self->isRemapped = 1;
     EntryList_140acc590* list = (EntryList_140acc590*)ownerData->list;  // src: GUESS (medium)
     if (list->data[remappedIdx].unk89)
         self->remappedIndex = list->data[remappedIdx].unk68;

@@ -15,7 +15,7 @@ namespace {
 // Struct_1408815f0_teb: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408815f0_teb {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* combatThread;  // 6A0  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_1408815f0_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408815f0_threadCtx {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408815f0_threadCtx) == 0x130, "Struct_1408815f0_threadCtx layout");
 }
@@ -41,8 +41,8 @@ namespace {
 // Struct_1408815f0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408815f0_owner {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x10];  // +128
-    unsigned long long unk138;  // 138
+    unsigned char contextStack[0x10];  // +128  src: GUESS (low)
+    unsigned long long currentNode;  // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408815f0_owner) == 0x140, "Struct_1408815f0_owner layout");
 }
@@ -90,12 +90,12 @@ long long CombatBehaviorTreeCreateContextNode2::UpdateTargetHandle(char* owner /
     Opaque_1408815f0_dstBase* dstBase = (Opaque_1408815f0_dstBase*)((unsigned long long)refOff + *(unsigned long long*)owner);  // src: GUESS (low)
     char* teb = (char*)__readgsqword(0x58);  // src: GUESS (high) gs:[0x58] is the TLS array pointer
     unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
-    Struct_1408815f0_threadCtx* threadCtx = (Struct_1408815f0_threadCtx*)((Struct_1408815f0_teb*)(((char**)teb)[(unsigned long long)tlsIndex]))->unk6A0;  // src: GUESS (medium) per-thread context
-    tmp.x = _mm_loadu_si128((__m128i*)&threadCtx->unk128);
+    Struct_1408815f0_threadCtx* threadCtx = (Struct_1408815f0_threadCtx*)((Struct_1408815f0_teb*)(((char**)teb)[(unsigned long long)tlsIndex]))->combatThread;  // src: GUESS (medium) per-thread context
+    tmp.x = _mm_loadu_si128((__m128i*)&threadCtx->contextStack);
     unsigned long long srcAddr = tmp.s.p ? (*(unsigned long long*)tmp.s.p + tmp.s.off) : 0;  // src: GUESS (medium) resolved source address
     u64* slot = (u64*)(*(void* (**)(void*))((Struct_1408815f0_this*)this)->data1)((void*)srcAddr);  // src: GUESS (low) lookup via this callback
     CombatBehaviorContextMelee_ctor(dstBase, (void*)(*slot), this->data2);  // src: GUESS (low)
-    tmp.x = _mm_loadu_si128((__m128i*)&((Struct_1408815f0_owner*)owner)->unk128[0]);
+    tmp.x = _mm_loadu_si128((__m128i*)&((Struct_1408815f0_owner*)owner)->contextStack[0]);
     Struct_14055f110* dstSlot = (Struct_14055f110*)ByteBuffer_ReserveAdvance(owner, tmpBuf, 0x10);  // src: GUESS (low) output slot of the 16-byte copy
     char* dstPtr = *(char**)dstSlot;  // src: GUESS (low)
     Opaque_1408815f0_dstAddr* dstAddr;  // src: GUESS (medium) destination for the staged ref
@@ -104,13 +104,13 @@ long long CombatBehaviorTreeCreateContextNode2::UpdateTargetHandle(char* owner /
     else
         dstAddr = 0;
     _mm_storeu_si128((__m128i*)dstAddr, tmp.x);
-    unsigned long long prevGen = ((Struct_1408815f0_owner*)owner)->unk138;  // src: GUESS (medium) generation value compared after the call
+    unsigned long long prevGen = ((Struct_1408815f0_owner*)owner)->currentNode;  // src: GUESS (medium) generation value compared after the call
     u64* refPtr = (u64*)refOut.s.p;  // src: GUESS (medium) pointer half of the fetched ref
-    _mm_storeu_si128((__m128i*)&((Struct_1408815f0_owner*)owner)->unk128[0], refOut.x);
+    _mm_storeu_si128((__m128i*)&((Struct_1408815f0_owner*)owner)->contextStack[0], refOut.x);
     if (refPtr)
         callArg = *refPtr + refOff;
     long long callRes = ((long long (*)(long long))sub_1408b7d50)(callArg);  // src: GUESS (low) return value of the callee
-    if (prevGen == ((Struct_1408815f0_owner*)owner)->unk138)
+    if (prevGen == ((Struct_1408815f0_owner*)owner)->currentNode)
         return ((long long (*)(char*, char*))CombatBehaviorThread_Descend)(owner, 0);
     return callRes;  // src: GUESS (low)
 }

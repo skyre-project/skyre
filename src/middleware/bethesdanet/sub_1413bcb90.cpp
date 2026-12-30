@@ -6,8 +6,8 @@ namespace {
 // Struct_1413bcb90_text: the fixed text object the append routine works on; src: SHAPE (a view, class not known)
 struct Struct_1413bcb90_text {
     unsigned char unk00[0x8];           // 00
-    unsigned long long unk08;           // 08  // src: GUESS (confidence: medium) (length; zero means empty)
-    unsigned char unk10;                // 10  // src: GUESS (confidence: medium) (first byte of the inline buffer)
+    unsigned long long length;           // 08  // src: GUESS (confidence: medium) (length; zero means empty); name src: GUESS (medium)
+    unsigned char inlineText;                // 10  // src: GUESS (confidence: medium) (first byte of the inline buffer); name src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1413bcb90_text) == 0x18, "Struct_1413bcb90_text layout");
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1413bcb90_text) == 0x18, "Struct_1413bcb90_text layo
 // Struct_1413bcb90_state: the sub-object holding the text; src: SHAPE (a view, class not known)
 struct Struct_1413bcb90_state {
     unsigned char _pad_0[0x2B0];
-    Struct_1413bcb90_text unk2B0;  // 2B0
+    Struct_1413bcb90_text text;  // 2B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bcb90_state) == 0x2C8, "Struct_1413bcb90_state layout");
 
@@ -31,10 +31,10 @@ extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 1413
 
 extern "C" void sub_1413bcb90(Struct_1413bcb90_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
     Struct_1413bcb90_state* state = owner->unk23028;
-    if (state->unk2B0.unk08)
+    if (state->text.length)
         return;
-    Struct_1413bcb90_text* str = &state->unk2B0;
-    *(volatile unsigned long long*)&str->unk08 = 0;
-    *(volatile unsigned char*)&str->unk10 = 0;
+    Struct_1413bcb90_text* str = &state->text;
+    *(volatile unsigned long long*)&str->length = 0;
+    *(volatile unsigned char*)&str->inlineText = 0;
     FixedString_Append_28a50((char*)str, text);
 }

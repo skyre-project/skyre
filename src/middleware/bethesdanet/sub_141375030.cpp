@@ -13,7 +13,7 @@ struct Struct_141375030_self {
     unsigned char _pad_128[0x20];
     char* unk148;  // 148
     unsigned char _pad_150[0xD8];
-    unsigned char unk228[0x8];  // 228  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];  // 228  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141375030_self) == 0x230, "Struct_141375030_self layout");
 }
@@ -29,6 +29,6 @@ extern "C" void sub_141375030(Struct_141375030_self* self) {
     self->unk18 = bnet_StreamRequest_vftable_for_IJobCollection;
     self->unk120 = bnet_StreamRequest_vftable_for_Observable;
     self->unk148 = bnet_StreamRequest_vftable_for_ChunkWriter;
-    bnet_Buffer_Close_434a0(&self->unk228);
+    bnet_Buffer_Close_434a0(&self->buffer);
     BaseFileDownloader_dtor(self);
 }

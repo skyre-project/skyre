@@ -9,12 +9,12 @@ namespace {
 // Struct_14079fbf0_bytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079fbf0_bytes {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];          // 108  src: SHAPE (embedded object: address only)
-    int unk110;                         // 110
+    unsigned char arbiterCount[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int agentCapacity;                         // 110  src: GUESS (medium)
     unsigned char _pad_114[0x404];
-    unsigned char unk518[0x8];          // 518  src: SHAPE (embedded object: address only)
-    unsigned char unk520[0x100];        // 520  src: SHAPE (embedded object: address only)
-    unsigned char unk620[0x8];          // 620  src: SHAPE (embedded object: address only)
+    unsigned char agentCount[0x8];          // 518  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nameBuffer[0x100];        // 520  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char countBuffer[0x8];          // 620  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14079fbf0_bytes) == 0x628, "Struct_14079fbf0_bytes layout");
 }
@@ -105,18 +105,18 @@ extern "C" int* sub_14079fbf0(int* self /* src: GUESS (medium) */) {
     SmallArr slots;  // src: GUESS (medium) -- inline small array of buffer-writer entries
 
     *self = 0x80000000;
-    BSTArrayBase_ctor((char*)&bytes->unk108);
-    int* subBlock = &bytes->unk110;  // src: GUESS (medium) -- second sub-block of self
+    BSTArrayBase_ctor((char*)&bytes->arbiterCount);
+    int* subBlock = &bytes->agentCapacity;  // src: GUESS (medium) -- second sub-block of self
     *subBlock = 0x80000000;
-    BSTArrayBase_ctor((char*)&bytes->unk518);
-    *(void**)g_Main_Shutdown_ptr_4 = ((&bytes->unk520) == nullptr) ? (void*)0 : (void*)bytes;
+    BSTArrayBase_ctor((char*)&bytes->agentCount);
+    *(void**)g_Main_Shutdown_ptr_4 = ((&bytes->nameBuffer) == nullptr) ? (void*)0 : (void*)bytes;
 
     slots.cap = 0x80000000;
     BSTArrayBase_ctor((char*)&slots.count);
     arrAppend(&slots, &rec, MovementHandlerAgentPlayerControls_GetAgentType_a3f10());
     arrAppend(&slots, &rec, MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0());
 
-    setStream(&rec, &bytes->unk520, 0x100);
+    setStream(&rec, &bytes->nameBuffer, 0x100);
     unsigned count = slots.count;  // src: GUESS (medium) -- number of entries to dispatch
     ((StreamInit) * (void**)BSPathingStreamSimpleBufferWrite_vftable_slot4)(&rec, count);
     if (count) {
@@ -129,7 +129,7 @@ extern "C" int* sub_14079fbf0(int* self /* src: GUESS (medium) */) {
         } while (count);
     }
 
-    setStream(&rec, &bytes->unk620, 8);
+    setStream(&rec, &bytes->countBuffer, 8);
     ((StreamInit) * (void**)BSPathingStreamSimpleBufferWrite_vftable_slot4)(&rec, 1);
 
     regProp(&rec, MovementPathManagerArbiter_GetStaticName(), str_Empty_6, 4);
@@ -145,7 +145,7 @@ extern "C" int* sub_14079fbf0(int* self /* src: GUESS (medium) */) {
     {
         void* untweenedStateName = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (low) -- first lookup result
         MovementHandlerArbiter* handlerArbiter = MovementHandlerArbiter_GetSingleton();  // src: GUESS (medium) -- MovementHandlerArbiter singleton per known name [retyped handlerArbiter -> MovementHandlerArbiter: GUESS (confidence: medium), read off the code]
-        MovementControllerActiveSetDescription_AddArbiter(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->unk520);  // src: GUESS (low)
+        MovementControllerActiveSetDescription_AddArbiter(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->nameBuffer);  // src: GUESS (low)
     }
 
     regProp(&rec, MovementTweenerArbiter_GetSingleton(), str_Empty_6, 4);
@@ -161,7 +161,7 @@ extern "C" int* sub_14079fbf0(int* self /* src: GUESS (medium) */) {
     {
         void* untweenedStateName = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (low) -- first lookup result
         void* handlerArbiter = MovementHandlerAgentPlayerControls_GetAgentType_a3f10();  // src: GUESS (low) -- second lookup result
-        MovementControllerActiveSetDescription_AddAgent(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->unk620);  // src: GUESS (low)
+        MovementControllerActiveSetDescription_AddAgent(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->countBuffer);  // src: GUESS (low)
     }
 
     regProp(&rec, MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(), str_Empty_6, 4);

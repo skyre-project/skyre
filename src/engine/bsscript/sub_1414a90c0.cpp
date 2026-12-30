@@ -8,7 +8,7 @@ namespace {
 // Struct_1414a90c0_newArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a90c0_newArr {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a90c0_newArr) == 0x20, "Struct_1414a90c0_newArr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1414a90c0_clearPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a90c0_clearPtr {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long nextSlotLink;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a90c0_clearPtr) == 0x28, "Struct_1414a90c0_clearPtr layout");
 }
@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_1414a90c0_clearPtr) == 0x28, "Struct_1414a90c0_clear
 namespace {
 // Struct_1414a90c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a90c0_slot {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a90c0_slot) == 0x20, "Struct_1414a90c0_slot layout");
 }
@@ -55,10 +55,10 @@ extern "C" void sub_1414a90c0(clib::BSTScatterTableBody* table /* src: GUESS (me
     table->good = newCapInt;
     if (newArr != 0 && newCapInt != 0) {
         // clear the chain link of every new slot
-        Struct_1414a90c0_clearPtr* clearPtr = (Struct_1414a90c0_clearPtr*)&newArr->unk18;  // src: GUESS (medium)
+        Struct_1414a90c0_clearPtr* clearPtr = (Struct_1414a90c0_clearPtr*)&newArr->next;  // src: GUESS (medium)
         do {
             *(unsigned long long*)clearPtr = 0;
-            clearPtr = (Struct_1414a90c0_clearPtr*)&clearPtr->unk20;
+            clearPtr = (Struct_1414a90c0_clearPtr*)&clearPtr->nextSlotLink;
             newCap = (unsigned)((int)newCap - 1);
         } while ((unsigned)newCap != 0);
     }
@@ -73,9 +73,9 @@ extern "C" void sub_1414a90c0(clib::BSTScatterTableBody* table /* src: GUESS (me
             if (arr != 0) {
                 unsigned mask = table->capacity - 1u;  // src: GUESS (medium)
                 Struct_1414a90c0_slot* slot = (Struct_1414a90c0_slot*)(arr + (unsigned long long)(mask & hash[0]) * 0x20);  // src: GUESS (medium)
-                if (slot->unk18 == 0) {
+                if (slot->next == 0) {
                     *(Ent*)slot = *(Ent*)srcEnt;
-                    slot->unk18 = (unsigned long long)table->sentinel;
+                    slot->next = (unsigned long long)table->sentinel;
                     table->free = table->free - 1;
                 } else {
                     char* freeSlot = 0;  // src: GUESS (medium)
@@ -92,7 +92,7 @@ extern "C" void sub_1414a90c0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         table->free = table->free - 1;
                     }
                     unsigned homeHash[2];  // src: GUESS (medium)
-                    BSCRC32_CRC_8Bytes(homeHash, slot->unk00);
+                    BSCRC32_CRC_8Bytes(homeHash, slot->key);
                     char* home = arr + (unsigned long long)((table->capacity - 1u) & homeHash[0]) * 0x20;  // src: GUESS (medium)
                     if ((char*)slot == home) {
                         if (freeSlot == 0) {
@@ -101,8 +101,8 @@ extern "C" void sub_1414a90c0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         } else {
                             *(Ent*)freeSlot = *(Ent*)srcEnt;
                         }
-                        NEXTOF(freeSlot) = slot->unk18;
-                        slot->unk18 = (unsigned long long)freeSlot;
+                        NEXTOF(freeSlot) = slot->next;
+                        slot->next = (unsigned long long)freeSlot;
                     } else {
                         char* walk = (char*)NEXTOF(home);  // src: GUESS (medium)
                         while (walk != (char*)slot) {
@@ -117,7 +117,7 @@ extern "C" void sub_1414a90c0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         }
                         NEXTOF(home) = (unsigned long long)freeSlot;
                         *(Ent*)slot = *(Ent*)srcEnt;
-                        slot->unk18 = (unsigned long long)table->sentinel;
+                        slot->next = (unsigned long long)table->sentinel;
                     }
                 }
             }

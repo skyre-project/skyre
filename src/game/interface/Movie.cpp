@@ -103,9 +103,9 @@ namespace {
 // Struct_1411b1be0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b1be0_self_2 {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float scale;                        // 18  src: GUESS (medium)
+    float offsetX;                        // 1C  src: GUESS (medium)
+    float offsetY;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b1be0_self_2) == 0x24, "Struct_1411b1be0_self_2 layout");
 }
@@ -273,13 +273,13 @@ bool Movie::Play(const char* label /* src: GUESS (low) */, unsigned char mode /*
         goto fail;
     {
         float progressRatio = ((float (*)(MoviePlayer* self, unsigned int a2, unsigned int a3, bool a4))MoviePlayer_CalculateScale)(pMoviePlayer, ((unsigned int*)state->binkHandle)[0], ((unsigned int*)state->binkHandle)[1], useAlt);  // src: GUESS (medium)
-        (((Struct_1411b1be0_self_2*)self)->unk18) = progressRatio;
+        (((Struct_1411b1be0_self_2*)self)->scale) = progressRatio;
         float slotX = ((float (*)(MoviePlayer* a1, float a2, int a3, bool a4))sub_1411b4330)(pMoviePlayer, progressRatio, ((unsigned int*)state->binkHandle)[0], useAlt);  // src: GUESS (medium)
-        (((Struct_1411b1be0_self_2*)self)->unk1C) = slotX;
-        float centeredY = ((float (*)(MoviePlayer* a1, float a2, int a3, bool a4))sub_1411b4390)(pMoviePlayer, (((Struct_1411b1be0_self_2*)self)->unk18), ((unsigned int*)state->binkHandle)[1], useAlt);  // src: GUESS (medium)
-        (((Struct_1411b1be0_self_2*)self)->unk20) = centeredY;
+        (((Struct_1411b1be0_self_2*)self)->offsetX) = slotX;
+        float centeredY = ((float (*)(MoviePlayer* a1, float a2, int a3, bool a4))sub_1411b4390)(pMoviePlayer, (((Struct_1411b1be0_self_2*)self)->scale), ((unsigned int*)state->binkHandle)[1], useAlt);  // src: GUESS (medium)
+        (((Struct_1411b1be0_self_2*)self)->offsetY) = centeredY;
         char* atlas = ((char* (*)(unsigned int a1, unsigned int a2, int a3, unsigned int a4, float a5, float a6, float a7))Open_RAD_3D_image_pow2)(((unsigned int*)state->binkHandle)[0], ((unsigned int*)state->binkHandle)[1], 4, 0x100,  // src: GUESS (low)
-                                                                                                                                                   (((Struct_1411b1be0_self_2*)self)->unk18), (((Struct_1411b1be0_self_2*)self)->unk1C), centeredY);  // src: GUESS (medium)
+                                                                                                                                                   (((Struct_1411b1be0_self_2*)self)->scale), (((Struct_1411b1be0_self_2*)self)->offsetX), centeredY);  // src: GUESS (medium)
         *(unsigned int**)&state->videoTextures = (unsigned int*)atlas;
         if (!atlas) {
             if (!quiet)

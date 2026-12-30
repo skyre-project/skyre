@@ -7,8 +7,8 @@ namespace {
 // Struct_1412b2880_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412b2880_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x40];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x40];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char buffer[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b2880_a2) == 0x90, "Struct_1412b2880_a2 layout");
 }
@@ -17,10 +17,10 @@ namespace {
 // Struct_1412b2880_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b2880_a1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x40];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x20];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
-    unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x40];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char buffer[0x20];          // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char title[0x10];          // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char subtitle[0x8];           // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b2880_a1) == 0xC0, "Struct_1412b2880_a1 layout");
 }
@@ -37,16 +37,16 @@ extern "C" void* sub_1412b2880(Struct_1412b2880_a1* dest /* src: GUESS (medium) 
     void** s = (void**)other;
     if (dest != other) {
         sub_1412b3770(dest, other);
-        if ((char*)&dest->unk48 != (char*)((Struct_1412b2880_a2*)other)->unk48) {
+        if ((char*)&dest->callback != (char*)((Struct_1412b2880_a2*)other)->callback) {
             void* oldFn = d[0x10];
             if (oldFn) {
-                bool f = oldFn != (void*)&dest->unk48;
+                bool f = oldFn != (void*)&dest->callback;
                 (*(void (**)(void*, bool))(*(char**)oldFn + 0x20))(oldFn, f);
                 d[0x10] = 0;
             }
-            std_function_Reset_move_b4070(&dest->unk48, ((Struct_1412b2880_a2*)other)->unk48);
+            std_function_Reset_move_b4070(&dest->callback, ((Struct_1412b2880_a2*)other)->callback);
         }
-        OwnedBuffer_assign(&dest->unk88, ((Struct_1412b2880_a2*)other)->unk88);
+        OwnedBuffer_assign(&dest->buffer, ((Struct_1412b2880_a2*)other)->buffer);
         d[0x12] = s[0x12];
         void* t13 = s[0x13];
         s[0x12] = 0;
@@ -61,9 +61,9 @@ extern "C" void* sub_1412b2880(Struct_1412b2880_a1* dest /* src: GUESS (medium) 
                 (*(void (**)(void*, int))(*(char**)old))(old, 1);
         }
         const char* titleText = s[0x15] ? (const char*)s[0x15] : (const char*)str_Empty_19;
-        BSString_Set_0d710((BSStr*)&dest->unkA8, titleText, 0);
+        BSString_Set_0d710((BSStr*)&dest->title, titleText, 0);
         const char* subtitleText = s[0x17] ? (const char*)s[0x17] : (const char*)str_Empty_19;
-        BSString_Set_0d710((BSStr*)&dest->unkB8, subtitleText, 0);
+        BSString_Set_0d710((BSStr*)&dest->subtitle, subtitleText, 0);
     }
     return dest;
 }

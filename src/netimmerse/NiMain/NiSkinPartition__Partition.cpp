@@ -26,10 +26,10 @@ struct Struct_140f07490_self {
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
+    unsigned int counts;                 // 38  src: GUESS (medium)
     unsigned char unk3C[0x8];           // 3C
     unsigned char _pad_44[0x4];
-    unsigned long long unk48;  // 48
+    unsigned long long rendererBuffer;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f07490_self) == 0x50, "Struct_140f07490_self layout");
 }
@@ -187,7 +187,7 @@ static_assert(sizeof(Struct_140f080f0_slots) == 0x30, "Struct_140f080f0_slots la
 char* NiSkinPartition__Partition::Partition() {
     SKD_FN(140f07490);
     Struct_140f07490_self* self /* src: GUESS (medium) */ = (Struct_140f07490_self*)this;
-    unsigned short* counts = (unsigned short*)&self->unk38;  // vertices, triangles, bones, strips, bones per vertex
+    unsigned short* counts = (unsigned short*)&self->counts;  // vertices, triangles, bones, strips, bones per vertex
     ((unsigned char*)counts)[0xA] = 0;
     ((unsigned char*)counts)[0xB] = 0;
     counts[4] = 0;
@@ -199,7 +199,7 @@ char* NiSkinPartition__Partition::Partition() {
     self->unk20 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
-    self->unk48 = 0;
+    self->rendererBuffer = 0;
     counts[0] = 0;
     counts[1] = 0;
     return (char*)self;  // src: GUESS (low)

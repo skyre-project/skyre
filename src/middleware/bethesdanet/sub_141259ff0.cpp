@@ -6,7 +6,7 @@ namespace {
 // Struct_141259ff0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141259ff0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141259ff0_a1) == 0x10, "Struct_141259ff0_a1 layout");
 }
@@ -23,14 +23,14 @@ extern "C" unsigned int DAT_1420d5024;
 extern "C" void sub_141259ff0(Struct_141259ff0_a1* self /* src: GUESS (medium) */, const char* from /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     if (from) {
         if (length) {
-            bool ok = self->unk08 + length <= 0x9F;
+            bool ok = self->length + length <= 0x9F;
             FixedString_WarnUnless_5a4a0(self, ok, "Source is bigger than available space on buffer");
-            unsigned long long n = 0x9F - self->unk08;
+            unsigned long long n = 0x9F - self->length;
             if (length < n)
                 n = length;
-            crt_memcpy_s_5ab80((char*)self + self->unk08 + 0x10, n, from, n);
-            self->unk08 += n;
-            *((char*)self + self->unk08 + 0x10) = 0;
+            crt_memcpy_s_5ab80((char*)self + self->length + 0x10, n, from, n);
+            self->length += n;
+            *((char*)self + self->length + 0x10) = 0;
         }
     } else if (length && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
         if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)

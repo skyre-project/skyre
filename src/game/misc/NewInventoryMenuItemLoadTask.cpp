@@ -22,9 +22,9 @@ namespace {
 // Struct_14093f990_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093f990_item {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESBoundObject)
     unsigned char _pad_1B[0x15];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093f990_item) == 0x38, "Struct_14093f990_item layout");
 }
@@ -34,9 +34,9 @@ namespace {
 struct Struct_14093f990_arr {
     int capacity;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093f990_arr) == 0x20, "Struct_14093f990_arr layout");
 }
@@ -44,8 +44,8 @@ static_assert(sizeof(Struct_14093f990_arr) == 0x20, "Struct_14093f990_arr layout
 namespace {
 // Struct_14093f990_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14093f990_elem {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* handle;                        // 00  src: GUESS (medium)
+    void* name;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14093f990_elem) == 0x10, "Struct_14093f990_elem layout");
 }
@@ -130,8 +130,8 @@ void NewInventoryMenuItemLoadTask::DoRequestHandles() {
     ModelLoader_BoundObjectInfo_ctor(&out, this->boundObject, (TESObjectREFR*)this->unk88);
     TESModel* str_slot = (TESModel*)out.ptr;  // src: GUESS (low)
     Struct_14093f990_item* item = (Struct_14093f990_item*)this->boundObject;  // src: GUESS (medium)
-    if (item->unk1A == 0x22) {
-        str_slot = (TESModel*)(item ? (char*)&item->unk30 : nullptr);
+    if (item->formType == 0x22) {
+        str_slot = (TESModel*)(item ? (char*)&item->model : nullptr);
     }
 
     SmartPtr sp;  // src: GUESS (medium)
@@ -154,17 +154,17 @@ void NewInventoryMenuItemLoadTask::DoRequestHandles() {
                 IAllocatorFunctor fn(((char*)arr));  // src: GUESS (medium)
                 long cap = arr->capacity;  // src: GUESS (low)
                 _bittestandreset(&cap, 31);
-                slot = BSTArrayBase_AddUninitialized(&arr->unk18, &fn, cap, 0x10);
+                slot = BSTArrayBase_AddUninitialized(&arr->count, &fn, cap, 0x10);
             }
             char* base;  // src: GUESS (low)
             if (arr->capacity < 0)
-                base = (char*)&arr->unk08;
+                base = (char*)&arr->entries;
             else
-                base = (char*)arr->unk08;
+                base = (char*)arr->entries;
             Struct_14093f990_elem* elem = (Struct_14093f990_elem*)(base + ((size_t)slot << 4));  // src: GUESS (low)
-            elem->unk00 = pair.sp.p;
+            elem->handle = pair.sp.p;
             pair.sp.p = nullptr;
-            BSFixedString_ctor_b1040(&elem->unk08, &pair.fs.s);
+            BSFixedString_ctor_b1040(&elem->name, &pair.fs.s);
         }
 
         if (count_flag) {

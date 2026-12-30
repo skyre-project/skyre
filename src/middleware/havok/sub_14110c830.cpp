@@ -19,8 +19,8 @@ namespace {
 // Struct_14110c830_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14110c830_a1_3 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* triangles;                        // 10  src: GUESS (medium)
+    int triangleCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14110c830_a1_3) == 0x20, "Struct_14110c830_a1_3 layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_14110c830_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110c830_v11 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110c830_v11) == 0x28, "Struct_14110c830_v11 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_14110c830_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14110c830_a1_2 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char weldingData[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110c830_a1_2) == 0x98, "Struct_14110c830_a1_2 layout");
 }
@@ -47,9 +47,9 @@ static_assert(sizeof(Struct_14110c830_a1_2) == 0x98, "Struct_14110c830_a1_2 layo
 namespace {
 // Struct_14110c830_idx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110c830_idx {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int firstIndex;                          // 00  src: GUESS (medium)
+    int secondIndex;                          // 04  src: GUESS (medium)
+    int thirdIndex;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110c830_idx) == 0xC, "Struct_14110c830_idx layout");
 }
@@ -83,25 +83,25 @@ extern "C" void sub_14110c830(Struct_14110c830_a1_2* geometry /* src: GUESS (med
     Struct_14110c830_v11* meshShape = 0;
     char* shapeContainer = 0;
     int triangleIndex = 0;
-    if ((((Struct_14110c830_a1_3*)geometry)->unk18) > 0) {
+    if ((((Struct_14110c830_a1_3*)geometry)->triangleCount) > 0) {
         char* i = 0;
         for (;;) {
-            Struct_14110c830_idx* idx = (Struct_14110c830_idx*)((char*)(((Struct_14110c830_a1_3*)geometry)->unk10) + (long long)i);
+            Struct_14110c830_idx* idx = (Struct_14110c830_idx*)((char*)(((Struct_14110c830_a1_3*)geometry)->triangles) + (long long)i);
             char* base = (char*)(*(void**)geometry);
-            char* r = hkpTriangleUtil_isDegenerate((char*)geometry->unk90 - 0x88,
-                                                   (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)idx->unk00],
-                                                   (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)idx->unk04],
-                                                   (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)idx->unk08],
+            char* r = hkpTriangleUtil_isDegenerate((char*)geometry->weldingData - 0x88,
+                                                   (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)idx->firstIndex],
+                                                   (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)idx->secondIndex],
+                                                   (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)idx->thirdIndex],
                                                    hkDefaultTriangleDegeneracyTolerance);
             if (*r == 0) break;
-            if (++triangleIndex >= (((Struct_14110c830_a1_3*)geometry)->unk18)) return;
+            if (++triangleIndex >= (((Struct_14110c830_a1_3*)geometry)->triangleCount)) return;
             i += 0x10;
         }
         meshShape = (Struct_14110c830_v11*)hkpSimpleMeshShape_CreateFromGeometry(geometry);
         unsigned char req[0x30];
         hkpMoppCompilerInput_ctor(req);
         req[0x1E] = 1;
-        if (meshShape) shapeContainer = (char*)&meshShape->unk20;
+        if (meshShape) shapeContainer = (char*)&meshShape->shapeContainer;
         hkpMoppCode* moppCode = hkpMoppUtility_buildCode(shapeContainer, req, 0);
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;

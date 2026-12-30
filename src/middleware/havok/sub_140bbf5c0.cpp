@@ -12,9 +12,9 @@ namespace {
 // Struct_140bbf5c0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbf5c0_a2 {
     unsigned char _pad_0[0x24];
-    float unk24;                        // 24
-    float unk28;                        // 28
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
+    float activeGain;                        // 24  src: GUESS (medium)
+    float inactiveGain;                        // 28  src: GUESS (medium)
+    unsigned char isTracking[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbf5c0_a2) == 0x30, "Struct_140bbf5c0_a2 layout");
 }
@@ -23,10 +23,10 @@ namespace {
 // Struct_140bbf5c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbf5c0_a1 {
     unsigned char _pad_0[0x84];
-    float unk84;                        // 84
-    float unk88;                        // 88
-    unsigned char unk8C[0x3C];          // 8C  src: SHAPE (embedded object: address only)
-    float unkC8;                        // C8
+    float onGain;                        // 84  src: GUESS (medium)
+    float offGain;                        // 88  src: GUESS (medium)
+    unsigned char hasBoneGains[0x3C];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float timeStep;                        // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbf5c0_a1) == 0xCC, "Struct_140bbf5c0_a1 layout");
 }
@@ -102,7 +102,7 @@ extern "C" float sub_140bbf5c0(Struct_140bbf5c0_a1* self /* src: GUESS (medium) 
     currentAim.v = currentDirection;
 
     bool gainPath = false;
-    if (*((char*)((Struct_140bbf5c0_a2*)boneData)->unk2C)) {
+    if (*((char*)((Struct_140bbf5c0_a2*)boneData)->isTracking)) {
         if (isActive) {
             __m128 forwardZxy = SH(forwardModel, 0xD2);
             __m128 forwardYzx = SH(forwardModel, 0xC9);
@@ -125,17 +125,17 @@ extern "C" float sub_140bbf5c0(Struct_140bbf5c0_a1* self /* src: GUESS (medium) 
     (void)gainPath;
     float gain;
     if (!isActive) {
-        if (*(char*)&self->unk8C)
-            gain = ((Struct_140bbf5c0_a2*)boneData)->unk28;
+        if (*(char*)&self->hasBoneGains)
+            gain = ((Struct_140bbf5c0_a2*)boneData)->inactiveGain;
         else
-            gain = self->unk88;
+            gain = self->offGain;
     } else {
-        if (*(char*)&self->unk8C)
-            gain = ((Struct_140bbf5c0_a2*)boneData)->unk24;
+        if (*(char*)&self->hasBoneGains)
+            gain = ((Struct_140bbf5c0_a2*)boneData)->activeGain;
         else
-            gain = self->unk84;
+            gain = self->onGain;
     }
-    gain = BSLimbIKModifier_ComputeClampedWeight(gain, self->unkC8);
+    gain = BSLimbIKModifier_ComputeClampedWeight(gain, self->timeStep);
     __m128 g = splat(gain);
     __m128 blendedDirection = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(*(const __m128*)kVec4_1_copy2, g), currentDirection), _mm_mul_ps(g, wantedDirection));
     __m128 newDirection = normalize3(blendedDirection);

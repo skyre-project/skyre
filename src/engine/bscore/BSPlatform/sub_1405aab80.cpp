@@ -7,7 +7,7 @@ namespace {
 // Struct_1405aab80_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405aab80_buf {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long capacityEnd;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405aab80_buf) == 0x18, "Struct_1405aab80_buf layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_1405aab80_query {
     unsigned long long queryKey;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x60];
     unsigned long long keyText;  // 80  src: GUESS (low)
 };
@@ -135,7 +135,7 @@ extern "C" void sub_1405aab80(Struct_1405aab80_query* query /* src: GUESS (low) 
         changeResult = InstalledContent_ProcessModChange(g_pInstalledContent, &t, 0);
     } else {
         void* queryKey = query;  // src: GUESS (low) key pointer, inline or heap buffer
-        if (query->unk18 >= 0x10u)
+        if (query->capacity >= 0x10u)
             queryKey = (void*)query->queryKey;
         changeResult = InstalledContent_ActivateNamedEntry(g_pInstalledContent, queryKey);
     }
@@ -152,12 +152,12 @@ extern "C" void sub_1405aab80(Struct_1405aab80_query* query /* src: GUESS (low) 
     BSPlatform_DispatchListenerEvent(7, buf, flags);
     Opaque_1405aab80_v9* bufBase = (Opaque_1405aab80_v9*)*(void**)buf;  // src: GUESS (low) buffer begin pointer
     if (bufBase) {
-        if ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - (long long)bufBase) >> 3)) >= 0x1000) {
+        if ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->capacityEnd - (long long)bufBase) >> 3)) >= 0x1000) {
             bufBase = (Opaque_1405aab80_v9*)((void**)bufBase)[-1];
             if ((unsigned long long)(*(unsigned long long*)buf - (unsigned long long)bufBase - 8) > 0x1f)
                 import_invalid_parameter_noinfo_noreturn();
         }
-        operator_delete_sized(bufBase, ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - *(long long*)buf) >> 3))) >= 0x1000 ? ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - *(long long*)buf) >> 3))) + 0x27 : ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - *(long long*)buf) >> 3))));  // retail frees (p, size); this was sub_1415a743c() with no arguments
+        operator_delete_sized(bufBase, ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->capacityEnd - *(long long*)buf) >> 3))) >= 0x1000 ? ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->capacityEnd - *(long long*)buf) >> 3))) + 0x27 : ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->capacityEnd - *(long long*)buf) >> 3))));  // retail frees (p, size); this was sub_1415a743c() with no arguments
         memset(buf, 0, sizeof(buf));
     }
 }

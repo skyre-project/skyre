@@ -9,9 +9,9 @@ namespace {
 struct Struct_140146a80_v1 {
     void* unk00;                        // 00
     unsigned char _pad_8[0x12];
-    unsigned char unk1A;                // 1A
+    unsigned char formType;                // 1A  src: GUESS (low) (field of BGSDualCastData)
     unsigned char _pad_1B[0x15];
-    unsigned long long unk30;           // 30
+    unsigned long long data;           // 30  src: GUESS (low) (field of BGSDualCastData)
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
     unsigned long long unk48;           // 48
@@ -37,13 +37,13 @@ extern "C" void* sub_140146a80() {
     if (r) {
       TESBoundObject_ctor(r);
       dualCast->unk00 = (void*)BGSDualCastData_vftable;
-      dualCast->unk30 = 0;
+      dualCast->data = 0;
       dualCast->unk38 = 0;
       dualCast->unk40 = 0;
       dualCast->unk48 = 0;
       dualCast->unk50 = 0;
       dualCast->unk58 = 0;
-      dualCast->unk1A = 0x81;
+      dualCast->formType = 0x81;
       return dualCast;
     }
     return r;

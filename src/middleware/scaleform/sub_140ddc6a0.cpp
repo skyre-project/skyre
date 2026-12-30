@@ -21,7 +21,7 @@ namespace {
 // Struct_140ddc6a0_movie: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddc6a0_movie {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddc6a0_movie) == 0x18, "Struct_140ddc6a0_movie layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140ddc6a0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddc6a0_unkF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddc6a0_unkF0) == 0x500, "Struct_140ddc6a0_unkF0 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 struct Struct_140ddc6a0_sSf {
     char* sSfStr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ddc6a0_sSf) == 0x18, "Struct_140ddc6a0_sSf layout");
@@ -51,7 +51,7 @@ namespace {
 struct Struct_140ddc6a0_sWin {
     char* sWinStr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ddc6a0_sWin) == 0x18, "Struct_140ddc6a0_sWin layout");
@@ -60,9 +60,9 @@ static_assert(sizeof(Struct_140ddc6a0_sWin) == 0x18, "Struct_140ddc6a0_sWin layo
 namespace {
 // Struct_140ddc6a0_sWin8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddc6a0_sWin8 {
-    char* unk00;  // 00
+    char* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ddc6a0_sWin8) == 0x18, "Struct_140ddc6a0_sWin8 layout");
@@ -142,7 +142,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&IME=", ~0ULL);
 
     Struct_140ddc6a0_movie* movie = (Struct_140ddc6a0_movie*)((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)ctx);
-    char* bag = (char*)&movie->unk10;
+    char* bag = (char*)&movie->stateBag;
     RefObj* ime = (*(RefObj * (**)(char*, int))(*(char**)bag + 0x18))(bag, 0x1B);
     const char* imeStr;
     if (ime) {
@@ -165,10 +165,10 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     unsigned long long temp;
     GString_ctor_fc9d0(&temp);
 
-    char* mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->unk4F8;
+    char* mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->stringManager;
     Struct_140ddc6a0_sWin8* sWin8 = (Struct_140ddc6a0_sWin8*)GASStringManager_CreateConstStringNode(mgr, "WIN 8,0,0,0", 0xB, 0);
-    const char* sWin8Str = sWin8->unk00;
-    ++sWin8->unk10;
+    const char* sWin8Str = sWin8->chars;
+    ++sWin8->refCount;
     unsigned long long gstrWin8;
     GString_ctor_fc860((void**)&gstrWin8, sWin8Str);
     ReleaseASString((unsigned long long*)sWin8);
@@ -181,10 +181,10 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&M=", ~0ULL);
     GString_Clear(&temp);
 
-    mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->unk4F8;
+    mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->stringManager;
     Struct_140ddc6a0_sSf* sSf = (Struct_140ddc6a0_sSf*)GASStringManager_CreateConstStringNode(mgr, "Scaleform Windows", 0x11, 0);
     const char* sSfStr = sSf->sSfStr;
-    ++sSf->unk10;
+    ++sSf->refCount;
     unsigned long long gstrSf;
     GString_ctor_fc860((void**)&gstrSf, sSfStr);
     ReleaseASString((unsigned long long*)sSf);
@@ -241,10 +241,10 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&OS=", ~0ULL);
 
     GString_Clear(&temp);
-    mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->unk4F8;
+    mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->stringManager;
     Struct_140ddc6a0_sWin* sWin = (Struct_140ddc6a0_sWin*)GASStringManager_CreateConstStringNode(mgr, "Windows", 7, 0);
     const char* sWinStr = sWin->sWinStr;
-    ++sWin->unk10;
+    ++sWin->refCount;
     unsigned long long gstrWin;
     GString_ctor_fc860((void**)&gstrWin, sWinStr);
     ReleaseASString((unsigned long long*)sWin);
@@ -261,7 +261,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&WD=f", ~0ULL);
 
     char* buf = sb[0] ? (char*)sb[0] : str_Empty_19;
-    GASStringNode* res = (GASStringNode*)GASStringManager_CreateStringNode_0a130((long long)((Struct_140ddc6a0_unkF0*)ctx->unkF0)->unk4F8, buf, sb[1]);
+    GASStringNode* res = (GASStringNode*)GASStringManager_CreateStringNode_0a130((long long)((Struct_140ddc6a0_unkF0*)ctx->unkF0)->stringManager, buf, sb[1]);
     *out = res;
     ++res->RefCount;
 

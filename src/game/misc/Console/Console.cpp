@@ -92,10 +92,10 @@ namespace {
 // Struct_14090b9d0_selected: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090b9d0_selected {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
+    int formID;                          // 14  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_18[0x28];
-    Struct_14090b9d0_baseForm* unk40;  // 40
+    Struct_14090b9d0_baseForm* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090b9d0_selected) == 0x48, "Struct_14090b9d0_selected layout");
 }
@@ -130,8 +130,8 @@ namespace {
 // Struct_14090b9d0_selectedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090b9d0_selectedObj {
     unsigned char _pad_0[0x20];
-    Struct_1409092d0_v11* unk20;        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1409092d0_v11* handleRefObject;        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090b9d0_selectedObj) == 0x30, "Struct_14090b9d0_selectedObj layout");
 }
@@ -1016,14 +1016,14 @@ long long Console::SetSelectedRef_Impl(int* selectedHandleIn /* src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)selectedHandleIn, &selected);
         selectedObj = (Struct_14090b9d0_selectedObj*)selected;
         if (selected) {
-            Struct_14090b9d0_baseForm* baseForm = ((Struct_14090b9d0_selected*)selected)->unk40;  // src: GUESS (low)
+            Struct_14090b9d0_baseForm* baseForm = ((Struct_14090b9d0_selected*)selected)->baseForm;  // src: GUESS (low)
             if (baseForm)
                 baseId = baseForm->baseId;
             else
                 baseId = 0;
-            refId = ((Struct_14090b9d0_selected*)selected)->unk14;
+            refId = ((Struct_14090b9d0_selected*)selected)->formID;
             flagSuffix = str_Empty_19;
-            if ((((Struct_14090b9d0_selected*)selected)->unk10 & 0x20) != 0)
+            if ((((Struct_14090b9d0_selected*)selected)->formFlags & 0x20) != 0)
                 flagSuffix = "[D]";
             editorName = (*(char* (**)(char*))(*(char**)selected + 0x190))(selected);
             crt_sprintf_s_18990(info, 0x104, "'%s' RefID: (%08x)%s | BaseID: (%08x) ", editorName, refId, flagSuffix, baseId);
@@ -1048,10 +1048,10 @@ long long Console::SetSelectedRef_Impl(int* selectedHandleIn /* src: GUESS (low)
         }
         if (selectedObj) {
             // drop the reference taken by sub_14017ebe0; free when the count hits zero
-            long newRefCount = _InterlockedExchangeAdd((volatile long*)&selectedObj->unk28, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
+            long newRefCount = _InterlockedExchangeAdd((volatile long*)&selectedObj->refCount, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
             ret = (unsigned int)newRefCount;
             if ((ret & 0x3FF) == 0)
-                return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&selectedObj->unk20))->DeleteThis)((char*)&selectedObj->unk20);
+                return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&selectedObj->handleRefObject))->DeleteThis)((char*)&selectedObj->handleRefObject);
         }
         return ret;  // src: GUESS (low)
     } catch (...) {

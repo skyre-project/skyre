@@ -30,7 +30,7 @@ namespace {
 // Struct_1409c6d30_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409c6d30_a1 {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char isSuccess;  // 04  src: GUESS (low)
 };
 }
 
@@ -38,9 +38,9 @@ namespace {
 // Struct_1409c6d30_entryData_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409c6d30_entryData_el {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int stackId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualMachine;  // 10  src: GUESS (medium)
 };
 }
 
@@ -66,7 +66,7 @@ namespace {
 // Struct_1409c6d30_dataBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c6d30_dataBase {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char virtualMachine[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c6d30_dataBase) == 0x18, "Struct_1409c6d30_dataBase layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_1409c6d30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c6d30_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c6d30_obj) == 0x10, "Struct_1409c6d30_obj layout");
 }
@@ -132,9 +132,9 @@ namespace {
 // Struct_1409c6d30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c6d30_self {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x14];          // 80  src: SHAPE (embedded object: address only)
-    unsigned int unk94;                 // 94
-    unsigned int unk98;                 // 98
+    unsigned char lock[0x14];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 94  src: GUESS (medium)
+    unsigned int freeCount;                 // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
     void* sentinel;  // A0  src: GUESS (low)
     unsigned char _pad_A8[0x8];
@@ -588,7 +588,7 @@ namespace {
 // Struct_1409c7330_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c7330_arr_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7330_arr_2) == 0x14, "Struct_1409c7330_arr_2 layout");
 }
@@ -596,7 +596,7 @@ namespace {
 // Struct_1409c7330_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c7330_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7330_arr) == 0xC, "Struct_1409c7330_arr layout");
 }
@@ -604,7 +604,7 @@ namespace {
 // Struct_1409c7330_pObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c7330_pObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7330_pObj) == 0x10, "Struct_1409c7330_pObj layout");
 }
@@ -1019,29 +1019,29 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
     // `this` is the BSTEventSink sub-object at +0x10 (retail: SkyrimScript__QuestCallbackMgr's vtable for BSTEventSink, slot 0x1); the object is `outer`
     SkyrimScript__QuestCallbackMgr* outer = reinterpret_cast<SkyrimScript__QuestCallbackMgr*>(reinterpret_cast<char*>(this) - 0x10);
     Struct_1409c6d30_self* self /* src: GUESS (high) */ = (Struct_1409c6d30_self*)this;
-    LockGuard lock((volatile unsigned long*)&self->unk80);
+    LockGuard lock((volatile unsigned long*)&self->lock);
     EntryPtr_1409c6d30 entryRef;  // src: GUESS (confidence: medium)
     if (sub_1409cb360((char*)&outer->unk98, key, (void**)&entryRef.p)) {
         Entry* entry = entryRef.p;  // src: GUESS (medium)
         if (entry) {
             TagScope_1409c6d30 tag(0x14);
-            uint8_t flag = ((Struct_1409c6d30_a1*)key)->unk04;  // src: GUESS (medium)
+            uint8_t flag = ((Struct_1409c6d30_a1*)key)->isSuccess;  // src: GUESS (medium)
             for (unsigned int i = 0; i < entry->size; ++i) {
                 char* entryData = (char*)entry->data;  // src: GUESS (medium)
-                BSScript__IVirtualMachine* listener = (BSScript__IVirtualMachine*)((Struct_1409c6d30_entryData_el*)entryData)[i].unk10;  // src: GUESS (medium)
+                BSScript__IVirtualMachine* listener = (BSScript__IVirtualMachine*)((Struct_1409c6d30_entryData_el*)entryData)[i].virtualMachine;  // src: GUESS (medium)
                 GFxVal val(flag != 0);
-                listener->ReturnFromLatent(*(uint32_t*)&((Struct_1409c6d30_entryData_el*)entryData)[i].unk08, &val);
+                listener->ReturnFromLatent(*(uint32_t*)&((Struct_1409c6d30_entryData_el*)entryData)[i].stackId, &val);
             }
             Entry* entry2 = entryRef.p;  // src: GUESS (medium)
             Struct_1409c6d30_dataBase* dataBase = (Struct_1409c6d30_dataBase*)entry2->data;  // src: GUESS (medium)
             if (dataBase) {
                 unsigned int count = entry2->size;  // src: GUESS (medium)
                 if (count) {
-                    void** slotPtr = (void**)&dataBase->unk10;  // src: GUESS (medium)
+                    void** slotPtr = (void**)&dataBase->virtualMachine;  // src: GUESS (medium)
                     size_t remaining = count;  // src: GUESS (medium)
                     do {
                         Struct_1409c6d30_obj* obj = (Struct_1409c6d30_obj*)*slotPtr;  // src: GUESS (medium)
-                        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
+                        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
                             ((PolymorphicObject*)obj)->DeletingDtor(1);
                         }
                         slotPtr += 3;
@@ -1055,7 +1055,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
             BSCRC32_CRC_4Bytes(&hash, *key);
             Bucket* buckets = (Bucket*)self->buckets;  // src: GUESS (medium)
             if (buckets) {
-                Bucket* bucket = &buckets[hash & (self->unk94 - 1)];  // src: GUESS (medium)
+                Bucket* bucket = &buckets[hash & (self->capacity - 1)];  // src: GUESS (medium)
                 if (bucket->next) {
                     Bucket* prev = nullptr;  // src: GUESS (medium)
                     Bucket* sentinel = (Bucket*)self->sentinel;  // src: GUESS (medium)
@@ -1092,7 +1092,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
                         }
                         nextBucket->next = nullptr;
                     }
-                    ++self->unk98;
+                    ++self->freeCount;
                 }
             }
         done:;
@@ -1292,7 +1292,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                                 IAllocatorFunctor func;
                                 func.vtbl = &vtbl_1417e16e8;
                                 func.alloc = arr;
-                                unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_1409c7330_arr_2*)arr)->unk10, &func, arr->unk08, 0x18);
+                                unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_1409c7330_arr_2*)arr)->count, &func, arr->capacity, 0x18);
                                 func.vtbl = &vtbl_1417e1408;
                                 if (idx != 0xFFFFFFFF) {
                                     Item24* data = *(Item24**)arr;
@@ -1302,11 +1302,11 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                                     Struct_1409c7330_pObj* pObj = (Struct_1409c7330_pObj*)item.p10;
                                     data[idx].p10 = pObj;
                                     if (pObj)
-                                        _InterlockedIncrement((volatile long*)pObj->unk08);
+                                        _InterlockedIncrement((volatile long*)pObj->refCount);
                                 }
                             }
                             Struct_1409c7330_pObj* pObj = (Struct_1409c7330_pObj*)item.p10;
-                            if (pObj && _InterlockedExchangeAdd((volatile long*)pObj->unk08, -1) == 1) {
+                            if (pObj && _InterlockedExchangeAdd((volatile long*)pObj->refCount, -1) == 1) {
                                 (*(void(__fastcall**)(void*, uint32_t))(*(void***)pObj))(pObj, 1);
                             }
                             if (++j >= subCount)
@@ -1428,7 +1428,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                                     IAllocatorFunctor func;
                                     func.vtbl = &vtbl_1417e16e8;
                                     func.alloc = arr;
-                                    unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_1409c7330_arr_2*)arr)->unk10, &func, arr->unk08, 0x18);
+                                    unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_1409c7330_arr_2*)arr)->count, &func, arr->capacity, 0x18);
                                     func.vtbl = &vtbl_1417e1408;
                                     if (idx != 0xFFFFFFFF) {
                                         Item24* data = *(Item24**)arr;
@@ -1438,11 +1438,11 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                                         Struct_1409c7330_pObj* pObj = (Struct_1409c7330_pObj*)item.p10;
                                         data[idx].p10 = pObj;
                                         if (pObj)
-                                            _InterlockedIncrement((volatile long*)pObj->unk08);
+                                            _InterlockedIncrement((volatile long*)pObj->refCount);
                                     }
                                 }
                                 Struct_1409c7330_pObj* pObj = (Struct_1409c7330_pObj*)item.p10;
-                                if (pObj && _InterlockedExchangeAdd((volatile long*)pObj->unk08, -1) == 1) {
+                                if (pObj && _InterlockedExchangeAdd((volatile long*)pObj->refCount, -1) == 1) {
                                     (*(void(__fastcall**)(void*, uint32_t))(*(void***)pObj))(pObj, 1);
                                 }
                                 if (++j >= subCount)

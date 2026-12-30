@@ -9,8 +9,8 @@ namespace {
 // Struct_14059ee10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14059ee10_unk00 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* hazardSlots;                        // 20  src: GUESS (medium)
+    void* threadCount;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14059ee10_unk00) == 0x30, "Struct_14059ee10_unk00 layout");
 }
@@ -41,13 +41,13 @@ extern "C" unsigned sub_14059ee10(Struct_14059e680* self) {
     unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
     unsigned prevTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 4;
-    unsigned count = 2 * *(unsigned int*)((Struct_14059ee10_unk00*)self->unk00)->unk28;
+    unsigned count = 2 * *(unsigned int*)((Struct_14059ee10_unk00*)self->unk00)->threadCount;
     unsigned long long bytes = (unsigned long long)count << 3;  // src: GUESS (medium)
     {
         Scrap scrap;
         MemoryManager_AutoScrapBuffer_ctor(&scrap.buf, bytes, 8);
         unsigned long long* copy = (unsigned long long*)scrap.buf;  // src: GUESS (medium)
-        crt_memcpy(scrap.buf, ((Struct_14059ee10_unk00*)self->unk00)->unk20, bytes);
+        crt_memcpy(scrap.buf, ((Struct_14059ee10_unk00*)self->unk00)->hazardSlots, bytes);
 
         unsigned long long keptHead = 0;  // src: GUESS (medium)
         int keptCount = 0;  // src: GUESS (medium)

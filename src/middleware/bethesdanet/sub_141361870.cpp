@@ -15,24 +15,24 @@ static_assert(offsetof(Struct_141361870_owner, unk23028) == 0x23028, "Struct_141
 // Struct_141361870_state: the text state at the owner's +0x23028; src: SHAPE (unk<offset>)
 struct Struct_141361870_state {
     unsigned char _pad_0[0x2B0];
-    char unk2B0[8];                     // 2B0  // src: SHAPE (the text, as FixedString-like base; the append writes into it)
-    void* unk2B8;                       // 2B8  // src: GUESS (confidence: low) (zero means the text is free to set)
-    unsigned char unk2C0;               // 2C0  // src: GUESS (confidence: low) (flag cleared with the value)
+    char text[8];                     // 2B0  // src: SHAPE (the text, as FixedString-like base; the append writes into it); name src: GUESS (medium)
+    void* length;                       // 2B8  // src: GUESS (confidence: low) (zero means the text is free to set); name src: GUESS (medium)
+    unsigned char inlineText;               // 2C0  // src: GUESS (confidence: low) (flag cleared with the value); name src: GUESS (medium)
     unsigned char _pad_2C1[7];
 };
 static_assert(sizeof(Struct_141361870_state) == 0x2C8, "Struct_141361870_state layout");
-static_assert(offsetof(Struct_141361870_state, unk2B0) == 0x2B0, "Struct_141361870_state unk2B0");
-static_assert(offsetof(Struct_141361870_state, unk2B8) == 0x2B8, "Struct_141361870_state unk2B8");
-static_assert(offsetof(Struct_141361870_state, unk2C0) == 0x2C0, "Struct_141361870_state unk2C0");
+static_assert(offsetof(Struct_141361870_state, text) == 0x2B0, "Struct_141361870_state unk2B0");
+static_assert(offsetof(Struct_141361870_state, length) == 0x2B8, "Struct_141361870_state unk2B8");
+static_assert(offsetof(Struct_141361870_state, inlineText) == 0x2C0, "Struct_141361870_state unk2C0");
 }
 
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141361870(Struct_141361870_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
     Struct_141361870_state* state = (Struct_141361870_state*)self->unk23028;
-    if (state->unk2B8)
+    if (state->length)
         return;
-    state->unk2B8 = nullptr;
-    state->unk2C0 = 0;
-    FixedString_Append_28a50(state->unk2B0, text);
+    state->length = nullptr;
+    state->inlineText = 0;
+    FixedString_Append_28a50(state->text, text);
 }

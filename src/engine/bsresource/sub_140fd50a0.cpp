@@ -12,7 +12,7 @@ namespace {
 struct Struct_140fd50a0_lastBlock {
     long long unk00;  // 00
     unsigned char _pad_8[0x3F8];
-    long long unk400;  // 400
+    long long nextBlock;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd50a0_lastBlock) == 0x408, "Struct_140fd50a0_lastBlock layout");
 }
@@ -62,7 +62,7 @@ extern "C" void sub_140fd50a0(Struct_140fd4430* self /* src: GUESS (medium) */) 
             s64* slot = (s64*)(*(char**)self + 8LL * index);  // src: GUESS (medium)
             if (*slot && (char*)(*slot) != BSResource_QTombstone_deadbeef) {
                 long long* block;  // src: GUESS (medium)
-                if (!tailBlock || (block = writePos.wr, writePos.wr == (long long*)&tailBlock->unk400)) {
+                if (!tailBlock || (block = writePos.wr, writePos.wr == (long long*)&tailBlock->nextBlock)) {
                     block = writePos.lo;
                     if (writePos.lo)
                         writePos.lo = (long long*)writePos.lo[0x80];
@@ -91,8 +91,8 @@ extern "C" void sub_140fd50a0(Struct_140fd4430* self /* src: GUESS (medium) */) 
             long long* reinsertBlock;  // src: GUESS (medium)
             if (queueCursor == (unsigned long long)writePos.wr) {
                 reinsertCur = writePos.wr;
-                if (tailBlock && writePos.wr >= (long long*)&tailBlock->unk400 && tailBlock->unk400)
-                    reinsertCur = (long long*)tailBlock->unk400;
+                if (tailBlock && writePos.wr >= (long long*)&tailBlock->nextBlock && tailBlock->nextBlock)
+                    reinsertCur = (long long*)tailBlock->nextBlock;
                 reinsertBlock = 0;
             } else {
                 reinsertCur = 0;
@@ -100,8 +100,8 @@ extern "C" void sub_140fd50a0(Struct_140fd4430* self /* src: GUESS (medium) */) 
                 if (firstBlock)
                     reinsertCur = (long long*)queueCursor;
             }
-            if (tailBlock && writePos.wr >= (long long*)&tailBlock->unk400 && tailBlock->unk400)
-                writeEnd = (long long*)tailBlock->unk400;
+            if (tailBlock && writePos.wr >= (long long*)&tailBlock->nextBlock && tailBlock->nextBlock)
+                writeEnd = (long long*)tailBlock->nextBlock;
             memset(*(void**)self, 0, 8ULL * self->unk08);
             while (reinsertCur != writeEnd) {
                 unsigned* entry = (unsigned*)*reinsertCur;  // src: GUESS (medium)

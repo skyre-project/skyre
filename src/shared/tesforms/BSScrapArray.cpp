@@ -20,7 +20,7 @@ namespace {
 // Struct_140205860_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205860_ptr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140205860_ptr) == 0xC, "Struct_140205860_ptr layout");
 }
@@ -28,17 +28,17 @@ namespace {
 // Struct_140205860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205860_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140205860_self) == 0x20, "Struct_140205860_self layout");
 }
 namespace {
 // Struct_140205860_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205860_slot {
-    void* unk00;  // 00
+    void* task;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140205860_slot) == 0x8, "Struct_140205860_slot layout");
 }
@@ -172,7 +172,7 @@ char* BSScrapArray::Construct_140205860(const BGSDynamicPersistenceManager* src 
     BaseInit base(((char*)self));  // src: GUESS (medium) - RAII init of the scrap array header
     {
         ScrapAllocFunctor fn(((char*)self));  // src: GUESS (medium) - allocator functor for reserve
-        BSTArrayBase_InitialReserve(&self->unk18, &fn, src->taskArray.size, 8);
+        BSTArrayBase_InitialReserve(&self->entryCount, &fn, src->taskArray.size, 8);
     }
     unsigned count = src->taskArray.size;  // src: GUESS (high)
     if (count) {
@@ -182,15 +182,15 @@ char* BSScrapArray::Construct_140205860(const BGSDynamicPersistenceManager* src 
             unsigned idx;  // src: GUESS (medium) - slot index returned by the allocator
             {
                 ScrapAllocFunctor fn(((char*)self));
-                idx = BSTArrayBase_AddUninitialized(&self->unk18, &fn, self->unk10, 8);
+                idx = BSTArrayBase_AddUninitialized(&self->entryCount, &fn, self->capacity, 8);
             }
             if (idx != 0xFFFFFFFFu) {
-                Struct_140205860_slot* slot = &((Struct_140205860_slot*)self->unk08)[idx];  // src: GUESS (medium) - element storage slot
-                slot->unk00 = *it;
+                Struct_140205860_slot* slot = &((Struct_140205860_slot*)self->entries)[idx];  // src: GUESS (medium) - element storage slot
+                slot->task = *it;
                 Struct_140205860_ptr* ptr = (Struct_140205860_ptr*)*it;  // src: GUESS (medium) - NiPointer target
                 if (ptr)
-                    _InterlockedIncrement((volatile long*)&ptr->unk08);  // refcount bump
-                slot->unk00 = ptr;
+                    _InterlockedIncrement((volatile long*)&ptr->refCount);  // refcount bump
+                slot->task = ptr;
             }
         }
     }

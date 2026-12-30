@@ -19,9 +19,9 @@ namespace {
 // Struct_14114def0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14114def0_item {
     unsigned char _pad_0[0x10];
-    Struct_14114def0_unk10* unk10;      // 10
-    Struct_14114def0_unk10* unk18;      // 18
-    Struct_14114def0_unk10* unk20;      // 20
+    Struct_14114def0_unk10* vertexA;      // 10  src: GUESS (medium)
+    Struct_14114def0_unk10* vertexB;      // 18  src: GUESS (medium)
+    Struct_14114def0_unk10* vertexC;      // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14114def0_item) == 0x28, "Struct_14114def0_item layout");
 }
@@ -70,9 +70,9 @@ extern "C" void sub_14114def0(hkgpMesh* self, const __m128* a /* name src: FO4_P
         do {
             Struct_14114def0_item* item = (Struct_14114def0_item*)collector.data[i];
             __m128 triB[3];
-            triB[0] = *(__m128*)(item->unk10)->unk20;
-            triB[1] = *(__m128*)(item->unk18)->unk20;
-            triB[2] = *(__m128*)(item->unk20)->unk20;
+            triB[0] = *(__m128*)(item->vertexA)->unk20;
+            triB[1] = *(__m128*)(item->vertexB)->unk20;
+            triB[2] = *(__m128*)(item->vertexC)->unk20;
             if (hkGeometryProcessing_checkTrianglesIntersection(triA, triB)) {
                 char** dataPtr = collector.data;
                 if (triangles->size == (triangles->capAndFlags & 0x3FFFFFFF)) {

@@ -36,7 +36,7 @@ namespace {
 // Struct_140879080_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140879080_state {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char contextRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140879080_state) == 0x130, "Struct_140879080_state layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140879080_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140879080_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char memberFunc[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140879080_this) == 0x30, "Struct_140879080_this layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140879080_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140879080_src {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int stackPos;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140879080_src) == 0x124, "Struct_140879080_src layout");
 }
@@ -108,8 +108,8 @@ namespace {
 // Struct_1408b0230_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b0230_p_2 {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float startTime;                        // 18  src: GUESS (medium)
+    float duration;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b0230_p_2) == 0x20, "Struct_1408b0230_p_2 layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_1408b0230_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b0230_slot {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char selectorState[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0230_slot) == 0x8, "Struct_1408b0230_slot layout");
 }
@@ -127,7 +127,7 @@ namespace {
 // Struct_1408b0230_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b0230_unk6A0 {
     unsigned char _pad_0[0x138];
-    char* unk138;  // 138
+    char* childList;  // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b0230_unk6A0) == 0x140, "Struct_1408b0230_unk6A0 layout");
 }
@@ -154,10 +154,10 @@ namespace {
 // Struct_1408b0230_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b0230_p {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
-    float unk14;                        // 14
-    unsigned long long unk18;           // 18
+    unsigned long long childThread;           // 08  src: GUESS (low)
+    int childIndex;                          // 10  src: GUESS (medium)
+    float updateInterval;                        // 14  src: GUESS (medium)
+    unsigned long long updateTimer;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0230_p) == 0x20, "Struct_1408b0230_p layout");
 }
@@ -180,7 +180,7 @@ namespace {
 // Struct_140879080_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140879080_tls {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* currentThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140879080_tls) == 0x6A8, "Struct_140879080_tls layout");
 }
@@ -383,8 +383,8 @@ __int64 CombatBehaviorTreeNodeObject1::FillCombatTargetRecord(char* src /* src: 
 
     // Per-thread block lookup via TLS index.
     Struct_140879080_tls* tls = (Struct_140879080_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    Struct_140879080_state* state = (Struct_140879080_state*)tls->unk6A0;  // src: GUESS (low)
-    tmp = _mm_loadu_si128((const __m128i*)&state->unk128);
+    Struct_140879080_state* state = (Struct_140879080_state*)tls->currentThread;  // src: GUESS (low)
+    tmp = _mm_loadu_si128((const __m128i*)&state->contextRef);
     char* target;  // src: GUESS (low)
     if (_mm_cvtsi128_si64(tmp)) {
         target = *(char**)_mm_cvtsi128_si64(tmp) + *(unsigned int*)((char*)&tmp + 8);
@@ -393,7 +393,7 @@ __int64 CombatBehaviorTreeNodeObject1::FillCombatTargetRecord(char* src /* src: 
     }
 
     // Raw function pointer stored at this+0x28, not a vtable slot.
-    Struct_140879080_res* res = (Struct_140879080_res*)(*(FunctionPointer<char*(char*)>*)((Struct_140879080_this*)this)->unk28)(target);  // src: GUESS (medium)
+    Struct_140879080_res* res = (Struct_140879080_res*)(*(FunctionPointer<char*(char*)>*)((Struct_140879080_this*)this)->memberFunc)(target);  // src: GUESS (medium)
     unsigned int resId = res->resId;  // src: GUESS (low)
     Opaque_140879080_resPtr* resPtr = (Opaque_140879080_resPtr*)res->resPtr;  // src: GUESS (low)
     float resVal = res->resVal;  // src: GUESS (low)
@@ -405,7 +405,7 @@ __int64 CombatBehaviorTreeNodeObject1::FillCombatTargetRecord(char* src /* src: 
     dst->unk20 = 0;
     dst->unk28 = 0;
 
-    return CombatBehaviorAcquireItem_Enter(*(char**)src + ((Struct_140879080_src*)src)->unk120);
+    return CombatBehaviorAcquireItem_Enter(*(char**)src + ((Struct_140879080_src*)src)->stackPos);
 }
 
 // sub_140879180  name: CombatBehaviorTreeNodeObject1<CombatBehaviorFollowPath,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireWeapon,NiPointer<CombatPath> (__cdecl CombatBehaviorContextAcquireWeapon::*)(void) __ptr64> > >::Enter  // src: GUESS (confidence: high) (by vtable slot: slot 0x2 of CombatBehaviorTreeNode; 120 of 120 other sourced functions in this slot have the name)
@@ -414,8 +414,8 @@ void CombatBehaviorTreeNodeObject1::ProcessNode(char* ctx /* src: GUESS (low) */
     SKD_FN(140879180);
     char outBuf[24];  // src: GUESS (low)
     // this+0x28 is past the fields the shared header declares, so it stays a raw offset
-    CombatBehaviorFindObject_SearchData_CheckLocation(ctx, outBuf, (char*)((Struct_140879080_this*)this)->unk28);
-    sub_1408bc210(*(char**)ctx + ((Struct_140879080_src*)ctx)->unk120);
+    CombatBehaviorFindObject_SearchData_CheckLocation(ctx, outBuf, (char*)((Struct_140879080_this*)this)->memberFunc);
+    sub_1408bc210(*(char**)ctx + ((Struct_140879080_src*)ctx)->stackPos);
 }
 
 // sub_1408791b0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat,float>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject1@VCombatBehaviorRepeat@@M@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject1@VCombatBehaviorRepeat@@M)
@@ -432,7 +432,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorRepeat(void** apThread /
     entry->unk08 = 0;
     // thread-local block, then the per-slot pointer at +0x6a0
     Struct_140879080_tls* tlsBlock /* src: GUESS (medium) */ = (Struct_140879080_tls*)((char**)__readgsqword(0x58))[g_tls_index];
-    CombatBehaviorThread_Descend((char*)tlsBlock->unk6A0, 0);
+    CombatBehaviorThread_Descend((char*)tlsBlock->currentThread, 0);
 }
 
 // sub_14089cb10  name: CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget,float>::`scalar deleting destructor', vtable sim 0.74)
@@ -487,7 +487,7 @@ char* CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorEnableBlackboardFlag(ch
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)recBuf, 8);
     unsigned recOffset = ((Struct_1408791b0_reserved*)recBuf)->unk08;  // src: GUESS (medium) — retail reads the offset the callee stores at +8
     CombatBehaviorEnableBlackboardFlag_ctor(*(char**)apThread + recOffset, ((Struct_1408a71d0_this*)this)->unk28);
-    return CombatBehaviorEnableBlackboardFlag_Enter(*(char**)apThread + ((Struct_140879080_src*)apThread)->unk120);
+    return CombatBehaviorEnableBlackboardFlag_Enter(*(char**)apThread + ((Struct_140879080_src*)apThread)->stackPos);
 }
 
 // sub_1408a7220  name: CombatBehaviorTreeNodeObject1<CombatBehaviorFlee,float>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject1@VCombatBehaviorFlee@@M@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject1@VCombatBehaviorFlee@@M)
@@ -503,7 +503,7 @@ long long CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorFlee(void** apThrea
     Struct_1408a7220_dest* dest = (Struct_1408a7220_dest*)((char*)*apThread + local.off);  // this: GUESS (medium)
     dest->unk00 = 0;
     dest->unk08 = field28;
-    return CombatBehaviorFlee_Enter((long long*)((char*)*apThread + ((Struct_140879080_src*)apThread)->unk120));
+    return CombatBehaviorFlee_Enter((long long*)((char*)*apThread + ((Struct_140879080_src*)apThread)->stackPos));
 }
 
 // sub_1408af4c0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>,float>::`scalar deleting destructor', vtable sim 0.74)
@@ -546,20 +546,20 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorDynamicSelector(char* ap
     float f = ((Struct_14055f3e0_this*)this)->unk28;  // src: GUESS (low)
     unsigned entryOffset = ((Struct_1408791b0_reserved*)record)->unk08;  // src: GUESS (low)
     Struct_1408b0230_p* p = (Struct_1408b0230_p*)(*(char**)apThread + entryOffset);  // src: GUESS (low)
-    p->unk08 = 0;
-    p->unk14 = f;
-    p->unk10 = -1;
-    p->unk18 = 0;
-    ((Struct_1408b0230_p_2*)p)->unk18 = AITimer_fTimer;
-    ((Struct_1408b0230_p_2*)p)->unk1C = f;
-    CombatChildThreadSlot* slot = (CombatChildThreadSlot*)(*(char**)apThread + ((Struct_140879080_src*)apThread)->unk120);  // src: GUESS (low)
+    p->childThread = 0;
+    p->updateInterval = f;
+    p->childIndex = -1;
+    p->updateTimer = 0;
+    ((Struct_1408b0230_p_2*)p)->startTime = AITimer_fTimer;
+    ((Struct_1408b0230_p_2*)p)->duration = f;
+    CombatChildThreadSlot* slot = (CombatChildThreadSlot*)(*(char**)apThread + ((Struct_140879080_src*)apThread)->stackPos);  // src: GUESS (low)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_140879080_tls* perThread = (Struct_140879080_tls*)tls[(g_tls_index)];  // src: GUESS (medium)
-    unsigned r = ConditionalChildSelector_SelectChild((char*)((Struct_1408b0230_slot*)slot)->unk01, ((Struct_1408b0230_unk6A0*)perThread->unk6A0)->unk138, 0xFFFFFFFF);  // src: GUESS (low)
+    unsigned r = ConditionalChildSelector_SelectChild((char*)((Struct_1408b0230_slot*)slot)->selectorState, ((Struct_1408b0230_unk6A0*)perThread->currentThread)->childList, 0xFFFFFFFF);  // src: GUESS (low)
     slot->selectedChildIndex = r;
     if (r == 0xFFFFFFFF) {
         // Failure path: ascend the thread object and clean up
-        Opaque_1408b0230_childThread* childThread = (Opaque_1408b0230_childThread*)perThread->unk6A0;  // src: GUESS (medium)
+        Opaque_1408b0230_childThread* childThread = (Opaque_1408b0230_childThread*)perThread->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)childThread, (char*)1);
         CombatBehaviorThread_Ascend((char*)childThread);
     } else {
@@ -581,7 +581,7 @@ long long CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorLand(char* apThread
     dest->unk00 = 0;
     dest->unk08 = 0;
     dest->unk10 = value;
-    return CombatBehaviorLand_Enter(*(char**)apThread + ((Struct_140879080_src*)apThread)->unk120);
+    return CombatBehaviorLand_Enter(*(char**)apThread + ((Struct_140879080_src*)apThread)->stackPos);
 }
 
 // sub_1408b0380  name: CombatBehaviorTreeNodeObject1<CombatBehaviorLandNearby,float>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject1@VCombatBehaviorLandNearby@@M@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject1@VCombatBehaviorLandNearby@@M)
@@ -598,7 +598,7 @@ void* CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorLandNearby(void* apThre
     slot->unk00 = 0;
     slot->unk08 = 0;
     slot->unk10 = value;
-    unsigned tailOffset = ((Struct_140879080_src*)apThread)->unk120;  // src: GUESS (low)
+    unsigned tailOffset = ((Struct_140879080_src*)apThread)->stackPos;  // src: GUESS (low)
     // tail-call into CombatBehaviorThread::UpdateCombatPath
     return CombatBehaviorLandNearby_Enter(*(char**)apThread + tailOffset);
 }
@@ -635,7 +635,7 @@ char CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorCastConcentrationSpell(v
     Struct_1408b6d00_dst* dst = (Struct_1408b6d00_dst*)((char*)*apThread + out.v8);  // src: GUESS (medium)
     dst->unk00 = 0;
     dst->unk08 = byte28;
-    return CombatBehaviorCastConcentrationSpell_Enter((char*)*apThread + ((Struct_140879080_src*)apThread)->unk120);
+    return CombatBehaviorCastConcentrationSpell_Enter((char*)*apThread + ((Struct_140879080_src*)apThread)->stackPos);
 }
 
 // sub_1408b6d50  name: CombatBehaviorTreeNodeObject1<CombatBehaviorCastImmediateSpell,bool>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject1@VCombatBehaviorCastImmediateSpell@@_N@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject1@VCombatBehaviorCastImmediateSpell@@_N)
@@ -649,7 +649,7 @@ char CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorCastImmediateSpell(void*
     // zero the 8-byte slot at dst, then store the flag byte right after it
     dst->unk00 = 0;
     dst->unk08 = flag;
-    return CombatBehaviorCastImmediateSpell_Enter((char*)*apThread + ((Struct_140879080_src*)apThread)->unk120);
+    return CombatBehaviorCastImmediateSpell_Enter((char*)*apThread + ((Struct_140879080_src*)apThread)->stackPos);
 }
 
 // sub_1408ceae0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorIdle,CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(SettingT<GameSettingCollection> * __ptr64),SettingT<GameSettingCollection> * __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorIdle,CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(SettingT<GameSettingCollection> * __ptr64),SettingT<GameSettingCollection> * __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
@@ -728,7 +728,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearch(char* owner /* sr
     // owner's base plus record offset; this+0x28 supplies the value
     sub_1408ce340((char*)*(void**)owner + rec.hi, ((Struct_1408cf1b0_this*)this)->unk28);
     // owner's base plus the field at +0x120
-    CombatBehaviorSearch_Enter((char*)*(void**)owner + ((Struct_140879080_src*)owner)->unk120);
+    CombatBehaviorSearch_Enter((char*)*(void**)owner + ((Struct_140879080_src*)owner)->stackPos);
 }
 
 // sub_1408cf200  name: CombatBehaviorTreeNodeObject1<CombatBehaviorSearchCenter,COMBAT_SEARCH_PRIORITY>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject1@VCombatBehaviorSearchCenter@@W4COMBAT_SEARCH_PRIORITY@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject1@VCombatBehaviorSearchCenter@@W4COMBAT_SEARCH_PRIORITY@@)
@@ -740,7 +740,7 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchCenter(void* pa
     u64* slotPtr = (u64*)(*(char**)pair + ((unsigned*)&pairBuf)[2]);  // src: GUESS (medium) slot to zero
     int srcValue = ((Struct_1408cf200_this*)this)->unk28;  // src: GUESS (medium) value copied into target
     Struct_140879080_tls* tlsBlock = (Struct_140879080_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
-    Struct_1408cf200_ctx* ctx = (Struct_1408cf200_ctx*)tlsBlock->unk6A0;  // src: GUESS (low) context pointer
+    Struct_1408cf200_ctx* ctx = (Struct_1408cf200_ctx*)tlsBlock->currentThread;  // src: GUESS (low) context pointer
     pairBuf = _mm_loadu_si128((__m128i*)&ctx->unk128);
     Struct_1408cf200_pairTarget* pairTarget = (Struct_1408cf200_pairTarget*)((void**)&pairBuf)[0];  // src: GUESS (medium) pair target
     Struct_1408cf200_target* target;  // src: GUESS (medium) destination record
@@ -750,7 +750,7 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchCenter(void* pa
         target = 0;
     target->unk08 = srcValue;
     *slotPtr = 0;
-    return CombatBehaviorSearchCenter_Enter((volatile signed __int32**)(*(char**)pair + ((Struct_140879080_src*)pair)->unk120));
+    return CombatBehaviorSearchCenter_Enter((volatile signed __int32**)(*(char**)pair + ((Struct_140879080_src*)pair)->stackPos));
 }
 
 // sub_1408cf290  name: CombatBehaviorTreeNodeObject1<CombatBehaviorSearchLocation,COMBAT_SEARCH_PRIORITY>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject1@VCombatBehaviorSearchLocation@@W4COMBAT_SEARCH_PRIORITY@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject1@VCombatBehaviorSearchLocation@@W4COMBAT_SEARCH_PRIORITY@@)
@@ -760,7 +760,7 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchLocation(void* 
     unsigned& offset = ((Struct_1408791b0_reserved*)buf)->unk08;  // src: GUESS (medium) retail reads the offset the callee stores at +8
     ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)buf, 0x58);
     sub_1408ce3b0((char*)*(void**)owner + offset, ((Struct_1408cf1b0_this*)this)->unk28);
-    return CombatBehaviorSearchLocation_Enter((char*)*(void**)owner + ((Struct_140879080_src*)owner)->unk120);
+    return CombatBehaviorSearchLocation_Enter((char*)*(void**)owner + ((Struct_140879080_src*)owner)->stackPos);
 }
 
 // sub_1408cf2e0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorSearchWander,COMBAT_SEARCH_PRIORITY>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject1@VCombatBehaviorSearchWander@@W4COMBAT_SEARCH_PRIORITY@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject1@VCombatBehaviorSearchWander@@W4COMBAT_SEARCH_PRIORITY@@)
@@ -774,7 +774,7 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchWander(char* ha
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (low)
     // per-thread block is indexed by the TLS slot stored in DAT_14369a278
     Struct_140879080_tls* threadBlock = (Struct_140879080_tls*)((char**)tlsBase)[(uint64_t)g_tls_index];  // src: GUESS (medium)
-    Struct_1408cf2e0_blockData* blockData = (Struct_1408cf2e0_blockData*)threadBlock->unk6A0;  // src: GUESS (medium)
+    Struct_1408cf2e0_blockData* blockData = (Struct_1408cf2e0_blockData*)threadBlock->currentThread;  // src: GUESS (medium)
     pair = _mm_loadu_si128((const __m128i*)&blockData->unk128);
     Struct_1408cf2e0_record* record;  // src: GUESS (medium)
     if (((uint64_t*)&pair)[0]) {
@@ -784,5 +784,5 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchWander(char* ha
     }
     record->unk08 = value;
     *dst = 0;
-    return CombatBehaviorSearchWander_Enter((__int64*)(*(uint64_t*)handle + ((Struct_140879080_src*)handle)->unk120));
+    return CombatBehaviorSearchWander_Enter((__int64*)(*(uint64_t*)handle + ((Struct_140879080_src*)handle)->stackPos));
 }

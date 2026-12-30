@@ -6,11 +6,11 @@ namespace {
 // Struct_141395410_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141395410_self {
     unsigned char _pad_0[0x11];
-    unsigned char unk11;  // 11
+    unsigned char isEnabled;  // 11  src: GUESS (low)
     unsigned char _pad_12[0x30E];
-    unsigned char unk320[0x8];          // 320  src: SHAPE (embedded object: address only)
-    long long unk328;                   // 328
-    long long unk330;                   // 330
+    unsigned char jobQueue[0x8];          // 320  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long job;                   // 328  src: GUESS (medium)
+    long long deleter;                   // 330  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141395410_self) == 0x338, "Struct_141395410_self layout");
 }
@@ -25,14 +25,14 @@ struct Pair {
 
 extern "C" long long sub_141395410(Struct_141395410_self* self) {
     try {
-        if (self->unk11) {
+        if (self->isEnabled) {
             Pair p;
-            p.a = self->unk328;
+            p.a = self->job;
             if (p.a) {
-                p.b = (long long (*)(long long))self->unk330;
-                self->unk328 = 0;
-                self->unk330 = 0;
-                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk320, &p.a);
+                p.b = (long long (*)(long long))self->deleter;
+                self->job = 0;
+                self->deleter = 0;
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->jobQueue, &p.a);
                 if (p.b) return p.b(p.a);
             }
         }

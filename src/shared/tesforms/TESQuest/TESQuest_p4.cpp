@@ -95,7 +95,7 @@ struct ReadLock {
 namespace {
 // Struct_1403d90a0_branchedDialogue_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d90a0_branchedDialogue_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char topicMap[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1403d90a0_branchedDialogue_el) == 0x30, "Struct_1403d90a0_branchedDialogue_el layout");
@@ -103,7 +103,7 @@ static_assert(sizeof(Struct_1403d90a0_branchedDialogue_el) == 0x30, "Struct_1403
 namespace {
 // Struct_1403d90a0_topics_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d90a0_topics_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char topics[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1403d90a0_topics_el) == 0x18, "Struct_1403d90a0_topics_el layout");
@@ -114,9 +114,9 @@ namespace {
 // Struct_1403d90a0_kindTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d90a0_kindTable {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d90a0_kindTable) == 0x28, "Struct_1403d90a0_kindTable layout");
 }
@@ -358,22 +358,22 @@ unsigned char TESQuest::GetAllMatchingInfos(Struct_1403d90a0* msg /* src: GUESS 
     SKD_FN(1403d90a0);
     if (msg->unk10 != 0 && msg->unk28 < 2) {
         Opaque_1403d90a0_handler* handler = 0;  // src: GUESS (medium) out-param of the map lookup
-        if (BSTHashMap_Find_df8c0(((Struct_1403d90a0_branchedDialogue_el*)this->branchedDialogue)[(long long)msg->unk28].unk00, &msg->unk10, (void**)&handler) != 0 && handler != 0)
+        if (BSTHashMap_Find_df8c0(((Struct_1403d90a0_branchedDialogue_el*)this->branchedDialogue)[(long long)msg->unk28].topicMap, &msg->unk10, (void**)&handler) != 0 && handler != 0)
             BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(handler, msg);
         return msg->unk32;
     }
     int kind = msg->unk28;  // src: GUESS (medium) message kind
     if (kind > 1) {
-        BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(((Struct_1403d90a0_topics_el*)this->topics)[(unsigned long long)(kind - 2)].unk00, msg);
+        BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(((Struct_1403d90a0_topics_el*)this->topics)[(unsigned long long)(kind - 2)].topics, msg);
         return msg->unk32;
     }
     Struct_1403d90a0_kindTable* kindTable = (Struct_1403d90a0_kindTable*)&((Struct_1403d90a0_this_el*)this)[((long long)kind + 6)];  // src: GUESS (medium) per-kind table
-    Ent* first = (Ent*)kindTable->unk20;  // src: GUESS (medium) entry array base
+    Ent* first = (Ent*)kindTable->entries;  // src: GUESS (medium) entry array base
     Ent* cursor = 0;  // src: GUESS (medium) current scan position
     Ent* endPtr = 0;  // src: GUESS (medium) first position after the last live entry
     Ent* limit = 0;  // src: GUESS (medium) one past the last entry
     if (first != 0) {
-        limit = first + kindTable->unk04;
+        limit = first + kindTable->capacity;
         cursor = first;
         bool done = false;  // src: GUESS (low) scan-finished flag
         do {
@@ -385,7 +385,7 @@ unsigned char TESQuest::GetAllMatchingInfos(Struct_1403d90a0* msg /* src: GUESS 
             }
             done = hit;
         } while (!done);
-        if (first != 0) endPtr = first + kindTable->unk04;
+        if (first != 0) endPtr = first + kindTable->capacity;
     }
     for (;;) {
         if (cursor == endPtr) return msg->unk32;

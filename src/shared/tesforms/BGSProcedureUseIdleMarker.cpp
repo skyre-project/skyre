@@ -51,7 +51,7 @@ namespace {
 struct Struct_14048d500_unk00 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* parameterContext;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048d500_unk00) == 0x18, "Struct_14048d500_unk00 layout");
 }
@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_14048d500_unk00) == 0x18, "Struct_14048d500_unk00 la
 namespace {
 // Struct_14048d500_cacheSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048d500_cacheSlot {
-    int unk00;  // 00
+    int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* cached;  // 08  src: GUESS (low)
 };
@@ -118,13 +118,13 @@ void* BGSProcedureUseIdleMarker::InitExecState(Struct_14048d500* arContext /* na
     unsigned int cacheIdx = hash & 0xfffff;  // src: GUESS (medium) index into cache table
     Struct_14048d500_cacheSlot* cacheSlot = &((Struct_14048d500_cacheSlot*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)cacheIdx];  // src: GUESS (medium) 16-byte cache entry
     // Fast path: cached entry is valid and its key matches.
-    if (((unsigned int)cacheSlot->unk00 & 0x4000000) != 0 && ((hash ^ (unsigned int)cacheSlot->unk00) & 0x3f00000) == 0) {
+    if (((unsigned int)cacheSlot->handleBits & 0x4000000) != 0 && ((hash ^ (unsigned int)cacheSlot->handleBits) & 0x3f00000) == 0) {
         unsigned int* cached = (unsigned int*)cacheSlot->cached;  // src: GUESS (medium) cached object pointer
         if ((cached[2] >> 11) == cacheIdx)
             return cached;  // src: GUESS (low)
     }
     // Slow path: resolve the entry through the lookup helper.
-    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_14048d500_unk00*)arContext->unk00)->unk10);  // src: GUESS (medium) resolved entry
+    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_14048d500_unk00*)arContext->unk00)->parameterContext);  // src: GUESS (medium) resolved entry
     if (!found || found == (char*)8)
         return ((void* (*)(char*))BGSProcessContext_SetNodeFailed)((char*)arContext);
     IAITarget* foundObj = (IAITarget*)(found - 8);  // src: GUESS (medium) object base behind the entry header

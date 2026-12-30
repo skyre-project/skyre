@@ -8,7 +8,7 @@ namespace {
 // Struct_1415cf290_idleEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cf290_idleEntry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cf290_idleEntry) == 0x28, "Struct_1415cf290_idleEntry layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1415cf290_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cf290_entry {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int categoryType;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415cf290_entry) == 0x54, "Struct_1415cf290_entry layout");
 }
@@ -49,8 +49,8 @@ namespace {
 // Struct_1415cf290_keyOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cf290_keyOwner {
     unsigned char _pad_0[0x100];
-    unsigned long long unk100;          // 100
-    unsigned long long unk108;          // 108
+    unsigned long long textureKey;          // 100  src: GUESS (medium)
+    unsigned long long overrideTextureKey;          // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cf290_keyOwner) == 0x110, "Struct_1415cf290_keyOwner layout");
 }
@@ -90,7 +90,7 @@ extern "C" void sub_1415cf290(Opaque_1415cf290_unused* unused /* src: GUESS (hig
     unsigned int entryCount = g_StaticInit_TeardownHolder_BSTArrayBase;  // src: GUESS (medium)
     for (unsigned int i = 0; i < entryCount; ++i) {  // src: GUESS (high)
         Struct_1415cf290_entry* entry = (Struct_1415cf290_entry*)((char**)g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator)[i];  // src: GUESS (medium)
-        if (entry->unk50 == 0) {
+        if (entry->categoryType == 0) {
             idleEntry = (Struct_1415cf290_idleEntry*)entry;
             break;
         }
@@ -100,12 +100,12 @@ extern "C" void sub_1415cf290(Opaque_1415cf290_unused* unused /* src: GUESS (hig
         Opaque_1415cf290_target* target = (Opaque_1415cf290_target*)(ctx->unk00)->unk08;  // src: GUESS (low)
         if (target) MarketplaceCategory_AddItems(idleEntry, target, 0, true);
     }
-    std_vector_ctor_1cc90(&keys, &idleEntry->unk20);  // src: GUESS (low)
+    std_vector_ctor_1cc90(&keys, &idleEntry->items);  // src: GUESS (low)
     size_t keyCount = (keys.e - keys.b) >> 3;  // src: GUESS (medium)
     for (size_t k = 0; k < keyCount; ++k) {  // src: GUESS (high)
         Struct_1415cf290_keyOwner* keyOwner = (Struct_1415cf290_keyOwner*)((char**)keys.b)[k];  // src: GUESS (medium)
-        unsigned long long key = keyOwner->unk108;  // src: GUESS (medium)
-        if (key == (unsigned long long)-1) key = keyOwner->unk100;
+        unsigned long long key = keyOwner->overrideTextureKey;  // src: GUESS (medium)
+        if (key == (unsigned long long)-1) key = keyOwner->textureKey;
         RecordCache_GetTexture(key);
     }
 }

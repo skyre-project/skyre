@@ -7,21 +7,21 @@
 namespace {
 // a BSString as constructed in place here; src: SHAPE (unk<offset>)
 struct Struct_14058ea20_string {
-    char* unk00;                        // 00  // data pointer
-    unsigned int unk08;                 // 08  // length/capacity, cleared as one dword
+    char* chars;                        // 00  // data pointer  src: GUESS (medium)
+    unsigned int lengthAndCapacity;                 // 08  // length/capacity, cleared as one dword  src: GUESS (medium)
     unsigned char _pad_0C[0x4];
 };
 static_assert(sizeof(Struct_14058ea20_string) == 0x10, "Struct_14058ea20_string layout");
-static_assert(offsetof(Struct_14058ea20_string, unk08) == 0x8, "Struct_14058ea20_string unk08");
+static_assert(offsetof(Struct_14058ea20_string, lengthAndCapacity) == 0x8, "Struct_14058ea20_string unk08");
 
 // a list node holding a string; src: SHAPE (unk<offset>)
 struct Struct_14058ea20_node {
-    Struct_14058ea20_node* unk00;  // 00  // next node
+    Struct_14058ea20_node* next;  // 00  // next node  src: GUESS (medium)
     unsigned char _pad_08[0x8];
-    const char* unk10;  // 10  // the node's string data
+    const char* text;  // 10  // the node's string data  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058ea20_node) == 0x18, "Struct_14058ea20_node layout");
-static_assert(offsetof(Struct_14058ea20_node, unk10) == 0x10, "Struct_14058ea20_node unk10");
+static_assert(offsetof(Struct_14058ea20_node, text) == 0x10, "Struct_14058ea20_node unk10");
 }
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set  // src: GUESS (confidence: high)
@@ -32,10 +32,10 @@ extern "C" void* sub_14058ea20(void* self /* src: GUESS (low) */, void* firstNod
                                void* lastNode /* src: GUESS (high) */, Struct_14058ea20_string* out /* src: GUESS (high) */) {
     (void)self;
     for (Struct_14058ea20_node* node = static_cast<Struct_14058ea20_node*>(firstNode);
-         node != static_cast<Struct_14058ea20_node*>(lastNode); node = node->unk00) {
-        out->unk00 = nullptr;
-        out->unk08 = 0;
-        const char* text = node->unk10 ? node->unk10 : &str_Empty_19;
+         node != static_cast<Struct_14058ea20_node*>(lastNode); node = node->next) {
+        out->chars = nullptr;
+        out->lengthAndCapacity = 0;
+        const char* text = node->text ? node->text : &str_Empty_19;
         BSString_Set_0d710(out, text, 0);
         ++out;
     }

@@ -18,7 +18,7 @@ namespace {
 struct Struct_140d6dd80_v4 {
     Struct_140d6dd80_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6dd80_v4) == 0x18, "Struct_140d6dd80_v4 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d6dd80_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6dd80_v8 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* prev;                        // 08  src: GUESS (medium)
     void* handlerList;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
@@ -52,7 +52,7 @@ extern "C" void sub_140d6dd80(GRenderer* self) {
         void** textureListEnd = list_sentinel((void**)self);
         while (unk18 != textureListEnd) {
             Struct_140d6dd80_v4* textureNode = (Struct_140d6dd80_v4*)unk18;
-            unk18 = (void**)textureNode->unk10;
+            unk18 = (void**)textureNode->next;
             (*(void (**)(void*, void*, int))(textureNode->unk00)->unk08)(textureNode, self, 1);
         }
         void** handlerList = (void**)self->unk18;
@@ -63,13 +63,13 @@ extern "C" void sub_140d6dd80(GRenderer* self) {
                 Struct_140d6dd80_v8* handlerNode = (Struct_140d6dd80_v8*)handlerList;
                 handlerList = (void**)handlerNode->handlerList;
                 if (handlerList) {
-                    void* unk08 = handlerNode->unk08;
+                    void* unk08 = handlerNode->prev;
                     if (unk08) {
                         ((void**)unk08)[2] = handlerNode->handlerList;
-                        ((void**)handlerNode->handlerList)[1] = handlerNode->unk08;
+                        ((void**)handlerNode->handlerList)[1] = handlerNode->prev;
                     }
                 }
-                handlerNode->unk08 = 0;
+                handlerNode->prev = 0;
                 *nextLink = 0;
                 handlerNode->unk18 = 0;
             }

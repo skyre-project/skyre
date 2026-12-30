@@ -51,8 +51,8 @@ __forceinline unsigned findIdx(void*** arrAddr /* src: GUESS (medium) */, unsign
 namespace {
 // Struct_14076d890_lockRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14076d890_lockRec {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14076d890_lockRec) == 0x8, "Struct_14076d890_lockRec layout");
 }
@@ -241,13 +241,13 @@ void BSTEventSource::Notify_6d890(char* other /* src: GUESS (low) */) {
     Struct_14076d890_lockRec* lockRec = guard;  // src: GUESS (medium)
     if (lockRec) {
         _mm_lfence();
-        if (lockRec->unk00 == GetCurrentThreadId()) {
-            if (lockRec->unk04 == 1) {
-                lockRec->unk00 = 0;
+        if (lockRec->ownerThread == GetCurrentThreadId()) {
+            if (lockRec->lockCount == 1) {
+                lockRec->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockRec->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRec->unk04);
+                _InterlockedDecrement((volatile long*)&lockRec->lockCount);
             }
         }
     }

@@ -5,9 +5,9 @@ namespace {
 // Struct_140812b80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140812b80_self {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* entries;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140812b80_self) == 0x70, "Struct_140812b80_self layout");
 }
@@ -23,14 +23,14 @@ struct Scope {
 }
 
 extern "C" void sub_140812b80(Struct_140812b80_self* self /* src: GUESS (low) */) {
-    Scope g{(void**)&self->unk58};  // src: GUESS (low)
+    Scope g{(void**)&self->entries};  // src: GUESS (low)
     char* slot;  // src: GUESS (medium)
-    if (self->unk58) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk58);
-        slot = (char*)&self->unk68;
+    if (self->entries) {
+        BSTArrayHeapAllocator_Deallocate(&self->entries);
+        slot = (char*)&self->entryCount;
         *(unsigned*)slot = 0;
     } else {
-        slot = (char*)&self->unk68;
+        slot = (char*)&self->entryCount;
     }
     BSTArrayBase_dtor_e0ca0(slot);
 }

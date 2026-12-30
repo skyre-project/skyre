@@ -25,9 +25,9 @@ namespace {
 // Struct_140a4a050_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a4a050_p {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldRotate;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x20];
-    float unkA0;  // A0
+    float worldTranslate;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a4a050_p) == 0xA4, "Struct_140a4a050_p layout");
 }
@@ -186,12 +186,12 @@ extern "C" void sub_140a4a050(BSScript__Internal__VirtualMachine* self /* src: G
             Vec3 rot;
             *(uint64_t*)&rot.x = 0;
             rot.z = 0.0f;
-            NiMatrix3_ToEulerAnglesXYZ(&((Struct_140a4a050_p*)node.p)->unk7C, &rot.x, &rot.y, &rot.z);
+            NiMatrix3_ToEulerAnglesXYZ(&((Struct_140a4a050_p*)node.p)->worldRotate, &rot.x, &rot.y, &rot.z);
             ExtraRefrPath_SetupSpline(
                 (long long)extra,
                 (float*)&refr->data.location,
                 (float*)&refr->data.angle,
-                &((Struct_140a4a050_p*)node.p)->unkA0,
+                &((Struct_140a4a050_p*)node.p)->worldTranslate,
                 &rot.x,
                 moveSpeed,
                 *(unsigned*)&flags,

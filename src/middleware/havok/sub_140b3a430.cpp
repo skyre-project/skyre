@@ -17,9 +17,9 @@ namespace {
 // Struct_140b3a430_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b3a430_a4 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float hitFraction;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x2C];
-    unsigned int unk40;  // 40
+    unsigned int shapeKeyIndex;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b3a430_a4) == 0x44, "Struct_140b3a430_a4 layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140b3a430_a4) == 0x44, "Struct_140b3a430_a4 layout")
 namespace {
 // Struct_140b3a430_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3a430_a2 {
-    char unk00;  // 00
+    char isHit;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140b3a430_a2) == 0x8, "Struct_140b3a430_a2 layout");
@@ -71,16 +71,16 @@ extern "C" char* sub_140b3a430(__m128* self, Struct_140b3a430_a2* out /* src: GU
         __m128 s = _mm_add_ps(_mm_mul_ps(c, *input), _mm_mul_ps(rayEnd, shuffled));
         __m128 m = _mm_and_ps(_mm_sub_ps(s, self[3]), *(__m128*)kMask_AllA_copy2);
         if ((_mm_movemask_ps(_mm_cmple_ps(m, self[4])) & 7) == 7) {
-            unsigned int idx = ((Struct_140b3a430_a4*)results)->unk40;
-            ((Struct_140b3a430_a4*)results)->unk10 = t;
+            unsigned int idx = ((Struct_140b3a430_a4*)results)->shapeKeyIndex;
+            ((Struct_140b3a430_a4*)results)->hitFraction = t;
             *results = self[2];
             ((int*)results)[8 + idx] = -1;
-            out->unk00 = 1;
+            out->isHit = 1;
         } else {
-            out->unk00 = 0;
+            out->isHit = 0;
         }
     } else {
-        out->unk00 = 0;
+        out->isHit = 0;
     }
 
     trace_rec(str_Et);

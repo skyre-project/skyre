@@ -7,7 +7,7 @@ namespace {
 struct Struct_1412fae90_c {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fae90_c) == 0xC, "Struct_1412fae90_c layout");
 }
@@ -17,8 +17,8 @@ namespace {
 struct Struct_1412fae90_v6 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fae90_v6) == 0x10, "Struct_1412fae90_v6 layout");
 }
@@ -45,7 +45,7 @@ extern "C" long long sub_1412fae90(Struct_1412fae90_a1* self /* src: GUESS (medi
         sharedCopy.c = 0;
         volatile Struct_1412fae90_c* c = (Struct_1412fae90_c*)sharedRef[1];
         if (c) {
-            _InterlockedIncrement((volatile long*)&c->unk08);
+            _InterlockedIncrement((volatile long*)&c->refCount);
             c = (Struct_1412fae90_c*)sharedRef[1];
         }
         sharedCopy.p = sharedRef[0];
@@ -53,9 +53,9 @@ extern "C" long long sub_1412fae90(Struct_1412fae90_a1* self /* src: GUESS (medi
         sub_141386f00(&self->unkB7C0, out, &sharedCopy);
         volatile Struct_1412fae90_v6* controlBlock = (Struct_1412fae90_v6*)sharedRef[1];
         if (controlBlock) {
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
                 (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);
-                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                     (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
             }
         }

@@ -402,15 +402,15 @@ struct Msg_140668bd0 {
 namespace {
 // Struct_140668d10_event: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140668d10_event {
-    unsigned int unk00;  // 00
+    unsigned int taskId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    float unk08;  // 08
+    float ripple;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float x;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    float unk18;  // 18
+    float y;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float z;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668d10_event) == 0x24, "Struct_140668d10_event layout");
 }
@@ -1130,13 +1130,13 @@ void TaskQueueInterface::QueueAddRipple(float ripple /* src: GUESS (low) */, flo
     void* taskQueue /* src: GUESS (medium) */ = (void*)this;
     char event[0x88];  // src: GUESS (medium)
     float x = pos[0];  // src: GUESS (medium)
-    ((Struct_140668d10_event*)event)->unk10 = x;
+    ((Struct_140668d10_event*)event)->x = x;
     float z = pos[2];  // src: GUESS (medium)
-    ((Struct_140668d10_event*)event)->unk08 = ripple;
+    ((Struct_140668d10_event*)event)->ripple = ripple;
     float y = pos[1];  // src: GUESS (medium)
-    ((Struct_140668d10_event*)event)->unk20 = z;
-    ((Struct_140668d10_event*)event)->unk18 = y;
-    ((Struct_140668d10_event*)event)->unk00 = 0x2d;  // event type 0x2d
+    ((Struct_140668d10_event*)event)->z = z;
+    ((Struct_140668d10_event*)event)->y = y;
+    ((Struct_140668d10_event*)event)->taskId = 0x2d;  // event type 0x2d
     TaskQueueInterface_TryQueueTask(taskQueue, event);
 }
 

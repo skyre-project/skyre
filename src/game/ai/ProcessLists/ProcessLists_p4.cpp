@@ -87,7 +87,7 @@ namespace {
 // Struct_14077e050_p_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14077e050_p_b {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];  // 04
+    unsigned char lockCount[0x8];  // 04  src: GUESS (medium)
 };
 }
 namespace {
@@ -535,7 +535,7 @@ namespace {
 // Struct_14077e050_releasing: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077e050_releasing {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14077e050_releasing) == 0x10, "Struct_14077e050_releasing layout");
@@ -544,7 +544,7 @@ namespace {
 // Struct_14077e050_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14077e050_p {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int lockCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077e050_p) == 0x8, "Struct_14077e050_p layout");
 }
@@ -553,7 +553,7 @@ namespace {
 struct Struct_14077e050_entry {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077e050_entry) == 0xC, "Struct_14077e050_entry layout");
 }
@@ -567,7 +567,7 @@ namespace {
 // Struct_14077e410_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077e410_allocated {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077e410_allocated) == 0x10, "Struct_14077e410_allocated layout");
 }
@@ -576,7 +576,7 @@ namespace {
 struct Struct_14077e410_listHead {
     int formId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077e410_listHead) == 0x10, "Struct_14077e410_listHead layout");
 }
@@ -854,7 +854,7 @@ extern "C" void Crime_SaveGame(void* p, BGSSaveGameBuffer* buf);  // 1407b7830
 namespace {
 // Struct_140786c50_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140786c50_child {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140786c50_child) == 0x10, "Struct_140786c50_child layout");
@@ -1025,10 +1025,10 @@ namespace {
 // Struct_14078a860_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078a860_arr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078a860_arr) == 0x20, "Struct_14078a860_arr layout");
 }
@@ -1037,7 +1037,7 @@ struct Opaque_14078a860_item;
 namespace {
 // Struct_14078a860_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078a860_slot {
-    void* unk00;  // 00
+    void* actor;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078a860_slot) == 0x8, "Struct_14078a860_slot layout");
 }
@@ -1596,7 +1596,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue() {
         do {
             long long byteOff = 8LL * idx;  // src: GUESS (medium) (element byte offset)
             volatile Struct_14077e050_entry* entry = (Struct_14077e050_entry*)*(volatile long**)((char*)this->syncPositionQueue.data + byteOff);  // src: GUESS (medium)
-            volatile long* entryRc = (volatile long*)&entry->unk08;  // src: GUESS (medium) (refcount slot)
+            volatile long* entryRc = (volatile long*)&entry->refCount;  // src: GUESS (medium) (refcount slot)
             int moveCount;  // src: GUESS (low) (number of entries to shift)
             if (entry) {
                 _InterlockedIncrement(entryRc);
@@ -1611,7 +1611,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue() {
                 moveCount = (int)this->syncPositionQueue.size - (int)idx - 1;
             {
                 Struct_14077e050_releasing* releasing = (Struct_14077e050_releasing*)*(char**)((char*)this->syncPositionQueue.data + byteOff);  // src: GUESS (medium)
-                if (releasing && _InterlockedExchangeAdd((volatile long*)&releasing->unk08, -1) == 1)
+                if (releasing && _InterlockedExchangeAdd((volatile long*)&releasing->refCount, -1) == 1)
                     ((PolymorphicObject*)releasing)->DeletingDtor(1);
             }
             ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&this->syncPositionQueue.size, (char*)this->syncPositionQueue.data, idx,
@@ -1629,12 +1629,12 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue() {
         _mm_lfence();
         ret = GetCurrentThreadId();
         if (*(unsigned*)guard.p == ret) {
-            if (((Struct_14077e050_p*)guard.p)->unk04 == 1) {
+            if (((Struct_14077e050_p*)guard.p)->lockCount == 1) {
                 *(unsigned*)guard.p = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&((Struct_14077e050_p_b*)guard.p)->unk04[0], 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&((Struct_14077e050_p_b*)guard.p)->lockCount[0], 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&((Struct_14077e050_p_b*)guard.p)->unk04[0]);
+                _InterlockedDecrement((volatile long*)&((Struct_14077e050_p_b*)guard.p)->lockCount[0]);
             }
         }
     }
@@ -1650,7 +1650,7 @@ void ProcessLists::InsertAliveActor(int* entryId /* src: GUESS (medium) */) {
         Struct_14077e410_listHead* node = listHead;  // src: GUESS (medium) walking cursor
         do {
             if (node->formId == formId) return;  // duplicate: nothing to add
-            node = (Struct_14077e410_listHead*)node->unk08;
+            node = (Struct_14077e410_listHead*)node->next;
         } while (node);
         if (listHead->formId != 0) {
             // Lazy one-time init of the memory manager before the first allocation.
@@ -1659,13 +1659,13 @@ void ProcessLists::InsertAliveActor(int* entryId /* src: GUESS (medium) */) {
             Struct_14077e410_allocated* allocated = (Struct_14077e410_allocated*)newNode;  // src: GUESS (medium) node pointer, null on failure
             if (newNode) {
                 newNode->formId = listHead->formId;
-                newNode->unk08 = 0;
+                newNode->next = 0;
             } else {
                 allocated = 0;
             }
             // Splice the new node in right after the inline head.
-            allocated->unk08 = (char*)listHead->unk08;
-            listHead->unk08 = allocated;
+            allocated->next = (char*)listHead->next;
+            listHead->next = allocated;
             listHead->formId = *entryId;
         } else {
             listHead->formId = formId;  // head slot is empty: store the id inline
@@ -2122,7 +2122,7 @@ void ProcessLists::Revert() {
         Struct_140786c50_child* head = (Struct_140786c50_child*)*listSlot;  // src: GUESS (medium) list head sentinel
         if (head) {
             for (;;) {
-                long long node = head->unk00;  // src: GUESS (medium) first node in list
+                long long node = head->item;  // src: GUESS (medium) first node in list
                 if (!node)
                     break;
                 Crime_dtor((Tracker*)node);
@@ -2130,12 +2130,12 @@ void ProcessLists::Revert() {
                 Struct_140786c50_child* next = (Struct_140786c50_child*)head->next;  // src: GUESS (low) next node after unlink
                 if (next) {
                     head->next = next->next;
-                    head->unk00 = next->unk00;
+                    head->item = next->item;
                     next->next = 0;
-                    next->unk00 = 0;
+                    next->item = 0;
                     ((void (*)(void* p, unsigned size))operator_delete_sized)(next, 0x10);
                 } else {
-                    head->unk00 = 0;
+                    head->item = 0;
                 }
             }
             long long cur = head->next;  // src: GUESS (low) secondary chain walk
@@ -2148,7 +2148,7 @@ void ProcessLists::Revert() {
                     ((void* (*)(char* self, unsigned flags))BSSimpleList_delete_7bfd0)((char*)child, 1);
                 head->next = cur;
             }
-            head->unk00 = 0;
+            head->item = 0;
             ((void (*)(void* p, unsigned size))operator_delete_sized)(head, 0x10);
         }
         *listSlot = nullptr;
@@ -2245,15 +2245,15 @@ void ProcessLists::CollectReferencesInRadius(float* center /* src: GUESS (medium
                     unsigned idx;  // src: GUESS (medium)
                     {
                         ScrapAllocFunctor func(((char*)arr));  // src: GUESS (medium)
-                        idx = BSTArrayBase_AddUninitialized(&arr->unk18, &func, arr->unk10, 8);
+                        idx = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->capacity, 8);
                     }
                     if (idx != 0xFFFFFFFFu) {
                         Opaque_14078a860_item* item = (Opaque_14078a860_item*)tmp.p;  // src: GUESS (medium)
                         if (item)
                             AddRef((char*)item);
-                        Struct_14078a860_slot* slot = &((Struct_14078a860_slot*)(*(uintptr_t*)&arr->unk08))[(uintptr_t)idx];  // src: GUESS (low)
+                        Struct_14078a860_slot* slot = &((Struct_14078a860_slot*)(*(uintptr_t*)&arr->entries))[(uintptr_t)idx];  // src: GUESS (low)
                         if (slot)
-                            slot->unk00 = item;
+                            slot->actor = item;
                         if (item) {
                             AddRef((char*)item);
                             ReleaseRef((char*)item);

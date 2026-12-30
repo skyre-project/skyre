@@ -7,8 +7,8 @@
 namespace {
 // Struct_1411f0410_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f0410_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (low)
+    void* prev;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f0410_node) == 0x10, "Struct_1411f0410_node layout");
 }
@@ -20,10 +20,10 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_1411f0410(char**** nodeRef /* src: GUESS (low) */) {
     // unlink the node from its neighbours in the intrusive list
     Struct_1411f0410_node* node = (Struct_1411f0410_node*)**nodeRef;  // src: GUESS (medium)
-    *(char**)node->unk08 = (char*)node->unk00;
-    ((char**)node->unk00)[1] = (char*)node->unk08;
-    node->unk08 = nullptr;
-    node->unk00 = nullptr;
+    *(char**)node->prev = (char*)node->next;
+    ((char**)node->next)[1] = (char*)node->prev;
+    node->prev = nullptr;
+    node->next = nullptr;
     // one-time init guard for the memory manager
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

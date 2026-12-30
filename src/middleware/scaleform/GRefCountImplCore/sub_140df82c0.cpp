@@ -11,7 +11,7 @@ namespace {
 // Struct_140df82c0_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df82c0_unk118 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df82c0_unk118) == 0x20, "Struct_140df82c0_unk118 layout");
 }
@@ -19,12 +19,12 @@ static_assert(sizeof(Struct_140df82c0_unk118) == 0x20, "Struct_140df82c0_unk118 
 namespace {
 // Struct_140df82c0_rb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df82c0_rb {
-    unsigned int unk00;  // 00
+    unsigned int resourceId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* pfontData;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int bindIndex;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df82c0_rb) == 0x20, "Struct_140df82c0_rb layout");
 }
@@ -54,23 +54,23 @@ extern "C" unsigned int* sub_140df82c0(GFxLoadProcess* self, unsigned int* handl
         *(unsigned long long*)&unk10->pCurrent += 0x20;
         unk10->BytesLeft = unk18 - 0x20;
     }
-    rb->unk00 = 0x40000;
+    rb->resourceId = 0x40000;
     rb->pfontData = 0;
-    rb->unk10 = 0;
-    rb->unk18 = 0;
+    rb->bindIndex = 0;
+    rb->next = 0;
     GFxMovieDataDef__LoadTaskData* rdi = (GFxMovieDataDef__LoadTaskData*)(void*)self->pLoadData;
-    rb->unk00 = *rid;
+    rb->resourceId = *rid;
     if (pfontData)
         RefCountImpl_AddRef(pfontData);
     void* r12 = rb->pfontData;
     if (r12)
         RefCountImpl_Release(r12);
     rb->pfontData = pfontData;
-    rb->unk10 = handleOut[2];
+    rb->bindIndex = handleOut[2];
     if (!self->pFontData)
         self->pFontData = rb;
     if ((void*)rdi->BindData_pFonts)
-        ((Struct_140df82c0_unk118*)(char*)rdi->BindData_pFontsLast)->unk18 = (char*)rb;
+        ((Struct_140df82c0_unk118*)(char*)rdi->BindData_pFontsLast)->next = (char*)rb;
     else
         *(void**)&rdi->BindData_pFonts = rb;
     *(char**)&rdi->BindData_pFontsLast = (char*)rb;

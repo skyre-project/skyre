@@ -10,7 +10,7 @@ namespace {
 // Struct_141087290_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141087290_a1 {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x16];
     void* unk20;  // 20
     unsigned char _pad_28[0x70];
@@ -47,7 +47,7 @@ extern "C" char* sub_141087290(Struct_141087290_a1* self, char flags) {
         ((void (*)(char*, unsigned))crt_global_delete)((char*)self, 0xC0);
         return (char*)self;
     }
-    unsigned short unk08 = self->unk08;
+    unsigned short unk08 = self->memSizeAndFlags;
     unsigned int allocSize;
     if (unk08 == 0xFFFF)
         allocSize = 0xC0;

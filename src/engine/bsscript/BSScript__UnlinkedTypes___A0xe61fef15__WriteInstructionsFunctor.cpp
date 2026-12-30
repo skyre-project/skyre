@@ -11,7 +11,7 @@ namespace {
 // Struct_1414dbc20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dbc20_self {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char valid[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor)
 };
 static_assert(sizeof(Struct_1414dbc20_self) == 0x28, "Struct_1414dbc20_self layout");
 }
@@ -71,8 +71,8 @@ bool BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Step(void*
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* stateMachine /* src: GUESS (medium) */ = (BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor*)this;
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* const self_ = stateMachine;
     Struct_1414dbc20_self* self = (Struct_1414dbc20_self*)stateMachine;
-    bool stillActive = *(char*)&self->unk24 && BSScript_ByteCode_Argument_WriteToStorage(context, self_->stringTable, self_->storage);  // src: GUESS (medium)
-    *(char*)&self->unk24 = stillActive;
+    bool stillActive = *(char*)&self->valid && BSScript_ByteCode_Argument_WriteToStorage(context, self_->stringTable, self_->storage);  // src: GUESS (medium)
+    *(char*)&self->valid = stillActive;
     if (stillActive) {
         // ONE 0xc record {int type; 8-byte value @+4} (retail rsp+0x28): sub_1414a2300 writes type and the qword at +4
         struct {
@@ -86,19 +86,19 @@ bool BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Step(void*
             if (self_->argumentIndex != 1)
                 goto LABEL_14;
             payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 2);
-            *(char*)&self->unk24 = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->stringTable, self_->storage);
+            *(char*)&self->valid = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->stringTable, self_->storage);
         } else {
             if (((kind - 0x17) & 0xFFFFFFFD) != 0 || self_->argumentIndex != 2)
                 goto LABEL_14;
             payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 3);
-            *(char*)&self->unk24 = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->stringTable, self_->storage);
+            *(char*)&self->valid = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->stringTable, self_->storage);
         }
         if ((unsigned)(recType - 1) <= 1)
             BSFixedString_Release(record.value);  // retail rcx = rsp+0x2c (the string at +4)
     }
 LABEL_14:
     ++self_->argumentIndex;
-    return *(char*)&self->unk24 != 0;
+    return *(char*)&self->valid != 0;
 }
 
 // sub_1414dcbc0  name: BSScript::UnlinkedTypes::`anonymous namespace'::WriteInstructionsFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)

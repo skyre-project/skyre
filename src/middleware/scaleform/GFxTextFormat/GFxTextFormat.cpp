@@ -17,7 +17,7 @@ namespace {
 // Struct_140d8e400_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d8e400_r {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8e400_r) == 0x10, "Struct_140d8e400_r layout");
 }
@@ -30,7 +30,7 @@ struct Struct_140d8e400_s {
     unsigned long long FontList_pData;           // 08
     unsigned long long FontList_pHeap;           // 10
     unsigned long long Url_pData;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long urlHeap;           // 20  src: GUESS (low)
     void* pImageDesc;                        // 28
     void* pFontHandle;                        // 30
     int Color;                          // 38
@@ -240,12 +240,12 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
     GString_assign_fd1f0(&self->FontList_pData, &s->unk08);
     self->FontList_pHeap = (unsigned long long)s->unk10;
     GString_assign_fd1f0(&self->Url_pData, &s->unk18);
-    self->unk20 = s->unk20;
+    self->urlHeap = s->unk20;
     // take a reference on the source's +0x28 object before releasing the destination's
     if (char* r = (char*)s->unk28) {  // src: GUESS (medium)
-        int rc = *(volatile int*)((Struct_140d8e400_r*)r)->unk08;  // src: GUESS (medium)
+        int rc = *(volatile int*)((Struct_140d8e400_r*)r)->refCount;  // src: GUESS (medium)
         rc++;
-        *(volatile int*)((Struct_140d8e400_r*)r)->unk08 = rc;
+        *(volatile int*)((Struct_140d8e400_r*)r)->refCount = rc;
     }
     if ((self->pImageDesc))
         ((void (*)(void* p))GRefCountNTSImpl_Release)((self->pImageDesc));

@@ -22,7 +22,7 @@ namespace {
 // Struct_14090a930_DAT_143230740: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090a930_DAT_143230740 {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* camera;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090a930_DAT_143230740) == 0x130, "Struct_14090a930_DAT_143230740 layout");
 }
@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_14090bb40_DAT_1431dfb70) == 0x418, "Struct_14090bb40
 namespace {
 // Struct_14090a930_outArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090a930_outArr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* storage;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14090a930_outArr) == 0x18, "Struct_14090a930_outArr layout");
@@ -230,7 +230,7 @@ void Console::CalculateConsolePickRefs() {
     BSShaderUtil_SetCameraFOV(Main_spWorldRoot, fval, 0, nullptr, 0);
 
     MenuCursorState* cursor = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;
-    NiCamera* cam = (NiCamera*)((Struct_14090a930_DAT_143230740*)Main_spWorldRoot)->unk128;
+    NiCamera* cam = (NiCamera*)((Struct_14090a930_DAT_143230740*)Main_spWorldRoot)->camera;
     float h = (float)(int64_t)g_BSGraphics_Renderer_Init_07b70_int_34;
     float w = (float)(int64_t)g_BSGraphics_Renderer_Init_07b70_int_33;
     int cy = cursor->cursorY;
@@ -239,9 +239,9 @@ void Console::CalculateConsolePickRefs() {
 
     // result array (+0x30) and its count (+0x48) live inside the this object
     Struct_14090a930_outArr* outArr = (Struct_14090a930_outArr*)&this->pickRefHandles;
-    if (outArr->unk00) {
+    if (outArr->storage) {
         BSTArrayHeapAllocator_Deallocate((void**)outArr);
-        outArr->unk10 = 0;
+        outArr->count = 0;
     }
     this->selectedPickIndex = 0;
 
@@ -318,10 +318,10 @@ void Console::CalculateConsolePickRefs() {
                     unsigned int newIdx;
                     {
                         AllocFunctor fn(((char*)outArr));
-                        newIdx = BSTArrayBase_AddUninitialized(&outArr->unk10, &fn.base, outArr->unk08, 4);
+                        newIdx = BSTArrayBase_AddUninitialized(&outArr->count, &fn.base, outArr->capacity, 4);
                     }
                     if (newIdx != 0xFFFFFFFF) {
-                        ((unsigned int*)outArr->unk00)[newIdx] = hrefr;
+                        ((unsigned int*)outArr->storage)[newIdx] = hrefr;
                     }
 
                     unsigned int insIdx = 0xFFFFFFFF;

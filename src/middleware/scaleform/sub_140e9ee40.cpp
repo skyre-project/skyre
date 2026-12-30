@@ -5,9 +5,9 @@ namespace {
 // Struct_140e9ee40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9ee40_a1 {
     unsigned char _pad_0[0xA88];
-    unsigned char unkA88[0x48];         // A88  src: SHAPE (embedded object: address only)
-    unsigned char unkAD0[0x8];          // AD0  src: SHAPE (embedded object: address only)
-    char* unkAD8;                       // AD8
+    unsigned char slotQueue[0x48];         // A88  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char glyphList[0x8];          // AD0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* tail;                       // AD8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9ee40_a1) == 0xAE0, "Struct_140e9ee40_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140e9ee40_rdi {
     unsigned char _pad_0[0x8];
     void* next;                        // 08  src: GUESS (medium)
-    void* unk10;                        // 10
+    void* glyph;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9ee40_rdi) == 0x18, "Struct_140e9ee40_rdi layout");
 }
@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_140e9ee40_rdi) == 0x18, "Struct_140e9ee40_rdi layout
 namespace {
 // Struct_140e9ee40_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9ee40_rbx {
-    void* unk00;  // 00
+    void* font;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* leftChild;                        // 18  src: GUESS (low)
+    void* rightChild;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x4];
-    unsigned short unk2C;               // 2C
-    unsigned short unk2E;               // 2E
+    unsigned short width;               // 2C  src: GUESS (medium)
+    unsigned short height;               // 2E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9ee40_rbx) == 0x30, "Struct_140e9ee40_rbx layout");
 }
@@ -39,19 +39,19 @@ extern "C" void GFxGlyphSlotQueue_computeGlyphArea(void* self, void* p, unsigned
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140e9ee40(Struct_140e9ee40_a1* cache /* src: GUESS (medium) */) {
-    char* rbp = (char*)&cache->unkA88;
+    char* rbp = (char*)&cache->slotQueue;
     unsigned int esi = 0;
-    Struct_140e9ee40_rdi* rdi = (Struct_140e9ee40_rdi*)cache->unkAD8;
-    char* r14 = (char*)&cache->unkAD0;
+    Struct_140e9ee40_rdi* rdi = (Struct_140e9ee40_rdi*)cache->tail;
+    char* r14 = (char*)&cache->glyphList;
     while ((char*)rdi != r14) {
         int nodeArea = 0;
         unsigned int glyphArea = 0;
-        Struct_140e9ee40_rbx* rbx = (Struct_140e9ee40_rbx*)rdi->unk10;
+        Struct_140e9ee40_rbx* rbx = (Struct_140e9ee40_rbx*)rdi->glyph;
         if (rbx) {
-            if (rbx->unk00)
-                glyphArea = (unsigned int)(rbx->unk2C) * (unsigned int)(rbx->unk2E);
-            GFxGlyphSlotQueue_computeGlyphArea(rbp, rbx->unk18, &glyphArea);
-            GFxGlyphSlotQueue_computeGlyphArea(rbp, rbx->unk20, &glyphArea);
+            if (rbx->font)
+                glyphArea = (unsigned int)(rbx->width) * (unsigned int)(rbx->height);
+            GFxGlyphSlotQueue_computeGlyphArea(rbp, rbx->leftChild, &glyphArea);
+            GFxGlyphSlotQueue_computeGlyphArea(rbp, rbx->rightChild, &glyphArea);
             nodeArea = glyphArea;
         }
         rdi = (Struct_140e9ee40_rdi*)rdi->next;

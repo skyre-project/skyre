@@ -13,7 +13,7 @@ namespace {
 // Struct_140e53920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e53920_self {
     unsigned char _pad_0[0xD0];
-    unsigned int unkD0;  // D0
+    unsigned int highlighterIds;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e53920_self) == 0xD4, "Struct_140e53920_self layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140e53920_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e53920_unk18 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* docView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e53920_unk18) == 0x18, "Struct_140e53920_unk18 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140e53920_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e53920_owner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* docView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e53920_owner) == 0x18, "Struct_140e53920_owner layout");
 }
@@ -49,16 +49,16 @@ extern "C" void sub_140e53920(Struct_140d90240* self /* src: GUESS (high) */, un
     Struct_140e53920_owner* owner = (Struct_140e53920_owner*)self->unk18;  // src: GUESS (low)
     self->unk78 = 0;
     // GetOrCreateLoadedObject result, used as the lookup table for the index loop
-    BSScaleformLoadedMovieRecord* loadedObject = (BSScaleformLoadedMovieRecord*)Scaleform_Render_Text_DocView_CreateHighlighterManager(owner->unk10);  // src: GUESS (medium)
+    BSScaleformLoadedMovieRecord* loadedObject = (BSScaleformLoadedMovieRecord*)Scaleform_Render_Text_DocView_CreateHighlighterManager(owner->docView);  // src: GUESS (medium)
     u64 i = 0;
     if (self->unkF8) {
-        unsigned int* indexPtr = &((Struct_140e53920_self*)self)->unkD0;  // src: GUESS (medium) per-entry index array
+        unsigned int* indexPtr = &((Struct_140e53920_self*)self)->highlighterIds;  // src: GUESS (medium) per-entry index array
         do {
             // Look up each indexed record and zero its two qwords
             BSScaleformMovieLoadRecord* record = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(loadedObject, *indexPtr);  // src: GUESS (low)
             record->movieHandle = 0;
             record->movieName = 0;
-            GFxTextDocView_InvalidateHighlighter(((Struct_140e53920_unk18*)self->unk18)->unk10);
+            GFxTextDocView_InvalidateHighlighter(((Struct_140e53920_unk18*)self->unk18)->docView);
             ++indexPtr;
             ++i;
         } while (i < (unsigned char)self->unkF8);

@@ -46,8 +46,8 @@ extern "C" __declspec(dllimport) char streambuf_Init(void* a);
 namespace {
 // Struct_140a75350_seek_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a75350_seek_args {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long offset;           // 00  src: GUESS (medium)
+    unsigned long long filePosition;           // 08  src: GUESS (medium)
     unsigned long long conversionState;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a75350_seek_args) == 0x18, "Struct_140a75350_seek_args layout");
@@ -167,7 +167,7 @@ unsigned long long* basic_filebuf::seekpos(Struct_140a75350* out__p, void* seek_
     SKD_FN(140a75350);
     Struct_140a75350* out /* src: GUESS (medium) */ = out__p;
     Struct_140a75350_seek_args* seek_args /* src: GUESS (medium) */ = (Struct_140a75350_seek_args*)seek_args__p;
-    unsigned long long position = seek_args->unk00 + seek_args->unk08;  // src: GUESS (medium)
+    unsigned long long position = seek_args->offset + seek_args->filePosition;  // src: GUESS (medium)
     unsigned long long result_value;  // src: GUESS (medium)
     // Failure path (no stream, endwrite fails, or fsetpos fails) reports -1 as the position.
     if (this->unk80 == nullptr || !this->_Endwrite() ||

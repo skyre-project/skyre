@@ -28,7 +28,7 @@ namespace {
 // Struct_1408daa90_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408daa90_mem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408daa90_mem) == 0xC, "Struct_1408daa90_mem layout");
 }
@@ -107,7 +107,7 @@ bool CombatPathRequestStraightPath::Start(CombatPathT* request /* src: GUESS (lo
         if (result) {
             mem = (Struct_1408daa90_mem*)owner->mem;
             if (mem)
-                _InterlockedIncrement((volatile long*)&mem->unk08);
+                _InterlockedIncrement((volatile long*)&mem->refCount);
             ((IMovementSetGoal*)result)->SetPath(&heldObj, &mem);
             MovementControllerNPC* ptr = (MovementControllerNPC*)mem;  // src: GUESS (medium) (temporary handle to release) [retyped ptr -> MovementControllerNPC: GUESS (confidence: medium), read off the code]
             if (ptr && _InterlockedExchangeAdd((volatile long*)&ptr->_refCount, -1) == 1)

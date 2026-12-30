@@ -10,11 +10,11 @@ struct Struct_14119ad00_png_ptr {
     unsigned char _pad_0[0x108];
     unsigned long long unk108;  // 108
     unsigned char _pad_110[0xA0];
-    void* unk1B0;                       // 1B0
-    unsigned long long unk1B8;          // 1B8
+    void* writeBuffer;                       // 1B0  src: GUESS (medium)
+    unsigned long long bufferSize;          // 1B8  src: GUESS (medium)
     unsigned char _pad_1C0[0x29C];
-    unsigned int unk45C;                // 45C
-    unsigned int unk460;                // 460
+    unsigned int maxWidth;                // 45C  src: GUESS (low)
+    unsigned int maxHeight;                // 460  src: GUESS (low)
     unsigned char _pad_464[0x4];
 };
 static_assert(sizeof(Struct_14119ad00_png_ptr) == 0x468, "Struct_14119ad00_png_ptr layout");
@@ -54,15 +54,15 @@ extern "C" void sub_14119ad00(char** ptr_ptr, const char* user_png_ver, size_t p
     }
 
     memset(png_ptr, 0, 0x490);
-    png_ptr->unk45C = 1000000;
-    png_ptr->unk460 = 1000000;
+    png_ptr->maxWidth = 1000000;
+    png_ptr->maxHeight = 1000000;
 
     *(JmpBufWrap*)png_ptr = tmp_jmp;
 
     png_set_write_fn(png_ptr, nullptr, nullptr, nullptr);
 
-    png_ptr->unk1B8 = 0x2000;
-    png_ptr->unk1B0 = png_malloc((char*)png_ptr, *(unsigned int*)&png_ptr->unk1B8);
+    png_ptr->bufferSize = 0x2000;
+    png_ptr->writeBuffer = png_malloc((char*)png_ptr, *(unsigned int*)&png_ptr->bufferSize);
 
     png_set_filter_heuristics((PngFilterCtx*)png_ptr, 0, 1, nullptr, nullptr);
 }

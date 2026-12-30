@@ -17,7 +17,7 @@ namespace {
 namespace {
 // Struct_1401fa0b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fa0b0_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* bucket;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -28,11 +28,11 @@ namespace {
 // Struct_1401fa0b0_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fa0b0_mem {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char mapCapacityAndFree[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFree;                 // 14  src: GUESS (low)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long mapEntries;           // 28  src: GUESS (medium)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
 };
@@ -218,7 +218,7 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
             Struct_1401fa0b0_entry* entry = (Struct_1401fa0b0_entry*)(table + 0x18ULL * (hash & (this->formTypeMapCapacity - 1)));  // src: GUESS (low)
             if (entry->next != nullptr) {
                 char* sentinel = (char*)this->formTypeMapSentinel;  // src: GUESS (low)
-                while (entry->unk00 != key) {
+                while (entry->key != key) {
                     entry = (Struct_1401fa0b0_entry*)entry->next;
                     if ((char*)entry == sentinel) {
                         goto alloc_bucket;
@@ -232,10 +232,10 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
     alloc_bucket: {
         Struct_1401fa0b0_mem* mem = (Struct_1401fa0b0_mem*)MemoryManager_Allocate_0b9f0(0x38);  // src: GUESS (medium)
         if (mem) {
-            (*(unsigned long long*)&mem->unk0C) = 0;
-            mem->unk14 = 0;
-            mem->unk18 = g_TESFormMap_FindOrInsertForwarding_data;
-            mem->unk28 = 0;
+            (*(unsigned long long*)&mem->mapCapacityAndFree) = 0;
+            mem->lastFree = 0;
+            mem->sentinel = g_TESFormMap_FindOrInsertForwarding_data;
+            mem->mapEntries = 0;
             mem->unk30 = 0;
             bucket = (Struct_1401f8d60*)mem;
         } else {

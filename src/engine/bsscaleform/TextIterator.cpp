@@ -11,14 +11,14 @@ namespace {
 // Struct_140e3ac60_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3ac60_e2 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long paraStart;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3ac60_e2) == 0x40, "Struct_140e3ac60_e2 layout");
 }
 namespace {
 // Struct_140e3ac60_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3ac60_arr {
-    unsigned long long unk00;           // 00
+    unsigned long long entries;           // 00  src: GUESS (medium)
     unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3ac60_arr) == 0x10, "Struct_140e3ac60_arr layout");
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140e3ac60_arr) == 0x10, "Struct_140e3ac60_arr layout
 namespace {
 // Struct_140e3ac60_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3ac60_v16 {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e3ac60_v16) == 0x10, "Struct_140e3ac60_v16 layout");
@@ -80,7 +80,7 @@ int64_t* TextIterator::Construct_140e3ac60(int64_t styledText /* src: GUESS (med
 
     int64_t remaining = paraArray->count;
     if (remaining > 0) {
-        uint64_t base = paraArray->unk00;
+        uint64_t base = paraArray->entries;
         do {
             s64 half = remaining >> 1;
             u64 mid = static_cast<uint64_t>(half) + lowIndex;
@@ -102,7 +102,7 @@ int64_t* TextIterator::Construct_140e3ac60(int64_t styledText /* src: GUESS (med
     int64_t runOffset;
 
     if (lowIndex < *reinterpret_cast<uint64_t*>(styledText + 0x20)) {
-        uint64_t base = paraArray->unk00;
+        uint64_t base = paraArray->entries;
         uint64_t elem = *reinterpret_cast<uint64_t*>(base + lowIndex * 8);
         uint64_t start = *reinterpret_cast<uint64_t*>(elem + 0x38);
         if ((static_cast<uint64_t>(index) >= start &&
@@ -114,7 +114,7 @@ int64_t* TextIterator::Construct_140e3ac60(int64_t styledText /* src: GUESS (med
             tmp.m128i_i64[1] = idx;
             pairVal = tmp;
             Struct_140e3ac60_e2* paragraph = (Struct_140e3ac60_e2*)*reinterpret_cast<uint64_t*>(base + idx * 8);
-            runOffset = index - (int64_t)paragraph->unk38;
+            runOffset = index - (int64_t)paragraph->paraStart;
             goto store_pair;
         }
     }
@@ -127,13 +127,13 @@ store_pair:
     Struct_140e3ac60_v16* runArray = (Struct_140e3ac60_v16*)iterator[0];
     if (runArray) {
         int64_t runIndex = iterator[1];
-        if (runIndex >= 0 && runIndex < runArray->unk08) {
+        if (runIndex >= 0 && runIndex < runArray->count) {
             TempSlot slot;
             slot.obj = nullptr;
             slot.f8 = 0;
             slot.f10 = 0;
 
-            uint64_t runEntry = *reinterpret_cast<uint64_t*>(runArray->unk00 + runIndex * 8);
+            uint64_t runEntry = *reinterpret_cast<uint64_t*>(runArray->entries + runIndex * 8);
             iterator[11] = *reinterpret_cast<int64_t*>(runEntry + 0x38);
             IntervalRangeArray* c = reinterpret_cast<IntervalRangeArray*>(runEntry + 0x20);  // src: GUESS (confidence: medium) (read off the code: c -> IntervalRangeArray)
             slot.f18 = reinterpret_cast<char*>(c);
@@ -145,7 +145,7 @@ store_pair:
                 Struct_140e3ac60_arr* arr = (Struct_140e3ac60_arr*)slot.out[0];
                 uint64_t cnt = arr->count;
                 if (static_cast<uint64_t>(idx) < cnt) {
-                    uint64_t data = arr->unk00;
+                    uint64_t data = arr->entries;
                     u64 off = static_cast<uint64_t>(idx) * 24;
                     s64 rStart = *reinterpret_cast<int64_t*>(data + off);
                     if (runOffset < rStart || runOffset > rStart - 1 + *reinterpret_cast<int64_t*>(data + off + 8)) {

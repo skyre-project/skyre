@@ -157,7 +157,7 @@ namespace {
 struct Struct_14031e7a0_cursor {
     unsigned char _pad_0[0x8];
     Struct_14031e7a0_entryRef* entryRef;   // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031e7a0_cursor) == 0x18, "Struct_14031e7a0_cursor layout");
 }
@@ -174,7 +174,7 @@ namespace {
 struct Struct_14031e7a0_entryRef {
     unsigned char _pad_0[0x20];
     Struct_14031e7a0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14031e7a0_entryRef) == 0x30, "Struct_14031e7a0_entryRef layout");
 }
@@ -528,7 +528,7 @@ long long BGSImpactDataSet::TestHavokLayer() {
         do {
             if ((uintptr_t)cursor >= tableEnd)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 found = 1;
             else
                 ++cursor;
@@ -545,9 +545,9 @@ long long BGSImpactDataSet::TestHavokLayer() {
             entryRef = cursor->entryRef;
         do {
             ++cursor;
-        } while ((uintptr_t)cursor < tableEnd && !cursor->unk10);
+        } while ((uintptr_t)cursor < tableEnd && !cursor->next);
         if (entryRef) {
-            if (BSFixedString_length((char* const*)&entryRef->unk28)) {
+            if (BSFixedString_length((char* const*)&entryRef->name)) {
                 BGSDebris* dispatched = (BGSDebris*)((*(void* (**)(void*))(entryRef->unk20)->unk20)(&entryRef->unk20));  // src: GUESS (low) virtual dispatch result
                 dispatched->Load3D();
             }

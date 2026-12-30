@@ -10,7 +10,7 @@ namespace {
 // Struct_140993140_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140993140_refObj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140993140_refObj) == 0x10, "Struct_140993140_refObj layout");
@@ -114,7 +114,7 @@ extern "C" void sub_140993140(Struct_140993140_self* self) {
     g_pMenuControls->UnregisterHandler((MenuEventHandler*)self->unk303F0);
     Struct_140993140_refObj* refObj = (Struct_140993140_refObj*)self->unk303F0;  // src: GUESS (low) refcounted holder at +0x303f0
     // refcount release: last reference frees the object via vtable slot 1
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1) {
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
     void* ownedObj = self->unk303E8;  // src: GUESS (low) object released via vtable slot 0x228

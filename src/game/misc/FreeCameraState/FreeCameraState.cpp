@@ -56,14 +56,14 @@ namespace {
 // Struct_1408f5f50_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f5f50_obj {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float rotationUpper;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0xC];
-    float unk58;  // 58
+    float rotationLower;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0xC];
-    unsigned int unk68;                 // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    unsigned int rotationLast;                 // 68  src: GUESS (medium)
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f5f50_obj) == 0x78, "Struct_1408f5f50_obj layout");
 }
@@ -215,13 +215,13 @@ void FreeCameraState::Update() {
     if (this->camera->GetCameraRoot((NiNode**)&ref.p)) {
         NiQuaternion_ToRotation((float*)queryOut, (float*)blk.b);
         Struct_1408f5f50_obj* obj = (Struct_1408f5f50_obj*)ref.p;  // src: GUESS (medium) target object from the query
-        _mm_storeu_ps(&obj->unk48, _mm_loadu_ps((float*)blk.b));
-        _mm_storeu_ps(&obj->unk58, _mm_loadu_ps((float*)(blk.b + 16)));
-        obj->unk68 = blk.d;
-        *(unsigned long long*)&obj->unk6C = 0;
-        obj->unk6C = *(float*)((char*)&pos + 0);
-        obj->unk70 = *(float*)((char*)&pos + 4);
-        obj->unk74 = *(float*)((char*)&pos + 8);
+        _mm_storeu_ps(&obj->rotationUpper, _mm_loadu_ps((float*)blk.b));
+        _mm_storeu_ps(&obj->rotationLower, _mm_loadu_ps((float*)(blk.b + 16)));
+        obj->rotationLast = blk.d;
+        *(unsigned long long*)&obj->translateX = 0;
+        obj->translateX = *(float*)((char*)&pos + 0);
+        obj->translateY = *(float*)((char*)&pos + 4);
+        obj->translateZ = *(float*)((char*)&pos + 8);
         u64 notify = 0;  // src: GUESS (low) zero-valued argument to the update call
         NiAVObject_Update((void**)ref.p, &notify);
     }

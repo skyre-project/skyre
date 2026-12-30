@@ -36,7 +36,7 @@ namespace {
 // Struct_1409afdc0_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409afdc0_prevRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409afdc0_prevRef) == 0x10, "Struct_1409afdc0_prevRef layout");
@@ -46,10 +46,10 @@ namespace {
 // Struct_1409afdc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409afdc0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    char* handlePolicy;                        // 08  src: GUESS (medium)
+    unsigned char lock[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbackTable[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char callbackTableBody[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409afdc0_self) == 0x28, "Struct_1409afdc0_self layout");
 }
@@ -100,17 +100,17 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
     unsigned keyCopy = key;  // src: GUESS (low)
     unsigned lookupKey = key;  // src: GUESS (low)
     char unusedOut;  // src: GUESS (low)
-    LockGuard g((char*)&self->unk10);
+    LockGuard g((char*)&self->lock);
     char* oldRef = (char*)*slot;  // src: GUESS (medium)
     if (oldRef) {
         *slot = 0;
         release_ref(oldRef);
         lookupKey = keyCopy;
     }
-    bool ok = sub_1409b1600(&self->unk18, &keyCopy, slot);
+    bool ok = sub_1409b1600(&self->callbackTable, &keyCopy, slot);
     if (!ok || !(*slot)) {
         BSTEventSource* container = SkyrimScript_GetEventSource(lookupKey);  // src: GUESS (medium)
-        if (container && self->unk08) {
+        if (container && self->handlePolicy) {
             char* tls = (char*)__readgsqword(0x58);
             int* threadState = (int*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (low)
             int savedState = *threadState;  // src: GUESS (low)
@@ -120,7 +120,7 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
             SkyrimScript__Internal__AnimationCallbacks* obj = (SkyrimScript__Internal__AnimationCallbacks*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ULL, 0, false);  // src: GUESS (medium)
             SkyrimScript__Internal__AnimationCallbacks* newRef = obj;  // src: GUESS (medium)
             if (obj) {
-                char* target = self->unk08;  // src: GUESS (medium)
+                char* target = self->handlePolicy;  // src: GUESS (medium)
                 obj->_refCount = 0;
                 *(void**)obj = vtbl_14198a548;
                 obj->handlePolicy = target;
@@ -138,10 +138,10 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
                 if (newRef)
                     _InterlockedIncrement((volatile long*)&*(int*)&newRef->_refCount);
                 *slot = newRef;
-                if (prevRef && _InterlockedExchangeAdd((volatile long*)&prevRef->unk08, -1) == 1)
+                if (prevRef && _InterlockedExchangeAdd((volatile long*)&prevRef->refCount, -1) == 1)
                     ((PolymorphicObject*)prevRef)->DeletingDtor(1);
             }
-            BSTHashMap_InsertOrUpdate_b0700(&self->unk20, &keyCopy, slot, &unusedOut);
+            BSTHashMap_InsertOrUpdate_b0700(&self->callbackTableBody, &keyCopy, slot, &unusedOut);
             *threadState = savedState;
         } else {
             char* staleRef = (char*)*slot;  // src: GUESS (medium)

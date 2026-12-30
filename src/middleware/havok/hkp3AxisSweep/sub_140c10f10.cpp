@@ -26,7 +26,7 @@ namespace {
 struct Struct_140c10f10_a3 {
     unsigned char _pad_0[0x8];
     int index;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c10f10_a3) == 0x10, "Struct_140c10f10_a3 layout");
 }
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140c10f10_a3) == 0x10, "Struct_140c10f10_a3 layout")
 namespace {
 // Struct_140c10f10_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c10f10_v6 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long firstItem;                    // 00  src: GUESS (low)
+    long long secondItem;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f10_v6) == 0x10, "Struct_140c10f10_v6 layout");
 }
@@ -47,13 +47,13 @@ extern "C" char DAT_1420bce08[];
 
 // Append a 16-byte {a1+0x10, other+0x10} record to the growable array at a3; returns other+0x10.
 extern "C" long long sub_140c10f10(Struct_140c10f10_a1* self /* src: GUESS (medium) */, Struct_140c10f10_a2* other /* src: GUESS (medium) */, Struct_140c10f10_a3* object /* src: GUESS (low) */) {
-    if (object->index == (object->unk0C & 0x3FFFFFFF))
+    if (object->index == (object->capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 0x10);
     int idx = object->index;
     Struct_140c10f10_v6* newPair = &((Struct_140c10f10_v6*)(*(char**)object))[(long long)idx];
     object->index = idx + 1;
-    newPair->unk00 = self->unk10;
+    newPair->firstItem = self->unk10;
     long long result = other->unk10;
-    newPair->unk08 = result;
+    newPair->secondItem = result;
     return result;
 }

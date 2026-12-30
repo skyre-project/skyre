@@ -12,7 +12,7 @@ struct Struct_140da9ce0_self {
     unsigned char _pad_0[0x98];
     unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
     unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
-    char* unkC8;                        // C8
+    char* interfaces;                        // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140da9ce0_self) == 0xD0, "Struct_140da9ce0_self layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140da9ce0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da9ce0_v {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    char* next;                        // 08  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pPrev;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da9ce0_v) == 0x20, "Struct_140da9ce0_v layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_140da9ce0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da9ce0_p {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da9ce0_p) == 0x10, "Struct_140da9ce0_p layout");
 }
@@ -47,14 +47,14 @@ extern "C" char sub_140da9ce0(Struct_140da9ce0_self* self, GRefCountCollector_32
     GASTransformObject_ForEachChild_GC_a9df0((char*)self, (char*)pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk98, (char*)pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unkB0, (char*)pool);
-    Struct_140da9ce0_p* p = (Struct_140da9ce0_p*)self->unkC8;
+    Struct_140da9ce0_p* p = (Struct_140da9ce0_p*)self->interfaces;
     if (p) {
-        size_t n = p->unk08;
+        size_t n = p->count;
         for (size_t i = 0; i < n; ++i) {
-            char* q = self->unkC8;
+            char* q = self->interfaces;
             Struct_140da9ce0_v* v = (Struct_140da9ce0_v*)((char**)*(char**)q)[i];
             if (v) {
-                unsigned* rc = (unsigned*)&v->unk10;
+                unsigned* rc = (unsigned*)&v->refCount;
                 --*rc;
                 if ((*rc & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)v);
@@ -66,7 +66,7 @@ extern "C" char sub_140da9ce0(Struct_140da9ce0_self* self, GRefCountCollector_32
                         GRefCountBaseGC_323* L = pool->pLastPtr;
                         GRefCountBaseGC_323* S = L->pNext;
                         v->pPrev = (char*)(Struct_140d87100*)S->pPrev;
-                        v->unk08 = (char*)S;
+                        v->next = (char*)S;
                         *(char**)(Struct_140d87100**)&S->pPrev = (char*)v;
                         *(void**)(Struct_140d87100**)&L->pNext = v;
                         pool->pLastPtr = (GRefCountBaseGC_323*)v;

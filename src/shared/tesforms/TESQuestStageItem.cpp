@@ -20,7 +20,7 @@ namespace {
 // Struct_1403e1f60_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403e1f60_a0 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (low) (field of TESQuest)
 };
 }
 namespace {
@@ -61,7 +61,7 @@ namespace {
 // Struct_1403e1f60_evCb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e1f60_evCb {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e1f60_evCb) == 0xC, "Struct_1403e1f60_evCb layout");
 }
@@ -250,7 +250,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         TESQuest_SetCurrentJournalText(*heldSlot, *(unsigned short*)self->unk20, self->unk15);
     }
     if (*heldSlot && self->unk20) {
-        int formId = ((Struct_1403e1f60_a0*)(*heldSlot))->unk14;  // src: GUESS (medium) (form id read from held object)
+        int formId = ((Struct_1403e1f60_a0*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
         short stage = *(short*)self->unk20;  // src: GUESS (medium) (stage value from record at +0x20)
         unsigned char item = self->unk15;  // src: GUESS (medium) (item byte from +0x15)
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -279,7 +279,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         Struct_1403e1f60_evCb* evCb = (Struct_1403e1f60_evCb*)ev.cb;  // src: GUESS (medium) (callback copied back out of the event record)
         char* evCbCopy = (char*)evCb;  // src: GUESS (low)
         if (evCb) {
-            long refsAfter = _InterlockedExchangeAdd((volatile long*)&evCb->unk08, -1);  // src: GUESS (low)
+            long refsAfter = _InterlockedExchangeAdd((volatile long*)&evCb->refCount, -1);  // src: GUESS (low)
             if (refsAfter == 1)
                 ((PolymorphicObject*)evCbCopy)->DeletingDtor(1);
         }
@@ -292,7 +292,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
 L28: {
     unsigned char item2 = self->unk15;  // src: GUESS (medium) (item byte from +0x15)
     short stage2 = *(short*)self->unk20;  // src: GUESS (medium) (stage value from record at +0x20)
-    int formId2 = ((Struct_1403e1f60_a0*)(*heldSlot))->unk14;  // src: GUESS (medium) (form id read from held object)
+    int formId2 = ((Struct_1403e1f60_a0*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
     Struct_1403e1f60_holder2* holder2 = (Struct_1403e1f60_holder2*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
     Pack8 pk;
     pk.a = formId2;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140dc0080_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0080_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc0080_v5) == 0x18, "Struct_140dc0080_v5 layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_140dc0080_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0080_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc0080_v7) == 0x18, "Struct_140dc0080_v7 layout");
@@ -35,9 +35,9 @@ extern "C" GASMouseCtorFunction* sub_140dc0080(GASMouseCtorFunction* self, char 
     if (!(unkA0 & 2)) {
         Struct_140dc0080_v5* setCursorTypeFunc_Function = (Struct_140dc0080_v5*)self->SetCursorTypeFunc_Function;
         if (setCursorTypeFunc_Function) {
-            int unk10 = setCursorTypeFunc_Function->unk10;
+            int unk10 = setCursorTypeFunc_Function->refCount;
             if (unk10 & 0x3ffffff) {
-                setCursorTypeFunc_Function->unk10 = unk10 - 1;
+                setCursorTypeFunc_Function->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)setCursorTypeFunc_Function);
                 unkA0 = self->SetCursorTypeFunc_Flags;
             }
@@ -47,9 +47,9 @@ extern "C" GASMouseCtorFunction* sub_140dc0080(GASMouseCtorFunction* self, char 
     if (!(unkA0 & 1)) {
         Struct_140dc0080_v7* unk98 = (Struct_140dc0080_v7*)self->SetCursorTypeFunc_LocalFrame;
         if (unk98) {
-            int unk10 = unk98->unk10;
+            int unk10 = unk98->refCount;
             if (unk10 & 0x3ffffff) {
-                unk98->unk10 = unk10 - 1;
+                unk98->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk98);
             }
         }

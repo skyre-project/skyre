@@ -24,14 +24,14 @@ namespace {
 // Struct_140dc4680_root: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc4680_root {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140dc4680_root_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc4680_root_el {
-    unsigned char unk00[0x50];  // 00
+    unsigned char focusGroup[0x50];  // 00  src: GUESS (low)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140dc4680_proxy: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc4680_proxy {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc4680_proxy) == 0x10, "Struct_140dc4680_proxy layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140dc4680_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc4680_unkF0 {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc4680_unkF0) == 0x528, "Struct_140dc4680_unkF0 layout");
 }
@@ -58,9 +58,9 @@ static_assert(sizeof(Struct_140dc4680_unkF0) == 0x528, "Struct_140dc4680_unkF0 l
 namespace {
 // Struct_140dc4680_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc4680_node {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc4680_node) == 0x18, "Struct_140dc4680_node layout");
@@ -167,11 +167,11 @@ extern "C" void sub_140dc4680(GASFnCall* fn) {
     unsigned char t;
     if (fn->NArgs < 4 || (t = *(unsigned char*)GASFnCall_Arg((char*)fn, 3)) == 0 || t == 0xa || *(unsigned char*)GASFnCall_Arg((char*)fn, 3) == 1) {
         // currently focused character of this controller (weak pointer in the movie root)
-        int** slot = (int**)&((Struct_140dc4680_root_el*)root)[((unsigned long long)((Struct_140dc4680_root*)((char*)root + ctrl))->unk2B4C + 0x7b)];
+        int** slot = (int**)&((Struct_140dc4680_root_el*)root)[((unsigned long long)((Struct_140dc4680_root*)((char*)root + ctrl))->focusGroupIndexes + 0x7b)];
         ch = nullptr;
         Struct_140dc4680_proxy* proxy = (Struct_140dc4680_proxy*)*slot;
         if (proxy) {
-            char* obj = proxy->unk08;
+            char* obj = proxy->character;
             if (obj) {
                 ch = (GRefCountWeakSupportImpl*)obj;
                 ch->RefCount = ch->RefCount + 1;
@@ -203,7 +203,7 @@ extern "C" void sub_140dc4680(GASFnCall* fn) {
     GASValue_ToStringImpl(GASFnCall_Arg((char*)fn, 0), &strNode, env0, -1, 0);
     Struct_140dc4680_node* node = (Struct_140dc4680_node*)strNode;
     unsigned char shift = 0;
-    const char* s = (const char*)node->unk00;
+    const char* s = (const char*)node->chars;
     int key;
     if (SameBytes(s, "up", 3)) {
         key = 0x26;
@@ -264,7 +264,7 @@ extern "C" void sub_140dc4680(GASFnCall* fn) {
         ki.shift = shift;
 
         TabOrder to;
-        void* heap = ((Struct_140dc4680_unkF0*)(*(int64_t*)&env->StringContext_pContext))->unk520;
+        void* heap = ((Struct_140dc4680_unkF0*)(*(int64_t*)&env->StringContext_pContext))->heap;
         to.f00 = 0;
         if (!heap) {
             GMemoryHeap* g = GMemory_pGlobalHeap;
@@ -427,7 +427,7 @@ extern "C" void sub_140dc4680(GASFnCall* fn) {
     }
 
 release_string:
-    if (--node->unk10 == 0)
+    if (--node->refCount == 0)
         GASStringNode_ReleaseNode(node);
     if (ch)
         GRefCountNTSImpl_Release(ch);

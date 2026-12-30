@@ -13,7 +13,7 @@ namespace {
 // Struct_140f1f920_nextIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f1f920_nextIdx {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
+    float distance;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140fcd210_node_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fcd210_node_v {
     unsigned char _pad_0[0xF4];
-    signed char unkF4;                  // F4
+    signed char flags;                  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcd210_node_v) == 0xF5, "Struct_140fcd210_node_v layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140f1f920_best: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f1f920_best {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
+    float distance;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1f920_best) == 0x24, "Struct_140f1f920_best layout");
 }
@@ -39,10 +39,10 @@ namespace {
 // Struct_140fcd210_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcd210_node {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    float unkF0;                        // F0
+    float centerX;                        // E4  src: GUESS (medium)
+    float centerY;                        // E8  src: GUESS (medium)
+    float centerZ;                        // EC  src: GUESS (medium)
+    float radius;                        // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcd210_node) == 0xF4, "Struct_140fcd210_node layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140f1f920_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1f920_entry {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
+    float distance;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1f920_entry) == 0x24, "Struct_140f1f920_entry layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140f1f920_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1f920_other {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
+    float distance;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1f920_other) == 0x24, "Struct_140f1f920_other layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140fcd210_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fcd210_children {
     unsigned char _pad_0[0x118];
-    void* unk118;                       // 118
+    void* children;                       // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;              // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -83,9 +83,9 @@ struct Struct_140f1f810_array {
     void* unk00;                        // 00
     void* buffer;                        // 08  src: GUESS (low)
     unsigned short capacity;               // 10  src: GUESS (low)
-    unsigned char unk12[0x4];           // 12
-    unsigned short unk16;               // 16
-    unsigned int unk18;                 // 18
+    unsigned char freeIndex[0x4];           // 12  src: GUESS (low)
+    unsigned short growBy;               // 16  src: GUESS (medium)
+    unsigned int resultsCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f1f810_array) == 0x20, "Struct_140f1f810_array layout");
@@ -112,8 +112,8 @@ NiPick* NiPick::Construct(unsigned short cap /* src: GUESS (medium) array capaci
   Struct_140f1f810_array* array = (Struct_140f1f810_array*)&self->pickResults;  // src: GUESS (medium) embedded NiTArray
   array->unk00 = vtbl_141a50900;
   array->capacity = cap;
-  array->unk16 = w;
-  (*(unsigned*)&array->unk12) = 0;
+  array->growBy = w;
+  (*(unsigned*)&array->freeIndex) = 0;
   if (cap == 0) {
     array->buffer = 0;
   } else {
@@ -122,7 +122,7 @@ NiPick* NiPick::Construct(unsigned short cap /* src: GUESS (medium) array capaci
     array->buffer = buf;
   }
   array->unk00 = vtbl_141a50920;
-  array->unk18 = 0;
+  array->resultsCount = 0;
   *(long long*)self = 0;
   self->intersectType = 1;
   self->coordinateType = 1;
@@ -182,8 +182,8 @@ unsigned long long NiPick::PickObjects(void* query /* src: GUESS (low) */, void*
         if (nextIdx < hitCount) {
           do {
             Struct_140f1f920_other* other = (Struct_140f1f920_other*)((long long*)ARR)[(unsigned long long)pickIdx];  // src: GUESS (medium)
-            if (other->unk20 <= entry->unk20 &&
-                entry->unk20 != other->unk20) {
+            if (other->distance <= entry->distance &&
+                entry->distance != other->distance) {
               if (pickIdx < HI) { if (other == 0) LIVE = LIVE + 1; }
               else { HI = pickIdx + 1; LIVE = LIVE + 1; }
               ((long long*)ARR)[(unsigned long long)pickIdx] = (long long)entry;
@@ -208,7 +208,7 @@ unsigned long long NiPick::PickObjects(void* query /* src: GUESS (low) */, void*
       long long best = first;  // src: GUESS (medium)
       if (1 < hitCount) {
         do {
-          if (((Struct_140f1f920_nextIdx*)list[nextIdx])->unk20 < ((Struct_140f1f920_best*)best)->unk20) {
+          if (((Struct_140f1f920_nextIdx*)list[nextIdx])->distance < ((Struct_140f1f920_best*)best)->distance) {
             outerIdx = nextIdx;
             best = list[nextIdx];
           }
@@ -255,12 +255,12 @@ unsigned long long NiPick::PickObjects(void* query /* src: GUESS (low) */, void*
 unsigned char NiPick::PickNodeRecursive(float* point /* src: GUESS (medium) */, void* pickOut /* src: GUESS (low) */, float slack /* src: GUESS (medium) */, char* node /* src: GUESS (medium) */) {
     SKD_FN(140fcd210);
   unsigned char hit = 0; // src: GUESS (medium)
-  if (this && node && (this->observeAppCullFlag == 0 || ((char)((Struct_140fcd210_node_v*)node)->unkF4 & 1) == 0)) {
-    float radius = ((Struct_140fcd210_node*)node)->unkF0;
+  if (this && node && (this->observeAppCullFlag == 0 || ((char)((Struct_140fcd210_node_v*)node)->flags & 1) == 0)) {
+    float radius = ((Struct_140fcd210_node*)node)->radius;
     if (radius == 0.0f) return 0;
-    float dx = ((Struct_140fcd210_node*)node)->unkE4 - point[0];
-    float dz = ((Struct_140fcd210_node*)node)->unkEC - point[2];
-    float dy = ((Struct_140fcd210_node*)node)->unkE8 - point[1];
+    float dx = ((Struct_140fcd210_node*)node)->centerX - point[0];
+    float dz = ((Struct_140fcd210_node*)node)->centerZ - point[2];
+    float dy = ((Struct_140fcd210_node*)node)->centerY - point[1];
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz))); // src: GUESS (medium)
     if (!(dist >= radius + slack)) {
       // vtable slot 0x18 returns the child array; a null result means leaf
@@ -273,7 +273,7 @@ unsigned char NiPick::PickNodeRecursive(float* point /* src: GUESS (medium) */, 
         if ((unsigned long long)childCount != 0) {
           long long index = 0; // src: GUESS (high)
           do {
-            if (this->PickNodeRecursive(point, pickOut, slack, ((char**)children->unk118)[index])) hit = 1;  // src: GUESS (low)
+            if (this->PickNodeRecursive(point, pickOut, slack, ((char**)children->children)[index])) hit = 1;  // src: GUESS (low)
             index++;
           } while (index < (long long)(unsigned long long)childCount);
         }

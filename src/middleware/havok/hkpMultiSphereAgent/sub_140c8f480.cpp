@@ -8,7 +8,7 @@ namespace {
 // Struct_140c8f480_dispatcher_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8f480_dispatcher_h {
     unsigned char _pad_0[0xAB8];
-    unsigned char unkAB8[0x8];  // AB8
+    unsigned char agentFunctions[0x8];  // AB8  src: GUESS (medium)
 };
 }
 
@@ -16,14 +16,14 @@ namespace {
 // Struct_140c8f480_bodyB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8f480_bodyB {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c8f480_dispatcher_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8f480_dispatcher_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char agentFunction[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -95,7 +95,7 @@ extern "C" __m128* sub_140c8f480(__m128** bodyA /* src: GUESS (medium) */, __int
     arg.a = bodyA;
     if (sphereShape[2].m128_i32[0] > 0) {
         __m128* cursor = sphereShape + 3;
-        long long shapeTypeB = ((Struct_140c8f480_bodyB*)(*(char**)bodyB))->unk18;
+        long long shapeTypeB = ((Struct_140c8f480_bodyB*)(*(char**)bodyB))->shapeType;
         do {
             char* dispatcher = (char*)*input;
             b.v26 = _mm_add_ps(
@@ -109,7 +109,7 @@ extern "C" __m128* sub_140c8f480(__m128** bodyA /* src: GUESS (medium) */, __int
             arg.p = ctx.d;
             arg.i = index;
             unsigned char k = ((unsigned char*)dispatcher)[shapeTypeB + 0x20 * (long long)ctx.v41 + 0x2b0];
-            VFn fn = *(VFn*)&((Struct_140c8f480_dispatcher_el*)((Struct_140c8f480_dispatcher_h*)dispatcher)->unkAB8)[(size_t)k].unk00[0];
+            VFn fn = *(VFn*)&((Struct_140c8f480_dispatcher_el*)((Struct_140c8f480_dispatcher_h*)dispatcher)->agentFunctions)[(size_t)k].agentFunction[0];
             result = fn(&arg, bodyB, input, collector);
             if (collector[8]) break;
             ++index;

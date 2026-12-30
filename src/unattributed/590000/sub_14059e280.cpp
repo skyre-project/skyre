@@ -32,28 +32,28 @@ static_assert(sizeof(Struct_14059e280_self) == 0x30, "Struct_14059e280_self layo
 namespace {
 // Struct_14059e280_slotTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059e280_slotTable {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int slotCount;                 // 00  src: GUESS (medium)
+    unsigned int tlsIndex;                 // 04  src: GUESS (medium)
     void* slotEntries;                        // 08  src: GUESS (low)
-    long unk10;                         // 10
+    long nextIndex;                         // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059e280_slotTable) == 0x18, "Struct_14059e280_slotTable layout");
 }
 
 extern "C" void* sub_14059e280(Struct_14059e280_self* self /* src: GUESS (medium) */) {
     Struct_14059e280_slotTable* slotTable = self->threadLocalSlots;  // src: GUESS (medium)
-    Opaque_14059e280_slot* tlsValue = (Opaque_14059e280_slot*)TlsGetValue(slotTable->unk04);  // src: GUESS (high)
+    Opaque_14059e280_slot* tlsValue = (Opaque_14059e280_slot*)TlsGetValue(slotTable->tlsIndex);  // src: GUESS (high)
     if (tlsValue)
         return tlsValue;  // src: GUESS (low)
     Opaque_14059e280_slot* slot = nullptr;  // src: GUESS (medium)
-    unsigned slotIndex = _InterlockedExchangeAdd(&slotTable->unk10, 1);  // src: GUESS (medium)
-    if (slotIndex < slotTable->unk00) {
+    unsigned slotIndex = _InterlockedExchangeAdd(&slotTable->nextIndex, 1);  // src: GUESS (medium)
+    if (slotIndex < slotTable->slotCount) {
         // vfunc at +8 allocates the per-thread object for this index
         slot = (Opaque_14059e280_slot*)(*(void* (**)(void*, unsigned))(self->unk00)->unk08)(self, slotIndex);
         char* slotEntries = (char*)slotTable->slotEntries;  // src: GUESS (medium)
         *(void**)(slotEntries + (size_t)slotIndex * 16 + 8) = slot;
         *(unsigned*)(slotEntries + (size_t)slotIndex * 16) = GetCurrentThreadId();
-        TlsSetValue(slotTable->unk04, slot);
+        TlsSetValue(slotTable->tlsIndex, slot);
     }
     return slot;  // src: GUESS (low)
 }

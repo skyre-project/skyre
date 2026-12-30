@@ -11,11 +11,11 @@ namespace {
 // Struct_14054f7d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054f7d0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long instances;                    // 08  src: GUESS (medium)
+    unsigned int instanceCapacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char instanceArray[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054f7d0_self) == 0x28, "Struct_14054f7d0_self layout");
 }
@@ -52,7 +52,7 @@ struct Lock {
 }
 
 extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsigned numCharacters /* src: GUESS (medium) */) {
-    Lock lk((char*)&self->unk20);
+    Lock lk((char*)&self->lock);
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
@@ -77,11 +77,11 @@ extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsig
     *out = (long long)o;
     unsigned k;
     {
-        Functor g(vtbl_1417e16e8, (char*)&self->unk08);
-        k = BSTArrayBase_AddUninitialized(&self->unk18, &g, self->unk10, 8);
+        Functor g(vtbl_1417e16e8, (char*)&self->instances);
+        k = BSTArrayBase_AddUninitialized(&self->instanceArray, &g, self->instanceCapacity, 8);
     }
     if (k != 0xFFFFFFFFu) {
-        long long* d = &((long long*)self->unk08)[k];
+        long long* d = &((long long*)self->instances)[k];
         if (d) {
             long long v = *out;
             if (v) {

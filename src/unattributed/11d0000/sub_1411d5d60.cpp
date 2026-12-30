@@ -10,7 +10,7 @@ namespace {
 // Struct_1411d5d60_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d5d60_cand {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d5d60_cand) == 0x18, "Struct_1411d5d60_cand layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1411d5d60_freeSlot) == 0x18, "Struct_1411d5d60_freeS
 namespace {
 // Struct_1411d5d60_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d5d60_slot {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long freeSlot;  // 10  src: GUESS (low)
 };
@@ -77,14 +77,14 @@ extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) h
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
                                 self->unk0C = freeIdx;
                                 cand = (Struct_1411d5d60_cand*)(entries + 0x18ULL * freeIdx);
-                                if (cand->unk10)
+                                if (cand->next)
                                     cand = (Struct_1411d5d60_cand*)freeSlot;
                                 freeSlot = (Struct_1411d5d60_freeSlot*)cand;
                             } while (!cand);
                             self->unk08 = freeCount - 1;
                         }
                         unsigned newHash;  // src: GUESS (medium) hash of displaced key
-                        BSCRC32_CRC_8Bytes(&newHash, slot->unk00);
+                        BSCRC32_CRC_8Bytes(&newHash, slot->key);
                         unsigned long long* home = (unsigned long long*)(entries + 0x18ULL * (newHash & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium) displaced key's home bucket
                         if ((unsigned long long*)slot == home) {
                             if (freeSlot) {

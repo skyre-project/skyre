@@ -15,7 +15,7 @@ namespace {
 // Struct_1404340f0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404340f0_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char morphName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404340f0_data) == 0x10, "Struct_1404340f0_data layout");
 }
@@ -24,10 +24,10 @@ namespace {
 // Struct_1404340f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404340f0_entry {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0xA8];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x38];          // E0  src: SHAPE (embedded object: address only)
-    unsigned char unk118[0x8];          // 118  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char modelPath[0xA8];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char morphData[0x38];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char nodeName[0x8];          // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404340f0_entry) == 0x120, "Struct_1404340f0_entry layout");
 }
@@ -46,7 +46,7 @@ namespace {
 struct Struct_1404340f0_ctx {
     void* resolver;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* target;                        // 10  src: GUESS (medium)
     float scale;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -57,7 +57,7 @@ namespace {
 // Struct_1404340f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404340f0_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -73,30 +73,30 @@ extern "C" void* DAT_14219e5e0;
 extern "C" long long sub_1404340f0(Struct_1404340f0_owner* owner /* src: GUESS (medium) */, Struct_1404340f0_ctx* ctx /* src: GUESS (medium) */) {
     unsigned count = owner->count;  // src: GUESS (medium)
     if (count) {
-        char** cur = (char**)owner->unk08;  // src: GUESS (medium)
+        char** cur = (char**)owner->entries;  // src: GUESS (medium)
         char** end = cur + count;  // src: GUESS (medium)
         for (; cur != end; ++cur) {
             Struct_1404340f0_entry* entry = (Struct_1404340f0_entry*)*cur;  // src: GUESS (medium)
             if (entry) {
                 float scale = ctx->scale;  // src: GUESS (medium)
-                char* target = (char*)ctx->unk10;  // src: GUESS (medium)
+                char* target = (char*)ctx->target;  // src: GUESS (medium)
                 NiAVObject* resolver = (NiAVObject*)ctx->resolver;  // src: GUESS (medium)
                 BSFaceGenManager* manager = (BSFaceGenManager*)BSFaceGenManager_pInstance;  // src: GUESS (medium)
-                if ((unsigned)BSFixedString_length(&entry->unk38)) {
+                if ((unsigned)BSFixedString_length(&entry->modelPath)) {
                     if (resolver) {
-                        NiAVObject* resolved = resolver->GetObjectByName(&entry->unk118);  // src: GUESS (medium)
+                        NiAVObject* resolved = resolver->GetObjectByName(&entry->nodeName);  // src: GUESS (medium)
                         if (resolved) {
                             BSTriShape* ref = ((NiObject*)resolved)->AsTriShape();  // src: GUESS (medium)
                             NiRefObject* refHeld = ref;  // src: GUESS (medium)
                             if (ref)
                                 _InterlockedIncrement((volatile long*)&*(int*)&ref->_refCount);  // hold a ref while we use it
                             RefObj* holder = nullptr;  // src: GUESS (medium)
-                            void* key = (void*)((TESModel*)&entry->unk30)->GetModel();  // src: GUESS (medium)
+                            void* key = (void*)((TESModel*)&entry->model)->GetModel();  // src: GUESS (medium)
                             BSFaceGenManager_GetFaceGenModel(manager, key, 0, &holder, true, false);  // GetOrLoadCachedData
                             if (holder) {
-                                Struct_1404340f0_data* data = (Struct_1404340f0_data*)&entry->unkE0;  // src: GUESS (medium)
+                                Struct_1404340f0_data* data = (Struct_1404340f0_data*)&entry->morphData;  // src: GUESS (medium)
                                 if (data) {
-                                    if ((unsigned)BSFixedString_length(&data->unk08))
+                                    if ((unsigned)BSFixedString_length(&data->morphName))
                                         BSFaceGenModel_ApplyMorphToExistingMesh((BSFaceGenModel*)holder, target, data, &refHeld, scale, 1);  // ApplyHeadEntry
                                 }
                             }

@@ -50,8 +50,8 @@ namespace {
 // Struct_140405eb0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140405eb0_other {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    char* collidable;                        // 18  src: GUESS (medium)
+    unsigned int sourceHandle;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140405eb0_other) == 0x28, "Struct_140405eb0_other layout");
@@ -71,9 +71,9 @@ namespace {
 // Struct_140405eb0_otherRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140405eb0_otherRef {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (low) (field of hkpCollidable)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_140405eb0_otherRef) == 0x30, "Struct_140405eb0_otherRef layout");
@@ -195,10 +195,10 @@ char TrapTargetEntry::Run(char* other /* src: GUESS (low) */, char* outFailed /*
     unsigned handle = this->targetHandle;  // src: GUESS (medium)
     char result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&handleObj);  // src: GUESS (low)
     if (handleObj) {
-        Struct_140405eb0_otherRef* otherRef = (Struct_140405eb0_otherRef*)((Struct_140405eb0_other*)other)->unk18;  // src: GUESS (low)
+        Struct_140405eb0_otherRef* otherRef = (Struct_140405eb0_otherRef*)((Struct_140405eb0_other*)other)->collidable;  // src: GUESS (low)
         Struct_140405eb0_otherBase* otherBase;  // src: GUESS (low)
-        if (otherRef->unk28 == 1)
-            otherBase = (Struct_140405eb0_otherBase*)((char*)otherRef + otherRef->unk20);
+        if (otherRef->broadPhaseType == 1)
+            otherBase = (Struct_140405eb0_otherBase*)((char*)otherRef + otherRef->ownerOffset);
         else
             otherBase = 0;
         __m128i posA, posB;  // src: GUESS (low)
@@ -210,7 +210,7 @@ char TrapTargetEntry::Run(char* other /* src: GUESS (low) */, char* outFailed /*
                 flag160 = otherBase->unk160;
             else
                 flag160 = 0;
-            unsigned otherHandle = ((Struct_140405eb0_other*)other)->unk20;  // src: GUESS (medium)
+            unsigned otherHandle = ((Struct_140405eb0_other*)other)->sourceHandle;  // src: GUESS (medium)
             char* otherObj = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&otherHandle, &otherObj);
             unsigned char flags = this->isHitProcessed & 1;  // src: GUESS (low)
@@ -260,7 +260,7 @@ void TrapTargetEntry::DataSetupFinished(char* apZone /* name src: FO4_PDB */, ch
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleA, &refA.p);
 
     if (refA.p) {
-        Struct_1404060e0_owner* owner /* src: GUESS (medium) */ = (Struct_1404060e0_owner*)((Struct_140405eb0_other*)apZone)->unk18;
+        Struct_1404060e0_owner* owner /* src: GUESS (medium) */ = (Struct_1404060e0_owner*)((Struct_140405eb0_other*)apZone)->collidable;
         Struct_140405eb0_otherBase* ownerChild /* src: GUESS (low) */ = (Struct_140405eb0_otherBase*)((owner->unk28 == 1) ? ((char*)owner + (intptr_t)(owner->unk20)) : nullptr);
 
         __m128 vec1;  // src: GUESS (low) (out vector from sub_1404062b0)
@@ -270,7 +270,7 @@ void TrapTargetEntry::DataSetupFinished(char* apZone /* name src: FO4_PDB */, ch
         int flag160 /* src: GUESS (low) */ = ownerChild ? (int)(ownerChild->unk160) : 0;
 
         RefPtr refB;  // src: GUESS (medium) (handle-resolved object B)
-        unsigned handleB /* src: GUESS (medium) */ = ((Struct_140405eb0_other*)apZone)->unk20;
+        unsigned handleB /* src: GUESS (medium) */ = ((Struct_140405eb0_other*)apZone)->sourceHandle;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleB, &refB.p);
 
         char flag08 /* src: GUESS (medium) */ = (this->isHitProcessed) & 1;

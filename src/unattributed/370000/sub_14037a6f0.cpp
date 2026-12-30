@@ -29,9 +29,9 @@ namespace {
 // Struct_14037a6f0_flagEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14037a6f0_flagEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char settingValue;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* settingName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14037a6f0_flagEntry) == 0x18, "Struct_14037a6f0_flagEntry layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14037a6f0_settingNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14037a6f0_settingNode {
     unsigned long long setting;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14037a6f0_settingNode) == 0x10, "Struct_14037a6f0_settingNode layout");
 }
@@ -77,15 +77,15 @@ extern "C" char sub_14037a6f0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 settingNode = (Struct_14037a6f0_settingNode*)((char*)SettingT_INISettingCollection_InitCollection() + 0x118);
                 if (settingNode) {
                     do {
-                        nextNode = (unsigned long long**)&settingNode->unk08;
-                        if (!settingNode->unk08 && !settingNode->setting)
+                        nextNode = (unsigned long long**)&settingNode->next;
+                        if (!settingNode->next && !settingNode->setting)
                             break;
                         setting = (Struct_14037a6f0_flagEntry*)settingNode->setting;
-                        if (!_stricmp((const char*)setting->unk10, "bUseFaceGenPreprocessedHeads:General")) {
+                        if (!_stricmp((const char*)setting->settingName, "bUseFaceGenPreprocessedHeads:General")) {
                             flagEntry = setting;
                             if (!setting)
                                 break;
-                            savedFlag = setting->unk08;
+                            savedFlag = setting->settingValue;
                             goto LABEL_12;
                         }
                         settingNode = (Struct_14037a6f0_settingNode*)*nextNode;
@@ -95,11 +95,11 @@ extern "C" char sub_14037a6f0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             LABEL_12:
                 // Force the flag off while the reset runs, then restore it.
                 if (flagEntry)
-                    flagEntry->unk08 = 0;
+                    flagEntry->settingValue = 0;
                 npcData->preprocessedValue = preprocessedValue;
                 Actor_DoReset3D(actor, true);
                 if (flagEntry)
-                    flagEntry->unk08 = savedFlag;
+                    flagEntry->settingValue = savedFlag;
                 succeeded = 1;
             } else {
                 succeeded = 0;

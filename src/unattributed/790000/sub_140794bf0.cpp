@@ -28,13 +28,13 @@ static_assert(sizeof(Struct_140794bf0_p) == 0x2C, "Struct_140794bf0_p layout");
 namespace {
 // Struct_140794bf0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140794bf0_arr {
-    Struct_140794bf0_unk00_el* unk00;  // 00
+    Struct_140794bf0_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140794bf0_arr) == 0x8, "Struct_140794bf0_arr layout");
 }
 
 extern "C" void sub_140794bf0(Struct_140794bf0_arr* arr, unsigned first, unsigned count) {
-    Struct_140794bf0_p* p = (Struct_140794bf0_p*)(arr->unk00)[(unsigned long long)first].unk00;
+    Struct_140794bf0_p* p = (Struct_140794bf0_p*)(arr->entries)[(unsigned long long)first].unk00;
     for (unsigned i = 0; i < count; ++i, ++p) {
         p->unk00 = 0;
         *(unsigned long long*)p->unk04 = 0;

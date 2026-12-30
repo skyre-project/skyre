@@ -88,7 +88,7 @@ namespace {
 // Struct_140293b10_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140293b10_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140293b10_entry) == 0x10, "Struct_140293b10_entry layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_140293b10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140293b10_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140293b10_self) == 0x8, "Struct_140293b10_self layout");
 }
@@ -185,10 +185,10 @@ long long BSTHashMap::Destruct_140293b10() {
             if (remaining) {
                 do {
                     --remaining;
-                    if (entry->unk08) {
+                    if (entry->next) {
                         // releases the entry's payload before clearing its slot
                         BSTScatterTable_NoOpFunctor(entry, ((Struct_140293b10_entry_2*)entry)->unk04);
-                        entry->unk08 = 0;
+                        entry->next = 0;
                     }
                     ++entry;
                 } while (remaining);
@@ -198,11 +198,11 @@ long long BSTHashMap::Destruct_140293b10() {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
-            *(long long*)((Struct_140293b10_self*)self)->unk04 = 0;
+            *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
             self->entries = 0;
             self->good = 0;
         } else {
-            *(long long*)((Struct_140293b10_self*)self)->unk04 = 0;
+            *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
             self->good = 0;
         }
     } catch (...) {

@@ -193,9 +193,9 @@ namespace {
 // Struct_140edb770_DAT_14331c420: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140edb770_DAT_14331c420 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    char* unk18;                        // 18
+    void* arenaBegin;                        // 08  src: GUESS (medium)
+    void* cursor;                        // 10  src: GUESS (medium)
+    char* arenaEnd;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
     void* unk28;                        // 28
 };
@@ -320,9 +320,9 @@ void BSResource::InitReadAheadArena() {
     if (!g_BSResource_InitReadAheadArena_pBSResourceArenaBlock) {
         char* volatile keep = g_BSResource_InitReadAheadArena_data;  // src: GUESS (low) (arena object pointer kept in a frame slot)  // retail keeps the arena object pointer in a frame slot (EH state 0 owner)
         g_BSResource_InitReadAheadArena_pBSResourceArenaBlock = keep;
-        ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->unk08 = 0;
+        ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->arenaBegin = 0;
         _ReadWriteBarrier();
-        ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->unk10 = 0;
+        ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->cursor = 0;
         _ReadWriteBarrier();
         ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->unk20 = 0;
         _ReadWriteBarrier();
@@ -331,10 +331,10 @@ void BSResource::InitReadAheadArena() {
             TagScope_140edb770 ts(8);  // src: GUESS (medium) (alloc-tag scope guarding the arena allocation)
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             char* arenaBase = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x4000000, 0x80, true);  // src: GUESS (medium) (block returned by MemoryManager aligned alloc)
-            ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->unk08 = arenaBase;
+            ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->arenaBegin = arenaBase;
             if (arenaBase) {
-                ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->unk10 = arenaBase;
-                ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->unk18 = arenaBase + 0x4000000;
+                ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->cursor = arenaBase;
+                ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->arenaEnd = arenaBase + 0x4000000;
             }
         }
         g_BSResource_InitReadAheadArena_pBSResourceArenaBlock = g_BSResource_InitReadAheadArena_data;

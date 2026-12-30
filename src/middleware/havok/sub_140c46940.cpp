@@ -9,9 +9,9 @@
 namespace {
 // Struct_140c46940_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c46940_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* elements;                        // 00  src: GUESS (medium)
+    int size;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c46940_a1) == 0x10, "Struct_140c46940_a1 layout");
 }
@@ -21,12 +21,12 @@ extern "C" unsigned int DAT_14325a844;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c46940(Struct_140c46940_a1* self) {
     Struct_140c46940_a1* vec = self;
-    if (vec->unk0C & 0x80000000u)
+    if (vec->capacityAndFlags & 0x80000000u)
         return;
-    int ebx = vec->unk08;
+    int ebx = vec->size;
     if (ebx <= 0)
         return;
-    char* src = (char*)vec->unk00;
+    char* src = (char*)vec->elements;
     int quadCount = (ebx + 3) >> 2;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
@@ -41,6 +41,6 @@ extern "C" void sub_140c46940(Struct_140c46940_a1* self) {
             --quadRemain;
         } while (quadRemain);
     }
-    vec->unk0C |= 0x80000000u;
-    vec->unk00 = dst;
+    vec->capacityAndFlags |= 0x80000000u;
+    vec->elements = dst;
 }

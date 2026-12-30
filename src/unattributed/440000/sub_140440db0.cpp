@@ -6,9 +6,9 @@
 namespace {
 // Struct_140440db0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140440db0_container {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140440db0_container) == 0x18, "Struct_140440db0_container layout");
@@ -20,18 +20,18 @@ extern "C" void sub_140440db0(Struct_140440db0_container* container /* src: GUES
         return;
     unsigned i = lo;  // src: GUESS (low) partition start index
     do {
-        long long* arr = (long long*)container->unk00;  // src: GUESS (medium) array view of the container data
+        long long* arr = (long long*)container->entries;  // src: GUESS (medium) array view of the container data
         unsigned j = i;  // src: GUESS (low) upward scan index
         unsigned k = hi;  // src: GUESS (low) downward scan index
         if (i < hi) {
             for (;;) {
-                while (cmp((((long long*)container->unk00))[k], (((long long*)container->unk00))[i]) > 0) {
+                while (cmp((((long long*)container->entries))[k], (((long long*)container->entries))[i]) > 0) {
                     if (j >= --k)
                         goto L7;
                 }
                 for (;;) {
-                    if (cmp((((long long*)container->unk00))[j], (((long long*)container->unk00))[i]) > 0) {
-                        long long* b = (long long*)container->unk00;  // src: GUESS (medium) pointer re-read before swap
+                    if (cmp((((long long*)container->entries))[j], (((long long*)container->entries))[i]) > 0) {
+                        long long* b = (long long*)container->entries;  // src: GUESS (medium) pointer re-read before swap
                         long long t = b[j];  // src: GUESS (medium) swap temp
                         b[j] = b[k];
                         b[k] = t;
@@ -44,7 +44,7 @@ extern "C" void sub_140440db0(Struct_140440db0_container* container /* src: GUES
         }
     L7:
         // place pivot at its final position k
-        arr = (long long*)container->unk00;
+        arr = (long long*)container->entries;
         {
             long long t = arr[i];  // src: GUESS (medium) swap temp
             arr[i] = arr[k];
@@ -52,7 +52,7 @@ extern "C" void sub_140440db0(Struct_140440db0_container* container /* src: GUES
         }
         if (k)
             sub_140440db0(container, cmp, i, k - 1);
-        if (k >= container->unk10 - 1)
+        if (k >= container->count - 1)
             break;
         i = k + 1;
     } while (i < hi);

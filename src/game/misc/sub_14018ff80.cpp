@@ -14,7 +14,7 @@ namespace {
 // Struct_14018ff80_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018ff80_newObj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018ff80_newObj) == 0x2C, "Struct_14018ff80_newObj layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14018ff80_newObj) == 0x2C, "Struct_14018ff80_newObj 
 namespace {
 // Struct_14018ff80_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018ff80_out {
-    void* unk00;  // 00
+    void* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018ff80_out) == 0x8, "Struct_14018ff80_out layout");
 }
@@ -53,28 +53,28 @@ extern "C" bool sub_14018ff80(unsigned* handle /* src: GUESS (high) */, Struct_1
         unsigned slotIndex = handleValue & 0xfffff;  // low 20 bits (src: GUESS (low))
         unsigned generation = handleValue & 0x3f00000;  // bits 20..25 (src: GUESS (low))
         Entry* entry = &((Entry*)BSPointerHandleManager_5_HandleEntries)[slotIndex];  // src: GUESS (low)
-        char* prevObj = (char*)out->unk00;  // currently held pointer (src: GUESS (low))
+        char* prevObj = (char*)out->reference;  // currently held pointer (src: GUESS (low))
         char* entryPtr = entry->ptr;  // src: GUESS (low)
         Struct_14018ff80_newObj* newObj = (Struct_14018ff80_newObj*)(entryPtr - 0x20);  // object base is entry ptr minus sub-object offset (src: GUESS (low))
         if (entryPtr == 0) newObj = 0;
         if (prevObj != (char*)newObj) {
-            if (newObj) _InterlockedIncrement((volatile long*)&newObj->unk28);
-            out->unk00 = newObj;
+            if (newObj) _InterlockedIncrement((volatile long*)&newObj->refCount);
+            out->reference = newObj;
             if (prevObj) Release(prevObj);
         }
         if (((entry->flags >> 0x1a) & 1) &&
             (entry->flags & 0x3f00000) == generation &&
-            (((TESObjectREFR*)out->unk00)->_refCount >> 0xb) == slotIndex)
+            (((TESObjectREFR*)out->reference)->_refCount >> 0xb) == slotIndex)
             goto done;
         *handle = 0;  // stale handle
     }
     {
-        char* prevObj = (char*)out->unk00;  // src: GUESS (low)
+        char* prevObj = (char*)out->reference;  // src: GUESS (low)
         if (prevObj) {
-            out->unk00 = 0;
+            out->reference = 0;
             Release(prevObj);
         }
     }
 done:
-    return out->unk00 != nullptr;
+    return out->reference != nullptr;
 }

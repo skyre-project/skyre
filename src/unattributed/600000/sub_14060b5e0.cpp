@@ -7,10 +7,10 @@ namespace {
 // Struct_14060b5e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060b5e0_self {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char contentFiles[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    long long unk38;                    // 38
+    long long state;                    // 38  src: GUESS (low)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14060b5e0_self) == 0x48, "Struct_14060b5e0_self layout");
@@ -34,11 +34,11 @@ struct Sub {
 
 extern "C" char* sub_14060b5e0(Struct_14060b5e0_self* self /* src: GUESS (high) */, InstalledContent* vtable /* src: GUESS (medium) */) {
     self->unk00 = vtable;
-    char* subobj0 = (char*)&self->unk08;  // src: GUESS (medium) first of three sub-objects, also finalizer target
-    new ((char*)&self->unk08) Sub();
+    char* subobj0 = (char*)&self->contentFiles;  // src: GUESS (medium) first of three sub-objects, also finalizer target
+    new ((char*)&self->contentFiles) Sub();
     new ((char*)&self->unk20) Sub();
     new ((char*)&self->unk40) Sub();
     ClearContentFileEntries(subobj0);
-    self->unk38 = -1;  // state = -1
+    self->state = -1;  // state = -1
     return (char*)self;
 }

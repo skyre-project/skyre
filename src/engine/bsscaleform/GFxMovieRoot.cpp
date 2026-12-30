@@ -192,7 +192,7 @@ namespace {
 // Struct_140d524c0_unk40_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d524c0_unk40_el {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* sprite;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d524c0_unk40_el) == 0x10, "Struct_140d524c0_unk40_el layout");
 }
@@ -576,7 +576,7 @@ void GFxMovieRoot::SetPerspective3D(void* src__p) {
         // Walk the child array at this+0x40, notifying each entry's payload at +8.
         u64 i = 0;  // src: GUESS (medium)
         do {
-            GFxCharacter_CreateMatrix3D(((Struct_140d524c0_unk40_el*)this->MovieLevels)[i].unk08, nullptr);
+            GFxCharacter_CreateMatrix3D(((Struct_140d524c0_unk40_el*)this->MovieLevels)[i].sprite, nullptr);
             i = ++index;
         } while ((unsigned long long)index < this->MovieLevels_Size);
     }

@@ -19,9 +19,9 @@ namespace {
 // Struct_140da64b0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da64b0_v5 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140da64b0_unk20* unk20;  // 20
+    Struct_140da64b0_unk20* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da64b0_v5) == 0x28, "Struct_140da64b0_v5 layout");
 }
@@ -40,13 +40,13 @@ extern "C" char sub_140da64b0(GASFnCall* fnCall) {
         char* argValue = (char*)GASFnCall_Arg((char*)fnCall, 0);
         Struct_140da64b0_v5* object = (Struct_140da64b0_v5*)GASValue_ToObject(argValue, (long long*)fnCall->Env);
         if (object) {
-            if ((*(unsigned (**)(void*))(object->unk20)->unk10)(&object->unk20) == 0x11) {
+            if ((*(unsigned (**)(void*))(object->objectInterface)->unk10)(&object->objectInterface) == 0x11) {
                 if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x11)) {
                     GASFnCall_ThisPtrError((char*)fnCall, "Rectangle", 0, 0);
                     return 0;
                 }
                 long long thisPtr = (long long)fnCall->ThisPtr;
-                object->unk10 = (object->unk10 + 1) & 0x8fffffffu;
+                object->refCount = (object->refCount + 1) & 0x8fffffffu;
                 char* thisRectangle = (char*)(thisPtr - 0x20);
                 if (thisPtr == 0) thisRectangle = 0;
                 GASEnvironment* environment = fnCall->Env;
@@ -55,9 +55,9 @@ extern "C" char sub_140da64b0(GASFnCall* fnCall) {
                 GASRectangleObject_GetProperties_a8cf0(thisRectangle, (long long*)environment, thisBounds);
                 GASRectangleObject_GetProperties_a8cf0((char*)object, (long long*)fnCall->Env, otherBounds);
                 unk08 = thisBounds[0] == otherBounds[0] && thisBounds[2] == otherBounds[2] && thisBounds[1] == otherBounds[1] && thisBounds[3] == otherBounds[3];
-                unsigned unk10 = object->unk10;
+                unsigned unk10 = object->refCount;
                 if ((unk10 & 0x3ffffffu) != 0) {
-                    object->unk10 = unk10 - 1;
+                    object->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 }
             }

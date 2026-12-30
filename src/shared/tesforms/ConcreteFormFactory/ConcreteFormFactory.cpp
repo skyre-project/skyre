@@ -234,13 +234,13 @@ namespace {
 struct Struct_14024edc0_region {
     char* unk00;  // 00
     unsigned char _pad_8[0x12];
-    signed char unk1A;  // +1A
+    signed char formType;  // +1A  src: GUESS (low) (field of TESRegion)
     unsigned char _pad_1B[0x5];
-    char* unk20;                        // 20
+    char* dataList;                        // 20  src: GUESS (low) (field of TESRegion)
     char* slots;                        // 28  src: GUESS (low)
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long worldSpace;                    // 30  src: GUESS (low) (field of TESRegion)
+    long long currentWeather;                    // 38  src: GUESS (low) (field of TESRegion)
+    long long emittanceColor;                    // 40  src: GUESS (low) (field of TESRegion)
     int unk48;                          // 48
     unsigned char _pad_4C[0x4];
 };
@@ -299,7 +299,7 @@ namespace {
 // Struct_1404b8e30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b8e30_obj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of NavMesh)
     unsigned char _pad_1B[0x5];
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -1606,7 +1606,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESRegion() {
         return 0;
     ((TESForm*)region)->TESForm::Construct();  // src: GUESS (low)
     region->unk00 = TESRegion_vftable;
-    region->unk40 = 0;
+    region->emittanceColor = 0;
     region->unk48 = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1617,7 +1617,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESRegion() {
         else
             subObj = 0;
     }
-    region->unk20 = subObj;
+    region->dataList = subObj;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     slots = (Struct_14024edc0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
@@ -1628,9 +1628,9 @@ TESForm* ConcreteFormFactory::CreateImpl_TESRegion() {
         slots = 0;
     }
     region->slots = (char*)slots;
-    region->unk1A = 0x3a;
-    region->unk30 = 0;
-    region->unk38 = 0;
+    region->formType = 0x3a;
+    region->worldSpace = 0;
+    region->currentWeather = 0;
     return (TESForm*)(region);  // src: GUESS (low)
 }
 
@@ -5221,7 +5221,7 @@ TESForm* ConcreteFormFactory::CreateImpl_NavMesh() {
     (*(void**)obj) = NavMesh_vftable;
     obj->unk20 = NavMesh_vftable_TESChildCell;
     obj->unk28 = NavMesh_vftable_BSNavmesh;
-    obj->unk1A = 0x49;  // type/flag byte set on the new object
+    obj->formType = 0x49;  // type/flag byte set on the new object
     return (TESForm*)(obj);  // src: GUESS (low)
 }
 

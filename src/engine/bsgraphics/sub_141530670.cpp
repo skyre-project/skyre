@@ -12,8 +12,8 @@ namespace {
 // Struct_141530670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141530670_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x138];         // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk1C8[0x8];          // 1C8  src: SHAPE (embedded object: address only)
+    unsigned char imagespaceShader[0x138];         // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char depthTexture[0x8];          // 1C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141530670_self) == 0x1D0, "Struct_141530670_self layout");
 }
@@ -45,12 +45,12 @@ extern "C" void sub_141530670(Struct_141530670_self* self /* src: GUESS (medium)
     }
     g_Main_Swap_int_2 = mode;
     size = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
-    ImageSpaceTexture_SetTextureDepthBuffer(&self->unk1C8, size);
-    sub_141555130(&self->unk1C8, 0);
-    ImageSpaceEffect_SetEffectTexture((ImageSpaceEffect*)&self->unk90, 1, &self->unk1C8, 0);
+    ImageSpaceTexture_SetTextureDepthBuffer(&self->depthTexture, size);
+    sub_141555130(&self->depthTexture, 0);
+    ImageSpaceEffect_SetEffectTexture((ImageSpaceEffect*)&self->imagespaceShader, 1, &self->depthTexture, 0);
     ImageSpaceShaderParam_SetPixelConstant_2b1b0(params, 0, g_BSShaderAccumulator_SelectActiveLights_pScreenPoint, 0x100);
     *(unsigned char*)&params->SLIMode = 0;
-    BSImagespaceShader_Render_64e30(&self->unk90, input, params);
+    BSImagespaceShader_Render_64e30(&self->imagespaceShader, input, params);
     targetId = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, targetId, 3, 0, false);
     g_Main_Swap_int_2 = 2;

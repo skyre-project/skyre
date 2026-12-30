@@ -14,9 +14,9 @@ namespace {
 // Struct_1402ce040_arrState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ce040_arrState {
     long long arrData;                    // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ce040_arrState) == 0x18, "Struct_1402ce040_arrState layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1402ce040_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ce040_ref {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ce040_ref) == 0x48, "Struct_1402ce040_ref layout");
 }
@@ -41,8 +41,8 @@ static_assert(sizeof(Struct_1402ce040_arrPtr) == 0x8, "Struct_1402ce040_arrPtr l
 namespace {
 // Struct_1402ce040_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ce040_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long reference;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ce040_entry) == 0x10, "Struct_1402ce040_entry layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1402ce040_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ce040_owner {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     long long refTable;  // 20  src: GUESS (low)
 };
@@ -96,7 +96,7 @@ extern "C" __int64 sub_1402ce040(Struct_1402ce040_owner* owner /* src: GUESS (me
     Struct_1402ce040_entry* refTable = (Struct_1402ce040_entry*)owner->refTable;  // src: GUESS (medium)
     unsigned char hasLiveEntry = 0;  // src: GUESS (medium)
     if (refTable) {
-        refTableEnd = (unsigned long long)refTable + 0x10ULL * owner->unk04;
+        refTableEnd = (unsigned long long)refTable + 0x10ULL * owner->capacity;
         entry = (__int64*)refTable;
         do {
             if ((unsigned long long)entry >= refTableEnd)
@@ -106,7 +106,7 @@ extern "C" __int64 sub_1402ce040(Struct_1402ce040_owner* owner /* src: GUESS (me
             else
                 entry += 2;
         } while (!hasLiveEntry);
-        tableEnd = (__int64*)((unsigned long long)refTable + 0x10ULL * owner->unk04);
+        tableEnd = (__int64*)((unsigned long long)refTable + 0x10ULL * owner->capacity);
     }
     if (entry == tableEnd)
         return 1;
@@ -114,7 +114,7 @@ extern "C" __int64 sub_1402ce040(Struct_1402ce040_owner* owner /* src: GUESS (me
         Struct_1402ce040_ref* ref = (Struct_1402ce040_ref*)*entry;  // src: GUESS (medium)
         RefHold holder(((__int64)ref));  // src: GUESS (medium)
         s64* arrObj = arrPtr->arrObj;  // src: GUESS (medium)
-        if (ref && ref->unk40 == pMapMarker) {
+        if (ref && ref->baseObject == pMapMarker) {
             if (((long long (*)(char*))&TESObjectREFR_GetMapMarkerData)((char*)ref)) {
                 unsigned mapped;  // src: GUESS (medium)
                 unsigned* mappedPtr = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)holder.p, &mapped);  // src: GUESS (medium)
@@ -122,8 +122,8 @@ extern "C" __int64 sub_1402ce040(Struct_1402ce040_owner* owner /* src: GUESS (me
                 ArrFunctor functor;  // src: GUESS (medium)
                 functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 functor.arr = (__int64)arrState;
-                unsigned newIndex = BSTArrayBase_AddUninitialized(&arrState->unk10, &functor,  // src: GUESS (low)
-                                                                  arrState->unk08, 4);  // src: GUESS (medium)
+                unsigned newIndex = BSTArrayBase_AddUninitialized(&arrState->count, &functor,  // src: GUESS (low)
+                                                                  arrState->capacity, 4);  // src: GUESS (medium)
                 functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                 __int64 arrData = arrState->arrData;  // src: GUESS (medium)
                 *(unsigned*)(arrData + 4LL * newIndex) = *mappedPtr;

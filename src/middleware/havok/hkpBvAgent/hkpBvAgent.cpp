@@ -6,7 +6,7 @@ namespace {
 // Struct_140c7b510_disp_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c7b510_disp_h {
     unsigned char _pad_0[0xAB0];
-    unsigned char unkAB0[0x8];  // AB0
+    unsigned char agentFunctions[0x8];  // AB0  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140c7b510_bodyA_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c7b510_bodyA_b {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* childShape;  // 20  src: GUESS (medium)
 };
 }
 
@@ -22,14 +22,14 @@ namespace {
 // Struct_140c7b510_bodyB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c7b510_bodyB {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c7b510_disp_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c7b510_disp_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char createFunction[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140c7b510_bodyA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7b510_bodyA {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7b510_bodyA) == 0x18, "Struct_140c7b510_bodyA layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140c7b510_input: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7b510_input {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int isPredictive;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7b510_input) == 0x2C, "Struct_140c7b510_input layout");
 }
@@ -87,16 +87,16 @@ char* hkpBvAgent::ctor(char* bodyA, char* bodyB, char* input, void* mgr) {
     *(void**)&this->contactMgr = mgr;
     char* disp = *(char**)input;
     CdBody child;
-    child.motion = ((Struct_140c7b510_bodyA*)bodyA)->unk10;
+    child.motion = ((Struct_140c7b510_bodyA*)bodyA)->motion;
     child.parent = bodyA;
-    Struct_140c7b510_childShape* childShape = (Struct_140c7b510_childShape*)((Struct_140c7b510_bodyA_b*)(*(char**)bodyA))->unk20;
+    Struct_140c7b510_childShape* childShape = (Struct_140c7b510_childShape*)((Struct_140c7b510_bodyA_b*)(*(char**)bodyA))->childShape;
     child.shape = childShape;
     child.shapeKey = 0xffffffff;
     long long typeA = childShape->typeA;
-    long long typeB = ((Struct_140c7b510_bodyB*)(*(char**)bodyB))->unk18;
-    unsigned char* table = (unsigned char*)disp + (((Struct_140c7b510_input*)input)->unk28 != 0 ? 0x6b0 : 0x2b0);
+    long long typeB = ((Struct_140c7b510_bodyB*)(*(char**)bodyB))->shapeType;
+    unsigned char* table = (unsigned char*)disp + (((Struct_140c7b510_input*)input)->isPredictive != 0 ? 0x6b0 : 0x2b0);
     unsigned idx = table[(typeA << 5) + typeB];
-    CreateAgentFn fn = *(CreateAgentFn*)&((Struct_140c7b510_disp_el*)((Struct_140c7b510_disp_h*)disp)->unkAB0)[(unsigned long long)idx].unk00[0];
+    CreateAgentFn fn = *(CreateAgentFn*)&((Struct_140c7b510_disp_el*)((Struct_140c7b510_disp_h*)disp)->agentFunctions)[(unsigned long long)idx].createFunction[0];
     *(void**)&this->boundingVolumeAgent = fn(&child, bodyB, input, mgr);
     this->childAgent = 0;
     return (char*)this;

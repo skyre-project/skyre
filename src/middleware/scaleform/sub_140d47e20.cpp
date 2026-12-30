@@ -9,16 +9,16 @@ namespace {
 // Struct_140d47e20_object_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d47e20_object_h {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x8];  // 02
+    unsigned char chars[0x8];  // 02  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d47e20_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47e20_ref {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned long long length;           // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d47e20_ref) == 0x10, "Struct_140d47e20_ref layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140d47e20_ref) == 0x10, "Struct_140d47e20_ref layout
 namespace {
 // Struct_140d47e20_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d47e20_v7 {
-    unsigned short unk00;               // 00
-    char unk02;                         // 02
-    unsigned char unk03[0x5];           // 03  src: SHAPE (embedded object: address only)
+    unsigned short byteOrderMark;               // 00  src: GUESS (medium)
+    char wideChars;                         // 02  src: GUESS (low)
+    unsigned char utfText[0x5];           // 03  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d47e20_v7) == 0x8, "Struct_140d47e20_v7 layout");
 }
@@ -48,30 +48,30 @@ extern "C" char sub_140d47e20(void* stream /* src: GUESS (medium) */, long long 
         GString_ctor_fc9d0(&textBuffer);
         Struct_140d47e20_v7* object = (Struct_140d47e20_v7*)((void* (*)(void*, int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, *fileLength, 0);
         (*(void (**)(void*, void*, unsigned int))(*(char**)stream + 0x50))(stream, object, *fileLength);
-        unsigned short w = object->unk00;
+        unsigned short w = object->byteOrderMark;
         int bytesRead = *fileLength;
         if (w == 0xFEFF) {
-            GString_AppendString_fde30(&textBuffer, &object->unk02, bytesRead / 2 - 1);
+            GString_AppendString_fde30(&textBuffer, &object->wideChars, bytesRead / 2 - 1);
         } else if (w == 0xFFFE) {
             int charCount = bytesRead / 2 - 1;
             if (charCount > 0) {
                 for (long long i = 0; i < charCount; ++i) {
-                    unsigned short* p = &((unsigned short*)((Struct_140d47e20_object_h*)object)->unk02)[i];
+                    unsigned short* p = &((unsigned short*)((Struct_140d47e20_object_h*)object)->chars)[i];
                     *p = _rotl16(*p, 8);
                 }
             }
-            GString_AppendString_fde30(&textBuffer, &object->unk02, charCount);
+            GString_AppendString_fde30(&textBuffer, &object->wideChars, charCount);
         } else {
-            if (bytesRead > 2 && w == 0xBBEF && (unsigned char)object->unk02 == 0xBF) {
-                GString_AppendString_fdd30(&textBuffer, (char*)&object->unk03, bytesRead - 3);
+            if (bytesRead > 2 && w == 0xBBEF && (unsigned char)object->wideChars == 0xBF) {
+                GString_AppendString_fdd30(&textBuffer, (char*)&object->utfText, bytesRead - 3);
             } else {
                 GString_AppendString_fdd30(&textBuffer, (char*)object, bytesRead);
             }
         }
         Struct_140d47e20_ref* ref = (Struct_140d47e20_ref*)(textBuffer & 0xFFFFFFFFFFFFFFFCULL);
-        GASGlobalContext_Unescape(&ref->unk0C, ref->unk00 & 0x7FFFFFFFFFFFFFFFULL, punescapedStr);
+        GASGlobalContext_Unescape(&ref->chars, ref->length & 0x7FFFFFFFFFFFFFFFULL, punescapedStr);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
-        if (_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ref);
         }
         return 1;

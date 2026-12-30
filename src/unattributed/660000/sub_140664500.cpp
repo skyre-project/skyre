@@ -8,8 +8,8 @@
 namespace {
 // Struct_140664500_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140664500_lockOwner {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140664500_lockOwner) == 0x8, "Struct_140664500_lockOwner layout");
 }
@@ -79,13 +79,13 @@ extern "C" void sub_140664500(BSTEventSource* self, NavMeshObstacleManager* item
     Struct_140664500_lockOwner* lockOwner = lockRecord;  // src: GUESS (medium)
     if (lockOwner) {
         _mm_lfence();
-        if (lockOwner->unk00 == GetCurrentThreadId()) {
-            if (lockOwner->unk04 == 1) {
-                lockOwner->unk00 = 0;
+        if (lockOwner->ownerThread == GetCurrentThreadId()) {
+            if (lockOwner->lockCount == 1) {
+                lockOwner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
             }
         }
     }

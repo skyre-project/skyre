@@ -24,12 +24,12 @@ namespace {
 // Struct_1414ac720_set: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ac720_set {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    long long unk20;                    // 20
-    unsigned long long unk28;           // 28
+    unsigned char table[0x4];           // 08  src: GUESS (medium)
+    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (low)
+    void* sentinel;                        // 18  src: GUESS (medium)
+    long long heap;                    // 20  src: GUESS (medium)
+    unsigned long long entries;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ac720_set) == 0x30, "Struct_1414ac720_set layout");
 }
@@ -108,20 +108,20 @@ long long BSScript__Internal__WritableTypeTable::AddToTypeTable(s64* nodeSlot /*
             set = (Struct_1414ac720_set*)(block + 1);
         }
         if (set) {
-            (*(unsigned long long*)&set->unk0C) = 0;
-            set->unk14 = 0;
-            set->unk18 = g_BSScript_Internal_WritableTypeTable_AddToTypeTable_data;
+            (*(unsigned long long*)&set->capacity) = 0;
+            set->lastFreeIndex = 0;
+            set->sentinel = g_BSScript_Internal_WritableTypeTable_AddToTypeTable_data;
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ret = (long long)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
-            set->unk20 = ret;
-            set->unk28 = 0;
+            set->heap = ret;
+            set->entries = 0;
         } else {
             set = 0;
         }
         *setSlot = (long long)set;
     }
     if (node) {
-        char* tab = (char*)&set->unk08;  // src: GUESS (low)
+        char* tab = (char*)&set->table;  // src: GUESS (low)
         do {
             long long tmpOut[1];
             ret = (unsigned char)HashMap_Insert_add10(tab, &node->name, &heldNode, tmpOut);  // src: GUESS (low)

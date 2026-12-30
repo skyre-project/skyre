@@ -944,15 +944,15 @@ struct Struct_1414ed950_base {
     unsigned char _pad_0[0x28];
     void* table;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x2];
-    unsigned short unk32;               // 32
-    unsigned short unk34;               // 34
+    unsigned short freeIndex;               // 32  src: GUESS (medium)
+    unsigned short count;               // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
-    char unk38;  // 38
+    char initEffects;  // 38  src: GUESS (low) (field of ImageSpaceManager)
     unsigned char _pad_39[0xF];
     void* refA;                        // 48  src: GUESS (low)
     void* refB;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x68];
-    void* unkC0;  // C0
+    void* consoleBaseData;  // C0  src: GUESS (low) (field of ImageSpaceManager)
 };
 static_assert(sizeof(Struct_1414ed950_base) == 0xC8, "Struct_1414ed950_base layout");
 }
@@ -1719,7 +1719,7 @@ __int64 ImageSpaceManager::InitGeometry() {
     Struct_1414ed950_base* self /* src: GUESS (high) (object the function operates on) */ = (Struct_1414ed950_base*)this;
     Struct_1414ed950_base* base = self;  // src: GUESS (high) (alias of self, byte-offset access)
     __int64 callResult;  // src: GUESS (low) (return value of sub_1415a743c, only set on the dirty path)
-    if (base->unk38) {
+    if (base->initEffects) {
         int slot;  // src: GUESS (medium) (loop index over 0x9F table slots)
         for (slot = 0; slot < 0x9F; ++slot) {
             size_t byteOffset = (size_t)(unsigned)slot * 8;  // src: GUESS (medium) (8-byte pointer stride)
@@ -1728,22 +1728,22 @@ __int64 ImageSpaceManager::InitGeometry() {
                 (*(void (**)(void*))(*(char**)entry + 0x18))(entry);
                 ((PolymorphicObject*)entry)->DeletingDtor(1);
                 char* table = (char*)base->table;  // src: GUESS (medium) (object table base pointer)
-                if ((unsigned)slot < base->unk32) {
+                if ((unsigned)slot < base->freeIndex) {
                     if (*(void**)(table + byteOffset))
-                        --base->unk34;
+                        --base->count;
                 } else {
-                    base->unk32 = slot + 1;
+                    base->freeIndex = slot + 1;
                 }
                 *(void**)(table + byteOffset) = 0;
             }
         }
         unsigned short cursor = 0;  // src: GUESS (low) (sweep index for clearing used slots)
-        while (cursor < base->unk32) {
+        while (cursor < base->freeIndex) {
             unsigned idx = cursor;  // src: GUESS (low) (current sweep slot)
             cursor = cursor + 1;
             ((void**)base->table)[(size_t)idx] = 0;
         }
-        *(unsigned int*)&base->unk32 = 0;
+        *(unsigned int*)&base->freeIndex = 0;
         NiRefObject* refA = (NiRefObject*)base->refA;  // src: GUESS (medium) (refcounted member at +0x48)
         if (refA) {
             base->refA = 0;
@@ -1759,8 +1759,8 @@ __int64 ImageSpaceManager::InitGeometry() {
                 refB->DeleteThis();
         }
         ImageSpaceShaderParam_ClearConstantGroup(&g_ImageSpaceShaderParam);
-        void* handle = base->unkC0;  // src: GUESS (low) (handle passed to sub_1415a743c)
-        base->unk38 = 0;  // clear dirty flag
+        void* handle = base->consoleBaseData;  // src: GUESS (low) (handle passed to sub_1415a743c)
+        base->initEffects = 0;  // clear dirty flag
         callResult = ((__int64 (*)(void*, unsigned))operator_delete_sized)(handle, 0x50);
         return callResult;  // src: GUESS (low)
     }

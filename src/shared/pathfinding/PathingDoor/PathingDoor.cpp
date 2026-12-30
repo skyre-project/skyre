@@ -102,8 +102,8 @@ namespace {
 // Struct_1404e1450_resolvedHandleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e1450_resolvedHandleRef {
     unsigned char _pad_0[0x20];
-    Struct_1404e1450_vtblPtr* unk20;    // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1404e1450_vtblPtr* handleRefObject;    // 20  src: GUESS (medium)
+    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1450_resolvedHandleRef) == 0x30, "Struct_1404e1450_resolvedHandleRef layout");
 }
@@ -112,8 +112,8 @@ namespace {
 // Struct_1404e1450_resolvedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e1450_resolvedRef {
     unsigned char _pad_0[0x20];
-    Struct_1404e1450_vtblPtr* unk20;    // 20
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    Struct_1404e1450_vtblPtr* handleRefObject;    // 20  src: GUESS (medium)
+    unsigned char handleRefCount[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long ownerData;                    // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e1450_resolvedRef) == 0x68, "Struct_1404e1450_resolvedRef layout");
@@ -458,18 +458,18 @@ unsigned int PathingDoor::GetOtherSideDoorLoc(char* arRetLocation /* name src: F
                 refreshed = true;
             }
             if (resolvedRefCopy) {
-                long refCountBefore /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&resolvedRefCopy->unk28, -1);
+                long refCountBefore /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&resolvedRefCopy->handleRefCount, -1);
                 if (((refCountBefore - 1) & 0x3ff) == 0) {
-                    Struct_1404e1450_vtblPtr* vtblPtr /* src: GUESS (low) */ = resolvedRefCopy->unk20;
-                    ((NiRefObject*)&resolvedRefCopy->unk20)->DeleteThis();
+                    Struct_1404e1450_vtblPtr* vtblPtr /* src: GUESS (low) */ = resolvedRefCopy->handleRefObject;
+                    ((NiRefObject*)&resolvedRefCopy->handleRefObject)->DeleteThis();
                 }
             }
         }
         if (resolvedHandleRef) {
-            long refCount /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&resolvedHandleRef->unk28, -1);
+            long refCount /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&resolvedHandleRef->handleRefCount, -1);
             if (((refCount - 1) & 0x3ff) == 0) {
-                Struct_1404e1450_vtblPtr* vtblPtr2 /* src: GUESS (low) */ = resolvedHandleRef->unk20;
-                ((NiRefObject*)&resolvedHandleRef->unk20)->DeleteThis();
+                Struct_1404e1450_vtblPtr* vtblPtr2 /* src: GUESS (low) */ = resolvedHandleRef->handleRefObject;
+                ((NiRefObject*)&resolvedHandleRef->handleRefObject)->DeleteThis();
             }
         }
     }
@@ -563,8 +563,8 @@ unsigned int PathingDoor::GetOtherSideHeading(unsigned* arfOutHeading /* name sr
     }
     if (firstObj) {
         // Drop the first reference the same way.
-        if (((_InterlockedExchangeAdd((volatile long*)&firstObj->unk28, -1) - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&firstObj->unk20)->DeleteThis();
+        if (((_InterlockedExchangeAdd((volatile long*)&firstObj->handleRefCount, -1) - 1) & 0x3ff) == 0)
+            ((NiRefObject*)&firstObj->handleRefObject)->DeleteThis();
     }
     return (unsigned int)(bool)(resolved);
 }

@@ -16,7 +16,7 @@ namespace {
 // Struct_1409eca40_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409eca40_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eca40_entries) == 0x18, "Struct_1409eca40_entries layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1409eca40_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eca40_owner {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -53,14 +53,14 @@ extern "C" void sub_1409eca40(Struct_1409eca40_owner* owner /* src: GUESS (low) 
     // owner layout: +0x4 entry count, +0xc flag word, +0x20 entry array pointer
     Struct_1409eca40_entries* entries = (Struct_1409eca40_entries*)owner->entries;  // src: GUESS (medium)
     if (entries) {
-        int remaining = owner->unk04;  // src: GUESS (medium)
+        int remaining = owner->capacity;  // src: GUESS (medium)
         while (remaining) {
             --remaining;
             // free each entry's live payload before the array itself
-            if (entries->unk10) {
+            if (entries->next) {
                 EntryKeyGuard_1409eca40 key(entries);
                 EmptyFunction_f1900(entries, ((Struct_1409eca40_entries_2*)entries)->unk08);
-                entries->unk10 = 0;
+                entries->next = 0;
             }
             ++entries;
         }
@@ -68,11 +68,11 @@ extern "C" void sub_1409eca40(Struct_1409eca40_owner* owner /* src: GUESS (low) 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-        *(unsigned long long*)&owner->unk04 = 0;
+        *(unsigned long long*)&owner->capacity = 0;
         owner->entries = 0;
         owner->unk0C = 0;
     } else {
-        *(unsigned long long*)&owner->unk04 = 0;
+        *(unsigned long long*)&owner->capacity = 0;
         owner->unk0C = 0;
     }
 }

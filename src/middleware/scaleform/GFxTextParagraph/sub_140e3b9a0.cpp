@@ -9,7 +9,7 @@ namespace {
 // Struct_140e3b9a0_unk28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e3b9a0_unk28 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long size;  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,8 +17,8 @@ namespace {
 // Struct_140e3b9a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3b9a0_entry {
     long long spanLength;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long length;                    // 08  src: GUESS (low)
+    long long format;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3b9a0_entry) == 0x18, "Struct_140e3b9a0_entry layout");
 }
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140e3b9a0_entry) == 0x18, "Struct_140e3b9a0_entry la
 namespace {
 // Struct_140e3b9a0_fallback: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3b9a0_fallback {
-    long long unk00;                    // 00
+    long long textStart;                    // 00  src: GUESS (medium)
     long long spanLength;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3b9a0_fallback) == 0x10, "Struct_140e3b9a0_fallback layout");
@@ -40,11 +40,11 @@ extern "C" long long* sub_140e3b9a0(Struct_140e42450* cursor /* src: GUESS (medi
     long long index = cursor->unk30;  // src: GUESS (medium)
     unsigned long long spanLen;  // src: GUESS (low)
     unsigned long long pos;  // src: GUESS (medium)
-    if (index < 0 || (unsigned long long)index >= ((Struct_140e3b9a0_unk28*)cursor->unk28)->unk08) {
+    if (index < 0 || (unsigned long long)index >= ((Struct_140e3b9a0_unk28*)cursor->unk28)->size) {
         Struct_140e3b9a0_fallback* fallback = (Struct_140e3b9a0_fallback*)cursor->unk38;  // src: GUESS (low)
         pos = cursor->unk40;
         spanLen = fallback->spanLength;
-        cursor->unk00 = fallback->unk00 + 2 * (long long)pos;
+        cursor->unk00 = fallback->textStart + 2 * (long long)pos;
     } else {
         long long* table = (long long*)cursor->unk28;  // src: GUESS (low)
         Struct_140e3b9a0_entry* entry = &((Struct_140e3b9a0_entry*)(*table))[index];  // src: GUESS (medium)
@@ -53,7 +53,7 @@ extern "C" long long* sub_140e3b9a0(Struct_140e42450* cursor /* src: GUESS (medi
         long long spanBase = *(long long*)cursor->unk38;  // src: GUESS (low)
         // pos is past the span end: rebuild the record via sub_140e45020 (InitRecord).
         if (pos >= spanLen)
-            return GFxTextParagraph_StyledTextRun_Set(cursor, spanBase + 2 * (long long)spanLen, spanLen, entry->unk08, (unsigned*)entry->unk10);  // src: GUESS (low)
+            return GFxTextParagraph_StyledTextRun_Set(cursor, spanBase + 2 * (long long)spanLen, spanLen, entry->length, (unsigned*)entry->format);  // src: GUESS (low)
         cursor->unk00 = spanBase + 2 * (long long)pos;
     }
     cursor->unk08 = pos;

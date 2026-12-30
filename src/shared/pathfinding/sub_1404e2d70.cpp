@@ -7,7 +7,7 @@ namespace {
 // Struct_1404e2d70_newEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e2d70_newEntries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e2d70_newEntries) == 0x18, "Struct_1404e2d70_newEntries layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1404e2d70_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e2d70_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e2d70_candidate) == 0x18, "Struct_1404e2d70_candidate layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1404e2d70_prevBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e2d70_prevBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e2d70_prevBucket) == 0x18, "Struct_1404e2d70_prevBucket layout");
 }
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_1404e2d70_walker) == 0x18, "Struct_1404e2d70_walker 
 namespace {
 // Struct_1404e2d70_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e2d70_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     void* freeSlot;  // 10  src: GUESS (low)
 };
@@ -90,7 +90,7 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
     self->unk0C = result;
     if (newEntries && (unsigned)result) {
         // Clear the next pointer of every new bucket.
-        unsigned long long* cursor = &newEntries->unk10;  // src: GUESS (medium)
+        unsigned long long* cursor = &newEntries->next;  // src: GUESS (medium)
         do {
             *cursor = 0;
             cursor += 3;
@@ -118,13 +118,13 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
                                 self->unk0C = freeIdx;
                                 candidate = (Struct_1404e2d70_candidate*)(entries + 0x18LL * freeIdx);
-                                if (candidate->unk10)
+                                if (candidate->next)
                                     candidate = (Struct_1404e2d70_candidate*)freeSlot;
                                 freeSlot = (Struct_1404e2d70_freeSlot*)candidate;
                             } while (!candidate);
                             self->unk08 = freeCount - 1;
                         }
-                        BSCRC32_CRC_4Bytes(&newHash, bucket->unk00);
+                        BSCRC32_CRC_4Bytes(&newHash, bucket->key);
                         Struct_1404e2d70_prevBucket* prevBucket = (Struct_1404e2d70_prevBucket*)(entries + 0x18LL * (newHash & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium)
                         if ((char*)bucket == (char*)prevBucket) {
                             if (freeSlot) {
@@ -142,7 +142,7 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
                             }
                         } else {
                             // Walk the chain to find the node pointing at bucket.
-                            Struct_1404e2d70_walker* walker = (Struct_1404e2d70_walker*)prevBucket->unk10;  // src: GUESS (medium)
+                            Struct_1404e2d70_walker* walker = (Struct_1404e2d70_walker*)prevBucket->next;  // src: GUESS (medium)
                             while ((char*)walker != (char*)bucket) {
                                 prevBucket = (Struct_1404e2d70_prevBucket*)walker;
                                 walker = (Struct_1404e2d70_walker*)walker->next;
@@ -154,7 +154,7 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            prevBucket->unk10 = (char*)freeSlot;
+                            prevBucket->next = (char*)freeSlot;
                             *(Pair16*)bucket = *(Pair16*)oldEntry;
                             *(unsigned long long*)&bucket->freeSlot = oldEntry->freeSlot;
                             result = self->unk10;

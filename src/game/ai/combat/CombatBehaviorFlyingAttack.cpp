@@ -19,7 +19,7 @@ namespace {
 // Struct_1408ac6e0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac6e0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac6e0_unk158) == 0x28, "Struct_1408ac6e0_unk158 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1408ac6e0_combat_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac6e0_combat_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac6e0_combat_tls6a0) == 0x160, "Struct_1408ac6e0_combat_tls6a0 layout");
 }
@@ -289,7 +289,7 @@ void CombatBehaviorFlyingAttack::Enter() {
     SKD_FN(1408ac6e0);
     CombatBehaviorFlyingAttack* ctrl /* src: GUESS (medium) controller object being initialised */ = this;
     Struct_140898650* ctx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium) TLS combat context
-    CombatBehaviorContext* sub = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->unk158)->unk20;  // src: GUESS (low) combat subsystem
+    CombatBehaviorContext* sub = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->unk158)->context;  // src: GUESS (low) combat subsystem
 
     HandlePair firstPair;
     if (sub->state) {
@@ -309,7 +309,7 @@ void CombatBehaviorFlyingAttack::Enter() {
     }
     firstGuard.v = firstActor;
 
-    CombatBehaviorContext* sub2 = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->unk158)->unk20;  // src: GUESS (low) combat subsystem
+    CombatBehaviorContext* sub2 = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->unk158)->context;  // src: GUESS (low) combat subsystem
     HandlePair secondPair;
     if (sub2->state) {
         secondPair.ptr = (char*)sub2->cachedTarget;
@@ -350,7 +350,7 @@ void CombatBehaviorFlyingAttack::Enter() {
 
         CombatPath_Start((long long*)ctrl->path);
 
-        RefObj* selectorObj = (RefObj*)new Helper28(*(void**)(((Struct_1408ac6e0_combat_tls6a0*)combat_tls6a0)->unk158 + 0x20), (char*)secondActor, 3);  // src: GUESS (low) combat helper
+        RefObj* selectorObj = (RefObj*)new Helper28(*(void**)(((Struct_1408ac6e0_combat_tls6a0*)combat_tls6a0)->controller + 0x20), (char*)secondActor, 3);  // src: GUESS (low) combat helper
         SetSmartPtr((RefObj**)&ctrl->targetSelector, selectorObj);
 
         RefObj* cur1 = (RefObj*)ctrl->targetSelector;  // src: GUESS (low) current helper object

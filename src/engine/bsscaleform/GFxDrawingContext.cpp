@@ -39,8 +39,8 @@ namespace {
 // Struct_140e06f20_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e06f20_unk10 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    char unk38;                         // 38
+    unsigned char bounds[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char flags;                         // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e06f20_unk10) == 0x39, "Struct_140e06f20_unk10 layout");
 }
@@ -49,7 +49,7 @@ namespace {
 struct Struct_140e06f20_obj {
     Struct_140e06f20_unk00* unk00;  // 00
     unsigned char _pad_8[0x30];
-    char unk38;  // 38
+    char flags;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x57];
     void* unk90;  // 90
     unsigned char _pad_98[0x10];
@@ -122,11 +122,11 @@ char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, vo
     Struct_140e06f20_obj* obj = (Struct_140e06f20_obj*)self->unk10;  // src: GUESS (medium)
     if (obj->unk90 || obj->unkA8) {
         // Lazily initialise the object's state block once.
-        if (!(obj->unk38 & 0x10)) {
+        if (!(obj->flags & 0x10)) {
             __m128i zeroVec = _mm_setzero_si128();  // src: GUESS (high)
             (*(void (**)(char*, __m128i*))(obj->unk00)->unk28)((char*)obj, &zeroVec);
-            *(__m128i*)((Struct_140e06f20_unk10*)self->unk10)->unk08 = zeroVec;
-            ((Struct_140e06f20_unk10*)self->unk10)->unk38 |= 0x10;
+            *(__m128i*)((Struct_140e06f20_unk10*)self->unk10)->bounds = zeroVec;
+            ((Struct_140e06f20_unk10*)self->unk10)->flags |= 0x10;
             obj = (Struct_140e06f20_obj*)self->unk10;
         }
         alignas(16) Blk blk;  // src: GUESS (medium)

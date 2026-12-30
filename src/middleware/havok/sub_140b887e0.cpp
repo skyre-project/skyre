@@ -9,7 +9,7 @@ namespace {
 // Struct_140b887e0_disp_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b887e0_disp_h {
     unsigned char _pad_0[0xAC0];
-    unsigned char unkAC0[0x8];  // AC0
+    unsigned char agentFunctions[0x8];  // AC0  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140b887e0_transformA: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b887e0_transformA {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int diagonalY;  // 04  src: GUESS (low)
 };
 }
 
@@ -25,14 +25,14 @@ namespace {
 // Struct_140b887e0_transformA_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b887e0_transformA_b {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int diagonalZ;  // 08  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140b887e0_disp_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b887e0_disp_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char getClosestPoints[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_140b887e0_world: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b887e0_world {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* collisionInput;  // C8  src: GUESS (medium)
     unsigned char _pad_D0[0x8];
     void* disp;  // D8  src: GUESS (low)
 };
@@ -140,8 +140,8 @@ extern "C" unsigned int sub_140b887e0(Struct_140b887e0_world* world, Struct_140b
     transformA[2] = zero;
     transformA[3] = p;
     *(unsigned int*)((char*)&transformA[0] + 0) = 0x3F800000;
-    ((Struct_140b887e0_transformA*)(&transformA[1]))->unk04 = 0x3F800000;
-    ((Struct_140b887e0_transformA_b*)(&transformA[2]))->unk08 = 0x3F800000;
+    ((Struct_140b887e0_transformA*)(&transformA[1]))->diagonalY = 0x3F800000;
+    ((Struct_140b887e0_transformA_b*)(&transformA[2]))->diagonalZ = 0x3F800000;
 
     bodyA.parent = 0;
     bodyA.shapeKey = 0xFFFFFFFF;
@@ -155,11 +155,11 @@ extern "C" unsigned int sub_140b887e0(Struct_140b887e0_world* world, Struct_140b
 
     unsigned char idx = *(unsigned char*)(disp + (typeA << 5) + typeB + 0x2B0);
     typedef void (*GetClosestPointsFn)(CdBody*, CdBody*, __m128*, ClosestCollector*);
-    GetClosestPointsFn fn = *(GetClosestPointsFn*)&((Struct_140b887e0_disp_el*)((Struct_140b887e0_disp_h*)disp)->unkAC0)[(unsigned long long)idx].unk00[0];
+    GetClosestPointsFn fn = *(GetClosestPointsFn*)&((Struct_140b887e0_disp_el*)((Struct_140b887e0_disp_h*)disp)->agentFunctions)[(unsigned long long)idx].getClosestPoints[0];
 
     NullFilter filter;
     __m128 input[6];
-    const __m128* srcInput = (const __m128*)world->unkC8;
+    const __m128* srcInput = (const __m128*)world->collisionInput;
     input[0] = srcInput[0];
     input[1] = srcInput[1];
     input[2] = srcInput[2];

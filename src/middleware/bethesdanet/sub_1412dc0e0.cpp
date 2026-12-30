@@ -5,11 +5,11 @@
 namespace {
 // Struct_1412dc0e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412dc0e0_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned short unk20;               // 20
+    unsigned long long begin;           // 00  src: GUESS (medium)
+    unsigned long long end;           // 08  src: GUESS (medium)
+    unsigned long long capacityEnd;           // 10  src: GUESS (medium)
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned short inlineText;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_1412dc0e0_p) == 0x28, "Struct_1412dc0e0_p layout");
@@ -30,12 +30,12 @@ extern "C" void FixedStringW_48_Append(long long* self, const unsigned short* sr
 extern "C" void* sub_1412dc0e0(void* dest /* src: GUESS (medium) */, void* wideText /* src: GUESS (medium) */) {
     Struct_1412dc0e0_p* p = (Struct_1412dc0e0_p*)dest;
     unsigned long long ai = (unsigned long long)wideText;
-    p->unk00 = 0;
-    p->unk08 = 0;
-    p->unk10 = 0;
-    p->unk18 = 0;
-    p->unk20 = 0;
-    p->unk08 = p->unk00;
+    p->begin = 0;
+    p->end = 0;
+    p->capacityEnd = 0;
+    p->length = 0;
+    p->inlineText = 0;
+    p->end = p->begin;
     if (wideText) {
         unsigned long long n = wcslen16(wideText);
         FixedStringW_48_Append((long long*)dest, (const unsigned short*)wideText, n);

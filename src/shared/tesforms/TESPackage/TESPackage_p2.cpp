@@ -91,7 +91,7 @@ namespace {
 // Struct_14049e290_loadNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049e290_loadNode {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049e290_loadNode) == 0xCC, "Struct_14049e290_loadNode layout");
 }
@@ -100,9 +100,9 @@ namespace {
 // Struct_14049e290_modelRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049e290_modelRoot {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long location;                    // 08  src: GUESS (medium)
+    long long otherLocation;                    // 10  src: GUESS (low)
+    long long dialogueLocation;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049e290_modelRoot) == 0x20, "Struct_14049e290_modelRoot layout");
 }
@@ -875,19 +875,19 @@ float TESPackage::GetPackageRadiusActorToLocation(TESObjectREFR* loadContext /* 
             char packType;  // src: GUESS (medium)
             packType = this->packData.packType;
             if (packType == 0x0f || packType == 0x1c)
-                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->unk18;
+                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->dialogueLocation;
             else if (packType == 0x03)
-                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->unk08;  // src: GUESS (low)
+                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->location;  // src: GUESS (low)
             else if (packType == 0x02)
-                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->unk08;  // src: GUESS (low)
+                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->location;  // src: GUESS (low)
             else if (packType == 0x09)
-                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->unk08;  // src: GUESS (low)
+                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->location;  // src: GUESS (low)
             else if (packType == 0x08)
-                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->unk08;  // src: GUESS (low)
+                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->location;  // src: GUESS (low)
             else if (packType == 0x01)
-                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->unk08;  // src: GUESS (low)
+                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->location;  // src: GUESS (low)
             else if (packType == 0x10)
-                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->unk10;  // src: GUESS (low)
+                modelRoot = (Struct_14049e290_modelRoot*)modelRoot->otherLocation;  // src: GUESS (low)
             else
                 modelRoot = 0;  // src: GUESS (low)
         }
@@ -911,7 +911,7 @@ float TESPackage::GetPackageRadiusActorToLocation(TESObjectREFR* loadContext /* 
     int priority;  // src: GUESS (medium)
     if (TESObjectREFR_IsFurniture_ffa40((long long)loader) != 0) {
         priority = 10;
-    } else if (loadNode != 0 && (loadNode->unkC8 & 0x3c000) == 0x1c000) {
+    } else if (loadNode != 0 && (loadNode->stateFlags & 0x3c000) == 0x1c000) {
         priority = 0x5a;
     } else if (loadNode == 0 && ((long long)loader->data.objectReference == pXMarkerHeading ||
                                  (long long)loader->data.objectReference == pXMarker)) {

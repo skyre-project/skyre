@@ -10,7 +10,7 @@ namespace {
 // Struct_140dbfa50_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dbfa50_unk18 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbfa50_unk18) == 0x10, "Struct_140dbfa50_unk18 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140dbfa50_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dbfa50_unk08 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbfa50_unk08) == 0x20, "Struct_140dbfa50_unk08 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140dbfa50_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbfa50_v4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbfa50_v4) == 0x10, "Struct_140dbfa50_v4 layout");
 }
@@ -43,7 +43,7 @@ extern "C" void sub_140dbfa50(void* object /* src: GUESS (low) */, GRefCountColl
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk88, prcc);
     Struct_140dbfa50_v4* unkA0 = (Struct_140dbfa50_v4*)self->unkA0;
     if (unkA0) {
-        unsigned long long n = unkA0->unk08;
+        unsigned long long n = unkA0->count;
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140dbf730* childObject = (Struct_140dbf730*)((char**)(*(char**)(self->unkA0)))[i];
             if (childObject) {
@@ -52,8 +52,8 @@ extern "C" void sub_140dbfa50(void* object /* src: GUESS (low) */, GRefCountColl
                     unsigned int unk10 = newRefCount & 0x8FFFFFFF;
                     childObject->unk10 = unk10;
                     if ((unk10 & 0x8000000) != 0) {
-                        ((Struct_140dbfa50_unk18*)childObject->unk18)->unk08 = (char*)childObject->unk08;
-                        ((Struct_140dbfa50_unk08*)childObject->unk08)->unk18 = (char*)childObject->unk18;
+                        ((Struct_140dbfa50_unk18*)childObject->unk18)->next = (char*)childObject->unk08;
+                        ((Struct_140dbfa50_unk08*)childObject->unk08)->prev = (char*)childObject->unk18;
                         childObject->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
                         childObject->unk08 = (char*)prcc->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)childObject;

@@ -523,9 +523,9 @@ namespace {
 struct Struct_1403d0780_alias {
     Struct_1403d0780_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    unsigned short unk20;  // 20
+    unsigned short fillType;  // 20  src: GUESS (medium)
     unsigned char _pad_22[0x1E];
-    void* unk40;  // 40
+    void* conditions;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d0780_alias) == 0x48, "Struct_1403d0780_alias layout");
 }
@@ -1058,7 +1058,7 @@ namespace {
 // Struct_1403d1b30_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d1b30_a2 {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char changeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d1b30_a2) == 0x20, "Struct_1403d1b30_a2 layout");
 }
@@ -1247,7 +1247,7 @@ namespace {
 // Struct_1403daf90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403daf90_self {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char executedStages[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESQuest)
 };
 static_assert(sizeof(Struct_1403daf90_self) == 0xF0, "Struct_1403daf90_self layout");
 }
@@ -1256,7 +1256,7 @@ struct Opaque_1403daf90_node;
 namespace {
 // Struct_1403daf90_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403daf90_head {
-    void* unk00;                        // 00
+    void* stage;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403daf90_head) == 0x10, "Struct_1403daf90_head layout");
@@ -2025,12 +2025,12 @@ void TESQuest::CheckForRepeatConditions() {
         while (!bailOut) {
             char* aliasArray = (char*)this->aliases.data;  // src: GUESS (medium) alias pointer array
             Struct_1403d0780_alias* alias = (Struct_1403d0780_alias*)*(char**)(aliasArray + aliasOffset);  // src: GUESS (medium) current alias
-            if (alias && *(void**)((*(void* (**)(void*))(alias->unk00)->unk18)(alias)) == g_strRef && alias->unk20 == 0 && alias->unk40) {
+            if (alias && *(void**)((*(void* (**)(void*))(alias->unk00)->unk18)(alias)) == g_strRef && alias->fillType == 0 && alias->conditions) {
                 unsigned matchIdx = 0;  // src: GUESS (low) index into collected entries
                 if (collectedCount) {
                     u64 scanOffset = 0;  // src: GUESS (low) byte offset into scrap head
                     while (!bailOut) {
-                        char cmpResult = ((char (*)(void** a, void** b))TESCondition_Compare)((void**)alias->unk40, *(void***)((char*)scrapHead[1] + scanOffset));  // src: GUESS (low) comparison result
+                        char cmpResult = ((char (*)(void** a, void** b))TESCondition_Compare)((void**)alias->conditions, *(void***)((char*)scrapHead[1] + scanOffset));  // src: GUESS (low) comparison result
                         bailOut = cmpResult == 0;
                         ++matchIdx;
                         scanOffset += 8;
@@ -2041,7 +2041,7 @@ void TESQuest::CheckForRepeatConditions() {
                     }
                 } else {
                 LABEL_13:
-                    Opaque_1403d0780_entry* entry = (Opaque_1403d0780_entry*)alias->unk40;  // src: GUESS (medium) entry to store
+                    Opaque_1403d0780_entry* entry = (Opaque_1403d0780_entry*)alias->conditions;  // src: GUESS (medium) entry to store
                     allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     allocArgs[1] = scrapHead;
                     unsigned slot = BSTArrayBase_AddUninitialized(scrapSize, allocArgs, scrapCap, 8);  // src: GUESS (medium) slot index from allocator
@@ -2709,14 +2709,14 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
     SKD_FN(1403d1b30);
     this->TESForm::SaveGame((BGSSaveFormBuffer*)writer);
 
-    uint32_t flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
+    uint32_t flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
     if (test_bit(flags, 1)) {
         SaveBytes((char*)writer, &this->data.flags, 2);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
+        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
     }
     if (test_bit(flags, 2)) {
         SaveBytes((char*)writer, &this->data, 4);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
+        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
     }
     if (static_cast<int32_t>(flags) < 0) {
         unsigned count = 0;
@@ -2736,7 +2736,7 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
             } while (node);
         }
         BGSSaveGameBuffer_WriteVariableSizedInt(writer, count, offset, 0);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
+        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
     }
     if (test_bit(flags, 29)) {
         unsigned count = 0;
@@ -2758,7 +2758,7 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
             } while (node);
         }
         BGSSaveGameBuffer_WriteVariableSizedInt(writer, count, offset, 0);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
+        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
     }
     if (test_bit(flags, 28)) {
         SpinLockGuard guard(reinterpret_cast<unsigned*>((char*)&this->aliasAccessLock));
@@ -2816,7 +2816,7 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
             SaveBytes((char*)writer, &has240, 1);
         }
     }
-    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B), 27)) {
+    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags), 27)) {
         SaveBytes((char*)writer, &this->currentInstanceID, 4);
         char* arr = (char*)&this->instanceData;
         uint32_t cnt = arr ? this->instanceData.size : 0;
@@ -2832,7 +2832,7 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
             } while (rem);
         }
     }
-    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B), 26)) {
+    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags), 26)) {
         SaveBytes((char*)writer, &this->alreadyRun, 1);
     }
 }
@@ -3088,10 +3088,10 @@ void TESQuest::RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned l
 void TESQuest::ClearAliasArray() {
     SKD_FN(1403daf90);
     Struct_1403daf90_self* self /* src: GUESS (high) */ = (Struct_1403daf90_self*)this;
-    Struct_1403daf90_head* head = (Struct_1403daf90_head*)&self->unkE8;  // src: GUESS (medium) list head slot at +0xE8
+    Struct_1403daf90_head* head = (Struct_1403daf90_head*)&self->executedStages;  // src: GUESS (medium) list head slot at +0xE8
     if (head) {
         while (!sub_1403df9f0(head)) {
-            Opaque_1403daf90_node* node = (Opaque_1403daf90_node*)head->unk00;  // src: GUESS (medium) current node, freed below
+            Opaque_1403daf90_node* node = (Opaque_1403daf90_node*)head->stage;  // src: GUESS (medium) current node, freed below
             if (node) {
                 ((void* (*)(void* p))TESQuestStage_dtor)(node);
                 ((void (*)(void* block, unsigned long long size))operator_delete_sized)(node, 0x18);
@@ -3099,12 +3099,12 @@ void TESQuest::ClearAliasArray() {
             Struct_1403daf90_head* next = (Struct_1403daf90_head*)head->next;  // src: GUESS (medium) following node to relink
             if (next) {
                 head->next = next->next;
-                head->unk00 = next->unk00;
+                head->stage = next->stage;
                 next->next = 0;
                 ((void (*)(void* p, void*, void*))ClearLinkedList_e0760)(next, 0, 0);
                 ((void (*)(void* block, unsigned long long size))operator_delete_sized)(next, 0x10);
             } else {
-                head->unk00 = 0;
+                head->stage = 0;
             }
         }
     }

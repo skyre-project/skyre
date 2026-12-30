@@ -16,7 +16,7 @@ namespace {
 // Struct_1414e3490_slots: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e3490_slots {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e3490_slots) == 0x18, "Struct_1414e3490_slots layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1414e3490_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e3490_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e3490_self) == 0x8, "Struct_1414e3490_self layout");
 }
@@ -42,9 +42,9 @@ extern "C" void sub_1414e3490(clib::BSTScatterTableBody* self /* src: GUESS (med
                 do {
                     --count;
                     // free the per-slot owned pointer, if any
-                    if (slots->unk10) {
+                    if (slots->next) {
                         EmptyFunction_e4180(slots, ((Struct_1414e3490_slots_2*)slots)->unk08);
-                        slots->unk10 = 0;
+                        slots->next = 0;
                         BSFixedString_Release(slots);
                     }
                     ++slots;
@@ -52,11 +52,11 @@ extern "C" void sub_1414e3490(clib::BSTScatterTableBody* self /* src: GUESS (med
                 slots = (Struct_1414e3490_slots*)self->entries;
             }
             ScrapHeap_Deallocate((ScrapHeap*)self->allocPad, slots);
-            *(long long*)((Struct_1414e3490_self*)self)->unk04 = 0;
+            *(long long*)((Struct_1414e3490_self*)self)->capacity = 0;
             self->entries = 0;
             self->good = 0;
         } else {
-            *(long long*)((Struct_1414e3490_self*)self)->unk04 = 0;
+            *(long long*)((Struct_1414e3490_self*)self)->capacity = 0;
             self->good = 0;
         }
     } catch (...) { throw; }

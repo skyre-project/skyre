@@ -107,8 +107,8 @@ static_assert(sizeof(Struct_140f5e350_newTarget) == 0x58, "Struct_140f5e350_newT
 namespace {
 // Struct_140f5e350_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5e350_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     Struct_140f5e350_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5e350_node) == 0x18, "Struct_140f5e350_node layout");
@@ -531,12 +531,12 @@ long long NiMultiTargetTransformController::ProcessClone(NiCloningProcess* kClon
     if (buckets) {
         Struct_140f5e350_node* node = &((Struct_140f5e350_node*)buckets)[(hash1 & (unsigned)(cloneMap->cloneMap.capacity - 1))];
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = node->next;
                 if ((unsigned long long*)node == (unsigned long long*)cloneMap->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            found = node->unk08;
+            found = node->clone;
         }
     }
 LABEL_7:
@@ -553,12 +553,12 @@ LABEL_7:
             if (buckets2) {
                 Struct_140f5e350_node* node2 = &((Struct_140f5e350_node*)buckets2)[(hash2 & (unsigned)(cloneMap->cloneMap.capacity - 1))];
                 if (node2->next) {
-                    while (node2->unk00 != srcObj) {
+                    while (node2->key != srcObj) {
                         node2 = node2->next;
                         if ((unsigned long long*)node2 == (unsigned long long*)cloneMap->cloneMap.sentinel)
                             goto LABEL_15;
                     }
-                    found = node2->unk08;
+                    found = node2->clone;
                     hit = 1;
                 }
             }

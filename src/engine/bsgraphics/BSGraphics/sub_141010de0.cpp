@@ -9,7 +9,7 @@ namespace {
 // Struct_141010de0_stateBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141010de0_stateBase_h {
     unsigned char _pad_0[0xA58];
-    unsigned char unkA58[0x8];  // A58
+    unsigned char renderTargets[0x8];  // A58  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_141010de0_BSGraphics_pData_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141010de0_BSGraphics_pData_h {
     unsigned char _pad_0[0x2730];
-    unsigned char unk2730[0x8];  // 2730
+    unsigned char cubeMapViews[0x8];  // 2730  src: GUESS (medium)
 };
 }
 
@@ -25,14 +25,14 @@ namespace {
 // Struct_141010de0_stateBase_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141010de0_stateBase_hh {
     unsigned char _pad_0[0x2050];
-    unsigned char unk2050[0x8];  // 2050
+    unsigned char readOnlyDepthViews[0x8];  // 2050  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141010de0_stateBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141010de0_stateBase_el {
-    long long unk00;                    // 00
+    long long renderTargetView;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_141010de0_stateBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141010de0_stateBase {
     unsigned char _pad_0[0x22];
-    char unk22;  // 22
+    char isDepthReadOnly;  // 22  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010de0_stateBase) == 0x23, "Struct_141010de0_stateBase layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_141010de0_DAT_1420cff48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141010de0_DAT_1420cff48 {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long vertexDescMask;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010de0_DAT_1420cff48) == 0x50, "Struct_141010de0_DAT_1420cff48 layout");
 }
@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_141010de0_DAT_1420cff48) == 0x50, "Struct_141010de0_
 namespace {
 // Struct_141010de0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010de0_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     long long resolved;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
@@ -148,7 +148,7 @@ extern "C" unsigned sub_141010de0(char keepOnly400 /* src: GUESS (medium) */) {
                 long long slotIndex = slotCursor[-12];  // src: GUESS (low)
                 if ((int)slotIndex == -1)
                     break;
-                long long stateHandle = ((Struct_141010de0_stateBase_el*)((Struct_141010de0_stateBase_h*)stateBase)->unkA58)[slotIndex].unk00;  // src: GUESS (low)
+                long long stateHandle = ((Struct_141010de0_stateBase_el*)((Struct_141010de0_stateBase_h*)stateBase)->renderTargets)[slotIndex].renderTargetView;  // src: GUESS (low)
                 *stateOut = stateHandle;
                 if (!*slotCursor) {
                     ((void (*)(void*, long long, long long))(*(ID3D11DeviceContext_vtbl**)CTX)->ClearRenderTargetView)(CTX, stateHandle, (long long)stateBase + 0x27C8);
@@ -160,7 +160,7 @@ extern "C" unsigned sub_141010de0(char keepOnly400 /* src: GUESS (medium) */) {
             }
         } else {
             i = 1;
-            long long state0 = ((long long*)((Struct_141010de0_BSGraphics_pData_h*)BSGraphics_pData)->unk2730)[(g_BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget_int + 8LL * g_BSGraphics_Renderer_SetRenderTarget_index)];  // src: GUESS (medium)
+            long long state0 = ((long long*)((Struct_141010de0_BSGraphics_pData_h*)BSGraphics_pData)->cubeMapViews)[(g_BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget_int + 8LL * g_BSGraphics_Renderer_SetRenderTarget_index)];  // src: GUESS (medium)
             stateList[0] = state0;
             if (!g_BSGraphics_Renderer_ApplyState_int_2) {
                 ((void (*)(void*, long long, long long))(*(ID3D11DeviceContext_vtbl**)CTX)->ClearRenderTargetView)(CTX, state0, BSGraphics_pData + 0x27C8);
@@ -170,7 +170,7 @@ extern "C" unsigned sub_141010de0(char keepOnly400 /* src: GUESS (medium) */) {
         }
         int primTopo = g_BSGraphics_Renderer_ApplyState_int;  // src: GUESS (medium)
         if ((unsigned)g_BSGraphics_Renderer_ApplyState_int <= 2 || g_BSGraphics_Renderer_ApplyState_int == 6) {
-            stateBase->unk22 = 0;
+            stateBase->isDepthReadOnly = 0;
             primTopo = g_BSGraphics_Renderer_ApplyState_int;
             stateBase = (Struct_141010de0_stateBase*)BSGraphics_pData;
         }
@@ -179,8 +179,8 @@ extern "C" unsigned sub_141010de0(char keepOnly400 /* src: GUESS (medium) */) {
             shaderRes = 0;
             goto LABEL_28;
         }
-        if (stateBase->unk22)
-            shaderRes = ((long long*)((Struct_141010de0_stateBase_hh*)stateBase)->unk2050)[((int)(g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword >> 32) + 0x13LL * (int)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword)];
+        if (stateBase->isDepthReadOnly)
+            shaderRes = ((long long*)((Struct_141010de0_stateBase_hh*)stateBase)->readOnlyDepthViews)[((int)(g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword >> 32) + 0x13LL * (int)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword)];
         else
             shaderRes = ((long long*)stateBase)[((int)(g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword >> 32) + 0x13 * ((int)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword + 0x36LL))];
         if (!shaderRes)
@@ -252,14 +252,14 @@ extern "C" unsigned sub_141010de0(char keepOnly400 /* src: GUESS (medium) */) {
         renderFlags = g_BSGraphics_RenderLocalMap_pStateCache[0];
     }
     if (!keepOnly400 && (renderFlags & 0x400) != 0) {
-        unsigned long long keyMasked = g_BSGraphics_SetupRenderPass_qword & ((Struct_141010de0_DAT_1420cff48*)BSGraphics_pDefaultContext)->unk48;  // src: GUESS (medium)
+        unsigned long long keyMasked = g_BSGraphics_SetupRenderPass_qword & ((Struct_141010de0_DAT_1420cff48*)BSGraphics_pDefaultContext)->vertexDescMask;  // src: GUESS (medium)
         layoutKey = keyMasked;
         BSCRC32_CRC_8Bytes(&hashLow, keyMasked);
         Struct_141010de0_bucket* bucket;  // src: GUESS (medium)
         long long resolved;  // src: GUESS (medium)
         if (g_BSGraphics_Renderer_pScatterEntry_2 &&
             (bucket = &((Struct_141010de0_bucket*)g_BSGraphics_Renderer_pScatterEntry_2)[(hashLow & (unsigned)(g_BSGraphics_Renderer_int_5 - 1))], bucket->next)) {
-            while (bucket->unk00 != keyMasked) {
+            while (bucket->key != keyMasked) {
                 bucket = (Struct_141010de0_bucket*)bucket->next;
                 if ((char*)bucket == g_BSGraphics_Renderer_pScatterEntry)
                     goto LABEL_53;

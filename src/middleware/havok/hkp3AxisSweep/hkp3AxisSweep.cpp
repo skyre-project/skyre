@@ -155,7 +155,7 @@ namespace {
 // Struct_140c0bf00_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c0bf00_data_el {
     unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    unsigned short unk08;               // 08
+    unsigned short sortKey;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];
 };
 static_assert(sizeof(Struct_140c0bf00_data_el) == 0x18, "Struct_140c0bf00_data_el layout");
@@ -224,8 +224,8 @@ namespace {
 // Struct_140c11660_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c11660_a4 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short minIndex;               // 08  src: GUESS (medium)
+    unsigned short maxIndex;               // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c11660_a4) == 0xC, "Struct_140c11660_a4 layout");
 }
@@ -244,7 +244,7 @@ namespace {
 // Struct_140c0bf00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0bf00_node {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int handle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0bf00_node) == 0x14, "Struct_140c0bf00_node layout");
 }
@@ -307,7 +307,7 @@ namespace {
 // Struct_140c0bf00_ax: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0bf00_ax {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int endPointCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0bf00_ax) == 0xC, "Struct_140c0bf00_ax layout");
 }
@@ -316,8 +316,8 @@ namespace {
 // Struct_140c0bf00_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0bf00_e {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* overlapNodes;                        // 08  src: GUESS (medium)
+    int overlapCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140c0bf00_e) == 0x18, "Struct_140c0bf00_e layout");
@@ -346,8 +346,8 @@ namespace {
 // Struct_140c11660_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c11660_v20 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short minIndex;               // 08  src: GUESS (medium)
+    unsigned short maxIndex;               // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c11660_v20) == 0xC, "Struct_140c11660_v20 layout");
 }
@@ -463,7 +463,7 @@ void hkp3AxisSweep::defragment() {
 
     for (int i = 0; i < this->nodes.size; ++i) {
         nodes[i] = ((Node*)this->nodes.data)[i];
-        unsigned short key = ((Struct_140c0bf00_data_el*)this->nodes.data)[(long long)i].unk08;
+        unsigned short key = ((Struct_140c0bf00_data_el*)this->nodes.data)[(long long)i].sortKey;
         sort[(long long)i * 2 + 1] = (unsigned short)i;
         sort[(long long)i * 2] = key;
     }
@@ -478,19 +478,19 @@ void hkp3AxisSweep::defragment() {
 
     for (int k = 1; k < this->nodes.size; ++k) {
         Struct_140c0bf00_node* node = (Struct_140c0bf00_node*)((char*)((Struct_140c0bf00_data_el*)this->nodes.data)[(long long)k].unk00);
-        long long h = node->unk10;
+        long long h = node->handle;
         if ((h & 1) == 0)
-            **(int**)&node->unk10 = k;
+            **(int**)&node->handle = k;
         else
             *(unsigned short*)((char*)this->markers + (h & ~1LL)) = (unsigned short)k;
     }
 
     for (int j = 0; j < this->numMarkers; ++j) {
         Struct_140c0bf00_e* e = &((Struct_140c0bf00_e*)this->markers)[(long long)j];
-        long long t = (long long)(e->unk10 - 1);
+        long long t = (long long)(e->overlapCount - 1);
         if (t >= 0) {
             do {
-                unsigned short* p = (unsigned short*)e->unk08 + t;
+                unsigned short* p = (unsigned short*)e->overlapNodes + t;
                 --t;
                 *p = (unsigned short)map[*p];
             } while (t >= 0);
@@ -500,7 +500,7 @@ void hkp3AxisSweep::defragment() {
     for (int axis = 0; axis < 3; ++axis) {
         Struct_140c0bf00_ax* ax = (Struct_140c0bf00_ax*)&((Struct_140c0bf00_axis_el*)(&this->axis[0]))[axis];  // {end points +0, count +8}
         unsigned short* p = (unsigned short*)(*(char**)ax + 2);
-        for (int i = 0; i < ax->unk08; ++i, p += 2)
+        for (int i = 0; i < ax->endPointCount; ++i, p += 2)
             *p = (unsigned short)map[*p];
     }
 
@@ -1238,9 +1238,9 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
 // Clears a 16-byte-aligned bit-mask block and toggles bits for a 0x18-stride record graph (bit-set update).
 unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: GUESS (low) */, int minX /* src: GUESS (low) */, char* object /* src: GUESS (low) */, unsigned short skipNode /* src: GUESS (medium) */, unsigned int* bits /* src: GUESS (low) */) {
     SKD_FN(140c11660);
-    unsigned long long unk0A = ((Struct_140c11660_a4*)object)->unk0A;
+    unsigned long long unk0A = ((Struct_140c11660_a4*)object)->maxIndex;
     int remaining = numNodes >> 7;
-    unsigned long long unk08 = ((Struct_140c11660_a4*)object)->unk08;
+    unsigned long long unk08 = ((Struct_140c11660_a4*)object)->minIndex;
     char* i = (char*)bits;
     for (; remaining >= 0; *(__m128i*)(i - 0x10) = _mm_setzero_si128()) {
         i += 0x10;
@@ -1264,14 +1264,14 @@ unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: G
             }
             Struct_140c11660_v20* startNode = (Struct_140c11660_v20*)&((Struct_140c11660_data_el*)this->nodes.data)[(unsigned long long)marker[0]];
             char* endPoints = (char*)this->axis[0].endPoints.data;
-            char* endPointsEnd = (char*)&((Struct_140c11660_endPoints_el*)endPoints)[(unsigned long long)startNode->unk0A];
-            Struct_140c0c8a0_k* k = (Struct_140c0c8a0_k*)&((Struct_140c11660_endPoints_el*)endPoints)[(unsigned long long)(startNode->unk08 + 1)];
+            char* endPointsEnd = (char*)&((Struct_140c11660_endPoints_el*)endPoints)[(unsigned long long)startNode->maxIndex];
+            Struct_140c0c8a0_k* k = (Struct_140c0c8a0_k*)&((Struct_140c11660_endPoints_el*)endPoints)[(unsigned long long)(startNode->minIndex + 1)];
             for (; (char*)k < endPointsEnd; ++k) {
                 if ((*(unsigned char*)k & 1) == 0)
                     bits[(int)k->nodeIndex >> 5] &= ~(1u << (k->nodeIndex & 0x1F));
             }
             data = (Struct_140c11660_v12*)this->axis[0].endPoints.data;
-            unk04 = (Struct_140c0c8a0_k*)&((Struct_140c11660_data_el_b*)data)[(unsigned long long)(startNode->unk08 + 1)];
+            unk04 = (Struct_140c0c8a0_k*)&((Struct_140c11660_data_el_b*)data)[(unsigned long long)(startNode->minIndex + 1)];
         }
     }
     int unk02 = 0;

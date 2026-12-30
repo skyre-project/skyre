@@ -19,7 +19,7 @@ struct Struct_RelGuard_refObj {
 namespace {
 // Struct_140851f50_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140851f50_unk20_el {
-    unsigned int unk00;                 // 00
+    unsigned int handle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -29,9 +29,9 @@ namespace {
 // Struct_140851f50_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851f50_table {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* groups;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;  // 12
+    unsigned short groupCount;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140851f50_table) == 0x18, "Struct_140851f50_table layout");
@@ -43,9 +43,9 @@ namespace {
 // Struct_140851f50_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851f50_bucket {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* members;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int memberCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140851f50_bucket) == 0x38, "Struct_140851f50_bucket layout");
@@ -73,11 +73,11 @@ struct RelGuard {
 // Iterates the global table, resolves each entry via sub_1402676c0, calls sub_140ebb070 on the result, and releases the refcounted object.
 extern "C" void sub_140851f50(NiTPrimitiveArray* arg1 /* src: GUESS (low) unused */, void* jobList /* src: GUESS (medium) passed as self to sub_140ebb070 */) {
     Struct_140851f50_table* table = (Struct_140851f50_table*)pCombatManager;  // src: GUESS (medium) global table pointer
-    for (unsigned i = 0; i < table->unk12; ++i) {
-        Struct_140851f50_bucket* bucket = (Struct_140851f50_bucket*)*ARRAY_ELEMENT(char*, table->unk08, i);  // src: GUESS (medium) bucket of handles
+    for (unsigned i = 0; i < table->groupCount; ++i) {
+        Struct_140851f50_bucket* bucket = (Struct_140851f50_bucket*)*ARRAY_ELEMENT(char*, table->groups, i);  // src: GUESS (medium) bucket of handles
         if (bucket) {
-            for (unsigned j = 0; j < bucket->unk30; ++j) {
-                unsigned handle = ARRAY_ELEMENT(Struct_140851f50_unk20_el, bucket->unk20, j)->unk00;  // src: GUESS (medium) handle read from entry
+            for (unsigned j = 0; j < bucket->memberCount; ++j) {
+                unsigned handle = ARRAY_ELEMENT(Struct_140851f50_unk20_el, bucket->members, j)->handle;  // src: GUESS (medium) handle read from entry
                 RelGuard guard;  // src: GUESS (low)
                 guard.refObj = 0;
                 char* resolved = 0;  // src: GUESS (medium) out param of BSPointerHandle::get

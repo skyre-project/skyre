@@ -28,9 +28,9 @@ namespace {
 // Struct_1404dbad0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404dbad0_self_2 {
     unsigned char _pad_0[0x5C];
-    unsigned int unk5C;  // 5C
+    unsigned int bucketCount;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x18];
-    void* unk78;  // 78
+    void* buckets;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404dbad0_self_2) == 0x80, "Struct_1404dbad0_self_2 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1404dbad0_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dbad0_cell {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404dbad0_cell) == 0x18, "Struct_1404dbad0_cell layout");
 }
@@ -99,12 +99,12 @@ namespace {
 // Struct_1404dbad0_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404dbad0_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int formFlags;                 // 10  src: GUESS (medium)
     unsigned int cellKeyHigh;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0x28];
-    char unk40;  // 40
+    char cellFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0xE7];
-    Struct_1404dbad0_cell* unk128;  // 128
+    Struct_1404dbad0_cell* worldSpace;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404dbad0_ref) == 0x130, "Struct_1404dbad0_ref layout");
 }
@@ -636,19 +636,19 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
     SpinLockGuard guard(reinterpret_cast<volatile unsigned long*>((char*)&(*(unsigned char(*)[16])(&self->parametersMaxWeight))));
 
     Struct_1404dbad0_ref* ref = evt->ref;
-    if ((ref->unk10 & 0x2000) == 0) {
+    if ((ref->formFlags & 0x2000) == 0) {
         unsigned int code = evt->code;
         if (code - 1 <= 1) {
             unsigned int cellKeyLow;
             unsigned int cellKeyHigh;
             uint64_t cellInfo /* name src: FO4_PDB */;
             Struct_1404dbad0_cell* cell;
-            if ((ref->unk40 & 1) != 0 || (cell = ref->unk128) == nullptr) {
+            if ((ref->cellFlags & 1) != 0 || (cell = ref->worldSpace) == nullptr) {
                 cellKeyLow = 0;
                 *reinterpret_cast<unsigned int*>(&cellInfo) = 0;
                 cellKeyHigh = ref->cellKeyHigh;
             } else {
-                *reinterpret_cast<unsigned int*>(&cellInfo) = cell->unk14;
+                *reinterpret_cast<unsigned int*>(&cellInfo) = cell->formID;
                 int coordX;
                 int coordY;
                 TESObjectCELL_GetDataXandY((char*)ref, reinterpret_cast<char*>(&coordX), reinterpret_cast<char*>(&coordY));
@@ -720,9 +720,9 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
             } else {
                 unsigned int hash;
                 BSCRC32_CRC_8Bytes(&hash, cellInfo);
-                TableEntry* entries = (TableEntry*)(((Struct_1404dbad0_self_2*)self)->unk78);
+                TableEntry* entries = (TableEntry*)(((Struct_1404dbad0_self_2*)self)->buckets);
                 if (entries) {
-                    unsigned int mask = (((Struct_1404dbad0_self_2*)self)->unk5C) - 1;
+                    unsigned int mask = (((Struct_1404dbad0_self_2*)self)->bucketCount) - 1;
                     TableEntry* entry = &entries[hash & mask];
                     if (entry->next) {
                         TableEntry* prev = nullptr;

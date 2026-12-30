@@ -34,7 +34,7 @@ namespace {
 // Struct_140557ad0_dispatcher_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140557ad0_dispatcher_h {
     unsigned char _pad_0[0xAC0];
-    unsigned char unkAC0[0x8];  // AC0
+    unsigned char agentFunctions[0x8];  // AC0  src: GUESS (medium)
 };
 }
 
@@ -58,14 +58,14 @@ namespace {
 // Struct_140557ad0_refBody: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140557ad0_refBody {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140557ad0_dispatcher_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140557ad0_dispatcher_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char queryFunction[0x28];  // 00  src: GUESS (low)
 };
 }
 namespace {
@@ -230,7 +230,7 @@ namespace {
 // Struct_140557ad0_p27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140557ad0_p27 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140557ad0_p27) == 0x28, "Struct_140557ad0_p27 layout");
 }
@@ -238,7 +238,7 @@ namespace {
 // Struct_140557ad0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140557ad0_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140557ad0_refObj) == 0x28, "Struct_140557ad0_refObj layout");
 }
@@ -576,7 +576,7 @@ bool CameraCaster::KeepOutOfCharacter(Actor* actor /* src: GUESS (medium) */, fl
             WorldLockGuard lockGuard((char*)worldForLock);
 
             Struct_140557ad0_refObj* refObj = (Struct_140557ad0_refObj*)*(char**)&target->referencedObject;  // src: GUESS (medium)
-            refBody = refObj ? (char*)&refObj->unk20 : nullptr;
+            refBody = refObj ? (char*)&refObj->collidable : nullptr;
 
             hkpWorldObject* probeTarget = (hkpWorldObject*)probeObj->GetBodyImpl();  // src: GUESS (low)
             if (probeTarget) {
@@ -595,14 +595,14 @@ bool CameraCaster::KeepOutOfCharacter(Actor* actor /* src: GUESS (medium) */, fl
             target->SetPosition(pos);
 
             int typeB = ((hkpShape*)(*(char**)partnerRef))->type;
-            int typeA = ((Struct_140557ad0_refBody*)(*(char**)refBody))->unk18;
+            int typeA = ((Struct_140557ad0_refBody*)(*(char**)refBody))->shapeType;
             unsigned char agentIdx = ((unsigned char(*)[32])((Struct_agentTable*)dispatcher)->unk2B0)[typeA][typeB];
 
             typedef void (*AgentFunc)(char*, char*, CollisionInput*, hkpAllCdPointTempCollector*);
-            AgentFunc fn = *(AgentFunc*)&((Struct_140557ad0_dispatcher_el*)((Struct_140557ad0_dispatcher_h*)dispatcher)->unkAC0)[(__int64)agentIdx].unk00[0];
+            AgentFunc fn = *(AgentFunc*)&((Struct_140557ad0_dispatcher_el*)((Struct_140557ad0_dispatcher_h*)dispatcher)->agentFunctions)[(__int64)agentIdx].queryFunction[0];
             if (fn) {
                 Struct_140557ad0_p27* targetObject = (Struct_140557ad0_p27*)*(char**)&target->referencedObject;
-                char** agentField = targetObject ? (char**)&targetObject->unk20 : nullptr;
+                char** agentField = targetObject ? (char**)&targetObject->collidable : nullptr;
                 Struct_140557ad0_agentRecord* agentRecord = (Struct_140557ad0_agentRecord*)(agentField ? *agentField : nullptr);  // src: GUESS (low)
 
                 // temporarily set the agent's radius for this query, restore afterwards

@@ -10,7 +10,7 @@ struct Struct_141083e80_self {
     void* unk20;  // 20
     unsigned char _pad_28[0x80];
     void* unkA8;                        // A8
-    void* unkB0;                        // B0
+    void* stripsData;                        // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141083e80_self) == 0xB8, "Struct_141083e80_self layout");
 }
@@ -27,7 +27,7 @@ extern "C" void** sub_141083e80(Struct_141083e80_self* self /* src: GUESS (high)
     self->unk00 = hkNiTriStripsShape_vftable;
     self->unk20 = hkNiTriStripsShape_vftable_hkpShapeContainer;
     self->unkA8 = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;
-    void* data = self->unkB0;  // src: GUESS (medium) element buffer of the large array
+    void* data = self->stripsData;  // src: GUESS (medium) element buffer of the large array
     if (data) {
         // count is stored in the 8 bytes just before the element buffer
         unsigned long long* header = (unsigned long long*)((char*)data - 8);  // src: GUESS (medium) array header with count

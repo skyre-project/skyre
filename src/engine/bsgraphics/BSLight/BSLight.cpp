@@ -73,7 +73,7 @@ namespace {
 // Struct_141576390_geometry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141576390_geometry {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;                 // F4
+    unsigned int flags;                 // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_141576390_geometry) == 0xF8, "Struct_141576390_geometry layout");
 }
@@ -82,8 +82,8 @@ namespace {
 // Struct_141576490_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141576490_node {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0x10];          // E4  src: SHAPE (embedded object: address only)
-    unsigned int unkF4;                 // F4
+    unsigned char worldBound[0x10];          // E4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int objectFlags;                 // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141576490_node) == 0xF8, "Struct_141576490_node layout");
 }
@@ -162,9 +162,9 @@ namespace {
 // Struct_141576490_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141576490_root {
     unsigned char _pad_0[0x118];
-    long long unk118;                   // 118
+    long long children;                   // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;              // 122
+    unsigned short childCount;              // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141576490_root) == 0x128, "Struct_141576490_root layout");
@@ -510,14 +510,14 @@ void BSLight::AddObject(long long* geometry /* src: GUESS (low) */, BSParabolicC
   if (this->IsShadowLight() == 0) {
     Struct_141576390_parent* parent = 0;  // src: GUESS (low)
     if (geometry != 0) parent = (Struct_141576390_parent*)(long long)((NiObject*)geometry)->AsNode();  // class: GUESS (confidence: low) (read, not recorded)
-    if (forceAccum == 0 || ((((Struct_141576390_geometry*)geometry)->unkF4 >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
-        ((((Struct_141576390_geometry*)geometry)->unkF4 >> 0xb) & 1) != 0) {
+    if (forceAccum == 0 || ((((Struct_141576390_geometry*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
+        ((((Struct_141576390_geometry*)geometry)->flags >> 0xb) & 1) != 0) {
       if (parent == 0 || (*((char*)&((NiAVObject*)geometry)->flags) & 1) != 0 || parent->unkF0 == 0) {
         if (geometry != 0) {
           long long tri = (long long)((NiObject*)geometry)->AsGeometry();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
           if (tri != 0 &&
-              (forceAccum == 0 || ((((Struct_141576390_geometry*)geometry)->unkF4 >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
-               ((((Struct_141576390_geometry*)geometry)->unkF4 >> 0xb) & 1) != 0))
+              (forceAccum == 0 || ((((Struct_141576390_geometry*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
+               ((((Struct_141576390_geometry*)geometry)->flags >> 0xb) & 1) != 0))
             BSLight_AddGeometry(this, (BSGeometry*)geometry);
         }
       } else {
@@ -530,22 +530,22 @@ void BSLight::AddObject(long long* geometry /* src: GUESS (low) */, BSParabolicC
 // sub_141576490  name: BSLight::AddObjectCullVis  // src: LE_MAP (?AddObjectCullVis@BSLight@@QAEXPAVNiAVObject@@PAVBSCullingProcess@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void BSLight::AddObjectCullVis(long long* node /* src: GUESS (low) */, long long* visitor /* src: GUESS (low) */, char recurse /* src: GUESS (low) */) {
     SKD_FN(141576490);
-  if ((recurse == 0 || ((((Struct_141576490_node*)node)->unkF4 >> 0x1a) & 1) != 0 || this->objectNode != nullptr ||
-       ((((Struct_141576490_node*)node)->unkF4 >> 0xb) & 1) != 0) && node != 0) {
+  if ((recurse == 0 || ((((Struct_141576490_node*)node)->objectFlags >> 0x1a) & 1) != 0 || this->objectNode != nullptr ||
+       ((((Struct_141576490_node*)node)->objectFlags >> 0xb) & 1) != 0) && node != 0) {
     Struct_141576490_root* root = (Struct_141576490_root*)((VFq)((long long*)*node)[3])(node); // src: GUESS (medium)
     if (root != 0) {
-      if (((VFe0)((long long*)*visitor)[0x1c])(visitor, ((Struct_141576490_node*)node)->unkE4) != 0) {
+      if (((VFe0)((long long*)*visitor)[0x1c])(visitor, ((Struct_141576490_node*)node)->worldBound) != 0) {
         long long offset = 0; // src: GUESS (medium)
-        if (root->unk122 != 0) {
-          unsigned long long remaining = root->unk122; // src: GUESS (medium)
+        if (root->childCount != 0) {
+          unsigned long long remaining = root->childCount; // src: GUESS (medium)
           do {
-            s64* child = *(long long**)(offset + root->unk118); // src: GUESS (medium)
+            s64* child = *(long long**)(offset + root->children); // src: GUESS (medium)
             if (child != 0) {
               BSGeometry* attached = (BSGeometry*)(((VFq)((long long*)(*child))[7])(child)); // src: GUESS (low)
               if (attached == nullptr) {
                 BSLight_AddObjectCullVis(this, child, visitor, recurse);  // src: GUESS (low)
               } else {
-                if (((VFe0)((long long*)*visitor)[0x1c])(visitor, ((Struct_141576490_node*)node)->unkE4) != 0) BSLight_AddGeometry(this, attached);  // src: GUESS (low)
+                if (((VFe0)((long long*)*visitor)[0x1c])(visitor, ((Struct_141576490_node*)node)->worldBound) != 0) BSLight_AddGeometry(this, attached);  // src: GUESS (low)
               }
             }
             offset += 8;

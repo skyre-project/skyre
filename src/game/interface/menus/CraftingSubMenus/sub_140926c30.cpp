@@ -24,7 +24,7 @@ namespace {
 // Struct_140926c30_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140926c30_item {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* form;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140926c30_item) == 0x48, "Struct_140926c30_item layout");
 }
@@ -33,9 +33,9 @@ namespace {
 // Struct_140926c30_menu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140926c30_menu {
     unsigned char _pad_0[0x100];
-    Struct_140926c30_unk100_el* unk100;  // 100
+    Struct_140926c30_unk100_el* entries;  // 100  src: GUESS (medium)
     unsigned char _pad_108[0x8];
-    unsigned int unk110;  // 110
+    unsigned int count;  // 110  src: GUESS (medium)
     unsigned char _pad_114[0x34];
     unsigned int sel;  // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
@@ -58,8 +58,8 @@ struct Struct_140926c30_params {
     unsigned char _pad_0[0x18];
     void* menu;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    Struct_140926c30_params_unk28* unk28;  // 28
-    unsigned int unk30;                    // 30
+    Struct_140926c30_params_unk28* args;  // 28  src: GUESS (medium)
+    unsigned int argCount;                    // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140926c30_params) == 0x38, "Struct_140926c30_params layout");
@@ -68,17 +68,17 @@ extern "C" Inventory3DManager* DAT_1432309f8;  // Inventory3DManager (callee dir
 
 extern "C" void sub_140926c30(Struct_140926c30_params* params /* src: GUESS (medium) */) {
     // Bail out when the callback carries no arguments.
-    if (params->unk30 == 0)
+    if (params->argCount == 0)
         return;
     Struct_140926c30_menu* menu = (Struct_140926c30_menu*)params->menu;  // src: GUESS (medium)
     unsigned sel = menu->sel;  // src: GUESS (medium)
     // Selection must index inside the item list.
-    if (sel >= menu->unk110)
+    if (sel >= menu->count)
         return;
     // Bool argument: true loads the selected item's preview, false unloads it.
-    if (params->unk28->unk10) {
-        Struct_140926c30_item* item = (menu->unk100)[sel].unk00;  // src: GUESS (medium)
-        g_pInventory3DManager->LoadInventoryItem((TESForm*)item->unk40, 0);
+    if (params->args->unk10) {
+        Struct_140926c30_item* item = (menu->entries)[sel].unk00;  // src: GUESS (medium)
+        g_pInventory3DManager->LoadInventoryItem((TESForm*)item->form, 0);
         return;
     }
     g_pInventory3DManager->UnloadInventoryItem();

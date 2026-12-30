@@ -10,7 +10,7 @@ namespace {
 // Struct_140d84ec0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d84ec0_unk18 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84ec0_unk18) == 0x10, "Struct_140d84ec0_unk18 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d84ec0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d84ec0_unk08 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84ec0_unk08) == 0x20, "Struct_140d84ec0_unk08 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d84ec0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d84ec0_v4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84ec0_v4) == 0x10, "Struct_140d84ec0_v4 layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_140d84ec0(Struct_140d84db0* object, GRefCountCollector_323* 
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&object->unk90), (long long)refCountCollector);
     Struct_140d84ec0_v4* unkA8 = (Struct_140d84ec0_v4*)object->unkA8;
     if (unkA8) {
-        unsigned long long unk08 = unkA8->unk08;
+        unsigned long long unk08 = unkA8->count;
         for (unsigned long long i = 0; i < unk08; ++i) {
             Struct_140d84cf0* listener = (Struct_140d84cf0*)((char**)(*(char**)(object->unkA8)))[i];
             if (listener) {
@@ -59,8 +59,8 @@ extern "C" void sub_140d84ec0(Struct_140d84db0* object, GRefCountCollector_323* 
                     unsigned int unk10 = newRefCount & 0x8fffffff;
                     listener->unk10 = unk10;
                     if ((unk10 & 0x8000000) != 0) {
-                        ((Struct_140d84ec0_unk18*)listener->unk18)->unk08 = (long long)listener->unk08;
-                        ((Struct_140d84ec0_unk08*)listener->unk08)->unk18 = (long long)listener->unk18;
+                        ((Struct_140d84ec0_unk18*)listener->unk18)->next = (long long)listener->unk08;
+                        ((Struct_140d84ec0_unk08*)listener->unk08)->prev = (long long)listener->unk18;
                         *(long long*)&listener->unk18 = (long long)((GRefCountBaseGC_323*)((char*)refCountCollector->pLastPtr->pNext))->pPrev;
                         listener->unk08 = (char*)refCountCollector->pLastPtr->pNext;
                         *(long long*)&((GRefCountBaseGC_323*)((char*)refCountCollector->pLastPtr->pNext))->pPrev = (long long)listener;

@@ -7,11 +7,11 @@
 namespace {
 // Struct_140cbe2c0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cbe2c0_a4 {
-    void* unk00;  // 00
+    void* memberName;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    int unk20;  // 20
+    int tupleCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140cbe2c0_a4) == 0x28, "Struct_140cbe2c0_a4 layout");
@@ -40,19 +40,19 @@ extern "C" long long sub_140cbe2c0(Opaque_140cbe2c0_a1* clonerObj /* src: GUESS 
     long long arrayHandle;
     unsigned flags = memberInfo->flags;
     if (flags & 0x20) {
-        char* r9 = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)&memberHandle, memberInfo->unk00);
+        char* r9 = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)&memberHandle, memberInfo->memberName);
         hkDataObject_Value_asArray(r9, (char*)&arrayBuf);
         char* r10 = hkDataObject_getClass((char**)object, (char*)&memberHandle);
         char* o = sub_140c5b450(r10);
         char* res = (*(char* (**)(char*, char*, char*))(*(char**)o + 0x28))(o, object, (char*)memberInfo);
         hkDataObject_ctor_5b100((char*)&arrayHandle, res);
         ((void (*)(char*))hkDataClass_dtor)((char*)&memberHandle);
-        ((void (*)(char*, int))sub_140c5b180)((char*)&arrayHandle, memberInfo->unk20);
-        hkDataWorldCloner_copyArray(clonerObj, (char*)&arrayHandle, (char*)&arrayBuf, memberInfo->unk20);
+        ((void (*)(char*, int))sub_140c5b180)((char*)&arrayHandle, memberInfo->tupleCount);
+        hkDataWorldCloner_copyArray(clonerObj, (char*)&arrayHandle, (char*)&arrayBuf, memberInfo->tupleCount);
         hkDataArray_dtor((char*)&arrayHandle);
         return (long long)hkDataArray_dtor((char*)&arrayBuf);
     } else if (flags & 0x10) {
-        char* r9 = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)&memberHandle, memberInfo->unk00);
+        char* r9 = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)&memberHandle, memberInfo->memberName);
         hkDataObject_Value_asArray(r9, (char*)&arrayHandle);
         char* r15 = hkDataObject_getClass((char**)object, (char*)&memberHandle);
         char* o = sub_140c5b450(r15);
@@ -66,9 +66,9 @@ extern "C" long long sub_140cbe2c0(Opaque_140cbe2c0_a1* clonerObj /* src: GUESS 
         hkDataArray_dtor((char*)&arrayBuf);
         return (long long)hkDataArray_dtor((char*)&arrayHandle);
     } else {
-        hkDataObject_at_5ad50((void**)object, (long long)&memberHandle, memberInfo->unk00);
+        hkDataObject_at_5ad50((void**)object, (long long)&memberHandle, memberInfo->memberName);
         arrayBuf = memberHandle;
-        char* srcValue = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)buffer, memberInfo->unk00);
+        char* srcValue = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)buffer, memberInfo->memberName);
         return CopyValue_bed30(clonerObj, (char*)&arrayBuf, srcValue);
     }
 }

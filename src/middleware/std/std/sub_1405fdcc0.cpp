@@ -7,9 +7,9 @@ struct Struct_1405fdcc0_a1 {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x20];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
-    void* unk48;                        // 48
+    void* entries;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
+    unsigned int count;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1405fdcc0_a1) == 0x60, "Struct_1405fdcc0_a1 layout");
@@ -23,12 +23,12 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void sub_1405fdcc0(Struct_1405fdcc0_a1* p) {
     Struct_1405fdcc0_a1* self = p;
     try {
-        if (self->unk48) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk48);
-            self->unk58 = 0;
+        if (self->entries) {
+            BSTArrayHeapAllocator_Deallocate(&self->entries);
+            self->count = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->unk58);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->unk48);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->count);
+        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->entries);
         FreeBlockAndNull((void**)&self->unk38);
         FreeBlockAndNull((void**)&self->unk18);
     } catch (...) {

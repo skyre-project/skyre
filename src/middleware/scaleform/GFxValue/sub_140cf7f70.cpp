@@ -11,12 +11,12 @@ namespace {
 // Struct_140cf7f70_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf7f70_v4 {
     unsigned char _pad_0[0x58];
-    float unk58;                        // 58
-    int unk5C;                          // 5C
-    float unk60;                        // 60
-    int unk64;                          // 64
-    int unk68;                          // 68
-    float unk6C;                        // 6C
+    float scaleX;                        // 58  src: GUESS (medium)
+    int shearX;                          // 5C  src: GUESS (low)
+    float translateX;                        // 60  src: GUESS (medium)
+    int shearY;                          // 64  src: GUESS (low)
+    int scaleY;                          // 68  src: GUESS (low)
+    float translateY;                        // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf7f70_v4) == 0x70, "Struct_140cf7f70_v4 layout");
 }
@@ -61,12 +61,12 @@ extern "C" char sub_140cf7f70(void** self, void* pdata, float* mat) {
     int unk64 = *((int*)mat + 3);
     float unk6C = mat[5] * 20.0f;
     int unk68 = *((int*)mat + 4);
-    character->unk60 = mat[2] * 20.0f;
-    character->unk6C = unk6C;
-    character->unk58 = unk58;
-    character->unk5C = unk5C;
-    character->unk64 = unk64;
-    character->unk68 = unk68;
+    character->translateX = mat[2] * 20.0f;
+    character->translateY = unk6C;
+    character->scaleX = unk58;
+    character->shearX = unk5C;
+    character->shearY = unk64;
+    character->scaleY = unk68;
     GFxMatrix2D_SetIdentity(b.v14);
     b.v16 = 0x4059000000000000LL;
     b.v13 = 0.0;

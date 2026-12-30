@@ -61,7 +61,7 @@ namespace {
 // Struct_140934a50_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140934a50_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    int unk160;  // 160
+    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_140934a50_DAT_14219e5c0) == 0x164, "Struct_140934a50_DAT_14219e5c0 layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140934a50_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140934a50_p {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float globalValue;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140934a50_p) == 0x38, "Struct_140934a50_p layout");
 }
@@ -505,19 +505,19 @@ long long HUDMenu::AdvanceMovie_140934a50(float interval /* src: COMMONLIB (vtab
         if ((valueType & 0x40) != 0)
             GFxValue_ObjectInterface_ObjectRelease((void*)gfxObject, (char*)&gfxObject, (int*)(*(long long*)&currentTimeD));
     }
-    if (!((Struct_140934a50_DAT_14219e5c0*)UI_pInstance)->unk160) {
+    if (!((Struct_140934a50_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
         Struct_140934a50_p* p;  // src: GUESS (low)
         int valA, valB, valC, valD;  // src: GUESS (low)
         p = (Struct_140934a50_p*)BGSDefaultObjectManager_GetDefaultObject(0x148);
-        valA = p ? (int)p->unk34 : 0;
+        valA = p ? (int)p->globalValue : 0;
         p = (Struct_140934a50_p*)BGSDefaultObjectManager_GetDefaultObject(0x14B);
-        valB = p ? (int)p->unk34 : 0;
+        valB = p ? (int)p->globalValue : 0;
         p = (Struct_140934a50_p*)BGSDefaultObjectManager_GetDefaultObject(0x14C);
-        valC = p ? (int)p->unk34 : 0;
+        valC = p ? (int)p->globalValue : 0;
         p = (Struct_140934a50_p*)BGSDefaultObjectManager_GetDefaultObject(0x14D);
-        valD = p ? (int)p->unk34 : 0;
+        valD = p ? (int)p->globalValue : 0;
         p = (Struct_140934a50_p*)BGSDefaultObjectManager_GetDefaultObject(0x14E);
-        if (p) extra = p->unk34;
+        if (p) extra = p->globalValue;
         bool restChanged = valB != g_HUDMenu_int_2 || valC != g_HUDMenu_int_3 || valD != g_HUDMenu_int_4 || extra != g_HUDMenu_int_5;  // src: GUESS (low)
         bool showFlag = valA == -1 || valA != g_HUDMenu_int;  // src: GUESS (low)
         if (valA != g_HUDMenu_int || (g_HUDMenu_int == 1 && restChanged)) {

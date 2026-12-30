@@ -16,11 +16,11 @@ namespace {
 // Struct_1410bebc0_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bebc0_block {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    long long rigidBody;                    // 08  src: GUESS (medium)
+    unsigned int initialStickForce;                 // 10  src: GUESS (medium)
+    unsigned int stickStrength;                 // 14  src: GUESS (medium)
+    unsigned int neighborDistance;                 // 18  src: GUESS (low)
+    unsigned int neighborStrength;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bebc0_block) == 0x20, "Struct_1410bebc0_block layout");
 }
@@ -60,17 +60,17 @@ struct TlsObj50 {
 uint64_t bhkLiquidAction::ApplyBlock(char* block /* src: GUESS (medium) */) {
     SKD_FN(1410bebc0);
     TagScope tag(0x31);  // src: GUESS (low) RAII guard that restores core1_tlsAllocTag on return
-    this->initialStickForce = ((Struct_1410bebc0_block*)block)->unk10;
-    this->stickStrength = ((Struct_1410bebc0_block*)block)->unk14;
-    this->neighborDistance = ((Struct_1410bebc0_block*)block)->unk18;
-    this->neighborStrength = ((Struct_1410bebc0_block*)block)->unk1C;
+    this->initialStickForce = ((Struct_1410bebc0_block*)block)->initialStickForce;
+    this->stickStrength = ((Struct_1410bebc0_block*)block)->stickStrength;
+    this->neighborDistance = ((Struct_1410bebc0_block*)block)->neighborDistance;
+    this->neighborStrength = ((Struct_1410bebc0_block*)block)->neighborStrength;
 
     Opaque_1410bebc0_memBlock* memBlock = (Opaque_1410bebc0_memBlock*)TlsObj50::operator new(0x50);  // src: GUESS (medium) 0x50-byte node storage
-    RefObj* refObj = (RefObj*)hkLiquidAction_ctor(memBlock, (void*)((Struct_1410bebc0_block*)block)->unk08, 0);  // src: GUESS (medium)
+    RefObj* refObj = (RefObj*)hkLiquidAction_ctor(memBlock, (void*)((Struct_1410bebc0_block*)block)->rigidBody, 0);  // src: GUESS (medium)
     this->SetReferencedObject((hkReferencedObject*)refObj);
     hkReferencedObject_RemoveReference((hkReferencedObject*)refObj);
 
-    NiCollisionObject* collisionObj = bhkNiCollisionObject_Getbhk((char*)((Struct_1410bebc0_block*)block)->unk08);  // src: GUESS (medium)
+    NiCollisionObject* collisionObj = bhkNiCollisionObject_Getbhk((char*)((Struct_1410bebc0_block*)block)->rigidBody);  // src: GUESS (medium)
     if (collisionObj) {
         NiAVObject* sceneRaw = collisionObj->sceneObject;  // src: GUESS (low)
         if (sceneRaw) {

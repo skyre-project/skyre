@@ -26,7 +26,7 @@ namespace {
 // Struct_140d49780_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d49780_v13 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d49780_v13) == 0x14, "Struct_140d49780_v13 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140d49780_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d49780_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d49780_v10) == 0x14, "Struct_140d49780_v10 layout");
 }
@@ -53,9 +53,9 @@ namespace {
 // Struct_140d49780_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d49780_v9 {
     unsigned char _pad_0[0x20];
-    Struct_140d49780_unk20* unk20;  // 20
+    Struct_140d49780_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x50];
-    unsigned int unk78;  // 78
+    unsigned int length;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d49780_v9) == 0x80, "Struct_140d49780_v9 layout");
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_140d49780(GFxMovieRoot* self, long long ppathToVar) 
     Struct_140d49780_v5* baseEnv = (Struct_140d49780_v5*)((char* (*)(char*))obj->vtbl->vf1C)((char*)obj);
     Struct_140d49780_v13* varname = (Struct_140d49780_v13*)GASStringManager_CreateStringNode_09c80(baseEnv->StringContext_pContext->StringManager, ppathToVar);
     unsigned int unk78 = 0;
-    ++varname->unk10;
+    ++varname->refCount;
     char presult[0x20];
     presult[0] = 0;
     if (GASEnvironment_GetVariable((char*)baseEnv, (char**)&varname, presult, nullptr, nullptr, nullptr, 0u)) {
@@ -83,14 +83,14 @@ extern "C" unsigned int sub_140d49780(GFxMovieRoot* self, long long ppathToVar) 
             long long foundObject = GASValue_ToObject(presult, (long long*)baseEnv);
             Struct_140d49780_v9* arrayObject = (Struct_140d49780_v9*)foundObject;
             if (arrayObject) {
-                if ((*(int (**)(char*))(arrayObject->unk20)->unk10)((char*)&arrayObject->unk20) == 7)
-                    unk78 = arrayObject->unk78;
+                if ((*(int (**)(char*))(arrayObject->objectInterface)->unk10)((char*)&arrayObject->objectInterface) == 7)
+                    unk78 = arrayObject->length;
             }
         }
     }
     GASValue_dtor(presult);
     Struct_140d49780_v10* releaseNode = (Struct_140d49780_v10*)varname;
-    if (--releaseNode->unk10 == 0)
+    if (--releaseNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)releaseNode);
     return unk78;
 }

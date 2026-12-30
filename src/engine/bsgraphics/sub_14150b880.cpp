@@ -5,7 +5,7 @@
 namespace {
 // Struct_14150b880_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150b880_elem {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14150b880_elem) == 0x8, "Struct_14150b880_elem layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_14150b880_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14150b880_array {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x2];
     unsigned short size;               // 12  src: GUESS (low)
     unsigned short elementCount;               // 14  src: GUESS (low)
@@ -29,18 +29,18 @@ extern "C" void sub_14150b880(Struct_14150b880_array* array /* src: GUESS (mediu
     if (index >= size) {
         // Grow the logical size to cover the new index.
         size = index + 1;
-        if (elem->unk00)
+        if (elem->item)
             ++elementCount;
-        data = (void**)array->unk08;
+        data = (void**)array->entries;
     } else {
-        data = (void**)array->unk08;
+        data = (void**)array->entries;
         // Track whether the slot goes from empty to filled or filled to empty.
-        if (elem->unk00) {
+        if (elem->item) {
             if (!data[index])
                 ++elementCount;
         } else if (data[index]) {
             --elementCount;
         }
     }
-    data[index] = elem->unk00;
+    data[index] = elem->item;
 }

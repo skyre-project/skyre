@@ -8,9 +8,9 @@
 namespace {
 // Struct_1412be160_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be160_a2 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412be160_a2) == 0x18, "Struct_1412be160_a2 layout");
@@ -20,11 +20,11 @@ namespace {
 // Struct_1412be160_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be160_s {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int status;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    void* unk60;  // 60
+    void* handles;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    unsigned int unk70;  // 70
+    unsigned int count;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_1412be160_s) == 0x78, "Struct_1412be160_s layout");
@@ -67,9 +67,9 @@ struct Release {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1412be160(void** owner /* src: GUESS (medium) */, Struct_1412be160_a2* requests /* src: GUESS (medium) */) {
     unsigned status = 2;
-    void** arr = (void**)requests->unk00;
+    void** arr = (void**)requests->entries;
     if (arr) {
-        size_t n = requests->unk10;
+        size_t n = requests->count;
         if (n) {
             char* e = (char*)arr;
             do {
@@ -80,7 +80,7 @@ extern "C" unsigned int sub_1412be160(void** owner /* src: GUESS (medium) */, St
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)requests);
-        requests->unk10 = 0;
+        requests->count = 0;
     }
     if (*owner && ((unsigned char*)*owner)[0xa]) {
         Caps v11 = {(void*)requests, &status};
@@ -95,13 +95,13 @@ extern "C" unsigned int sub_1412be160(void** owner /* src: GUESS (medium) */, St
         sub_1412c05e0(owner, &v11, &impl);
         Struct_1412be160_s* s = (Struct_1412be160_s*)v11.a;
         unsigned i = 0;
-        if (s->unk70) {
+        if (s->count) {
             do {
-                BSPlatform_BSAsyncRequestMap_Wait((unsigned long long)(((void**)s->unk60)[i]));
+                BSPlatform_BSAsyncRequestMap_Wait((unsigned long long)(((void**)s->handles)[i]));
                 ++i;
-            } while (i < s->unk70);
+            } while (i < s->count);
         }
-        status = s->unk50;
+        status = s->status;
     }
     return status;
 }

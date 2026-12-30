@@ -11,9 +11,9 @@ struct Struct_1414322e0_a1 {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x100];
-    unsigned char unk120[0x78];         // 120  src: SHAPE (embedded object: address only)
-    void* unk198;                       // 198
-    unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char observable[0x78];         // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* userData;                       // 198  src: GUESS (low)
+    unsigned char deleter[0x8];          // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414322e0_a1) == 0x1A8, "Struct_1414322e0_a1 layout");
 }
@@ -28,13 +28,13 @@ extern "C" void sub_1414322e0(Struct_1414322e0_a1* self) {
     try {
         *(void**)self = bnet_SessionSteps_vftable;
         self->unk18 = bnet_SessionSteps_vftable_for_IJobCollection;
-        char* unk120 = (char*)&self->unk120;
+        char* unk120 = (char*)&self->observable;
         *(void**)unk120 = bnet_SessionSteps_vftable_for_Observable;
         bnet_Subscription_Detach(unk120);
-        void (*function)(void*) = *(void (**)(void*))(&self->unk1A0);
+        void (*function)(void*) = *(void (**)(void*))(&self->deleter);
         if (function)
-            function(self->unk198);
-        self->unk198 = nullptr;
+            function(self->userData);
+        self->userData = nullptr;
         bnet_SessionStepsBase_dtor((char*)self);
     } catch (...) {
         throw;

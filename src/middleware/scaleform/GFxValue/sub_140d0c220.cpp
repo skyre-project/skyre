@@ -10,7 +10,7 @@ namespace {
 // Struct_140d0c220_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0c220_p {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0c220_p) == 0x14, "Struct_140d0c220_p layout");
 }
@@ -25,9 +25,9 @@ extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* self /* src: GUESS 
     if ((f & 2) == 0) {
         Struct_140d0c220_p* p = (Struct_140d0c220_p*)self->SetterMethod_Function;
         if (p) {
-            int rc = p->unk10;
+            int rc = p->refCount;
             if ((rc & 0x3ffffff) != 0) {
-                p->unk10 = rc - 1;
+                p->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                 f = self->SetterMethod_Flags;
             }
@@ -37,9 +37,9 @@ extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* self /* src: GUESS 
     if ((f & 1) == 0) {
         Struct_140d0c220_p* p = (Struct_140d0c220_p*)self->SetterMethod_LocalFrame;
         if (p) {
-            int rc = p->unk10;
+            int rc = p->refCount;
             if ((rc & 0x3ffffff) != 0) {
-                p->unk10 = rc - 1;
+                p->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
             }
         }
@@ -49,9 +49,9 @@ extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* self /* src: GUESS 
     if ((g & 2) == 0) {
         Struct_140d0c220_p* p = (Struct_140d0c220_p*)self->GetterMethod_Function;
         if (p) {
-            int rc = p->unk10;
+            int rc = p->refCount;
             if ((rc & 0x3ffffff) != 0) {
-                p->unk10 = rc - 1;
+                p->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                 g = self->GetterMethod_Flags;
             }
@@ -61,9 +61,9 @@ extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* self /* src: GUESS 
     if ((g & 1) == 0) {
         Struct_140d0c220_p* p = (Struct_140d0c220_p*)self->GetterMethod_LocalFrame;
         if (p) {
-            int rc = p->unk10;
+            int rc = p->refCount;
             if ((rc & 0x3ffffff) != 0) {
-                p->unk10 = rc - 1;
+                p->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
             }
         }

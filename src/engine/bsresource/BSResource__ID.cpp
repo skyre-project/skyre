@@ -17,7 +17,7 @@ namespace {
 // Struct_140ed4140_dotPos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed4140_dotPos {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;                // 01
+    unsigned char extensionStart;                // 01  src: GUESS (low)
     unsigned char unk02;                // 02
     unsigned char unk03;                // 03
     unsigned char unk04;                // 04
@@ -76,9 +76,9 @@ void BSResource__ID::GenerateFromPath(unsigned* out /* src: GUESS (medium) */, c
                 BSResource_ComputeMappedCRC32(&uifile, lastSep, segEnd - (int)lastSep, (const char*)lowerTable);
             }
             unsigned extPacked = 0;  // src: GUESS (medium)
-            if (*(const char*)dotPos == '.' && (extPacked = 0, (const char*)&dotPos->unk01 < cursor)) {
+            if (*(const char*)dotPos == '.' && (extPacked = 0, (const char*)&dotPos->extensionStart < cursor)) {
                 // pack up to 4 extension chars, lowercased, little-endian
-                extPacked = *(char*)((const char)dotPos->unk01 + lowerTable);
+                extPacked = *(char*)((const char)dotPos->extensionStart + lowerTable);
                 if ((const char*)&dotPos->unk02 < cursor) {
                     extPacked = extPacked | ((int)*(char*)((const char)dotPos->unk02 + lowerTable) << 8);
                     if ((const char*)&dotPos->unk03 < cursor) {

@@ -10,7 +10,7 @@ namespace {
 // Struct_140d1d920_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1d920_a {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1d920_a) == 0x14, "Struct_140d1d920_a layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d1d920_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1d920_str {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1d920_str) == 0x14, "Struct_140d1d920_str layout");
 }
@@ -55,18 +55,18 @@ extern "C" void sub_140d1d920(void** reg, GASStringContext* ctx, long long* list
             long long len = -1;
             do { ++len; } while (s[len] != 0);
             Struct_140d1d920_str* str = (Struct_140d1d920_str*)GASStringManager_CreateConstStringNode((void*)*(long long*)&ctx->pContext->StringManager, (void*)s, len, 0);
-            str->unk10 += 1;
+            str->refCount += 1;
             typedef void (*Reg)(void*, void*, void*, void*, void*);
             ((Reg)(*(void***)reg)[10])(reg, ctx, &str, val, &fl);
-            if (--*(unsigned int*)&str->unk10 == 0) GASStringNode_ReleaseNode(str);
+            if (--*(unsigned int*)&str->refCount == 0) GASStringNode_ReleaseNode(str);
             GASValue_dtor(val);
-            if ((rp.fl & 2) == 0 && rp.a != 0 && (((Struct_140d1d920_a*)rp.a)->unk10 & 0x3ffffffu) != 0) {
-                ((Struct_140d1d920_a*)rp.a)->unk10 -= 1;
+            if ((rp.fl & 2) == 0 && rp.a != 0 && (((Struct_140d1d920_a*)rp.a)->refCount & 0x3ffffffu) != 0) {
+                ((Struct_140d1d920_a*)rp.a)->refCount -= 1;
                 GRefCountBaseGC_323_ReleaseInternal((void*)rp.a);
             }
             rp.a = 0;
-            if ((rp.fl & 1) == 0 && rp.b != 0 && (rp.b->unk10 & 0x3ffffffu) != 0) {
-                rp.b->unk10 -= 1;
+            if ((rp.fl & 1) == 0 && rp.b != 0 && (rp.b->refCount & 0x3ffffffu) != 0) {
+                rp.b->refCount -= 1;
                 GRefCountBaseGC_323_ReleaseInternal(rp.b);
             }
             list += 2;

@@ -8,7 +8,7 @@ namespace {
 // Struct_140d35730_curSelf: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d35730_curSelf {
     unsigned char _pad_0[0x108];
-    long long unk108;  // 108
+    long long viewMatrix;  // 108  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d35730_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d35730_v3 {
     unsigned char _pad_0[0x80];
-    long long unk80;  // 80
+    long long viewMatrix;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d35730_v3) == 0x88, "Struct_140d35730_v3 layout");
 }
@@ -35,9 +35,9 @@ namespace {
 struct Struct_140d35730_v2 {
     Struct_140d35730_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    long long unk30;  // 30
+    long long parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x48];
-    long long unk80;  // 80
+    long long viewMatrix;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d35730_v2) == 0x88, "Struct_140d35730_v2 layout");
 }
@@ -45,17 +45,17 @@ extern "C" GMatrix3D* sub_140d35730(GFxCharacter* self, char checkAncestors) {
     Struct_140d35730_v2* curSelf = (Struct_140d35730_v2*)self;
     if (!self->pViewMatrix3D) {
         while (checkAncestors) {
-            Struct_140d35730_v3* unk30 = (Struct_140d35730_v3*)curSelf->unk30;
+            Struct_140d35730_v3* unk30 = (Struct_140d35730_v3*)curSelf->parent;
             if (!unk30) {
                 char* r = (char*)(*(long long (**)(char*))(curSelf->unk00)->unkA8)((char*)curSelf);
                 if (r)
-                    return (GMatrix3D*)(((Struct_140d35730_curSelf*)((*(long long (**)(char*))(curSelf->unk00)->unkA8)((char*)curSelf)))->unk108);
+                    return (GMatrix3D*)(((Struct_140d35730_curSelf*)((*(long long (**)(char*))(curSelf->unk00)->unkA8)((char*)curSelf)))->viewMatrix);
                 return (GMatrix3D*)r;
             }
             curSelf = (Struct_140d35730_v2*)unk30;
-            if (unk30->unk80)
-                return (GMatrix3D*)curSelf->unk80;
+            if (unk30->viewMatrix)
+                return (GMatrix3D*)curSelf->viewMatrix;
         }
     }
-    return (GMatrix3D*)curSelf->unk80;
+    return (GMatrix3D*)curSelf->viewMatrix;
 }

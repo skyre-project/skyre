@@ -51,13 +51,13 @@ namespace {
 namespace {
 // Struct_140e3c730_para: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3c730_para {
-    long long unk00;                    // 00
+    long long text;                    // 00  src: GUESS (medium)
     unsigned long long insertPos;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char formatRanges[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long lastParaStart;                    // 38  src: GUESS (medium)
     unsigned char _pad_40[0x4];
-    unsigned short unk44;  // 44
+    unsigned short modCount;  // 44  src: GUESS (medium)
     unsigned char _pad_46[0x2];
 };
 static_assert(sizeof(Struct_140e3c730_para) == 0x48, "Struct_140e3c730_para layout");
@@ -211,8 +211,8 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
             if (insertPos) {
                 unsigned long long lastIdx = insertPos - 1;  // src: GUESS (medium)
                 unsigned short* lastCharPtr;  // src: GUESS (medium)
-                if (para->unk00 && lastIdx < insertPos)
-                    lastCharPtr = &((unsigned short*)para->unk00)[lastIdx];
+                if (para->text && lastIdx < insertPos)
+                    lastCharPtr = &((unsigned short*)para->text)[lastIdx];
                 else
                     lastCharPtr = 0;
                 if (!*lastCharPtr)
@@ -251,8 +251,8 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
         }
         if (chunkLen) {
             dst = (Opaque_140e3c730_dst*)GFxTextParagraph_TextBuffer_CreatePosition(para, curDoc->pTextAllocator, insertPos, chunkLen);
-            GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange((IntervalRangeArray*)&para->unk20, insertPos, chunkLen);
-            ++para->unk44;
+            GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange((IntervalRangeArray*)&para->formatRanges, insertPos, chunkLen);
+            ++para->modCount;
         } else {
             dst = 0;
         }
@@ -270,8 +270,8 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
                 if (len2) {
                     unsigned long long idx2 = len2 - 1;  // src: GUESS (medium)
                     unsigned short* ptr2;  // src: GUESS (medium)
-                    if (para->unk00 && idx2 < len2)
-                        ptr2 = &((unsigned short*)para->unk00)[idx2];
+                    if (para->text && idx2 < len2)
+                        ptr2 = &((unsigned short*)para->text)[idx2];
                     else
                         ptr2 = 0;
                     if (!*ptr2)
@@ -280,7 +280,7 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
                         short newlineWide = 0xA;  // src: GUESS (medium)
                         if (docFlags & 2)
                             newlineWide = 0xD;
-                        ((short*)para->unk00)[len2 - 1] = newlineWide;
+                        ((short*)para->text)[len2 - 1] = newlineWide;
                         docFlags = doc->unk40;
                     }
                 }

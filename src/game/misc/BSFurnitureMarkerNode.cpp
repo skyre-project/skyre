@@ -68,7 +68,7 @@ namespace {
 // Struct_140ff0ec0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff0ec0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char markers[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff0ec0_self) == 0x20, "Struct_140ff0ec0_self layout");
 }
@@ -78,7 +78,7 @@ struct Struct_140ff0ec0_arr {
     unsigned char _pad_0[0x8];
     unsigned int capacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff0ec0_arr) == 0x14, "Struct_140ff0ec0_arr layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_140ff0ec0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff0ec0_src {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* markers;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -309,22 +309,22 @@ void BSFurnitureMarkerNode::CopyMembers(NiExtraData* self /* src: GUESS (medium)
     Struct_140ff0ec0_src* src /* src: GUESS (medium) */ = (Struct_140ff0ec0_src*)this;
     NiExtraData_CopyMembers((NiExtraData*)src, self, cloningProcess);
     uint32_t count = src->count;  // src: GUESS (medium)
-    Struct_140ff0ec0_arr* arr = (Struct_140ff0ec0_arr*)((Struct_140ff0ec0_self*)self)->unk18;  // src: GUESS (high)
+    Struct_140ff0ec0_arr* arr = (Struct_140ff0ec0_arr*)((Struct_140ff0ec0_self*)self)->markers;  // src: GUESS (high)
     uint32_t curCap = arr->capacity;  // src: GUESS (medium)
-    uint32_t reqCap = arr->unk10 + count;  // src: GUESS (medium)
+    uint32_t reqCap = arr->count + count;  // src: GUESS (medium)
     if (reqCap > curCap) {
         HeapAllocFunctor func(((char*)arr));
-        BSTArrayBase_SetAllocSize(&arr->unk10, &func, curCap, reqCap, 0x14);
+        BSTArrayBase_SetAllocSize(&arr->count, &func, curCap, reqCap, 0x14);
     }
     if (count) {
         size_t offset = 0;  // src: GUESS (medium)
         u64 rem = count;  // src: GUESS (medium)
         do {
-            char* srcBase = (char*)src->unk18;  // src: GUESS (medium)
+            char* srcBase = (char*)src->markers;  // src: GUESS (medium)
             uint32_t idx;  // src: GUESS (medium)
             {
                 HeapAllocFunctor func(((char*)arr));
-                idx = BSTArrayBase_AddUninitialized(&arr->unk10, &func, arr->capacity, 0x14);
+                idx = BSTArrayBase_AddUninitialized(&arr->count, &func, arr->capacity, 0x14);
             }
             if (idx != 0xFFFFFFFFU) {
                 uint32_t* elemDst = (uint32_t*)(*(char**)arr + (uint64_t)idx * 0x14);  // src: GUESS (medium)

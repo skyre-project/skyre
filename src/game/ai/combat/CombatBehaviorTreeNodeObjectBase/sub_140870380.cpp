@@ -12,9 +12,9 @@ namespace {
 // Struct_140870380_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140870380_ptr_tls6a0 {
     unsigned char _pad_0[0x148];
-    int unk148;  // 148
+    int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
     unsigned char _pad_14C[0x4];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_140870380_ptr_tls6a0) == 0x154, "Struct_140870380_ptr_tls6a0 layout");
 }
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140870380_child) == 0x150, "Struct_140870380_child l
 namespace {
 // Struct_140870380_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870380_self {
-    void* unk00;  // 00
+    void* childThreads;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int childCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -53,11 +53,11 @@ extern "C" void CombatBehaviorThread_Ascend(void* ctx);  // 140872fa0
 
 extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) */) {
     unsigned childCount = self->childCount;  // src: GUESS (medium) (array count)
-    char** cursor = childCount ? (char**)self->unk00 : 0;  // src: GUESS (medium) (iterator into child array)
+    char** cursor = childCount ? (char**)self->childThreads : 0;  // src: GUESS (medium) (iterator into child array)
     for (;;) {
         char** end;  // src: GUESS (medium) (one past last child)
         if (childCount) {
-            end = (char**)self->unk00 + childCount;
+            end = (char**)self->childThreads + childCount;
         } else {
             childCount = self->childCount;
             end = 0;
@@ -71,7 +71,7 @@ extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) *
         if ((int)(*(uint32_t*)&child->status) == 1) CombatBehaviorThread_SetStatus(ptr_tls6a0, true);
         CombatBehaviorThread_dtor(child);
         operator_delete_sized(child, 0x198);
-        char* data = (char*)self->unk00;  // src: GUESS (medium) (child array data)
+        char* data = (char*)self->childThreads;  // src: GUESS (medium) (child array data)
         childCount = self->childCount;
         long long index = ((char*)cursor - data) >> 3;  // src: GUESS (medium) (index of removed child)
         if (childCount == 1) {
@@ -84,7 +84,7 @@ extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) *
             childCount = --self->childCount;
         }
         if (childCount) {
-            cursor = (char**)self->unk00 + (unsigned)index;
+            cursor = (char**)self->childThreads + (unsigned)index;
         } else {
             childCount = 0;
             cursor = 0;
@@ -95,10 +95,10 @@ extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) *
         return;
     }
     unsigned flags = self->flags;  // src: GUESS (medium) (node flags; bit 31 = started)
-    if (!(flags >> 31) && (((Struct_140870380_ptr_tls6a0*)ptr_tls6a0)->unk148 == 1 || !(flags & 1))) {
+    if (!(flags >> 31) && (((Struct_140870380_ptr_tls6a0*)ptr_tls6a0)->status == 1 || !(flags & 1))) {
         int last = (int)self->childCount - 1;  // src: GUESS (medium) (last child index)
         self->flags = flags | 0x80000000u;
-        for (long long i = last; i >= 0; --i) CombatBehaviorThread_Abort(((char**)self->unk00)[i]);  // src: GUESS (medium) (loop index, last to first)
+        for (long long i = last; i >= 0; --i) CombatBehaviorThread_Abort(((char**)self->childThreads)[i]);  // src: GUESS (medium) (loop index, last to first)
     }
-    ((Struct_140870380_ptr_tls6a0*)ptr_tls6a0)->unk150 |= 1;
+    ((Struct_140870380_ptr_tls6a0*)ptr_tls6a0)->flags |= 1;
 }

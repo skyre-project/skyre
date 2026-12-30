@@ -35,7 +35,7 @@ struct Struct_141539b10_renderCmd {
     unsigned char _pad_0[0x18];
     unsigned int passEnum;  // 18
     unsigned char _pad_1C[0x1];
-    unsigned char unk1D[0x3];  // 1D  src: SHAPE (embedded object: address only)
+    unsigned char extraParam[0x3];  // 1D  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSRenderPass)
 };
 static_assert(sizeof(Struct_141539b10_renderCmd) == 0x20, "Struct_141539b10_renderCmd layout");
 }
@@ -56,13 +56,13 @@ namespace {
 struct Struct_141539b10_renderItem {
     void* unk00;  // 00
     unsigned char _pad_8[0x138];
-    unsigned int unk140;  // 140
+    unsigned int shadowMapCount;  // 140  src: GUESS (low) (field of BSShadowLight)
     unsigned char _pad_144[0x4];
     void* subObject;  // 148  src: GUESS (low)
     unsigned char _pad_150[0x3D0];
     unsigned int valueIndex;  // 520  src: GUESS (low)
     unsigned char _pad_524[0x34];
-    unsigned char unk558;  // 558
+    unsigned char hasFocusShadows;  // 558  src: GUESS (low) (field of BSShadowLight)
     unsigned char _pad_559[0x7];
 };
 static_assert(sizeof(Struct_141539b10_renderItem) == 0x560, "Struct_141539b10_renderItem layout");
@@ -154,7 +154,7 @@ extern "C" char* sub_141539b10() {
             unsigned char sceneIndex = sub_14153b0c0();  // src: GUESS (low) value folded into the flags
             int cmdFlags = ((((unsigned int)sceneIndex + 0x20u) << 8) | 0x200002u) + 0x2Bu;  // src: GUESS (medium) command flags
             Struct_141539b10_renderCmd* renderCmd = (Struct_141539b10_renderCmd*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
-            *(uint16_t*)renderCmd->unk1D = 0xFF;
+            *(uint16_t*)renderCmd->extraParam = 0xFF;
             unsigned int valueIndex = renderItem->valueIndex;  // src: GUESS (medium) index into the value table
             unsigned int newValue = Table_BSShaderAccumulator_ProcessPassList[valueIndex];  // src: GUESS (low) value looked up by index
             if (g_BSGraphics_RenderLocalMap_int != newValue) {
@@ -168,7 +168,7 @@ extern "C" char* sub_141539b10() {
             int baseFlags;  // src: GUESS (medium) flag bits chosen from the item's type checks
             if (((BSShadowLight*)renderItem)->GetIsFrustumLight()) {
                 baseFlags = 0x400100;
-                if (!renderItem->unk558)
+                if (!renderItem->hasFocusShadows)
                     baseFlags = 0x400000;
             } else {
                 baseFlags = 0x800000;
@@ -182,7 +182,7 @@ extern "C" char* sub_141539b10() {
             BSTriShape* cmdContext = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->screenTriShape);  // src: GUESS (low) third argument of the command builder
             int cmdFlags = (baseFlags | 0x2002) + 0x2B;  // src: GUESS (medium) command flags
             Struct_141539b10_renderCmd* renderCmd = (Struct_141539b10_renderCmd*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
-            *(uint16_t*)renderCmd->unk1D = 0xFF;
+            *(uint16_t*)renderCmd->extraParam = 0xFF;
             unsigned int valueIndex = renderItem->valueIndex;  // src: GUESS (medium) index into the value table
             unsigned int newValue = Table_BSShaderAccumulator_ProcessPassList[valueIndex];  // src: GUESS (low) value looked up by index
             if (g_BSGraphics_RenderLocalMap_int != newValue) {
@@ -194,7 +194,7 @@ extern "C" char* sub_141539b10() {
             BSBatchRenderer_EndPass();
         }
 
-        iterOffset += renderItem->unk140;
+        iterOffset += renderItem->shadowMapCount;
         ((BSShadowLight*)renderItem)->ReturnShadowmaps();
         pass = ShadowSceneNode_GetShadowLight_0fee0((ShadowSceneNode*)g_pShadowSceneNode_2, (char*)(uintptr_t)iterOffset);  // src: GUESS (low)
         renderItem = (Struct_141539b10_renderItem*)pass;

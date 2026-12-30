@@ -86,9 +86,9 @@ namespace {
 // Struct_140467540_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140467540_mgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     void* table;  // 1A0  src: GUESS (low)
 };
@@ -98,7 +98,7 @@ static_assert(sizeof(Struct_140467540_mgr) == 0x1A8, "Struct_140467540_mgr layou
 namespace {
 // Struct_140467540_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140467540_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long fac;           // 08  src: GUESS (low)
     Struct_140467540_entry* next;      // 10  src: GUESS (medium)
 };
@@ -348,12 +348,12 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         BSCRC32_CRC_8Bytes(&hash, str.data);
         char* table = (char*)mgr->table;
         if (table) {
-            unsigned mask = mgr->unk0C - 1;
+            unsigned mask = mgr->bucketCount - 1;
             Struct_140467540_entry* entry = (Struct_140467540_entry*)(table + 0x18ULL * (hash & mask));
             if (entry->next) {
-                while (entry->unk00 != str.data) {
+                while (entry->key != str.data) {
                     entry = entry->next;
-                    if ((unsigned long long*)entry == (unsigned long long*)mgr->unk18)
+                    if ((unsigned long long*)entry == (unsigned long long*)mgr->sentinel)
                         goto found_done;
                 }
                 void* fac = (void*)entry->fac;

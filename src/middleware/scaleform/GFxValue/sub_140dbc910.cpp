@@ -28,8 +28,8 @@ namespace {
 struct Struct_140dbc910_allocBase {
     void* heap;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x200];
-    unsigned long long unk208;          // 208
-    unsigned long long unk210;          // 210
+    unsigned long long allocCursor;          // 208  src: GUESS (medium)
+    unsigned long long bytesLeft;          // 210  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbc910_allocBase) == 0x218, "Struct_140dbc910_allocBase layout");
 }
@@ -46,15 +46,15 @@ extern "C" int sub_140dbc910(Struct_140dbc910_a1* self /* src: GUESS (medium) */
         Struct_140dbc910_allocBase* allocBase = (Struct_140dbc910_allocBase*)&self->MemPool;
         do {
             void* mem;
-            if (allocBase->unk210 >= 0x60) {
-                uint64_t ptr = allocBase->unk208;
+            if (allocBase->bytesLeft >= 0x60) {
+                uint64_t ptr = allocBase->allocCursor;
                 uint64_t alignedEnd = (ptr + 0x5F) & ~7ULL;
-                allocBase->unk208 = alignedEnd + 8;
+                allocBase->allocCursor = alignedEnd + 8;
                 uint64_t used = alignedEnd - (uint64_t)allocBase;
                 if (used < 0x200) {
-                    allocBase->unk210 = 0x200 - used;
+                    allocBase->bytesLeft = 0x200 - used;
                 } else {
-                    allocBase->unk210 = 0;
+                    allocBase->bytesLeft = 0;
                 }
                 mem = (void*)ptr;
             } else {

@@ -25,7 +25,7 @@ namespace {
 // Struct_140372ec0_product: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140372ec0_product {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int rotationEnd;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140372ec0_product) == 0x24, "Struct_140372ec0_product layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_140372ec0_cameraObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140372ec0_cameraObj {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
-    int unk9C;                          // 9C
+    unsigned char world[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiCamera)
+    unsigned char rotationMid[0x10];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int rotationEnd;                          // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140372ec0_cameraObj) == 0xA0, "Struct_140372ec0_cameraObj layout");
 }
@@ -128,9 +128,9 @@ extern "C" bool sub_140372ec0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
 
         Struct_140372ec0_cameraObj* cameraObj = (Struct_140372ec0_cameraObj*)*(char**)&Main_spWorldRoot->camera;  // src: GUESS (medium)
         Mat3x3 mA;
-        mA.r0 = _mm_loadu_ps((const float*)&cameraObj->unk7C);
-        mA.r1 = _mm_loadu_ps((const float*)&cameraObj->unk8C);
-        mA.r2 = cameraObj->unk9C;
+        mA.r0 = _mm_loadu_ps((const float*)&cameraObj->world);
+        mA.r1 = _mm_loadu_ps((const float*)&cameraObj->rotationMid);
+        mA.r2 = cameraObj->rotationEnd;
 
         Mat3x3 mB;
         mB.r0 = kVec4_7p54979em8_1_0_Neg1;
@@ -141,7 +141,7 @@ extern "C" bool sub_140372ec0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         Struct_140372ec0_product* product = (Struct_140372ec0_product*)NiMatrix3_times(&mA, tmpOut, &mB);  // src: GUESS (low)
         mA.r0 = _mm_loadu_ps((float*)product);
         mA.r1 = _mm_loadu_ps((float*)product + 4);
-        mA.r2 = product->unk20;
+        mA.r2 = product->rotationEnd;
 
         // Transform entry is refcounted; the portal graph keeps its own reference.
         RefPtr entry(new RefObj(pos, (double*)&sizeB, &mA));  // src: GUESS (medium)

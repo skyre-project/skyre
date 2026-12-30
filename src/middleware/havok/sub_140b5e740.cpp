@@ -13,9 +13,9 @@
 namespace {
 // Struct_140b5e740_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5e740_arr {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5e740_arr) == 0x10, "Struct_140b5e740_arr layout");
 }
@@ -64,12 +64,12 @@ extern "C" void sub_140b5e740(hkpWorld* self, hkpWorldObject* obj, int mode) {
         f->b = 0;
         f->b = m;
         f->a = m;
-        long long cur = *(long long*)&arr->unk08;
+        long long cur = *(long long*)&arr->count;
         node->storageIndex = (short)cur;
         node->splitCheckFrameCounter = (char)(short)cur;
-        if ((unsigned int)arr->unk08 == (arr->unk0C & 0x3fffffff)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);
-        ((char**)arr->unk00)[arr->unk08] = (char*)node;
-        arr->unk08 = arr->unk08 + 1;
+        if ((unsigned int)arr->count == (arr->capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);
+        ((char**)arr->entries)[arr->count] = (char*)node;
+        arr->count = arr->count + 1;
     }
     hkpSimulationIsland_internalAddEntity(node, obj);
     node->splitCheckFrameCounter = ((char*)obj)[0x13c];

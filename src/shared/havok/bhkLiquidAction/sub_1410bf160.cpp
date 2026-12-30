@@ -19,7 +19,7 @@ namespace {
 // Struct_1410bf160_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bf160_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int entryCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bf160_self) == 0x8, "Struct_1410bf160_self layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_1410bf160(bhkLiquidAction* self /* src: GUESS (medium) */) {
     // Entries are released in place, then the array block itself is freed.
     Struct_1410bf160_entry* entry = (Struct_1410bf160_entry*)self->targetObject;  // src: GUESS (medium)
     if (entry) {
-        unsigned remaining = ((Struct_1410bf160_self*)self)->unk04;  // src: GUESS (medium)
+        unsigned remaining = ((Struct_1410bf160_self*)self)->entryCount;  // src: GUESS (medium)
         if (remaining) {
             do {
                 --remaining;
@@ -56,11 +56,11 @@ extern "C" void sub_1410bf160(bhkLiquidAction* self /* src: GUESS (medium) */) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        *(unsigned long long*)&((Struct_1410bf160_self*)self)->unk04 = 0;
+        *(unsigned long long*)&((Struct_1410bf160_self*)self)->entryCount = 0;
         self->targetObject = 0;
         *(uint32_t*)&self->unk0C = 0;
     } else {
-        *(unsigned long long*)&((Struct_1410bf160_self*)self)->unk04 = 0;
+        *(unsigned long long*)&((Struct_1410bf160_self*)self)->entryCount = 0;
         *(uint32_t*)&self->unk0C = 0;
     }
 }

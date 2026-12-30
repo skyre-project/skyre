@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_140c74e00_unk00_el) == 0x8, "Struct_140c74e00_unk00_
 namespace {
 // Struct_140c74e00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c74e00_a1 {
-    Struct_140c74e00_unk00_el* unk00;   // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    Struct_140c74e00_unk00_el* entries;   // 00  src: GUESS (medium)
+    unsigned int size;                 // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    int unk20;  // 20
+    int freeHead;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c74e00_a1) == 0x28, "Struct_140c74e00_a1 layout");
@@ -28,15 +28,15 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 
 extern "C" long long sub_140c74e00(Struct_140c74e00_a1* self /* src: GUESS (medium) */) {
-    long long result = self->unk20;
+    long long result = self->freeHead;
     if ((int)result == -1) {
-        unsigned unk08 = self->unk08;
-        if (unk08 == (self->unk0C & 0x3fffffffu))
+        unsigned unk08 = self->size;
+        if (unk08 == (self->capacityAndFlags & 0x3fffffffu))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, 8);
-        ++*(int*)&self->unk08;
+        ++*(int*)&self->size;
         return unk08;
     } else {
-        self->unk20 = self->unk00[result].unk04;
+        self->freeHead = self->entries[result].unk04;
     }
     return result;
 }

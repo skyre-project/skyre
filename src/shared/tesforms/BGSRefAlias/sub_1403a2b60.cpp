@@ -17,7 +17,7 @@ namespace {
 // Struct_1403a2b60_elements: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a2b60_elements {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a2b60_elements) == 0x18, "Struct_1403a2b60_elements layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1403a2b60_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a2b60_owner {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -44,14 +44,14 @@ extern "C" long long sub_1403a2b60(Struct_1403a2b60_owner* owner /* src: GUESS (
     Struct_1403a2b60_elements* elements = (Struct_1403a2b60_elements*)owner->elements;  // src: GUESS (medium) array base at +0x20
     long long ret;  // src: GUESS (low) return value of the pool release
     if (elements) {
-        unsigned remaining = owner->unk04;  // src: GUESS (medium) element count
+        unsigned remaining = owner->capacity;  // src: GUESS (medium) element count
         if (remaining) {
             do {
                 --remaining;
                 // Element slot at +0x10 holds a handle; release it if set.
-                if (elements->unk10) {
+                if (elements->next) {
                     BSTScatterTableHeapAllocator_BSTScatterTableEntry_dtor_a2fa0(elements, ((Struct_1403a2b60_elements_2*)elements)->unk08);
-                    elements->unk10 = 0;
+                    elements->next = 0;
                 }
                 ++elements;
             } while (remaining);
@@ -61,11 +61,11 @@ extern "C" long long sub_1403a2b60(Struct_1403a2b60_owner* owner /* src: GUESS (
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // Return the array block to the pool allocator.
         ret = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, elements, false);
-        *(long long*)&owner->unk04 = 0;
+        *(long long*)&owner->capacity = 0;
         owner->elements = 0;
         owner->unk0C = 0;
     } else {
-        *(long long*)&owner->unk04 = 0;
+        *(long long*)&owner->capacity = 0;
         owner->unk0C = 0;
     }
     return ret;  // src: GUESS (low)

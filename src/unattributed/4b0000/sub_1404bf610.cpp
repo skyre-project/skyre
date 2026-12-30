@@ -6,7 +6,7 @@
 namespace {
 // Struct_1404bf610_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404bf610_s {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1404bf610_s) == 0x18, "Struct_1404bf610_s layout");
 namespace {
 // Struct_1404bf610_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404bf610_d {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
@@ -67,11 +67,11 @@ extern "C" char sub_1404bf610(Struct_1404bf610_s* src /* src: GUESS (medium) */,
             copied = 0;
             if (!srcCount)
                 goto LABEL_13;
-            srcIt = (__m128i*)s->unk00;
+            srcIt = (__m128i*)s->entries;
             srcEnd = &((__m128i*)srcIt)[(unsigned long long)srcCount];
             if (srcIt != srcEnd) {
                 do {
-                    _mm_storeu_si128(&((__m128i*)d->unk00)[(unsigned long long)copied],
+                    _mm_storeu_si128(&((__m128i*)d->entries)[(unsigned long long)copied],
                                      _mm_loadu_si128(srcIt));
                     copied++;
                     srcIt++;
@@ -93,7 +93,7 @@ extern "C" char sub_1404bf610(Struct_1404bf610_s* src /* src: GUESS (medium) */,
             outIdx = 0;
             srcCount2 = s->count;
             if (srcCount2) {
-                srcCur = (__m128i*)s->unk00;
+                srcCur = (__m128i*)s->entries;
                 srcEnd = &((__m128i*)srcCur)[(unsigned long long)srcCount2];
                 if (srcCur != srcEnd) {
                     do {
@@ -104,10 +104,10 @@ extern "C" char sub_1404bf610(Struct_1404bf610_s* src /* src: GUESS (medium) */,
                                                                    d->capacity, 0x10);
                             f.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
                             if (newIdx != 0xFFFFFFFF)
-                                _mm_storeu_si128(&((__m128i*)d->unk00)[(unsigned long long)newIdx],
+                                _mm_storeu_si128(&((__m128i*)d->entries)[(unsigned long long)newIdx],
                                                  _mm_loadu_si128(srcCur));
                         } else {
-                            _mm_storeu_si128(&((__m128i*)d->unk00)[(unsigned long long)outIdx],
+                            _mm_storeu_si128(&((__m128i*)d->entries)[(unsigned long long)outIdx],
                                              _mm_loadu_si128(srcCur));
                             outIdx++;
                         }

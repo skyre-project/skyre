@@ -12,7 +12,7 @@ struct Struct_140eecad0_oldObj;
 namespace {
 // Struct_140eecad0_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eecad0_outSlot {
-    Struct_140eecad0_obj* unk00;  // 00
+    Struct_140eecad0_obj* removedObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eecad0_outSlot) == 0x8, "Struct_140eecad0_outSlot layout");
 }
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140eecad0_outSlot) == 0x8, "Struct_140eecad0_outSlot
 namespace {
 // Struct_140eecad0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eecad0_slot {
-    Struct_140eecad0_oldObj* unk00;  // 00
+    Struct_140eecad0_oldObj* entry;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eecad0_slot) == 0x8, "Struct_140eecad0_slot layout");
 }
@@ -34,9 +34,9 @@ extern "C" void** sub_140eecad0(clib::NiTArray<void>* self /* src: GUESS (medium
             _InterlockedIncrement((volatile long*)&((NiRefObject*)obj)->_refCount);
         }
         Struct_140eecad0_slot* slot = (Struct_140eecad0_slot*)((void**)self->data + index);  // src: GUESS (medium)
-        char* oldObj = (char*)slot->unk00;  // src: GUESS (medium)
+        char* oldObj = (char*)slot->entry;  // src: GUESS (medium)
         if (oldObj) {
-            slot->unk00 = 0;
+            slot->entry = 0;
             // drop the array's reference to the old occupant; free it on last release
             if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldObj)->_refCount, -1) == 1) {
                 void** vt = *(void***)oldObj;  // src: GUESS (medium)
@@ -50,11 +50,11 @@ extern "C" void** sub_140eecad0(clib::NiTArray<void>* self /* src: GUESS (medium
         if (index == lastIndex) {
             self->freeIdx = lastIndex;
         }
-        *(void**)&outSlot->unk00 = obj;
+        *(void**)&outSlot->removedObject = obj;
         if (obj) {
             _InterlockedIncrement((volatile long*)&((NiRefObject*)obj)->_refCount);
         }
-        *(void**)&outSlot->unk00 = obj;
+        *(void**)&outSlot->removedObject = obj;
         if (obj) {
             // balance the extra reference taken above; release if it was the last one
             if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)obj)->_refCount, -1) == 1) {
@@ -64,7 +64,7 @@ extern "C" void** sub_140eecad0(clib::NiTArray<void>* self /* src: GUESS (medium
         }
         return (void**)outSlot;  // src: GUESS (low)
     } else {
-        outSlot->unk00 = 0;
+        outSlot->removedObject = 0;
         return (void**)outSlot;  // src: GUESS (low)
     }
 }

@@ -26,7 +26,7 @@ struct Struct_1402431c0_lip {
     unsigned char _pad_0[0x28];
     void* unk28;                        // 28
     void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* audioBuffer;                        // 38  src: GUESS (medium)
 };
 }
 namespace {
@@ -36,7 +36,7 @@ struct Struct_1402431c0_lipOut {
     unsigned int audioSize;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x4];
     unsigned int audioOff;                 // 34  src: GUESS (low)
-    void* unk38;                        // 38
+    void* audioBuffer;                        // 38  src: GUESS (medium)
 };
 }
 extern "C" int BSIOStreamTraits_Read(void*, void*, unsigned);  // stream read
@@ -228,7 +228,7 @@ char* LipSynchAnim::LoadFromStream(BSIStream* self) {
             lip->flag = 0;  // src: GUESS (confidence: medium) (read off the code: member Lip)
             ((Struct_1402431c0_lip*)lip)->unk28 = nullptr;
             ((Struct_1402431c0_lip*)lip)->unk30 = nullptr;
-            ((Struct_1402431c0_lip*)lip)->unk38 = nullptr;
+            ((Struct_1402431c0_lip*)lip)->audioBuffer = nullptr;
             lip->a = nullptr;
             lip->b = nullptr;
             lip->c = nullptr;
@@ -241,9 +241,9 @@ done:
         lipOut->audioOff = audioOff;
         unsigned audioSize = streamSize(stream) - audioOff;  // src: GUESS (medium)
         lipOut->audioSize = audioSize;
-        lipOut->unk38 = mmAlloc(audioSize);
+        lipOut->audioBuffer = mmAlloc(audioSize);
         BSIOStreamTraits_Seek(stream, lipOut->audioOff, 0);  // src: GUESS (low)
-        BSIOStreamTraits_Read(stream, lipOut->unk38, lipOut->audioSize);  // src: GUESS (low)
+        BSIOStreamTraits_Read(stream, lipOut->audioBuffer, lipOut->audioSize);  // src: GUESS (low)
     }
     return (char*)lipOut;  // src: GUESS (low)
 }

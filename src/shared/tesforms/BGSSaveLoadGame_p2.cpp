@@ -321,16 +321,16 @@ namespace {
 // Struct_14061a4a0_after: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061a4a0_after {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061a4a0_after) == 0x10, "Struct_14061a4a0_after layout");
 }
 namespace {
 // Struct_14061a4a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061a4a0_node {
-    unsigned int unk00;  // 00
+    unsigned int formId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061a4a0_node) == 0x10, "Struct_14061a4a0_node layout");
 }
@@ -933,32 +933,32 @@ void BGSSaveLoadGame::CancelInitPackageLocations(TESForm* form /* src: GUESS (hi
     if (buckets) {
         uint64_t idx = (uint64_t)bucketHash & (uint64_t)(this->queuedInitPackageLocations.capacity - 1);  // src: GUESS (medium)
         Struct_14061a4a0_node* node = (Struct_14061a4a0_node*)(buckets + (idx << 4));  // src: GUESS (medium)
-        if (node->unk08) {
+        if (node->next) {
             Struct_14061a4a0_prev* prev = 0;  // src: GUESS (medium)
-            while (node->unk00 != formId) {
+            while (node->formId != formId) {
                 prev = (Struct_14061a4a0_prev*)node;
-                node = (Struct_14061a4a0_node*)node->unk08;
+                node = (Struct_14061a4a0_node*)node->next;
                 if ((char*)node == (char*)this->queuedInitPackageLocations.sentinel)
                     return;
             }
-            Struct_14061a4a0_after* after = (Struct_14061a4a0_after*)node->unk08;  // src: GUESS (medium)
+            Struct_14061a4a0_after* after = (Struct_14061a4a0_after*)node->next;  // src: GUESS (medium)
             char* endNode = (char*)this->queuedInitPackageLocations.sentinel;  // src: GUESS (medium)
             if ((char*)after == endNode) {
                 if (prev)
                     prev->endNode = endNode;
-                node->unk08 = 0;
+                node->next = 0;
                 ++this->queuedInitPackageLocations.free;
             } else {
-                node->unk08 = 0;
+                node->next = 0;
                 if (after) {
                     *(__m128i*)node = *(__m128i*)after;
                 } else {
                     *(unsigned long long*)node = 0;
-                    node->unk08 = 0;
+                    node->next = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
-                after->unk08 = 0;
+                after->next = 0;
                 ++this->queuedInitPackageLocations.free;
             }
         }

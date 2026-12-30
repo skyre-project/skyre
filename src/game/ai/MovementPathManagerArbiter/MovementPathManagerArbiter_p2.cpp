@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1411d4880_rec) == 0x40, "Struct_1411d4880_rec layout
 namespace {
 // Struct_1411d50c0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d50c0_newObj {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x24];
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
@@ -72,9 +72,9 @@ static_assert(sizeof(Struct_1411d50c0_newObj) == 0x30, "Struct_1411d50c0_newObj 
 namespace {
 // Struct_1411d50c0_newObjRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d50c0_newObjRaw {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x1C];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411d50c0_newObjRaw) == 0x28, "Struct_1411d50c0_newObjRaw layout");
 }
@@ -97,12 +97,12 @@ struct Opaque_1411d4e50_node;
 namespace {
 // Struct_1411d4880_rec2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d4880_rec2 {
-    int unk00;  // 00
+    int resultCode;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x2A];          // 08  src: SHAPE (embedded object: address only)
-    char unk32;                         // 32
+    unsigned char location[0x2A];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char flags;                         // 32  src: GUESS (medium)
     unsigned char _pad_33[0x5];
-    float unk38;  // 38
+    float radius;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1411d4880_rec2) == 0x40, "Struct_1411d4880_rec2 layout");
@@ -194,9 +194,9 @@ void MovementPathManagerArbiter::UpdateProcessingPath(Opaque_1411d4650_arg* cont
         if (*(char*)&flag) {
             for (unsigned int j = 0; j < this->agentsA.size; ++j) {
                 Struct_1411d4880_rec2* rec2 = &((Struct_1411d4880_rec2*)scrapArray[1])[(unsigned long long)j];  // src: GUESS (medium)
-                if (rec2->unk00 == 4 && (rec2->unk32 & 2) == 0) {
+                if (rec2->resultCode == 4 && (rec2->flags & 2) == 0) {
                     StaticAvoidNodeManager* obj = (StaticAvoidNodeManager*)g_pStaticAvoidNodeManager;  // src: GUESS (low)
-                    ((void (*)(void*, void*, float))(*(StaticAvoidNodeManager_vtbl**)(obj))->AddAvoidNode)(obj, &rec2->unk08, rec2->unk38);
+                    ((void (*)(void*, void*, float))(*(StaticAvoidNodeManager_vtbl**)(obj))->AddAvoidNode)(obj, &rec2->location, rec2->radius);
                 }
             }
         }
@@ -276,19 +276,19 @@ void MovementPathManagerArbiter::ClearPath(char flag /* src: GUESS (medium) */) 
         if ((int)this->state == 1) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             volatile Struct_1411d50c0_newObjRaw* newObjRaw = (Struct_1411d50c0_newObjRaw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low) fresh allocation
-            volatile Struct_1411d50c0_newObj* newObj = (Struct_1411d50c0_newObj*)&newObjRaw->unk00;  // src: GUESS (low) allocation result, null if alloc failed
+            volatile Struct_1411d50c0_newObj* newObj = (Struct_1411d50c0_newObj*)&newObjRaw->refCount;  // src: GUESS (low) allocation result, null if alloc failed
             if (newObjRaw) {
-                newObjRaw->unk00 = 0;
+                newObjRaw->refCount = 0;
                 *((int*)newObjRaw + 2) = 0x80000000;
-                BSTArrayBase_ctor((char*)&newObjRaw->unk20);
+                BSTArrayBase_ctor((char*)&newObjRaw->size);
                 *(void**)&newObj->unk28 = 0;
             } else {
                 newObj = nullptr;
             }
             volatile Struct_1411d31c0* oldObj = this->messageQueue;  // src: GUESS (medium) previous object at +0x60
-            if (&newObj->unk00 != &oldObj->unk00) {
+            if (&newObj->refCount != &oldObj->unk00) {
                 if (newObj) INCR(newObj);
-                *(volatile int**)&this->messageQueue = &newObj->unk00;
+                *(volatile int**)&this->messageQueue = &newObj->refCount;
                 if (oldObj && XADDL(oldObj, -1) == 1) {
                     ReleaseRefCountedArrayElements((int*)&oldObj->unk08);
                     operator_delete_sized((void*)oldObj, 0x30);

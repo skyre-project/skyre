@@ -7,11 +7,11 @@ namespace {
 // Struct_1412c3220_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412c3220_p {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x10];
-    void* unk50;  // 50
+    void* entries;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int count;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_1412c3220_p) == 0x68, "Struct_1412c3220_p layout");
@@ -25,15 +25,15 @@ extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 1412
 extern "C" void sub_1412c3220(_Ref_count_obj* self /* src: GUESS (medium) */) {
     Struct_1412c3220_p* p = (Struct_1412c3220_p*)&self->unk10;
     BSPlatform_BSUserContent_dtor_5d0f0((UserContent*)&self->unk78);
-    if (p->unk50) {
-        BSTArrayHeapAllocator_Deallocate(&p->unk50);
-        p->unk60 = 0;
+    if (p->entries) {
+        BSTArrayHeapAllocator_Deallocate(&p->entries);
+        p->count = 0;
     }
-    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&p->unk60);
-    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&p->unk50);
-    char* obj = (char*)p->unk38;
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&p->count);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&p->entries);
+    char* obj = (char*)p->callback;
     if (obj) {
         (*(void (**)(void*, bool))(*(char**)obj + 0x20))(obj, obj != (char*)p);
-        p->unk38 = 0;
+        p->callback = 0;
     }
 }

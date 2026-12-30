@@ -8,7 +8,7 @@ namespace {
 // Struct_140e8d1a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8d1a0_a1 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long pageCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     long long buffer;                    // 18  src: GUESS (low)
 };
@@ -17,22 +17,22 @@ static_assert(sizeof(Struct_140e8d1a0_a1) == 0x20, "Struct_140e8d1a0_a1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e8d1a0(Struct_140e8d1a0_a1* self) {
-    long long unk08 = self->unk08;
+    long long unk08 = self->pageCount;
     if (unk08) {
         void** page = &((void**)self->buffer)[(unk08 - 1)];
         do {
-            --self->unk08;
+            --self->pageCount;
             GMemoryHeap* mgr = GMemory_pGlobalHeap;
             mgr->vtbl->Free(mgr, *page);
             --page;
-        } while (self->unk08);
+        } while (self->pageCount);
         void* buf = (void*)self->buffer;
-        self->unk08 = -1;
+        self->pageCount = -1;
         GMemoryHeap* mgr2 = GMemory_pGlobalHeap;
         mgr2->vtbl->Free(mgr2, buf);
     }
     self->unk10 = 0;
-    self->unk08 = 0;
+    self->pageCount = 0;
     self->unk00 = 0;
     self->buffer = 0;
     return 0;

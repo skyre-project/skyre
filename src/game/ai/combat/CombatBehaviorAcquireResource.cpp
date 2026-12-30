@@ -64,7 +64,7 @@ namespace {
 // Struct_1408720c0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408720c0_parent {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* ownerThread;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408720c0_parent) == 0x28, "Struct_1408720c0_parent layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_1408720c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408720c0_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408720c0_self) == 0x10, "Struct_1408720c0_self layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1408720c0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408720c0_child {
     unsigned char _pad_0[0x148];
-    unsigned int unk148;  // 148
+    unsigned int status;  // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408720c0_child) == 0x14C, "Struct_1408720c0_child layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_1408720c0_thread: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408720c0_thread {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (medium)
     unsigned char _pad_154[0x4];
 };
 static_assert(sizeof(Struct_1408720c0_thread) == 0x158, "Struct_1408720c0_thread layout");
@@ -276,13 +276,13 @@ int CombatBehaviorAcquireResource::Update() {
         newChild = (char*)CombatBehavior_CreateChildThread(self, 0, 1);
         parent = (Struct_1408720c0_parent*)*(char**)self;
         *(char**)&self->parent = newChild;
-        if (!parent->unk20 || !CombatBehaviorThread_CheckParent(newChild, parent->unk20))  // retail rdx = v8->+0x20
-            parent->unk20 = newChild;
-        ((Struct_1408720c0_self*)self)->unk0C |= 0x80000000u;
+        if (!parent->ownerThread || !CombatBehaviorThread_CheckParent(newChild, parent->ownerThread))  // retail rdx = v8->+0x20
+            parent->ownerThread = newChild;
+        ((Struct_1408720c0_self*)self)->flags |= 0x80000000u;
         flags = (unsigned)(uintptr_t)newChild;
         goto LABEL_14;
     }
-    kind = ((Struct_1408720c0_child*)child)->unk148;
+    kind = ((Struct_1408720c0_child*)child)->status;
     if (kind == 2) {
         // kind 2: tear down the existing child and clear the link
         CombatBehaviorResource_ClearOwner((CombatBehaviorResource*)*(void**)self, child);
@@ -291,14 +291,14 @@ int CombatBehaviorAcquireResource::Update() {
             CombatBehaviorThread_dtor(oldChild);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(oldChild, 0x198);
         }
-        flagsOut = ((Struct_1408720c0_self*)self)->unk0C & 0x7FFFFFFFu;
+        flagsOut = ((Struct_1408720c0_self*)self)->flags & 0x7FFFFFFFu;
         self->parent = nullptr;
-        ((Struct_1408720c0_self*)self)->unk0C = flagsOut;
+        ((Struct_1408720c0_self*)self)->flags = flagsOut;
         flags = flagsOut;
         if (flagsOut & 5)
             return CombatBehaviorAccessors_Fail();
     LABEL_14:
-        thread->unk150 |= 1u;
+        thread->flags |= 1u;
         return flags;
     }
     if (kind == 1) {

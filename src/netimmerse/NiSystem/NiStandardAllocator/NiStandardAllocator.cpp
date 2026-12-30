@@ -12,7 +12,7 @@ namespace {
 // Struct_140eaf890_recordPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eaf890_recordPtr {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eaf890_recordPtr) == 0x8, "Struct_140eaf890_recordPtr layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140eaf890_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eaf890_result {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char sizeUpperByte;                // 02  src: GUESS (medium)
+    unsigned char sizeHighByte;                // 03  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eaf890_result) == 0x4, "Struct_140eaf890_result layout");
 }
@@ -36,10 +36,10 @@ struct Opaque_140eafa60_memory;
 namespace {
 // Struct_140eaf890_bytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eaf890_bytes {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char sizeLowByte;                // 00  src: GUESS (medium)
+    unsigned char sizeMidByte;                // 01  src: GUESS (medium)
+    unsigned char sizeUpperByte;                // 02  src: GUESS (medium)
+    unsigned char sizeHighByte;                // 03  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140eaf890_bytes) == 0x8, "Struct_140eaf890_bytes layout");
@@ -130,10 +130,10 @@ __int64 NiStandardAllocator::Reallocate(char* buffer /* src: GUESS (medium) */, 
         recordPtr = (Struct_140eaf890_recordPtr*)(buffer - 4);
         u64 sizeCopy = sizeField;  // src: GUESS (medium) byte-wise copy of prefix
         Struct_140eaf890_bytes* bytes = (Struct_140eaf890_bytes*)&sizeCopy;  // src: GUESS (medium) byte view of sizeCopy
-        bytes->unk00 = ((char*)recordPtr)[0];
-        bytes->unk01 = ((char*)recordPtr)[1];
-        bytes->unk02 = ((char*)recordPtr)[2];
-        bytes->unk03 = ((char*)recordPtr)[3];
+        bytes->sizeLowByte = ((char*)recordPtr)[0];
+        bytes->sizeMidByte = ((char*)recordPtr)[1];
+        bytes->sizeUpperByte = ((char*)recordPtr)[2];
+        bytes->sizeHighByte = ((char*)recordPtr)[3];
         size = sizeCopy;
     }
     bool prefixAdded = false;  // src: GUESS (medium) set when a 4-byte prefix is accounted for
@@ -152,7 +152,7 @@ __int64 NiStandardAllocator::Reallocate(char* buffer /* src: GUESS (medium) */, 
             prefixAdded = false;
             result = (Struct_140eaf890_result*)allocated;
             if (size != 0xFFFFFFFFFFFFFFFFull) {
-                crt_memcpy(allocated, &recordPtr->unk04, size - 4);  // src: GUESS (low)
+                crt_memcpy(allocated, &recordPtr->payload, size - 4);  // src: GUESS (low)
                 ((void (*)(void*, char*, unsigned int, unsigned __int64))(*(const NiStandardAllocator_vtbl**)this)->Deallocate)(this, (char*)recordPtr, mode, size);
             }
         }
@@ -160,15 +160,15 @@ __int64 NiStandardAllocator::Reallocate(char* buffer /* src: GUESS (medium) */, 
             if (prefixAdded) {
                 __int64 sizeValue = *recordSize;  // src: GUESS (medium) size to write back
                 *(unsigned short*)result = sizeValue;
-                result->unk02 = sizeValue >> 16;
-                result->unk03 = sizeValue >> 24;
+                result->sizeUpperByte = sizeValue >> 16;
+                result->sizeHighByte = sizeValue >> 24;
                 ++result;
             }
         }
         return (__int64)result;
     } else {
         *recordSize = size;
-        return (__int64)&recordPtr->unk04;
+        return (__int64)&recordPtr->payload;
     }
 }
 

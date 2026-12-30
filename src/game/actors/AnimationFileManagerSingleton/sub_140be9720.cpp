@@ -7,9 +7,9 @@ namespace {
 // Struct_140be9720_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be9720_a1 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x18];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char requestQueue[0x18];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char currentRequest[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char completedRequests[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be9720_a1) == 0x90, "Struct_140be9720_a1 layout");
 }
@@ -34,10 +34,10 @@ struct RelGuard {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140be9720(Struct_140be9720_a1* queueOwner /* src: GUESS (low) */) {
     RelGuard g;
-    volatile long** slotPtr = (volatile long**)&queueOwner->unk80;
+    volatile long** slotPtr = (volatile long**)&queueOwner->currentRequest;
     if (*slotPtr) {
         if (BSAnimationSetRequest_IsCompleted((char*)*slotPtr)) {
-            BSTArray_AppendRefcounted(&queueOwner->unk88, slotPtr);
+            BSTArray_AppendRefcounted(&queueOwner->completedRequests, slotPtr);
             volatile long* pendingRef = *slotPtr;
             if (pendingRef) {
                 *slotPtr = 0;
@@ -45,8 +45,8 @@ extern "C" void sub_140be9720(Struct_140be9720_a1* queueOwner /* src: GUESS (low
             }
         }
     }
-    long long releasedList = (long long)&queueOwner->unk88;
-    AnimationFileManagerSingleton_RemoveReleasedEntries(&queueOwner->unk68, &releasedList);
+    long long releasedList = (long long)&queueOwner->completedRequests;
+    AnimationFileManagerSingleton_RemoveReleasedEntries(&queueOwner->requestQueue, &releasedList);
     // ONE 0x10 out pair {u32 loadPriority; ref resolvedRef @+8} (retail rsp0-0x20): sub_140beba00 writes the ref at +8
     struct {
         unsigned int v9;
@@ -55,7 +55,7 @@ extern "C" void sub_140be9720(Struct_140be9720_a1* queueOwner /* src: GUESS (low
     volatile long*& resolvedRef = o.v10;
     if (!*slotPtr) {
         unsigned int& loadPriority = o.v9;
-        char lookupOk = BSTPriorityQueue_Pop(&queueOwner->unk68, &o);
+        char lookupOk = BSTPriorityQueue_Pop(&queueOwner->requestQueue, &o);
         g.p = resolvedRef;
         if (lookupOk) {
             volatile long* oldRef = *slotPtr;

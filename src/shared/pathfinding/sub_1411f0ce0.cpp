@@ -5,12 +5,12 @@
 namespace {
 // Struct_1411f0ce0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f0ce0_table {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x10];
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int capacity;                 // 24  src: GUESS (medium)
+    unsigned int freeCount;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
     void* arrayBase;  // 40  src: GUESS (low)
 };
@@ -31,8 +31,8 @@ extern "C" long long sub_1411f0ce0(Struct_1411f0ce0_table* table /* src: GUESS (
         size_t byteOff = 0;  // src: GUESS (medium)
         u64 remaining = count;  // src: GUESS (high)
         do {
-            if (*(void**)((char*)table->unk00 + byteOff)) {
-                sub_1411f1d90(visitor, *(char**)((char*)table->unk00 + byteOff));
+            if (*(void**)((char*)table->items + byteOff)) {
+                sub_1411f1d90(visitor, *(char**)((char*)table->items + byteOff));
             } else {
                 void* list[2];  // src: GUESS (low)
                 unsigned info[8];  // src: GUESS (low)
@@ -62,12 +62,12 @@ extern "C" long long sub_1411f0ce0(Struct_1411f0ce0_table* table /* src: GUESS (
             --remaining;
         } while (remaining);
     }
-    (*(void (**)(char*, unsigned))(*(char**)visitor + 0x20))(visitor, table->unk24 - table->unk28);
+    (*(void (**)(char*, unsigned))(*(char**)visitor + 0x20))(visitor, table->capacity - table->freeCount);
     unsigned int** cur = 0;  // src: GUESS (medium)
     unsigned int** end = 0;  // src: GUESS (medium)
     char* arrayBase = (char*)table->arrayBase;  // src: GUESS (medium)
     if (arrayBase) {
-        end = (unsigned int**)(arrayBase + 0x18ULL * table->unk24);
+        end = (unsigned int**)(arrayBase + 0x18ULL * table->capacity);
         unsigned char found = 0;  // src: GUESS (medium)
         cur = (unsigned int**)arrayBase;
         do {
@@ -81,7 +81,7 @@ extern "C" long long sub_1411f0ce0(Struct_1411f0ce0_table* table /* src: GUESS (
     unsigned int** scanEnd;  // src: GUESS (medium)
     for (;;) {
         char* base = (char*)table->arrayBase;  // src: GUESS (medium)
-        scanEnd = base ? (unsigned int**)(base + 0x18ULL * table->unk24) : 0;
+        scanEnd = base ? (unsigned int**)(base + 0x18ULL * table->capacity) : 0;
         if (cur == scanEnd) break;
         unsigned* node = 0;  // src: GUESS (medium)
         unsigned nodeValue = 0;  // src: GUESS (medium)

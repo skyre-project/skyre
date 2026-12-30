@@ -9,8 +9,8 @@
 namespace {
 // Struct_140d64eb0_unk28: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d64eb0_unk28 {
-    unsigned char unk00[0x8];           // 00
-    unsigned char unk08[0x8];           // 08
+    unsigned char entries[0x8];           // 00  src: GUESS (medium)
+    unsigned char nextEntries[0x8];           // 08  src: GUESS (medium)
 };
 }
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
@@ -32,7 +32,7 @@ extern "C" unsigned long long sub_140d64eb0(GFxTimelineSnapshot* self /* src: GU
         }
         self->unk30 = 0;
     } else {
-        crt_memmove((void*)&((Struct_140d64eb0_unk28*)(&((unsigned long long*)self->unk28)[idx]))->unk00[0], (const void*)&((Struct_140d64eb0_unk28*)(&((unsigned long long*)self->unk28)[idx]))->unk08[0], 8 * (unk30 - idx) - 8);
+        crt_memmove((void*)&((Struct_140d64eb0_unk28*)(&((unsigned long long*)self->unk28)[idx]))->entries[0], (const void*)&((Struct_140d64eb0_unk28*)(&((unsigned long long*)self->unk28)[idx]))->nextEntries[0], 8 * (unk30 - idx) - 8);
         --*(unsigned long long*)&self->unk30;
     }
     unsigned long long result = (unsigned long long)self->unk18;

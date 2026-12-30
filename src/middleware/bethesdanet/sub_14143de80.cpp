@@ -23,15 +23,15 @@ struct Struct_14143de80_operation {
     unsigned char _pad_0[0x80];
     void* list;                        // 80  // src: GUESS (confidence: medium) (owned result data); name src: GUESS (low)
     void* (*unk88)(void*);              // 88  // src: GUESS (confidence: medium) (deleter of unk80)
-    unsigned long long unk90;           // 90  // src: GUESS (confidence: medium) (result code)
+    unsigned long long resultCode;           // 90  // src: GUESS (confidence: medium) (result code); name src: GUESS (medium)
     unsigned char _pad_98[0x4C8 - 0x98];
-    unsigned char unk4C8;  // 4C8 // src: GUESS (confidence: medium) (has data)
+    unsigned char hasResult;  // 4C8 // src: GUESS (confidence: medium) (has data); name src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(offsetof(Struct_14143de80_operation, list) == 0x80, "unk80");
 static_assert(offsetof(Struct_14143de80_operation, unk88) == 0x88, "unk88");
-static_assert(offsetof(Struct_14143de80_operation, unk90) == 0x90, "unk90");
-static_assert(offsetof(Struct_14143de80_operation, unk4C8) == 0x4C8, "unk4C8");
+static_assert(offsetof(Struct_14143de80_operation, resultCode) == 0x90, "unk90");
+static_assert(offsetof(Struct_14143de80_operation, hasResult) == 0x4C8, "unk4C8");
 static_assert(sizeof(Struct_14143de80_operation) == 0x4D0, "Struct_14143de80_operation layout");
 
 struct Struct_14143de80_self;
@@ -65,8 +65,8 @@ static_assert(sizeof(Struct_14143de80_self) == 0x23030, "Struct_14143de80_self l
 struct Struct_14143de80_list {
     unsigned long long unk0;            // 00
     unsigned long long unk8;            // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long end;           // 10  src: GUESS (low)
+    unsigned long long count;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x310 - 0x20];
 };
 static_assert(sizeof(Struct_14143de80_list) == 0x310, "Struct_14143de80_list layout");
@@ -150,8 +150,8 @@ extern "C" Struct_14143de80_result* sub_14143de80(Struct_14143de80_self* self /*
     Struct_14143de80_list* list = (Struct_14143de80_list*)g_bnet_ModDetails_dtor_pItem(0x310);
     list->unk0 = 0;
     list->unk8 = 0;
-    list->unk10 = 0;
-    list->unk18 = 0;
+    list->end = 0;
+    list->count = 0;
 
     unsigned long long errorCode = 0;
     Struct_14143de80_error error;
@@ -180,8 +180,8 @@ extern "C" Struct_14143de80_result* sub_14143de80(Struct_14143de80_self* self /*
     operation->list = list;
     if (oldDeleter)
         oldDeleter(oldData);
-    operation->unk4C8 = 1;
-    self->unk23028->unk90 = resultCode;
+    operation->hasResult = 1;
+    self->unk23028->resultCode = resultCode;
 
     Struct_14143de80_operation* pending = self->unk23028;
     self->unk23028 = nullptr;

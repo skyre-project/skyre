@@ -9,12 +9,12 @@ namespace {
 // Struct_140736a30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140736a30_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk40;                 // 40
+    unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingUnregisters[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int unregisterCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50;                // 50
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isNotifying;                // 50  src: GUESS (medium)
     unsigned char _pad_51[0x3];
 };
 static_assert(sizeof(Struct_140736a30_self) == 0x54, "Struct_140736a30_self layout");
@@ -70,11 +70,11 @@ extern "C" void sub_140736a30(Struct_140736a30_self* self /* src: GUESS (medium)
     if (!entry)
         return;
     u64 key = entry;  // src: GUESS (medium)
-    LockGuard guard((char*)&self->unk48);  // src: GUESS (low)
-    BSRecursiveLock_Lock(&self->unk48, 0);
+    LockGuard guard((char*)&self->lock);  // src: GUESS (low)
+    BSRecursiveLock_Lock(&self->lock, 0);
     unsigned slot;  // src: GUESS (low)
-    if (self->unk50) {
-        Arr* a = (Arr*)&self->unk18;  // src: GUESS (low)
+    if (self->isNotifying) {
+        Arr* a = (Arr*)&self->pendingRegisters;  // src: GUESS (low)
         slot = FindIdx(a, entry);
         if (slot == 0xFFFFFFFF)
             BSTArray_PushBackPtr_35a80((char*)a, &key);
@@ -84,14 +84,14 @@ extern "C" void sub_140736a30(Struct_140736a30_self* self /* src: GUESS (medium)
         if (slot == 0xFFFFFFFF)
             BSTArray_PushBackPtr_35a80((char*)a, &key);
     }
-    Arr* b = (Arr*)&self->unk30;  // src: GUESS (medium)
+    Arr* b = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium)
     unsigned pos = FindIdx(b, entry);  // src: GUESS (medium)
     if (pos != 0xFFFFFFFF) {
         unsigned total = b->count;  // src: GUESS (medium)
         int moveCount = 1;  // src: GUESS (medium)
         if (total - pos == 1)
             moveCount = total - pos - 1;
-        BSTArrayBase_MoveItems(&self->unk40, b->data, pos, total - moveCount, moveCount, 8);
-        --self->unk40;
+        BSTArrayBase_MoveItems(&self->unregisterCount, b->data, pos, total - moveCount, moveCount, 8);
+        --self->unregisterCount;
     }
 }

@@ -45,10 +45,10 @@ namespace {
 // Struct_141049c00_refNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141049c00_refNode {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x210];         // 20  src: SHAPE (embedded object: address only)
-    float unk230;                       // 230
+    unsigned char collidable[0x210];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float linearVelocity;                       // 230  src: GUESS (medium)
     unsigned char _pad_234[0xC];
-    float unk240;  // 240
+    float angularVelocity;  // 240  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141049c00_refNode) == 0x244, "Struct_141049c00_refNode layout");
 }
@@ -57,9 +57,9 @@ namespace {
 // Struct_141049c00_pending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141049c00_pending {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141049c00_pending) == 0x18, "Struct_141049c00_pending layout");
 }
@@ -93,7 +93,7 @@ struct Struct_141049c00_refData {
     unsigned char _pad_0[0x10];
     void* refNode;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20;  // 20
+    unsigned char flags;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141049c00_refData) == 0x28, "Struct_141049c00_refData layout");
@@ -202,24 +202,24 @@ void bhkWorld::Add(hkpWorldObject* entity /* src: GUESS (medium) */) {
         } else {
             if (entity) {
                 Struct_141049c00_refData* refData = (Struct_141049c00_refData*)*(char**)&entity->userData;  // src: GUESS (medium)
-                if (refData && (refData->unk20 & 0x30) == 0) {
+                if (refData && (refData->flags & 0x30) == 0) {
                     if (g_bhkWorld_Add_49c00_flag) {
                         Struct_141049c00_refNode* refNode = (Struct_141049c00_refNode*)refData->refNode;  // src: GUESS (medium)
-                        Struct_141049c00_refNodeInfo* refNodeInfo = (Struct_141049c00_refNodeInfo*)(refNode ? (char*)&refNode->unk20 : nullptr);  // src: GUESS (low)
+                        Struct_141049c00_refNodeInfo* refNodeInfo = (Struct_141049c00_refNodeInfo*)(refNode ? (char*)&refNode->collidable : nullptr);  // src: GUESS (low)
                         int nodeFlags = 0;  // src: GUESS (low)
                         if (refNode && refNodeInfo) {
                             nodeFlags = refNodeInfo->nodeFlags;
                         }
                         if ((nodeFlags & 0x7f) != 8) {
                             const float* fallbackPos = (const float*)&kVec4_Zero_copy2;  // src: GUESS (low)
-                            const float* posA = refNode ? (const float*)&refNode->unk230 : fallbackPos;  // src: GUESS (low)
+                            const float* posA = refNode ? (const float*)&refNode->linearVelocity : fallbackPos;  // src: GUESS (low)
                             __m128 refVec = kVec4_Zero_copy2;  // src: GUESS (low)
                             __m128 axisMask = kMask_AllA_copy2;  // src: GUESS (low)
                             __m128 epsVec = kVec4_0p001;  // src: GUESS (low)
                             __m128 diff0 = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(posA), refVec), axisMask), epsVec);  // src: GUESS (low)
                             if ((_mm_movemask_ps(diff0) & 7) == 7) {
                                 if (refNode) {
-                                    fallbackPos = &refNode->unk240;
+                                    fallbackPos = &refNode->angularVelocity;
                                 }
                                 __m128 diff1 = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(fallbackPos), refVec), axisMask), epsVec);  // src: GUESS (low)
                                 if ((_mm_movemask_ps(diff1) & 7) == 7) {
@@ -246,7 +246,7 @@ void bhkWorld::Add(hkpWorldObject* entity /* src: GUESS (medium) */) {
                         unsigned int slot;  // src: GUESS (medium)
                         {
                             FunctorScope func(((char*)pending));  // src: GUESS (medium)
-                            slot = BSTArrayBase_AddUninitialized((unsigned*)&pending->unk10, &func, pending->unk08, 8);
+                            slot = BSTArrayBase_AddUninitialized((unsigned*)&pending->count, &func, pending->capacity, 8);
                         }
                         *ARRAY_ELEMENT(char*, (*(char**)pending), (unsigned long long)slot) = (char*)entity;
                     } else {

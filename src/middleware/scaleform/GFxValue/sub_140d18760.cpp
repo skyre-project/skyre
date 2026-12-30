@@ -8,9 +8,9 @@
 namespace {
 // Struct_140d18760_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d18760_v20 {
-    char* unk00;  // 00
+    char* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d18760_v20) == 0x18, "Struct_140d18760_v20 layout");
@@ -19,11 +19,11 @@ static_assert(sizeof(Struct_140d18760_v20) == 0x18, "Struct_140d18760_v20 layout
 namespace {
 // Struct_140d18760_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d18760_v19 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d18760_v19) == 0x20, "Struct_140d18760_v19 layout");
@@ -56,8 +56,8 @@ extern "C" void sub_140d18760(GASFnCall* fnCall) {
             GAS_Invoke_26750(storage, callResult, iface, (long long)environment, 0, cnt, 0);
             Struct_140d18760_v20* object;
             GASValue_ToStringImpl((char*)callResult, (long long*)&object, (long long)fnCall->Env, -1, 0);
-            GFxLogBase_GASFnCall_LogScriptMessage((char*)fnCall, "%s\n", (const char*)object->unk00);
-            if (--(object->unk10) == 0)
+            GFxLogBase_GASFnCall_LogScriptMessage((char*)fnCall, "%s\n", (const char*)object->chars);
+            if (--(object->refCount) == 0)
                 GASStringNode_ReleaseNode((Obj*)object);
             GASValue_dtor((char*)callResult);
             GASValue_dtor(storage);
@@ -69,12 +69,12 @@ extern "C" void sub_140d18760(GASFnCall* fnCall) {
     long long firstArgument = GASFnCall_Arg(fnCall, 0);
     Struct_140d18760_v19* srcText;
     GASValue_ToStringImpl((char*)firstArgument, (long long*)&srcText, reloadedEnvironment, -1, 0);
-    unsigned int unk18 = srcText->unk18;
+    unsigned int unk18 = srcText->length;
     unsigned long long copyLen = unk18;
     if (unk18 >= 0x7D0)
         copyLen = 0x7CF;
     char Destination[2000];
-    crt_strncpy_s(Destination, 0x7D0u, (const char*)srcText->unk00, copyLen);
+    crt_strncpy_s(Destination, 0x7D0u, (const char*)srcText->chars, copyLen);
     if (copyLen >= 0x7D0)
         crt_report_rangecheckfailure();
     Destination[copyLen] = 0;
@@ -85,10 +85,10 @@ extern "C" void sub_140d18760(GASFnCall* fnCall) {
         i = cursor[1];
     }
     const char* pfmt = "%s\n";
-    if (srcText->unk18 >= 0x7D0u)
+    if (srcText->length >= 0x7D0u)
         pfmt = "%s ...<truncated>\n";
     GFxLogBase_GASFnCall_LogScriptMessage((char*)fnCall, pfmt, Destination);
     Struct_140d18760_v19* textNode = srcText;
-    if (--(srcText->unk10) == 0)
+    if (--(srcText->refCount) == 0)
         GASStringNode_ReleaseNode((Obj*)textNode);
 }

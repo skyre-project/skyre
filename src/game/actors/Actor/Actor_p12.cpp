@@ -99,8 +99,8 @@ namespace {
 // Struct_1406a4530_furnitureRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4530_furnitureRef {
     Struct_1406a4530_unk00* unk00;      // 00
-    unsigned char unk08[0x100];         // 08  src: SHAPE (embedded object: address only)
-    long long unk108;                   // 108
+    unsigned char refCount[0x100];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long goal;                   // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a4530_furnitureRef) == 0x110, "Struct_1406a4530_furnitureRef layout");
 }
@@ -108,9 +108,9 @@ namespace {
 // Struct_1406a4530_defaultObjMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a4530_defaultObjMgr {
     unsigned char _pad_0[0x2D0];
-    long long unk2D0;  // 2D0
+    long long takeOffAction;  // 2D0  src: GUESS (low)
     unsigned char _pad_2D8[0x93E];
-    char unkC16;  // C16
+    char hasTakeOffAction;  // C16  src: GUESS (low)
     unsigned char _pad_C17[0x1];
 };
 static_assert(sizeof(Struct_1406a4530_defaultObjMgr) == 0xC18, "Struct_1406a4530_defaultObjMgr layout");
@@ -196,7 +196,7 @@ namespace {
 // Struct_1406a4c70_subList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4c70_subList {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char animEventName[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a4c70_subList) == 0x58, "Struct_1406a4c70_subList layout");
 }
@@ -204,9 +204,9 @@ namespace {
 // Struct_1406a4c70_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4c70_v7 {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float position;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0xC];
-    float unk58;  // 58
+    float direction;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a4c70_v7) == 0x5C, "Struct_1406a4c70_v7 layout");
 }
@@ -222,7 +222,7 @@ namespace {
 // Struct_1406a4c70_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4c70_v18 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406a4c70_v18) == 0x10, "Struct_1406a4c70_v18 layout");
@@ -233,7 +233,7 @@ struct Struct_1406a4c70_v8 {
     unsigned char _pad_0[0x108];
     Struct_1406a4c70_subList* subList;  // 108  src: GUESS (low)
     unsigned char _pad_110[0x18];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char tweenPosition[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a4c70_v8) == 0x130, "Struct_1406a4c70_v8 layout");
 }
@@ -243,7 +243,7 @@ struct Struct_1406a4c70_defaultObjMgr {
     unsigned char _pad_0[0x2E0];
     long long defaultRecord;  // 2E0  src: GUESS (low)
     unsigned char _pad_2E8[0x930];
-    char unkC18;  // C18
+    char hasDefaultRecord;  // C18  src: GUESS (medium)
     unsigned char _pad_C19[0x7];
 };
 static_assert(sizeof(Struct_1406a4c70_defaultObjMgr) == 0xC20, "Struct_1406a4c70_defaultObjMgr layout");
@@ -762,8 +762,8 @@ void Actor::StartFlight(int mode /* src: GUESS (low) */) {
 
     Struct_1406a4530_defaultObjMgr* defaultObjMgr = (Struct_1406a4530_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
     long long target = 0;  // src: GUESS (low)
-    if (defaultObjMgr->unkC16 != '\0')
-        target = defaultObjMgr->unk2D0;
+    if (defaultObjMgr->hasTakeOffAction != '\0')
+        target = defaultObjMgr->takeOffAction;
 
     // ONE 0x60 request object at rsp0-0x68 (Ghidra slots local_68 / local_40 (+0x28) / local_38 (+0x30) / local_10
     // (+0x58)): sub_14023fea0 inits +0x28 to +0x54, sub_1406dfbc0 reads/writes it to +0x5c
@@ -793,15 +793,15 @@ void Actor::StartFlight(int mode /* src: GUESS (low) */) {
     if (furnitureRef != 0) {
         int refTypeId = (*(VF*)(furnitureRef->unk00)->unk08)((long long*)furnitureRef);  // src: GUESS (medium)
         int expectedTypeId = PathingRequestFlyTakeOff_GetClassType();  // src: GUESS (medium)
-        if (refTypeId == expectedTypeId && furnitureRef != 0 && furnitureRef->unk108 != 0)
-            BSFixedString_assign_b11e0(reqBuf40, furnitureRef->unk108 + 0x50);
+        if (refTypeId == expectedTypeId && furnitureRef != 0 && furnitureRef->goal != 0)
+            BSFixedString_assign_b11e0(reqBuf40, furnitureRef->goal + 0x50);
     }
     refFlags = *(unsigned*)&this->data.angle.z;
     outCell = 0;
     this->SetupGraphTweener((void*)((long long)this + 0x54), (float*)&outCell);
     ActorMediator_DoAction(ActorMediator_pInstance, &req);
     if (furnitureRef != 0) {
-        long long prevRefCount = _InterlockedExchangeAdd((long*)&furnitureRef->unk08, -1);  // src: GUESS (high) (interlocked decrement, compared to 1)
+        long long prevRefCount = _InterlockedExchangeAdd((long*)&furnitureRef->refCount, -1);  // src: GUESS (high) (interlocked decrement, compared to 1)
         if ((int)prevRefCount == 1)
             ((PolymorphicObject*)furnitureRef)->DeletingDtor(1);
     }
@@ -892,7 +892,7 @@ void Actor::StartHover() {
     SKD_FN(1406a4c70);
     Struct_1406a4c70_defaultObjMgr* defaultObjMgr = (Struct_1406a4c70_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) BGSDefaultObjectManager (callee name)
     long long defaultRecord;
-    if (defaultObjMgr->unkC18)
+    if (defaultObjMgr->hasDefaultRecord)
         defaultRecord = defaultObjMgr->defaultRecord;
     else
         defaultRecord = 0;
@@ -934,18 +934,18 @@ void Actor::StartHover() {
             Struct_1406a4c70_subList* subList = flyRequest->subList;  // src: GUESS (low) sub-list pointer
             float f = 0.0f;
             if (subList) {
-                ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)outputName, (char**)&subList->unk50);
+                ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)outputName, (char**)&subList->animEventName);
                 flyGoal = (Struct_1406a4c70_v7*)currentRequest;
             }
-            f = BSPathingGoal_GetZAngle(&flyGoal->unk48, &flyGoal->unk58);
+            f = BSPathingGoal_GetZAngle(&flyGoal->position, &flyGoal->direction);
             tweenKey = 0;
             tweenAngle = f;
-            ((void (*)(TESObjectREFR* self, void* pos, float* rot))Actor_SetupGraphTweener)(this, &flyRequest->unk128, (float*)&tweenKey);
+            ((void (*)(TESObjectREFR* self, void* pos, float* rot))Actor_SetupGraphTweener)(this, &flyRequest->tweenPosition, (float*)&tweenKey);
         }
     }
     if (!(unsigned char)((unsigned long long (*)(unsigned long long param_1, long long* param_2, unsigned long long param_3, unsigned long long param_4))ActorMediator_DoAction)(ActorMediator_pInstance, (long long*)&req, 0, 0))
         this->SetFlyState(3, 0, 0);
-    if (currentRequest && _InterlockedExchangeAdd((volatile long*)&currentRequest->unk08, -1) == 1)
+    if (currentRequest && _InterlockedExchangeAdd((volatile long*)&currentRequest->refCount, -1) == 1)
         ((PolymorphicObject*)currentRequest)->DeletingDtor(1);
     requestBase[0] = BGSActionData_vftable;
     BSFixedString_Release(str);

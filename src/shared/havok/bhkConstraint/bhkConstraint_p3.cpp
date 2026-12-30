@@ -13,7 +13,7 @@ namespace {
 // Struct_1410918c0_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410918c0_lockOwner {
     unsigned char _pad_0[0xF8];
-    int unkF8;  // F8
+    int lockCount;  // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x4];
 };
 static_assert(sizeof(Struct_1410918c0_lockOwner) == 0x100, "Struct_1410918c0_lockOwner layout");
@@ -31,7 +31,7 @@ namespace {
 // Struct_1410918c0_oldRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410918c0_oldRef {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* constraintOwner;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     Struct_1410918c0_oldRef_unk28* unk28;  // 28
 };
@@ -63,15 +63,15 @@ void bhkConstraint::SetReferencedObject(hkReferencedObject* newRef /* src: GUESS
     if ((char*)newRef != (char*)oldRef) {
         if (oldRef) {
             // release the old object's inner handle, guarded by a counter on its owner
-            char* oldObj = (char*)oldRef->unk10;  // src: GUESS (medium)
+            char* oldObj = (char*)oldRef->constraintOwner;  // src: GUESS (medium)
             if (oldObj) {
                 Struct_1410918c0_lockOwner* lockOwner = (Struct_1410918c0_lockOwner*)oldRef->unk28->unk10;  // src: GUESS (low)
                 if (lockOwner) {
-                    ++lockOwner->unkF8;
+                    ++lockOwner->lockCount;
                 }
                 ((void (*)(void*, void*))(*(const hkpConstraintOwner_vtbl**)oldObj)->removeConstraintFromCriticalLockedIsland)(oldObj, oldRef);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (lockOwner) {
-                    --lockOwner->unkF8;
+                    --lockOwner->lockCount;
                 }
             }
         }

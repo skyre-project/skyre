@@ -7,11 +7,11 @@ namespace {
 // Struct_141012e20_DAT_143330188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141012e20_DAT_143330188 {
     unsigned char _pad_0[0x78];
-    long long unk78;                    // 78
-    long long unk80;                    // 80
+    long long windowRenderView;                    // 78  src: GUESS (medium)
+    long long windowResourceView;                    // 80  src: GUESS (medium)
     unsigned char _pad_88[0x9D0];
-    long long unkA58;                   // A58
-    long long unkA60;                   // A60
+    long long frameBufferRenderView;                   // A58  src: GUESS (medium)
+    long long frameBufferResourceView;                   // A60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141012e20_DAT_143330188) == 0xA68, "Struct_141012e20_DAT_143330188 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_141012e20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141012e20_self {
     unsigned char _pad_0[0x2C];
-    int unk2C;  // 2C
+    int hasSwapChain;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141012e20_self) == 0x30, "Struct_141012e20_self layout");
 }
@@ -41,10 +41,10 @@ extern "C" char DAT_141a74398[];
 extern "C" long long sub_141012e20(Struct_141012e20_self* self /* src: GUESS (high) */) {
     void* out;  // src: GUESS (medium)
     Renderer_CreateDeviceAndSwapChain(self);
-    if (self->unk2C) {
+    if (self->hasSwapChain) {
         BSGraphics_CreateSwapChainRenderTarget(0);
-        ((Struct_141012e20_DAT_143330188*)BSGraphics_pData)->unkA58 = ((Struct_141012e20_DAT_143330188*)BSGraphics_pData)->unk78;
-        ((Struct_141012e20_DAT_143330188*)BSGraphics_pData)->unkA60 = ((Struct_141012e20_DAT_143330188*)BSGraphics_pData)->unk80;
+        ((Struct_141012e20_DAT_143330188*)BSGraphics_pData)->frameBufferRenderView = ((Struct_141012e20_DAT_143330188*)BSGraphics_pData)->windowRenderView;
+        ((Struct_141012e20_DAT_143330188*)BSGraphics_pData)->frameBufferResourceView = ((Struct_141012e20_DAT_143330188*)BSGraphics_pData)->windowResourceView;
     }
     {
         void (*f)() = g_BSGraphics_Renderer_ptr_3;  // src: GUESS (medium)

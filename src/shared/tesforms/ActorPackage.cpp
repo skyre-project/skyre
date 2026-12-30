@@ -56,9 +56,9 @@ namespace {
 // Struct_1406e0b40_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e0b40_q {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0xC0];
-    int unkD8;  // D8
+    int procedureType;  // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_1406e0b40_q) == 0xE0, "Struct_1406e0b40_q layout");
@@ -66,8 +66,8 @@ static_assert(sizeof(Struct_1406e0b40_q) == 0xE0, "Struct_1406e0b40_q layout");
 namespace {
 // Struct_1406e0b40_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e0b40_v8 {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e0b40_v8) == 0x8, "Struct_1406e0b40_v8 layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_1406e0c90_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e0c90_self_2 {
     unsigned char _pad_0[0x2A];
-    unsigned char unk2A;  // 2A
+    unsigned char flags;  // 2A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e0c90_self_2) == 0x2B, "Struct_1406e0c90_self_2 layout");
 }
@@ -218,17 +218,17 @@ int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
         }
     } else {
         Struct_1406e0b40_q* q = (Struct_1406e0b40_q*)packageSelf->package;
-        if (q && TESDataHandler_IsFormIDCreated((char*)(*(TESDataHandler**)&g_pTESDataHandler), (char*)(unsigned long long)q->unk14)) {
+        if (q && TESDataHandler_IsFormIDCreated((char*)(*(TESDataHandler**)&g_pTESDataHandler), (char*)(unsigned long long)q->formID)) {
             ((TESForm*)packageSelf->package)->InitLoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
         }
     }
     Struct_1406e0b40_q* currentPackage = (Struct_1406e0b40_q*)packageSelf->package;
     if (currentPackage) {
-        if (currentPackage->unkD8 == -1) {
+        if (currentPackage->procedureType == -1) {
             TESPackage_CalculateProcedureType((long long*)(*(void**)&packageSelf->package), 0);
             currentPackage = (Struct_1406e0b40_q*)packageSelf->package;
         }
-        r = TESPackage_GetProcedureCountForType(currentPackage->unkD8);
+        r = TESPackage_GetProcedureCountForType(currentPackage->procedureType);
         if (packageSelf->currentProcedureIndex >= r) {
             r = r - 1;
             packageSelf->currentProcedureIndex = r;
@@ -243,13 +243,13 @@ int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     if (lockRecord) {
         _mm_lfence();
         r = GetCurrentThreadId();
-        if (lockRecord->unk00 == r) {
-            if (lockRecord->unk04 == 1) {
-                lockRecord->unk00 = 0;
+        if (lockRecord->owningThread == r) {
+            if (lockRecord->lockCount == 1) {
+                lockRecord->owningThread = 0;
                 _mm_mfence();
-                r = _InterlockedCompareExchange((volatile long*)&lockRecord->unk04, 0, 1);
+                r = _InterlockedCompareExchange((volatile long*)&lockRecord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRecord->unk04);
+                _InterlockedDecrement((volatile long*)&lockRecord->lockCount);
             }
         }
     }
@@ -261,13 +261,13 @@ int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
 char ActorPackage::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1406e0c90);
     Struct_1406e01d0* self /* src: GUESS (high) */ = (Struct_1406e01d0*)this;
-    unsigned char flags = (((Struct_1406e0c90_self_2*)self)->unk2A);  // src: GUESS (high)
+    unsigned char flags = (((Struct_1406e0c90_self_2*)self)->flags);  // src: GUESS (high)
     char result = 0;  // src: GUESS (high)
     TESPackage* data;  // src: GUESS (medium) (formID at +0x14, packData.packType at +0x24, slots FinishLoadGame / GetFormEditorID)
     if (flags & 1) {
         // bit 0 set: clear it and skip the virtual dispatch
         result = flags & 0xFE;
-        (((Struct_1406e0c90_self_2*)self)->unk2A) = result;
+        (((Struct_1406e0c90_self_2*)self)->flags) = result;
     } else {
         data = (TESPackage*)self->package;
         if (data) {

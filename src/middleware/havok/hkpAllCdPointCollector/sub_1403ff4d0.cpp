@@ -7,12 +7,12 @@ namespace {
 // field names: those of hkpAllCdPointCollector at the same offsets
 struct Struct_1403ff4d0_p {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int earlyOutDistance;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* hits;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    unsigned char unk20[0x200];         // 20  src: SHAPE (embedded object: address only)
+    int hitCount;                          // 18  src: GUESS (medium)
+    int capacityAndFlags;                          // 1C  src: GUESS (medium)
+    unsigned char inlineHits[0x200];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk220;                   // 220
     unsigned char unk228;               // 228
     unsigned char _pad_229[0x3];
@@ -26,10 +26,10 @@ extern "C" void* sub_1403ff4d0(Struct_1403ff4d0_p* self /* src: GUESS (high) */)
     Struct_1403ff4d0_p* p = self;
     try {
         p->unk00 = hkpAllCdPointCollector_vftable;
-        p->hits = &p->unk20;
-        p->unk1C = 0x80000008;
-        p->unk18 = 0;
-        p->unk08 = 0x7F7FFFEEu;
+        p->hits = &p->inlineHits;
+        p->capacityAndFlags = 0x80000008;
+        p->hitCount = 0;
+        p->earlyOutDistance = 0x7F7FFFEEu;
         p->unk220 = 0;
         p->unk228 = 0;
         p->unk22C = 0;

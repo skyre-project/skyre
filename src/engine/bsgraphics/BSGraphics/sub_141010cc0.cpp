@@ -9,8 +9,8 @@ namespace {
 // Struct_141010cc0_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010cc0_info {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long startTime;                    // 10  src: GUESS (medium)
+    long long endTime;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010cc0_info) == 0x20, "Struct_141010cc0_info layout");
 }
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141010cc0_info) == 0x20, "Struct_141010cc0_info layo
 namespace {
 // Struct_141010cc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010cc0_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long info;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -31,9 +31,9 @@ struct Struct_141010cc0_slot {
     unsigned char _pad_0[0x10];
     long long count;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x14];
-    unsigned int unk2C;  // 2C
+    unsigned int capacity;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* sentinel;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     unsigned long long buckets;  // 48  src: GUESS (low)
 };
@@ -61,16 +61,16 @@ extern "C" char sub_141010cc0(Opaque_141010cc0_ctx* ctx /* src: GUESS (low) */, 
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
     unsigned long long buckets = slot->buckets;  // src: GUESS (medium)
     if (!buckets) goto L5;
-    node = (Struct_141010cc0_node*)(buckets + 0x18ULL * (unsigned long long)(hash & (slot->unk2C - 1)));
+    node = (Struct_141010cc0_node*)(buckets + 0x18ULL * (unsigned long long)(hash & (slot->capacity - 1)));
     if (!node->next) goto L5;
     key = *keyPtr;
-    while (node->unk00 != key) {
+    while (node->key != key) {
         node = (Struct_141010cc0_node*)node->next;
-        if ((unsigned long long*)node == (unsigned long long*)slot->unk38) goto L5;
+        if ((unsigned long long*)node == (unsigned long long*)slot->sentinel) goto L5;
     }
     info = (Struct_141010cc0_info*)node->info;
     if (info) {
-        span = info->unk18 - info->unk10;
+        span = info->endTime - info->startTime;
         spanF = span;
         if (span < 0) spanF = spanF + kFloat_1p844674e19;
         count = slot->count;

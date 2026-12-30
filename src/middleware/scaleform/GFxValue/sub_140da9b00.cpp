@@ -17,10 +17,10 @@ namespace {
 // Struct_140da9b00_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da9b00_result {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* next;                        // 08  src: GUESS (medium)
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da9b00_result) == 0x20, "Struct_140da9b00_result layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140da9b00_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da9b00_v5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da9b00_v5) == 0x10, "Struct_140da9b00_v5 layout");
 }
@@ -45,21 +45,21 @@ extern "C" void* sub_140da9b00(void* objectBase /* src: GUESS (medium) */, GRefC
     result = (Struct_140da9b00_result*)GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140da9b00_p*)p)->unkB0, prcc);
     Struct_140da9b00_v5* nodeArray = (Struct_140da9b00_v5*)p->unkC8;
     if (nodeArray) {
-        unsigned long long n = nodeArray->unk08;
+        unsigned long long n = nodeArray->count;
         for (unsigned long long i = 0; i < n; ++i) {
             result = (Struct_140da9b00_result*)(*(void***)p->unkC8)[i];
             if (result) {
-                unsigned* rc = &result->unk10;
+                unsigned* rc = &result->refCount;
                 --*rc;
                 if ((*rc & 0x8000000u) == 0) {
-                    result->unk18 =
+                    result->prev =
                         (void*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                    result->unk08 =
+                    result->next =
                         (char*)prcc->pLastPtr->pNext;
                     *(void**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = result;
                     *(void**)(char**)&prcc->pLastPtr->pNext = result;
                     prcc->pLastPtr = (GRefCountBaseGC_323*)result;
-                    result->unk10 |= 0x8000000u;
+                    result->refCount |= 0x8000000u;
                 }
             }
         }

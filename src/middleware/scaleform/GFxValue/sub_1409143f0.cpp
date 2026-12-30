@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1409143f0_a2) == 0x5, "Struct_1409143f0_a2 layout");
 namespace {
 // Struct_1409143f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409143f0_a1 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -41,10 +41,10 @@ namespace {
 // Struct_1409143f0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409143f0_obj {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* objectInterface;                        // 18  src: GUESS (medium)
+    unsigned int type;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* objectHandle;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409143f0_obj) == 0x30, "Struct_1409143f0_obj layout");
 }
@@ -84,7 +84,7 @@ struct Rel {
 extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS (medium) */, Struct_1409143f0_a2* handle /* src: GUESS (medium) */) {
     unsigned cnt = itemArray->count;
     if (cnt) {
-        char** unk00 = (char**)itemArray->unk00;
+        char** unk00 = (char**)itemArray->entries;
         char** entriesEnd = unk00 + cnt;
         if (unk00 != entriesEnd) {
             do {
@@ -143,8 +143,8 @@ extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS 
                     rec.i = 2;
                     rec.c = isStealing;
                     Struct_1409143f0_obj* obj = (Struct_1409143f0_obj*)*unk00;
-                    GFxValue_ObjectInterface_SetMember((void**)obj->unk18, (char*)obj->unk28, str_isStealing, &rec,
-                                                       (obj->unk20 & 0x8f) == 8);
+                    GFxValue_ObjectInterface_SetMember((void**)obj->objectInterface, (char*)obj->objectHandle, str_isStealing, &rec,
+                                                       (obj->type & 0x8f) == 8);
                     if ((rec.i & 0x40) != 0) {
                         GFxValue_ObjectInterface_ObjectRelease(rec.p, (char*)&rec, *(int**)&rec.c);
                         rec.p = 0;

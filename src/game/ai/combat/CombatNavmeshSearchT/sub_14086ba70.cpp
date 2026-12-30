@@ -24,11 +24,11 @@ static_assert(sizeof(Struct_14086ba70_rec_unk10) == 0x30, "Struct_14086ba70_rec_
 namespace {
 // Struct_14086ba70_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086ba70_rec {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float posX;                        // 00  src: GUESS (medium)
+    float posY;                        // 04  src: GUESS (medium)
+    float posZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    Struct_14086ba70_rec_unk10* unk10;  // 10
+    Struct_14086ba70_rec_unk10* navMesh;  // 10  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_18[0x10];
     unsigned short index;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
@@ -81,12 +81,12 @@ struct TmpGuard {
 extern "C" float sub_14086ba70(Struct_14086ba70_rec* rec /* src: GUESS (high) */, Opaque_14086ba70_query_ctx* query_ctx /* src: GUESS (medium) */, float* result_pt /* src: GUESS (medium) */) {
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(rec) && BSPathingLocation_HasNavMeshData(rec)) {
         Probe probe;  // src: GUESS (medium)
-        probe.cell = rec->unk10->unk28;
+        probe.cell = rec->navMesh->unk28;
         probe.idx = rec->index;
         probe.id = 0xffffffffu;
-        probe.x = rec->unk00;
-        probe.y = rec->unk04;
-        probe.z = rec->unk08;
+        probe.x = rec->posX;
+        probe.y = rec->posY;
+        probe.z = rec->posZ;
         // 0x28 navmesh hit {mesh; u16 poly @8; u32 edge @0x10; point @0x18}: the callee writes all of it (retail: the point
         // passed to sub_1411e3a50 / sub_1411b6900 is this record's +0x18)
         Out out;  // src: GUESS (medium)
@@ -108,7 +108,7 @@ extern "C" float sub_14086ba70(Struct_14086ba70_rec* rec /* src: GUESS (high) */
     } else {
         BSPathingLocation_assign(result_pt, rec);
     }
-    float dy = rec->unk04 - result_pt[1];  // src: GUESS (medium)
-    float dx = rec->unk00 - result_pt[0];  // src: GUESS (medium)
+    float dy = rec->posY - result_pt[1];  // src: GUESS (medium)
+    float dx = rec->posX - result_pt[0];  // src: GUESS (medium)
     return dy * dy + dx * dx;
 }

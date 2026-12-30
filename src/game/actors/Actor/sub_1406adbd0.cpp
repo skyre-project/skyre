@@ -16,7 +16,7 @@ namespace {
 // Struct_1406adbd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406adbd0_self {
     unsigned char _pad_0[0x38];
-    Struct_1406adbd0_unk38* unk38;  // 38
+    Struct_1406adbd0_unk38* graphManagerHolder;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406adbd0_self) == 0x40, "Struct_1406adbd0_self layout");
 }
@@ -24,10 +24,10 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 
 extern "C" char sub_1406adbd0(Struct_1406adbd0_self* self /* src: GUESS (low) */, float* angleA /* src: GUESS (low) */, float* angleB /* src: GUESS (low) */) {
     FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (medium) FixedStrings singleton
-    if (!(*(char (**)(void*, void*, float*))(self->unk38)->unk80)(&self->unk38, &strings->aimHeadingMax, angleA))
+    if (!(*(char (**)(void*, void*, float*))(self->graphManagerHolder)->unk80)(&self->graphManagerHolder, &strings->aimHeadingMax, angleA))
         return 0;
     FixedStrings* strings2 = FixedStrings_GetSingleton();  // src: GUESS (medium) FixedStrings singleton
-    if (!(*(char (**)(void*, void*, float*))(self->unk38)->unk80)(&self->unk38, &strings2->aimPitchMax, angleB))
+    if (!(*(char (**)(void*, void*, float*))(self->graphManagerHolder)->unk80)(&self->graphManagerHolder, &strings2->aimPitchMax, angleB))
         return 0;
     // convert both angles from degrees to radians
     *angleA = *angleA * 0.017453292f;

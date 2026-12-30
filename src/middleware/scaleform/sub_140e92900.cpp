@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140e92900_a2) == 0x10, "Struct_140e92900_a2 layout")
 namespace {
 // Struct_140e92900_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e92900_result {
-    long long unk00;                    // 00
+    long long head;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     unsigned int unk10;                 // 10
     unsigned int style;                 // 14  src: GUESS (low)
@@ -34,13 +34,13 @@ extern "C" __int64 sub_140e92900(GTessellator* self, GTessellator__ScanChainType
         result = (Struct_140e92900_result*)(void*)object->monotone;
         if (result) {
             if (result->style != style) {
-                if (result->unk00) {
+                if (result->head) {
                     __m128i* newMonotone = (__m128i*)GTessellator_startMonotone_92f80(self, style);
                     __m128i* unk08 = (__m128i*)(void*)object->monotone;
                     *newMonotone = *unk08;
                     newMonotone[1] = unk08[1];
                     result = (Struct_140e92900_result*)(void*)object->monotone;
-                    result->unk00 = 0;
+                    result->head = 0;
                     result->unk08 = -1;
                     result->unk10 = 0xFFFFFFFF;
                     result->unk18 = 0;

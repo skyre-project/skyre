@@ -14,8 +14,8 @@ namespace {
 // Struct_1408fccb0_outTranslation: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fccb0_outTranslation {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fccb0_outTranslation) == 0xC, "Struct_1408fccb0_outTranslation layout");
 }
@@ -23,12 +23,12 @@ static_assert(sizeof(Struct_1408fccb0_outTranslation) == 0xC, "Struct_1408fccb0_
 namespace {
 // Struct_1408fccb0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fccb0_record {
-    long unk00;                         // 00
+    long refCounted;                         // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
+    int _refCount;                          // 08  src: GUESS (low) (field of NiNode)
     unsigned char _pad_C[0x94];
-    int unkA0;                          // A0
-    int unkA4;                          // A4
+    int translateX;                          // A0  src: GUESS (low)
+    int translateY;                          // A4  src: GUESS (low)
     int unkA8;                          // A8
 };
 static_assert(sizeof(Struct_1408fccb0_record) == 0xAC, "Struct_1408fccb0_record layout");
@@ -138,22 +138,22 @@ int PlayerCameraTransitionState::GetTranslation(int* outTranslation /* src: GUES
     volatile Struct_1408fccb0_record* record = (Struct_1408fccb0_record*)spcameraRoot;  // src: GUESS (medium)
     if (found) {
         // Record present: copy its translation floats (stored as raw ints at +0xa0..+0xa8).
-        outTranslation[0] = *(int*)&record->unkA0;
-        outTranslation[1] = *(int*)&record->unkA4;
+        outTranslation[0] = *(int*)&record->translateX;
+        outTranslation[1] = *(int*)&record->translateY;
         refCountAfter = *(int*)&record->unkA8;
         outTranslation[2] = refCountAfter;
     } else {
         // No record: fall back to the default translation constants.
         outTranslation[0] = *(int*)&NiPoint3_ZERO;
-        ((Struct_1408fccb0_outTranslation*)outTranslation)->unk04 = g_HighProcessData_ctor_float;
-        ((Struct_1408fccb0_outTranslation*)outTranslation)->unk08 = g_HighProcessData_ctor_float_2;
+        ((Struct_1408fccb0_outTranslation*)outTranslation)->y = g_HighProcessData_ctor_float;
+        ((Struct_1408fccb0_outTranslation*)outTranslation)->z = g_HighProcessData_ctor_float_2;
     }
     if (record) {
         // Release our reference; destroy the record when the count drops to zero.
-        volatile long* refCount = (volatile long*)&record->unk08;  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)&record->_refCount;  // src: GUESS (medium)
         refCountAfter = _InterlockedExchangeAdd(refCount, -1);
         if (refCountAfter == 1)
-            ((NiRefObject*)&record->unk00)->DeleteThis();
+            ((NiRefObject*)&record->refCounted)->DeleteThis();
     }
     return (char)refCountAfter;
 }

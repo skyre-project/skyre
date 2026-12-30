@@ -8,11 +8,11 @@ namespace {
 // Struct_140860230_DAT_1431edf88: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140860230_DAT_1431edf88 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int unk0C;                          // 0C
-    void* unk10;                        // 10
+    void* endEntry;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x600];
-    unsigned long long unk618;  // 618
+    unsigned long long entries;  // 618  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140860230_DAT_1431edf88) == 0x620, "Struct_140860230_DAT_1431edf88 layout");
 }
@@ -21,11 +21,11 @@ namespace {
 // Struct_140860230_DAT_1431ee5e8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140860230_DAT_1431ee5e8 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int unk0C;                          // 0C
-    void* unk10;                        // 10
+    void* endEntry;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x300];
-    unsigned long long unk318;  // 318
+    unsigned long long entries;  // 318  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140860230_DAT_1431ee5e8) == 0x320, "Struct_140860230_DAT_1431ee5e8 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140860230_registry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140860230_registry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char factoryMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140860230_registry) == 0x10, "Struct_140860230_registry layout");
 }
@@ -86,10 +86,10 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
         crt_Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
         if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard == -1) {
             crt_memset(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, 0, 0x620);
-            *(unsigned long long*)((Struct_140860230_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk04 = 0;
+            *(unsigned long long*)((Struct_140860230_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->capacity = 0;
             ((Struct_140860230_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk0C = 0;
-            ((Struct_140860230_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk10 = AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data;
-            ((Struct_140860230_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk618 = 0;
+            ((Struct_140860230_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->endEntry = AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data;
+            ((Struct_140860230_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->entries = 0;
             crt_atexit(dtor_14178dd40);
             crt_Init_thread_footer(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
         }
@@ -104,10 +104,10 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
         crt_Init_thread_header(&BSPathing_BuildPath_guard);
         if (BSPathing_BuildPath_guard == -1) {
             crt_memset(BSPathing_BuildPath_static_data_2, 0, 0x320);
-            *(unsigned long long*)((Struct_140860230_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk04 = 0;
+            *(unsigned long long*)((Struct_140860230_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->capacity = 0;
             ((Struct_140860230_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk0C = 0;
-            ((Struct_140860230_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk10 = BSPathing_BuildPath_static_data;
-            ((Struct_140860230_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk318 = 0;
+            ((Struct_140860230_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->endEntry = BSPathing_BuildPath_static_data;
+            ((Struct_140860230_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->entries = 0;
             crt_atexit(dtor_14178ddd0);
             crt_Init_thread_footer(&BSPathing_BuildPath_guard);
         }
@@ -119,7 +119,7 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
     ptrArg = (unsigned long long)((void**)this + 2);
     {
         Opaque_140860230_registry* registry = (Opaque_140860230_registry*)BSTSingletonImplicit_QInstance_0dc90();  // src: GUESS (low)
-        BSScatterTable_Insert_0d6f0((Map*)((Struct_140860230_registry*)registry)->unk08, (int*)&key, &ptrArg, &extra);
+        BSScatterTable_Insert_0d6f0((Map*)((Struct_140860230_registry*)registry)->factoryMap, (int*)&key, &ptrArg, &extra);
     }
     *((void**)this) = AutoRegisterCombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolic_vft;
     ((void**)this)[1] = AutoRegisterCombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolic_vft_2;

@@ -12,7 +12,7 @@ namespace {
 // Struct_140d19530_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d19530_unkF0 {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d19530_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d19530_unk30 {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d19530_unk30) == 0xF8, "Struct_140d19530_unk30 layout");
 }
@@ -30,11 +30,11 @@ static_assert(sizeof(Struct_140d19530_unk30) == 0xF8, "Struct_140d19530_unk30 la
 namespace {
 // Struct_140d19530_strObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d19530_strObj {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d19530_strObj) == 0x20, "Struct_140d19530_strObj layout");
@@ -69,8 +69,8 @@ extern "C" void sub_140d19530(GASFnCall* fnCall /* src: GUESS (high) */) {
         unsigned long long buf = 0;
         GString_ctor_fc9d0(&buf);
 
-        char* p = (char*)strObj->unk00;
-        char* end = p + strObj->unk18;
+        char* p = (char*)strObj->chars;
+        char* end = p + strObj->length;
         char tmp[256];
         char* out = tmp;
 
@@ -101,7 +101,7 @@ extern "C" void sub_140d19530(GASFnCall* fnCall /* src: GUESS (high) */) {
         GString_AppendString_fdd30(&buf, tmp, -1);
 
         unsigned long long raw = buf & ~3ULL;
-        long long mgr = ((Struct_140d19530_unkF0*)(((Struct_140d19530_unk30*)fnCall->Env)->unkF0))->unk4F8;
+        long long mgr = ((Struct_140d19530_unkF0*)(((Struct_140d19530_unk30*)fnCall->Env)->globalContext))->stringManager;
         GASStringNode* created = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)raw)->Data[0], *(unsigned long long*)raw & 0x7FFFFFFFFFFFFFFFULL);
         ++created->RefCount;
 
@@ -122,7 +122,7 @@ extern "C" void sub_140d19530(GASFnCall* fnCall /* src: GUESS (high) */) {
             alloc->vtbl->Free(alloc, (void*)raw2);
         }
 
-        if (--strObj->unk10 == 0)
+        if (--strObj->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)strObj);
     }
 }

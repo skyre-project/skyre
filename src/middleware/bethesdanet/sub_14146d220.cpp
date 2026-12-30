@@ -8,7 +8,7 @@ namespace {
 // Struct_14146d220_state_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14146d220_state_2 {
     unsigned char _pad_0[0x1208];
-    unsigned char unk1208[0x8];  // 1208  src: SHAPE (embedded object: address only)
+    unsigned char last[0x8];  // 1208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146d220_state_2) == 0x1210, "Struct_14146d220_state_2 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_14146d220_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14146d220_s2 {
     unsigned char _pad_0[0x1200];
-    unsigned char unk1200[0x8];         // 1200  src: SHAPE (embedded object: address only)
-    unsigned char unk1208[0x10];        // 1208  src: SHAPE (embedded object: address only)
-    unsigned char unk1218[0x8];         // 1218  src: SHAPE (embedded object: address only)
+    unsigned char first[0x8];         // 1200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char last[0x10];        // 1208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char count[0x8];         // 1218  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146d220_s2) == 0x1220, "Struct_14146d220_s2 layout");
 }
@@ -28,10 +28,10 @@ namespace {
 // Struct_14146d220_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14146d220_state {
     unsigned char _pad_0[0x1200];
-    unsigned char unk1200[0x8];         // 1200  src: SHAPE (embedded object: address only)
-    unsigned char unk1208[0x10];        // 1208  src: SHAPE (embedded object: address only)
-    unsigned char unk1218[0x8];         // 1218  src: SHAPE (embedded object: address only)
-    unsigned char unk1220[0x8];         // 1220  src: SHAPE (embedded object: address only)
+    unsigned char first[0x8];         // 1200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char last[0x10];        // 1208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char count[0x8];         // 1218  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStorage[0x8];         // 1220  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146d220_state) == 0x1228, "Struct_14146d220_state layout");
 }
@@ -98,10 +98,10 @@ struct CallbackGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14146d220(char* self /* src: GUESS (medium) */) {
     Struct_14146d220_state* state = (Struct_14146d220_state*)*reinterpret_cast<char**>(self + 0x40);
-    unsigned long long reqSize = *(unsigned long long*)&state->unk1218;
-    const void* src = *(const void**)&state->unk1200;
-    if (src == *reinterpret_cast<const void**>((char*)((Struct_14146d220_state_2*)state)->unk1208)) {
-        src = &state->unk1220;
+    unsigned long long reqSize = *(unsigned long long*)&state->count;
+    const void* src = *(const void**)&state->first;
+    if (src == *reinterpret_cast<const void**>((char*)((Struct_14146d220_state_2*)state)->last)) {
+        src = &state->inlineStorage;
     }
 
     if (reqSize > *reinterpret_cast<unsigned long long*>(self + 0x50)) {
@@ -125,11 +125,11 @@ extern "C" void sub_14146d220(char* self /* src: GUESS (medium) */) {
         }
         *reinterpret_cast<char*>(*reinterpret_cast<char**>(self + 0x40) + 0x2221) = 0;
         Struct_14146d220_s2* s2 = (Struct_14146d220_s2*)*reinterpret_cast<char**>(self + 0x40);
-        long long bufferPtr = *(long long*)&s2->unk1200;
-        if (bufferPtr != *reinterpret_cast<long long*>((char*)((Struct_14146d220_state_2*)s2)->unk1208)) {
-            *reinterpret_cast<long long*>((char*)((Struct_14146d220_state_2*)s2)->unk1208) = bufferPtr;
+        long long bufferPtr = *(long long*)&s2->first;
+        if (bufferPtr != *reinterpret_cast<long long*>((char*)((Struct_14146d220_state_2*)s2)->last)) {
+            *reinterpret_cast<long long*>((char*)((Struct_14146d220_state_2*)s2)->last) = bufferPtr;
         }
-        *(unsigned long long*)&s2->unk1218 = 0;
+        *(unsigned long long*)&s2->count = 0;
     }
 
     CallbackGuard cb;

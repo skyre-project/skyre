@@ -22,9 +22,9 @@ namespace {
 // Struct_140224440_niNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140224440_niNode {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140224440_niNode) == 0x128, "Struct_140224440_niNode layout");
@@ -54,11 +54,11 @@ extern "C" void sub_140224440(Struct_140224440_self* self) {
         node->SetShaderProperty((BSLightingShaderProperty*)obj);
     }
     Struct_140224440_niNode* niNode = (Struct_140224440_niNode*)((void* (*)(void*))(((void**)self->unk00))[0x18 / 8])(self);  // src: GUESS (medium) result of AsNode
-    if (niNode && (unsigned short)childIndex < niNode->unk122) {
+    if (niNode && (unsigned short)childIndex < niNode->childCount) {
         do {
-            Opaque_140224440_child* child = (Opaque_140224440_child*)((void***)niNode->unk118)[childIndex];  // src: GUESS (medium) child pointer array
+            Opaque_140224440_child* child = (Opaque_140224440_child*)((void***)niNode->children)[childIndex];  // src: GUESS (medium) child pointer array
             if (child) sub_140224440((Struct_140224440_self*)child);
             ++childIndex;
-        } while (childIndex < niNode->unk122);
+        } while (childIndex < niNode->childCount);
     }
 }

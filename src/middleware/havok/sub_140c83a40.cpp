@@ -8,13 +8,13 @@ namespace {
 // Struct_140c83a40_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c83a40_v7 {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
+    unsigned short refCount;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* listener;                        // 10  src: GUESS (low)
-    unsigned short unk18;               // 18
+    unsigned short contactPointId;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char triangleCache[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c83a40_v7) == 0x20, "Struct_140c83a40_v7 layout");
 }
@@ -29,12 +29,12 @@ extern "C" void* sub_140c83a40(void** owner /* src: GUESS (medium) */, __int64 a
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* heap = tls->heap;
     Struct_140c83a40_v7* newAgent = (Struct_140c83a40_v7*)heap->blockAlloc(0x30u);
-    newAgent->unk08 = 0xFFFF;
-    newAgent->unk0A = 1;
-    newAgent->unk18 = 0xFFFF;
+    newAgent->memSizeAndFlags = 0xFFFF;
+    newAgent->refCount = 1;
+    newAgent->contactPointId = 0xFFFF;
     newAgent->unk00 = hkpSphereTriangleAgent_vftable;
     newAgent->listener = listener;
-    hkpCollideTriangleUtil_setupClosestPointTriangleCache(*(char**)owner + 0x30, &newAgent->unk1C);
+    hkpCollideTriangleUtil_setupClosestPointTriangleCache(*(char**)owner + 0x30, &newAgent->triangleCache);
     newAgent->unk00 = hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_vftable;
     return newAgent;
 }

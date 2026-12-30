@@ -14,9 +14,9 @@ struct Opaque_140e44d60_oldPtr;
 namespace {
 // Struct_140e44d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e44d60_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e44d60_self) == 0x18, "Struct_140e44d60_self layout");
 }
@@ -25,27 +25,27 @@ typedef void* (*ReallocFn)(void*, void*, unsigned long long);
 typedef void* (*AllocFn)(void*, void*, unsigned long long, unsigned*);
 extern "C" void sub_140e44d60(Struct_140e44d60_self* self, Opaque_140e44d60_allocHint* allocHint /* src: GUESS (low) */, u64 count /* src: GUESS (medium) */) {
     unsigned allocTag;  // src: GUESS (low)
-    Opaque_140e44d60_oldPtr* oldPtr = (Opaque_140e44d60_oldPtr*)self->unk00;  // src: GUESS (medium)
+    Opaque_140e44d60_oldPtr* oldPtr = (Opaque_140e44d60_oldPtr*)self->entries;  // src: GUESS (medium)
     unsigned long long capacity;  // src: GUESS (medium)
     if (count == 0) {
         capacity = 0;
         if (oldPtr) {
             // release the buffer and clear both fields
             ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, (void*)oldPtr);
-            self->unk00 = 0;
-            self->unk10 = 0;
+            self->entries = 0;
+            self->capacity = 0;
             return;
         }
     } else {
         // round up to a multiple of 4 slots, 8 bytes each
         capacity = (count + 3) & ~3ull;
         if (oldPtr) {
-            self->unk00 = ((void* (*)(void*, void*, unsigned long long))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Realloc)(GMemory_pGlobalHeap, oldPtr, capacity * 8);
-            self->unk10 = (void*)capacity;
+            self->entries = ((void* (*)(void*, void*, unsigned long long))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Realloc)(GMemory_pGlobalHeap, oldPtr, capacity * 8);
+            self->capacity = (void*)capacity;
             return;
         }
         allocTag = 2;
-        self->unk00 = ((void* (*)(void*, void*, unsigned long long, unsigned int*))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->AllocAutoHeap_E)(GMemory_pGlobalHeap, allocHint, capacity * 8, &allocTag);
+        self->entries = ((void* (*)(void*, void*, unsigned long long, unsigned int*))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->AllocAutoHeap_E)(GMemory_pGlobalHeap, allocHint, capacity * 8, &allocTag);
     }
-    self->unk10 = (void*)capacity;
+    self->capacity = (void*)capacity;
 }

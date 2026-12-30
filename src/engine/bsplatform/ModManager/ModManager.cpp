@@ -140,7 +140,7 @@ namespace {
 // Struct_1405a31e0_reader_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405a31e0_reader_2 {
     unsigned char _pad_0[0x4728];
-    unsigned char unk4728[0x8];  // 4728  src: SHAPE (embedded object: address only)
+    unsigned char marker[0x8];  // 4728  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a31e0_reader_2) == 0x4730, "Struct_1405a31e0_reader_2 layout");
 }
@@ -153,10 +153,10 @@ namespace {
 // Struct_1405a31e0_reader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405a31e0_reader {
     unsigned char _pad_0[0x4720];
-    unsigned int unk4720;               // 4720
-    unsigned int unk4724;               // 4724
+    unsigned int codeBuffer;               // 4720  src: GUESS (medium)
+    unsigned int codeBits;               // 4724  src: GUESS (medium)
     unsigned char _pad_4728[0x4];
-    unsigned int unk472C;  // 472C
+    unsigned int hasMarker;  // 472C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a31e0_reader) == 0x4730, "Struct_1405a31e0_reader layout");
 }
@@ -359,21 +359,21 @@ unsigned long long ModManager::stb_image_jpeg_grow_buffer(void* reader__p) {
     u64 outBits;  // src: GUESS (low)
     do {
         int byteVal = 0;  // src: GUESS (medium)
-        if (!reader->unk472C) {
+        if (!reader->hasMarker) {
             byteVal = nextByte(*(char**)reader);
             if (byteVal == 0xFF) {
                 unsigned char marker = nextByte(*(char**)reader);  // src: GUESS (medium)
                 if (marker) {
-                    *((unsigned char*)((Struct_1405a31e0_reader_2*)reader)->unk4728) = marker;
-                    reader->unk472C = 1;
+                    *((unsigned char*)((Struct_1405a31e0_reader_2*)reader)->marker) = marker;
+                    reader->hasMarker = 1;
                     return *(unsigned long long*)(*(char**)reader + 0xB8);
                 }
             }
         }
-        unsigned bitCount = reader->unk4724;  // src: GUESS (medium)
-        reader->unk4720 |= (unsigned)byteVal << (0x18 - bitCount);
+        unsigned bitCount = reader->codeBits;  // src: GUESS (medium)
+        reader->codeBuffer |= (unsigned)byteVal << (0x18 - bitCount);
         outBits = bitCount + 8;
-        reader->unk4724 = outBits;
+        reader->codeBits = outBits;
     } while ((int)outBits <= 0x18);
     return outBits;  // src: GUESS (low)
 }

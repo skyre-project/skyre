@@ -167,7 +167,7 @@ namespace {
 // Struct_140e33360_moveSrc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e33360_moveSrc {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char shiftedEntries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e33360_moveSrc) == 0x10, "Struct_140e33360_moveSrc layout");
 }
@@ -599,7 +599,7 @@ unsigned* Scaleform__Render__Text__LineBuffer::InsertNewLine_33360(unsigned idx 
     ((void (*)(Struct_140e339a0*, unsigned long long))GArrayData_Resize_33ae0)(arr, (long long)arr->unk08 + 1);
     if (insertIdx < (long long)arr->unk08 - 1U) {
         Opaque_140e33360_moveSrc* moveSrc = (Opaque_140e33360_moveSrc*)&((Struct_140e33360_unk00_el*)arr->unk00)[insertIdx];  // src: GUESS (medium)
-        ((void* (*)(void*, void*, unsigned long long))crt_memmove)(((Struct_140e33360_moveSrc*)moveSrc)->unk08, moveSrc, ((long long)arr->unk08 - insertIdx) * 8 - 8);
+        ((void* (*)(void*, void*, unsigned long long))crt_memmove)(((Struct_140e33360_moveSrc*)moveSrc)->shiftedEntries, moveSrc, ((long long)arr->unk08 - insertIdx) * 8 - 8);
     }
     ((Struct_140e33360_unk00_el*)arr->unk00)[insertIdx].unk00 = (unsigned*)block;
     return (unsigned*)block;  // src: GUESS (low)

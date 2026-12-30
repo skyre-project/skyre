@@ -12,9 +12,9 @@ namespace {
 // Struct_14148f100_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_14148f100_a0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long typeInfo;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned long long unk20;  // 20
+    unsigned long long handle;  // 20  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_14148f100_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148f100_cur {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148f100_cur) == 0x6C, "Struct_14148f100_cur layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_14148f100_cur_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14148f100_cur_a {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30[1];  // 30
+    unsigned long long children[1];  // 30  src: GUESS (medium)
 };
 }
 
@@ -64,8 +64,8 @@ extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium)
     Struct_1414d3850** curRefCountedPointer;
     unsigned long long* node;
 
-    if (set == target || ((Struct_14148f100_a0*)set)->unk20 == (unsigned long long)BSScript_Object_pHandlePolicy->EmptyHandle()) {
-        chainLength = BSScript_ObjectTypeInfo_GetVariableCount((void*)((Struct_14148f100_a0*)set)->unk08);
+    if (set == target || ((Struct_14148f100_a0*)set)->handle == (unsigned long long)BSScript_Object_pHandlePolicy->EmptyHandle()) {
+        chainLength = BSScript_ObjectTypeInfo_GetVariableCount((void*)((Struct_14148f100_a0*)set)->typeInfo);
         if (chainLength) {
             cursor = set + 6;
             count = chainLength;
@@ -115,7 +115,7 @@ extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium)
                             unsigned long long* tbl = (unsigned long long*)ctx->unk10;
                             while (tbl) {
                                 Struct_14148f100_cur* cur = (Struct_14148f100_cur*)tbl;
-                                unk68 = cur->unk68;
+                                unk68 = cur->count;
                                 low = 0;
                                 high = unk68;
                                 if (!unk68) {
@@ -136,7 +136,7 @@ extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium)
                                         foundIndex = high;
                                     }
                                 }
-                                tbl = (unsigned long long*)((Struct_14148f100_cur_a*)cur)->unk30[(unsigned long long)foundIndex];
+                                tbl = (unsigned long long*)((Struct_14148f100_cur_a*)cur)->children[(unsigned long long)foundIndex];
                             }
                         }
                         sub_141490080(ctx, &i);

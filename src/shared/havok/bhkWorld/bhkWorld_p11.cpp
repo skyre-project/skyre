@@ -14,7 +14,7 @@ namespace {
 // Struct_14104e3f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e3f0_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e3f0_obj) == 0x28, "Struct_14104e3f0_obj layout");
 }
@@ -24,7 +24,7 @@ namespace {
 struct Struct_14104e3f0_this {
     unsigned char _pad_0[0x978];
     unsigned long long unk978;          // 978
-    unsigned long long unk980;          // 980
+    unsigned long long pendingRemoveEntities;          // 980  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e3f0_this) == 0x988, "Struct_14104e3f0_this layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_14104e3f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e3f0_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104e3f0_entry) == 0x18, "Struct_14104e3f0_entry layout");
 }
@@ -42,9 +42,9 @@ namespace {
 // Struct_14104e3f0_objBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e3f0_objBase {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    char unk28;  // 28
+    char broadPhaseType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e3f0_objBase) == 0x29, "Struct_14104e3f0_objBase layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_14104e3f0_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e3f0_link {
     unsigned char _pad_0[0x18];
-    Struct_14104e3f0_owner* unk18;  // 18
+    Struct_14104e3f0_owner* wrapper;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104e3f0_link) == 0x20, "Struct_14104e3f0_link layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_14104e3f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e3f0_owner {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;  // 20
+    unsigned short flags;  // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_14104e3f0_owner) == 0x28, "Struct_14104e3f0_owner layout");
@@ -216,7 +216,7 @@ void bhkWorld::RemoveBatchedEntitiesPartial() {
         hkpWorld* world = this->GetWorld1();
         if (world) {
             LockGuard g((char*)world);
-            unsigned long long* pendingArr = &((Struct_14104e3f0_this*)this)->unk980;  // src: GUESS (medium) pending object array
+            unsigned long long* pendingArr = &((Struct_14104e3f0_this*)this)->pendingRemoveEntities;  // src: GUESS (medium) pending object array
             s64 lo = keepCount;
             long long hi = count;
             if (lo < hi) {
@@ -226,7 +226,7 @@ void bhkWorld::RemoveBatchedEntitiesPartial() {
                 do {
                     if (hi <= 0) break;
                     Struct_14104e3f0_entry* entry = (Struct_14104e3f0_entry*)*head;  // src: GUESS (low)
-                    if (entry->unk10 == 0) {
+                    if (entry->world == 0) {
                         *head = *tail;
                         *tail = (unsigned long long)entry;
                         --count;
@@ -242,13 +242,13 @@ void bhkWorld::RemoveBatchedEntitiesPartial() {
             if (releaseCount > 0) hkpWorld_removeEntityBatch(world, &((unsigned long long*)this)[(unsigned)keepCount + 0x130], releaseCount);
             for (unsigned i = keepCount; i < this->pendingRemoveEntityCount; ++i) {
                 Struct_14104e3f0_obj* obj = (Struct_14104e3f0_obj*)pendingArr[i];  // src: GUESS (medium)
-                Struct_14104e3f0_objBase* objBase = (Struct_14104e3f0_objBase*)&obj->unk20;  // src: GUESS (low)
-                if (objBase->unk28 == 1) {
-                    Struct_14104e3f0_link* link = (Struct_14104e3f0_link*)((char*)objBase + objBase->unk20);  // src: GUESS (low)
+                Struct_14104e3f0_objBase* objBase = (Struct_14104e3f0_objBase*)&obj->collidable;  // src: GUESS (low)
+                if (objBase->broadPhaseType == 1) {
+                    Struct_14104e3f0_link* link = (Struct_14104e3f0_link*)((char*)objBase + objBase->ownerOffset);  // src: GUESS (low)
                     if (link) {
-                        Struct_14104e3f0_owner* owner = link->unk18;  // src: GUESS (low)
+                        Struct_14104e3f0_owner* owner = link->wrapper;  // src: GUESS (low)
                         if (owner) {
-                            owner->unk20 &= 0xffdf;
+                            owner->flags &= 0xffdf;
                             obj = (Struct_14104e3f0_obj*)pendingArr[i];
                         }
                     }

@@ -26,7 +26,7 @@ namespace {
 // Struct_14067da60_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067da60_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleBits;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14067da60_unk08) == 0xC, "Struct_14067da60_unk08 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_14067da60_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067da60_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* handleObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067da60_entry) == 0x10, "Struct_14067da60_entry layout");
 }
@@ -47,13 +47,13 @@ namespace {
 // Struct_14067da60_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14067da60_owner {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int capacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
     void* childList;                        // 48  src: GUESS (low)
-    unsigned int unk50;                 // 50
+    unsigned int size;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned char unkA0[0x1];  // A0 only its address is used: extent unknown
+    unsigned char lock[0x1];  // A0 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067da60_owner) == 0xA8, "Struct_14067da60_owner layout");
 }
@@ -131,7 +131,7 @@ extern "C" unsigned char sub_14067da60(Actor* self) {
         int rotOut[12];  // src: GUESS (medium)
         int rotT[12];  // src: GUESS (medium)
         if ((*(unsigned*)entry & 0x4000000) != 0 && (*(unsigned*)entry & 0x3F00000) == (unsigned)flagsMask &&
-            (((Struct_14067da60_unk08*)entry->unk08)->unk08 >> 0xB) == (unsigned)formIndex) {
+            (((Struct_14067da60_unk08*)entry->handleObject)->handleBits >> 0xB) == (unsigned)formIndex) {
             NiNode* liveForm = TESObjectREFR_Get3D2(self);  // src: GUESS (medium)
             xform = _mm_set_ps(0.0f, liveForm->world.translate.z, liveForm->world.translate.y, liveForm->world.translate.x);
             __m128 rowA = (*(__m128*)&liveForm->world.rotate.entry[0][0]);  // src: GUESS (low)
@@ -182,10 +182,10 @@ extern "C" unsigned char sub_14067da60(Actor* self) {
         {
             TagScope tag(0x3A);
             Lock lock;
-            BSAutoLock_BSSpinLock_ctor(&lock.lk, (char*)&owner->unkA0);
-            for (unsigned i = 0; i < owner->unk50; ++i) {
+            BSAutoLock_BSSpinLock_ctor(&lock.lk, (char*)&owner->lock);
+            for (unsigned i = 0; i < owner->size; ++i) {
                 char* childList = (char*)&owner->childList;  // src: GUESS (medium)
-                if (owner->unk40 >= 0)
+                if (owner->capacity >= 0)
                     childList = (char*)owner->childList;
                 Opaque_14067da60_child* child = (Opaque_14067da60_child*)((char**)childList)[i];  // src: GUESS (medium)
                 if (child && *BShkbAnimationGraph_GetClassID((char*)child) == BShkbAnimationGraph_GraphTypeName) {

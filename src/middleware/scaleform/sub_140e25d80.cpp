@@ -11,8 +11,8 @@
 namespace {
 // Struct_140e25d80_row_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e25d80_row_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e25d80_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e25d80_v22 {
     unsigned long long nextPage;           // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int usedSize;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e25d80_v22) == 0x10, "Struct_140e25d80_v22 layout");
@@ -29,11 +29,11 @@ static_assert(sizeof(Struct_140e25d80_v22) == 0x10, "Struct_140e25d80_v22 layout
 namespace {
 // Struct_140e25d80_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e25d80_v4 {
-    char unk00;                         // 00
-    char unk01;                         // 01
-    char unk02;                         // 02
-    char unk03;                         // 03
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    char pathFlags;                         // 00  src: GUESS (medium)
+    char leftStyle;                         // 01  src: GUESS (medium)
+    char rightStyle;                         // 02  src: GUESS (medium)
+    char lineStyle;                         // 03  src: GUESS (medium)
+    unsigned char wideStyles[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e25d80_v4) == 0x8, "Struct_140e25d80_v4 layout");
 }
@@ -68,20 +68,20 @@ extern "C" short sub_140e25d80(GFxPathData__PathsIterator* self, GCompoundShape*
     Sub s;
     GFxPathData_EdgesIterator_ctor(&c, self);
     Struct_140e25d80_v4* curPathsPtr = (Struct_140e25d80_v4*)self->CurPathsPtr;
-    unsigned char unk00 = curPathsPtr->unk00;
+    unsigned char unk00 = curPathsPtr->pathFlags;
     int unk01, unk02, unk03;
     if ((unk00 & 1) != 0 || (unk00 & 6) == 2) {
-        unk01 = (unsigned char)curPathsPtr->unk01;
-        unk02 = (unsigned char)curPathsPtr->unk02;
-        unk03 = (unsigned char)curPathsPtr->unk03;
+        unk01 = (unsigned char)curPathsPtr->leftStyle;
+        unk02 = (unsigned char)curPathsPtr->rightStyle;
+        unk03 = (unsigned char)curPathsPtr->lineStyle;
     } else if ((unk00 & 7) != 0) {
         if ((unk00 & 6) == 4) {
-            unsigned short* wordPosition = (unsigned short*)((unsigned long long)&curPathsPtr->unk02 & 0xFFFFFFFFFFFFFFFEULL);
+            unsigned short* wordPosition = (unsigned short*)((unsigned long long)&curPathsPtr->rightStyle & 0xFFFFFFFFFFFFFFFEULL);
             unk01 = wordPosition[0];
             unk02 = wordPosition[1];
             unk03 = wordPosition[2];
         } else {
-            int* longPosition = (int*)((unsigned long long)&curPathsPtr->unk04 & 0xFFFFFFFFFFFFFFFCULL);
+            int* longPosition = (int*)((unsigned long long)&curPathsPtr->wideStyles & 0xFFFFFFFFFFFFFFFCULL);
             unk01 = longPosition[0];
             unk02 = longPosition[1];
             unk03 = longPosition[2];
@@ -107,8 +107,8 @@ extern "C" short sub_140e25d80(GFxPathData__PathsIterator* self, GCompoundShape*
             float g = s.g;
             unsigned long long savedVertices = (unsigned char)vertices;
             char* row = (char*)((unsigned long long*)compoundShape->Vertices_Pages)[pageIndex];
-            ((Struct_140e25d80_row_el*)row)[savedVertices].unk00 = s.f[2];
-            ((Struct_140e25d80_row_el*)row)[savedVertices].unk04 = g;
+            ((Struct_140e25d80_row_el*)row)[savedVertices].x = s.f[2];
+            ((Struct_140e25d80_row_el*)row)[savedVertices].y = g;
             ++compoundShape->Vertices;
             ++*(int*)&compoundShape->CurrPath->NumVertices;
         }
@@ -121,7 +121,7 @@ extern "C" short sub_140e25d80(GFxPathData__PathsIterator* self, GCompoundShape*
     ++self->CurIndex;
     Struct_140e25d80_v22* pathPage = (Struct_140e25d80_v22*)(paths - unk20);
     *(unsigned long long*)&self->CurPathsPtr = nextPath;
-    long long unk08 = pathPage->unk08;
+    long long unk08 = pathPage->usedSize;
     if ((long long)(nextPath - (unsigned long long)pathPage - 0xC) >= unk08) {
         unsigned long long nextPage = pathPage->nextPage;
         unk08 = nextPage + 0xC;

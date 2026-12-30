@@ -23,7 +23,7 @@ namespace {
 struct Struct_141176d30_lookupResult {
     Struct_141176d30_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141176d30_lookupResult) == 0x18, "Struct_141176d30_lookupResult layout");
@@ -52,23 +52,23 @@ extern "C" int sub_141176d30(BSResourceLoadContext* self /* src: GUESS (medium) 
         holderSub = sub;
         if (sub) {
             // take a reference on the holder's sub-object (add 1 to refcount in high bits)
-            int observed = sub->unk10;  // src: GUESS (low)
+            int observed = sub->refCount;  // src: GUESS (low)
             int expected;  // src: GUESS (low)
             do {
                 expected = observed;
-                observed = _InterlockedCompareExchange((volatile long*)&sub->unk10, observed + 0x1000, observed);
+                observed = _InterlockedCompareExchange((volatile long*)&sub->refCount, observed + 0x1000, observed);
             } while (observed != expected);
             sub = holderSub;
         }
         BSTAtomicSmartPointer_CompareExchange_77920(holder, &holderSub, &lookupResult);
         if (sub) {
             // release the reference taken above; free if it was the last one
-            int observed = sub->unk10;  // src: GUESS (low)
+            int observed = sub->refCount;  // src: GUESS (low)
             int expected, newCount;  // src: GUESS (low)
             do {
                 expected = observed;
                 newCount = observed - 0x1000;
-                observed = _InterlockedCompareExchange((volatile long*)&sub->unk10, observed - 0x1000, observed);
+                observed = _InterlockedCompareExchange((volatile long*)&sub->refCount, observed - 0x1000, observed);
             } while (observed != expected);
             if ((newCount & 0xFFFFF000) == 0)
                 ((PolymorphicObject*)holderSub)->DeletingDtor(1);
@@ -87,12 +87,12 @@ extern "C" int sub_141176d30(BSResourceLoadContext* self /* src: GUESS (medium) 
     }
     if (resultCopy) {
         // release the lookup result; free if it was the last reference
-        int observed = resultCopy->unk10;  // src: GUESS (low)
+        int observed = resultCopy->refCount;  // src: GUESS (low)
         int expected, newCount;  // src: GUESS (low)
         do {
             expected = observed;
             newCount = observed - 0x1000;
-            observed = _InterlockedCompareExchange((volatile long*)&resultCopy->unk10, observed - 0x1000, observed);
+            observed = _InterlockedCompareExchange((volatile long*)&resultCopy->refCount, observed - 0x1000, observed);
         } while (observed != expected);
         if ((newCount & 0xFFFFF000) == 0)
             ((PolymorphicObject*)lookupResult)->DeletingDtor(1);

@@ -7,12 +7,12 @@ namespace {
 // Struct_140ae0fe0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae0fe0_p {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char name;  // 38  src: GUESS (low)
     unsigned char _pad_39[0x17];
-    void* unk50;                        // 50
-    int unk58;                          // 58
-    int unk5C;                          // 5C
-    void* unk60;                        // 60
+    void* entries;                        // 50  src: GUESS (medium)
+    int entryCount;                          // 58  src: GUESS (medium)
+    int capacityAndFlags;                          // 5C  src: GUESS (medium)
+    void* referencedObject;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae0fe0_p) == 0x68, "Struct_140ae0fe0_p layout");
 }
@@ -26,18 +26,18 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_140ae0fe0(Obj* self) {
     Struct_140ae0fe0_p* p = (Struct_140ae0fe0_p*)self;
-    RefObj* r = (RefObj*)p->unk60;
+    RefObj* r = (RefObj*)p->referencedObject;
     if (r)
         hkReferencedObject_RemoveReference(r);
-    p->unk60 = 0;
-    int v = p->unk5C;
-    p->unk58 = 0;
+    p->referencedObject = 0;
+    int v = p->capacityAndFlags;
+    p->entryCount = 0;
     if (v >= 0) {
         unsigned sz = 0x30u * ((unsigned)v & 0x3FFFFFFFu);
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->unk50, sz);
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->entries, sz);
     }
-    p->unk50 = 0;
-    p->unk5C = 0x80000000u;
-    hkStringPtr_dtor(&p->unk38);
+    p->entries = 0;
+    p->capacityAndFlags = 0x80000000u;
+    hkStringPtr_dtor(&p->name);
     hkbNode_dtor_d1a70(self);
 }

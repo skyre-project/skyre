@@ -16,7 +16,7 @@ struct Struct_1404bb920_nav {
     unsigned char unk28[0x40];          // 28  src: SHAPE (embedded object: address only)
     void* entries;                        // 68  src: GUESS (low)
     unsigned char _pad_70[0x8];
-    unsigned int unk78;  // 78
+    unsigned int extraEdgeCount;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_1404bb920_nav) == 0x80, "Struct_1404bb920_nav layout");
@@ -153,7 +153,7 @@ void NavMesh::FixPortalsFromNavMeshDeletion_1404bb920(uint32_t* targetFormId /* 
                         if (nav) {
                             (*(void(__fastcall**)(char*, bool))(*(void***)nav + 0x24))((char*)nav, true);
                             uint16_t k = 0;  // src: GUESS (medium) index into the nav entry table
-                            if (nav->unk78 > 0) {
+                            if (nav->extraEdgeCount > 0) {
                                 do {
                                     uint32_t* entries = (uint32_t*)nav->entries;  // src: GUESS (medium) entry table, stride 3
                                     if (entries[(uintptr_t)k * 3 + 1] == *targetFormId) {
@@ -161,7 +161,7 @@ void NavMesh::FixPortalsFromNavMeshDeletion_1404bb920(uint32_t* targetFormId /* 
                                         --k;
                                     }
                                     ++k;
-                                } while ((uint32_t)k < nav->unk78);
+                                } while ((uint32_t)k < nav->extraEdgeCount);
                             }
                         }
 

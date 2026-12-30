@@ -36,7 +36,7 @@ struct Struct_1408db470_holder {
     unsigned char _pad_0[0x100];
     unsigned int actor;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x34];
-    unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
+    unsigned char goals[0x8];  // 138  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408db470_holder) == 0x140, "Struct_1408db470_holder layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_1408db470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408db470_self {
     Struct_1408db470_unk00* unk00;      // 00
-    void* unk08;                        // 08
+    void* goals;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int goalCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408db470_self) == 0x20, "Struct_1408db470_self layout");
@@ -119,8 +119,8 @@ void CombatPathRequestHover::SetupRequest(CombatPathT* src /* src: GUESS (medium
     Struct_1408db470_holder* holder = (self->unk00)->unk118;  // src: GUESS (medium) held ref target at this->+0x118
     RefGuard guard(((char*)holder));  // src: GUESS (high) RAII ref release on scope exit
     holder->actor = src->actor;
-    for (unsigned int idx = 0; idx < self->unk18; ++idx)  // src: GUESS (high) loop index over element count
-        BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(&holder->unk138, (char*)self->unk08 + 0x50 * idx);
+    for (unsigned int idx = 0; idx < self->goalCount; ++idx)  // src: GUESS (high) loop index over element count
+        BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(&holder->goals, (char*)self->goals + 0x50 * idx);
 }
 
 // sub_1408db520  name: CombatPathRequestHover::SaveGame  // src: FO4_PDB (order: between 1408db240 and 1408db7e0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 216, here 153)

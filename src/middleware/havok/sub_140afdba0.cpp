@@ -37,13 +37,13 @@ static_assert(sizeof(Struct_140afdba0_a1) == 0x28, "Struct_140afdba0_a1 layout")
 namespace {
 // Struct_140afdba0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afdba0_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int capacity;                          // 08  src: GUESS (medium)
     int next;                          // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
-    int unk14;                          // 14
-    void* unk18;                        // 18
-    char unk20;                         // 20
+    int count;                          // 14  src: GUESS (medium)
+    void* idMap;                        // 18  src: GUESS (medium)
+    char isToExternal;                         // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140afdba0_a2) == 0x28, "Struct_140afdba0_a2 layout");
@@ -78,22 +78,22 @@ __forceinline void push(char* r, const Ent& e) {
 }
 
 extern "C" void sub_140afdba0(Struct_140afdba0_a1* dest /* src: GUESS (high) */, Struct_140afdba0_a2* source /* src: GUESS (high) */, long long /*unused: retail never reads r8*/) {
-    int n = source->unk14;
+    int n = source->count;
     if (n <= 0)
         return;
     for (unsigned long long left = (unsigned)n; left; --left) {
         int head = source->next;
-        Ent e = ((Ent*)source->unk00)[head];
+        Ent e = ((Ent*)source->entries)[head];
         int next = head + 1;
-        if (next == source->unk08)
+        if (next == source->capacity)
             next = 0;
-        --source->unk14;
+        --source->count;
         source->next = next;
 
-        char* m2 = (char*)source->unk18;
+        char* m2 = (char*)source->idMap;
         int id = e.id;
         if (m2) {
-            if (source->unk20) {
+            if (source->isToExternal) {
                 if (id >= 0)
                     id = viaHash(m2, id);
             } else {
@@ -117,10 +117,10 @@ extern "C" void sub_140afdba0(Struct_140afdba0_a1* dest /* src: GUESS (high) */,
         d.id = id1;
         push((char*)dest, d);
 
-        char* m3 = (char*)source->unk18;
+        char* m3 = (char*)source->idMap;
         int id2 = id;
         if (m3) {
-            if (source->unk20) {
+            if (source->isToExternal) {
                 if (id >= 0)
                     id2 = viaArray(m3, id);
             } else {

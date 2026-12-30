@@ -6,11 +6,11 @@ namespace {
 // Struct_1414af1d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414af1d0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk18;                    // 18
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1414af1d0_self) == 0x30, "Struct_1414af1d0_self layout");
@@ -30,11 +30,11 @@ extern "C" void sub_1414af1d0(Struct_1414af1d0_self* self /* src: GUESS (high) r
     // Last reference dropped: tear down sub-objects, then free the block.
     if (self && _InterlockedExchangeAdd((volatile long*)self, -1) == 1) {
         if (self->unk18) {
-            BSScrapArrayAllocator_Deallocate(&self->unk10);
-            self->unk28 = 0;
+            BSScrapArrayAllocator_Deallocate(&self->entries);
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk28);
-        BSFixedString_Release(&self->unk08);
+        BSTArrayBase_dtor_e0ca0(&self->count);
+        BSFixedString_Release(&self->name);
         // ScrapHeap::Deallocate; block base is stored 8 bytes before self
         ScrapHeap_Deallocate((ScrapHeap*)*(char**)((char*)self - 8), (char*)self - 8);
     }

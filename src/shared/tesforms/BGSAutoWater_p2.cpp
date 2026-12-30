@@ -26,7 +26,7 @@ namespace {
 // Struct_1405220c0_shape_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405220c0_shape_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405220c0_shape_2) == 0x10, "Struct_1405220c0_shape_2 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1405220c0_tmpNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405220c0_tmpNode {
     unsigned char _pad_0[0x130];
-    unsigned int unk130;  // 130
+    unsigned int lodFadeAmount;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405220c0_tmpNode) == 0x134, "Struct_1405220c0_tmpNode layout");
 }
@@ -53,8 +53,8 @@ namespace {
 // Struct_1405220c0_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405220c0_shape {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;                 // 2C
-    unsigned long long unk30;           // 30
+    unsigned int halfExtentX;                 // 2C  src: GUESS (low)
+    unsigned long long halfExtentsYZ;           // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405220c0_shape) == 0x38, "Struct_1405220c0_shape layout");
 }
@@ -62,8 +62,8 @@ static_assert(sizeof(Struct_1405220c0_shape) == 0x38, "Struct_1405220c0_shape la
 namespace {
 // Struct_1405220c0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405220c0_p1 {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405220c0_p1) == 0x8, "Struct_1405220c0_p1 layout");
 }
@@ -165,10 +165,10 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* cell /* src: GUESS (hig
     float z = TESObjectCELL_GetExteriorWaterHeight(cell);
     Vec3 tmp1;
     Struct_1405220c0_p1* blockOffsetY = (Struct_1405220c0_p1*)TESObjectLAND_GetWorldOffsetForBlock((char*)cell->GetLand(), (char*)&tmp1);
-    float y = blockOffsetY->unk04;
+    float y = blockOffsetY->y;
     Vec3 tmp2;
     Struct_1405220c0_p1* blockOffsetX = (Struct_1405220c0_p1*)TESObjectLAND_GetWorldOffsetForBlock((char*)cell->GetLand(), (char*)&tmp2);
-    float x = blockOffsetX->unk00;
+    float x = blockOffsetX->x;
 
     Struct_1405220c0_vtbl8* vtbl8 = (Struct_1405220c0_vtbl8*)*(void**)placeable;
     TESObjectACTI* name = TESWaterForm_GetProceduralWater((char*)cell->GetWaterType());
@@ -176,7 +176,7 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* cell /* src: GUESS (hig
 
     NiAVObject* tmpNode = (NiAVObject*)(new Obj158());  // src: GUESS (medium)
     tmpNode->flags |= 0x8000u;
-    ((Struct_1405220c0_tmpNode*)tmpNode)->unk130 = 0x3f800000u;
+    ((Struct_1405220c0_tmpNode*)tmpNode)->lodFadeAmount = 0x3f800000u;
 
     DWORD tid = GetCurrentThreadId();
     _mm_lfence();
@@ -212,13 +212,13 @@ after_lock:
 
     Struct_1405220c0_shape* shape = (Struct_1405220c0_shape*)(new Obj40());  // src: GUESS (medium)
     ((BSMultiBoundShape*)shape)->SetCenter(NiPoint3_ZERO);
-    shape->unk2C = 0x45000000u;
-    shape->unk30 = 0x45000000ull;
+    shape->halfExtentX = 0x45000000u;
+    shape->halfExtentsYZ = 0x45000000ull;
 
     BSMultiBound* holder = (BSMultiBound*)(new Obj20());  // src: GUESS (medium)
     BSMultiBoundShape* oldShape = holder->data;
     if ((char*)oldShape != (char*)shape) {
-        _InterlockedIncrement((volatile long*)((Struct_1405220c0_shape_2*)shape)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1405220c0_shape_2*)shape)->refCount);
         *(char**)&holder->data = (char*)shape;
         if (oldShape) {
             if (_InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1)

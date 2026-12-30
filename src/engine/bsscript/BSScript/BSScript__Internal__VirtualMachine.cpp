@@ -79,7 +79,7 @@ namespace {
 // Struct_1414ba380_typeInfo_ptr: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_1414ba380_typeInfo_ptr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ba380_typeInfo_ptr) == 0x10, "Struct_1414ba380_typeInfo_ptr layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_1414bb8b0_stacksToResume: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1414bb8b0_stacksToResume {
     unsigned char _pad_0[0x810];
-    unsigned int unk810;  // 810
+    unsigned int count;  // 810  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414bb8b0_stacksToResume) == 0x814, "Struct_1414bb8b0_stacksToResume layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_1414bb8b0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bb8b0_o {
     char* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414bb8b0_o) == 0x10, "Struct_1414bb8b0_o layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1414bb8b0_sched: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bb8b0_sched {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int self;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414bb8b0_sched) == 0x2C, "Struct_1414bb8b0_sched layout");
 }
@@ -142,7 +142,7 @@ namespace {
 // Struct_1414bc7c0_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bc7c0_query {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414bc7c0_query) == 0x10, "Struct_1414bc7c0_query layout");
@@ -152,7 +152,7 @@ namespace {
 // Struct_1414bc7c0_queryCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bc7c0_queryCopy {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414bc7c0_queryCopy) == 0x10, "Struct_1414bc7c0_queryCopy layout");
@@ -1785,7 +1785,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
         if (oldObj) {
             uint32_t flags = *(uint32_t*)oldObj;
             if (((flags >> 2) & 1) == 0) {
-                crt_sprintf_s_18990(fmtBuf1, 0x400, "%s.%s() being called on an invalid object, aborting function call", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->unk08, funcName.data);
+                crt_sprintf_s_18990(fmtBuf1, 0x400, "%s.%s() being called on an invalid object, aborting function call", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name, funcName.data);
                 BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf1, 2, outBuf1, 0x400);
                 ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf1, 2);
                 goto return_none;
@@ -1851,7 +1851,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                 if (::BSScript_Internal_VirtualMachine_GetMethod(this, &typeInfo.ptr, &funcName.data, (void**)(objPtr.ptr + 0x10), &ownerType.ptr, (void**)&func.ptr)) {
                     BSScript_Variable_FromObject_908f0((long long*)&selfVar, (long long*)&objPtr.ptr, (long long*)&ownerType.ptr);
                 } else {
-                    crt_sprintf_s_18990(fmtBuf6, 0x400, "Method %s not found on %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->unk08);
+                    crt_sprintf_s_18990(fmtBuf6, 0x400, "Method %s not found on %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name);
                     BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf6, 2, outBuf6, 0x400);
                     ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf6, 2);
                     bProceed = false;
@@ -1860,7 +1860,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
             } else if (callType == 1) {
                 BSScript_ObjectTypeInfo_GetStaticFunction((char*)typeInfo.ptr, (void**)&funcName.data, (void**)&func.ptr, 1);
                 if (!func.ptr) {
-                    crt_sprintf_s_18990(fmtBuf5, 0x400, "Static function %s not found on object %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->unk08);
+                    crt_sprintf_s_18990(fmtBuf5, 0x400, "Static function %s not found on object %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name);
                     BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf5, 2, outBuf5, 0x400);
                     ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf5, 2);
                     bError = true;
@@ -1877,14 +1877,14 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                         BSScript_PropertyTypeInfo_GetSetFunction((char*)&propInfo, (void**)&func.ptr);
                     if (!func.ptr) {
                         const char* kind = (callType == 2) ? "getter" : "setter";
-                        crt_sprintf_s_18990(fmtBuf3, 0x400, "Property %s for property %s not found on %s. Aborting call and returning None", kind, funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->unk08);
+                        crt_sprintf_s_18990(fmtBuf3, 0x400, "Property %s for property %s not found on %s. Aborting call and returning None", kind, funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name);
                         BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf3, 2, outBuf3, 0x400);
                         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf3, 2);
                         bError = true;
                         bProceed = false;
                     }
                 } else {
-                    crt_sprintf_s_18990(fmtBuf4, 0x400, "Property %s not found on %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->unk08);
+                    crt_sprintf_s_18990(fmtBuf4, 0x400, "Property %s not found on %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name);
                     BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf4, 2, outBuf4, 0x400);
                     ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf4, 2);
                     bError = true;
@@ -1910,7 +1910,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                             bError = true;
                         }
                     } else if (pushRes == 1) {
-                        crt_sprintf_s_18990(fmtBuf8, 0x400, "Unable to push new stack frame to call %s.%s()", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->unk08, funcName.data);
+                        crt_sprintf_s_18990(fmtBuf8, 0x400, "Unable to push new stack frame to call %s.%s()", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name, funcName.data);
                         BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf8, 2, outBuf8, 0x400);
                         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf8, 2);
                         bError = true;
@@ -1928,7 +1928,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                             if (this->SuspendStack((volatile long*)stack, (void**)callInfo)) {
                                 stack->unk68 = 8;
                             } else {
-                                crt_sprintf_s_18990(fmtBuf9, 0x400, "Unable to call %s.%s() and suspend failed - returning None", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->unk08, funcName.data);
+                                crt_sprintf_s_18990(fmtBuf9, 0x400, "Unable to call %s.%s() and suspend failed - returning None", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name, funcName.data);
                                 BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf9, 2, outBuf9, 0x400);
                                 ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf9, 2);
                                 bError = true;
@@ -2145,7 +2145,7 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
                 break;
             Struct_1414bb8b0_sched* sched = (Struct_1414bb8b0_sched*)cur->top;
             if (sched) {
-                Struct_1414bb8b0_pp* pp = (Struct_1414bb8b0_pp*)BSScript_Variable_AsObjectReference(&sched->unk28);
+                Struct_1414bb8b0_pp* pp = (Struct_1414bb8b0_pp*)BSScript_Variable_AsObjectReference(&sched->self);
                 unsigned saved = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x15;
                 bool thaw = true;
@@ -2199,8 +2199,8 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
         more = (BSPrecisionTimer_GetTimer() - startTicks <= budget);
     unsigned* lock = (unsigned*)&this->suspendQueueLock;
     BSRecursiveLock_Lock(lock, 0);
-    *queuedOut = ((clib::BSTArray<void>*)this->stacksToResumeOverflow)->size + ((Struct_1414bb8b0_stacksToResume*)this->stacksToResume)->unk810 +
-                 ((Struct_1414bb8b0_stacksToResume*)this->stacksToSuspend)->unk810 + ((clib::BSTArray<void>*)this->stacksToSuspendOverflow)->size;
+    *queuedOut = ((clib::BSTArray<void>*)this->stacksToResumeOverflow)->size + ((Struct_1414bb8b0_stacksToResume*)this->stacksToResume)->count +
+                 ((Struct_1414bb8b0_stacksToResume*)this->stacksToSuspend)->count + ((clib::BSTArray<void>*)this->stacksToSuspendOverflow)->size;
     char* tmp = (char*)this->stacksToSuspend;
     this->stacksToSuspend = this->stacksToResume;
     *(char**)&this->stacksToResume = tmp;
@@ -2242,7 +2242,7 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
                 }
             }
             BSRecursiveLock_Lock(lock, 0);
-            if (*(unsigned char*)&this->overstressed && ((Struct_1414bb8b0_stacksToResume*)this->stacksToResume)->unk810) {
+            if (*(unsigned char*)&this->overstressed && ((Struct_1414bb8b0_stacksToResume*)this->stacksToResume)->count) {
                 startTicks = BSPrecisionTimer_GetTimer();
                 budget = BSPrecisionTimer_fFrequencyMS * budgetScale;
             } else {
@@ -2257,7 +2257,7 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
     }
     if (popped[1]) {
         Struct_1414bb8b0_o* o = (Struct_1414bb8b0_o*)popped[1];
-        if (_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
             ((PolymorphicObject*)o)->DeletingDtor(1);
     }
     if (popped[0])
@@ -2423,10 +2423,10 @@ unsigned char BSScript__Internal__VirtualMachine::SuspendStack(volatile long* st
     Struct_1414bc7c0_query* query = (Struct_1414bc7c0_query*)*queryHolder;  // src: GUESS (medium)
     suspended.query = (char*)query;
     if (query)
-        _InterlockedIncrement((volatile long*)&query->unk08);
+        _InterlockedIncrement((volatile long*)&query->refCount);
     BSTMessageQueue* obj = this->stacksToSuspend;  // src: GUESS (medium)
     unsigned char result = ((BSTCommonStaticMessageQueue*)obj)->Push(&suspended);  // src: GUESS (medium)
-    if (query && _InterlockedExchangeAdd((volatile long*)&query->unk08, -1) == 1)
+    if (query && _InterlockedExchangeAdd((volatile long*)&query->refCount, -1) == 1)
         ((PolymorphicObject*)query)->DeletingDtor(1);  // deleting dtor: retail +0xae..bb edx = the old count (1) = delete flag
     volatile long* stackOwned = suspended.stack;  // src: GUESS (medium)
     if (stackOwned)
@@ -2439,7 +2439,7 @@ unsigned char BSScript__Internal__VirtualMachine::SuspendStack(volatile long* st
         Struct_1414bc7c0_queryCopy* queryCopy = (Struct_1414bc7c0_queryCopy*)*queryHolder;  // src: GUESS (medium)
         args[3] = queryCopy;
         if (queryCopy)
-            _InterlockedIncrement((volatile long*)&queryCopy->unk08);
+            _InterlockedIncrement((volatile long*)&queryCopy->refCount);
         Struct_1414bc7c0* container = (Struct_1414bc7c0*)*(char**)&this->stacksToSuspendOverflow;  // src: GUESS (medium)
         args[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         args[1] = container;
@@ -2452,8 +2452,8 @@ unsigned char BSScript__Internal__VirtualMachine::SuspendStack(volatile long* st
             _InterlockedIncrement(stackRef);
         data[slotIdx + 1] = queryCopy;
         if (queryCopy) {
-            _InterlockedIncrement((volatile long*)&queryCopy->unk08);
-            if (_InterlockedExchangeAdd((volatile long*)&queryCopy->unk08, -1) == 1)
+            _InterlockedIncrement((volatile long*)&queryCopy->refCount);
+            if (_InterlockedExchangeAdd((volatile long*)&queryCopy->refCount, -1) == 1)
                 ((PolymorphicObject*)queryCopy)->DeletingDtor(1);
         }
         if (stackRef)
@@ -2769,8 +2769,8 @@ bool BSScript__Internal__VirtualMachine::HasSpareStackBudget() {
     BSRecursiveLock_Lock(lock200, 0);
 
     // Budget: sum of per-subsystem counters, less one counter (0x9360), compared against a limit.
-    unsigned budget = ((Struct_1414bb8b0_stacksToResume*)this->stacksToSuspend)->unk810;  // src: GUESS (low)
-    budget += ((Struct_1414bb8b0_stacksToResume*)this->stacksToResume)->unk810;
+    unsigned budget = ((Struct_1414bb8b0_stacksToResume*)this->stacksToSuspend)->count;  // src: GUESS (low)
+    budget += ((Struct_1414bb8b0_stacksToResume*)this->stacksToResume)->count;
     budget -= this->waitingLatentReturns.free;
     budget += ((clib::BSTArray<void>*)this->stacksToSuspendOverflow)->size;
     budget += ((clib::BSTArray<void>*)this->stacksToResumeOverflow)->size;

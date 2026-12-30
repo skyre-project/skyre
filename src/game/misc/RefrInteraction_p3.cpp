@@ -2275,7 +2275,7 @@ struct Struct_14078c610_other;
 namespace {
 // Struct_14078c610_arspInteraction: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078c610_arspInteraction {
-    Struct_14078c610_other* unk00;  // 00
+    Struct_14078c610_other* interaction;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078c610_arspInteraction) == 0x8, "Struct_14078c610_arspInteraction layout");
 }
@@ -2284,8 +2284,8 @@ namespace {
 struct Struct_14078c610_other {
     Struct_14078c610_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int otherHandle;                          // 10  src: GUESS (low)
+    int refHandle;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078c610_other) == 0x18, "Struct_14078c610_other layout");
 }
@@ -2318,8 +2318,8 @@ namespace {
 // Struct_14078c720_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078c720_refB {
     unsigned char _pad_0[0x20];
-    Struct_14078c720_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14078c720_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078c720_refB) == 0x30, "Struct_14078c720_refB layout");
 }
@@ -2448,9 +2448,9 @@ bool RefrInteraction::sub_14078c610(void* arspInteraction__p) {
     SKD_FN(14078c610);
     clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
     Struct_14078c610_arspInteraction* arspInteraction /* name src: FO4_PDB */ = (Struct_14078c610_arspInteraction*)arspInteraction__p;
-    Struct_14078c610_other* other = arspInteraction->unk00;  // src: GUESS (medium)
-    if ((int)self->pad14 == other->unk14 &&
-        (int)self->size == other->unk10) {
+    Struct_14078c610_other* other = arspInteraction->interaction;  // src: GUESS (medium)
+    if ((int)self->pad14 == other->refHandle &&
+        (int)self->size == other->otherHandle) {
         int otherResult = (*(int (**)(void*))(other->unk00)->unk18)(other);  // src: GUESS (low)
         if ((*(int (**)(void*))((Struct_14078c610_unk00*)self->data)->unk18)(self) == otherResult)
             return true;
@@ -2477,8 +2477,8 @@ long long RefrInteraction::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS 
     BSPointerHandleManagerInterface_GetSmartPointer(&handleB, &resolvedB);
     Struct_14078c720_refB* refB = resolvedB;  // src: GUESS (low)
     saveBuffer->WriteTag3((unsigned long long)refB);
-    if (refB && ((_InterlockedExchangeAdd((volatile long*)&refB->unk28, -1) - 1) & 0x3ff) == 0)
-        ((NiRefObject*)&refB->unk20)->DeleteThis();
+    if (refB && ((_InterlockedExchangeAdd((volatile long*)&refB->refCount, -1) - 1) & 0x3ff) == 0)
+        ((NiRefObject*)&refB->handleRefObject)->DeleteThis();
     saveBuffer->SaveDataEndian(((Struct_14078c720_self*)self)->unk18, 1);
     return (*(long long (**)(void*, void*))((Struct_14078c720_data*)self->data)->unk50)(self, saveBuffer);
 }

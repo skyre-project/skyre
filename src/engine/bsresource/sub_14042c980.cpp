@@ -20,8 +20,8 @@ namespace {
 // Struct_14042c980_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042c980_pool {
     unsigned char _pad_0[0x160];
-    unsigned long long unk160;          // 160
-    unsigned char unk168[0x8];          // 168  src: SHAPE (embedded object: address only)
+    unsigned long long loader;          // 160  src: GUESS (medium)
+    unsigned char requestPool[0x8];          // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042c980_pool) == 0x170, "Struct_14042c980_pool layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14042c980_pool) == 0x170, "Struct_14042c980_pool lay
 namespace {
 // Struct_14042c980_prevEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042c980_prevEntry {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042c980_prevEntry) == 0x8, "Struct_14042c980_prevEntry layout");
 }
@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_14042c980_prevEntry) == 0x8, "Struct_14042c980_prevE
 namespace {
 // Struct_14042c980_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042c980_oldObj {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14042c980_oldObj) == 0x18, "Struct_14042c980_oldObj layout");
@@ -192,7 +192,7 @@ extern "C" uint64_t sub_14042c980(Struct_14042c980_pool* pool /* src: GUESS (med
         }
 
         if (!stream.p) {
-            BSResource_Entry_GetOrLoadResource(pool, entry, form, (void*)pool->unk160, &stream.p);  // src: GUESS (low)
+            BSResource_Entry_GetOrLoadResource(pool, entry, form, (void*)pool->loader, &stream.p);  // src: GUESS (low)
             if (!stream.p) {
                 result = 1;
                 goto LABEL_52;
@@ -212,7 +212,7 @@ extern "C" uint64_t sub_14042c980(Struct_14042c980_pool* pool /* src: GUESS (med
         uint64_t handle = *(uint64_t*)((uint64_t)entry + 0x10);  // src: GUESS (medium) pooled slot handle
         if (handle) {
             *(uint64_t*)((uint64_t)entry + 0x10) = 0;
-            uint64_t slotBase = (uint64_t)&pool->unk168;  // src: GUESS (medium) start of the slot table
+            uint64_t slotBase = (uint64_t)&pool->requestPool;  // src: GUESS (medium) start of the slot table
             if (handle >= slotBase && handle < slotBase + 0x2000) {
                 Call140eb1100((void*)(handle + 8));
                 uint32_t spinCount2 = 0;  // src: GUESS (medium) backoff counter for slot claim
@@ -246,14 +246,14 @@ extern "C" uint64_t sub_14042c980(Struct_14042c980_pool* pool /* src: GUESS (med
                 StdString str("FRFG0001", 8);  // src: GUESS (high) resource signature
                 volatile long* newObj = (volatile long*)LoadFaceGenNode(&stream.p, (const char*)form, &str);  // src: GUESS (medium)
                 volatile Struct_14042c980_oldObj* oldObj = (Struct_14042c980_oldObj*)entry->entries;  // src: GUESS (medium)
-                if (newObj != &oldObj->unk00) {
+                if (newObj != &oldObj->refCount) {
                     if (newObj) {
                         _InterlockedIncrement(newObj);
                     }
                     *(volatile long**)&entry->entries = newObj;
-                    if (oldObj && _InterlockedExchangeAdd(&oldObj->unk00, -1) == 1) {
+                    if (oldObj && _InterlockedExchangeAdd(&oldObj->refCount, -1) == 1) {
                         FanFgFileDataS_dtor((char*)&oldObj->unk10);
-                        Call140eb1100((char*)&oldObj->unk08);
+                        Call140eb1100((char*)&oldObj->name);
                         CallSizedDelete((void*)oldObj, 0xC8);
                     }
                 }
@@ -271,9 +271,9 @@ extern "C" uint64_t sub_14042c980(Struct_14042c980_pool* pool /* src: GUESS (med
     }
 
 LABEL_52:
-    uint64_t oldA4 = (uint64_t)prevEntry->unk00;  // src: GUESS (medium) previously stored entry
+    uint64_t oldA4 = (uint64_t)prevEntry->entry;  // src: GUESS (medium) previously stored entry
     if ((uint64_t)entry != oldA4) {
-        prevEntry->unk00 = entry;
+        prevEntry->entry = entry;
         BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release((void*)oldA4);
     }
     return result;

@@ -28,14 +28,14 @@ struct Struct_hkbBehaviorGraph_rootGenerator_el_3 {
 namespace {
 // Struct_140bbdc20_boneFlags_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bbdc20_boneFlags_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char boneFlags[0x4];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140bbdc20_modelPose_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bbdc20_modelPose_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char transform[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_140bbdc20_skeleton: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbdc20_skeleton {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parentIndices;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbdc20_skeleton) == 0x20, "Struct_140bbdc20_skeleton layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140bbdc20_wSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbdc20_wSlot {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbdc20_wSlot) == 0x18, "Struct_140bbdc20_wSlot layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140bbdc20_dstHdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbdc20_dstHdr {
     unsigned char _pad_0[0x34];
-    short unk34;  // 34
+    short poseDataOffset;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbdc20_dstHdr) == 0x36, "Struct_140bbdc20_dstHdr layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140bbdc20_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbdc20_h {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short transformOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbdc20_h) == 0x16, "Struct_140bbdc20_h layout");
 }
@@ -79,12 +79,12 @@ namespace {
 // Struct_140bbdc20_dstHdr2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bbdc20_dstHdr2 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int sectionCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0xC];
-    unsigned short unk14;  // 14
+    unsigned short transformOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x1C];
-    unsigned short unk32;               // 32
-    unsigned short unk34;               // 34
+    unsigned short boneCount;               // 32  src: GUESS (medium)
+    unsigned short poseDataOffset;               // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140bbdc20_dstHdr2) == 0x38, "Struct_140bbdc20_dstHdr2 layout");
@@ -174,7 +174,7 @@ extern "C" uint32_t DAT_14325a844;
 extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */, hkaSkeleton* a2, __m128* refFrame /* src: GUESS (medium) */, __m128* forwardDir /* src: GUESS (medium) */, long long* output /* src: GUESS (medium) */) {
     __m128 upVec = kVec4_0_1_0_0;
     Struct_140bbdc20_dstHdr2* outHdr = (Struct_140bbdc20_dstHdr2*)*output;
-    int32_t maxBones = (outHdr->unk04 > 2) ? (int32_t)(int16_t)outHdr->unk32 : 0;
+    int32_t maxBones = (outHdr->sectionCount > 2) ? (int32_t)(int16_t)outHdr->boneCount : 0;
 
     if (!a2)
         return;
@@ -237,7 +237,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */
             boneXf = (__m128*)&((Struct_140bbdc20_modelPose_el*)pose.modelPose)[idx];
         }
         Struct_140bbdc20_h* h = (Struct_140bbdc20_h*)*output;
-        hkVector4_setTransformedPos_a7390(&refPos, (__m128*)((char*)h + (int16_t)h->unk14), boneXf);
+        hkVector4_setTransformedPos_a7390(&refPos, (__m128*)((char*)h + (int16_t)h->transformOffset), boneXf);
     }
 
     uint8_t hasTarget = self->hasTarget;
@@ -434,7 +434,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */
                 if (pose.boneFlags[bIdx * 4] & 1) {
                     int64_t bOff = bIdx * 0x30;
                     char* mBase = pose.modelPose;
-                    int16_t pb = ((int16_t*)((((Struct_140bbdc20_skeleton*)pose.skeleton)->unk18)))[bIdx];
+                    int16_t pb = ((int16_t*)((((Struct_140bbdc20_skeleton*)pose.skeleton)->parentIndices)))[bIdx];
                     if (pb == -1) {
                         Xf* dst = (Xf*)(pose.localPose + bOff);
                         Xf* src = (Xf*)(mBase + bOff);
@@ -524,7 +524,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */
                 __m128 newLocalRot = _mm_shuffle_ps(lrVec, _mm_unpackhi_ps(lrVec, lrW), 0xC4);
 
                 Struct_140bbdc20_wSlot* wSlot = (Struct_140bbdc20_wSlot*)hkaPose_accessBoneLocalSpace(&pose, ((int16_t*)self->boneChainIndicesData)[i]);
-                *(__m128*)&wSlot->unk10 = newLocalRot;
+                *(__m128*)&wSlot->rotation = newLocalRot;
 
                 __m128 crw2 = _mm_shuffle_ps(curRot, curRot, 0xFF);
                 __m128 nlw = _mm_shuffle_ps(newLocalRot, newLocalRot, 0xFF);
@@ -543,12 +543,12 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */
 
             void** syncedPose = (void**)hkaPose_getSyncedPoseLocalSpace(&pose);
             Struct_140bbdc20_dstHdr* dstHdr = (Struct_140bbdc20_dstHdr*)*output;
-            hkString_memCpy((char*)dstHdr + (int16_t)dstHdr->unk34, (char*)*syncedPose, (char*)(uintptr_t)(maxBones * 0x30));
+            hkString_memCpy((char*)dstHdr + (int16_t)dstHdr->poseDataOffset, (char*)*syncedPose, (char*)(uintptr_t)(maxBones * 0x30));
 
             Struct_140bbdc20_dstHdr2* dstHdr2 = (Struct_140bbdc20_dstHdr2*)*output;
-            int32_t nb2 = (dstHdr2->unk04 > 2) ? (int32_t)(int16_t)dstHdr2->unk32 : 0;
+            int32_t nb2 = (dstHdr2->sectionCount > 2) ? (int32_t)(int16_t)dstHdr2->boneCount : 0;
             int32_t nBits = nb2 + 1;
-            uint32_t* maskPtr = (uint32_t*)((char*)dstHdr2 + (int16_t)dstHdr2->unk34 + (int64_t)nb2 * 0x30);
+            uint32_t* maskPtr = (uint32_t*)((char*)dstHdr2 + (int16_t)dstHdr2->poseDataOffset + (int64_t)nb2 * 0x30);
             int32_t nWords = (nBits + 0x1F) >> 5;
             BitField bf;
             bf.words = maskPtr;

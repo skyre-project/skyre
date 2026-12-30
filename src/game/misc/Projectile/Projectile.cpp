@@ -178,7 +178,7 @@ namespace {
 // Struct_1407f8e30_form_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f8e30_form_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f8e30_form_2) == 0x30, "Struct_1407f8e30_form_2 layout");
 }
@@ -205,7 +205,7 @@ namespace {
 // Struct_1407fcab0_collisionShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fcab0_collisionShape {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char filterInfo[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fcab0_collisionShape) == 0x28, "Struct_1407fcab0_collisionShape layout");
 }
@@ -255,7 +255,7 @@ namespace {
 // Struct_1407f8e30_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f8e30_ref {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407f8e30_ref) == 0x100, "Struct_1407f8e30_ref layout");
 }
@@ -264,7 +264,7 @@ namespace {
 // Struct_1407f8e30_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f8e30_DAT_143254a78 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* threatMap;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f8e30_DAT_143254a78) == 0x30, "Struct_1407f8e30_DAT_143254a78 layout");
 }
@@ -273,9 +273,9 @@ namespace {
 // Struct_1407f8e30_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f8e30_form {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // +1A
+    signed char formType;  // +1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x5];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f8e30_form) == 0x28, "Struct_1407f8e30_form layout");
 }
@@ -284,7 +284,7 @@ namespace {
 // Struct_1407fa510_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fa510_objectReference {
     unsigned char _pad_0[0xB0];
-    void* unkB0;  // B0
+    void* explosion;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fa510_objectReference) == 0xB8, "Struct_1407fa510_objectReference layout");
 }
@@ -293,12 +293,12 @@ namespace {
 // Struct_1407fa510_ap3D: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fa510_ap3D {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
+    unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    unsigned char rotationMiddle[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int rotationLast;                 // 68  src: GUESS (low)
+    unsigned int x;                 // 6C  src: GUESS (medium)
+    unsigned int y;                 // 70  src: GUESS (medium)
+    unsigned int z;                 // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fa510_ap3D) == 0x78, "Struct_1407fa510_ap3D layout");
 }
@@ -307,9 +307,9 @@ namespace {
 // Struct_1407fa5d0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fa5d0_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
     unsigned char _pad_24[0x74];
-    char* unk98;  // 98
+    char* target;  // 98  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_1407fa5d0_DAT_1431a5720) == 0xA0, "Struct_1407fa5d0_DAT_1431a5720 layout");
 }
@@ -318,9 +318,9 @@ namespace {
 // Struct_1407fa5d0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fa5d0_data {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x40];
-    float unkC4;  // C4
+    float fadeDuration;  // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fa5d0_data) == 0xC8, "Struct_1407fa5d0_data layout");
 }
@@ -383,11 +383,11 @@ namespace {
 // Struct_1407fcab0_collObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fcab0_collObj {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char rootOffset;  // 05  src: GUESS (medium)
     unsigned char _pad_6[0x1A];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fcab0_collObj) == 0x29, "Struct_1407fcab0_collObj layout");
 }
@@ -427,8 +427,8 @@ namespace {
 // Struct_1408018c0_outRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408018c0_outRecord {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    unsigned char rotationMiddle[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int rotationLast;                          // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408018c0_outRecord) == 0x24, "Struct_1408018c0_outRecord layout");
 }
@@ -437,7 +437,7 @@ namespace {
 // Struct_1408018c0_cachedObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408018c0_cachedObj {
     unsigned char _pad_0[0x9C];
-    unsigned int unk9C;  // 9C
+    unsigned int worldRotationLast;  // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408018c0_cachedObj) == 0xA0, "Struct_1408018c0_cachedObj layout");
 }
@@ -496,8 +496,8 @@ namespace {
 // Struct_1407f8e30_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f8e30_mgr {
     unsigned char _pad_0[0x48];
-    char* unk48;                        // 48
-    char* unk50;                        // 50
+    char* firstProjectile;                        // 48  src: GUESS (low) (field of VATS)
+    char* lastProjectile;                        // 50  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_1407f8e30_mgr) == 0x58, "Struct_1407f8e30_mgr layout");
 }
@@ -515,7 +515,7 @@ namespace {
 // Struct_1407fa5d0_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fa5d0_controller {
     unsigned char _pad_0[0x134];
-    float unk134;  // 134
+    float fade;  // 134  src: GUESS (low) (field of NiPointLight)
 };
 static_assert(sizeof(Struct_1407fa5d0_controller) == 0x138, "Struct_1407fa5d0_controller layout");
 }
@@ -1866,11 +1866,11 @@ void Projectile::Destruct_1407f8e30() {
 
         Struct_1407f8e30_mgr* mgr = (Struct_1407f8e30_mgr*)VATS_pInstance;  // src: GUESS (medium)
         if (mgr) {
-            if (mgr->unk48 == (char*)this) {
+            if (mgr->firstProjectile == (char*)this) {
                 VATS_SetFirstProjectile((char*)mgr, 0);
                 mgr = (Struct_1407f8e30_mgr*)VATS_pInstance;
             }
-            if (mgr->unk50 == (char*)this)
+            if (mgr->lastProjectile == (char*)this)
                 VATS_SetLastProjectile((char*)mgr, 0);
         }
 
@@ -1879,9 +1879,9 @@ void Projectile::Destruct_1407f8e30() {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&id, (char**)&found);
         Struct_1407f8e30_form* form = (Struct_1407f8e30_form*)found;  // src: GUESS (medium)
         if (((this->flags >> 10) & 1) && form) {
-            Struct_1407f8e30_ref* ref = (Struct_1407f8e30_ref*)(form->unk1A == 0x3E ? (char*)form : 0);  // src: GUESS (low)
+            Struct_1407f8e30_ref* ref = (Struct_1407f8e30_ref*)(form->formType == 0x3E ? (char*)form : 0);  // src: GUESS (low)
             if (ref) {
-                char* extra = ref->unkF8;  // src: GUESS (low)
+                char* extra = ref->currentProcess;  // src: GUESS (low)
                 if (extra)
                     AIProcess_SetPlantedExplosive(extra, 0);
             }
@@ -1895,7 +1895,7 @@ void Projectile::Destruct_1407f8e30() {
         }
         this->ClearImpacts();
         if (!TESDataHandler_GetClearingData(g_pTESDataHandler))
-            CombatThreatMap_RemoveThreat(((Struct_1407f8e30_DAT_143254a78*)pCombatManager)->unk28, this);
+            CombatThreatMap_RemoveThreat(((Struct_1407f8e30_DAT_143254a78*)pCombatManager)->threatMap, this);
         operator_delete_sized(this->aimTargetHandle, 4);
         this->aimTargetHandle = 0;
         if (this->unk118) {
@@ -1908,8 +1908,8 @@ void Projectile::Destruct_1407f8e30() {
             h->DecRefCount();
         }
         this->TESObjectREFR::Predestroy();
-        if (form && (_InterlockedDecrement((volatile long*)((Struct_1407f8e30_form_2*)form)->unk28) & 0x3FF) == 0)
-            ((NiRefObject*)&form->unk20)->DeleteThis();
+        if (form && (_InterlockedDecrement((volatile long*)((Struct_1407f8e30_form_2*)form)->refCount) & 0x3FF) == 0)
+            ((NiRefObject*)&form->handleRefObject)->DeleteThis();
     }
     ReleaseRef((char*)this->clonePoolKey);
     NiPointer_Release_9adc0(&this->muzzleFlashDBHandle);
@@ -2041,7 +2041,7 @@ long long Projectile::PostLoad3D(void* ap3D /* name src: FO4_PDB */) {
     long long result = 0;  // src: GUESS (medium) (return value of the Get3D2 fallback / tail word)
     // slot 0xB4 (IsPermanent): when true, copy the object reference's +0xB0 pointer into explosion
     if (this->IsPermanent()) {
-        *(void**)&this->explosion = ((Struct_1407fa510_objectReference*)this->data.objectReference)->unkB0;
+        *(void**)&this->explosion = ((Struct_1407fa510_objectReference*)this->data.objectReference)->explosion;
     }
     // no destination supplied: fall back to the 3D object returned by slot 0x70 (Get3D2)
     if (!ap3D) {
@@ -2050,15 +2050,15 @@ long long Projectile::PostLoad3D(void* ap3D /* name src: FO4_PDB */) {
         if (!ap3D)
             return result;
     }
-    ((Struct_1407fa510_ap3D*)ap3D)->unk6C = *(unsigned int*)&this->data.location.x;
-    ((Struct_1407fa510_ap3D*)ap3D)->unk70 = *(unsigned int*)&this->data.location.y;
-    ((Struct_1407fa510_ap3D*)ap3D)->unk74 = *(unsigned int*)&this->data.location.z;
+    ((Struct_1407fa510_ap3D*)ap3D)->x = *(unsigned int*)&this->data.location.x;
+    ((Struct_1407fa510_ap3D*)ap3D)->y = *(unsigned int*)&this->data.location.y;
+    ((Struct_1407fa510_ap3D*)ap3D)->z = *(unsigned int*)&this->data.location.z;
     M3 tmp;  // src: GUESS (medium) (scratch 3x3 rotation matrix built by FromEulerAnglesXYZ)
     NiMatrix3_FromEulerAnglesZXY(&tmp, this->data.angle.z, this->data.angle.x, this->data.angle.y);  // retail xmm1 = [+0x50], xmm2 = [+0x48], xmm3 = [+0x4c]
     result = tmp.tail;
-    *(__m128*)((Struct_1407fa510_ap3D*)ap3D)->unk48 = tmp.lo;
-    *(__m128*)((Struct_1407fa510_ap3D*)ap3D)->unk58 = tmp.hi;
-    ((Struct_1407fa510_ap3D*)ap3D)->unk68 = result;
+    *(__m128*)((Struct_1407fa510_ap3D*)ap3D)->local = tmp.lo;
+    *(__m128*)((Struct_1407fa510_ap3D*)ap3D)->rotationMiddle = tmp.hi;
+    ((Struct_1407fa510_ap3D*)ap3D)->rotationLast = result;
     return result;
 }
 
@@ -2081,7 +2081,7 @@ void Projectile::Update(float dt) {
             } else {
                 RefGuard ref;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
-                if (ref.p == ((Struct_1407fa5d0_DAT_1431a5720*)VATS_pInstance)->unk98) {
+                if (ref.p == ((Struct_1407fa5d0_DAT_1431a5720*)VATS_pInstance)->target) {
                     dt *= VATS_GetTargetUpdateMult(VATS_pInstance);
                 }
             }
@@ -2089,7 +2089,7 @@ void Projectile::Update(float dt) {
 
         if ((this->flags >> 5) & 1) {
             Struct_1407fa5d0_data* data = (Struct_1407fa5d0_data*)this->data.objectReference;
-            float rem = this->alpha - (dt / data->unkC4);
+            float rem = this->alpha - (dt / data->fadeDuration);
             this->alpha = rem;
             if (rem <= 0.0f) {
                 *(uint32_t*)&self->alpha = 0;
@@ -2131,15 +2131,15 @@ void Projectile::Update(float dt) {
             __m128 v = _mm_set_ss(this->alpha);
             v = _mm_min_ss(v, _mm_set_ss(kFloat_1_copy10));
             v = _mm_max_ss(v, _mm_setzero_ps());
-            controller->unk134 = _mm_cvtss_f32(v);
+            controller->fade = _mm_cvtss_f32(v);
         }
 
-        if (this->shooter == hPlayer && ((Struct_1407fa5d0_DAT_1431a5720*)VATS_pInstance)->unk20 == 4) {
+        if (this->shooter == hPlayer && ((Struct_1407fa5d0_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
             int* mode = VATS_GetFirstQueuedCommand(VATS_pInstance);
             if (mode) {
                 Struct_1407fa5d0_data* data = (Struct_1407fa5d0_data*)this->data.objectReference;
                 if (data) {
-                    uint32_t typeMask = data->unk80 & 0x7F0000;
+                    uint32_t typeMask = data->flags & 0x7F0000;
                     VATS* vatsMgr = (VATS*)VATS_pInstance;
                     if (((char*)self == (char*)vatsMgr->firstProjectile || (char*)self == (char*)vatsMgr->lastProjectile) &&
                         (unsigned)(*mode - 3) <= 1 &&
@@ -2556,14 +2556,14 @@ bool Projectile::TestProjectileInTriggerZone() {
                 if (hitIndex >= count)
                     break;
                 Struct_1407fcab0_collObj* collObj = (Struct_1407fcab0_collObj*)*(char**)entry;  // src: GUESS (low)
-                collObj = (Struct_1407fcab0_collObj*)((char*)collObj + (collObj->unk05));
-                if (collObj->unk28 == 2) {
-                    Struct_1407fcab0_owner* owner = (Struct_1407fcab0_owner*)((char*)collObj + collObj->unk20);  // src: GUESS (low)
+                collObj = (Struct_1407fcab0_collObj*)((char*)collObj + (collObj->rootOffset));
+                if (collObj->broadPhaseType == 2) {
+                    Struct_1407fcab0_owner* owner = (Struct_1407fcab0_owner*)((char*)collObj + collObj->ownerOffset);  // src: GUESS (low)
                     if (owner) {
                         Struct_1407fcab0_shapeInfo* shapeInfo = owner->shapeInfo;  // src: GUESS (low)
                         if (shapeInfo) {
                             Struct_1407fcab0_collisionShape* collisionShape = shapeInfo->collisionShape;  // src: GUESS (low)
-                            Struct_1407fcab0_shapeData* shapeData = (Struct_1407fcab0_shapeData*)(collisionShape ? (char*)&collisionShape->unk20 : nullptr);  // src: GUESS (low)
+                            Struct_1407fcab0_shapeData* shapeData = (Struct_1407fcab0_shapeData*)(collisionShape ? (char*)&collisionShape->filterInfo : nullptr);  // src: GUESS (low)
                             uint32_t layerInfo = 0;  // src: GUESS (medium)
                             if (collisionShape && shapeData)
                                 layerInfo = shapeData->layerInfo;
@@ -3451,15 +3451,15 @@ __int64 Projectile::GetRotation(char* outRecord /* src: GUESS (medium) */, char*
     SKD_FN(1408018c0);
     __int64 retValue = 0;  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)outRecord, _mm_loadu_si128((const __m128i*)NiMatrix3_IDENTITY));
-    _mm_storeu_si128((__m128i*)&((Struct_1408018c0_outRecord*)outRecord)->unk10[0], _mm_loadu_si128((const __m128i*)g_Sun_Update_float));
-    ((Struct_1408018c0_outRecord*)outRecord)->unk20 = (g_Sun_Update_float_2);
+    _mm_storeu_si128((__m128i*)&((Struct_1408018c0_outRecord*)outRecord)->rotationMiddle[0], _mm_loadu_si128((const __m128i*)g_Sun_Update_float));
+    ((Struct_1408018c0_outRecord*)outRecord)->rotationLast = (g_Sun_Update_float_2);
     if ((int)this->desiredTarget == (BSUntypedPointerHandle_16_10_hNull) ||
         !this->ShouldUseDesiredTarget()) {
         if (cachedObj || (retValue = (__int64)this->GetFireNode(), (cachedObj = (char*)retValue) != 0)) {
             *(__m128i*)outRecord = _mm_loadu_si128((const __m128i*)&((NiAVObject*)cachedObj)->world.rotate.entry[0][0]);
-            *(__m128i*)((Struct_1408018c0_outRecord*)outRecord)->unk10 = _mm_loadu_si128((const __m128i*)&((NiAVObject*)cachedObj)->world.rotate.entry[1][1]);
-            retValue = ((Struct_1408018c0_cachedObj*)cachedObj)->unk9C;
-            ((Struct_1408018c0_outRecord*)outRecord)->unk20 = retValue;
+            *(__m128i*)((Struct_1408018c0_outRecord*)outRecord)->rotationMiddle = _mm_loadu_si128((const __m128i*)&((NiAVObject*)cachedObj)->world.rotate.entry[1][1]);
+            retValue = ((Struct_1408018c0_cachedObj*)cachedObj)->worldRotationLast;
+            ((Struct_1408018c0_outRecord*)outRecord)->rotationLast = retValue;
         }
     } else {
         unsigned targetHandle = this->desiredTarget;  // src: GUESS (medium)
@@ -3648,7 +3648,7 @@ bool Projectile::Check3DLoaded() {
                     (((attachRef->stateFlags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0) {
                     return false;
                 }
-                NiObject* clonedNode = NiObject_Clone_dc850((void**)((Struct_1407f8e30_DAT_143254a78*)self->muzzleFlashDBHandle.entry)->unk28);  // src: GUESS (medium)
+                NiObject* clonedNode = NiObject_Clone_dc850((void**)((Struct_1407f8e30_DAT_143254a78*)self->muzzleFlashDBHandle.entry)->threatMap);  // src: GUESS (medium)
                 NiObject* prevClone = self->clonePoolKey;  // src: GUESS (medium)
                 if (prevClone != (void*)clonedNode) {
                     if (clonedNode) {

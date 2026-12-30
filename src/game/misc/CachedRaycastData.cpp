@@ -24,7 +24,7 @@ namespace {
 // Struct_14054b280_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b280_data {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054b280_data) == 0x28, "Struct_14054b280_data layout");
 }
@@ -34,7 +34,7 @@ namespace {
 struct Struct_14054b280_cacheEntry {
     unsigned char _pad_0[0x18];
     char* link;                        // 18  src: GUESS (low)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054b280_cacheEntry) == 0x28, "Struct_14054b280_cacheEntry layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14054b280_dataHdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b280_dataHdr {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054b280_dataHdr) == 0x30, "Struct_14054b280_dataHdr layout");
 }
@@ -52,9 +52,9 @@ namespace {
 // Struct_14054b280_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b280_entry {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054b280_entry) == 0x29, "Struct_14054b280_entry layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_14054b280_lockObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b280_lockObj {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* havokWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054b280_lockObj) == 0x438, "Struct_14054b280_lockObj layout");
 }
@@ -338,10 +338,10 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
             Struct_14054b280_cacheEntry* cacheEntry = (Struct_14054b280_cacheEntry*)graph->GetBodyImpl();  // src: GUESS (low) cache entry
             if (cacheEntry) {
                 LockGuard lock1((char*)this->world);
-                Struct_14054b280_entry* entry = (Struct_14054b280_entry*)&cacheEntry->unk20;  // src: GUESS (low) entry header
-                unsigned char kind = entry->unk28;  // src: GUESS (low) entry kind
+                Struct_14054b280_entry* entry = (Struct_14054b280_entry*)&cacheEntry->collidable;  // src: GUESS (low) entry header
+                unsigned char kind = entry->broadPhaseType;  // src: GUESS (low) entry kind
                 if (kind == 2) {
-                    if ((char*)entry + entry->unk20 != nullptr) {
+                    if ((char*)entry + entry->ownerOffset != nullptr) {
                         Struct_14054b280_link* link = (Struct_14054b280_link*)cacheEntry->link;  // src: GUESS (low) linked node
                         if (link) {
                             char* nextObj = (char*)link->nextObj;  // src: GUESS (low) next object
@@ -354,7 +354,7 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
                         }
                     }
                 } else if (kind == 1) {
-                    char* resolved = (char*)entry + entry->unk20;  // src: GUESS (low) resolved sub-object
+                    char* resolved = (char*)entry + entry->ownerOffset;  // src: GUESS (low) resolved sub-object
                     if (resolved) {
                         *(char**)&this->rigidBody = resolved;
                     }
@@ -369,12 +369,12 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
                     bhkWorldObject* world = collObj->body;  // src: GUESS (medium) body / world object
                     if (world) {
                         Struct_14054b280_lockObj* lockObj = (Struct_14054b280_lockObj*)((char* (*)(char*))(*(bhkWorldObject_vtbl**)world)->GetWorld1)((char*)world);  // src: GUESS (low) lock owner
-                        *(char**)&this->world = lockObj ? (char*)lockObj->unk430 : nullptr;
+                        *(char**)&this->world = lockObj ? (char*)lockObj->havokWorld : nullptr;
                         Struct_14054b280_data* data = (Struct_14054b280_data*)world->referencedObject;  // src: GUESS (low) body data
-                        Struct_14054b280_dataHdr* dataHdr = (Struct_14054b280_dataHdr*)(data ? (char*)&data->unk20 : nullptr);  // src: GUESS (low) data header
+                        Struct_14054b280_dataHdr* dataHdr = (Struct_14054b280_dataHdr*)(data ? (char*)&data->collidable : nullptr);  // src: GUESS (low) data header
                         unsigned int result = 0;  // src: GUESS (low) high half of header flags
                         if (data && dataHdr) {
-                            result = dataHdr->unk2C >> 16;
+                            result = dataHdr->collisionFilterInfo >> 16;
                         }
                         this->group = result;
                     }

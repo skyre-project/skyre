@@ -12,7 +12,7 @@ namespace {
 // Struct_14125b1d0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14125b1d0_rec {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* text;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14125b1d0_rec) == 0x10, "Struct_14125b1d0_rec layout");
 }
@@ -24,11 +24,11 @@ extern "C" bool sub_14125b1d0(Struct_14125b1d0_rec* rec) {
     bool r;
     if (((int*)rec)[1] != -1 || ((int*)rec)[0] != -1) {
         const char* s = str_Empty_19;
-        if (rec->unk08) s = rec->unk08;
+        if (rec->text) s = rec->text;
         if (_stricmp(s, str_Empty_19) != 0) {
             if (((int*)rec)[0] == 2) {
                 const char* t = str_Empty_19;
-                if (rec->unk08) t = rec->unk08;
+                if (rec->text) t = rec->text;
                 unsigned long long n = -1;
                 do { ++n; } while (n[t] != 0);
                 if (n <= 0x20) goto zero;
@@ -41,6 +41,6 @@ zero:
     r = false;
 done:
     FreeBlockAndNull((int*)rec + 6);
-    FreeBlockAndNull(&rec->unk08);
+    FreeBlockAndNull(&rec->text);
     return r;
 }

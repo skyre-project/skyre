@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_140eff980_findNode_entry) == 0x18, "Struct_140eff980
 namespace {
 // Struct_140f004d0_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f004d0_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140f004d0_buckets_el) == 0x18, "Struct_140f004d0_buckets_el layout");
@@ -55,7 +55,7 @@ namespace {
 // Struct_140f004d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f004d0_this {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f004d0_this) == 0x8, "Struct_140f004d0_this layout");
 }
@@ -628,10 +628,10 @@ char NiDefaultAVObjectPalette::Insert(unsigned long long* key__p /* src: GUESS (
     L13:
         NiDefaultAVObjectPalette_Resize(this);
     }
-    mask = ((Struct_140f004d0_this*)this)->unk04 - 1;
-    bucket = (HNode*)((Struct_140f004d0_buckets_el*)buckets)[(hashValue & (unsigned)mask)].unk00;
+    mask = ((Struct_140f004d0_this*)this)->capacity - 1;
+    bucket = (HNode*)((Struct_140f004d0_buckets_el*)buckets)[(hashValue & (unsigned)mask)].key;
     if (bucket->next) {
-        cur = &((HNode*)buckets)[(hashValue & (unsigned)(((Struct_140f004d0_this*)this)->unk04 - 1))];
+        cur = &((HNode*)buckets)[(hashValue & (unsigned)(((Struct_140f004d0_this*)this)->capacity - 1))];
         do {
             if (cur->key == (unsigned long long)key->data) {
                 cur->val = *value;
@@ -647,14 +647,14 @@ char NiDefaultAVObjectPalette::Insert(unsigned long long* key__p /* src: GUESS (
         do {
             freeIdx = mask & (freeIdx - 1);
             *(uint32_t*)&this->unk0C = freeIdx;
-            candidate = (HNode*)((Struct_140f004d0_buckets_el*)buckets)[freeIdx].unk00;
+            candidate = (HNode*)((Struct_140f004d0_buckets_el*)buckets)[freeIdx].key;
             if (candidate->next)
                 candidate = freeNode;
             freeNode = candidate;
         } while (!candidate);
         this->_refCount = refCount - 1;
         BSCRC32_CRC_8Bytes(hashBuf, bucket->key);
-        homeHead = &((HNode*)buckets)[(hashBuf[0] & (unsigned)(((Struct_140f004d0_this*)this)->unk04 - 1))];
+        homeHead = &((HNode*)buckets)[(hashBuf[0] & (unsigned)(((Struct_140f004d0_this*)this)->capacity - 1))];
         // Collision: the occupying node is not in its home bucket, so it moves to the free slot.
         if (bucket == homeHead) {
             nextNode = bucket->next;

@@ -284,15 +284,15 @@ namespace {
 // Struct_140350a40_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140350a40_child {
     unsigned char _pad_0[0x48];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
+    unsigned int rotationXx;                 // 48  src: GUESS (medium)
+    unsigned int rotationXy;                 // 4C  src: GUESS (medium)
+    unsigned int rotationXz;                 // 50  src: GUESS (medium)
+    unsigned int rotationYx;                 // 54  src: GUESS (medium)
+    unsigned int rotationYy;                 // 58  src: GUESS (medium)
+    unsigned int rotationYz;                 // 5C  src: GUESS (medium)
+    unsigned int rotationZx;                 // 60  src: GUESS (medium)
+    unsigned int rotationZy;                 // 64  src: GUESS (medium)
+    unsigned int rotationZz;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 }
@@ -904,18 +904,18 @@ void Script::SetAngleBase_140350a40(TESObjectREFR* self, char axis /* src: GUESS
             // copy the 9-dword matrix block from the rotated node into the child transform
             Struct_1402da3d0* matrixSrc = self->GetOrientation((Struct_1402da3d0*)matrixBuf);  // src: GUESS (medium)
             unsigned int matrixWordA = ((unsigned int*)matrixSrc)[1], w2 = ((unsigned int*)matrixSrc)[2], w3 = ((unsigned int*)matrixSrc)[3];  // src: GUESS (low)
-            child->unk48 = ((unsigned int*)matrixSrc)[0];
-            child->unk4C = matrixWordA;
-            child->unk50 = w2;
-            child->unk54 = w3;
+            child->rotationXx = ((unsigned int*)matrixSrc)[0];
+            child->rotationXy = matrixWordA;
+            child->rotationXz = w2;
+            child->rotationYx = w3;
             matrixWordA = ((unsigned int*)matrixSrc)[5];
             w2 = ((unsigned int*)matrixSrc)[6];
             w3 = ((unsigned int*)matrixSrc)[7];
-            child->unk58 = matrixSrc->unk10;
-            child->unk5C = matrixWordA;
-            child->unk60 = w2;
-            child->unk64 = w3;
-            child->unk68 = matrixSrc->unk20;
+            child->rotationYy = matrixSrc->unk10;
+            child->rotationYz = matrixWordA;
+            child->rotationZx = w2;
+            child->rotationZy = w3;
+            child->rotationZz = matrixSrc->unk20;
             ((void (*)(void* node /* src: GUESS (medium) */, int flag /* src: GUESS (medium) */))bhkNiCollisionObject_ResetSim)(child, 1);
         }
     }

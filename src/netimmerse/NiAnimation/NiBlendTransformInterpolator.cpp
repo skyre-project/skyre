@@ -17,12 +17,12 @@
 namespace {
 // Struct_140f67d10_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f67d10_out {
-    unsigned int unk00;  // 00
+    unsigned int translateX;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x8];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned char rotation[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int rotationX;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x8];
-    unsigned int unk1C;  // 1C
+    unsigned int scale;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f67d10_out) == 0x20, "Struct_140f67d10_out layout");
 }
@@ -140,17 +140,17 @@ bool NiBlendTransformInterpolator::Update1(float time /* src: GUESS (medium) */,
         unsigned negMaxBits = 0xFF7FFFFFu;  // src: GUESS (high)
         float negMax = *(float*)&negMaxBits;  // src: GUESS (high)
         if (evalTime == negMax) {
-            ((Struct_140f67d10_out*)out)->unk00 = 0xFF7FFFFFu;
+            ((Struct_140f67d10_out*)out)->translateX = 0xFF7FFFFFu;
             result = false;
-            ((Struct_140f67d10_out*)out)->unk10 = 0xFF7FFFFFu;
-            ((Struct_140f67d10_out*)out)->unk1C = 0xFF7FFFFFu;
+            ((Struct_140f67d10_out*)out)->rotationX = 0xFF7FFFFFu;
+            ((Struct_140f67d10_out*)out)->scale = 0xFF7FFFFFu;
         } else {
             NiKeyBasedInterpolator* interp = this->singleInterpolator;  // src: GUESS (high)
             typedef bool (*UpdateFn)(void*, float, void*, void*);
             UpdateFn fn = ((UpdateFn)(*(const NiInterpolator_vtbl**)interp)->Update1);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
             if (fn(interp, evalTime, target, out)) {
-                if (*(float*)&((Struct_140f67d10_out*)out)->unk10 != negMax) {
-                    NiQuaternion q = *(NiQuaternion*)((Struct_140f67d10_out*)out)->unk0C;  // src: GUESS (medium)
+                if (*(float*)&((Struct_140f67d10_out*)out)->rotationX != negMax) {
+                    NiQuaternion q = *(NiQuaternion*)((Struct_140f67d10_out*)out)->rotation;  // src: GUESS (medium)
                     float lenSq = q.w * q.w + q.x * q.x + q.y * q.y + q.z * q.z;  // src: GUESS (medium)
                     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
                     float inv = 1.0f / len;  // src: GUESS (medium)
@@ -158,14 +158,14 @@ bool NiBlendTransformInterpolator::Update1(float time /* src: GUESS (medium) */,
                     q.x *= inv;
                     q.y *= inv;
                     q.z *= inv;
-                    *(NiQuaternion*)((Struct_140f67d10_out*)out)->unk0C = q;
+                    *(NiQuaternion*)((Struct_140f67d10_out*)out)->rotation = q;
                 }
                 result = true;
             } else {
-                ((Struct_140f67d10_out*)out)->unk00 = 0xFF7FFFFFu;
+                ((Struct_140f67d10_out*)out)->translateX = 0xFF7FFFFFu;
                 result = false;
-                ((Struct_140f67d10_out*)out)->unk10 = 0xFF7FFFFFu;
-                ((Struct_140f67d10_out*)out)->unk1C = 0xFF7FFFFFu;
+                ((Struct_140f67d10_out*)out)->rotationX = 0xFF7FFFFFu;
+                ((Struct_140f67d10_out*)out)->scale = 0xFF7FFFFFu;
             }
         }
     } else if (count != 0) {

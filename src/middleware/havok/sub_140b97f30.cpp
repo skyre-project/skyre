@@ -9,7 +9,7 @@
 namespace {
 // Struct_140b97f30_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b97f30_base_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char namedVariant[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140b97f30_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b97f30_data_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char variant[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -25,8 +25,8 @@ namespace {
 // Struct_140b97f30_el: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b97f30_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char className[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char variant[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b97f30_el) == 0x18, "Struct_140b97f30_el layout");
 }
@@ -35,8 +35,8 @@ namespace {
 // Struct_140b97f30_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b97f30_e {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    char* unk10;                        // 10
+    unsigned char className[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* variantObject;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b97f30_e) == 0x18, "Struct_140b97f30_e layout");
 }
@@ -76,8 +76,8 @@ extern "C" bool* sub_140b97f30(bool* object /* src: GUESS (low) */, hkClass* kla
     Struct_140b97f30_e* e = (Struct_140b97f30_e*)&((Struct_140b97f30_base_el*)base)[i];
     if (e) {
         hkStringPtr_ctor_a76c0((char*)e);
-        hkStringPtr_ctor_a76c0((char*)&e->unk08);
-        e->unk10 = 0;
+        hkStringPtr_ctor_a76c0((char*)&e->className);
+        e->variantObject = 0;
         i = arr.n;
         base = arr.data;
     }
@@ -85,19 +85,19 @@ extern "C" bool* sub_140b97f30(bool* object /* src: GUESS (low) */, hkClass* kla
     Struct_140b97f30_el* el = (Struct_140b97f30_el*)&((Struct_140b97f30_base_el*)base)[i];
     unsigned long long nameBits = hkClass_getName((char*)streamWriter);
     hkStringPtr_ctor_a77f0(el, (void*)nameBits);
-    hkRefVariant_set(&el->unk10, klass, streamWriter);
+    hkRefVariant_set(&el->variant, klass, streamWriter);
     void* classToSave;
-    if (hkaInterleavedUncompressedAnimation_dtor_fab20(&el->unk10)) {
-        void* saveClass = hkaInterleavedUncompressedAnimation_dtor_fab20(&el->unk10);
+    if (hkaInterleavedUncompressedAnimation_dtor_fab20(&el->variant)) {
+        void* saveClass = hkaInterleavedUncompressedAnimation_dtor_fab20(&el->variant);
         classToSave = (void*)hkClass_getName((char*)saveClass);
     } else {
         classToSave = 0;
     }
-    hkStringPtr_ctor_a77f0(&el->unk08, classToSave);
+    hkStringPtr_ctor_a77f0(&el->className, classToSave);
     hkpHavokSnapshot_save_98100(object, &arr, hkRootLevelContainerClass, writer, flagsIn, extraIn, 0);
     long long k = arr.n - 1;
     if (k >= 0) {
-        void** p = (void**)&((Struct_140b97f30_data_el*)arr.data)[k].unk10[0];
+        void** p = (void**)&((Struct_140b97f30_data_el*)arr.data)[k].variant[0];
         do {
             if ((*p))
                 hkReferencedObject_RemoveReference((RefObj*)*p);

@@ -10,14 +10,14 @@
 namespace {
 // Struct_1404db970_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404db970_arr_el {
-    unsigned char unk00[0x24];  // 00
+    unsigned char avoidNode[0x24];  // 00  src: GUESS (low)
 };
 }
 namespace {
 // Struct_1404db970_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404db970_node {
     unsigned char _pad_0[0xC0];
-    char* unkC0;  // C0
+    char* movementState;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404db970_node) == 0xC8, "Struct_1404db970_node layout");
 }
@@ -25,18 +25,18 @@ namespace {
 // Struct_1404db970_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404db970_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404db970_arr) == 0x18, "Struct_1404db970_arr layout");
 }
 namespace {
 // Struct_1404db970_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404db970_rec {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int x;                          // 00  src: GUESS (medium)
+    int y;                          // 04  src: GUESS (medium)
+    int z;                          // 08  src: GUESS (medium)
     unsigned char unk0C[0x8];           // 0C
     int unk14;                          // 14
     float sphereRadius;                        // 18  src: GUESS (low)
@@ -90,7 +90,7 @@ char Pathing__AddAvoidNodesForActorFunctor::sub_1404db970(void* handle /* src: G
         float dy = this->thisActorLocation.y - node->data.location.y;  // src: GUESS (medium)
         float dx = this->thisActorLocation.x - node->data.location.x;  // src: GUESS (medium)
         float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
-        float radius = ((IMovementState*)&((Struct_1404db970_node*)node)->unkC0)->DoGetMovementRadius();  // src: GUESS (medium)
+        float radius = ((IMovementState*)&((Struct_1404db970_node*)node)->movementState)->DoGetMovementRadius();  // src: GUESS (medium)
         float limit = radius + this->maxDistance;  // src: GUESS (medium)
         if (distSq < limit * limit) {
             float sphereRadius = radius + this->thisActorRadius;  // src: GUESS (medium)
@@ -98,13 +98,13 @@ char Pathing__AddAvoidNodesForActorFunctor::sub_1404db970(void* handle /* src: G
             unsigned slot;  // src: GUESS (medium)
             {
                 RetailHeapFn f(((char*)arr));  // src: GUESS (low)
-                slot = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 0x24);
+                slot = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 0x24);
             }
             if (slot != 0xffffffffu) {
                 Struct_1404db970_rec* rec = (Struct_1404db970_rec*)&((Struct_1404db970_arr_el*)(*(char**)arr))[(unsigned long long)slot];  // src: GUESS (medium)
-                rec->unk00 = *(int*)&node->data.location.x;
-                rec->unk04 = *(int*)&node->data.location.y;
-                rec->unk08 = *(int*)&node->data.location.z;
+                rec->x = *(int*)&node->data.location.x;
+                rec->y = *(int*)&node->data.location.y;
+                rec->z = *(int*)&node->data.location.z;
                 (*(long long*)&rec->unk0C) = 0;
                 rec->unk14 = 0;
                 rec->sphereRadius = sphereRadius;

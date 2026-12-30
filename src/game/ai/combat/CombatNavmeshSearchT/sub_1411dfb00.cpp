@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1411dfb00_entry) == 0x10, "Struct_1411dfb00_entry la
 namespace {
 // Struct_1411dfb00_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfb00_outPtr {
-    void* unk00;  // 00
+    void* navmeshInfo;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dfb00_outPtr) == 0x8, "Struct_1411dfb00_outPtr layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_1411dfb00_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfb00_rec {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
+    unsigned int navmeshId;                 // 04  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411dfb00_rec) == 0x10, "Struct_1411dfb00_rec layout");
@@ -50,18 +50,18 @@ extern "C" char sub_1411dfb00(CombatNavmeshSearchT* self /* src: GUESS (medium) 
             if ((unsigned)idx < self->nodeMapFree)
                 rec = (Struct_1411dfb00_rec*)(((char*)self->unk40) + 0xC * idx);
         }
-        if (rec->unk04) {
+        if (rec->navmeshId) {
             void* obj = *(void**)BSNavmeshInfoMap_pInstance;  // src: GUESS (medium)
-            Opaque_1411dfb00_result* result = (Opaque_1411dfb00_result*)((BSNavmeshInfoMap*)obj)->GetNavmeshInfo(rec->unk04);  // src: GUESS (medium) (+0x62 edx = rec[4])
-            outPtr->unk00 = result;
+            Opaque_1411dfb00_result* result = (Opaque_1411dfb00_result*)((BSNavmeshInfoMap*)obj)->GetNavmeshInfo(rec->navmeshId);  // src: GUESS (medium) (+0x62 edx = rec[4])
+            outPtr->navmeshInfo = result;
             if (result) {
-                *outU16 = rec->unk08;
+                *outU16 = rec->triangleIndex;
                 return 1;
             }
         }
         return 0;
     } else {
-        outPtr->unk00 = self->unk110;
+        outPtr->navmeshInfo = self->unk110;
         *outU16 = *(unsigned short*)((char*)entry + 2 * (unsigned)slot + 6);
         return 1;
     }

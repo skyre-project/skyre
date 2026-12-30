@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1402492f0_unk00) == 0x302D0, "Struct_1402492f0_unk00
 namespace {
 // Struct_1402492f0_renderState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402492f0_renderState {
-    Struct_1402492f0_unk00* unk00;      // 00
+    Struct_1402492f0_unk00* cullingProcess;      // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -129,11 +129,11 @@ extern "C" int sub_1402492f0(GridCellArray* grid /* src: GUESS (low) */, Struct_
                                         node->unkF4 &= ~1u;
                                         {
                                             RenderCtx ctx;
-                                            ctx.m_00.set((RefObj*)renderState->unk00->unk302C8);
+                                            ctx.m_00.set((RefObj*)renderState->cullingProcess->unk302C8);
                                             ctx.m_50 = 3;
                                             ctx.m_40.set(node);
                                             ctx.m_60 = 0;
-                                            ctx.m_10.set((RefObj*)renderState->unk00->unk302B8);
+                                            ctx.m_10.set((RefObj*)renderState->cullingProcess->unk302B8);
                                             BSCullingProcess_Process_2b740(&ctx, 0, 0);
                                             if (savedFlag) {
                                                 node->unkF4 |= 1u;

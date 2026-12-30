@@ -14,8 +14,8 @@ namespace {
 // Struct_1415d0110_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d0110_container {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    long long unk40;                    // 40
+    void* entries;                        // 38  src: GUESS (medium)
+    long long entriesEnd;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d0110_container) == 0x48, "Struct_1415d0110_container layout");
 }
@@ -65,7 +65,7 @@ extern "C" char sub_1415d0110(Struct_1415d0110_container* container /* src: GUES
     BSString_Set_0d710(&keyStorage, keyName, 0);
     size_t idx = 0;  // src: GUESS (medium)
     Opaque_1415d0110_keyData* keyData = (Opaque_1415d0110_keyData*)keyStorage.p;  // src: GUESS (medium)
-    if (((container->unk40 - (long long)container->unk38) >> 3) == 0)
+    if (((container->entriesEnd - (long long)container->entries) >> 3) == 0)
         goto L21;
     for (;;) {
         BSStr entryStr;  // src: GUESS (medium)
@@ -75,7 +75,7 @@ extern "C" char sub_1415d0110(Struct_1415d0110_container* container /* src: GUES
         if (keyData)
             entrySrc = (const char*)keyData;
         BSString_Set_0d710(&entryStr, entrySrc, 0);
-        Struct_1415d0110_entry* entry = (Struct_1415d0110_entry*)((char**)container->unk38)[idx];  // src: GUESS (medium)
+        Struct_1415d0110_entry* entry = (Struct_1415d0110_entry*)((char**)container->entries)[idx];  // src: GUESS (medium)
         const char* entryName = str_Empty_19;  // src: GUESS (medium)
         if (entry->entryName)
             entryName = (const char*)entry->entryName;
@@ -97,7 +97,7 @@ extern "C" char sub_1415d0110(Struct_1415d0110_container* container /* src: GUES
         }
         if (!cmp)
             break;
-        if (++idx >= (size_t)((container->unk40 - (long long)container->unk38) >> 3))
+        if (++idx >= (size_t)((container->entriesEnd - (long long)container->entries) >> 3))
             goto L21;
     }
     if (keyData)

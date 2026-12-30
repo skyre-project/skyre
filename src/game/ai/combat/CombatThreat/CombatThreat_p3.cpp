@@ -22,7 +22,7 @@ namespace {
 // Struct_140863f50_cachedBasis: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140863f50_cachedBasis {
     unsigned char _pad_0[0x230];
-    float unk230;  // 230
+    float linearVelocity;  // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140863f50_cachedBasis) == 0x234, "Struct_140863f50_cachedBasis layout");
 }
@@ -112,7 +112,7 @@ void CombatThreat::UpdateThreatDirection(Projectile* projectile /* src: GUESS (m
                 bhkWorldObject* cachedNode = (bhkWorldObject*)self->unk50;  // src: GUESS (medium)
                 if (cachedNode) {
                     Struct_140863f50_cachedBasis* cachedBasis = (Struct_140863f50_cachedBasis*)cachedNode->referencedObject;  // src: GUESS (medium)
-                    float* basisVec = cachedBasis ? (float*)&cachedBasis->unk230 : kVec4_Zero_copy2;  // src: GUESS (medium)
+                    float* basisVec = cachedBasis ? (float*)&cachedBasis->linearVelocity : kVec4_Zero_copy2;  // src: GUESS (medium)
                     dir[0] = basisVec[0] * 69.991249f;
                     dir[1] = basisVec[1] * 69.991249f;
                     dir[2] = basisVec[2] * 69.991249f;

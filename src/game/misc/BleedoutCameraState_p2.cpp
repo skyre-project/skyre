@@ -19,9 +19,9 @@ namespace {
 // Struct_1408f3d40_camObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f3d40_camObj {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    unsigned char rotationUpper[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationLower[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int rotationLast;                 // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f3d40_camObj) == 0x6C, "Struct_1408f3d40_camObj layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_1408f3d40_camObj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f3d40_camObj2 {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
+    unsigned int translateX;                 // 6C  src: GUESS (low)
+    unsigned int translateY;                 // 70  src: GUESS (low)
+    unsigned int translateZ;                 // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408f3d40_camObj2) == 0x78, "Struct_1408f3d40_camObj2 layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // field names: those of BleedoutCameraState at the same offsets
 struct Struct_1408f4370_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* camera;  // 10  src: GUESS (low) (field of BleedoutCameraState)
     unsigned char _pad_18[0x108];
     void* animatedBone;  // 120
 };
@@ -117,9 +117,9 @@ namespace {
 // Struct_1408f4370_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f4370_src {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned int positionX;                 // A0  src: GUESS (low)
+    unsigned int positionY;                 // A4  src: GUESS (low)
+    unsigned int positionZ;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1408f4370_src) == 0xB0, "Struct_1408f4370_src layout");
@@ -246,13 +246,13 @@ void BleedoutCameraState::Update() {
     RefPtr camRef;  // src: GUESS (low)
     if (this->camera->GetCameraRoot((NiNode**)&camRef.p)) {
         Struct_1408f3d40_camObj* camObj = (Struct_1408f3d40_camObj*)camRef.p;  // src: GUESS (low)
-        (*(__m128*)&camObj->unk48) = *(__m128*)&this->rotationMtx.entry[0][0];
-        (*(__m128*)&camObj->unk58) = *(__m128*)&this->rotationMtx.entry[1][1];
-        camObj->unk68 = *(uint32_t*)&this->rotationMtx.entry[2][2];
+        (*(__m128*)&camObj->rotationUpper) = *(__m128*)&this->rotationMtx.entry[0][0];
+        (*(__m128*)&camObj->rotationLower) = *(__m128*)&this->rotationMtx.entry[1][1];
+        camObj->rotationLast = *(uint32_t*)&this->rotationMtx.entry[2][2];
         Struct_1408f3d40_camObj2* camObj2 = (Struct_1408f3d40_camObj2*)camRef.p;  // src: GUESS (low)
-        camObj2->unk6C = *(uint32_t*)&this->translation.x;
-        camObj2->unk70 = *(uint32_t*)&this->translation.y;
-        camObj2->unk74 = *(uint32_t*)&this->translation.z;
+        camObj2->translateX = *(uint32_t*)&this->translation.x;
+        camObj2->translateY = *(uint32_t*)&this->translation.y;
+        camObj2->translateZ = *(uint32_t*)&this->translation.z;
         u64 zero = 0;
         NiAVObject_Update((void**)camRef.p, &zero);
     }
@@ -282,17 +282,17 @@ long long BleedoutCameraState::GetTargetPos(float* outVec /* src: GUESS (medium)
     SKD_FN(1408f4370);
     Struct_1408f4370_self* self = (Struct_1408f4370_self*)this;
     Actor* ref = nullptr;  // src: GUESS (medium) out-param filled by sub_1408fb240, released at end
-    if (((unsigned char (*)(char*, char**))PlayerCamera_GetCameraTarget)((char*)self->unk10, (char**)&ref)) {
+    if (((unsigned char (*)(char*, char**))PlayerCamera_GetCameraTarget)((char*)self->camera, (char**)&ref)) {
         Struct_1408f4370_src* src = (Struct_1408f4370_src*)self->animatedBone;  // src: GUESS (medium) cached vector holder
         if (src) {
-            *(unsigned*)&outVec[0] = src->unkA0;
-            *(unsigned*)&outVec[1] = src->unkA4;
-            *(unsigned*)&outVec[2] = src->unkA8;
+            *(unsigned*)&outVec[0] = src->positionX;
+            *(unsigned*)&outVec[1] = src->positionY;
+            *(unsigned*)&outVec[2] = src->positionZ;
         } else {
             Struct_1408f4370_src* vsrc = (Struct_1408f4370_src*)((TESObjectREFR*)ref)->Get3D1(0);  // src: GUESS (medium) vfunc 0x378 result
-            *(unsigned*)&outVec[0] = vsrc->unkA0;
-            *(unsigned*)&outVec[1] = vsrc->unkA4;
-            *(unsigned*)&outVec[2] = vsrc->unkA8;
+            *(unsigned*)&outVec[0] = vsrc->positionX;
+            *(unsigned*)&outVec[1] = vsrc->positionY;
+            *(unsigned*)&outVec[2] = vsrc->positionZ;
             float zOffset = ((float (*)(Actor* p))Actor_GetEyeLevel)(ref);  // src: GUESS (low) z offset added to vector
             outVec[2] = zOffset + outVec[2];
         }

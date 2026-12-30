@@ -443,7 +443,7 @@ namespace {
 // Struct_140911310_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140911310_actor {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140911310_actor) == 0xC0, "Struct_140911310_actor layout");
 }
@@ -451,8 +451,8 @@ namespace {
 // Struct_140911310_itemCardCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140911310_itemCardCtx {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* itemList;                        // 48  src: GUESS (medium)
+    void* itemCard;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140911310_itemCardCtx) == 0x58, "Struct_140911310_itemCardCtx layout");
 }
@@ -1337,18 +1337,18 @@ void ContainerMenu::RequestItemCardInfo(Struct_14117a8a0* menuCtx /* src: GUESS 
 
     FxResponseArgs1 args;
     int count = 1;
-    ContainerMenuItemEntry* entry = (ContainerMenuItemEntry*)ItemList_GetSelectedItem((char*)itemCardCtx->unk48);  // src: GUESS (low)
+    ContainerMenuItemEntry* entry = (ContainerMenuItemEntry*)ItemList_GetSelectedItem((char*)itemCardCtx->itemList);  // src: GUESS (low)
     if (entry) {
         ContainerItemEntry* containerEntry = entry->inventoryEntry;  // src: GUESS (confidence: medium)
         if (containerEntry) {
             unsigned int flags = ItemList_Item_GetFilterFlag((char*)entry);  // src: GUESS (low)
             bool isFavorite = sub_140940f40((char*)(uintptr_t)flags);  // src: GUESS (low)
-            ItemCard_SetItem(itemCardCtx->unk50, containerEntry, isFavorite);  // src: GUESS (low)
+            ItemCard_SetItem(itemCardCtx->itemCard, containerEntry, isFavorite);  // src: GUESS (low)
 
             GFxValue_140911310 favVal;
             bool isFav = InventoryEntryData_GetFavoriteExtraList((char*)containerEntry) != nullptr;
             favVal.SetBoolean(isFav);
-            ((GFxValue_140911310*)itemCardCtx->unk50)->SetMember("favorite", &favVal);
+            ((GFxValue_140911310*)itemCardCtx->itemCard)->SetMember("favorite", &favVal);
 
             GFxValue_140911310 ppVal;
             if (ContainerMenu_eMode == 2) {
@@ -1366,7 +1366,7 @@ void ContainerMenu::RequestItemCardInfo(Struct_14117a8a0* menuCtx /* src: GUESS 
                         __int64 form = (__int64)containerEntry->boundObject;
                         PlayerCharacter* player = (*(PlayerCharacter**)&g_pPlayer);
                         char isDetected = ((int)Actor_RequestDetectionLevel((char*)actor, player, 3) > 0);
-                        float targetSkill = (*(float(__fastcall**)(char*, int))(*(uintptr_t*)actor->unkB8 + 8))((char*)&actor->unkB8, 0xD);
+                        float targetSkill = (*(float(__fastcall**)(char*, int))(*(uintptr_t*)actor->actorValueOwner + 8))((char*)&actor->actorValueOwner, 0xD);
                         float playerSkill = ActorValueOwner_GetClampedActorValue((char*)((__int64)player + 0xB8), 0xD);
                         int chance = AiFormulas_ComputePickpocketSuccess(playerSkill, targetSkill, itemValue, weight, player, (__int64)actor, isDetected, form);
                         if (chance > 100) {
@@ -1379,8 +1379,8 @@ void ContainerMenu::RequestItemCardInfo(Struct_14117a8a0* menuCtx /* src: GUESS 
                 }
             }
 
-            ((GFxValue_140911310*)itemCardCtx->unk50)->SetMember("pickpocketChance", &ppVal);
-            args.Add((GFxValue_140911310*)itemCardCtx->unk50);
+            ((GFxValue_140911310*)itemCardCtx->itemCard)->SetMember("pickpocketChance", &ppVal);
+            args.Add((GFxValue_140911310*)itemCardCtx->itemCard);
             FxDelegateArgs_Respond((__int64)menuCtx, (long long*)&args);
         }
     }

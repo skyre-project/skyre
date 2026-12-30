@@ -9,7 +9,7 @@ namespace {
 // Struct_140ba39f0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba39f0_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* body;  // 08  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140ba39f0_arrBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba39f0_arrBase {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* collidable;  // 08  src: GUESS (medium)
 };
 }
 
@@ -34,9 +34,9 @@ namespace {
 // Struct_140ba39f0_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba39f0_obj2 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char ownerType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba39f0_obj2) == 0x29, "Struct_140ba39f0_obj2 layout");
 }
@@ -112,7 +112,7 @@ extern "C" void sub_140ba39f0(hkpTriggerVolume* trigger /* src: GUESS (medium) *
         intptr_t offset = 0;
         do {
             char* base = (char*)trigger->eventQueue.data;
-            hkReferencedObject_RemoveReference(*(RefObj**)&((Struct_140ba39f0_base*)((char*)base + offset))->unk08);
+            hkReferencedObject_RemoveReference(*(RefObj**)&((Struct_140ba39f0_base*)((char*)base + offset))->body);
             offset += 0x18;
             --count;
         } while (count);
@@ -139,10 +139,10 @@ extern "C" void sub_140ba39f0(hkpTriggerVolume* trigger /* src: GUESS (medium) *
             if (subItem->unk10 == 0) {
                 Struct_140ba39f0_subSub* subSub = (Struct_140ba39f0_subSub*)subItem->subSub;
                 if (subSub->unk04 != 0) {
-                    Struct_140ba39f0_obj2* obj2 = (Struct_140ba39f0_obj2*)((Struct_140ba39f0_arrBase*)((char*)arrBase + offset2))->unk08;
+                    Struct_140ba39f0_obj2* obj2 = (Struct_140ba39f0_obj2*)((Struct_140ba39f0_arrBase*)((char*)arrBase + offset2))->collidable;
                     char* target;
-                    if (obj2->unk28 == 1) {
-                        target = (char*)obj2 + (int8_t)obj2->unk20;
+                    if (obj2->ownerType == 1) {
+                        target = (char*)obj2 + (int8_t)obj2->ownerOffset;
                     } else {
                         target = nullptr;
                     }

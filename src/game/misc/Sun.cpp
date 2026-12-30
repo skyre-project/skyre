@@ -475,7 +475,7 @@ namespace {
 // Struct_14041ca70_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041ca70_target_2 {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* textureName;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14041ca70_target_2) == 0xB8, "Struct_14041ca70_target_2 layout");
 }
@@ -483,7 +483,7 @@ namespace {
 // Struct_14041ca70_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041ca70_target {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* pBaseTexture;  // 98  src: GUESS (low) (field of BSSkyShaderProperty)
 };
 static_assert(sizeof(Struct_14041ca70_target) == 0xA0, "Struct_14041ca70_target layout");
 }
@@ -1155,13 +1155,13 @@ char** Sun::RemoveTextures() {
         if (found) target = (Struct_14041ca70_target*)owner;
         if (target) {
             // drop the +0x98 reference held by this owner before clearing its name
-            NiRefObject* refObj = (NiRefObject*)*(volatile long**)&target->unk98;  // src: GUESS (low)
+            NiRefObject* refObj = (NiRefObject*)*(volatile long**)&target->pBaseTexture;  // src: GUESS (low)
             if (refObj) {
-                target->unk98 = nullptr;
+                target->pBaseTexture = nullptr;
                 if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                     refObj->DeleteThis();
             }
-            ownerResult = (char**)BSFixedString_assign_b11e0(&((Struct_14041ca70_target_2*)target)->unkB0, g_EmptyFS);  // src: GUESS (low)
+            ownerResult = (char**)BSFixedString_assign_b11e0(&((Struct_14041ca70_target_2*)target)->textureName, g_EmptyFS);  // src: GUESS (low)
         }
     }
     char* glareOwner = (char*)this->sunGlare->shaderProperty;  // src: GUESS (medium)
@@ -1182,13 +1182,13 @@ char** Sun::RemoveTextures() {
         if (found2) target2 = (Struct_14041ca70_target*)glareOwner;
         if (target2) {
             // same +0x98 release as the base owner, then clear the +0xB0 name
-            NiRefObject* refObj2 = (NiRefObject*)*(volatile long**)&target2->unk98;  // src: GUESS (low)
+            NiRefObject* refObj2 = (NiRefObject*)*(volatile long**)&target2->pBaseTexture;  // src: GUESS (low)
             if (refObj2) {
-                target2->unk98 = nullptr;
+                target2->pBaseTexture = nullptr;
                 if (_InterlockedExchangeAdd((volatile long*)&refObj2->_refCount, -1) == 1)
                     refObj2->DeleteThis();
             }
-            return (char**)BSFixedString_assign_b11e0(&((Struct_14041ca70_target_2*)target2)->unkB0, g_EmptyFS);
+            return (char**)BSFixedString_assign_b11e0(&((Struct_14041ca70_target_2*)target2)->textureName, g_EmptyFS);
         }
     }
     return ownerResult;  // src: GUESS (low)

@@ -23,7 +23,7 @@ namespace {
 // Struct_140703360_unk1B8_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140703360_unk1B8_data {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60
+    unsigned char animationRequest[0x8];  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140703360_unk1B8_data) == 0x68, "Struct_140703360_unk1B8_data layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140703360_oldItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140703360_oldItem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140703360_oldItem) == 0xC, "Struct_140703360_oldItem layout");
 }
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140703360_oldItem) == 0xC, "Struct_140703360_oldItem
 namespace {
 // Struct_140703360_smartSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140703360_smartSlot {
-    void* unk00;  // 00
+    void* callbackFunctor;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140703360_smartSlot) == 0x8, "Struct_140703360_smartSlot layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140703360_slotBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140703360_slotBlock {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* animationRequest;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140703360_slotBlock) == 0x68, "Struct_140703360_slotBlock layout");
 }
@@ -132,19 +132,19 @@ bool AIProcess::LoadAnimationAndSetupCallbackOrPlayIdle(Actor* auxPtr /* src: GU
                 Opaque_1406f1190_pendingItem* job;  // src: GUESS (medium)
                 {
                     LockG lock((char*)&this->middleHigh->lock.owningThread);  // src: GUESS (medium)
-                    Work* item = new Work((char*)this, &mode, (char*)actionData, ((Struct_140703360_unk1B8_data*)this->middleHigh->subGraphHandles.data)->unk60, (char*)&this->high->pickNewIdle, keepAlive);  // src: GUESS (medium)
+                    Work* item = new Work((char*)this, &mode, (char*)actionData, ((Struct_140703360_unk1B8_data*)this->middleHigh->subGraphHandles.data)->animationRequest, (char*)&this->high->pickNewIdle, keepAlive);  // src: GUESS (medium)
                     RefCountedPtr_Assign((char*)&this->high->animationSetCallbackFunctor, item);
                     MiddleHighProcessData* middleHighBase = this->middleHigh;  // src: GUESS (medium)
                     Struct_140703360_slotBlock* slotBlock = (Struct_140703360_slotBlock*)middleHighBase->subGraphHandles.data;  // src: GUESS (medium)
-                    slotBlock->unk60 = BGSAnimationSystemUtils_RequestAnimationSet(&actionData->animEvent, auxPtr, 3, (((void*)auxPtr) == TESObjectREFR_pPlayerRefr) + 1, this->high->animationSetCallbackFunctor, &middleHighBase->lock, true);
+                    slotBlock->animationRequest = BGSAnimationSystemUtils_RequestAnimationSet(&actionData->animEvent, auxPtr, 3, (((void*)auxPtr) == TESObjectREFR_pPlayerRefr) + 1, this->high->animationSetCallbackFunctor, &middleHighBase->lock, true);
                     job = (Opaque_1406f1190_pendingItem*)(((Struct_MiddleHighProcessData_unk1B8_data*)this->middleHigh->subGraphHandles.data)->unk60);
                     accepted = job != 0;
                     if (!job) {
                         Struct_140703360_smartSlot* smartSlot = (Struct_140703360_smartSlot*)&this->high->animationSetCallbackFunctor;  // src: GUESS (medium)
-                        Struct_140703360_oldItem* oldItem = (Struct_140703360_oldItem*)smartSlot->unk00;  // src: GUESS (medium)
+                        Struct_140703360_oldItem* oldItem = (Struct_140703360_oldItem*)smartSlot->callbackFunctor;  // src: GUESS (medium)
                         if (oldItem) {
-                            smartSlot->unk00 = 0;
-                            if (!_InterlockedDecrement((volatile long*)&oldItem->unk08))
+                            smartSlot->callbackFunctor = 0;
+                            if (!_InterlockedDecrement((volatile long*)&oldItem->refCount))
                                 ((PolymorphicObject*)oldItem)->DeletingDtor(1);
                         }
                     }

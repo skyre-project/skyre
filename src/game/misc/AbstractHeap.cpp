@@ -64,8 +64,8 @@ namespace {
 // Struct_140ced140_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 5 accesses, class not known)
 struct Struct_140ced140_a1 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long prev;           // 10  src: GUESS (medium)
+    unsigned long long next;           // 18  src: GUESS (medium)
 };
 }
 
@@ -73,7 +73,7 @@ namespace {
 // Struct_140ced140_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140ced140_prev {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 }
 
@@ -81,7 +81,7 @@ namespace {
 // Struct_140ced140_next: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140ced140_next {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long prev;  // 10  src: GUESS (medium)
 };
 }
 struct IMemoryHeap;
@@ -747,13 +747,13 @@ void AbstractHeap::RemoveBlockFromFreeList(u64* apBlock /* name src: FO4_PDB */)
         HeapBlockFreeHead_TreeRemove(apBlock);
     } else {
         u64** headp = ARRAY_ELEMENT(u64*, (&this->smallFreeLists[0]), cls);  // src: GUESS (medium) pointer to smallFreeLists[cls] slot
-        if (*headp == apBlock) *headp = (u64*)*(u64*)&((Struct_140ced140_a1*)apBlock)->unk18;
-        u64* prev = (u64*)*(u64*)&((Struct_140ced140_a1*)apBlock)->unk10;  // src: GUESS (medium) neighbour at +0x10
-        u64* next = (u64*)*(u64*)&((Struct_140ced140_a1*)apBlock)->unk18;  // src: GUESS (medium) neighbour at +0x18
-        if (prev) *(u64*)&((Struct_140ced140_prev*)prev)->unk18 = (u64)next;
-        if (next) *(u64*)&((Struct_140ced140_next*)next)->unk10 = (u64)prev;
-        *(u64*)&((Struct_140ced140_a1*)apBlock)->unk10 = 0;
-        *(u64*)&((Struct_140ced140_a1*)apBlock)->unk18 = 0;
+        if (*headp == apBlock) *headp = (u64*)*(u64*)&((Struct_140ced140_a1*)apBlock)->next;
+        u64* prev = (u64*)*(u64*)&((Struct_140ced140_a1*)apBlock)->prev;  // src: GUESS (medium) neighbour at +0x10
+        u64* next = (u64*)*(u64*)&((Struct_140ced140_a1*)apBlock)->next;  // src: GUESS (medium) neighbour at +0x18
+        if (prev) *(u64*)&((Struct_140ced140_prev*)prev)->next = (u64)next;
+        if (next) *(u64*)&((Struct_140ced140_next*)next)->prev = (u64)prev;
+        *(u64*)&((Struct_140ced140_a1*)apBlock)->prev = 0;
+        *(u64*)&((Struct_140ced140_a1*)apBlock)->next = 0;
     }
     *apBlock &= ~0x4000000000000000ull;
     --this->numFreeBlocks;

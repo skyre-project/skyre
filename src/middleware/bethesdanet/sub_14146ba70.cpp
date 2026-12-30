@@ -22,15 +22,15 @@ static_assert(sizeof(Struct_14146ba70_owned) == 0x10, "Struct_14146ba70_owned la
 // the response object the factory creates; src: SHAPE (only the touched fields)
 struct Struct_14146ba70_response {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78  // src: GUESS (confidence: medium) (operation id)
+    unsigned long long operationId;  // 78  // src: GUESS (confidence: medium) (operation id); name src: GUESS (medium)
     unsigned char _pad_80[0x88];
-    unsigned long long unk108;          // 108 // src: GUESS (confidence: medium) (error code)
-    unsigned char unk110[0x8];          // 110 // src: GUESS (confidence: medium) (error message)
+    unsigned long long resultCode;          // 108 // src: GUESS (confidence: medium) (error code); name src: GUESS (medium)
+    unsigned char errorMessage[0x8];          // 110 // src: GUESS (confidence: medium) (error message); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146ba70_response) == 0x118, "Struct_14146ba70_response layout");
-static_assert(offsetof(Struct_14146ba70_response, unk78) == 0x78, "unk78");
-static_assert(offsetof(Struct_14146ba70_response, unk108) == 0x108, "unk108");
-static_assert(offsetof(Struct_14146ba70_response, unk110) == 0x110, "unk110");
+static_assert(offsetof(Struct_14146ba70_response, operationId) == 0x78, "unk78");
+static_assert(offsetof(Struct_14146ba70_response, resultCode) == 0x108, "unk108");
+static_assert(offsetof(Struct_14146ba70_response, errorMessage) == 0x110, "unk110");
 
 // the factory of responses (the fifth argument); src: SHAPE
 struct Struct_14146ba70_factory {
@@ -50,8 +50,8 @@ static_assert(sizeof(Struct_14146ba70_proxy) == 0x28, "Struct_14146ba70_proxy la
 struct Struct_14146ba70_text {
     char* data;                         // 00
     unsigned long long unk8;            // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long end;           // 10  src: GUESS (low)
+    unsigned long long length;           // 18  src: GUESS (low)
     bool unk20;                         // 20
     unsigned char _pad_21[0x7];
     char buffer[0x1F8];  // 28
@@ -62,10 +62,10 @@ static_assert(sizeof(Struct_14146ba70_text) == 0x220, "Struct_14146ba70_text lay
 struct Struct_14146ba70_operation {
     void* vtbl;                         // 00
     unsigned long long unk8;            // 08
-    unsigned short unk10;               // 10
+    unsigned short statusFlags;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
     void* baseVtbl;                     // 18  operation base built by sub_141390450
-    unsigned long long unk20;           // 20  // src: GUESS (confidence: medium) (operation id)
+    unsigned long long operationId;           // 20  // src: GUESS (confidence: medium) (operation id); name src: GUESS (medium)
     unsigned char _pad_28[0x18];
     char* owner;                        // 40  // src: GUESS (confidence: medium) (the outer socket object)
     Struct_14146ba70_buffer buffer;     // 48
@@ -157,17 +157,17 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
         bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(&proxy, kSocketTerminated);
         Struct_14146ba70_owned response;
         ((Struct_14146ba70_makeFn)factory->vtbl[3])(factory, &response);
-        ((Struct_14146ba70_response*)response.object)->unk78 = proxy.unk8;
-        ((Struct_14146ba70_response*)response.object)->unk108 = kSocketTerminated;
+        ((Struct_14146ba70_response*)response.object)->operationId = proxy.unk8;
+        ((Struct_14146ba70_response*)response.object)->resultCode = kSocketTerminated;
 
         Struct_14146ba70_text message;
         message.data = nullptr;
-        message.unk10 = 0;
-        message.unk18 = 0;
+        message.end = 0;
+        message.length = 0;
         message.unk20 = false;
         message.unk8 = 0;
         FixedString_512_Append(&message, str_SocketWasTerminatedDuringRequest, bnet_StringLength(str_SocketWasTerminatedDuringRequest));
-        FixedString_FixedString_Copy_627a0(((Struct_14146ba70_response*)response.object)->unk110, &message);
+        FixedString_FixedString_Copy_627a0(((Struct_14146ba70_response*)response.object)->errorMessage, &message);
         if (message.data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(message.data);
 
@@ -197,7 +197,7 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
     Struct_14146ba70_operation* op = (Struct_14146ba70_operation*)g_bnet_ModDetails_dtor_pItem(sizeof(Struct_14146ba70_operation));
     op->vtbl = vtbl_141afd3e0;
     op->unk8 = 0;
-    op->unk10 = 0;
+    op->statusFlags = 0;
     bnet_Subscription_ctor(&op->baseVtbl);
     op->vtbl = vtbl_141b1cd40;
     op->baseVtbl = vtbl_141b1cd78;
@@ -206,7 +206,7 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
     op->buffer = *buffer;
     op->completion = *completion;
     ((Struct_14146ba70_makeFn)factory->vtbl[3])(factory, &op->response);
-    ((Struct_14146ba70_response*)op->response.object)->unk78 = op->unk20;
+    ((Struct_14146ba70_response*)op->response.object)->operationId = op->operationId;
 
     void* guard = op;  // deletes the operation if queuing fails; released once the task holds it
     Struct_14146ba70_proxy proxy;

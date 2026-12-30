@@ -6,8 +6,8 @@ namespace {
 // Struct_1412f00b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f00b0_v4 {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f00b0_v4) == 0x10, "Struct_1412f00b0_v4 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1412f00b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f00b0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* target;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f00b0_a1) == 0x10, "Struct_1412f00b0_a1 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1412f00b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f00b0_v6 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sharedControl;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f00b0_v6) == 0x18, "Struct_1412f00b0_v6 layout");
 }
@@ -43,13 +43,13 @@ struct Tmp1120 {
 extern "C" long long sub_1412f00b0(Struct_1412f00b0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     Tmp1120 t;
     Struct_1412f00b0_v6* callbackParams = (Struct_1412f00b0_v6*)bnet_CallbackParams_ctor_81140(&t, other);
-    long long result = sub_1412f0200(self->unk08, callbackParams);
-    Struct_1412f00b0_v4* unk10 = (Struct_1412f00b0_v4*)callbackParams->unk10;
+    long long result = sub_1412f0200(self->target, callbackParams);
+    Struct_1412f00b0_v4* unk10 = (Struct_1412f00b0_v4*)callbackParams->sharedControl;
     if (unk10) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk10->unk08, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk10->refCount, -1);
         if ((int)result == 1) {
             result = (*(long long (**)(void*))(unk10->unk00))(unk10);
-            if (_InterlockedExchangeAdd((volatile long*)&unk10->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)
                 return (*(long long (**)(void*))(((char*)unk10->unk00) + 8))(unk10);
         }
     }

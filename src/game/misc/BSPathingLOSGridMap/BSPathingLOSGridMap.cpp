@@ -20,7 +20,7 @@ namespace {
 // Struct_1412010e0_entryData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412010e0_entryData {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412010e0_entryData) == 0x18, "Struct_1412010e0_entryData layout");
 }
@@ -51,9 +51,9 @@ struct Opaque_1412002f0_a2;
 namespace {
 // Struct_1412010e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412010e0_node {
-    unsigned int unk00;  // 00
+    unsigned int navMeshKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* losGrid;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412010e0_node) == 0x18, "Struct_1412010e0_node layout");
@@ -333,8 +333,8 @@ char BSPathingLOSGridMap::Setup(Struct_1412010e0* refs /* src: GUESS (medium) */
                 Struct_1412010e0_node* node = &((Struct_1412010e0_node*)buckets)[(unsigned long long)(hash & (self->navMeshToLOSGridMap.capacity - 1))];  // src: GUESS (medium)
                 bool stop = node->next == nullptr;  // src: GUESS (low)
                 while (!stop) {
-                    if (node->unk00 == key) {
-                        void* value = node->unk08;  // src: GUESS (medium)
+                    if (node->navMeshKey == key) {
+                        void* value = node->losGrid;  // src: GUESS (medium)
                         BSPathingLOSGrid_Setup_01340(value, &ref);
                         found = true;
                         break;
@@ -353,7 +353,7 @@ char BSPathingLOSGridMap::Setup(Struct_1412010e0* refs /* src: GUESS (medium) */
                     newEntry->unk00 = BSPathingLOSGrid_vftable;
                     Struct_1412010e0_entryData* entryData = (Struct_1412010e0_entryData*)&newEntry->LOSGridCells;  // src: GUESS (medium)
                     BSTArrayHeapAllocator_ctor((char*)entryData);
-                    BSTArrayBase_ctor((char*)&entryData->unk10);
+                    BSTArrayBase_ctor((char*)&entryData->count);
                     newEntry->navMeshInfo = 0;
                     BSPathingLOSGrid_Setup_01340(newEntry, &ref);
                 } else {

@@ -9,7 +9,7 @@ namespace {
 // Struct_14063f540_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063f540_self {
     unsigned char _pad_0[0xC8];
-    unsigned char unkC8[0x8];  // C8  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063f540_self) == 0xD0, "Struct_14063f540_self layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14063f540_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063f540_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14063f540_entry_2) == 0x10, "Struct_14063f540_entry_2 layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_14063f540_entry_2) == 0x10, "Struct_14063f540_entry_
 namespace {
 // Struct_14063f540_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063f540_entry {
-    int unk00;  // 00
+    int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063f540_entry) == 0x20, "Struct_14063f540_entry layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_14063f540_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063f540_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int bucketCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* buckets;  // 20  src: GUESS (low)
 };
@@ -76,7 +76,7 @@ struct Payload {
 extern "C" void sub_14063f540(Struct_14063f540_self* self, TESForm* obj /* src: GUESS (medium) */) {
     if (!obj) return;
     Leave lockGuard;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&lockGuard.lock, &self->unkC8);
+    BSAutoLock_BSSpinLock_ctor(&lockGuard.lock, &self->lock);
     bool useAltTable = ((bool (*)(void*))VT_((char*)obj, 0x308))(obj);  // src: GUESS (medium)
     Struct_14063f540_table* table = (Struct_14063f540_table*)((char*)self + (useAltTable ? 0x70 : 0x40));  // src: GUESS (medium)
     int key = (obj->formID);  // src: GUESS (medium)
@@ -84,17 +84,17 @@ extern "C" void sub_14063f540(Struct_14063f540_self* self, TESForm* obj /* src: 
     BSCRC32_CRC_4Bytes(&hash, key);
     char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (buckets) {
-        Struct_14063f540_entry* entry = (Struct_14063f540_entry*)(buckets + (unsigned long long)((table->unk04 - 1u) & hash) * 0x20);  // src: GUESS (medium)
-        while (entry->unk18 != 0) {
-            if (entry->unk00 == key) {
-                Payload payload = *(Payload*)((Struct_14063f540_entry_2*)entry)->unk08;  // src: GUESS (medium)
+        Struct_14063f540_entry* entry = (Struct_14063f540_entry*)(buckets + (unsigned long long)((table->bucketCount - 1u) & hash) * 0x20);  // src: GUESS (medium)
+        while (entry->next != 0) {
+            if (entry->formID == key) {
+                Payload payload = *(Payload*)((Struct_14063f540_entry_2*)entry)->payload;  // src: GUESS (medium)
                 payload.b = payload.b + 1;
                 int keyCopy = (obj->formID);  // src: GUESS (low)
                 char scratch[8];  // src: GUESS (low)
                 BSTHashMap_Insert_40b30(table, &keyCopy, &payload, scratch);
                 break;
             }
-            entry = (Struct_14063f540_entry*)entry->unk18;
+            entry = (Struct_14063f540_entry*)entry->next;
         }
     }
 }

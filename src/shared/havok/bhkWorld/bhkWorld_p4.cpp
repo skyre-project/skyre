@@ -53,9 +53,9 @@ static_assert(sizeof(Struct_14104a570_this) == 0x988, "Struct_14104a570_this lay
 namespace {
 // Struct_14104a1f0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104a1f0_arr {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* items;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104a1f0_arr) == 0x10, "Struct_14104a1f0_arr layout");
 }
@@ -424,13 +424,13 @@ void bhkWorld::AddEntity(BGSAcousticSpaceListener* item /* src: GUESS (medium) *
         hkArray_pushBack_58e40((ahkpWorld*)world, (long long)item);  // src: GUESS (low)
     }
     Struct_14104a1f0_arr* arr = (Struct_14104a1f0_arr*)&this->ownedListeners;  // src: GUESS (medium) -- BSTArray<void*> at C560 (size at +8, capacity at +0xc)
-    int n = arr->unk08;  // src: GUESS (medium) -- current element count
-    if ((unsigned)n == (arr->unk0C & 0x3fffffff)) {
+    int n = arr->count;  // src: GUESS (medium) -- current element count
+    if ((unsigned)n == (arr->capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore((void***)fn_1420bce08, arr, 8);
-        n = arr->unk08;
+        n = arr->count;
     }
-    ((void**)arr->unk00)[n] = item;
-    (arr->unk08)++;
+    ((void**)arr->items)[n] = item;
+    (arr->count)++;
 }
 
 // sub_14104a300  name: bhkWorld::AddTrapListener  // src: FO4_PDB (?AddTrapListener@bhkWorld@@QEAAXPEAVbhkTrapListener@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 15.4, 2.6 above the next one)

@@ -7,11 +7,11 @@ namespace {
 // Struct_14134e120_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134e120_a1 {
     unsigned char _pad_0[0x6E8];
-    unsigned char unk6E8[0x1A0];        // 6E8  src: SHAPE (embedded object: address only)
-    unsigned char unk888[0x68];         // 888  src: SHAPE (embedded object: address only)
-    unsigned char unk8F0[0x5A8];        // 8F0  src: SHAPE (embedded object: address only)
-    unsigned char unkE98[0x18];         // E98  src: SHAPE (embedded object: address only)
-    unsigned char unkEB0[0x8];          // EB0  src: SHAPE (embedded object: address only)
+    unsigned char otherBuffer[0x1A0];        // 6E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char buffer[0x68];         // 888  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char account[0x5A8];        // 8F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char items[0x18];         // E98  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char otherItems[0x8];          // EB0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14134e120_a1) == 0xEB8, "Struct_14134e120_a1 layout");
 }
@@ -41,11 +41,11 @@ __forceinline void FreeTriple(char* a, int off) {
 }
 
 extern "C" void sub_14134e120(Struct_14134e120_a1* self /* src: GUESS (high) */) {
-    std_vector_0xE0_dtor(&self->unkEB0);
-    std_vector_0xE0_dtor(&self->unkE98);
-    bnet_AccountRecord_dtor((char*)&self->unk8F0);
-    bnet_Buffer_Close_6dff0(&self->unk888);
-    bnet_Buffer_Close_6ded0((void**)&self->unk6E8);
+    std_vector_0xE0_dtor(&self->otherItems);
+    std_vector_0xE0_dtor(&self->items);
+    bnet_AccountRecord_dtor((char*)&self->account);
+    bnet_Buffer_Close_6dff0(&self->buffer);
+    bnet_Buffer_Close_6ded0((void**)&self->otherBuffer);
     if (((char*)self)[0x6e0]) ((char*)self)[0x6e0] = 0;
     if (((char*)self)[0x6d0]) ((char*)self)[0x6d0] = 0;
     if (((char*)self)[0x6b0]) {

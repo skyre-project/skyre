@@ -47,8 +47,8 @@ namespace {
 // Struct_140da55e0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da55e0_v12 {
     unsigned char _pad_0[0x288];
-    Struct_140da55e0_v12_unk288* unk288;  // 288
-    Struct_140da55e0_v12_unk290* unk290;  // 290
+    Struct_140da55e0_v12_unk288* protoName;  // 288  src: GUESS (medium)
+    Struct_140da55e0_v12_unk290* constructorName;  // 290  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da55e0_v12) == 0x298, "Struct_140da55e0_v12 layout");
 }
@@ -61,13 +61,13 @@ extern "C" char sub_140da55e0(long long objectInterface /* src: GUESS (medium) *
     GASStringNode* node = name->pNode;
     bool matchesConstructor;
     if (stringContext->SWFVersion > 6) {
-        matchesConstructor = (long long)context->unk290 == (long long)node;
+        matchesConstructor = (long long)context->constructorName == (long long)node;
     } else {
         if (!node->pLower) {
             GASString_ResolveLowercase_Impl((unsigned long long*)node);
             node = name->pNode;
         }
-        matchesConstructor = context->unk290->unk08 == (long long)node->pLower;
+        matchesConstructor = context->constructorName->unk08 == (long long)node->pLower;
     }
     char isConstructor2 = matchesConstructor;
     if (matchesConstructor)
@@ -76,13 +76,13 @@ extern "C" char sub_140da55e0(long long objectInterface /* src: GUESS (medium) *
         Struct_140da55e0_v12* reloadedContext = (Struct_140da55e0_v12*)stringContext->pContext;
         bool matchesProto;
         if (stringContext->SWFVersion > 6) {
-            matchesProto = (long long)reloadedContext->unk288 == (long long)node;
+            matchesProto = (long long)reloadedContext->protoName == (long long)node;
         } else {
             if (!node->pLower) {
                 GASString_ResolveLowercase_Impl((unsigned long long*)node);
                 node = name->pNode;
             }
-            matchesProto = reloadedContext->unk288->unk08 == (long long)node->pLower;
+            matchesProto = reloadedContext->protoName->unk08 == (long long)node->pLower;
         }
         if (matchesProto)
             goto L_match;

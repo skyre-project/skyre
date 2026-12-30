@@ -7,8 +7,8 @@ namespace {
 // Struct_1409a0db0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a0db0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xF8];  // +08
-    char* unk100;  // 100
+    unsigned char nextSlot[0xF8];  // +08  src: GUESS (low)
+    char* nextBlock;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a0db0_node) == 0x108, "Struct_1409a0db0_node layout");
 }
@@ -21,12 +21,12 @@ extern "C" unsigned int sub_1409a0db0(Struct_14040d030* self /* src: GUESS (high
     if (!head || (node = (char*)self->unk28) == (char*)&head->unk100) {
         node = (char*)self->unk20;  // reuse a node from the free list if one exists
         if (node)
-            self->unk20 = ((Struct_1409a0db0_node*)node)->unk100;
+            self->unk20 = ((Struct_1409a0db0_node*)node)->nextBlock;
         else
             node = ((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)self, (char*)0x108);
-        ((Struct_1409a0db0_node*)node)->unk100 = 0;
+        ((Struct_1409a0db0_node*)node)->nextBlock = 0;
         *(char**)self->unk10 = node;
-        self->unk10 = (char*)&((Struct_1409a0db0_node*)node)->unk100;
+        self->unk10 = (char*)&((Struct_1409a0db0_node*)node)->nextBlock;
         bool wasTailNull = (char*)self->unk30 == 0;  // src: GUESS (medium)
         *(char**)&self->unk18 = node;
         *(char**)&self->unk28 = node;
@@ -34,7 +34,7 @@ extern "C" unsigned int sub_1409a0db0(Struct_14040d030* self /* src: GUESS (high
             *(char**)&self->unk30 = node;
     }
     ++*(int*)&self->unk38;  // element count
-    *(char**)&self->unk28 = (char*)&((Struct_1409a0db0_node*)node)->unk08[0];
+    *(char**)&self->unk28 = (char*)&((Struct_1409a0db0_node*)node)->nextSlot[0];
     BSFixedString_ctor_b0f90(node, str);
     return (int)self->unk38 - 1;
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d08160_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d08160_unk10 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char resolveEvent[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d08160_unk10) == 0x48, "Struct_140d08160_unk10 layout");
 }
@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140d08160_unk10) == 0x48, "Struct_140d08160_unk10 la
 namespace {
 // Struct_140d08160_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d08160_e {
-    int unk00;  // 00
+    int state;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d08160_e) == 0x10, "Struct_140d08160_e layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d08160_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d08160_res {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pLib;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d08160_res) == 0x18, "Struct_140d08160_res layout");
@@ -40,15 +40,15 @@ extern "C" void GEvent_SetEvent(void*);  // 140d76740
 extern "C" void sub_140d08160(GFxResourceLib__ResourceSlot* self, Struct_140d08160_res* res) {
     GFxResourceWeakLib* owner = self->pLib;
     EnterCriticalSection(&owner->unk18);
-    _InterlockedExchangeAdd((long*)&res->unk08, 1);
+    _InterlockedExchangeAdd((long*)&res->refCount, 1);
     self->pResource = res;
     self->State = 1;
     Struct_140d08160_e* e = (Struct_140d08160_e*)GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt(&self->pLib->unk40, &self->Key_pKeyInterface);
     if (e) {
-        e->unk08 = (char*)res;
-        e->unk00 = 0;
+        e->resource = (char*)res;
+        e->state = 0;
         res->pLib = self->pLib;
-        GEvent_SetEvent(((Struct_140d08160_unk10*)self)->unk40);
+        GEvent_SetEvent(((Struct_140d08160_unk10*)self)->resolveEvent);
     }
     LeaveCriticalSection(&owner->unk18);
 }

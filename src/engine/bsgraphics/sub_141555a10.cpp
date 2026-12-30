@@ -13,7 +13,7 @@ namespace {
 // Struct_141555a10_pools: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141555a10_pools {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
 };
 }
 
@@ -91,7 +91,7 @@ extern "C" void* sub_141555a10() {
         *pools = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x47ffb8ull, 0, false);
         unsigned long long entryOff = 0, nextPtr = 0x48, remaining = 0xfffe;  // src: GUESS (medium)
         do {
-            ((Struct_141555a10_pools*)((char*)(*pools) + entryOff))->unk28 = (char*)*pools + nextPtr;
+            ((Struct_141555a10_pools*)((char*)(*pools) + entryOff))->next = (char*)*pools + nextPtr;
             nextPtr += 0x48;
             entryOff += 0x48;
             --remaining;

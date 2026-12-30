@@ -7,8 +7,8 @@ namespace {
 // Struct_141139140_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141139140_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* hits;                        // 08  src: GUESS (medium)
+    unsigned int hitCount;                 // 10  src: GUESS (medium)
     int capacity;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141139140_self) == 0x18, "Struct_141139140_self layout");
@@ -22,11 +22,11 @@ extern "C" void* sub_141139140(Struct_141139140_self* a1, char flags /* src: GUE
     Struct_141139140_self* self = a1;
     self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_AllHitsCollector_vftable;
     int cap = self->capacity;
-    self->unk10 = 0;
+    self->hitCount = 0;
     if (cap >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk08, ((unsigned)cap & 0x3fffffffu) << 3);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->hits, ((unsigned)cap & 0x3fffffffu) << 3);
     }
-    self->unk08 = 0;
+    self->hits = 0;
     self->capacity = 0x80000000u;
     self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
     if ((flags & 1) != 0)

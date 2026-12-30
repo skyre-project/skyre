@@ -23,7 +23,7 @@ namespace {
 // Struct_140daff60_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140daff60_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daff60_v18) == 0x14, "Struct_140daff60_v18 layout");
 }
@@ -69,18 +69,18 @@ extern "C" long long* sub_140daff60(GVClass_141a32f80* self, GASStringContext* s
     buffer[0] = 0xA;
     flags = 0;
     constStringNode = (Struct_140daff60_v18*)GASStringManager_CreateConstStringNode(*(char**)&stringContext->pContext->StringManager, str_scaleMode, 9, 0);
-    ++constStringNode->unk10;
+    ++constStringNode->refCount;
     (*(void (**)(void*, void*, void*, void*, void*))((Struct_140daff60_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, &constStringNode, buffer, &flags);
-    if (--constStringNode->unk10 == 0)
+    if (--constStringNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(buffer);
 
     buffer[0] = 0xA;
     flags = 0;
     constStringNode = (Struct_140daff60_v18*)GASStringManager_CreateConstStringNode(*(char**)&stringContext->pContext->StringManager, str_align, 5, 0);
-    ++constStringNode->unk10;
+    ++constStringNode->refCount;
     (*(void (**)(void*, void*, void*, void*, void*))((Struct_140daff60_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, &constStringNode, buffer, &flags);
-    if (--constStringNode->unk10 == 0)
+    if (--constStringNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(buffer);
 
@@ -88,9 +88,9 @@ extern "C" long long* sub_140daff60(GVClass_141a32f80* self, GASStringContext* s
     buffer[8] = 1;
     flags = 0;
     constStringNode = (Struct_140daff60_v18*)GASStringManager_CreateConstStringNode(*(char**)&stringContext->pContext->StringManager, str_showMenu, 8, 0);
-    ++constStringNode->unk10;
+    ++constStringNode->refCount;
     (*(void (**)(void*, void*, void*, void*, void*))((Struct_140daff60_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, &constStringNode, buffer, &flags);
-    if (--constStringNode->unk10 == 0)
+    if (--constStringNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(buffer);
 

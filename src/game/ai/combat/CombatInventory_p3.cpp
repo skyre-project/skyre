@@ -30,14 +30,14 @@ namespace {
 // Struct_140824260_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140824260_resolved {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140824260_resolved) == 0x100, "Struct_140824260_resolved layout");
 }
 namespace {
 // Struct_140824260_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140824260_slot {
-    Struct_140824260_unk00* unk00;  // 00
+    Struct_140824260_unk00* inventoryItem;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140824260_slot) == 0x8, "Struct_140824260_slot layout");
 }
@@ -52,7 +52,7 @@ struct Struct_140824260_item {
     unsigned char _pad_8[0x8];
     void* keyObj;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* equipSlot;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140824260_item) == 0x28, "Struct_140824260_item layout");
 }
@@ -178,15 +178,15 @@ void CombatInventory::PeriodicUpdate() {
             // Walk the entry list and drop entries whose key no longer matches
             for (unsigned int j = 0; j < self->equippedItemArray.size; ++j) {  // src: GUESS (medium)
                 Struct_140824260_slot* slot = (Struct_140824260_slot*)&((Struct_CombatInventory_equippedItemArray_el*)self->equippedItemArray.data)[j];  // src: GUESS (medium)
-                if (BGSEquipType_GetEquipSlotForForm(slot->unk00->unk10)) {
-                    Struct_140824260_item* item = (Struct_140824260_item*)slot->unk00;  // src: GUESS (medium)
+                if (BGSEquipType_GetEquipSlotForForm(slot->inventoryItem->unk10)) {
+                    Struct_140824260_item* item = (Struct_140824260_item*)slot->inventoryItem;  // src: GUESS (medium)
                     Opaque_140824260_expected* keyObj = (Opaque_140824260_expected*)item->keyObj;  // src: GUESS (low)
                     void* expected = nullptr;  // src: GUESS (low)
                     if (keyObj != pUnarmed) {
                         expected = keyObj;
                     }
-                    if (AIProcess_GetEquippedItem(resolved->unkF8, item->unk20) != expected) {
-                        char* dead = (char*)slot->unk00;  // src: GUESS (medium)
+                    if (AIProcess_GetEquippedItem(resolved->currentProcess, item->equipSlot) != expected) {
+                        char* dead = (char*)slot->inventoryItem;  // src: GUESS (medium)
                         ((CombatInventoryItem*)dead)->Unequip(self->combatController);  // class: GUESS (confidence: medium) (read, not recorded)
                         // Erase the stale entry; j-- rechecks the slot that shifts into place
                         BSTArray_NiPointer_EraseRange(&self->equippedItemArray.data, j--, 1);

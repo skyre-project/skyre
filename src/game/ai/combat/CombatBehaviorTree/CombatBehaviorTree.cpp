@@ -44,7 +44,7 @@ namespace {
 // Struct_140880fb0_node_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140880fb0_node_b {
     unsigned char _pad_0[0x40];
-    char unk40;  // 40
+    char isEnabled;  // 40  src: GUESS (low)
 };
 }
 
@@ -74,8 +74,8 @@ namespace {
 // Struct_140880fb0_condData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140880fb0_condData {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    unsigned long long unk10;  // 10
+    unsigned char sourcePair[0x8];  // +08  src: GUESS (low)
+    unsigned long long sourceTail;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140880fb0_condData) == 0x18, "Struct_140880fb0_condData layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140880fb0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140880fb0_node_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140880fb0_node_2) == 0x10, "Struct_140880fb0_node_2 layout");
 }
@@ -94,8 +94,8 @@ namespace {
 struct Struct_140880fb0_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned long long unk38;           // 38
+    unsigned char condition[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long conditionTail;           // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140880fb0_node) == 0x40, "Struct_140880fb0_node layout");
 }
@@ -400,7 +400,7 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* name /* src: G
     Struct_140880fb0_node* node;  // src: GUESS (high) allocated 0x48-byte node
     char nameBuf[272];  // src: GUESS (high) formatted name buffer
     *(void**)condData = (void*)RollRandomChance;
-    _mm_storeu_si128((__m128i*)&((Struct_140880fb0_condData*)condData)->unk08[0], _mm_loadu_si128((const __m128i*)src));
+    _mm_storeu_si128((__m128i*)&((Struct_140880fb0_condData*)condData)->sourcePair[0], _mm_loadu_si128((const __m128i*)src));
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     char* alloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (high)
@@ -409,15 +409,15 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* name /* src: G
     if (alloc) {
         ((char* (*)(char* obj /* src: GUESS (medium) */))CombatBehaviorTreeNode_ctor)(alloc);
         node->unk00 = CombatBehaviorTreeConditionalNode_Ptr_CombatBehaviorTree_CombatBehaviorAttacker_vftable;
-        _mm_storeu_si128((__m128i*)&node->unk28, _mm_loadu_si128((const __m128i*)condData));
-        node->unk38 = ((Struct_140880fb0_condData*)condData)->unk10;
-        ((Struct_140880fb0_node_b*)node)->unk40 = 1;
+        _mm_storeu_si128((__m128i*)&node->condition, _mm_loadu_si128((const __m128i*)condData));
+        node->conditionTail = ((Struct_140880fb0_condData*)condData)->sourceTail;
+        ((Struct_140880fb0_node_b*)node)->isEnabled = 1;
     } else {
         node = 0;
     }
     crt_sprintf_s_18990(nameBuf, 0x104, str_RandomNodeS, name);
     char* nameStr = (char*)BSFixedString_ctor_b0f90((char**)&result, nameBuf);  // src: GUESS (medium)
-    ((char* (*)(char* lhs /* src: GUESS (low) */, char* rhs /* src: GUESS (low) */))BSFixedString_MoveAssign)((char*)((Struct_140880fb0_node_2*)node)->unk08, nameStr);
+    ((char* (*)(char* lhs /* src: GUESS (low) */, char* rhs /* src: GUESS (low) */))BSFixedString_MoveAssign)((char*)((Struct_140880fb0_node_2*)node)->name, nameStr);
     BSFixedString_Release((clib::BSFixedString*)&result);
     ((CombatBehaviorTreeNode*)node)->AddChild(entry);
     this->AddNode((void*)name, (char*)entry);
@@ -436,7 +436,7 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* nodeId /* src:
 
     fixedName = (__int64)this;
     *(void**)callbackBlock = (void*)RollRandomChance;
-    _mm_storeu_si128((__m128i*)&((Struct_140880fb0_condData*)callbackBlock)->unk08[0], _mm_loadu_si128((const __m128i*)callbackData));
+    _mm_storeu_si128((__m128i*)&((Struct_140880fb0_condData*)callbackBlock)->sourcePair[0], _mm_loadu_si128((const __m128i*)callbackData));
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     node = (Struct_1408810e0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
@@ -445,14 +445,14 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* nodeId /* src:
         ((char* (*)(char* a))CombatBehaviorTreeNode_ctor)((char*)node);
         node->unk00 = CombatBehaviorTreeConditionalNode_CombatBehaviorAttacker_CombatBehaviorTree_CombatBehaviorTarget_vftable;
         _mm_storeu_si128((__m128i*)&node->unk28, _mm_loadu_si128((const __m128i*)callbackBlock));
-        node->unk38 = ((Struct_140880fb0_condData*)callbackBlock)->unk10;
+        node->unk38 = ((Struct_140880fb0_condData*)callbackBlock)->sourceTail;
         node->unk40 = 1;
     } else {
         node = 0;
     }
     crt_sprintf_s_18990(nodeName, 0x104, str_RandomNodeS, nodeId);
     nameStr = (char*)BSFixedString_ctor_b0f90((char**)&fixedName, nodeName);
-    ((char* (*)(char* a, char* b))BSFixedString_MoveAssign)((char*)((Struct_140880fb0_node_2*)node)->unk08, nameStr);
+    ((char* (*)(char* a, char* b))BSFixedString_MoveAssign)((char*)((Struct_140880fb0_node_2*)node)->name, nameStr);
     BSFixedString_Release((clib::BSFixedString*)&fixedName);
     ((CombatBehaviorTreeNode*)node)->AddChild(entry);
     this->AddNode((void*)nodeId, (char*)entry);  // src: GUESS (low)
@@ -475,7 +475,7 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* name /* src: G
     {
         // scoped so the fixed-string temp is released before linking
         FixedStrTemp tmp(buffer);  // src: GUESS (low)
-        ((char* (*)(char* a, char* b))BSFixedString_MoveAssign)((char*)((Struct_140880fb0_node_2*)node)->unk08, (char*)&tmp.data);
+        ((char* (*)(char* a, char* b))BSFixedString_MoveAssign)((char*)((Struct_140880fb0_node_2*)node)->name, (char*)&tmp.data);
     }
 
     ((CombatBehaviorTreeNode*)node)->AddChild(entry);

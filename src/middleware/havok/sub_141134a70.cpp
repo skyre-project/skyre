@@ -9,7 +9,7 @@ namespace {
 // Struct_141134a70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141134a70_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141134a70_a1) == 0x28, "Struct_141134a70_a1 layout");
 }
@@ -18,10 +18,10 @@ namespace {
 // Struct_141134a70_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141134a70_v2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int leftIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;                          // 18
-    unsigned int unk1C;                 // 1C
+    int rightIndex;                          // 18  src: GUESS (medium)
+    unsigned int nextIndex;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141134a70_v2) == 0x20, "Struct_141134a70_v2 layout");
 }
@@ -50,15 +50,15 @@ extern "C" void sub_141134a70(Struct_141134a70_a1* self /* src: GUESS (medium) *
         for (int i = 0;; --i) {
             while (1) {
                 arr.count = i;
-                if (currentNode->unk18 < 0)
+                if (currentNode->rightIndex < 0)
                     break;
-                currentNode = (Struct_141134a70_v2*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)&self->unk20, (char*)(unsigned long long)currentNode->unk10);
-                unsigned unk1C = currentNode->unk1C;
+                currentNode = (Struct_141134a70_v2*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)&self->nodeManager, (char*)(unsigned long long)currentNode->leftIndex);
+                unsigned unk1C = currentNode->nextIndex;
                 unsigned long long childNode;
                 if (unk1C == 0x7fffffff)
                     childNode = 0;
                 else
-                    childNode = hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)&self->unk20, (char*)(unsigned long long)unk1C);
+                    childNode = hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)&self->nodeManager, (char*)(unsigned long long)unk1C);
                 if (i == (int)(capacity & 0x3fffffff)) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &arr, 8);
                     i = arr.count;

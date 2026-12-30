@@ -74,7 +74,7 @@ namespace {
 // Struct_1411ce290_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ce290_refA {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411ce290_refA) == 0x10, "Struct_1411ce290_refA layout");
@@ -716,7 +716,7 @@ void MovementAgentPathFollowerStandard::ClearPath() {
     if (refA) {
         (*(void**)&self->lastParameter) = 0;
         // refcount release; last ref calls the object's vtable dtor slot 0
-        if (_InterlockedExchangeAdd((volatile long*)&refA->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refA->refCount, -1) == 1)
             ((PolymorphicObject*)refA)->DeletingDtor(1);
     }
     volatile long* refB = (volatile long*)self->registerInterface;  // src: GUESS (medium) (refcounted object at +0x108)

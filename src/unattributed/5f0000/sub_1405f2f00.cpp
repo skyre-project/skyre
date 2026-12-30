@@ -7,15 +7,15 @@
 namespace {
 // Struct_1405f2f00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f2f00_self {
-    int unk00;  // 00
+    int typeId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08
-    int unk18;                          // 18
+    unsigned char name[0x10];          // 08  src: GUESS (medium)
+    int flags;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x1];  // 38 only its address is used: extent unknown
+    unsigned char entries[0x1];  // 38 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f2f00_self) == 0x40, "Struct_1405f2f00_self layout");
 }
@@ -66,17 +66,17 @@ extern "C" char* sub_1405f2f00(Struct_1405f2f00_self* self /* src: GUESS (high) 
                                const char* src /* src: GUESS (medium) */,
                                int flag /* src: GUESS (low) */,
                                const ArrSource* source /* src: GUESS (medium) */) {
-    self->unk00 = value;
-    BSStr* name = (BSStr*)&self->unk08;  // src: GUESS (medium) inline BSStr at +0x08
+    self->typeId = value;
+    BSStr* name = (BSStr*)&self->name;  // src: GUESS (medium) inline BSStr at +0x08
     name->data = nullptr;
     name->cap = 0;
     BSString_Set_0d710(name, src, 0);
 
-    self->unk18 = flag;
+    self->flags = flag;
     self->unk28 = 0;
     self->unk30 = 0;
 
-    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&self->unk38;  // src: GUESS (medium) array block at +0x38
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&self->entries;  // src: GUESS (medium) array block at +0x38
     BSTArrayHeapAllocator_ctor(arr);
     BSTArrayBase_ctor(&arr->size);
 

@@ -32,7 +32,7 @@ namespace {
 // Struct_1409b40a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b40a0_entry {
     unsigned char _pad_0[0x8];
-    Struct_1409b40a0_entry_unk08* unk08;  // 08
+    Struct_1409b40a0_entry_unk08* fragment;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b40a0_entry) == 0x10, "Struct_1409b40a0_entry layout");
 }
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1409b40a0_entry) == 0x10, "Struct_1409b40a0_entry la
 namespace {
 // Struct_1409b40a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b40a0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* refCounter;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -90,13 +90,13 @@ extern "C" bool sub_1409b40a0(Struct_1409b40a0* self /* src: GUESS (high) */, un
         Struct_1409b40a0_node* node = &((Struct_1409b40a0_node*)buckets)[bucketIndex];  // src: GUESS (medium) current chain node
         bool atEnd = node->next == nullptr;  // src: GUESS (medium) chain walk terminator
         for (; !atEnd; atEnd = (char*)node == (char*)self->unk88) {
-            if (node->unk00 == key) {
+            if (node->key == key) {
                 volatile long* refCounter = (volatile long*)node->refCounter;  // src: GUESS (medium) refcount of entry
                 if (refCounter) {
                     entry = (Struct_1409b40a0_entry*)node->refCounter;
                     _InterlockedIncrement(refCounter);
                     ReleaseRefCountedObject_b90e0(0);
-                    Struct_1409b40a0_data* data = (Struct_1409b40a0_data*)entry->unk08;  // src: GUESS (medium) entry payload
+                    Struct_1409b40a0_data* data = (Struct_1409b40a0_data*)entry->fragment;  // src: GUESS (medium) entry payload
                     if (data) {
                         found = 1;
                         valueSlot = (char**)&data->unk08;
@@ -114,7 +114,7 @@ LABEL_10:
     BSFixedString_assign_b11e0(outValueSlot, valueSlot);
     char** resultSlot;  // src: GUESS (medium) slot for the second out value
     if (found)
-        resultSlot = (char**)&entry->unk08->unk10;
+        resultSlot = (char**)&entry->fragment->unk10;
     else
         resultSlot = (char**)GetEmptyUserEvent();
     BSFixedString_assign_b11e0(outResultSlot, resultSlot);

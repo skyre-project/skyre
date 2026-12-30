@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14085f470_unk08_el) == 0x18, "Struct_14085f470_unk08
 namespace {
 // Struct_14085f470_srcArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085f470_srcArr {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -87,7 +87,7 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
     if (dstArr->unk18 >= count) {
         i = 0;
         if (!count) goto L13;
-        srcCur = (char*)srcArr->unk00;
+        srcCur = (char*)srcArr->entries;
         srcEnd = (char*)&((Struct_14085f470_srcPtr_el*)srcCur)[(__int64)count];
         if (srcCur != srcEnd) {
             do {
@@ -114,7 +114,7 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
         k = 0;
         srcCount2 = srcArr->count;
         if (!srcCount2) return 1;
-        srcPtr = (char*)srcArr->unk00;
+        srcPtr = (char*)srcArr->entries;
         srcEndB = (char*)&((Struct_14085f470_srcPtr_el*)srcPtr)[(__int64)srcCount2];
         if (srcPtr == srcEndB) return 1;
         do {

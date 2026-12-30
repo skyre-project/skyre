@@ -30,11 +30,11 @@ namespace {
 // Struct_14109f550_settings: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109f550_settings {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* rigidBody;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x20];
     float unk30;                        // 30
     int unk34;                          // 34
-    float unk38;                        // 38
+    float maxRelativeForce;                        // 38  src: GUESS (medium)
     int unk3C;                          // 3C
 };
 static_assert(sizeof(Struct_14109f550_settings) == 0x40, "Struct_14109f550_settings layout");
@@ -256,8 +256,8 @@ __int64 bhkMouseSpringAction::Init(char* settings /* src: GUESS (low) */) {
         _mm_unpacklo_ps(_mm_load_ss((float*)(settings + 0x10)), _mm_load_ss((float*)(settings + 0x18))),
         _mm_unpacklo_ps(_mm_load_ss((float*)(settings + 0x14)), _mm_load_ss((float*)(settings + 0x1C))));
     char* spring = hkpMouseSpringAction_ctor_99a40((char*)rawMem, &posA, &posB, ((Struct_14109f550_settings*)settings)->unk30, ((Struct_14109f550_settings*)settings)->unk34,  // src: GUESS (low)
-                                                   ((Struct_14109f550_settings*)settings)->unk3C, ((Struct_14109f550_settings*)settings)->unk08, nullptr);  // src: GUESS (medium) (result stored as referenced object)
-    hkpMouseSpringAction_SetMaxRelativeForce(spring, ((Struct_14109f550_settings*)settings)->unk38);  // src: GUESS (low)
+                                                   ((Struct_14109f550_settings*)settings)->unk3C, ((Struct_14109f550_settings*)settings)->rigidBody, nullptr);  // src: GUESS (medium) (result stored as referenced object)
+    hkpMouseSpringAction_SetMaxRelativeForce(spring, ((Struct_14109f550_settings*)settings)->maxRelativeForce);  // src: GUESS (low)
     this->SetReferencedObject((hkReferencedObject*)spring);
     hkReferencedObject_RemoveReference((RefObj*)spring);  // src: GUESS (low)
     return ((__int64 (*)(char*, char*))(*(const bhkMouseSpringAction_vtbl**)this)->PostInit)((char*)this, settings);

@@ -8,7 +8,7 @@ namespace {
 // Struct_140b66d70_records_el: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140b66d70_records_el {
     unsigned char unk00[0x8];           // 00
-    unsigned char unk08[0x8];           // 08
+    unsigned char sortObject[0x8];           // 08  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140b66d70_leftPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b66d70_leftPtr {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int sortKey;  // 24  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140b66d70_leftPtr_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b66d70_leftPtr_2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextSortObject;  // 10  src: GUESS (low)
 };
 }
 
@@ -32,14 +32,14 @@ namespace {
 // Struct_140b66d70_rightPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b66d70_rightPtr {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int sortKey;  // 24  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b66d70_rightPtr_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b66d70_rightPtr_b {
-    unsigned long long unk00;           // 00
+    unsigned long long previousSortObject;           // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -67,21 +67,21 @@ extern "C" long long sub_140b66d70(char* records /* src: GUESS (medium) */, int 
             _mm_srli_si128(_mm_loadu_si128((__m128i*)&((Struct_140b66d70_records_el*)records)[((long long)(lo + hi) >> 1)]), 8));  // src: GUESS (medium)
         do {
             unsigned int pivotKey = pivotObj->pivotKey;  // src: GUESS (medium)
-            unsigned long long* leftPtr = (unsigned long long*)&((Struct_140b66d70_records_el*)records)[i].unk08[0];  // src: GUESS (medium)
-            if (((Struct_140b66d70_leftPtr*)(*leftPtr))->unk24 < pivotKey) {
+            unsigned long long* leftPtr = (unsigned long long*)&((Struct_140b66d70_records_el*)records)[i].sortObject[0];  // src: GUESS (medium)
+            if (((Struct_140b66d70_leftPtr*)(*leftPtr))->sortKey < pivotKey) {
                 Struct_140b66d70_nextLeft* nextLeft;  // src: GUESS (low)
                 do {
-                    nextLeft = (Struct_140b66d70_nextLeft*)((Struct_140b66d70_leftPtr_2*)leftPtr)->unk10;
+                    nextLeft = (Struct_140b66d70_nextLeft*)((Struct_140b66d70_leftPtr_2*)leftPtr)->nextSortObject;
                     leftPtr += 2;
                     ++store;
                     ++i;
                 } while (nextLeft->pivotKey < pivotKey);
             }
-            unsigned long long* rightPtr = (unsigned long long*)&((Struct_140b66d70_records_el*)records)[j].unk08[0];  // src: GUESS (medium)
-            if (pivotKey < ((Struct_140b66d70_rightPtr*)(*rightPtr))->unk24) {
+            unsigned long long* rightPtr = (unsigned long long*)&((Struct_140b66d70_records_el*)records)[j].sortObject[0];  // src: GUESS (medium)
+            if (pivotKey < ((Struct_140b66d70_rightPtr*)(*rightPtr))->sortKey) {
                 Struct_140b66d70_nextLeft* prevRight;  // src: GUESS (low)
                 do {
-                    prevRight = (Struct_140b66d70_nextLeft*)((Struct_140b66d70_rightPtr_b*)rightPtr)[-1].unk00;
+                    prevRight = (Struct_140b66d70_nextLeft*)((Struct_140b66d70_rightPtr_b*)rightPtr)[-1].previousSortObject;
                     rightPtr = (unsigned long long*)((char*)rightPtr - 0x10);
                     --jEnd;
                     --j;

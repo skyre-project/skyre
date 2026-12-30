@@ -18,7 +18,7 @@ namespace {
 // Struct_140fbc6a0_selfClone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fbc6a0_selfClone {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long fieldObj;  // 30  src: GUESS (low) (field of NiPSysVortexFieldModifier)
 };
 static_assert(sizeof(Struct_140fbc6a0_selfClone) == 0x38, "Struct_140fbc6a0_selfClone layout");
 }
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140fbbf00_clone) == 0x60, "Struct_140fbbf00_clone la
 namespace {
 // Struct_140fbc6a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fbc6a0_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long clone;           // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -49,9 +49,9 @@ namespace {
 // Struct_140fbc6a0_cloning: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fbc6a0_cloning {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* mapSentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned long long bucketTable;  // 28  src: GUESS (low)
 };
@@ -198,11 +198,11 @@ void NiPSysVortexFieldModifier::ProcessClone(long long kCloning /* name src: FO4
     BSCRC32_CRC_8Bytes(&bucketHash, (unsigned long long)this);
     bucketTable = cloning->bucketTable;
     if (bucketTable) {
-        node = (Struct_140fbc6a0_node*)(bucketTable + 0x18ULL * (bucketHash & (unsigned)(cloning->unk0C - 1)));
+        node = (Struct_140fbc6a0_node*)(bucketTable + 0x18ULL * (bucketHash & (unsigned)(cloning->mapCapacity - 1)));
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = (Struct_140fbc6a0_node*)node->next;
-                if ((char*)node == (char*)cloning->unk18)
+                if ((char*)node == (char*)cloning->mapSentinel)
                     goto LABEL_7;
             }
             selfClone = (Struct_140fbc6a0_selfClone*)node->clone;
@@ -213,10 +213,10 @@ LABEL_7:
     if (unk30Obj) {
         BSCRC32_CRC_8Bytes(&bucketHash, unk30Obj);
         bucketTable2 = cloning->bucketTable;
-        if (bucketTable2 && (node2 = (Struct_140fbc6a0_node*)(bucketTable2 + 0x18ULL * (bucketHash & (unsigned)(cloning->unk0C - 1))), *(unsigned long long*)&node2->next)) {
-            while (node2->unk00 != unk30Obj) {
+        if (bucketTable2 && (node2 = (Struct_140fbc6a0_node*)(bucketTable2 + 0x18ULL * (bucketHash & (unsigned)(cloning->mapCapacity - 1))), *(unsigned long long*)&node2->next)) {
+            while (node2->key != unk30Obj) {
                 node2 = (Struct_140fbc6a0_node*)node2->next;
-                if ((char*)node2 == (char*)cloning->unk18)
+                if ((char*)node2 == (char*)cloning->mapSentinel)
                     goto LABEL_12;
             }
             unk30Clone = node2->clone;
@@ -224,7 +224,7 @@ LABEL_7:
         LABEL_12:
             unk30Clone = (unsigned long long)this->fieldObj;
         }
-        selfClone->unk30 = unk30Clone;
+        selfClone->fieldObj = unk30Clone;
     }
 }
 

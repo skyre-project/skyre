@@ -7,17 +7,17 @@ namespace {
 // Struct_140b869c0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b869c0_b {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;  // 12
+    unsigned char firstPriority;  // 12  src: GUESS (low)
     unsigned char _pad_13[0x1];
-    unsigned char unk14;  // 14
+    unsigned char secondPriority;  // 14  src: GUESS (low)
     unsigned char _pad_15[0xAB];
-    float unkC0;  // C0
+    float boundingRadius;  // C0  src: GUESS (low)
     unsigned char _pad_C4[0x1C];
-    unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x1C];          // F0  src: SHAPE (embedded object: address only)
-    float unk10C;                       // 10C
+    unsigned char linearVelocity[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char angularVelocity[0x1C];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float firstThreshold;                       // 10C  src: GUESS (low)
     unsigned char _pad_110[0xC];
-    float unk11C;  // 11C
+    float secondThreshold;  // 11C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b869c0_b) == 0x120, "Struct_140b869c0_b layout");
 }
@@ -34,16 +34,16 @@ extern "C" bool sub_140b869c0(void* unused, long long* arr, int n, int off) {
     if (k >= 0) {
         do {
             Struct_140b869c0_b* b = (Struct_140b869c0_b*)((char*)*arr + (long long)off);
-            __m128 a = *(__m128*)b->unkE0;
-            __m128 v = *(__m128*)b->unkF0;
-            float c = b->unkC0;
+            __m128 a = *(__m128*)b->linearVelocity;
+            __m128 v = *(__m128*)b->angularVelocity;
+            float c = b->boundingRadius;
             c = c < 1.0f ? c : 1.0f;
             float e = (c * c * dot3(v) + dot3(a)) * 0.25f - 0.010000001f;
             float thr;
-            if ((b->unk14 & 0x7f) < (b->unk12 & 0x7f))
-                thr = b->unk10C;
+            if ((b->secondPriority & 0x7f) < (b->firstPriority & 0x7f))
+                thr = b->firstThreshold;
             else
-                thr = b->unk11C;
+                thr = b->secondThreshold;
             if (e > thr) return false;
             arr++;
             k--;

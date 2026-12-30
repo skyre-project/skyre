@@ -161,7 +161,7 @@ namespace {
 // Struct_1406f2770_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f2770_data {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* animationRequest;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f2770_data) == 0x88, "Struct_1406f2770_data layout");
 }
@@ -169,15 +169,15 @@ namespace {
 // Struct_1406f2770_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f2770_child {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* animationRequest;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f2770_child) == 0x88, "Struct_1406f2770_child layout");
 }
 namespace {
 // Struct_1406f2770_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f2770_guard {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f2770_guard) == 0x8, "Struct_1406f2770_guard layout");
 }
@@ -544,19 +544,19 @@ bool AIProcess::LoadInstantInteractionAnimations(Actor* animSource /* src: GUESS
             BSTSmartPointer_InstantInteractionCallback_assign(&this->middleHigh->instantInteractionCallback, newObj);
             MiddleHighProcessData* inner2 = this->middleHigh;  // src: GUESS (low)
             Struct_1406f2770_child* child = (Struct_1406f2770_child*)inner2->subGraphHandles.data;  // src: GUESS (low)
-            child->unk80 = BGSAnimationSystemUtils_RequestAnimationSet(&actionData->animEvent, animSource, 4, 5, inner2->instantInteractionCallback, &inner2->lock, 1);
-            initialized = ((Struct_1406f2770_data*)this->middleHigh->subGraphHandles.data)->unk80 != 0;
+            child->animationRequest = BGSAnimationSystemUtils_RequestAnimationSet(&actionData->animEvent, animSource, 4, 5, inner2->instantInteractionCallback, &inner2->lock, 1);
+            initialized = ((Struct_1406f2770_data*)this->middleHigh->subGraphHandles.data)->animationRequest != 0;
         }
         Struct_1406f2770_guard* lockHeld = guard;  // src: GUESS (low)
         if (lockHeld) {
             _mm_lfence();
-            if (*(volatile unsigned int*)&lockHeld->unk00 == (unsigned int)GetCurrentThreadId()) {
-                if (*(volatile int*)&lockHeld->unk04 == 1) {
-                    lockHeld->unk00 = 0;
+            if (*(volatile unsigned int*)&lockHeld->owningThread == (unsigned int)GetCurrentThreadId()) {
+                if (*(volatile int*)&lockHeld->lockCount == 1) {
+                    lockHeld->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockHeld->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&lockHeld->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockHeld->unk04);
+                    _InterlockedDecrement((volatile long*)&lockHeld->lockCount);
                 }
             }
         }

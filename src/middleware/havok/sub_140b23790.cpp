@@ -9,10 +9,10 @@
 namespace {
 // Struct_140b23790_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b23790_a4 {
-    void* unk00;                        // 00
+    void* bitWords;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int bitCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140b23790_a4) == 0x18, "Struct_140b23790_a4 layout");
@@ -49,7 +49,7 @@ extern "C" void sub_140b23790(__m128* pose /* src: GUESS (medium) */, float* sum
     if (numInputBones < wtCount)
         m = numInputBones;
 
-    if (testBit((unsigned int*)object->unk00, n)) {
+    if (testBit((unsigned int*)object->bitWords, n)) {
         int b = 0;
         if (m > 0) {
             for (; b < m; ++b) {
@@ -72,11 +72,11 @@ extern "C" void sub_140b23790(__m128* pose /* src: GUESS (medium) */, float* sum
     int offset = 0;
     int laneStart = 0;
     for (long long innerIndex = 0;;) {
-        unsigned word = ((unsigned int*)object->unk00)[innerIndex];
+        unsigned word = ((unsigned int*)object->bitWords)[innerIndex];
         unsigned laneMask = 0xFF;
         for (int lane = 4; lane > 0; --lane, laneMask <<= 8) {
             unsigned r = word & laneMask;
-            if (laneStart >= object->unk10)
+            if (laneStart >= object->bitCount)
                 continue;
             int laneEnd = laneStart + 8;
             if (r == laneMask) {
@@ -97,7 +97,7 @@ extern "C" void sub_140b23790(__m128* pose /* src: GUESS (medium) */, float* sum
                 offset += 8;
             } else {
                 while (offset < m && offset < laneEnd) {
-                    if (testBit((unsigned int*)object->unk00, offset)) {
+                    if (testBit((unsigned int*)object->bitWords, offset)) {
                         float s = weight * wts[offset];
                         blendBone(pose + 3 * offset, src + 3 * offset, s);
                         sums[offset] = s + sums[offset];
@@ -106,7 +106,7 @@ extern "C" void sub_140b23790(__m128* pose /* src: GUESS (medium) */, float* sum
                     ++offset;
                 }
                 while (offset < n && offset < laneEnd) {
-                    if (testBit((unsigned int*)object->unk00, offset)) {
+                    if (testBit((unsigned int*)object->bitWords, offset)) {
                         blendBone(pose + 3 * offset, src + 3 * offset, weight);
                         sums[offset] = weight + sums[offset];
                         setBit(*bitsOut, offset);

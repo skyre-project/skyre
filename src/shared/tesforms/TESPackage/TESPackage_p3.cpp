@@ -281,9 +281,9 @@ namespace {
 // Struct_14049b050_paramRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049b050_paramRec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* location;                        // 08  src: GUESS (medium)
+    void* otherLocation;                        // 10  src: GUESS (low)
+    void* dialogueLocation;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049b050_paramRec) == 0x20, "Struct_14049b050_paramRec layout");
 }
@@ -965,35 +965,35 @@ long long TESPackage::GetSecondLocationReference(Actor* other /* src: GUESS (low
     {
         unsigned char packType = this->packData.packType;  // src: GUESS (high)
         if (packType == 0xf || packType == 0x1c) {
-            payload = (PackageLocation*)paramRec->unk18;
+            payload = (PackageLocation*)paramRec->dialogueLocation;
             goto L18;
         }
         if (packType != 3) {
             if (packType == 2) {
-                payload = (PackageLocation*)paramRec->unk08;
+                payload = (PackageLocation*)paramRec->location;
                 goto L18;
             }
             if (packType == 9) {
-                payload = (PackageLocation*)paramRec->unk08;
+                payload = (PackageLocation*)paramRec->location;
                 goto L18;
             }
             if (packType == 8) {
-                payload = (PackageLocation*)paramRec->unk08;
+                payload = (PackageLocation*)paramRec->location;
                 goto L18;
             }
             if (packType == 1) {
-                payload = (PackageLocation*)paramRec->unk08;
+                payload = (PackageLocation*)paramRec->location;
                 goto L18;
             }
             if (packType == 0x10) {
-                payload = (PackageLocation*)paramRec->unk10;
+                payload = (PackageLocation*)paramRec->otherLocation;
                 goto L18;
             }
         L17:
             payload = 0;
             goto L18;
         }
-        payload = (PackageLocation*)paramRec->unk08;
+        payload = (PackageLocation*)paramRec->location;
     }
 L18:
     if (!payload || (unsigned)((int (*)(void*))PackageLocation_GetLocType)(payload) == 2) {

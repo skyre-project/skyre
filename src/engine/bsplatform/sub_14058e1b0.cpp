@@ -11,7 +11,7 @@ namespace {
 // Struct_14058e1b0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058e1b0_cur {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* keyText;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058e1b0_cur) == 0x18, "Struct_14058e1b0_cur layout");
 }
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_14058e1b0_cur) == 0x18, "Struct_14058e1b0_cur layout
 namespace {
 // Struct_14058e1b0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058e1b0_result {
-    long long unk00;                    // 00
-    char unk08;                         // 08
+    long long node;                    // 00  src: GUESS (medium)
+    char wasInserted;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14058e1b0_result) == 0x10, "Struct_14058e1b0_result layout");
@@ -68,7 +68,7 @@ extern "C" __int64 sub_14058e1b0(Struct_14058f260* map /* src: GUESS (high) */, 
             keyStr = *key;
         nodeStrPtr = Q(cur + 0x10);
         if (nodeStrPtr)
-            nodeStr = ((Struct_14058e1b0_cur*)cur)->unk10;
+            nodeStr = ((Struct_14058e1b0_cur*)cur)->keyText;
         if (keyStr ? _stricmp(nodeStr, keyStr) == 0 : nodeStrPtr == 0)
             break;
         buckets = (__int64)map->unk18;
@@ -80,8 +80,8 @@ extern "C" __int64 sub_14058e1b0(Struct_14058f260* map /* src: GUESS (high) */, 
     --map->unk10;
     FreeBlockAndNull((void**)(node + 0x10));
     operator_delete_sized((void*)node, 0x20);
-    result->unk00 = cur;
-    result->unk08 = 0;
+    result->node = cur;
+    result->wasInserted = 0;
     return (__int64)result;
 
 L12:
@@ -110,7 +110,7 @@ L12:
             Q(((__int64)map->unk18) + 8 * bucketOff + 8) = Q(Q(((__int64)map->unk18) + 8 * bucketOff + 8) + 8);
     }
     BSScatterTable_CheckLoadFactor(map);
-    result->unk00 = node;
-    result->unk08 = 1;
+    result->node = node;
+    result->wasInserted = 1;
     return (__int64)result;
 }

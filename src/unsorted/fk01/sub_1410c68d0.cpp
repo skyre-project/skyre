@@ -14,7 +14,7 @@ namespace {
 // Struct_1410c68d0_cRbB_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c68d0_cRbB_2 {
     unsigned char _pad_0[0xB0];
-    unsigned long long unkB0;  // B0
+    unsigned long long name;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c68d0_cRbB_2) == 0xB8, "Struct_1410c68d0_cRbB_2 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1410c68d0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c68d0_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c68d0_DAT_1420bce08) == 0x28, "Struct_1410c68d0_DAT_1420bce08 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1410c68d0_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c68d0_rb {
     unsigned char _pad_0[0xB0];
-    unsigned long long unkB0;  // B0
+    unsigned long long name;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c68d0_rb) == 0xB8, "Struct_1410c68d0_rb layout");
 }
@@ -139,7 +139,7 @@ extern "C" Struct_14106df60* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigid
                 __int64 rbOffset = 0;
                 do {
                     Struct_1410c68d0_rb* rb = (Struct_1410c68d0_rb*)*(char**)((char*)rigidBodies->data + rbOffset);
-                    const char* rbName = (const char*)(rb->unkB0 & ~1ULL);
+                    const char* rbName = (const char*)(rb->name & ~1ULL);
                     if (rbName && hkString_strCmp(rbName, (const char*)(*bonePtr & ~1ULL)) == 0) {
                         if (matchedRB) {
                             hkErrStream_ctor(&stream.vtbl, buf, 0x200);
@@ -186,8 +186,8 @@ extern "C" Struct_14106df60* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigid
                         if ((char*)cRbA == matchedRB && (char*)cRbB == parentRB) {
                             if (matchedConstraint) {
                                 hkErrStream_ctor(&stream.vtbl, buf, 0x200);
-                                const char* nameB = (const char*)(cRbB->unkB0 & ~1ULL);
-                                const char* nameA = (const char*)(cRbA->unkB0 & ~1ULL);
+                                const char* nameB = (const char*)(cRbB->name & ~1ULL);
+                                const char* nameA = (const char*)(cRbA->name & ~1ULL);
                                 void* afterFirst = hkOstream_write_char_const((char*)&stream, "Found more than one constraint between rigid bodies ");
                                 Opaque_1410c68d0_s2* afterSecond = (Opaque_1410c68d0_s2*)hkOstream_write_char_const((char*)afterFirst, nameA);
                                 Opaque_1410c68d0_s3* afterThird = (Opaque_1410c68d0_s3*)hkOstream_write_char_const((char*)afterSecond, " and ");
@@ -256,7 +256,7 @@ extern "C" Struct_14106df60* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigid
 cleanup:
     boneToRigidBody.size = 0;
     if ((int)boneToRigidBody.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410c68d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410c68d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, boneToRigidBody.data, (boneToRigidBody.capAndFlags & 0x3FFFFFFF) * 4);
     }
     boneToRigidBody.data = 0;
@@ -264,7 +264,7 @@ cleanup:
 
     constraintsOut.size = 0;
     if ((int)constraintsOut.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410c68d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410c68d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, constraintsOut.data, (constraintsOut.capAndFlags & 0x3FFFFFFF) * 8);
     }
     constraintsOut.data = 0;
@@ -272,7 +272,7 @@ cleanup:
 
     rigidBodiesOut.size = 0;
     if ((int)rigidBodiesOut.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410c68d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410c68d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, rigidBodiesOut.data, (rigidBodiesOut.capAndFlags & 0x3FFFFFFF) * 8);
     }
 

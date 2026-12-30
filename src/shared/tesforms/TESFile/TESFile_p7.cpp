@@ -157,7 +157,7 @@ namespace {
 // Struct_1401cff50_registry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401cff50_registry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char fileMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cff50_registry) == 0x10, "Struct_1401cff50_registry layout");
 }
@@ -165,10 +165,10 @@ namespace {
 // Struct_1401cff50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cff50_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (low)
+    unsigned int freeIndex;                 // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -344,7 +344,7 @@ void TESFile::SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, 
         registry = (Struct_1401cff50_registry*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
         extraOut = (Struct_1401d00f0*)registry;
         if (registry) {
-            Struct_1401cff50_table* table = (Struct_1401cff50_table*)&registry->unk08;  // src: GUESS (medium) scatter table inside registry
+            Struct_1401cff50_table* table = (Struct_1401cff50_table*)&registry->fileMap;  // src: GUESS (medium) scatter table inside registry
             unsigned cap = 1;  // src: GUESS (medium) bucket count, power of two
             int bits = 0x1F;  // src: GUESS (low) loop guard
             do {
@@ -352,16 +352,16 @@ void TESFile::SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, 
                     break;
                 cap *= 2;
             } while (cap < 0x800);
-            table->unk04 = cap;
-            table->unk08 = cap;
-            table->unk0C = cap;
-            table->unk10 = g_TESFile_SetTypeForTransientFormID_data;
+            table->capacity = cap;
+            table->freeCount = cap;
+            table->freeIndex = cap;
+            table->sentinel = g_TESFile_SetTypeForTransientFormID_data;
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             unsigned long long* entries = (unsigned long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18ull * cap, 0, false);  // src: GUESS (medium) 24-byte entries
             table->entries = entries;
             if (entries) {
-                unsigned remaining = table->unk04;  // src: GUESS (medium) entries left to clear
+                unsigned remaining = table->capacity;  // src: GUESS (medium) entries left to clear
                 if (remaining) {
                     unsigned long long* cursor = entries + 2;  // src: GUESS (medium) walks each entry's link field
                     do {
@@ -376,7 +376,7 @@ void TESFile::SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, 
         }
         g_TESFile_ptr = (char*)registry;
     }
-    BSScatterTable_Insert_d0510(&registry->unk08, &key, &file, &extraOut);  // BSScatterTable::Insert(key -> file)
+    BSScatterTable_Insert_d0510(&registry->fileMap, &key, &file, &extraOut);  // BSScatterTable::Insert(key -> file)
     unsigned flags = file->recordFlags;  // src: GUESS (medium) file flag word
     if (!(flags & 0x20)) {
         file->recordFlags = flags | 0x20;  // mark file as registered

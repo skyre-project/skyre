@@ -6,7 +6,7 @@ namespace {
 // Struct_1413f3de0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f3de0_a3 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413f3de0_a3) == 0x10, "Struct_1413f3de0_a3 layout");
 }
@@ -31,38 +31,38 @@ extern "C" long long sub_1413f3de0(unsigned char* text /* src: GUESS (medium) */
                 b[0] = hex;
                 b[1] = 0;
                 FixedString_WarnUnless_720d0(object, 1, "Source is bigger than available space on buffer");
-                long long unk08 = object->unk08;
+                long long unk08 = object->length;
                 unsigned long long n = 0x4F - (unsigned long long)unk08;
                 if (n > 1)
                     n = 1;
                 crt_memcpy_s_06000((char*)object + unk08 + 0x10, n, b, n);
-                object->unk08 += (long long)n;
-                ((char*)object)[object->unk08 + 0x10] = 0;
+                object->length += (long long)n;
+                ((char*)object)[object->length + 0x10] = 0;
             } else if (hex < 0x800) {
                 b[2] = 0;
                 b[1] = (hex & 0x3F) | 0x80;
                 b[0] = (hex >> 6) | 0xC0;
                 FixedString_WarnUnless_720d0(object, 1, "Source is bigger than available space on buffer");
-                long long unk08 = object->unk08;
+                long long unk08 = object->length;
                 unsigned long long n = 0x4F - (unsigned long long)unk08;
                 if (n > 2)
                     n = 2;
                 crt_memcpy_s_06000((char*)object + unk08 + 0x10, n, b, n);
-                object->unk08 += (long long)n;
-                ((char*)object)[object->unk08 + 0x10] = 0;
+                object->length += (long long)n;
+                ((char*)object)[object->length + 0x10] = 0;
             } else if ((unsigned short)(hex + 0x2800) > 0x7FF) {
                 b[3] = 0;
                 b[0] = (hex >> 12) | 0xE0;
                 b[2] = (hex & 0x3F) | 0x80;
                 b[1] = ((hex >> 6) & 0x3F) | 0x80;
                 FixedString_WarnUnless_720d0(object, 1, "Source is bigger than available space on buffer");
-                long long unk08 = object->unk08;
+                long long unk08 = object->length;
                 unsigned long long n = 0x4F - (unsigned long long)unk08;
                 if (n > 3)
                     n = 3;
                 crt_memcpy_s_06000((char*)object + unk08 + 0x10, n, b, n);
-                object->unk08 += (long long)n;
-                ((char*)object)[object->unk08 + 0x10] = 0;
+                object->length += (long long)n;
+                ((char*)object)[object->length + 0x10] = 0;
             }
             cursor = hexDigits + 3;
         }

@@ -7,7 +7,7 @@ namespace {
 // Struct_1403ff300_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ff300_mgr {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int nextSystemGroup;  // 4C  src: GUESS (low) (field of bhkCollisionFilter)
 };
 static_assert(sizeof(Struct_1403ff300_mgr) == 0x50, "Struct_1403ff300_mgr layout");
 }
@@ -44,12 +44,12 @@ void* HitCaster::GetInstance(int singletonIndex /* src: GUESS (high) */, bool al
             char* mem = (char*)bhkCharacterPointCollector_Allocate(0x230);  // src: GUESS (medium)
             if (mem) {
                 Struct_1403ff300_mgr* mgr = (Struct_1403ff300_mgr*)bhkCollisionFilter_pInstance;  // src: GUESS (medium)
-                unsigned int id = (unsigned short)(mgr->unk4C + 1);  // src: GUESS (medium) per-manager id counter
-                mgr->unk4C = id;
+                unsigned int id = (unsigned short)(mgr->nextSystemGroup + 1);  // src: GUESS (medium) per-manager id counter
+                mgr->nextSystemGroup = id;
                 if (!id) {
                     // id counter wrapped to zero; restart at 10
                     id = 0xA;
-                    mgr->unk4C = 0xA;
+                    mgr->nextSystemGroup = 0xA;
                 }
                 cached = hkpAllCdPointCollector_ctor_ff530(mem, fHitCasterSizeSmall, id);  // src: GUESS (low)
             } else {
@@ -64,12 +64,12 @@ void* HitCaster::GetInstance(int singletonIndex /* src: GUESS (high) */, bool al
             char* mem = (char*)bhkCharacterPointCollector_Allocate(0x230);  // src: GUESS (medium)
             if (mem) {
                 Struct_1403ff300_mgr* mgr = (Struct_1403ff300_mgr*)bhkCollisionFilter_pInstance;  // src: GUESS (medium)
-                unsigned int id = (unsigned short)(mgr->unk4C + 1);  // src: GUESS (medium) per-manager id counter
-                mgr->unk4C = id;
+                unsigned int id = (unsigned short)(mgr->nextSystemGroup + 1);  // src: GUESS (medium) per-manager id counter
+                mgr->nextSystemGroup = id;
                 if (!id) {
                     // id counter wrapped to zero; restart at 10
                     id = 0xA;
-                    mgr->unk4C = 0xA;
+                    mgr->nextSystemGroup = 0xA;
                 }
                 cached = hkpAllCdPointCollector_ctor_ff530(mem, fHitCasterSizeLarge, id);  // src: GUESS (low)
             } else {

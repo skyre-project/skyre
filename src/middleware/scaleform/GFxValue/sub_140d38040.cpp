@@ -16,9 +16,9 @@ namespace {
 // Struct_140d38040_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d38040_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140d38040_unk20* unk20;  // 20
+    Struct_140d38040_unk20* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d38040_v8) == 0x28, "Struct_140d38040_v8 layout");
 }
@@ -30,12 +30,12 @@ extern "C" unsigned long long sub_140d38040(char* self, char* stringContext, cha
     Struct_140d38040_v8* result = (Struct_140d38040_v8*)(*(char* (**)(char*))(*(char**)obj + 0x208))(obj);
     if (!result)
         return (unsigned long long)result;
-    result->unk10 = (result->unk10 + 1) & 0x8fffffffu;
-    unsigned char setOk = (*(unsigned char (**)(char*, char*, char*, unsigned char))(result->unk20)->unk38)((char*)&result->unk20, stringContext, name, flags);
-    unsigned unk10 = result->unk10;
+    result->refCount = (result->refCount + 1) & 0x8fffffffu;
+    unsigned char setOk = (*(unsigned char (**)(char*, char*, char*, unsigned char))(result->objectInterface)->unk38)((char*)&result->objectInterface, stringContext, name, flags);
+    unsigned unk10 = result->refCount;
     unsigned char succeeded = setOk;
     if ((unk10 & 0x3ffffffu) != 0) {
-        result->unk10 = unk10 - 1;
+        result->refCount = unk10 - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)result);
     }
     return succeeded;

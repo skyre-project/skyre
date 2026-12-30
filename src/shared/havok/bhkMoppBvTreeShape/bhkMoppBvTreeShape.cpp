@@ -330,9 +330,9 @@ namespace {
 // Struct_1402b4e20_obj_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b4e20_obj_3 {
     unsigned char _pad_0[0x4860];
-    char* unk4860;  // 4860
+    char* refSlots;  // 4860  src: GUESS (medium)
     unsigned char _pad_4868[0x108];
-    unsigned char unk4970[0x8];  // 4970  src: SHAPE (embedded object: address only)
+    unsigned char moppCode[0x8];  // 4970  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b4e20_obj_3) == 0x4978, "Struct_1402b4e20_obj_3 layout");
 }
@@ -748,7 +748,7 @@ void bhkMoppBvTreeShape::Destruct_1402b4e20() {
         int* tag = (int*)&tls->allocTag;  // src: GUESS (medium)
         int saved = *tag;  // src: GUESS (medium)
         *tag = 0x6c;
-        char** slot = (char**)&((Struct_1402b4e20_obj_3*)obj)->unk4860;  // src: GUESS (medium)
+        char** slot = (char**)&((Struct_1402b4e20_obj_3*)obj)->refSlots;  // src: GUESS (medium)
         int remaining = 4;  // src: GUESS (high)
         do {
             Opaque_1402b4e20_ref* ref = (Opaque_1402b4e20_ref*)*slot;  // src: GUESS (medium)
@@ -765,17 +765,17 @@ void bhkMoppBvTreeShape::Destruct_1402b4e20() {
             release_ref((char*)ref49b0);
         }
         *tag = 0x39;
-        hkReferencedObject_RemoveReference((RefObj*)((Struct_1402b4e20_obj_3*)obj)->unk4970);
+        hkReferencedObject_RemoveReference((RefObj*)((Struct_1402b4e20_obj_3*)obj)->moppCode);
         *tag = saved;
         Opaque_1402b4e20_ref49b0Again* ref49b0Again = (Opaque_1402b4e20_ref49b0Again*)obj->unk49B0;  // src: GUESS (medium)
         if (ref49b0Again)
             release_ref((char*)ref49b0Again);
-        hkpMoppCode_dtor_b6050(((Struct_1402b4e20_obj_3*)obj)->unk4970);
+        hkpMoppCode_dtor_b6050(((Struct_1402b4e20_obj_3*)obj)->moppCode);
         Opaque_1402b4e20_ref4880* ref4880 = (Opaque_1402b4e20_ref4880*)obj->unk4880;  // src: GUESS (medium)
         if (ref4880)
             release_ref((char*)ref4880);
         // Tears down the 4-element array of 8-byte slots.
-        CRT_EHVectorDestructorIterator(&((Struct_1402b4e20_obj_3*)obj)->unk4860, 8, 4, (void (*)(void*))NiPointerRelease_b5fc0);
+        CRT_EHVectorDestructorIterator(&((Struct_1402b4e20_obj_3*)obj)->refSlots, 8, 4, (void (*)(void*))NiPointerRelease_b5fc0);
     } catch (...) {
         throw;
     }

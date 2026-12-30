@@ -12,7 +12,7 @@ namespace {
 // Struct_140766b80_candidateChild: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766b80_candidateChild {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140766b80_candidateChild) == 0x158, "Struct_140766b80_candidateChild layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140766b80_currentChild: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766b80_currentChild {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140766b80_currentChild) == 0x158, "Struct_140766b80_currentChild layout");
 }
@@ -42,7 +42,7 @@ struct Struct_140766b80_candidate;
 namespace {
 // Struct_140766b80_best: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766b80_best {
-    Struct_140766b80_candidate* unk00;  // 00
+    Struct_140766b80_candidate* rigidBody;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140766b80_best) == 0x8, "Struct_140766b80_best layout");
 }
@@ -86,19 +86,19 @@ extern "C" unsigned int sub_140766b80(NiObject* node /* src: GUESS (medium) */, 
         bhkCollisionObject* match = (bhkCollisionObject*)(found ? ((char*)owner) : 0);  // src: GUESS (medium)
         if (match) candidate = bhkCollisionObject_func(match);
     }
-    Struct_140766b80_candidate* current = best->unk00;  // src: GUESS (medium)
+    Struct_140766b80_candidate* current = best->rigidBody;  // src: GUESS (medium)
     if (!current) {
-        *(char**)&best->unk00 = (char*)candidate;
+        *(char**)&best->rigidBody = (char*)candidate;
     } else if (candidate) {
         // Keep whichever candidate has the larger float key.
         float candidateKey = 0.0f;  // src: GUESS (medium)
         float currentKey = 0.0f;  // src: GUESS (medium)
         Struct_140766b80_candidateChild* candidateChild = (Struct_140766b80_candidateChild*)candidate->referencedObject;  // src: GUESS (medium)
-        if (candidateChild) candidateKey = bhkRigidBody_GetInverseMass((char*)&candidateChild->unk150);
-        current = best->unk00;
+        if (candidateChild) candidateKey = bhkRigidBody_GetInverseMass((char*)&candidateChild->motion);
+        current = best->rigidBody;
         Struct_140766b80_currentChild* currentChild = (Struct_140766b80_currentChild*)current->currentChild;  // src: GUESS (medium)
-        if (currentChild) currentKey = bhkRigidBody_GetInverseMass((char*)&currentChild->unk150);
-        if (candidateKey > currentKey) *(char**)&best->unk00 = (char*)candidate;
+        if (currentChild) currentKey = bhkRigidBody_GetInverseMass((char*)&currentChild->motion);
+        if (candidateKey > currentKey) *(char**)&best->rigidBody = (char*)candidate;
     }
     unsigned int childCount = scene->children.freeIdx;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (high)

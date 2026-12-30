@@ -24,7 +24,7 @@ namespace {
 // Struct_141083b00_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141083b00_a3 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141083b00_a3) == 0x21, "Struct_141083b00_a3 layout");
 }
@@ -33,9 +33,9 @@ namespace {
 // Struct_141083b00_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141083b00_rec {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long enterInput;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long enterSource;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141083b00_rec) == 0x38, "Struct_141083b00_rec layout");
 }
@@ -103,9 +103,9 @@ long long bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent(long long ente
     // retail stack record rsp+0x20..0x58 passed to vfunc +0x38: {buf +0x0 .. +0x20, enterInput +0x20, enterSource +0x30} as ONE object
     alignas(16) unsigned char rec[0x38];  // src: GUESS (medium)
     char* buf = (char*)rec;  // src: GUESS (medium)
-    long long delta = ((Struct_141083b00_a3*)enterSource)->unk20;  // src: GUESS (medium)
-    ((Struct_141083b00_rec*)rec)->unk20 = enterInput;
-    ((Struct_141083b00_rec*)rec)->unk30 = enterSource;
+    long long delta = ((Struct_141083b00_a3*)enterSource)->ownerOffset;  // src: GUESS (medium)
+    ((Struct_141083b00_rec*)rec)->enterInput = enterInput;
+    ((Struct_141083b00_rec*)rec)->enterSource = enterSource;
     Struct_141083b00_child* child = (Struct_141083b00_child*)((Struct_141083b00_a3_b*)((char*)enterSource + delta))->unk10;  // src: GUESS (low)
     if (child)
         child = child->unk430;
@@ -121,9 +121,9 @@ __int64 bhkAcousticSpacePhantomCallbackShape::phantomLeaveEvent(__int64 recordAr
     // {buf +0x0 .. +0x20, recordArg2 +0x20, recordArg3 +0x30} as ONE object (a3 was a separate local: the callee read stack
     // garbage as the collidable and crashed in sub_141047d80 / sub_141051de0 / sub_141048090)
     alignas(16) unsigned char record[0x38];  // src: GUESS (medium)
-    ((Struct_141083b00_rec*)record)->unk20 = recordArg2;
-    ((Struct_141083b00_rec*)record)->unk30 = recordArg3;
-    __int64 byteOffset = ((Struct_141083b00_a3*)recordArg3)->unk20;  // src: GUESS (low)
+    ((Struct_141083b00_rec*)record)->enterInput = recordArg2;
+    ((Struct_141083b00_rec*)record)->enterSource = recordArg3;
+    __int64 byteOffset = ((Struct_141083b00_a3*)recordArg3)->ownerOffset;  // src: GUESS (low)
     Struct_141083b50_listener* listener = (Struct_141083b50_listener*)((Struct_141083b50_recordArg3*)((char*)recordArg3 + byteOffset))->unk10;  // src: GUESS (low)
     if (listener)
         listener = (Struct_141083b50_listener*)listener->unk430;

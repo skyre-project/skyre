@@ -5,11 +5,11 @@ namespace {
 // Struct_1413fe850_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413fe850_a2 {
     unsigned char _pad_0[0x5750];
-    unsigned char unk5750[0x5A8];       // 5750  src: SHAPE (embedded object: address only)
-    unsigned char unk5CF8[0x4400];      // 5CF8  src: SHAPE (embedded object: address only)
-    unsigned char unkA0F8[0x920];       // A0F8  src: SHAPE (embedded object: address only)
-    unsigned char unkAA18[0x120];       // AA18  src: SHAPE (embedded object: address only)
-    unsigned char unkAB38[0x8];         // AB38  src: SHAPE (embedded object: address only)
+    unsigned char coverImage[0x5A8];       // 5750  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char screenshotImages[0x4400];      // 5CF8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char videos[0x920];       // A0F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char releaseNotes[0x120];       // AA18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char downloadInfo[0x8];         // AB38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413fe850_a2) == 0xAB40, "Struct_1413fe850_a2 layout");
 }
@@ -38,16 +38,16 @@ extern "C" long long sub_1413fe850(char* object /* src: GUESS (low) */, Struct_1
         unsigned e = ((unsigned (*)(char*, char*, char*))FindJsonMemberDefault)(object, "cover_image", (char*)&coverImage);
         result = e;
         if (e == 0) {
-            result = bnet_Mods_ConvertMediaItem((void*)coverImage, (char*)&content->unk5750, error, request);
+            result = bnet_Mods_ConvertMediaItem((void*)coverImage, (char*)&content->coverImage, error, request);
         }
         if (*(long long*)error == 0) {
-            result = bnet_Json_ReadArray_e8e70(context, "screenshot_images", (void*)bnet_Mods_ConvertMediaItem, (char*)&content->unk5CF8, true, true);
+            result = bnet_Json_ReadArray_e8e70(context, "screenshot_images", (void*)bnet_Mods_ConvertMediaItem, (char*)&content->screenshotImages, true, true);
             if (*(long long*)error == 0) {
-                result = bnet_Json_ReadArray_e9160(context, "videos", (void*)ConvertVideoLinkItem, (char*)&content->unkA0F8, true, true);
+                result = bnet_Json_ReadArray_e9160(context, "videos", (void*)ConvertVideoLinkItem, (char*)&content->videos, true, true);
                 if (*(long long*)error == 0) {
-                    result = bnet_Json_ReadArray_eb5c0(context, "download", (void*)ConvertContentDownloadInfo, (char*)&content->unkAB38, true, false);
+                    result = bnet_Json_ReadArray_eb5c0(context, "download", (void*)ConvertContentDownloadInfo, (char*)&content->downloadInfo, true, false);
                     if (*(long long*)error == 0)
-                        return ConvertReleaseNotesPerHardware("release_notes", object, (char*)&content->unkAA18, error, request);
+                        return ConvertReleaseNotesPerHardware("release_notes", object, (char*)&content->releaseNotes, error, request);
                 }
             }
         }

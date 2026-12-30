@@ -13,12 +13,12 @@ namespace {
 // Struct_140cd7090_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd7090_this {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
+    unsigned int sampleRate;                 // 1C  src: GUESS (medium)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
-    unsigned char unk40;                // 40
+    unsigned char isInitialized;                // 40  src: GUESS (medium)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_140cd7090_this) == 0x48, "Struct_140cd7090_this layout");
@@ -136,15 +136,15 @@ unsigned long long BSXAudio2Audio::Init() {
             }
         }
     }
-    unsigned rate = ((Struct_140cd7090_this*)this)->unk1C;  // src: GUESS (medium)
+    unsigned rate = ((Struct_140cd7090_this*)this)->sampleRate;  // src: GUESS (medium)
     unsigned reverbRate = 0xBB80;  // src: GUESS (medium)
     if (rate <= 0xBB80) {
         if (rate < 0x4E20) {
-            ((Struct_140cd7090_this*)this)->unk1C = 0x4E20;
+            ((Struct_140cd7090_this*)this)->sampleRate = 0x4E20;
             rate = 0x4E20;
         }
     } else {
-        ((Struct_140cd7090_this*)this)->unk1C = 0xBB80;
+        ((Struct_140cd7090_this*)this)->sampleRate = 0xBB80;
         rate = 0xBB80;
     }
     unsigned char initOk;  // src: GUESS (medium)
@@ -152,7 +152,7 @@ unsigned long long BSXAudio2Audio::Init() {
     if (ok && ((long (*)(void*, void*, unsigned int, unsigned int, unsigned int, unsigned int, void*))(*(IXAudio2_vtbl**)x)->CreateMasteringVoice)(x, &this->masteringVoice, this->speakerChannels, rate, 0, selectedDevice, 0) >= 0) {  // class: GUESS (confidence: medium) (read, not recorded)
         initOk = 1;
         X3DAudioInitialize(0x3F, 24041.564453125f, &this->X3DAudioHandle);
-        ((Struct_140cd7090_this*)this)->unk40 = 1;
+        ((Struct_140cd7090_this*)this)->isInitialized = 1;
         BSXAudio2AudioListener* mem = (BSXAudio2AudioListener*)MMAlloc(0x78);  // src: GUESS (medium)
         BSXAudio2AudioListener* mgr = mem ? mem->Construct() : 0;  // src: GUESS (medium)
         this->audioListener = mgr;

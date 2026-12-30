@@ -15,9 +15,9 @@ namespace {
 // Struct_141139650_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141139650_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    long long hits;                    // 08  src: GUESS (medium)
+    int hitCount;                          // 10  src: GUESS (medium)
+    int hitCapacity;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141139650_a1) == 0x18, "Struct_141139650_a1 layout");
 }
@@ -26,13 +26,13 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 
 extern "C" long long sub_141139650(Struct_141139650_a1* self /* src: GUESS (medium) */, Struct_141139650_a2* hit /* src: GUESS (medium) */) {
-    ArrData* unk08 = (ArrData*)&self->unk08;
+    ArrData* unk08 = (ArrData*)&self->hits;
     long long unk10 = hit->unk10;
-    if (self->unk10 == (self->unk14 & 0x3fffffff))
+    if (self->hitCount == (self->hitCapacity & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk08, 8);
-    long long result = self->unk08;
-    int i = self->unk10;
+    long long result = self->hits;
+    int i = self->hitCount;
     ((long long*)result)[i] = unk10;
-    self->unk10 = i + 1;
+    self->hitCount = i + 1;
     return result;
 }

@@ -17,7 +17,7 @@ struct MemoryManager;
 namespace {
 // Struct_141178610_job_list_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141178610_job_list_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char message[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_141178610_job_list_el) == 0x20, "Struct_141178610_job_list_el layout");
@@ -38,9 +38,9 @@ static_assert(sizeof(Struct_141178610_job_list) == 0x380, "Struct_141178610_job_
 namespace {
 // Struct_141178610_pending_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141178610_pending_ptr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141178610_pending_ptr) == 0x18, "Struct_141178610_pending_ptr layout");
@@ -60,8 +60,8 @@ struct Struct_141178610_new_rec {
     unsigned char _pad_0[0x8];
     int prio;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    char unk18;                         // 18
+    void* messageData;                        // 10  src: GUESS (low)
+    char isPooled;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_141178610_new_rec) == 0x20, "Struct_141178610_new_rec layout");
@@ -97,9 +97,9 @@ extern "C" long long sub_141178610(void) {
     TagScope tag;  // src: GUESS (medium)
     DebugText* tls_ctx = DebugText_Instance(true);  // src: GUESS (low)
     Struct_141178610_pending_ptr* pending_ptr = (Struct_141178610_pending_ptr*)&tls_ctx->printData;  // src: GUESS (low)
-    if (pending_ptr->unk00) {
+    if (pending_ptr->entries) {
         BSTArrayHeapAllocator_Deallocate(pending_ptr);
-        pending_ptr->unk10 = 0;
+        pending_ptr->count = 0;
     }
     DebugText* flush_target = DebugText_Instance(true);  // src: GUESS (low)
     flush_target->DeleteAllDebugText();
@@ -115,9 +115,9 @@ extern "C" long long sub_141178610(void) {
         Struct_141178610_new_rec* new_rec = &((Struct_141178610_new_rec*)job_list)[((unsigned long long)job_count + 0x1c)];  // src: GUESS (medium)
         BSFixedString_assign_b11e0(new_rec, &*(uint64_t*)&job_pool->debugTextMenu.data);
         new_rec->prio = prio;
-        new_rec->unk10 = 0;
-        new_rec->unk18 = 1;
-        void* rec_ref = ((Struct_141178610_job_list_el*)job_list)[((unsigned long long)job_list->poolUsed + 0x1c)].unk00;  // src: GUESS (low)
+        new_rec->messageData = 0;
+        new_rec->isPooled = 1;
+        void* rec_ref = ((Struct_141178610_job_list_el*)job_list)[((unsigned long long)job_list->poolUsed + 0x1c)].message;  // src: GUESS (low)
         hook_result = (*(long long (**)(void*, void*))((*(char**)&job_list->messages) + 8))(&(*(char**)&job_list->messages), &rec_ref);
         ++job_list->poolUsed;
     } else {
@@ -130,16 +130,16 @@ extern "C" long long sub_141178610(void) {
             Opaque_141178610_init_src* init_src = (Opaque_141178610_init_src*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
             BSFixedString_ctor_b1040(heap_rec, init_src);
             heap_rec->prio = 0xE;
-            heap_rec->unk10 = 0;
-            heap_rec->unk18 = 1;
+            heap_rec->messageData = 0;
+            heap_rec->isPooled = 1;
         } else {
             heap_rec = 0;
         }
         void* rec_ref = heap_rec;  // src: GUESS (low)
         BSFixedString_assign_b11e0(heap_rec, &*(uint64_t*)&job_pool->debugTextMenu.data);
         heap_rec->prio = prio;
-        heap_rec->unk10 = 0;
-        heap_rec->unk18 = 0;
+        heap_rec->messageData = 0;
+        heap_rec->isPooled = 0;
         hook_result = (*(long long (**)(void*, void*))((*(char**)&job_list->messages) + 8))(&(*(char**)&job_list->messages), &rec_ref);
         if (!(char)hook_result) {
             // Hook declined the record: release the overflow node ourselves.

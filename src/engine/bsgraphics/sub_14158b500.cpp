@@ -23,7 +23,7 @@ namespace {
 // Struct_14158b500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158b500_self {
     unsigned char _pad_0[0x1A1];
-    unsigned char unk1A1;  // 1A1
+    unsigned char isComputeShader;  // 1A1  src: GUESS (medium)
     unsigned char _pad_1A2[0x6];
 };
 static_assert(sizeof(Struct_14158b500_self) == 0x1A8, "Struct_14158b500_self layout");
@@ -49,7 +49,7 @@ extern "C" char* DAT_143331f30;
 
 extern "C" void sub_14158b500(Struct_14158b500_self* self /* src: GUESS (high) */, Opaque_14158b500_src* src /* src: GUESS (medium) */) {
     Struct_14158b500_slot* slotPtr;  // src: GUESS (low) out-param of the lookup
-    if (self->unk1A1)
+    if (self->isComputeShader)
         return;
     BSShader_FindShaderPair((BSShader*)self, 0, 0, 0);
     long long* lookup = sub_1410104f0(BSGraphics_gRenderer, (void*)8, &slotPtr, 2);  // src: GUESS (low)

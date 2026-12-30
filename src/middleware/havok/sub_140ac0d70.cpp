@@ -7,7 +7,7 @@ namespace {
 // Struct_140ac0d70_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac0d70_v11 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long start;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac0d70_v11) == 0x10, "Struct_140ac0d70_v11 layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140ac0d70_v11) == 0x10, "Struct_140ac0d70_v11 layout
 namespace {
 // Struct_140ac0d70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac0d70_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* blocks;                        // 00  src: GUESS (medium)
+    unsigned int blockCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ac0d70_a1) == 0x10, "Struct_140ac0d70_a1 layout");
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140ac0d70_a1) == 0x10, "Struct_140ac0d70_a1 layout")
 namespace {
 // Struct_140ac0d70_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac0d70_a2 {
-    void* unk00;                        // 00
+    void* blocks;                        // 00  src: GUESS (medium)
     int uniqueCount;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -37,7 +37,7 @@ namespace {
 struct Struct_140ac0d70_v7 {
     unsigned char _pad_0[0x8];
     unsigned long long rootStart;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long byteSize;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac0d70_v7) == 0x18, "Struct_140ac0d70_v7 layout");
 }
@@ -48,26 +48,26 @@ extern "C" void IsBefore_c1e10(void);  // 140ac1e10
 
 extern "C" long long sub_140ac0d70(Struct_140ac0d70_a1* blocks, Struct_140ac0d70_a2* rootBlocks) {
     rootBlocks->uniqueCount = 0;
-    long long result = blocks->unk08;
+    long long result = blocks->blockCount;
     if ((int)result > 0) {
-        hkArrayBase_hkTrackerScanSnapshot_Block_const_insertAt(rootBlocks, hkContainerHeapAllocator_s_alloc, 0, blocks->unk00, result);
+        hkArrayBase_hkTrackerScanSnapshot_Block_const_insertAt(rootBlocks, hkContainerHeapAllocator_s_alloc, 0, blocks->blocks, result);
         int unk08 = rootBlocks->uniqueCount;
         if (unk08 > 1)
-            hkAlgorithm_quickSortRecursive_b9860(rootBlocks->unk00, 0, unk08 - 1, reinterpret_cast<void*>(IsBefore_c1e10));
-        result = (long long)rootBlocks->unk00;
+            hkAlgorithm_quickSortRecursive_b9860(rootBlocks->blocks, 0, unk08 - 1, reinterpret_cast<void*>(IsBefore_c1e10));
+        result = (long long)rootBlocks->blocks;
         int uniqueCount = 1;
         int index = 1;
-        Struct_140ac0d70_v7* currentRoot = (Struct_140ac0d70_v7*)((long long*)rootBlocks->unk00)[0];
+        Struct_140ac0d70_v7* currentRoot = (Struct_140ac0d70_v7*)((long long*)rootBlocks->blocks)[0];
         if (rootBlocks->uniqueCount > 1) {
             long long writeIndex = 1;
             long long innerIndex = 1;
             do {
                 unsigned long long rootStart = currentRoot->rootStart;
-                Struct_140ac0d70_v11* candidate = (Struct_140ac0d70_v11*)((long long*)rootBlocks->unk00)[innerIndex];
-                unsigned long long candidateStart = candidate->unk08;
-                if (candidateStart < rootStart || candidateStart >= currentRoot->unk10 + rootStart) {
+                Struct_140ac0d70_v11* candidate = (Struct_140ac0d70_v11*)((long long*)rootBlocks->blocks)[innerIndex];
+                unsigned long long candidateStart = candidate->start;
+                if (candidateStart < rootStart || candidateStart >= currentRoot->byteSize + rootStart) {
                     ++uniqueCount;
-                    ((long long*)rootBlocks->unk00)[writeIndex++] = (long long)candidate;
+                    ((long long*)rootBlocks->blocks)[writeIndex++] = (long long)candidate;
                     currentRoot = (Struct_140ac0d70_v7*)candidate;
                 }
                 ++index;

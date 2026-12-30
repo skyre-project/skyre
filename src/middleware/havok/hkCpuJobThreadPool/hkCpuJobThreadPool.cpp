@@ -24,13 +24,13 @@ namespace {
 // Struct_1410e4c90_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e4c90_a2 {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int stackSize;                          // 04  src: GUESS (medium)
+    int timerBufferAllocation;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    int unk18;                          // 18
+    char* hardwareThreadIds;                        // 10  src: GUESS (medium)
+    int threadIdCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* threadName;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e4c90_a2) == 0x28, "Struct_1410e4c90_a2 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1410e4c90_v11: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1410e4c90_v11 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* monitorStreamEnd;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
 };
 static_assert(sizeof(Struct_1410e4c90_v11) == 0x40, "Struct_1410e4c90_v11 layout");
@@ -49,15 +49,15 @@ namespace {
 // Struct_1410e5130_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e5130_v2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18;                // 18
+    void* sharedData;                        // 10  src: GUESS (medium)
+    unsigned char thread;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0xF];
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int threadIndex;                          // 28  src: GUESS (medium)
+    int hardwareThreadId;                          // 2C  src: GUESS (medium)
     short unk30;                        // 30
     unsigned char _pad_32[0xE];
-    long long unk40;                    // 40
-    long long unk48;                    // 48
+    long long monitorStreamBegin;                    // 40  src: GUESS (medium)
+    long long monitorStreamEnd;                    // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e5130_v2) == 0x50, "Struct_1410e5130_v2 layout");
 }
@@ -104,9 +104,9 @@ char* hkCpuJobThreadPool::ctor(char* object /* src: GUESS (low) */) {
     } while (n);
     hkCpuJobThreadPool_SharedThreadData_ctor(&this->sharedThreadData);
     this->isRunning = 0;
-    *(void**)&this->threadName = ((Struct_1410e4c90_a2*)object)->unk20;
-    this->stackSize = ((Struct_1410e4c90_a2*)object)->unk04;
-    this->sharedThreadData.timerBufferAllocation = ((Struct_1410e4c90_a2*)object)->unk08;
+    *(void**)&this->threadName = ((Struct_1410e4c90_a2*)object)->threadName;
+    this->stackSize = ((Struct_1410e4c90_a2*)object)->stackSize;
+    this->sharedThreadData.timerBufferAllocation = ((Struct_1410e4c90_a2*)object)->timerBufferAllocation;
     int numThreads = *(int*)object;
     if (numThreads >= 0xC)
         numThreads = 0xB;
@@ -123,12 +123,12 @@ char* hkCpuJobThreadPool::ctor(char* object /* src: GUESS (low) */) {
             *(int*)((char*)monitorStreamBegin - 0x18) = threadIndex;
             *(char**)((char*)monitorStreamBegin - 0x30) = (char*)&this->sharedThreadData;
             *(void**)monitorStreamBegin = 0;
-            monitorStreamBegin->unk08 = 0;
+            monitorStreamBegin->monitorStreamEnd = 0;
             *(short*)((char*)monitorStreamBegin - 0x10) = 0;
-            if (((Struct_1410e4c90_a2*)object)->unk18 <= 0)
+            if (((Struct_1410e4c90_a2*)object)->threadIdCount <= 0)
                 *(int*)((char*)monitorStreamBegin - 0x14) = threadIndex % savedHardwareThreads;
             else
-                *(int*)((char*)monitorStreamBegin - 0x14) = ((int*)((Struct_1410e4c90_a2*)object)->unk10)[index];
+                *(int*)((char*)monitorStreamBegin - 0x14) = ((int*)((Struct_1410e4c90_a2*)object)->hardwareThreadIds)[index];
             hkThread_startThread((char*)monitorStreamBegin - 0x28, (void*)&hkWorkerThreadFunc, (char*)monitorStreamBegin - 0x30,
                                  this->threadName, this->stackSize);
             ++threadIndex;
@@ -146,15 +146,15 @@ char* hkCpuJobThreadPool::ctor(char* object /* src: GUESS (low) */) {
 __int64 hkCpuJobThreadPool::addThread() {
     SKD_FN(1410e5130);
     Struct_1410e5130_v2* threadRecord = (Struct_1410e5130_v2*)&((Struct_1410e5130_this_el*)this)[(__int64)this->sharedThreadData.numThreads];
-    threadRecord->unk10 = &this->sharedThreadData;
-    threadRecord->unk28 = this->sharedThreadData.numThreads + 1;
-    threadRecord->unk40 = 0;
-    threadRecord->unk48 = 0;
+    threadRecord->sharedData = &this->sharedThreadData;
+    threadRecord->threadIndex = this->sharedThreadData.numThreads + 1;
+    threadRecord->monitorStreamBegin = 0;
+    threadRecord->monitorStreamEnd = 0;
     threadRecord->unk30 = 0;
     SYSTEM_INFO si;
     GetSystemInfo(&si);
-    threadRecord->unk2C = threadRecord->unk28 % (int)si.dwNumberOfProcessors;
-    __int64 result = ((__int64 (*)(void*, void*, void*, __int64, int))hkThread_startThread)(&threadRecord->unk18, (void*)hkWorkerThreadFunc, &threadRecord->unk10,
+    threadRecord->hardwareThreadId = threadRecord->threadIndex % (int)si.dwNumberOfProcessors;
+    __int64 result = ((__int64 (*)(void*, void*, void*, __int64, int))hkThread_startThread)(&threadRecord->thread, (void*)hkWorkerThreadFunc, &threadRecord->sharedData,
                                                                                             (long long)this->threadName, this->stackSize);
     ++this->sharedThreadData.numThreads;
     return result;

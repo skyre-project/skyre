@@ -11,8 +11,8 @@ namespace {
 // Struct_14042cd50_poolBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042cd50_poolBase {
     unsigned char _pad_0[0x2000];
-    unsigned char unk2000[0x1000];      // 2000  src: SHAPE (embedded object: address only)
-    int unk3000;                        // 3000
+    unsigned char recycleRing[0x1000];      // 2000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int recycleIndex;                        // 3000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042cd50_poolBase) == 0x3004, "Struct_14042cd50_poolBase layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14042cd50_slotAddr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042cd50_slotAddr {
     unsigned char _pad_0[0x2000];
-    long long unk2000;  // 2000
+    long long pending;  // 2000  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042cd50_slotAddr) == 0x2008, "Struct_14042cd50_slotAddr layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14042cd50_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042cd50_mgr {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+    unsigned char requestPool[0x8];  // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042cd50_mgr) == 0x170, "Struct_14042cd50_mgr layout");
 }
@@ -46,7 +46,7 @@ struct Struct_14042cd50_slot {
     char* pending;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     Struct_14042cd50_ref* ref;        // 20  src: GUESS (medium)
-    unsigned char unk28[0x1];           // 28 only its address is used: extent unknown
+    unsigned char resource[0x1];           // 28 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042cd50_slot) == 0x30, "Struct_14042cd50_slot layout");
 struct Struct_14042cd50_ref;
@@ -59,7 +59,7 @@ struct Struct_14042cd50_ref_vtbl {
 struct Struct_14042cd50_ref {
     Struct_14042cd50_ref_vtbl* unk00;  // 00
     unsigned char _pad_8[0x8];
-    volatile long unk10;  // 10  refcount (0x1000 steps)
+    volatile long refCount;  // 10  refcount (0x1000 steps)  src: GUESS (medium)
 };
 }
 #include "skd_ints.h"
@@ -137,7 +137,7 @@ extern "C" unsigned sub_14042cd50(Struct_14042cd50* mgr /* src: GUESS (medium) *
             Struct_14042cd50_ref* oldRef = slot->ref;  // src: GUESS (medium)
             Struct_14042cd50_ref* newRef = (Struct_14042cd50_ref*)refHolder.p;  // src: GUESS (medium)
             if (newRef != oldRef) {
-                if (newRef) RefAdd(&newRef->unk10);
+                if (newRef) RefAdd(&newRef->refCount);
                 slot->ref = newRef;
                 if (oldRef) RefRelease((char*)oldRef);
             }
@@ -160,12 +160,12 @@ extern "C" unsigned sub_14042cd50(Struct_14042cd50* mgr /* src: GUESS (medium) *
         char* pending = slot->pending;  // src: GUESS (medium) address of a pending node (pool-range checked)
         if (pending) {
             slot->pending = 0;
-            Struct_14042cd50_poolBase* poolBase = (Struct_14042cd50_poolBase*)((Struct_14042cd50_mgr*)mgr)->unk168;  // src: GUESS (medium) address of the node pool in mgr
-            if (pending >= (char*)poolBase && pending < (char*)&poolBase->unk2000) {
+            Struct_14042cd50_poolBase* poolBase = (Struct_14042cd50_poolBase*)((Struct_14042cd50_mgr*)mgr)->requestPool;  // src: GUESS (medium) address of the node pool in mgr
+            if (pending >= (char*)poolBase && pending < (char*)&poolBase->recycleRing) {
                 BSFixedString_Release(pending + 8);
                 unsigned spin2 = 0;  // src: GUESS (low)
-                Struct_14042cd50_slotAddr* slotAddr = (Struct_14042cd50_slotAddr*)&((void**)poolBase)[(unsigned)_InterlockedExchangeAdd((volatile long*)&poolBase->unk3000, 1)];  // src: GUESS (low)
-                while (_InterlockedCompareExchange64(&slotAddr->unk2000, (long long)pending, 0)) {
+                Struct_14042cd50_slotAddr* slotAddr = (Struct_14042cd50_slotAddr*)&((void**)poolBase)[(unsigned)_InterlockedExchangeAdd((volatile long*)&poolBase->recycleIndex, 1)];  // src: GUESS (low)
+                while (_InterlockedCompareExchange64(&slotAddr->pending, (long long)pending, 0)) {
                     unsigned long sleepMs;  // src: GUESS (low)
                     if (spin2 >= 0x2710) {
                         sleepMs = 1;
@@ -181,7 +181,7 @@ extern "C" unsigned sub_14042cd50(Struct_14042cd50* mgr /* src: GUESS (medium) *
         if (!owner && ((char (*)(void*, void*))(*(const BSResource__Stream_vtbl**)((Struct_14042cd50_ref*)refHolder.p))->DoGetName)((Struct_14042cd50_ref*)refHolder.p, &hold)) {  // class: GUESS (confidence: medium) (read, not recorded)
             owner = (char*)hold.p;
         }
-        BSFaceGenDB_TRI_DBTraits_Create(&refHolder, owner, ctx, &slot->unk28);
+        BSFaceGenDB_TRI_DBTraits_Create(&refHolder, owner, ctx, &slot->resource);
         long stateFlag = 0x38000000;  // src: GUESS (low)
         if (((stateBits - 0x10000000) & 0xEFFFFFFF) != 0)
             stateFlag = 0x30000000;

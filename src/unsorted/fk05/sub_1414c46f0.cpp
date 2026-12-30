@@ -7,8 +7,8 @@ namespace {
 // Struct_1414c46f0_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c46f0_a2_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char upperKeys[0x38];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char upperChildren[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c46f0_a2_2) == 0x50, "Struct_1414c46f0_a2_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1414c46f0_newNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c46f0_newNode_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char childNodes[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c46f0_newNode_2) == 0x30, "Struct_1414c46f0_newNode_2 layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_1414c46f0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c46f0_newNode {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* firstChild;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1414c46f0_newNode) == 0x70, "Struct_1414c46f0_newNode layout");
@@ -132,8 +132,8 @@ extern "C" bool sub_1414c46f0(
         sub_1414cd730(node, high, 3);
         keys[high] = localEntry.key;
         *(void**)((char*)node + (size_t)(high + 1) * 8 + 0x20) = localEntry.child;
-        crt_memcpy_s_0c240(newNode, 0x10, ((Struct_1414c46f0_a2_2*)node)->unk10, 0x10);
-        crt_memcpy_s_0c240(((Struct_1414c46f0_newNode_2*)newNode)->unk28, 0x20, ((Struct_1414c46f0_a2_2*)node)->unk48, 0x20);
+        crt_memcpy_s_0c240(newNode, 0x10, ((Struct_1414c46f0_a2_2*)node)->upperKeys, 0x10);
+        crt_memcpy_s_0c240(((Struct_1414c46f0_newNode_2*)newNode)->childNodes, 0x20, ((Struct_1414c46f0_a2_2*)node)->upperChildren, 0x20);
     } else {
         unsigned int relIdx = high - 4;
         unsigned int copyStart = 0;
@@ -155,8 +155,8 @@ extern "C" bool sub_1414c46f0(
     }
 
     node->count = 4;
-    newNode->unk68 = 4;
-    newNode->unk20 = splitEntry->child;
+    newNode->count = 4;
+    newNode->firstChild = splitEntry->child;
     splitEntry->child = newNode;
     return true;
 }

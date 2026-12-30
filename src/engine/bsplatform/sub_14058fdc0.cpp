@@ -7,7 +7,7 @@ namespace {
 // Struct_14058fdc0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058fdc0_unk00 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* right;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058fdc0_unk00) == 0x18, "Struct_14058fdc0_unk00 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14058fdc0_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058fdc0_current {
     unsigned char _pad_0[0x8];
-    Struct_14058fdc0_current* unk08;  // 08
+    Struct_14058fdc0_current* parent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058fdc0_current) == 0x10, "Struct_14058fdc0_current layout");
 }
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_14058fdc0_current) == 0x10, "Struct_14058fdc0_curren
 namespace {
 // Struct_14058fdc0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058fdc0_head {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* head;                        // 00  src: GUESS (medium)
+    void* count;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058fdc0_head) == 0x10, "Struct_14058fdc0_head layout");
 }
@@ -39,16 +39,16 @@ extern "C" void std_Tree_Erase_8f370(void* a, void* b);  // 14058f370: std_Tree_
 extern "C" void* sub_14058fdc0(Struct_14058fdc0_head* head /* src: GUESS (low) */) {
     Struct_14058fdc0_current* savedNode;  // src: GUESS (low)
     try {
-        savedNode = (Struct_14058fdc0_current*)head->unk00;
-        std_Tree_Erase_8f370(head, savedNode->unk08);
+        savedNode = (Struct_14058fdc0_current*)head->head;
+        std_Tree_Erase_8f370(head, savedNode->parent);
     } catch (...) {
         throw;
     }
     // *head may have changed during the call, so it is re-read here
-    ((Struct_14058fdc0_current*)head->unk00)->unk08 = savedNode;  // src: GUESS (confidence: low) (read off the code: member Struct_14058fdc0_current)
-    *(void**)head->unk00 = savedNode;
-    Struct_14058fdc0_current* current = (Struct_14058fdc0_current*)head->unk00;  // src: GUESS (medium)
-    ((Struct_14058fdc0_unk00*)head->unk00)->unk10 = savedNode;
-    head->unk08 = nullptr;
+    ((Struct_14058fdc0_current*)head->head)->parent = savedNode;  // src: GUESS (confidence: low) (read off the code: member Struct_14058fdc0_current)
+    *(void**)head->head = savedNode;
+    Struct_14058fdc0_current* current = (Struct_14058fdc0_current*)head->head;  // src: GUESS (medium)
+    ((Struct_14058fdc0_unk00*)head->head)->right = savedNode;
+    head->count = nullptr;
     return current;  // src: GUESS (low)
 }

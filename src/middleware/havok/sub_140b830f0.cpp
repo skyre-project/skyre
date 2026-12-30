@@ -15,7 +15,7 @@ namespace {
 // Struct_140b830f0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b830f0_v7 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* child;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b830f0_v7) == 0x20, "Struct_140b830f0_v7 layout");
 }
@@ -24,9 +24,9 @@ namespace {
 // Struct_140b830f0_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b830f0_v20 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int sizeOfSchemas;                 // 04  src: GUESS (medium)
+    unsigned int numSolverResults;                 // 08  src: GUESS (medium)
+    unsigned int numSolverElemTemps;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b830f0_v20) == 0x10, "Struct_140b830f0_v20 layout");
 }
@@ -60,7 +60,7 @@ extern "C" __int64 sub_140b830f0(hkpConstraintInstance* instance, hkpConstraintO
         return result;
     hkConstraintInternal* internal = instance->internal;
     if (*(unsigned short*)constraintModifiers == type) {
-        char* unk18 = constraintModifiers->unk18;
+        char* unk18 = constraintModifiers->child;
         if (internal) {
             *(void**)&internal->atoms = unk18;
             internal->atomsSize = ((unsigned short*)constraintModifiers)[9];
@@ -71,18 +71,18 @@ extern "C" __int64 sub_140b830f0(hkpConstraintInstance* instance, hkpConstraintO
         instance->constraintModifiers = nextModifier;
     } else {
         Struct_140b830f0_v7* curConstraintModifiers = constraintModifiers;
-        constraintModifiers = (Struct_140b830f0_v7*)*(unsigned short**)&constraintModifiers->unk18;
+        constraintModifiers = (Struct_140b830f0_v7*)*(unsigned short**)&constraintModifiers->child;
         result = *(unsigned short*)constraintModifiers;
         if ((unsigned short)result < 0x1a)
             return result;
         while ((unsigned short)result != type) {
             curConstraintModifiers = constraintModifiers;
-            constraintModifiers = (Struct_140b830f0_v7*)*(unsigned short**)&constraintModifiers->unk18;
+            constraintModifiers = (Struct_140b830f0_v7*)*(unsigned short**)&constraintModifiers->child;
             result = *(unsigned short*)constraintModifiers;
             if ((unsigned short)result < 0x1a)
                 return result;
         }
-        curConstraintModifiers->unk18 = constraintModifiers->unk18;
+        curConstraintModifiers->child = constraintModifiers->child;
         ((unsigned short*)curConstraintModifiers)[9] = ((unsigned short*)constraintModifiers)[9];
     }
     if (internal) {
@@ -95,9 +95,9 @@ extern "C" __int64 sub_140b830f0(hkpConstraintInstance* instance, hkpConstraintO
         instance->internal->sizeOfSchemas += (unsigned short)schemaSize;
         hkpConstraintInstance* constraint = internal->constraint;
         if ((Struct_140b830f0_v17*)constraint->internal) {
-            unsigned int w = ((Struct_140b830f0_v20*)cinfo)->unk04;
-            unsigned int z = ((Struct_140b830f0_v20*)cinfo)->unk08;
-            unsigned int y = ((Struct_140b830f0_v20*)cinfo)->unk0C;
+            unsigned int w = ((Struct_140b830f0_v20*)cinfo)->sizeOfSchemas;
+            unsigned int z = ((Struct_140b830f0_v20*)cinfo)->numSolverResults;
+            unsigned int y = ((Struct_140b830f0_v20*)cinfo)->numSolverElemTemps;
             *(unsigned int*)&constraintOwner->constraintInfo.sizeOfSchemas -= (unsigned int)w;
             *(unsigned int*)&constraintOwner->constraintInfo.numSolverResults -= z;
             *(unsigned int*)&constraintOwner->constraintInfo.numSolverElemTemps -= y;

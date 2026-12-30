@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_141179f90_current) == 0x18, "Struct_141179f90_curren
 namespace {
 // Struct_141179f90_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141179f90_list {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* head;                        // 00  src: GUESS (medium)
+    void* tail;                        // 08  src: GUESS (medium)
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141179f90_list) == 0x18, "Struct_141179f90_list layout");
@@ -29,7 +29,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" __int64 sub_141179f90(Struct_141179f90_list* list /* src: GUESS (medium) */) {
     __int64 lastResult;  // src: GUESS (medium) return value of the last free call
-    Struct_141179f90_current* node = (Struct_141179f90_current*)list->unk00;  // src: GUESS (high) head of list
+    Struct_141179f90_current* node = (Struct_141179f90_current*)list->head;  // src: GUESS (high) head of list
     if (node) {
         do {
             Struct_141179f90_current* current = node;  // src: GUESS (high) node being freed
@@ -38,8 +38,8 @@ extern "C" __int64 sub_141179f90(Struct_141179f90_list* list /* src: GUESS (medi
             lastResult = ((__int64 (*)(void*, unsigned))operator_delete_sized)(current, 0x18);
         } while (node);
     }
-    list->unk10 = 0;
-    list->unk00 = 0;
-    list->unk08 = 0;
+    list->count = 0;
+    list->head = 0;
+    list->tail = 0;
     return lastResult;  // src: GUESS (low)
 }

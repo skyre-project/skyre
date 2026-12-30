@@ -7,10 +7,10 @@
 namespace {
 // Struct_1409b90e0_subObj08: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b90e0_subObj08 {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b90e0_subObj08) == 0x18, "Struct_1409b90e0_subObj08 layout");
 }
@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_1409b90e0_subObj08) == 0x18, "Struct_1409b90e0_subOb
 namespace {
 // Struct_1409b90e0_subObj10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b90e0_subObj10 {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b90e0_subObj10) == 0x18, "Struct_1409b90e0_subObj10 layout");
 }
@@ -39,15 +39,15 @@ extern "C" void sub_1409b90e0(Struct_1409b5d90* self /* src: GUESS (medium) refc
         sub_1409b7030(&self->unk50);
         ClearSharedEntryArray(&self->unk20);
         volatile Struct_1409b90e0_subObj10* subObj10 = (Struct_1409b90e0_subObj10*)self->unk10;  // src: GUESS (medium) refcounted sub-object at +0x10
-        if (subObj10 && _InterlockedExchangeAdd(&subObj10->unk00, -1) == 1) {
-            BSFixedString_Release((char*)&subObj10->unk10);
-            BSFixedString_Release((char*)&subObj10->unk08);
+        if (subObj10 && _InterlockedExchangeAdd(&subObj10->refCount, -1) == 1) {
+            BSFixedString_Release((char*)&subObj10->secondName);
+            BSFixedString_Release((char*)&subObj10->firstName);
             operator_delete_sized((void*)subObj10, 0x18);
         }
         volatile Struct_1409b90e0_subObj08* subObj08 = (Struct_1409b90e0_subObj08*)self->unk08;  // src: GUESS (medium) refcounted sub-object at +0x08
-        if (subObj08 && _InterlockedExchangeAdd(&subObj08->unk00, -1) == 1) {
-            BSFixedString_Release((char*)&subObj08->unk10);
-            BSFixedString_Release((char*)&subObj08->unk08);
+        if (subObj08 && _InterlockedExchangeAdd(&subObj08->refCount, -1) == 1) {
+            BSFixedString_Release((char*)&subObj08->secondName);
+            BSFixedString_Release((char*)&subObj08->firstName);
             operator_delete_sized((void*)subObj08, 0x18);
         }
         operator_delete_sized(self, 0x78);

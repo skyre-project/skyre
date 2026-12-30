@@ -5,10 +5,10 @@ namespace {
 // Struct_14141b6c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14141b6c0_self {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* first;                        // 18  src: GUESS (medium)
+    char* last;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    long long unk30;                    // 30
+    long long count;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141b6c0_self) == 0x38, "Struct_14141b6c0_self layout");
 }
@@ -41,10 +41,10 @@ extern "C" OutRec* sub_14141b6c0(char* self, OutRec* out, void* key) {
     void* found;
     EH(found = bnet_SystemNames_Find(self + 0x18, &k));
     char* end;
-    if (((Struct_14141b6c0_self*)self)->unk18 == ((Struct_14141b6c0_self*)self)->unk20)
-        end = self + 0x38 + ((Struct_14141b6c0_self*)self)->unk30 * 0xB0;
+    if (((Struct_14141b6c0_self*)self)->first == ((Struct_14141b6c0_self*)self)->last)
+        end = self + 0x38 + ((Struct_14141b6c0_self*)self)->count * 0xB0;
     else
-        end = ((Struct_14141b6c0_self*)self)->unk18 + ((Struct_14141b6c0_self*)self)->unk30 * 0xB0;
+        end = ((Struct_14141b6c0_self*)self)->first + ((Struct_14141b6c0_self*)self)->count * 0xB0;
     if (found == end) {
         out->f = 0;
         if (lock)

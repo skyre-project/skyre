@@ -7,7 +7,7 @@ namespace {
 // Struct_14153c960_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14153c960_unk18 {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* texture;  // 48  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 struct Struct_14153c960_refCountedObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14153c960_refCountedObj) == 0xC, "Struct_14153c960_refCountedObj layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_14153c960_sourceObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14153c960_sourceObj {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short height;               // 18  src: GUESS (low)
+    unsigned short width;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14153c960_sourceObj) == 0x20, "Struct_14153c960_sourceObj layout");
@@ -35,15 +35,15 @@ static_assert(sizeof(Struct_14153c960_sourceObj) == 0x20, "Struct_14153c960_sour
 extern "C" long long sub_14153c960(s64* holder /* src: GUESS (medium) */, unsigned int* out /* src: GUESS (medium) */) {
     try {
         long long ret = *holder;  // src: GUESS (low)
-        Struct_14153c960_sourceObj* sourceObj = (Struct_14153c960_sourceObj*)((Struct_14153c960_unk18*)(*holder))->unk48;  // src: GUESS (medium); retail: mov rax,[rcx]; mov r8,[rax+0x48] (the object, not its vtable)
+        Struct_14153c960_sourceObj* sourceObj = (Struct_14153c960_sourceObj*)((Struct_14153c960_unk18*)(*holder))->texture;  // src: GUESS (medium); retail: mov rax,[rcx]; mov r8,[rax+0x48] (the object, not its vtable)
         if (sourceObj) {
-            out[0] = sourceObj->unk1A;
-            ret = sourceObj->unk18;
+            out[0] = sourceObj->width;
+            ret = sourceObj->height;
             out[1] = ret;
         }
         volatile Struct_14153c960_refCountedObj* refCountedObj = (Struct_14153c960_refCountedObj*)(*holder);  // src: GUESS (medium)
         if (refCountedObj) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refCountedObj->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refCountedObj->refCount, -1);
             if ((unsigned int)ret == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refCountedObj->unk00)->DeleteThis)(&refCountedObj->unk00);
         }

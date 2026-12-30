@@ -25,11 +25,11 @@ namespace {
 // Struct_14055b4c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055b4c0_self {
     unsigned char _pad_0[0x30];
-    Struct_14055b4c0_unk30_el* unk30;  // 30
+    Struct_14055b4c0_unk30_el* entries;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int size;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    Struct_14055b4c0_unk48_el* unk48;  // 48
+    Struct_14055b4c0_unk48_el* sortRecords;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
     unsigned int count;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
@@ -61,7 +61,7 @@ extern "C" void sub_14055b4c0(Struct_14055b4c0_self* self /* src: GUESS (medium)
     k[2] = key[2];
     unsigned count = self->count;  // src: GUESS (medium) (count at +0x58, gates the sort)
     if (count > 1)
-        QuickSortByLeadingFloatDesc((char*)&self->unk48, k, 0, count - 1);
+        QuickSortByLeadingFloatDesc((char*)&self->sortRecords, k, 0, count - 1);
     BSTArrayHeapAllocator_ctor(k);
     BSTArrayBase_ctor(auxN);
     unsigned size = self->size;  // src: GUESS (medium) (element count at +0x40)
@@ -72,11 +72,11 @@ extern "C" void sub_14055b4c0(Struct_14055b4c0_self* self /* src: GUESS (medium)
         auxN[0] = size;
     }
     for (unsigned i = 0; i < self->size; ++i) {  // src: GUESS (high) (loop index over element count)
-        unsigned idx = self->unk48[(size_t)i].unk04;  // src: GUESS (medium) (row index read from the index array)
-        __m128 row = _mm_loadu_ps((const float*)(self->unk30)[(size_t)idx].unk00);  // src: GUESS (low) (16-byte row copy)
+        unsigned idx = self->sortRecords[(size_t)i].unk04;  // src: GUESS (medium) (row index read from the index array)
+        __m128 row = _mm_loadu_ps((const float*)(self->entries)[(size_t)idx].unk00);  // src: GUESS (low) (16-byte row copy)
         _mm_storeu_ps((float*)(*(char**)k + 16 * (size_t)i), row);
     }
-    BSTArray_CopyAssign_5bd90(k, (char*)&self->unk30);
+    BSTArray_CopyAssign_5bd90(k, (char*)&self->entries);
     if (*(char**)k) {
         BSTArrayHeapAllocator_Deallocate(k);
         auxN[0] = 0;

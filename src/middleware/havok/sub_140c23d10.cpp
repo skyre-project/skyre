@@ -8,11 +8,11 @@ namespace {
 // Struct_140c23d10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c23d10_a2 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float tauFactor;                        // 04  src: GUESS (low)
+    float dampingFactor;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x24];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* bodyA;                        // 30  src: GUESS (medium)
+    void* bodyB;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c23d10_a2) == 0x40, "Struct_140c23d10_a2 layout");
 }
@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_140c23d10_a2) == 0x40, "Struct_140c23d10_a2 layout")
 namespace {
 // Struct_140c23d10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c23d10_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    float unk10;                        // 10
-    int unk14;                          // 14
+    void* axes;                        // 00  src: GUESS (medium)
+    void* params;                        // 08  src: GUESS (low)
+    float tau;                        // 10  src: GUESS (low)
+    int count;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c23d10_a1) == 0x18, "Struct_140c23d10_a1 layout");
 }
@@ -33,9 +33,9 @@ extern "C" const __m128 DAT_141864da0;
 extern "C" const float DAT_141b5be28;
 
 extern "C" const __m128* sub_140c23d10(Struct_140c23d10_a1* source /* src: GUESS (medium) */, Struct_140c23d10_a2* ctx /* src: GUESS (medium) */, __m128** outCursor /* src: GUESS (medium) */) {
-    int count = source->unk14 - 1;
-    const __m128* srcVec = (const __m128*)source->unk00;
-    const float* srcPair = (const float*)source->unk08;
+    int count = source->count - 1;
+    const __m128* srcVec = (const __m128*)source->axes;
+    const float* srcPair = (const float*)source->params;
     __m128* out = *outCursor;
     const __m128* result = (const __m128*)srcPair;
 
@@ -46,9 +46,9 @@ extern "C" const __m128* sub_140c23d10(Struct_140c23d10_a1* source /* src: GUESS
 
         do {
             __m128 v = *srcVec++;
-            const __m128* m0 = (const __m128*)ctx->unk30;
+            const __m128* m0 = (const __m128*)ctx->bodyA;
             result = m0;
-            const __m128* m1 = (const __m128*)ctx->unk38;
+            const __m128* m1 = (const __m128*)ctx->bodyB;
 
             __m128 vNeg = _mm_xor_ps(v, kMask_AllS);
 
@@ -76,12 +76,12 @@ extern "C" const __m128* sub_140c23d10(Struct_140c23d10_a1* source /* src: GUESS
 
             out[0].m128_f32[3] = one / (dot.m128_f32[0] + eps);
 
-            float scaled = ctx->unk08 * *pVal;
+            float scaled = ctx->dampingFactor * *pVal;
             pVal += 2;
             out[1].m128_f32[3] = scaled;
 
             float f0 = out[0].m128_f32[0] + eps;
-            float f2 = source->unk10 * ctx->unk04;
+            float f2 = source->tau * ctx->tauFactor;
             out[0].m128_f32[0] = f0;
             out[0].m128_i8[0] = 0x0E;
             out[2].m128_f32[0] = f2;

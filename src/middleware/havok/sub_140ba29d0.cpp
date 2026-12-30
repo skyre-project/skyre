@@ -21,10 +21,10 @@ namespace {
 // Struct_140ba29d0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba29d0_result {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float rotation;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0xC];
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned int strength;                 // 50  src: GUESS (medium)
+    unsigned int damping;                 // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba29d0_result) == 0x58, "Struct_140ba29d0_result layout");
 }
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140ba29d0_result) == 0x58, "Struct_140ba29d0_result 
 namespace {
 // Struct_140ba29d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba29d0_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entities;                        // 00  src: GUESS (medium)
+    int entityCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ba29d0_a2) == 0x10, "Struct_140ba29d0_a2 layout");
@@ -44,8 +44,8 @@ static_assert(sizeof(Struct_140ba29d0_a2) == 0x10, "Struct_140ba29d0_a2 layout")
 namespace {
 // Struct_140ba29d0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba29d0_inner {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* entityA;                        // 00  src: GUESS (medium)
+    void* entityB;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba29d0_inner) == 0x10, "Struct_140ba29d0_inner layout");
 }
@@ -55,16 +55,16 @@ extern "C" void* hkpAngularDashpotAction_ctor(void*, void*, void*, void*);  // 1
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpAction* /* src: LE_MAP */ sub_140ba29d0(hkpAngularDashpotAction* self /* src: GUESS (medium) */, Struct_140ba29d0_a2* pairIn /* src: GUESS (medium) */, Struct_140ba29d0_a3* optsIn /* src: GUESS (medium) */) {
-    if (pairIn->unk08 != 2 || optsIn->unk08)
+    if (pairIn->entityCount != 2 || optsIn->unk08)
         return nullptr;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
     hkpAngularDashpotAction* dashRec = (hkpAngularDashpotAction*)obj->blockAlloc(0x60);
     dashRec->memSizeAndFlags = 0x60;
-    Struct_140ba29d0_inner* inner = (Struct_140ba29d0_inner*)pairIn->unk00;
-    Struct_140ba29d0_result* result = (Struct_140ba29d0_result*)hkpAngularDashpotAction_ctor(dashRec, inner->unk00, inner->unk08, *(void**)&self->userData);
-    _mm_store_ps(&result->unk40, _mm_load_ps((float*)&self->rotation));
-    result->unk50 = *(unsigned int*)&self->strength;
-    result->unk54 = *(unsigned int*)&self->damping;
+    Struct_140ba29d0_inner* inner = (Struct_140ba29d0_inner*)pairIn->entities;
+    Struct_140ba29d0_result* result = (Struct_140ba29d0_result*)hkpAngularDashpotAction_ctor(dashRec, inner->entityA, inner->entityB, *(void**)&self->userData);
+    _mm_store_ps(&result->rotation, _mm_load_ps((float*)&self->rotation));
+    result->strength = *(unsigned int*)&self->strength;
+    result->damping = *(unsigned int*)&self->damping;
     return (hkpAction*)result;
 }

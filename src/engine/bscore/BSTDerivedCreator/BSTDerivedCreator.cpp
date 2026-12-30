@@ -398,8 +398,8 @@ namespace {
 struct Struct_1404541b0_alloc {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long refCount;           // 10  src: GUESS (low)
+    unsigned long long packageTarget;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404541b0_alloc) == 0x20, "Struct_1404541b0_alloc layout");
 }
@@ -674,7 +674,7 @@ namespace {
 // Struct_14089b780_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089b780_obj {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -691,7 +691,7 @@ namespace {
 struct Struct_140cd86e0_audio {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;           // 18
+    unsigned long long outputFormat;           // 18  src: GUESS (low) (field of BSXAudio2Audio)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
@@ -797,8 +797,8 @@ namespace {
 // Struct_14044fa70_selector: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044fa70_selector {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* refCount;                        // 08  src: GUESS (low)
+    void* target;                        // 10  src: GUESS (low) (field of BGSPackageDataTargetSelector)
 };
 static_assert(sizeof(Struct_14044fa70_selector) == 0x18, "Struct_14044fa70_selector layout");
 }
@@ -830,8 +830,8 @@ namespace {
 struct Struct_14044f8c0_obj {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long refCount;           // 10  src: GUESS (low)
+    unsigned long long packageLocation;           // 18  src: GUESS (low) (field of BGSPackageDataLocation)
 };
 static_assert(sizeof(Struct_14044f8c0_obj) == 0x20, "Struct_14044f8c0_obj layout");
 }
@@ -840,12 +840,12 @@ namespace {
 // Struct_140831510_caster: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140831510_caster {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int _refCount;                 // 08  src: GUESS (low) (field of CombatMagicCasterOffensive)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* inventoryItem;  // 10  src: GUESS (low) (field of CombatMagicCasterOffensive)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* startCastTimer;                        // 20  src: GUESS (low) (field of CombatMagicCasterOffensive)
+    void* stopCastTimer;                        // 28  src: GUESS (low) (field of CombatMagicCasterOffensive)
 };
 static_assert(sizeof(Struct_140831510_caster) == 0x30, "Struct_140831510_caster layout");
 }
@@ -854,11 +854,11 @@ namespace {
 // Struct_1408326c0_ward: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408326c0_ward {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int _refCount;                          // 08  src: GUESS (low) (field of CombatMagicCasterWard)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* inventoryItem;  // 10  src: GUESS (low) (field of CombatMagicCasterWard)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* cooldownTimer;  // 20  src: GUESS (low) (field of CombatMagicCasterWard)
 };
 static_assert(sizeof(Struct_1408326c0_ward) == 0x28, "Struct_1408326c0_ward layout");
 }
@@ -2245,12 +2245,12 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataLocation() {
     Struct_14044f8c0_obj* obj = (Struct_14044f8c0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte allocation
     pkg = (BGSPackageDataLocation*)obj;
     if (obj) {
-        obj->unk10 = 1;
-        obj->unk10 = 0;
+        obj->refCount = 1;
+        obj->refCount = 0;
         // first vtable pair is written before the +0x18 sub-object is built
         obj->unk00 = BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle_PackageLocation_RefkPackageDataL_vftable;
         obj->unk08 = BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle_PackageLocation_RefkPackageDataL_vftable_IPack;
-        obj->unk18 = 0;
+        obj->packageLocation = 0;
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         Opaque_14044f8c0_subMem* subMem = (Opaque_14044f8c0_subMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation for sub-object
@@ -2295,10 +2295,10 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataTargetSelector() {
         Struct_14044e470* initResult = 0;  // src: GUESS (low)
         if (!selector)
             return 0;
-        selector->unk08 = (void*)1;
-        selector->unk08 = 0;
+        selector->refCount = (void*)1;
+        selector->refCount = 0;
         selector->unk00 = BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName_vftable;
-        selector->unk10 = 0;
+        selector->target = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_14044fa70_innerObj* innerObj = (Opaque_14044fa70_innerObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
@@ -2461,12 +2461,12 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataRef() {
         alloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
         pkgRef = (BGSPackageDataRef*)alloc;
         if (alloc) {
-            ((Struct_1404541b0_alloc*)alloc)->unk10 = 1;
+            ((Struct_1404541b0_alloc*)alloc)->refCount = 1;
             _ReadWriteBarrier();
-            ((Struct_1404541b0_alloc*)alloc)->unk10 = 0;
+            ((Struct_1404541b0_alloc*)alloc)->refCount = 0;
             *(void**)alloc = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
             ((Struct_1404541b0_alloc*)alloc)->unk08 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
-            ((Struct_1404541b0_alloc*)alloc)->unk18 = 0;
+            ((Struct_1404541b0_alloc*)alloc)->packageTarget = 0;
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             Opaque_1404541b0_innerRaw* innerRaw = (Opaque_1404541b0_innerRaw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (raw 0x18 allocation)
@@ -9090,12 +9090,12 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterOffensive() {
         return 0;
     // First vtable is written, then overwritten below; the second value is the final one.
     caster->unk00 = NiRefObject_vftable;
-    caster->unk08 = 0;
+    caster->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    caster->unk10 = 0;
+    caster->inventoryItem = 0;
     caster->unk00 = CombatMagicCasterOffensive_vftable;
-    caster->unk20 = 0;
-    caster->unk28 = 0;
+    caster->startCastTimer = 0;
+    caster->stopCastTimer = 0;
     return (CombatObject*)(caster);  // src: GUESS (low)
 }
 
@@ -9147,11 +9147,11 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterWard() {
     if (!ward)
         return 0;
     ward->unk00 = NiRefObject_vftable;
-    ward->unk08 = 0;
+    ward->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    ward->unk10 = 0;
+    ward->inventoryItem = 0;
     ward->unk00 = CombatMagicCasterWard_vftable;
-    ward->unk20 = 0;
+    ward->cooldownTimer = 0;
     return (CombatObject*)(ward);  // src: GUESS (low)
 }
 
@@ -9638,7 +9638,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatFlankingSearchData() {
     Struct_14089b780_obj* obj = (Struct_14089b780_obj*)mem;  // src: GUESS (medium)
     // +0 is written twice; the second store (DAT_14195ca70) is the one that remains.
     obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
+    obj->refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     obj->unk00 = CombatFlankingSearchData_vftable;
     obj->unk10 = 0;
@@ -10217,7 +10217,7 @@ BSAudio* BSTDerivedCreator::CreateImpl_BSXAudio2Audio() {
         ((BSXAudio2Audio*)audio)->XAudio = nullptr;
         ((BSXAudio2Audio*)audio)->masteringVoice = nullptr;
         ((BSXAudio2Audio*)audio)->speakerChannels = 6;
-        audio->unk18 = 0;
+        audio->outputFormat = 0;
         audio->unk20 = 0;
         audio->unk28 = 0;
         audio->unk30 = 0;

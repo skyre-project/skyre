@@ -14,8 +14,8 @@ namespace {
 // Struct_141195db0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141195db0_owner {
     unsigned char _pad_0[0x6C];
-    int unk6C;                          // 6C
-    unsigned int unk70;                 // 70
+    int errorCode;                          // 6C  src: GUESS (medium)
+    unsigned int position;                 // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_141195db0_owner) == 0x78, "Struct_141195db0_owner layout");
@@ -26,17 +26,17 @@ namespace {
 struct Struct_141195db0_self {
     Struct_141195db0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* file;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141195db0_self) == 0x18, "Struct_141195db0_self layout");
 }
 typedef unsigned int (*VFn3)(void*, unsigned int, unsigned int);
 typedef void (*VFnV)(void*, unsigned int, unsigned int);
 extern "C" unsigned int sub_141195db0(Struct_141195db0_self* self /* src: GUESS (high) */) {
-    Struct_141195db0_owner* owner = (Struct_141195db0_owner*)self->unk10;  // src: GUESS (low) (object at +0x10)
-    if (!owner || owner->unk6C)
+    Struct_141195db0_owner* owner = (Struct_141195db0_owner*)self->file;  // src: GUESS (low) (object at +0x10)
+    if (!owner || owner->errorCode)
         return 0;
-    unsigned int savedValue = owner->unk70;  // src: GUESS (low) (field at owner +0x70)
+    unsigned int savedValue = owner->position;  // src: GUESS (low) (field at owner +0x70)
     unsigned int result = (*(VFn3*)(self->unk00)->unk70)(self, 0, 2);  // src: GUESS (medium) (returned value)
     (*(VFnV*)(self->unk00)->unk70)(self, savedValue, 0);
     return result;

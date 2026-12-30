@@ -6,14 +6,14 @@
 namespace {
 // Struct_140f01c20_mapState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f01c20_mapState {
-    unsigned long long unk00;             // 00
+    unsigned long long stream;             // 00  src: GUESS (medium)
     unsigned long long startPosInStream;  // 08  // src: FO4_PDB (confidence: medium) (BSResource::StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::uiStartPosInStream)
     unsigned long long rangeEnd;             // 10  src: GUESS (low)
     unsigned long long posInStream;       // 18  // src: FO4_PDB (confidence: medium) (BSResource::StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::uiPosInStream)
     unsigned int chunk;                   // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long buffer;           // 28  src: GUESS (low)
+    unsigned int flags;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140f01c20_mapState) == 0x38, "Struct_140f01c20_mapState layout");
@@ -35,7 +35,7 @@ extern "C" unsigned int sub_140f01c20(Struct_140f01c20_mapState* mapState /* src
     int rc;  // src: GUESS (medium)
 
     // Flag bit 0 marks this range as in use.
-    mapState->unk30 |= 1u;
+    mapState->flags |= 1u;
     rangeEnd = mapState->rangeEnd;
     rangeBegin = mapState->startPosInStream;
     status = 0;
@@ -44,7 +44,7 @@ extern "C" unsigned int sub_140f01c20(Struct_140f01c20_mapState* mapState /* src
     if (pageAddr >= rangeBegin && pageAddr < rangeEnd) goto LABEL_16;
     delta = pageAddr - mapState->posInStream;
     if (delta != 0) {
-        rc = (*(int (**)(void*, unsigned long long, int, unsigned long long*))(*(char**)mapState->unk00 + 0x40))((void*)mapState->unk00, delta, 1, &mapState->posInStream);
+        rc = (*(int (**)(void*, unsigned long long, int, unsigned long long*))(*(char**)mapState->stream + 0x40))((void*)mapState->stream, delta, 1, &mapState->posInStream);
         if (rc) return rc;
     }
     chunk = mapState->chunk;
@@ -52,8 +52,8 @@ extern "C" unsigned int sub_140f01c20(Struct_140f01c20_mapState* mapState /* src
     committedOut = 0;
     chunkAligned = sizeAligned & 0xFFFFF000u;
     if (chunkAligned && chunkAligned < chunk) chunk = chunkAligned;
-    if (*((unsigned char*)mapState->unk00 + 0x10) & 1) return 8;
-    status = (*(unsigned int (**)(void*, unsigned long long, unsigned int, unsigned long long*))(*(char**)mapState->unk00 + 0x30))((void*)mapState->unk00, mapState->unk28, chunk, &committedOut);
+    if (*((unsigned char*)mapState->stream + 0x10) & 1) return 8;
+    status = (*(unsigned int (**)(void*, unsigned long long, unsigned int, unsigned long long*))(*(char**)mapState->stream + 0x30))((void*)mapState->stream, mapState->buffer, chunk, &committedOut);
     committed = committedOut;
     if (committed) {
         base = mapState->posInStream;
@@ -68,7 +68,7 @@ LABEL_16:
     if (begin >= end || begin > addr || addr >= end) {
         *outSize = 0;
     } else {
-        outAddr->totalSize = addr + mapState->unk28 - begin;
+        outAddr->totalSize = addr + mapState->buffer - begin;
         *outSize = *(unsigned int*)&mapState->rangeEnd - (unsigned int)addr;
     }
     return status;  // src: GUESS (low)

@@ -10,7 +10,7 @@ namespace {
 // Struct_140d7f5e0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7f5e0_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7f5e0_a2) == 0x50, "Struct_140d7f5e0_a2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d7f5e0_unkF8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7f5e0_unkF8 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7f5e0_unkF8) == 0x38, "Struct_140d7f5e0_unkF8 layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_140d7f5e0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7f5e0_v8 {
     unsigned char _pad_0[0x4C];
-    int unk4C;                          // 4C
-    int unk50;                          // 50
-    int unk54;                          // 54
+    int filePos;                          // 4C  src: GUESS (low)
+    int position;                          // 50  src: GUESS (low)
+    int dataSize;                          // 54  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7f5e0_v8) == 0x58, "Struct_140d7f5e0_v8 layout");
 }
@@ -54,8 +54,8 @@ extern "C" unsigned char sub_140d7f5e0(GFxMovieDataDef__LoadTaskData* self, Stru
         *frameBindData = (int32_t)self->LoadingFrame;
         unk3E8 = (Struct_140d7f5e0_v8*)plp->unk3E8;
         if (!unk3E8)
-            unk3E8 = (Struct_140d7f5e0_v8*)((Struct_140d7f5e0_a2*)plp)->unk48;
-        frameBindData[1] = ((unk3E8->unk54 - unk3E8->unk50) - plp->unk2B8) + unk3E8->unk4C;
+            unk3E8 = (Struct_140d7f5e0_v8*)((Struct_140d7f5e0_a2*)plp)->stream;
+        frameBindData[1] = ((unk3E8->dataSize - unk3E8->position) - plp->unk2B8) + unk3E8->filePos;
     }
     unkE8 = (GFxLoadUpdateSync*)(void*)self->pFrameUpdate;
     GMutex_Lock((char*)&unkE8->Mutex);
@@ -65,7 +65,7 @@ extern "C" unsigned char sub_140d7f5e0(GFxMovieDataDef__LoadTaskData* self, Stru
         GWaitConditionImpl_NotifyAll((char**)&((GFxLoadUpdateSync*)((void*)self->pFrameUpdate))->WC);
     } else {
         if (*(void**)&self->BindData)
-            ((Struct_140d7f5e0_unkF8*)(void*)self->BindData_pFrameDataLast)->unk30 = (char*)frameBindData;
+            ((Struct_140d7f5e0_unkF8*)(void*)self->BindData_pFrameDataLast)->next = (char*)frameBindData;
         else
             *(void**)&self->BindData = frameBindData;
         ++*(int32_t*)&self->LoadingFrame;

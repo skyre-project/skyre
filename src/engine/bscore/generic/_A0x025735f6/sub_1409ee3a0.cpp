@@ -8,8 +8,8 @@ namespace {
 // Struct_1409ee3a0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ee3a0_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int oldStage;                 // 08  src: GUESS (low)
+    unsigned int newStage;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ee3a0_unk08) == 0x10, "Struct_1409ee3a0_unk08 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1409ee3a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ee3a0_arr {
     unsigned char _pad_0[0x8];
-    Struct_1409ee3a0_arr_unk08* unk08;  // 08
+    Struct_1409ee3a0_arr_unk08* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ee3a0_arr) == 0x10, "Struct_1409ee3a0_arr layout");
 }
@@ -58,20 +58,20 @@ struct TagScope {
 extern "C" char sub_1409ee3a0(_A0x025735f6__DestructionStageChangedArguments* self /* src: GUESS (low) */, Struct_1409ee3a0_arr* arr /* src: GUESS (medium) */) {
     TagScope ts(0x14);  // src: GUESS (medium) (RAII guard that restores the TLS tag on return)
     BSTArray_T_SetSize(arr, 2);
-    unsigned valA = ((Struct_1409ee3a0_unk08*)self->unk08)->unk08;  // src: GUESS (low)
+    unsigned valA = ((Struct_1409ee3a0_unk08*)self->unk08)->oldStage;  // src: GUESS (low)
     Var pair;  // src: GUESS (medium)
     u64 tagWord = 0;  // src: GUESS (low)
     *(unsigned*)&tagWord = 3;
     pair.tag = tagWord;
     pair.val = valA;
-    BSScript_Variable_Assign(arr->unk08, &pair);
+    BSScript_Variable_Assign(arr->entries, &pair);
     BSScript_Variable_Cleanup(&pair);
-    unsigned valB = ((Struct_1409ee3a0_unk08*)self->unk08)->unk0C;  // src: GUESS (low)
+    unsigned valB = ((Struct_1409ee3a0_unk08*)self->unk08)->newStage;  // src: GUESS (low)
     tagWord = 0;
     *(unsigned*)&tagWord = 3;
     pair.tag = tagWord;
     pair.val = valB;
-    BSScript_Variable_Assign(&arr->unk08->unk10, &pair);
+    BSScript_Variable_Assign(&arr->entries->unk10, &pair);
     BSScript_Variable_Cleanup(&pair);
     return 1;
 }

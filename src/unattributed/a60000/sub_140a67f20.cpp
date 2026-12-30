@@ -6,9 +6,9 @@ namespace {
 // Struct_140a67f20_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a67f20_self_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char firstArray[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondArray[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondCount[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a67f20_self_2) == 0x40, "Struct_140a67f20_self_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140a67f20_sub10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a67f20_sub10 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a67f20_sub10) == 0x18, "Struct_140a67f20_sub10 layout");
 }
@@ -40,11 +40,11 @@ extern "C" char* sub_140a67f20(Struct_140a67f20_self* self /* src: GUESS (high) 
     try {
         g_Main_Init_ptr = (char*)self;
         self->unk08 = 0;
-        Struct_140a67f20_sub10* sub10 = (Struct_140a67f20_sub10*)((Struct_140a67f20_self_2*)self)->unk10;  // src: GUESS (medium) first subobject at +0x10
+        Struct_140a67f20_sub10* sub10 = (Struct_140a67f20_sub10*)((Struct_140a67f20_self_2*)self)->firstArray;  // src: GUESS (medium) first subobject at +0x10
         BSTArrayHeapAllocator_ctor(sub10);
-        BSTArrayBase_ctor(&sub10->unk10);
-        BSTArrayHeapAllocator_ctor(((Struct_140a67f20_self_2*)self)->unk28);  // src: GUESS (low)
-        BSTArrayBase_ctor(((Struct_140a67f20_self_2*)self)->unk38);  // src: GUESS (low)
+        BSTArrayBase_ctor(&sub10->count);
+        BSTArrayHeapAllocator_ctor(((Struct_140a67f20_self_2*)self)->secondArray);  // src: GUESS (low)
+        BSTArrayBase_ctor(((Struct_140a67f20_self_2*)self)->secondCount);  // src: GUESS (low)
         self->unk44 = 0;
         return (char*)self;  // src: GUESS (low)
     } catch (...) {

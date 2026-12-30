@@ -30,7 +30,7 @@ namespace {
 // Struct_140984080_resolvedRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140984080_resolvedRef {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -46,8 +46,8 @@ struct InterfaceStrings;
 namespace {
 // Struct_140984080_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140984080_lockOwner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140984080_lockOwner) == 0x8, "Struct_140984080_lockOwner layout");
 }
@@ -68,7 +68,7 @@ struct Struct_140984080_handleArray {
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // +20
+    unsigned char lock[0x8];  // +20  src: GUESS (low) (field of SubtitleManager)
     int currentSpeakerHandle;  // 28  // src: FO4_PDB (confidence: medium) (SubtitleManager::hCurrentSpeaker)
     unsigned char _pad_2C[0x4];
 };
@@ -90,15 +90,15 @@ namespace {
 // Struct_140984290_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140984290_list {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char subtitleText[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140984290_list) == 0x10, "Struct_140984290_list layout");
 }
 namespace {
 // Struct_140984290_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140984290_owner {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140984290_owner) == 0x8, "Struct_140984290_owner layout");
 }
@@ -117,8 +117,8 @@ struct TagScope {
 namespace {
 // Struct_1409843b0_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409843b0_guard {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409843b0_guard) == 0x8, "Struct_1409843b0_guard layout");
 }
@@ -326,7 +326,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
         CreateRefHandle(&ownerHandle, actor);
     else
         ownerHandle = BSUntypedPointerHandle_16_10_hNull;
-    BSAutoLock_BSSpinLock_ctor(lockGuard, (void*)&handleArray->unk20[0]);
+    BSAutoLock_BSSpinLock_ctor(lockGuard, (void*)&handleArray->lock[0]);
     charActor = 0;
     cursor = nullptr;
     if (handleArray->count)
@@ -346,20 +346,20 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
             cursor += 8;
         }
         if (refObj) {
-            if ((_InterlockedDecrement((volatile long*)&((Struct_140984080_resolvedRef*)refObj)->unk28[0]) & 0x3FF) == 0)
+            if ((_InterlockedDecrement((volatile long*)&((Struct_140984080_resolvedRef*)refObj)->refCount[0]) & 0x3FF) == 0)
                 ((NiRefObject*)&refObj->unk20)->DeleteThis();
         }
     }
     lockOwner = (Struct_140984080_lockOwner*)lockGuard[0];
     if (lockOwner) {
         _mm_lfence();
-        if (lockOwner->unk00 == GetCurrentThreadId()) {
-            if (lockOwner->unk04 == 1) {
-                lockOwner->unk00 = 0;
+        if (lockOwner->ownerThread == GetCurrentThreadId()) {
+            if (lockOwner->lockCount == 1) {
+                lockOwner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
             }
         }
     }
@@ -405,7 +405,7 @@ unsigned int SubtitleManager::KillSubtitles() {
     if (list) {
         unsigned count = self->subtitlePriorityArray.size;  // src: GUESS (medium)
         if (count) {
-            void** entry = (void**)&list->unk08;  // src: GUESS (medium)
+            void** entry = (void**)&list->subtitleText;  // src: GUESS (medium)
             ptrdiff_t remaining = count;  // src: GUESS (medium)
             do {
                 FreeBlockAndNull(entry);
@@ -419,13 +419,13 @@ unsigned int SubtitleManager::KillSubtitles() {
     Struct_140984290_owner* owner = lockHolder;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
-        if (owner->unk00 == GetCurrentThreadId()) {
-            if (owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if (owner->ownerThread == GetCurrentThreadId()) {
+            if (owner->lockCount == 1) {
+                owner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }
@@ -467,13 +467,13 @@ unsigned int SubtitleManager::UpdateSubtitles() {
             // inline release of the BSAutoLock spin-lock (owner tid + recursion count)
             _mm_lfence();
             ret = GetCurrentThreadId();
-            if (owner->unk00 == ret) {
-                if (owner->unk04 == 1) {
-                    owner->unk00 = 0;
+            if (owner->ownerThread == ret) {
+                if (owner->lockCount == 1) {
+                    owner->ownerThread = 0;
                     _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                    return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&owner->unk04);
+                    _InterlockedDecrement((volatile long*)&owner->lockCount);
                 }
             }
         }

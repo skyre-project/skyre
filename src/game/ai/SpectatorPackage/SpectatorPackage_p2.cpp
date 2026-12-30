@@ -43,7 +43,7 @@ struct Struct_RefRelease_p {
 namespace {
 // Struct_1407c0c70_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c0c70_arr_el {
-    unsigned char unk00[0x40];  // 00
+    unsigned char threatInfo[0x40];  // 00  src: GUESS (medium)
 };
 }
 
@@ -109,9 +109,9 @@ namespace {
 // Struct_1407c0c70_spectator: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c0c70_spectator {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0xD4];
-    int unkE8;  // E8
+    int boolBits;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c0c70_spectator) == 0xEC, "Struct_1407c0c70_spectator layout");
 }
@@ -442,7 +442,7 @@ void SpectatorPackage::Update(Actor* runner /* src: GUESS (medium) */) {
             }
             // Dead, disabled, deleted or otherwise invalid spectator: reset its handle.
             if (spectator && (((TESObjectREFR*)spectator)->IsDead(false) ||
-                              ((((Struct_1407c0c70_spectator*)spectator)->unk10 >> 5) & 1) || ((Struct_1407c0c70_spectator*)spectator)->unkE8 < 0 || Actor_IsKnockedDown(spectator))) {
+                              ((((Struct_1407c0c70_spectator*)spectator)->formFlags >> 5) & 1) || ((Struct_1407c0c70_spectator*)spectator)->boolBits < 0 || Actor_IsKnockedDown(spectator))) {
                 entry->targetHandle = BSUntypedPointerHandle_16_10_hNull;
                 changed = true;
                 ReleaseRef(spectator);

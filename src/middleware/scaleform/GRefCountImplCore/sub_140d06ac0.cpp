@@ -11,12 +11,12 @@ namespace {
 // Struct_140d06ac0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d06ac0_a1 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* ownerLib;                        // 10  src: GUESS (low)
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* imageHeap;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d06ac0_a1) == 0x50, "Struct_140d06ac0_a1 layout");
 }
@@ -45,11 +45,11 @@ struct ResReq {
 extern "C" void* sub_140d06ac0(GFxResourceWeakLib* self, GFxResourceLib* ownerLib /* src: GUESS (medium) */) {
     Struct_140d06ac0_a1* weakLibBase = (Struct_140d06ac0_a1*)self;
     weakLibBase->unk00 = GRefCountImplCore_vftable;
-    weakLibBase->unk08 = 1;
+    weakLibBase->refCount = 1;
     weakLibBase->unk00 = GFxResourceWeakLib_vftable;
-    GLock_ctor(&weakLibBase->unk18, 0);
+    GLock_ctor(&weakLibBase->lock, 0);
     weakLibBase->unk40 = 0;
-    weakLibBase->unk48 = 0;
+    weakLibBase->imageHeap = 0;
     weakLibBase->ownerLib = ownerLib;
     int v = 4;
     if (ownerLib && (char)ownerLib->DebugFlag != 0)
@@ -64,9 +64,9 @@ extern "C" void* sub_140d06ac0(GFxResourceWeakLib* self, GFxResourceLib* ownerLi
     req.f30 = 7;
     req.f38 = 0;
     void* res = GMemory_pGlobalHeap->vtbl->CreateHeap(GMemory_pGlobalHeap, str_ResourceLibImages, &req);
-    void* old = weakLibBase->unk48;
+    void* old = weakLibBase->imageHeap;
     if (old)
         (*(void (**)(void*))(*(char**)old + 0x40))(old);
-    weakLibBase->unk48 = res;
+    weakLibBase->imageHeap = res;
     return self;
 }

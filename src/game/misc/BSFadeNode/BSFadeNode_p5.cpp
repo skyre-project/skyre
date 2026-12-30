@@ -10,10 +10,10 @@ struct Struct_140223d10_record {
     int flags;                          // 0C
     int index;                          // 10
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    unsigned int unk20;                          // 20
+    long long target;                    // 18  src: GUESS (medium)
+    unsigned int foundIndex;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int searchFlags;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140223d10_record) == 0x30, "Struct_140223d10_record layout");
@@ -31,16 +31,16 @@ int BSFadeNode::GetCollisionObjectIndexInSceneGraph(long long data /* src: GUESS
     record.flags = 0x13;
     record.index = 0;
     record.recurse = true;
-    record.unk18 = data;
-    record.unk20 = 0xFFFFFFFF;
-    record.unk28 = 0;
+    record.target = data;
+    record.foundIndex = 0xFFFFFFFF;
+    record.searchFlags = 0;
     if (flagA)
-        record.unk28 |= 1;
+        record.searchFlags |= 1;
     if (flagB)
-        record.unk28 |= 2;
+        record.searchFlags |= 2;
     if (flagC)
-        record.unk28 |= 4;
+        record.searchFlags |= 4;
     // callback is sub_140225d30 (TraverseNodeVisitState), passed as a generic VisitFn
     bhkWorld_DoObjectRec((long long*)this, (long long)&record, (VisitFn)sub_140225d30);
-    return record.unk20 != 0xFFFFFFFFu ? (int)record.unk20 : -1;
+    return record.foundIndex != 0xFFFFFFFFu ? (int)record.foundIndex : -1;
 }

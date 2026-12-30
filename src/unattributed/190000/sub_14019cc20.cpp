@@ -7,7 +7,7 @@
 namespace {
 // Struct_14019cc20_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019cc20_out {
-    void* unk00;  // 00
+    void* storedRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019cc20_out) == 0x8, "Struct_14019cc20_out layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_14019cc20_out) == 0x8, "Struct_14019cc20_out layout"
 namespace {
 // Struct_14019cc20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019cc20_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* storedRef;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019cc20_entry) == 0x18, "Struct_14019cc20_entry layout");
@@ -29,7 +29,7 @@ struct Struct_14019cc20_value_vtbl {
 // Struct_14019cc20_value: a record only this function uses (the refcounted map value: vtable, count at +8); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14019cc20_value {
     Struct_14019cc20_value_vtbl* unk00;  // 00
-    volatile long unk08;                 // 08  refcount
+    volatile long refCount;                 // 08  refcount  src: GUESS (medium)
 };
 }
 #include "skd_ints.h"
@@ -47,18 +47,18 @@ extern "C" unsigned char sub_14019cc20(clib::BSTScatterTable* self /* src: GUESS
         Struct_14019cc20_entry* entry = buckets + bucketIndex;  // src: GUESS (medium)
         if (buckets[bucketIndex].next != 0) {
             // walk the chain until the key matches or the sentinel node is reached
-            while (entry->unk00 != *key) {
+            while (entry->key != *key) {
                 entry = (Struct_14019cc20_entry*)entry->next;
-                if (&entry->unk00 == (int*)self->sentinel) return 0;
+                if (&entry->key == (int*)self->sentinel) return 0;
             }
-            Struct_14019cc20_value* oldValue = (Struct_14019cc20_value*)out->unk00;  // src: GUESS (medium)
-            Struct_14019cc20_value* newValue = (Struct_14019cc20_value*)entry->unk08;  // src: GUESS (medium)
+            Struct_14019cc20_value* oldValue = (Struct_14019cc20_value*)out->storedRef;  // src: GUESS (medium)
+            Struct_14019cc20_value* newValue = (Struct_14019cc20_value*)entry->storedRef;  // src: GUESS (medium)
             if (oldValue != newValue) {
                 // addref the new value before releasing the old one
-                if (newValue != 0) _InterlockedIncrement(&newValue->unk08);
-                out->unk00 = newValue;
+                if (newValue != 0) _InterlockedIncrement(&newValue->refCount);
+                out->storedRef = newValue;
                 if (oldValue != 0) {
-                    if (_InterlockedExchangeAdd(&oldValue->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd(&oldValue->refCount, -1) == 1)
                         ((PolymorphicObject*)oldValue)->DeletingDtor(1);
                 }
             }

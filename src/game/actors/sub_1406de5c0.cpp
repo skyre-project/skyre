@@ -19,8 +19,8 @@
 namespace {
 // Struct_1406de5c0_resultSlots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406de5c0_resultSlots {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long equipSlot;                    // 00  src: GUESS (medium)
+    long long isQueued;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406de5c0_resultSlots) == 0x10, "Struct_1406de5c0_resultSlots layout");
 }
@@ -74,10 +74,10 @@ extern "C" void sub_1406de5c0(Struct_1406de5c0* request /* src: GUESS (low) */,
     if (candidate != nullptr) {
         unsigned int origFlags = context->actorState2.weaponState;  // src: GUESS (medium)
         bool equipOk = sub_1406de440(request, context, target, candidate);  // src: GUESS (medium)
-        if (!equipOk || (chosen = (BGSEquipSlot*)resultSlots->unk00, chosen == 0)) {
+        if (!equipOk || (chosen = (BGSEquipSlot*)resultSlots->equipSlot, chosen == 0)) {
             if ((*(unsigned char*)((long long)candidate + 0x38) & 1) != 0 ||
-                (candidate->parentSlots.size == 0 || (chosen = (BGSEquipSlot*)resultSlots->unk00, chosen == 0))) {
-                resultSlots->unk00 = (long long)candidate;
+                (candidate->parentSlots.size == 0 || (chosen = (BGSEquipSlot*)resultSlots->equipSlot, chosen == 0))) {
+                resultSlots->equipSlot = (long long)candidate;
                 chosen = candidate;
             }
         }
@@ -87,7 +87,7 @@ extern "C" void sub_1406de5c0(Struct_1406de5c0* request /* src: GUESS (low) */,
         if (handle != nullptr) {
             TESBoundObject* valueA = (TESBoundObject*)AIProcess_GetEquippedLeftHand((long long)handle);  // src: GUESS (low)
             TESBoundObject* valueB = (TESBoundObject*)AIProcess_GetEquippedRightHand((long long)handle);  // src: GUESS (low)
-            extra = resultSlots->unk08;
+            extra = resultSlots->isQueued;
             *(long long*)(moduleTls() + 0x680) = (long long)chosen;
             ActorEquipManager_UnequipSlot(request, context, (long long)chosen, extra);
             AIProcess_SetEquippedItem(handle, target, (long long)chosen);
@@ -134,15 +134,15 @@ extern "C" void sub_1406de5c0(Struct_1406de5c0* request /* src: GUESS (low) */,
         }
     }
 
-    if (context != 0 && target != nullptr && resultSlots->unk00 != 0) {
+    if (context != 0 && target != nullptr && resultSlots->equipSlot != 0) {
         long long probe = BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (low)
-        bool matched = BGSEquipSlot_CheckForSlotConflict(resultSlots->unk00, probe);  // src: GUESS (low)
+        bool matched = BGSEquipSlot_CheckForSlotConflict(resultSlots->equipSlot, probe);  // src: GUESS (low)
         if (!matched) {
             probe = BGSEquipSlot_GetRightHandSlot();
-            matched = BGSEquipSlot_CheckForSlotConflict(resultSlots->unk00, probe);
+            matched = BGSEquipSlot_CheckForSlotConflict(resultSlots->equipSlot, probe);
             if (!matched) {
                 probe = BGSEquipSlot_GetVoiceSlot();
-                matched = BGSEquipSlot_CheckForSlotConflict(resultSlots->unk00, probe);
+                matched = BGSEquipSlot_CheckForSlotConflict(resultSlots->equipSlot, probe);
                 if (matched)
                     context->SetSelectedPower((long long*)target);
             } else {

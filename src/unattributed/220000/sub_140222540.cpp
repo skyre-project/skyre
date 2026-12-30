@@ -9,7 +9,7 @@ namespace {
 // Struct_140222540_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140222540_unk00 {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long fadeNode;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140222540_unk00) == 0x40, "Struct_140222540_unk00 layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140222540_unk00) == 0x40, "Struct_140222540_unk00 la
 namespace {
 // Struct_140222540_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140222540_found {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140222540_found) == 0x18, "Struct_140222540_found la
 namespace {
 // Struct_140222540_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140222540_next {
-    long long unk00;                    // 00
+    long long entry;                    // 00  src: GUESS (medium)
     Struct_140222540_next* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140222540_next) == 0x10, "Struct_140222540_next layout");
@@ -47,14 +47,14 @@ extern "C" long long sub_140222540(long long self /* src: GUESS (medium) */, BSF
     long long result = 0;  // src: GUESS (medium)
     for (bool isEnd = (node == nullptr); !isEnd && !found; isEnd = (next == 0)) {  // src: GUESS (medium)
         next = node->next;
-        if (!next && !node->unk00) {
+        if (!next && !node->entry) {
             result = 0;
             goto done;
         }
-        if (node->unk00) {
+        if (node->entry) {
             // match entry whose key lives at +0x38
-            if (((Struct_140222540_unk00*)node->unk00)->unk38 == (long long)key)
-                found = (Struct_140222540_found*)node->unk00;
+            if (((Struct_140222540_unk00*)node->entry)->fadeNode == (long long)key)
+                found = (Struct_140222540_found*)node->entry;
         }
         node = node->next;
     }
@@ -62,9 +62,9 @@ extern "C" long long sub_140222540(long long self /* src: GUESS (medium) */, BSF
     if (found) {
         int count = found->count;  // src: GUESS (medium)
         if (count) {
-            result = ((long long*)found->unk00)[(unsigned)(count - 1)];
+            result = ((long long*)found->entries)[(unsigned)(count - 1)];
             BSTArray_NiPointer_NiAVObject_Add((long long*)((long long)found + 0x18), (NiAVObject*)result);
-            volatile long* entry = (volatile long*)((long long*)found->unk00)[(unsigned)(found->count - 1)];  // src: GUESS (medium)
+            volatile long* entry = (volatile long*)((long long*)found->entries)[(unsigned)(found->count - 1)];  // src: GUESS (medium)
             // release the last element's refcount, destroy it at zero
             if (entry && _InterlockedExchangeAdd(entry + 2, -1) == 1)
                 ((NiRefObject*)entry)->DeleteThis();

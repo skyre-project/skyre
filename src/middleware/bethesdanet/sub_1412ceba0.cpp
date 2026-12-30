@@ -9,9 +9,9 @@ namespace {
 // Struct_1412ceba0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ceba0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ceba0_a2) == 0x18, "Struct_1412ceba0_a2 layout");
 }
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_1412ceba0_a2) == 0x18, "Struct_1412ceba0_a2 layout")
 namespace {
 // Struct_1412ceba0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ceba0_cur {
-    char* unk00;  // 00
+    char* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ceba0_cur) == 0x20, "Struct_1412ceba0_cur layout");
 }
@@ -78,8 +78,8 @@ extern "C" void sub_1412ceba0(char* source /* src: GUESS (medium) */, Struct_141
     Struct_1412ceba0_cur* cur = (Struct_1412ceba0_cur*)source;
     do {
         const char* src = &str_Empty_19;
-        if (cur->unk00)
-            src = cur->unk00;
+        if (cur->text)
+            src = cur->text;
 
         BSStr tmp;
         BSString_Set_0d710(&tmp, src, 0);
@@ -87,7 +87,7 @@ extern "C" void sub_1412ceba0(char* source /* src: GUESS (medium) */, Struct_141
         unsigned int idx;
         {
             HeapAllocFunctor fn(((char*)dest));
-            idx = BSTArrayBase_AddUninitialized((unsigned int*)&dest->unk10, &fn, dest->unk08, 0x10u);
+            idx = BSTArrayBase_AddUninitialized((unsigned int*)&dest->count, &fn, dest->capacity, 0x10u);
         }
 
         BSStr* elem = (BSStr*)(*(char**)dest + 0x10ULL * idx);
@@ -100,6 +100,6 @@ extern "C" void sub_1412ceba0(char* source /* src: GUESS (medium) */, Struct_141
             src2 = d;
         BSString_Set_0d710(elem, src2, 0);
 
-        cur = (Struct_1412ceba0_cur*)cur->unk18;
+        cur = (Struct_1412ceba0_cur*)cur->next;
     } while (cur);
 }

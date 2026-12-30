@@ -12,12 +12,12 @@ namespace {
 // Struct_140863730_recordOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140863730_recordOut {
     unsigned char _pad_0[0x48];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int angleX;                 // 48  src: GUESS (low)
+    unsigned int angleY;                 // 4C  src: GUESS (low)
+    unsigned int angleZ;                 // 50  src: GUESS (low)
+    unsigned int locationX;                 // 54  src: GUESS (low)
+    unsigned int locationY;                 // 58  src: GUESS (low)
+    unsigned int locationZ;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140863730_recordOut) == 0x60, "Struct_140863730_recordOut layout");
 }
@@ -52,12 +52,12 @@ char CombatThreat::Update() {
     RefGuard recordGuard;  // src: GUESS (medium) releases record refcount on scope exit
     recordGuard.p = (char*)record;
     if (record) {
-        self->unk18 = record->unk54;
-        self->unk1C = record->unk58;
-        self->unk20 = record->unk5C;
-        self->unk24 = record->unk48;
-        self->unk28 = record->unk4C;
-        self->unk2C = record->unk50;
+        self->unk18 = record->locationX;
+        self->unk1C = record->locationY;
+        self->unk20 = record->locationZ;
+        self->unk24 = record->angleX;
+        self->unk28 = record->angleY;
+        self->unk2C = record->angleZ;
         CombatThreat_UpdateThreatDirection((CombatThreat*)self, record);
     } else {
         result = 1;

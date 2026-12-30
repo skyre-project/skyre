@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140cd50a0_unk00) == 0x38, "Struct_140cd50a0_unk00 la
 namespace {
 // Struct_140cd50a0_pending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd50a0_pending {
-    Struct_140cd50a0_unk00* unk00;  // 00
+    Struct_140cd50a0_unk00* message;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd50a0_pending) == 0x8, "Struct_140cd50a0_pending layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140cd5210_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd5210_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiRefObject)
 };
 static_assert(sizeof(Struct_140cd5210_ref) == 0xC, "Struct_140cd5210_ref layout");
 }
@@ -75,21 +75,21 @@ void SoundMessageStack::Push(void* pending__p) {
     SKD_FN(140cd50a0);
     Struct_140cd50a0* self /* src: GUESS (low) */ = (Struct_140cd50a0*)this;
     Struct_140cd50a0_pending* pending /* src: GUESS (medium) */ = (Struct_140cd50a0_pending*)pending__p;
-    if (pending->unk00) {
+    if (pending->message) {
         // Drop the entry if the list is busy and has waited over 1000 ms; otherwise push it onto the head.
         if (self->unk04 && *(unsigned*)self > 0x200u && GetTickCount() - self->tickCount > 0x3E8) {
-            if (pending->unk00) {
-                BSGameSound_dtor_d5300(pending->unk00, 1);
-                pending->unk00 = 0;
+            if (pending->message) {
+                BSGameSound_dtor_d5300(pending->message, 1);
+                pending->message = 0;
                 return;
             }
         } else {
-            pending->unk00->unk30 = self->top;
-            void* entry = pending->unk00;  // src: GUESS (medium)
+            pending->message->unk30 = self->top;
+            void* entry = pending->message;  // src: GUESS (medium)
             ++*(unsigned*)self;
             self->top = entry;
         }
-        pending->unk00 = 0;
+        pending->message = 0;
     }
 }
 
@@ -126,10 +126,10 @@ long long SoundMessageStack::DrainPendingNodes() {
             Struct_140cd5210_ref* ref = (Struct_140cd5210_ref*)node->unk18;  // src: GUESS (medium) ref stored at node+0x18
             if (ref) {
                 long long refCopy = (long long)ref;  // src: GUESS (medium) local copy passed by address
-                _InterlockedIncrement((volatile long*)&ref->unk08);
+                _InterlockedIncrement((volatile long*)&ref->_refCount);
                 QueueNiRefObjectForDeferredRelease(&refCopy);
                 long long refOwned = refCopy;  // src: GUESS (low) copy taken after the call
-                if (refCopy && _InterlockedExchangeAdd((volatile long*)&((Struct_140cd5210_ref*)refCopy)->unk08, -1) == 1)
+                if (refCopy && _InterlockedExchangeAdd((volatile long*)&((Struct_140cd5210_ref*)refCopy)->_refCount, -1) == 1)
                     ((NiRefObject*)refOwned)->DeleteThis();
                 NiRefObject* ref2 = (NiRefObject*)node->unk18;  // src: GUESS (low) re-read of node+0x18
                 if (ref2) {

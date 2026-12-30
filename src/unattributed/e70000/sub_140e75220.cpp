@@ -5,9 +5,9 @@
 namespace {
 // Struct_140e75220_rgb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e75220_rgb {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char red;                // 00  src: GUESS (medium)
+    unsigned char green;                // 01  src: GUESS (medium)
+    unsigned char blue;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140e75220_rgb) == 0x8, "Struct_140e75220_rgb layout");
@@ -16,9 +16,9 @@ extern "C" double crt_sqrt(double);  // 1415a9a9e
 extern "C" double acos_a9ada(double);  // 1415a9ada
 
 extern "C" void sub_140e75220(Struct_140e75220_rgb* rgb /* src: GUESS (high) */, int* outHue /* src: GUESS (high) */, int* outSat /* src: GUESS (high) */, int* outVal /* src: GUESS (high) */) {
-    float fb = rgb->unk02 ? (float)rgb->unk02 / 255.0f : 0.0f;  // src: GUESS (medium)
-    float fg = rgb->unk01 ? (float)rgb->unk01 / 255.0f : 0.0f;  // src: GUESS (medium)
-    float fr = rgb->unk00 ? (float)rgb->unk00 / 255.0f : 0.0f;  // src: GUESS (medium)
+    float fb = rgb->blue ? (float)rgb->blue / 255.0f : 0.0f;  // src: GUESS (medium)
+    float fg = rgb->green ? (float)rgb->green / 255.0f : 0.0f;  // src: GUESS (medium)
+    float fr = rgb->red ? (float)rgb->red / 255.0f : 0.0f;  // src: GUESS (medium)
     double b = fb;  // src: GUESS (medium)
     double g = fg;  // src: GUESS (medium)
     double r = fr;  // src: GUESS (medium)

@@ -5,9 +5,9 @@ struct Opaque_140cd2840_payload;
 namespace {
 // Struct_140cd2840_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd2840_rec {
-    int unk00;  // 00
+    int capacityAndFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd2840_rec) == 0x14, "Struct_140cd2840_rec layout");
 }
@@ -16,10 +16,10 @@ namespace {
 // Struct_140cd2840_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd2840_self {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int capacityAndFlags;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    void* unk38;                        // 38
-    unsigned char unk40[0x1];           // 40 only its address is used: extent unknown
+    void* entries;                        // 38  src: GUESS (medium)
+    unsigned char count[0x1];           // 40 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd2840_self) == 0x48, "Struct_140cd2840_self layout");
 }
@@ -28,19 +28,19 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
 extern "C" void sub_140cd2840(Struct_140cd2840_self* self /* src: GUESS (low) */) {
     try {
-        Struct_140cd2840_rec* rec = (Struct_140cd2840_rec*)&self->unk30;  // src: GUESS (medium) record embedded at +0x30; no BSAudio member there
+        Struct_140cd2840_rec* rec = (Struct_140cd2840_rec*)&self->capacityAndFlags;  // src: GUESS (medium) record embedded at +0x30; no BSAudio member there
         Opaque_140cd2840_payload* payload;  // src: GUESS (medium) pointer at +0x38, or the inline slot itself when tag is negative
-        if (self->unk30 >= 0)
-            payload = (Opaque_140cd2840_payload*)(self->unk38);
+        if (self->capacityAndFlags >= 0)
+            payload = (Opaque_140cd2840_payload*)(self->entries);
         else
-            payload = (Opaque_140cd2840_payload*)(&self->unk38);
+            payload = (Opaque_140cd2840_payload*)(&self->entries);
         if (payload) {
             // sub_140ce2900 is ReleaseOwnedBuffer; it releases the payload, then the record's counter is cleared.
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&rec->unk00);
-            rec->unk10 = 0;
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&rec->capacityAndFlags);
+            rec->count = 0;
         } else {
             // Callee takes an argument through a cast pointer; keep the call shape as-is.
-            BSTArrayBase_dtor_e0ca0(&self->unk40);
+            BSTArrayBase_dtor_e0ca0(&self->count);
         }
     } catch (...) {
         throw;

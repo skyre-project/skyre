@@ -9,7 +9,7 @@ namespace {
 // Struct_140dd5490_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dd5490_xFFFFFFFFFFFFFFFCULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,8 +17,8 @@ namespace {
 // Struct_140dd5490_unk78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd5490_unk78 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char filePath[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char errorMessage[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd5490_unk78) == 0x28, "Struct_140dd5490_unk78 layout");
 }
@@ -44,13 +44,13 @@ extern "C" void sub_140dd5490(GVClass_141a38b00* self /* src: GUESS (medium) */,
     static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
     // GFxValue member +0x10 (retail keeps it in the record; as a separate local the callee read garbage and wrote past the record)
     double& numberValue = *reinterpret_cast<double*>(slf_v8 + 0x0 + 0x10);
-    BSFixedString_Set((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, "Error in loading candidate list from ");
-    GString_add((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, (unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk18);
+    BSFixedString_Set((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, "Error in loading candidate list from ");
+    GString_add((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, (unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->filePath);
     if (*(unsigned long long*)self->unk78) {
         GString_ctor_fc9d0(&ppath);
         GFxMovieRoot_GetLevel0Path(*(void**)self->unk78, &ppath);
-        GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, " at ", -1);
-        GString_add((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, &ppath);
+        GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, " at ", -1);
+        GString_add((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, &ppath);
         numberValue = -1.0;
         errorValue = 0;
         valueType = 3;
@@ -63,10 +63,10 @@ extern "C" void sub_140dd5490(GVClass_141a38b00* self /* src: GUESS (medium) */,
             GFxValue_ObjectInterface_ObjectRelease((void*)errorValue, (char*)&errorValue, (int*)*(void**)&numberValue);
             errorValue = 0;
         }
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dd5490_xFFFFFFFFFFFFFFFCULL*)(ppath & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dd5490_xFFFFFFFFFFFFFFFCULL*)(ppath & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCULL));
         }
     }
-    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, ": ", -1);
-    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, suffixText, -1);
+    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, ": ", -1);
+    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, suffixText, -1);
 }

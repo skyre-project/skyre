@@ -16,7 +16,7 @@ namespace {
 // Struct_1401c6630_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c6630_entries {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401c6630_entries) == 0x10, "Struct_1401c6630_entries layout");
 }
@@ -47,9 +47,9 @@ extern "C" void sub_1401c6630(Struct_1401c6630_self* self /* src: GUESS (medium)
                 do {
                     --count;
                     // Per-entry hook runs only for entries with a non-zero tag.
-                    if (entries->unk08) {
+                    if (entries->next) {
                         BSTScatterTableKernel_NoOpFunctor_c8160(entries, ((Struct_1401c6630_entries_2*)entries)->unk04);
-                        entries->unk08 = 0;
+                        entries->next = 0;
                     }
                     ++entries;
                 } while (count);

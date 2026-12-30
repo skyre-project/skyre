@@ -19,7 +19,7 @@ namespace {
 // Struct_140799c40_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140799c40_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -36,10 +36,10 @@ extern "C" char sub_140799c40(Struct_140799c40_list* list /* src: GUESS (low) */
     unsigned int i;  // src: GUESS (medium)
     // Walk the list; removing an entry shifts the rest down, so re-check the same slot afterwards.
     for (i = 0; i < list->count; ++i) {
-        char** arr = (char**)list->unk08;  // src: GUESS (medium)
+        char** arr = (char**)list->entries;  // src: GUESS (medium)
         MovementMessagePathFailed* entry = (MovementMessagePathFailed*)arr[i];  // src: GUESS (medium) [retyped entry -> MovementMessagePathFailed: GUESS (confidence: medium), read off the code]
         if (entry && entry->GetType() == (unsigned int)ownerId) {
-            char** arr2 = (char**)list->unk08;  // src: GUESS (medium)
+            char** arr2 = (char**)list->entries;  // src: GUESS (medium)
             if (list->count == 1) {
                 if (arr2) {
                     int remaining = 1;  // src: GUESS (low)
@@ -56,13 +56,13 @@ extern "C" char sub_140799c40(Struct_140799c40_list* list /* src: GUESS (low) */
                 MovementMessagePathFailed* removedEntry = (MovementMessagePathFailed*)arr2[i];  // src: GUESS (medium) [retyped removedEntry -> MovementMessagePathFailed: GUESS (confidence: medium), read off the code]
                 if (removedEntry && _InterlockedExchangeAdd((volatile long*)&removedEntry->_refCount, -1) == 1)
                     ((PolymorphicObject*)removedEntry)->DeletingDtor(1);
-                BSTArrayBase_MoveItems(&list->count, list->unk08, i, (int)i + 1,
+                BSTArrayBase_MoveItems(&list->count, list->entries, i, (int)i + 1,
                                        (int)list->count - (int)i - 1, 8);
                 --list->count;
             }
             // Entries in the second array (0x40 bytes each) referencing a higher index shift down by one.
             for (unsigned int j = 0; j < other->count; ++j) {  // src: GUESS (medium)
-                Struct_140799c40_otherEntry* otherEntry = (Struct_140799c40_otherEntry*)((char*)other->unk08 + ((unsigned long long)j << 6));  // src: GUESS (medium)
+                Struct_140799c40_otherEntry* otherEntry = (Struct_140799c40_otherEntry*)((char*)other->entries + ((unsigned long long)j << 6));  // src: GUESS (medium)
                 unsigned int otherIdx = otherEntry->otherIndex;  // src: GUESS (medium)
                 if (otherIdx > i)
                     otherEntry->otherIndex = otherIdx - 1;
@@ -74,7 +74,7 @@ extern "C" char sub_140799c40(Struct_140799c40_list* list /* src: GUESS (low) */
     if ((unsigned int)ownerId != MovementMessageWarpToLocation_GetClassType())
         return removed;  // src: GUESS (low)
     // Owner matches the special ID: release every entry of the second array.
-    char* cur = (char*)other->unk08;  // src: GUESS (medium)
+    char* cur = (char*)other->entries;  // src: GUESS (medium)
     if (cur) {
         unsigned int count = other->count;  // src: GUESS (medium)
         if (count) {

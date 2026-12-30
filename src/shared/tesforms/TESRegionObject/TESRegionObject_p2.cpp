@@ -9,8 +9,8 @@ namespace {
 // Struct_140258070_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140258070_result {
     unsigned char _pad_0[0x15];
-    unsigned char unk15;                // 15
-    unsigned char unk16;                // 16
+    unsigned char minSlope;                // 15  src: GUESS (medium)
+    unsigned char maxSlope;                // 16  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258070_result) == 0x17, "Struct_140258070_result layout");
 }
@@ -19,8 +19,8 @@ extern "C" char DAT_141809f40[];
 namespace {
 // Struct_140258070_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140258070_child {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* regionObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258070_child) == 0x10, "Struct_140258070_child layout");
 }
@@ -82,17 +82,17 @@ long long TESRegionObject::ConstrainData() {
     Struct_140258070_child* child = (Struct_140258070_child*)(childList ? (char*)&childList->item : (char*)0);  // src: GUESS (medium)  // first list entry; +8 skips the header
     Struct_140258070_result* result = (Struct_140258070_result*)this->parent;
     if (result) {
-        unsigned char parentData15 = result->unk15;  // src: GUESS (low)  // parent's data[5]
+        unsigned char parentData15 = result->minSlope;  // src: GUESS (low)  // parent's data[5]
         if (this->data.minSlopeDegrees < parentData15)
             this->data.minSlopeDegrees = parentData15;
-        result = (Struct_140258070_result*)result->unk16;  // parent's data[6]
+        result = (Struct_140258070_result*)result->maxSlope;  // parent's data[6]
         if (this->data.maxSlopeDegrees > (unsigned char)(long long)result)
             this->data.maxSlopeDegrees = (unsigned char)(long long)result;
     }
-    for (; child; child = (Struct_140258070_child*)child->unk08) {
-        if (!child->unk00)
+    for (; child; child = (Struct_140258070_child*)child->next) {
+        if (!child->regionObject)
             break;
-        result = (Struct_140258070_result*)((TESRegionObject*)child->unk00)->ConstrainData();
+        result = (Struct_140258070_result*)((TESRegionObject*)child->regionObject)->ConstrainData();
     }
     return (long long)result;
 }

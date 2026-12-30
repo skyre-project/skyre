@@ -65,9 +65,9 @@ namespace {
 // Struct_14052c460_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14052c460_entry {
     unsigned char _pad_0[0x20];
-    Struct_14052c460_entry_unk20* unk20;  // 20
+    Struct_14052c460_entry_unk20* geometry;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    char unk70;  // 70
+    char waterFlags;  // 70  src: GUESS (medium)
     unsigned char _pad_71[0x7];
 };
 static_assert(sizeof(Struct_14052c460_entry) == 0x78, "Struct_14052c460_entry layout");
@@ -76,7 +76,7 @@ namespace {
 // Struct_14052c460_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14052c460_obj {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052c460_obj) == 0xF8, "Struct_14052c460_obj layout");
 }
@@ -294,7 +294,7 @@ namespace {
 // Struct_14052a890_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14052a890_sub {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_14052a890_sub) == 0xF8, "Struct_14052a890_sub layout");
 }
@@ -304,11 +304,11 @@ namespace {
 // Struct_14052a890_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052a890_item {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float height;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20;  // 20
+    unsigned char itemFlags;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    void* unk28;  // 28
+    void* waterObject;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052a890_item) == 0x30, "Struct_14052a890_item layout");
 }
@@ -372,24 +372,24 @@ void TESWaterSystem::DisplayWater(char flag /* src: GUESS (medium) */, char only
     for (unsigned int i = 0; i < this->waterObjects.size; i = i + 1) {
         Struct_14052c460_entry* entry = (Struct_14052c460_entry*)((char**)this->waterObjects.data)[(unsigned long long)i];  // src: GUESS (medium)
         // only entries with flag bit 1 at +0x70 are gated when onlyFlagged is set
-        if (onlyFlagged && (entry->unk70 & 2) != 0) {
-            Struct_14052c460_obj* obj = (Struct_14052c460_obj*)entry->unk20;  // src: GUESS (medium)
-            unsigned int bits = obj->unkF4;  // src: GUESS (medium)
+        if (onlyFlagged && (entry->waterFlags & 2) != 0) {
+            Struct_14052c460_obj* obj = (Struct_14052c460_obj*)entry->geometry;  // src: GUESS (medium)
+            unsigned int bits = obj->nodeFlags;  // src: GUESS (medium)
             if (toggle) {
                 unsigned int cleared = bits & 0xFFFFFFFEu;  // src: GUESS (high)
                 unsigned int setBits = bits | 1u;  // src: GUESS (high)
                 if ((bits & 1) != 0)
                     setBits = cleared;
-                obj->unkF4 = setBits;
+                obj->nodeFlags = setBits;
             } else {
                 unsigned int setBits = bits | 1u;  // src: GUESS (high)
                 unsigned int cleared = bits & 0xFFFFFFFEu;  // src: GUESS (high)
                 if (!flag)
                     cleared = setBits;
-                obj->unkF4 = cleared;
+                obj->nodeFlags = cleared;
             }
         } else {
-            unsigned int* bitsPtr = (unsigned int*)&entry->unk20->unkF4;  // src: GUESS (medium)
+            unsigned int* bitsPtr = (unsigned int*)&entry->geometry->unkF4;  // src: GUESS (medium)
             if (toggle) {
                 unsigned int value = *bitsPtr | 1u;  // src: GUESS (high)
                 if ((*bitsPtr & 1) != 0)
@@ -702,26 +702,26 @@ void TESWaterSystem::UpdateWaterDisplacementGeometry() {
     unsigned int count = this->waterDisplacement.size;  // src: GUESS (medium) (entry count)
     for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high) (loop index)
         Struct_14052a890_item* item = (Struct_14052a890_item*)((char**)this->waterDisplacement.data)[i];  // src: GUESS (low) (array entry)
-        if (10.0f > this->timeSinceLastRipplePlaced && (item->unk20 & 1) != 0) {
-            Struct_14052a890_sub* sub = (Struct_14052a890_sub*)item->unk28;  // src: GUESS (low) (entry's object)
-            sub->unkF4 &= ~1u;
-            item->unk20 &= ~1u;
+        if (10.0f > this->timeSinceLastRipplePlaced && (item->itemFlags & 1) != 0) {
+            Struct_14052a890_sub* sub = (Struct_14052a890_sub*)item->waterObject;  // src: GUESS (low) (entry's object)
+            sub->flags &= ~1u;
+            item->itemFlags &= ~1u;
         }
         if (updated) {
-            float* sub = (float*)item->unk28;  // src: GUESS (low) (entry's object as float array)
-            float w = item->unk18;  // src: GUESS (low) (entry width/radius)
+            float* sub = (float*)item->waterObject;  // src: GUESS (low) (entry's object as float array)
+            float w = item->height;  // src: GUESS (low) (entry width/radius)
             ((NiAVObject*)sub)->local.translate.x = x;
             ((NiAVObject*)sub)->local.translate.y = y;
             ((NiAVObject*)sub)->local.translate.z = w;
             uint64_t dummy = 0;  // src: GUESS (low) (out-param for sub_140ee0930)
-            NiAVObject_Update((NiAVObject*)item->unk28, (NiUpdateData*)&dummy);
+            NiAVObject_Update((NiAVObject*)item->waterObject, (NiUpdateData*)&dummy);
 
             float half = fWadingWaterQuadSize_Water * 0.5f;  // src: GUESS (medium) (half span)
             float negHalf = -half;  // src: GUESS (medium) (negated half span)
             float invSpan = 1.0f / (half - negHalf);  // src: GUESS (medium) (inverse span)
             g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_10 = ((x - oldX - negHalf) * invSpan) - 0.5f;
             g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_11 = 0.5f - ((y - oldY + half) * invSpan);
-            g_pMainShadowSceneNode->UpdateObjectLighting((NiAVObject*)item->unk28, 0);
+            g_pMainShadowSceneNode->UpdateObjectLighting((NiAVObject*)item->waterObject, 0);
         } else {
             *(uint64_t*)&g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_10 = 0;
         }

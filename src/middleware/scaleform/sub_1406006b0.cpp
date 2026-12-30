@@ -14,7 +14,7 @@
 namespace {
 // Struct_1406006b0_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406006b0_unk00_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char changes[0x28];  // 00  src: GUESS (low)
 };
 }
 
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1406006b0_cur) == 0x28, "Struct_1406006b0_cur layout
 namespace {
 // Struct_1406006b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406006b0_a1 {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -52,9 +52,9 @@ namespace {
 // Struct_1406006b0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406006b0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406006b0_arr) == 0x18, "Struct_1406006b0_arr layout");
 }
@@ -102,9 +102,9 @@ extern "C" void sub_1406006b0(Struct_1406006b0_a1* modChanges /* src: GUESS (low
     bool needsPrompt = false;
     unsigned count = modChanges->count;
     if (count) {
-        char* end = (char*)&((Struct_1406006b0_unk00_el*)modChanges->unk00)[count];
-        if (modChanges->unk00 != end) {
-            Struct_1406006b0_cur* cur = (Struct_1406006b0_cur*)(modChanges->unk00 + 8);
+        char* end = (char*)&((Struct_1406006b0_unk00_el*)modChanges->entries)[count];
+        if (modChanges->entries != end) {
+            Struct_1406006b0_cur* cur = (Struct_1406006b0_cur*)(modChanges->entries + 8);
             do {
                 Item item;
                 item.a = *(unsigned*)((char*)cur - 8);
@@ -151,7 +151,7 @@ extern "C" void sub_1406006b0(Struct_1406006b0_a1* modChanges /* src: GUESS (low
         Functor func;
         func.vt = vtbl_1417e16e8;
         func.arr = arr;
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &func, arr->unk08, 0x10);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &func, arr->capacity, 0x10);
         func.vt = vtbl_1417e1408;
         if (idx != 0xFFFFFFFFu) {
             RawStr* elem = &((RawStr*)(*(char**)arr))[(unsigned long long)idx];

@@ -17,7 +17,7 @@ namespace {
 // Struct_140d08c20_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d08c20_t {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextIndex;  // 10  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d08c20_log: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d08c20_log {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d08c20_log) == 0x20, "Struct_140d08c20_log layout");
 }
@@ -34,8 +34,8 @@ namespace {
 // Struct_140d08c20_rbx: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140d08c20_rbx {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int hashFlags;                 // 14  src: GUESS (medium)
+    unsigned int length;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d08c20_rbx) == 0x20, "Struct_140d08c20_rbx layout");
@@ -45,7 +45,7 @@ namespace {
 // Struct_140d08c20_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d08c20_unk48 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d08c20_unk48) == 0x20, "Struct_140d08c20_unk48 layout");
 }
@@ -87,9 +87,9 @@ extern "C" void sub_140d08c20(GASStringManager* stringMgr /* src: GUESS (high) *
                     Scaleform_StringBuffer_AppendString(buf, "'", -1);
                 }
                 ++i;
-                if ((rbx->unk14 & 0x40000000) == 0) {
+                if ((rbx->hashFlags & 0x40000000) == 0) {
                     void** blk = *(void***)rbx;
-                    if (rbx->unk18 >= 0x10) {
+                    if (rbx->length >= 0x10) {
                         HFree(blk);
                     } else {
                         *blk = stringMgr->pFreeTextBuffers;
@@ -114,11 +114,11 @@ extern "C" void sub_140d08c20(GASStringManager* stringMgr /* src: GUESS (high) *
     if (i) {
         Struct_140d08c20_log* log = (Struct_140d08c20_log*)stringMgr->pLog;
         if (log) {
-            GFxLogBase_GFxLog_LogScriptError((__int64)&log->unk18, "ActionScript Memory leaks in movie '%s', including %d string nodes\n",
+            GFxLogBase_GFxLog_LogScriptError((__int64)&log->logBase, "ActionScript Memory leaks in movie '%s', including %d string nodes\n",
                                              ((GString__DataDesc*)(stringMgr->FileName & ~3ULL))->Data, i);
             const char* content = str_Empty_19;
             if (buf[0]) content = (const char*)buf[0];
-            GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d08c20_unk48*)stringMgr->pLog)->unk18, "Leaked string content: %s\n", content);
+            GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d08c20_unk48*)stringMgr->pLog)->logBase, "Leaked string content: %s\n", content);
         }
     }
     sub_140cfd1d0((char*)buf);
@@ -133,7 +133,7 @@ extern "C" void sub_140d08c20(GASStringManager* stringMgr /* src: GUESS (high) *
         unsigned long long off = 0;
         do {
             char* t = (char*)stringMgr->StringSet;
-            if (((Struct_140d08c20_t*)((char*)t + off))->unk10 != -2LL) *(long long*)(t + off + 0x10) = -2LL;
+            if (((Struct_140d08c20_t*)((char*)t + off))->nextIndex != -2LL) *(long long*)(t + off + 0x10) = -2LL;
             off += 0x10;
             --cnt;
         } while (cnt);

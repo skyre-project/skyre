@@ -401,9 +401,9 @@ static_assert(sizeof(Struct_140623310_flagEntry_unk08) == 0xC, "Struct_140623310
 namespace {
 // Struct_140623310_flagEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140623310_flagEntry {
-    unsigned int unk00;  // 00
+    unsigned int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_140623310_flagEntry_unk08* unk08;  // 08
+    Struct_140623310_flagEntry_unk08* handleObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140623310_flagEntry) == 0x10, "Struct_140623310_flagEntry layout");
 }
@@ -598,9 +598,9 @@ namespace {
 // Struct_14062f290_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062f290_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int sinkCapacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int sinkCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062f290_self) == 0x14, "Struct_14062f290_self layout");
 }
@@ -1534,7 +1534,7 @@ bool BGSSaveLoadManager::IsLoadingAllowed() {
     uint32_t fieldValue = actor->cartHandle;  // src: GUESS (medium) dword at +0x1F0, low 20 bits form the index
     uint32_t flagIndex = fieldValue & 0xfffff;  // src: GUESS (medium) index into the flag table
     Struct_140623310_flagEntry* flagEntry = (Struct_140623310_flagEntry*)(BSPointerHandleManager_5_HandleEntries + (flagIndex << 4));  // src: GUESS (medium) 16-byte table entry
-    if ((flagEntry->unk00 & 0x4000000) == 0 || ((flagEntry->unk00 ^ fieldValue) & 0x3f00000) != 0 || (flagEntry->unk08->unk08 >> 11) != flagIndex) {
+    if ((flagEntry->handleBits & 0x4000000) == 0 || ((flagEntry->handleBits ^ fieldValue) & 0x3f00000) != 0 || (flagEntry->handleObject->unk08 >> 11) != flagIndex) {
         Struct_140623310_gateObj* gateObj = (Struct_140623310_gateObj*)UI_pInstance;  // src: GUESS (low) gate object checked at +0x170
         if (gateObj->unk170 == 0)
             return !UI_QPauseMenuDisabled((char*)gateObj);
@@ -1812,7 +1812,7 @@ int BGSSaveLoadManager::FlushPendingSinks(void* context__p) {
             if (addEnd != addIt) {
                 do {
                     u32 foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of duplicate
-                    u32 primaryCount = ((Struct_14062f290_self*)this)->unk10;  // src: GUESS (medium) primary count
+                    u32 primaryCount = ((Struct_14062f290_self*)this)->sinkCount;  // src: GUESS (medium) primary count
                     u64 scanIdx = 0;  // src: GUESS (medium) scan index
                     bool needAdd = true;  // src: GUESS (medium) entry not yet present
                     if (primaryCount) {
@@ -1829,7 +1829,7 @@ int BGSSaveLoadManager::FlushPendingSinks(void* context__p) {
                     }
                     if (needAdd) {
                         AllocFn allocFn = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, ((char*)this)};  // src: GUESS (medium) allocator for array grow
-                        u32 newIdx = ((u32(*)(void* arr, void* alloc, u32 cap, u32 elem))BSTArrayBase_AddUninitialized)(&((Struct_14062f290_self*)this)->unk10, &allocFn, ((Struct_14062f290_self*)this)->unk08, 8);  // src: GUESS (medium) slot index
+                        u32 newIdx = ((u32(*)(void* arr, void* alloc, u32 cap, u32 elem))BSTArrayBase_AddUninitialized)(&((Struct_14062f290_self*)this)->sinkCount, &allocFn, ((Struct_14062f290_self*)this)->sinkCapacity, 8);  // src: GUESS (medium) slot index
                         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (newIdx != 0xFFFFFFFFu) ((u64*)*(char**)this)[newIdx] = *addIt;
                     }
@@ -1839,7 +1839,7 @@ int BGSSaveLoadManager::FlushPendingSinks(void* context__p) {
         }
         if (this->sinks.data) this->sinks.size = 0;
     }
-    u32 notifyCount = ((Struct_14062f290_self*)this)->unk10;  // src: GUESS (medium) primary count for notify pass
+    u32 notifyCount = ((Struct_14062f290_self*)this)->sinkCount;  // src: GUESS (medium) primary count for notify pass
     if (notifyCount) {
         u64* notifyIt = *(u64**)this;  // src: GUESS (medium) notify cursor
         u64* notifyEnd = notifyIt + notifyCount;  // src: GUESS (medium) notify end
@@ -1875,7 +1875,7 @@ int BGSSaveLoadManager::FlushPendingSinks(void* context__p) {
             u64* removeIt = (u64*)this->pendingRegisters.data;  // src: GUESS (medium) remove-list cursor
             for (u64* removeEnd = removeIt + removeTotal; removeIt != removeEnd; ++removeIt) {
                 u32 foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of entry in primary list
-                u32 curCount = ((Struct_14062f290_self*)this)->unk10;  // src: GUESS (medium) primary count
+                u32 curCount = ((Struct_14062f290_self*)this)->sinkCount;  // src: GUESS (medium) primary count
                 u32 scanPos = 0;  // src: GUESS (medium) scan index
                 if (curCount) {
                     while (foundIdx == 0xFFFFFFFFu) {
@@ -1888,8 +1888,8 @@ int BGSSaveLoadManager::FlushPendingSinks(void* context__p) {
                     }
                     u32 moveCount = 1;  // src: GUESS (medium) elements shifted by erase
                     if (curCount - foundIdx == 1) moveCount = curCount - foundIdx - 1;
-                    BSTArrayBase_MoveItems(&((Struct_14062f290_self*)this)->unk10, *(void**)this, foundIdx, curCount - moveCount, moveCount, 8);
-                    --((Struct_14062f290_self*)this)->unk10;
+                    BSTArrayBase_MoveItems(&((Struct_14062f290_self*)this)->sinkCount, *(void**)this, foundIdx, curCount - moveCount, moveCount, 8);
+                    --((Struct_14062f290_self*)this)->sinkCount;
                 }
             next:;
             }

@@ -6,12 +6,12 @@ namespace {
 // Struct_14073e750_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14073e750_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
+    unsigned char size[0x8];           // 10  src: GUESS (medium)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
-    int unk38;                          // 38
+    int state;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14073e750_self) == 0x40, "Struct_14073e750_self layout");
@@ -23,7 +23,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* base /* src: GUESS (low) (base
 extern "C" char* sub_14073e750(Struct_14073e750_self* self /* src: GUESS (high) (object the ctor initialises, returned as this) */) {
     try {
         BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
-        BSTArrayBase_ctor(&self->unk10);  // src: GUESS (low)
+        BSTArrayBase_ctor(&self->size);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -31,6 +31,6 @@ extern "C" char* sub_14073e750(Struct_14073e750_self* self /* src: GUESS (high) 
     self->unk20 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
-    self->unk38 = -1;  // state field starts at -1 (no state)
+    self->state = -1;  // state field starts at -1 (no state)
     return (char*)self;  // src: GUESS (low)
 }

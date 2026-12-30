@@ -16,7 +16,7 @@ namespace {
 // Struct_140e0c540_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0c540_node {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0c540_node) == 0xC, "Struct_140e0c540_node layout");
 }
@@ -101,7 +101,7 @@ extern "C" void sub_140e0c540(GFxSwfLoadContext* self /* src: GUESS (medium) */)
             if (!val.type && val.ptr)
                 GFxResource_Release_07fb0(val.ptr);
             Struct_140e0c540_node* node = (Struct_140e0c540_node*)(nodeRaw & 0xFFFFFFFFFFFFFFFCull);  // src: GUESS (medium)
-            if (_InterlockedExchangeAdd((volatile long*)&node->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&node->refCount, -1) == 1)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, node);
             --remaining;
         } while (remaining);

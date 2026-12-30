@@ -7,7 +7,7 @@ namespace {
 // Struct_1414075e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414075e0_a2 {
     unsigned long long mem;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long mappingsDeleter;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414075e0_a2) == 0x10, "Struct_1414075e0_a2 layout");
 }
@@ -68,9 +68,9 @@ extern "C" char sub_1414075e0(const char* node /* src: GUESS (low) */, Struct_14
     mem->unk18 = 0;
 
     {
-        void (*oldDeleter)(void*) = (void (*)(void*))(int64_t)record->unk08;
+        void (*oldDeleter)(void*) = (void (*)(void*))(int64_t)record->mappingsDeleter;
         DeleterScope scope{oldDeleter};
-        record->unk08 = (int64_t)&Delete_FixedVector_ce580;
+        record->mappingsDeleter = (int64_t)&Delete_FixedVector_ce580;
         Struct_1414075e0_mem* oldPtr = (Struct_1414075e0_mem*)record->mem;
         record->mem = (int64_t)mem;
         if (oldDeleter) {

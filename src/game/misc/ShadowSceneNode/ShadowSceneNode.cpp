@@ -48,8 +48,8 @@ struct Opaque_14150c810_params__p;
 namespace {
 // Struct_14150cb10_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150cb10_lockGuard {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150cb10_lockGuard) == 0x8, "Struct_14150cb10_lockGuard layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_14150c810_mods: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14150c810_mods {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int size;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -105,12 +105,12 @@ namespace {
 struct Struct_14150c810_emitter {
     Struct_14150c810_unk00* unk00;  // 00
     unsigned char _pad_8[0x3E];
-    char unk46;                         // 46
-    char unk47;                         // 47
+    char dynamic;                         // 46  src: GUESS (low) (field of BSLight)
+    char portalStrict;                         // 47  src: GUESS (low) (field of BSLight)
     unsigned char _pad_48[0x19];
-    char unk61;                         // 61
-    char unk62;                         // 62
-    char unk63;                         // 63
+    char affectLand;                         // 61  src: GUESS (low) (field of BSLight)
+    char affectWater;                         // 62  src: GUESS (low) (field of BSLight)
+    char lodFade;                         // 63  src: GUESS (low) (field of BSLight)
     unsigned char _pad_64[0xBC];
     void* portalGraph;  // 120  src: GUESS (medium)
     unsigned char _pad_128[0x8];
@@ -531,10 +531,10 @@ char* ShadowSceneNode::AddLight(NiAVObject* src, Opaque_14150c810_params__p* par
             emitter = (Struct_14150c810_emitter*)(mem ? BSLight_ctor(mem) : 0);  // src: GUESS (low)
         }
         ((BSLight*)emitter)->SetLight((NiLight*)src);
-        emitter->unk46 = params->b0;
-        emitter->unk47 = params->b2;
-        emitter->unk61 = params->b3;
-        emitter->unk62 = params->b4;
+        emitter->dynamic = params->b0;
+        emitter->portalStrict = params->b2;
+        emitter->affectLand = params->b3;
+        emitter->affectWater = params->b4;
         RC* newCurve = params->curve;  // src: GUESS (medium)
         RC* oldCurve = (RC*)emitter->curve;  // src: GUESS (medium)
         if (oldCurve != newCurve) {
@@ -542,14 +542,14 @@ char* ShadowSceneNode::AddLight(NiAVObject* src, Opaque_14150c810_params__p* par
             emitter->curve = newCurve;
             if (oldCurve && _InterlockedExchangeAdd(&oldCurve->rc, -1) == 1) ((NiRefObject*)oldCurve)->DeleteThis();
         }
-        emitter->unk63 = params->b5;
+        emitter->lodFade = params->b5;
         emitter->mods = params->mods;
         Struct_14150c810_mods* mods = params->mods;
         if (mods) {
-            void** it = mods->size == 0 ? 0 : (void**)mods->unk08;
+            void** it = mods->size == 0 ? 0 : (void**)mods->entries;
             for (;;) {
                 unsigned sz = mods->size;
-                void** end = sz == 0 ? 0 : (void**)mods->unk08 + sz;
+                void** end = sz == 0 ? 0 : (void**)mods->entries + sz;
                 if (it == end) break;
                 CallSlot<void>(&NiObject_vtbl::GetRTTI, *it);  // class: GUESS (confidence: medium) (the result is dropped: what is left of a checked cast; no runner-up)
                 ++it;
@@ -585,13 +585,13 @@ int ShadowSceneNode::AddLight(BSLight* light /* src: GUESS (high) */) {
     if (lockOwner) {
         _mm_lfence();
         unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
-        if (lockOwner->unk00 == threadId) {
-            if (lockOwner->unk04 == 1) {
-                lockOwner->unk00 = 0;
+        if (lockOwner->owningThread == threadId) {
+            if (lockOwner->lockCount == 1) {
+                lockOwner->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
             }
         }
         return threadId;

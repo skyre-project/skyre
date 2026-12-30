@@ -19,7 +19,7 @@ namespace {
 // Struct_141601360_nameSrc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141601360_nameSrc {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141601360_nameSrc) == 0x20, "Struct_141601360_nameSrc layout");
 }
@@ -37,8 +37,8 @@ namespace {
 // Struct_141601360_nodeVal: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141601360_nodeVal {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float width;                        // 08  src: GUESS (medium)
+    float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141601360_nodeVal) == 0x10, "Struct_141601360_nodeVal layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_141601360_unkA0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141601360_unkA0 {
     unsigned char _pad_0[0x100];
-    unsigned long long unk100;  // 100
+    unsigned long long textureKey;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141601360_unkA0) == 0x108, "Struct_141601360_unkA0 layout");
 }
@@ -70,7 +70,7 @@ namespace {
 struct Struct_141601360_subLabelChars {
     Struct_141601360_subLabelChars* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141601360_subLabelChars) == 0x20, "Struct_141601360_subLabelChars layout");
 }
@@ -140,7 +140,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     this->unkA8 = 0;
 
     char* nameChars = (char*)nameSrc;  // src: GUESS (medium) inline or heap chars of name
-    if (((Struct_141601360_nameSrc*)nameSrc)->unk18 >= 0x10)
+    if (((Struct_141601360_nameSrc*)nameSrc)->capacity >= 0x10)
         nameChars = *(char**)nameSrc;
     u64 nameLen = suffixLen;  // src: GUESS (medium) length counter
     do ++nameLen;
@@ -199,7 +199,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     UI_Text_SetText((char*)this->unk68, &joined);
 
     Struct_141601360_subLabelChars* subLabelChars = (Struct_141601360_subLabelChars*)&this->unkA0->unk20;  // src: GUESS (medium) sub-label chars
-    if ((u64)subLabelChars->unk18 >= 0x10)
+    if ((u64)subLabelChars->capacity >= 0x10)
         subLabelChars = subLabelChars->next;
     UIComponent_SetLabelText((char*)this->unk70, (char*)subLabelChars);
 
@@ -222,8 +222,8 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     float rectX = 50.0f;  // src: GUESS (medium) rect X
     float rectY = 50.0f;  // src: GUESS (medium) rect Y
     if (nodeVal) {
-        rectY = ((Struct_141601360_nodeVal*)nodeVal)->unk0C;
-        rectX = ((Struct_141601360_nodeVal*)nodeVal)->unk08;
+        rectY = ((Struct_141601360_nodeVal*)nodeVal)->height;
+        rectX = ((Struct_141601360_nodeVal*)nodeVal)->width;
     }
     *(u64*)&vecTmp = 0;
     *(float*)((char*)&vecTmp + 8) = rectX;
@@ -261,7 +261,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     }
     this->unk78 = bar2;
 
-    UIImageTextureSlot* bar2Src = (UIImageTextureSlot*)RecordCache_GetTexture(((Struct_141601360_unkA0*)this->unkA0)->unk100);  // src: GUESS (medium) rect source
+    UIImageTextureSlot* bar2Src = (UIImageTextureSlot*)RecordCache_GetTexture(((Struct_141601360_unkA0*)this->unkA0)->textureKey);  // src: GUESS (medium) rect source
     UI_image* bar2Cur = this->unk78;  // src: GUESS (medium) second bar
     bar2Cur->unkB0 = bar2Src;
     float barH = 50.0f;  // src: GUESS (medium) bar height

@@ -8,7 +8,7 @@
 namespace {
 // Struct_140c6b6c0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c6b6c0_data_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char memberInfo[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140c6b6c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c6b6c0_a1 {
     unsigned char _pad_0[0x68];
-    long long unk68;  // 68
+    long long flagsBuffer;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c6b6c0_a1) == 0x70, "Struct_140c6b6c0_a1 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140c6b6c0_details: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c6b6c0_details {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int flagsOffset;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c6b6c0_details) == 0x14, "Struct_140c6b6c0_details layout");
 }
@@ -76,7 +76,7 @@ extern "C" void sub_140c6b6c0(Struct_140c6b6c0_a1* self /* src: GUESS (medium) *
     int n = ((int (*)(char*))hkDataClass_getNumMembers)((char*)&classHandle);
     Writer_MemberWriteFlags_ctor((char*)&a, n);
 
-    __int64 bitFieldStart = self->unk68 + details->unk10;
+    __int64 bitFieldStart = self->flagsBuffer + details->flagsOffset;
     int bitBytes = ((a.count + 7) & ~7) / 8;
     ((void (*)(char*, char*, int))hkOArchive_writeRaw)((char*)self, (char*)bitFieldStart, bitBytes);
     Writer_MemberWriteFlags_fromBytes((char*)&a, (char*)bitFieldStart, bitBytes);

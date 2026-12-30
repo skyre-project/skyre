@@ -234,8 +234,8 @@ namespace {
 // Struct_1403f7670_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f7670_node {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
+    void* next;                        // 10  src: GUESS (medium)
+    long long key;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7670_node) == 0x20, "Struct_1403f7670_node layout");
 }
@@ -583,15 +583,15 @@ void* BGSZoneTargetListener::AddZone(int* key /* src: GUESS (medium) */, s64 id 
     Struct_1403f7670_node* node = (Struct_1403f7670_node*)self->zones;  // src: GUESS (medium)
     if (!node) goto L5;
     do {
-        if (node->unk18 == id) break;
-        node = (Struct_1403f7670_node*)node->unk10;
+        if (node->key == id) break;
+        node = (Struct_1403f7670_node*)node->next;
     } while (node);
     if (!node) {
     L5:
         // Not found: create a new node via the object's vtable slot 1, then push it onto the list head.
         key_value = *key;
         node = (Struct_1403f7670_node*)(*(void* (**)(void*, int*))(self->unk00)->unk08)(self, &key_value);
-        node->unk10 = self->zones;
+        node->next = self->zones;
         self->zones = node;
     }
     return node;  // src: GUESS (low)

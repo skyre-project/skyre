@@ -265,7 +265,7 @@ namespace {
 // Struct_140179260_apLoadGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140179260_apLoadGameBuffer {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int changeFlags;  // 40  src: GUESS (medium)
 };
 }
 namespace {
@@ -731,7 +731,7 @@ void ExtraDataList::FinishLoadGame(char* apLoadGameBuffer /* name src: FO4_PDB *
     TESObjectREFR* target = BGSLoadFormData_GetReference(apLoadGameBuffer + 0x28);  // src: GUESS (medium)
 
     // +0x40 holds the change-flag mask; each bit selects one listener kind
-    if ((g_ExtraDataList_FinishLoadGame_int_2 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->unk40) != 0) {
+    if ((g_ExtraDataList_FinishLoadGame_int_2 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags) != 0) {
         Struct_140179260_listener* listener = (Struct_140179260_listener*)self->GetExtraByType(0x71);  // src: GUESS (medium)
         if (listener != 0) {
             if (target == 0) return;
@@ -745,17 +745,17 @@ void ExtraDataList::FinishLoadGame(char* apLoadGameBuffer /* name src: FO4_PDB *
 
     if (target != 0) {
         char* listener;  // src: GUESS (low)
-        if ((g_ExtraDataList_FinishLoadGame_int & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->unk40) != 0 && (listener = (char*)self->GetExtraByType(0x32)) != 0)  // src: GUESS (low)
+        if ((g_ExtraDataList_FinishLoadGame_int & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags) != 0 && (listener = (char*)self->GetExtraByType(0x32)) != 0)  // src: GUESS (low)
             ActiveEffect_FinishLoadActiveEffectList(apLoadGameBuffer, (void**)(listener + 0x30));  // src: GUESS (low)
-        if ((g_ExtraDataList_FinishLoadGame_int_4 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->unk40) != 0 && (listener = (char*)self->GetExtraByType(0xa9)) != 0) {
+        if ((g_ExtraDataList_FinishLoadGame_int_4 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags) != 0 && (listener = (char*)self->GetExtraByType(0xa9)) != 0) {
             char* actor = (target->formType == FormType::kActorCharacter) ? ((char*)target) : 0;  // src: GUESS (medium)
             ExtraInteraction_FinishLoadGame(listener, actor);  // src: GUESS (low)
         }
-        if ((g_ExtraDataList_FinishLoadGame_int_5 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->unk40) != 0 && (listener = (char*)self->GetExtraByType(0xae)) != 0)  // src: GUESS (low)
+        if ((g_ExtraDataList_FinishLoadGame_int_5 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags) != 0 && (listener = (char*)self->GetExtraByType(0xae)) != 0)  // src: GUESS (low)
             sub_14018c850(listener, (char*)target);  // src: GUESS (low)
-        if ((g_ExtraDataList_FinishLoadGame_int_6 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->unk40) != 0 && (listener = (char*)self->GetExtraByType(0xaf)) != 0)  // src: GUESS (low)
+        if ((g_ExtraDataList_FinishLoadGame_int_6 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags) != 0 && (listener = (char*)self->GetExtraByType(0xaf)) != 0)  // src: GUESS (low)
             ExtraScriptedAnimDependence_FinishLoadGame(listener, (char*)target);  // src: GUESS (low)
-        if ((g_ExtraDataList_FinishLoadGame_int_3 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->unk40) != 0 && (listener = (char*)self->GetExtraByType(0x88)) != 0)  // src: GUESS (low)
+        if ((g_ExtraDataList_FinishLoadGame_int_3 & ((Struct_140179260_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags) != 0 && (listener = (char*)self->GetExtraByType(0x88)) != 0)  // src: GUESS (low)
             ExtraAliasInstanceArray_FinishLoadGame(listener, (char*)target);  // src: GUESS (low)
     }
 }

@@ -5,26 +5,26 @@ namespace {
 // Struct_14129e0b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129e0b0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* resource;                        // 08  src: GUESS (low)
+    void* deleter;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x68];
-    void* unk80;                        // 80
-    void* unk88;                        // 88
+    void* otherResource;                        // 80  src: GUESS (low)
+    void* otherDeleter;                        // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129e0b0_self) == 0x90, "Struct_14129e0b0_self layout");
 }
 extern "C" void sub_14129e0b0(Struct_14129e0b0_self* self) {
     try {
-        void* f1 = self->unk88;
+        void* f1 = self->otherDeleter;
         if (f1) {
-            (((void (*)(void*))self->unk88))(self->unk80);
+            (((void (*)(void*))self->otherDeleter))(self->otherResource);
         }
-        self->unk80 = 0;
-        void* f2 = self->unk10;
+        self->otherResource = 0;
+        void* f2 = self->deleter;
         if (f2) {
-            (((void (*)(void*))self->unk10))(self->unk08);
+            (((void (*)(void*))self->deleter))(self->resource);
         }
-        self->unk08 = 0;
+        self->resource = 0;
     } catch (...) {
         throw;
     }

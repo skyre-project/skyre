@@ -6,7 +6,7 @@
 namespace {
 // Struct_14085bd70_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14085bd70_slot {
-    char* unk00;  // 00
+    char* reservation;  // 00  src: GUESS (low)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_14085bd70_slotArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085bd70_slotArray {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085bd70_slotArray) == 0x18, "Struct_14085bd70_slotArray layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_14085bd70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085bd70_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14085bd70_entry) == 0x20, "Struct_14085bd70_entry layout");
@@ -52,18 +52,18 @@ extern "C" __int64 sub_14085bd70(clib::BSTScatterTable* self /* src: GUESS (medi
     if (slotArray) {
         remaining = self->capacity;
         if (remaining) {
-            char* slot = (char*)&slotArray->unk10;  // src: GUESS (medium) walks 0x18-byte slots
+            char* slot = (char*)&slotArray->next;  // src: GUESS (medium) walks 0x18-byte slots
             do {
                 --remaining;
                 if (*(void**)slot) {
-                    Struct_14085bd70_entry* entry = (Struct_14085bd70_entry*)((Struct_14085bd70_slot*)slot)[-1].unk00;  // src: GUESS (medium) entry owned by slot
+                    Struct_14085bd70_entry* entry = (Struct_14085bd70_entry*)((Struct_14085bd70_slot*)slot)[-1].reservation;  // src: GUESS (medium) entry owned by slot
                     if (entry) {
-                        if (entry->unk08) {
-                            BSTArrayHeapAllocator_Deallocate(&entry->unk08);
-                            entry->unk18 = 0;
+                        if (entry->entries) {
+                            BSTArrayHeapAllocator_Deallocate(&entry->entries);
+                            entry->count = 0;
                         }
-                        BSTArrayBase_dtor_e0ca0(&entry->unk18);
-                        BSTArrayHeapAllocator_dtor(&entry->unk08);
+                        BSTArrayBase_dtor_e0ca0(&entry->count);
+                        BSTArrayHeapAllocator_dtor(&entry->entries);
                         operator_delete_sized(entry, 0x20);
                     }
                     *(void**)slot = 0;

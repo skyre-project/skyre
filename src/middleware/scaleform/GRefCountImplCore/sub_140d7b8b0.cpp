@@ -11,7 +11,7 @@ namespace {
 struct Struct_140d7b8b0_a1 {
     unsigned char _pad_0[0x98];
     unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x98];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char swfName[0x98];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk138[0x40];         // 138  src: SHAPE (embedded object: address only)
     unsigned char unk178[0x8];          // 178  src: SHAPE (embedded object: address only)
 };
@@ -22,10 +22,10 @@ namespace {
 // Struct_140d7b8b0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7b8b0_v12 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char mutex[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char waitCondition[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unk40;                         // 40
     unsigned char _pad_41[0x7];
 };
@@ -72,7 +72,7 @@ extern "C" GFxMovieDataDef__LoadTaskData* sub_140d7b8b0(GFxMovieDataDef__LoadTas
     self->Header_FPS = 0x3F800000;
     self->Header_SWFFlags = 0;
     GString_ctor_fc9d0(&self->Header_ExporterInfo_Prefix);
-    GString_ctor_fc9d0(((Struct_140d7b8b0_a1*)self)->unkA0);
+    GString_ctor_fc9d0(((Struct_140d7b8b0_a1*)self)->swfName);
     self->unkA8 = 0;
     self->unkB0 = 0;
     self->unkB8 = 0;
@@ -120,10 +120,10 @@ extern "C" GFxMovieDataDef__LoadTaskData* sub_140d7b8b0(GFxMovieDataDef__LoadTas
     Struct_140d7b8b0_v12* frameUpdate = (Struct_140d7b8b0_v12*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x50))(GMemory_pGlobalHeap, 0x48, 0);
     if (frameUpdate) {
         frameUpdate->unk00 = vtbl_1418ef390;
-        frameUpdate->unk08 = 1;
+        frameUpdate->refCount = 1;
         frameUpdate->unk00 = vtbl_141a2dd80;
-        GMutex_ctor(&frameUpdate->unk10, 1, 0);
-        GWaitCondition_ctor(&frameUpdate->unk38);
+        GMutex_ctor(&frameUpdate->mutex, 1, 0);
+        GWaitCondition_ctor(&frameUpdate->waitCondition);
         frameUpdate->unk40 = 0;
     } else {
         frameUpdate = 0;

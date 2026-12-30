@@ -23,7 +23,7 @@ namespace {
 // Struct_140bd3b70_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd3b70_record {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short transformOffset;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd3b70_record) == 0x16, "Struct_140bd3b70_record layout");
 }
@@ -32,10 +32,10 @@ namespace {
 // Struct_140bd3b70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd3b70_p {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x2A];
-    short unk32;                        // 32
-    short unk34;                        // 34
+    short boneCount;                        // 32  src: GUESS (medium)
+    short poseOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140bd3b70_p) == 0x38, "Struct_140bd3b70_p layout");
@@ -51,7 +51,7 @@ namespace {
 // Struct_140bd3b70_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3b70_tlsData {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* heapAllocator;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd3b70_tlsData) == 0x60, "Struct_140bd3b70_tlsData layout");
 }
@@ -122,16 +122,16 @@ void* BShkbAnimationGraph::InitRagdollImpl() {
         poseBuf.p = record;
         poseBuf.f = 0;
         char* src = (char*)this->characterInstance.unk88;  // src: GUESS (medium) source record copied in
-        short offset = ((Struct_140bd3b70_record*)record)->unk14;  // src: GUESS (medium) write offset inside block
+        short offset = ((Struct_140bd3b70_record*)record)->transformOffset;  // src: GUESS (medium) write offset inside block
         _mm_storeu_si128((__m128i*)(record + offset), _mm_loadu_si128((const __m128i*)src));
         _mm_storeu_si128((__m128i*)(record + offset + 0x10), _mm_loadu_si128((const __m128i*)(src + 0x10)));
         _mm_storeu_si128((__m128i*)(record + offset + 0x20), _mm_loadu_si128((const __m128i*)(src + 0x20)));
         int count;  // src: GUESS (medium) entry count, zero when header count <= 2
-        if (((Struct_140bd3b70_p*)poseBuf.p)->unk04 <= 2)
+        if (((Struct_140bd3b70_p*)poseBuf.p)->trackCount <= 2)
             count = 0;
         else
-            count = ((Struct_140bd3b70_p*)poseBuf.p)->unk32;
-        char* dst = poseBuf.p + ((Struct_140bd3b70_p*)poseBuf.p)->unk34;  // src: GUESS (medium) destination inside block
+            count = ((Struct_140bd3b70_p*)poseBuf.p)->boneCount;
+        char* dst = poseBuf.p + ((Struct_140bd3b70_p*)poseBuf.p)->poseOffset;  // src: GUESS (medium) destination inside block
         unsigned int byteCount = 0x30 * count;  // src: GUESS (medium) 0x30-byte entries
         Opaque_140bd3b70_base* base = (Opaque_140bd3b70_base*)hkbCharacter_accessPoseLocal((char*)&this->characterInstance);  // src: GUESS (low) base pointer from helper
         hkString_memCpy(dst, (char*)base, (char*)(unsigned long long)byteCount);
@@ -147,7 +147,7 @@ void* BShkbAnimationGraph::InitRagdollImpl() {
         if (poseBuf.f) {
             char* tagged = poseBuf.p;  // src: GUESS (medium) block to release on TLS path
             Struct_140bd3b70_tlsData* tlsData = (Struct_140bd3b70_tlsData*)TlsGetValue(*(unsigned int*)hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread data
-            hkMemoryAllocator_SizedHeaderFree(tlsData->unk58, tagged);
+            hkMemoryAllocator_SizedHeaderFree(tlsData->heapAllocator, tagged);
         }
         if (!outputGuard.f) {
             if (MemoryManager_Instance_uiinitFence != 2)

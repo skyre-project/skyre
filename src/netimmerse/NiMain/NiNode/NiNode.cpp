@@ -96,10 +96,10 @@ namespace {
 // Struct_140ee24d0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee24d0_child {
     unsigned char _pad_0[0xE4];
-    unsigned int unkE4;                 // E4
-    unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
-    unsigned int unkF0;                 // F0
+    unsigned int centerX;                 // E4  src: GUESS (low)
+    unsigned int centerY;                 // E8  src: GUESS (low)
+    unsigned int centerZ;                 // EC  src: GUESS (low)
+    unsigned int radius;                 // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee24d0_child) == 0xF4, "Struct_140ee24d0_child layout");
 }
@@ -741,15 +741,15 @@ void NiNode::UpdateDownwardPass(NiUpdateData* ctx__p /* src: GUESS (low) */, uns
             child = ((Struct_140ee24d0_child*)this->children.data[childIdx]);
             if (child) {
                 ((NiAVObject*)child)->UpdateDownwardPass(ctx, childFlags);
-                if (child->unkF0) break;
+                if (child->radius) break;
             }
             if (++childIdx >= childCount) return;
         }
         ++childIdx;
-        float rad = *(float*)&child->unkF0;
-        *(unsigned*)&this->worldBound.center.x = child->unkE4;
-        *(unsigned*)&this->worldBound.center.y = child->unkE8;
-        *(unsigned*)&this->worldBound.center.z = child->unkEC;
+        float rad = *(float*)&child->radius;
+        *(unsigned*)&this->worldBound.center.x = child->centerX;
+        *(unsigned*)&this->worldBound.center.y = child->centerY;
+        *(unsigned*)&this->worldBound.center.z = child->centerZ;
         this->worldBound.radius = rad;
     }
     if (childIdx < childCount) {
@@ -761,7 +761,7 @@ void NiNode::UpdateDownwardPass(NiUpdateData* ctx__p /* src: GUESS (low) */, uns
             if (child) {
                 ((NiAVObject*)child)->UpdateDownwardPass(ctx, childFlags);
                 if (!((this->flags >> 13) & 1)) {
-                    if (child->unkF0) NiBound_Merge(&this->worldBound, &child->unkE4);
+                    if (child->radius) NiBound_Merge(&this->worldBound, &child->centerX);
                 }
             }
             off += 8;

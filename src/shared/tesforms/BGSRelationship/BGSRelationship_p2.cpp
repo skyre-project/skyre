@@ -20,7 +20,7 @@ namespace {
 // Struct_1403a5580_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a5580_this {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
 };
@@ -31,7 +31,7 @@ namespace {
 // Struct_1403a5580_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a5580_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a5580_entry) == 0x18, "Struct_1403a5580_entry layout");
 }
@@ -61,13 +61,13 @@ void BGSRelationship::ClearNpcEntries() {
     SKD_FN(1403a5580);
     Struct_1403a5580_entry* entry = (Struct_1403a5580_entry*)this->npc1;  // src: GUESS (medium)
     if (entry) {
-        int count = ((Struct_1403a5580_this*)this)->unk04;  // src: GUESS (medium)
+        int count = ((Struct_1403a5580_this*)this)->capacity;  // src: GUESS (medium)
         if (count) {
             do {
                 --count;
-                if (entry->unk10) {
+                if (entry->next) {
                     EmptyFunction_c8190(entry, ((Struct_1403a5580_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);
@@ -77,11 +77,11 @@ void BGSRelationship::ClearNpcEntries() {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        *(unsigned long long*)&((Struct_1403a5580_this*)this)->unk04 = 0;
+        *(unsigned long long*)&((Struct_1403a5580_this*)this)->capacity = 0;
         this->npc1 = 0;
         ((Struct_1403a5580_this*)this)->unk0C = 0;
     } else {
-        *(unsigned long long*)&((Struct_1403a5580_this*)this)->unk04 = 0;
+        *(unsigned long long*)&((Struct_1403a5580_this*)this)->capacity = 0;
         ((Struct_1403a5580_this*)this)->unk0C = 0;
     }
 }

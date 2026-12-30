@@ -10,7 +10,7 @@ namespace {
 // Struct_140be0b90_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0b90_heldRef {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int state;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0b90_heldRef) == 0x10, "Struct_140be0b90_heldRef layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140be0b90_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be0b90_d {
     unsigned char _pad_0[0x68];
-    char* unk68;  // 68
+    char* heldHandle;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be0b90_d) == 0x70, "Struct_140be0b90_d layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_140be0b90_globals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0b90_globals {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int releaseStamp;                         // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be0b90_globals) == 0x22C, "Struct_140be0b90_globals layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140be0b90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0b90_entry {
     unsigned char _pad_0[0x20];
-    Struct_140be0b90_node* unk20;  // 20
+    Struct_140be0b90_node* projectData;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0b90_entry) == 0x28, "Struct_140be0b90_entry layout");
 }
@@ -53,10 +53,10 @@ namespace {
 // Struct_140be0b90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be0b90_node {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* characterPaths;                        // 20  src: GUESS (low)
+    int characterCount;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x2C];
-    unsigned long long unk58;  // 58
+    unsigned long long rootPath;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be0b90_node) == 0x60, "Struct_140be0b90_node layout");
 }
@@ -89,26 +89,26 @@ extern "C" bool sub_140be0b90(Opaque_140be0b90_lookup* lookup /* src: GUESS (low
         f.d, (char*)lookup, hash, hkbProjectDataClass, 0xFFFFFFFFFFFFFFFEull);
     char* held = 0;  // src: GUESS (medium) refcounted object acquired below
     Struct_140be0b90_heldRef* heldRef = 0;  // src: GUESS (medium) copy of held used for release
-    if (((Struct_140be0b90_d*)f.d)->unk68) {
-        hkbHandlePointer_assign(&held, ((Struct_140be0b90_d*)f.d)->unk68 + 8);
+    if (((Struct_140be0b90_d*)f.d)->heldHandle) {
+        hkbHandlePointer_assign(&held, ((Struct_140be0b90_d*)f.d)->heldHandle + 8);
         heldRef = (Struct_140be0b90_heldRef*)held;
     }
     if (entry) {
-        Struct_140be0b90_node* node = entry->unk20;  // src: GUESS (medium) node of entry
+        Struct_140be0b90_node* node = entry->projectData;  // src: GUESS (medium) node of entry
         if (node) {
-            if (node->unk28 > 0) {
-                BShkbUtils_BuildResourcePath((char*)lookup, (const void*)(node->unk58 & 0xFFFFFFFFFFFFFFFEull), ctx);
+            if (node->characterCount > 0) {
+                BShkbUtils_BuildResourcePath((char*)lookup, (const void*)(node->rootPath & 0xFFFFFFFFFFFFFFFEull), ctx);
                 const char* name = str_Empty_19;  // src: GUESS (medium) default name when ctx has none
                 if (ctx->unk108)
                     name = (const char*)ctx->unk108;
-                BShkbUtils_BuildResourcePath(name, (const void*)(*(unsigned long long*)(node->unk20) & 0xFFFFFFFFFFFFFFFEull), ctx);
+                BShkbUtils_BuildResourcePath(name, (const void*)(*(unsigned long long*)(node->characterPaths) & 0xFFFFFFFFFFFFFFFEull), ctx);
                 r = true;
             }
         }
     }
     if (heldRef) {
         Struct_140be0b90_globals* globals = (Struct_140be0b90_globals*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) global context block
-        volatile long* refcount = (volatile long*)&heldRef->unk0C;  // src: GUESS (high) refcount at +0xc
+        volatile long* refcount = (volatile long*)&heldRef->state;  // src: GUESS (high) refcount at +0xc
         long rcVal = *refcount;  // src: GUESS (medium) current refcount snapshot
         long expected;  // src: GUESS (medium) value seen before the exchange
         for (;;) {
@@ -121,7 +121,7 @@ extern "C" bool sub_140be0b90(Opaque_140be0b90_lookup* lookup /* src: GUESS (low
             rcVal = _InterlockedCompareExchange(refcount, 0x40000000, 0x30000001);
             if (rcVal == 0x30000001) break;
         }
-        BSResource_EntryQueue_Push_c8620(&globals->unk1F8, held, globals->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620(&globals->releaseQueue, held, globals->releaseStamp + 1);
     }
 done:
     return r;

@@ -9,8 +9,8 @@ namespace {
 // Struct_140d3f290_entries: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d3f290_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long nextIndex;                    // 10  src: GUESS (medium)
+    long long name;                    // 18  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d3f290_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f290_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f290_result) == 0x10, "Struct_140d3f290_result layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d3f290_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f290_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d3f290_v6) == 0x18, "Struct_140d3f290_v6 layout");
@@ -43,15 +43,15 @@ extern "C" long long sub_140d3f290(long long* self) {
     Struct_140d3f290_result* result = (Struct_140d3f290_result*)(*self);
     if (result) {
         long long offset = 0;
-        long long remaining = result->unk08 + 1;
+        long long remaining = result->sizeMask + 1;
         do {
             char* entries = (char*)(*self);
-            if (((Struct_140d3f290_entries*)((char*)entries + offset))->unk10 != -2LL) {
+            if (((Struct_140d3f290_entries*)((char*)entries + offset))->nextIndex != -2LL) {
                 GFxMovieRoot_InvokeAliasInfo_dtor((char*)entries + offset + 0x20);
-                Struct_140d3f290_v6* dropNode = (Struct_140d3f290_v6*)(((Struct_140d3f290_entries*)((char*)entries + offset))->unk18);
-                if ((dropNode->unk10)-- == 1)
+                Struct_140d3f290_v6* dropNode = (Struct_140d3f290_v6*)(((Struct_140d3f290_entries*)((char*)entries + offset))->name);
+                if ((dropNode->refCount)-- == 1)
                     GASStringNode_ReleaseNode((Obj*)dropNode);
-                ((Struct_140d3f290_entries*)((char*)entries + offset))->unk10 = -2LL;
+                ((Struct_140d3f290_entries*)((char*)entries + offset))->nextIndex = -2LL;
             }
             offset += 0x38;
             --remaining;

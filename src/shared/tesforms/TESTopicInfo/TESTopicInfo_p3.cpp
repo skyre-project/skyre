@@ -41,7 +41,7 @@ namespace {
 // Struct_1403f42b0_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f42b0_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f42b0_entries_2) == 0x10, "Struct_1403f42b0_entries_2 layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_1403f42b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f42b0_this {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
 };
@@ -135,7 +135,7 @@ namespace {
 // Struct_1403f42b0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f42b0_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f42b0_entries) == 0x18, "Struct_1403f42b0_entries layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_1403f5740_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f5740_this {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f5740_this) == 0x10, "Struct_1403f5740_this layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_1403f5740_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f5740_nextNode {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f5740_nextNode) == 0x18, "Struct_1403f5740_nextNode layout");
 }
@@ -401,7 +401,7 @@ namespace {
 // Struct_1403f1380_arrayA_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f1380_arrayA_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f1380_arrayA_2) == 0x10, "Struct_1403f1380_arrayA_2 layout");
 }
@@ -409,7 +409,7 @@ namespace {
 // Struct_1403f1380_arrayA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f1380_arrayA {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f1380_arrayA) == 0x18, "Struct_1403f1380_arrayA layout");
 }
@@ -440,7 +440,7 @@ extern "C" void BSTScatterTable_Insert_f38c0(void* reg, void* a, void* b, void* 
 namespace {
 // Struct_1403f31b0_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f31b0_listNode {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long listNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f31b0_listNode) == 0x10, "Struct_1403f31b0_listNode layout");
@@ -448,8 +448,8 @@ static_assert(sizeof(Struct_1403f31b0_listNode) == 0x10, "Struct_1403f31b0_listN
 namespace {
 // Struct_1403f31b0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f31b0_bucket {
-    long long unk00;                    // 00
-    void* unk08;                        // 08
+    long long key;                    // 00  src: GUESS (medium)
+    void* entryList;                        // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f31b0_bucket) == 0x18, "Struct_1403f31b0_bucket layout");
@@ -912,14 +912,14 @@ void TESTopicInfo::ClearEntryArray() {
     // Entry array pointer lives in the parentTopic slot (+0x20).
     Struct_1403f42b0_entries* entries = (Struct_1403f42b0_entries*)this->parentTopic;  // src: GUESS (medium)
     if (entries) {
-        unsigned count = ((Struct_1403f42b0_this*)this)->unk04;  // src: GUESS (medium)
+        unsigned count = ((Struct_1403f42b0_this*)this)->capacity;  // src: GUESS (medium)
         if (count) {
             do {
                 --count;
                 // Entry is live when its pointer at +0x10 is set; release it first.
-                if (entries->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_f47d0)(entries, ((Struct_1403f42b0_entries_2*)entries)->unk08);
-                    entries->unk10 = 0;
+                if (entries->next) {
+                    ((void (*)(void*, void*))EmptyFunction_f47d0)(entries, ((Struct_1403f42b0_entries_2*)entries)->entryValue);
+                    entries->next = 0;
                 }
                 ++entries;
             } while (count);
@@ -930,11 +930,11 @@ void TESTopicInfo::ClearEntryArray() {
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // MemoryManager::Deallocate
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-        *(long long*)&((Struct_1403f42b0_this*)this)->unk04 = 0;
+        *(long long*)&((Struct_1403f42b0_this*)this)->capacity = 0;
         this->parentTopic = nullptr;
         ((Struct_1403f42b0_this*)this)->unk0C = 0;
     } else {
-        *(long long*)&((Struct_1403f42b0_this*)this)->unk04 = 0;
+        *(long long*)&((Struct_1403f42b0_this*)this)->capacity = 0;
         ((Struct_1403f42b0_this*)this)->unk0C = 0;
     }
 }
@@ -1033,7 +1033,7 @@ unsigned int TESTopicInfo::RemoveDataInfo(unsigned long long* key /* src: GUESS 
     char* bucketArray = (char*)this->dataInfo;  // src: GUESS (medium)
     if (bucketArray) {
         // bucket count is stored at 0x0C; mask the hash into range
-        unsigned long long bucketIndex = (unsigned long long)(((Struct_1403f5740_this*)this)->unk0C - 1) & hash;  // src: GUESS (medium)
+        unsigned long long bucketIndex = (unsigned long long)(((Struct_1403f5740_this*)this)->capacity - 1) & hash;  // src: GUESS (medium)
         Struct_1403f4a40_node* node = &((Struct_1403f4a40_node*)bucketArray)[bucketIndex];  // src: GUESS (medium)
         if (node->unk10) {
             unsigned long long keyValue = *key;  // src: GUESS (medium)
@@ -1059,7 +1059,7 @@ unsigned int TESTopicInfo::RemoveDataInfo(unsigned long long* key /* src: GUESS 
                 *nextSlot = 0;
                 if (nextNode) {
                     _mm_storeu_ps((float*)node, _mm_loadu_ps((float*)nextNode));
-                    *(double*)&node->unk10 = nextNode->unk10;
+                    *(double*)&node->unk10 = nextNode->next;
                 } else {
                     node->unk00 = 0;
                     node->unk08 = 0;
@@ -1067,7 +1067,7 @@ unsigned int TESTopicInfo::RemoveDataInfo(unsigned long long* key /* src: GUESS 
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
-                *(unsigned long long*)&nextNode->unk10 = 0;
+                *(unsigned long long*)&nextNode->next = 0;
             }
             ++*(int*)&this->formFlags;
         }
@@ -1192,9 +1192,9 @@ void TESTopicInfo::KillSDM() {
         if (countA) {
             do {
                 --countA;
-                if (arrayA->unk10) {
-                    ((Fn2)EmptyFunction_f47d0)(arrayA, ((Struct_1403f1380_arrayA_2*)arrayA)->unk08);
-                    arrayA->unk10 = 0;
+                if (arrayA->next) {
+                    ((Fn2)EmptyFunction_f47d0)(arrayA, ((Struct_1403f1380_arrayA_2*)arrayA)->entryValue);
+                    arrayA->next = 0;
                 }
                 ++arrayA;
             } while (countA);
@@ -1214,9 +1214,9 @@ void TESTopicInfo::KillSDM() {
         if (countB) {
             do {
                 --countB;
-                if (arrayB->unk10) {
-                    EmptyFunction_f47e0(arrayB, ((Struct_1403f1380_arrayA_2*)arrayB)->unk08);
-                    arrayB->unk10 = 0;
+                if (arrayB->next) {
+                    EmptyFunction_f47e0(arrayB, ((Struct_1403f1380_arrayA_2*)arrayB)->entryValue);
+                    arrayB->next = 0;
                 }
                 ++arrayB;
             } while (countB);
@@ -1235,9 +1235,9 @@ void TESTopicInfo::KillSDM() {
         if (countC) {
             do {
                 --countC;
-                if (arrayC->unk10) {
-                    EmptyFunction_f47b0(arrayC, ((Struct_1403f1380_arrayA_2*)arrayC)->unk08);
-                    arrayC->unk10 = 0;
+                if (arrayC->next) {
+                    EmptyFunction_f47b0(arrayC, ((Struct_1403f1380_arrayA_2*)arrayC)->entryValue);
+                    arrayC->next = 0;
                 }
                 ++arrayC;
             } while (countC);
@@ -1313,12 +1313,12 @@ long long TESTopicInfo::RemoveKeyEntry() {
             if (g_TESTopicInfo_KillSDM_ptr) {
                 Struct_1403f31b0_bucket* bucket = (Struct_1403f31b0_bucket*)(((long long)g_TESTopicInfo_KillSDM_ptr) + 0x18LL * ((unsigned)hashValue & (g_TESTopicInfo_KillSDM_qword - 1)));  // src: GUESS (medium)
                 if (bucket->next) {
-                    while (bucket->unk00 != (long long)this) {
+                    while (bucket->key != (long long)this) {
                         bucket = (Struct_1403f31b0_bucket*)bucket->next;
                         if ((long long)bucket == ((long long)g_TESTopic_RebuildRandomizedChainList_pBucketEntry))
                             goto LABEL_9;
                     }
-                    node = (Struct_1403f31b0_listNode*)bucket->unk08;
+                    node = (Struct_1403f31b0_listNode*)bucket->entryList;
                 }
             }
         LABEL_9:
@@ -1326,12 +1326,12 @@ long long TESTopicInfo::RemoveKeyEntry() {
             Struct_1403f31b0_listNode* listNode = (Struct_1403f31b0_listNode*)node->listNode;  // src: GUESS (medium)
             if (listNode) {
                 node->listNode = listNode->listNode;
-                node->unk00 = listNode->unk00;
+                node->item = listNode->item;
                 listNode->listNode = 0;
-                listNode->unk00 = 0;
+                listNode->item = 0;
                 operator_delete_sized(listNode, 0x10);
             } else {
-                node->unk00 = 0;
+                node->item = 0;
             }
         }
         // Free each remaining list node of the owner.

@@ -43,14 +43,14 @@ namespace {
 // Struct_140389ed0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140389ed0_self_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x28];          // 28  src: SHAPE (embedded object: address only)
-    long long unk50;                    // 50
+    unsigned char targetName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char ikStartNodeName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* partName;                        // 18  src: GUESS (medium)
+    unsigned char goreTargetName[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char explosionSpecialDebris[0x28];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSBodyPart)
+    long long poseModel;                    // 50  src: GUESS (low)
     unsigned char _pad_58[0x20];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char partData[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140389ed0_self_2) == 0x80, "Struct_140389ed0_self_2 layout");
 }
@@ -213,13 +213,13 @@ bool BGSBodyPart::Load(TESFile* file /* src: GUESS (high) */) {
         return false;
 
     if (file->GetCurrentSubRecordType() == 0x4E545042) {
-        BGSLocalizedString_LoadChunk(&((Struct_140389ed0_self_2*)self)->unk18, file);
+        BGSLocalizedString_LoadChunk(&((Struct_140389ed0_self_2*)self)->partName, file);
         if (!file->NextChunk())
             return false;
     }
 
     if (file->GetCurrentSubRecordType() == 0x4D414E50) {
-        TESModel_LoadModelChunk(&((Struct_140389ed0_self_2*)self)->unk50, file);
+        TESModel_LoadModelChunk(&((Struct_140389ed0_self_2*)self)->poseModel, file);
         if (!file->NextChunk())
             return false;
     }
@@ -244,7 +244,7 @@ bool BGSBodyPart::Load(TESFile* file /* src: GUESS (high) */) {
         ScrapBuf buf(file->actualChunkSize, 8);
         char* p = (char*)buf.ptr;
         TESFile_GetChunkData((char*)file, p);
-        BSFixedString_MoveAssign((char*)((Struct_140389ed0_self_2*)self)->unk08, (char*)&FixedStr(p));
+        BSFixedString_MoveAssign((char*)((Struct_140389ed0_self_2*)self)->targetName, (char*)&FixedStr(p));
     }
 
     if (!file->NextChunk())
@@ -254,7 +254,7 @@ bool BGSBodyPart::Load(TESFile* file /* src: GUESS (high) */) {
         ScrapBuf buf(file->actualChunkSize, 8);
         char* p = (char*)buf.ptr;
         TESFile_GetChunkData((char*)file, p);
-        BSFixedString_MoveAssign((char*)((Struct_140389ed0_self_2*)self)->unk10, (char*)&FixedStr(p));
+        BSFixedString_MoveAssign((char*)((Struct_140389ed0_self_2*)self)->ikStartNodeName, (char*)&FixedStr(p));
         if (!file->NextChunk())
             return false;
     }
@@ -262,7 +262,7 @@ bool BGSBodyPart::Load(TESFile* file /* src: GUESS (high) */) {
     if (file->GetCurrentSubRecordType() != 0x444E5042)
         return false;
 
-    sub_140389910((char*)((Struct_140389ed0_self_2*)self)->unk78, file);
+    sub_140389910((char*)((Struct_140389ed0_self_2*)self)->partData, file);
     // Default to 0.1f (0x3DCCCCCD) when these float fields were never loaded.
     if (self->unkEC == 0.0f)
         *(unsigned int*)&self->unkEC = 0x3DCCCCCD;
@@ -279,7 +279,7 @@ bool BGSBodyPart::Load(TESFile* file /* src: GUESS (high) */) {
         ScrapBuf buf(chunkSize, 8);
         char* p = (char*)buf.ptr;
         TESFile_GetChunkData((char*)file, p);
-        ((TESModel*)((Struct_140389ed0_self_2*)self)->unk28)->SetModel(p);
+        ((TESModel*)((Struct_140389ed0_self_2*)self)->explosionSpecialDebris)->SetModel(p);
     }
 
     if (file->currentform.formVersion < 3u) {
@@ -310,12 +310,12 @@ bool BGSBodyPart::Load(TESFile* file /* src: GUESS (high) */) {
         ScrapBuf buf(chunkSize4, 8);
         char* p = (char*)buf.ptr;
         TESFile_GetChunkData((char*)file, p);
-        BSFixedString_MoveAssign((char*)((Struct_140389ed0_self_2*)self)->unk20, (char*)&FixedStr(p));
+        BSFixedString_MoveAssign((char*)((Struct_140389ed0_self_2*)self)->goreTargetName, (char*)&FixedStr(p));
     }
 
     if (file->NextChunk() && file->GetCurrentSubRecordType() == 0x354D414E) {
         if (file->actualChunkSize != 0)
-            TESModel_LoadModelChildDataChunk((char*)((Struct_140389ed0_self_2*)self)->unk28, file);
+            TESModel_LoadModelChildDataChunk((char*)((Struct_140389ed0_self_2*)self)->explosionSpecialDebris, file);
     }
 
     return true;

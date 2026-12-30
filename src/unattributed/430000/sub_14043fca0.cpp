@@ -8,9 +8,9 @@ namespace {
 // Struct_14043fca0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043fca0_entry {
     unsigned char _pad_0[0x158];
-    float unk158;  // 158
+    float distance;  // 158  src: GUESS (medium)
     unsigned char _pad_15C[0x24];
-    void* unk180;  // 180
+    void* treeData;  // 180  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043fca0_entry) == 0x188, "Struct_14043fca0_entry layout");
 }
@@ -19,12 +19,12 @@ namespace {
 // Struct_14043fca0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043fca0_base {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* trees;                        // 38  src: GUESS (medium)
     unsigned int capacity;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned int count;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x34];
-    float unk80;  // 80
+    float farDistance;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14043fca0_base) == 0x88, "Struct_14043fca0_base layout");
@@ -35,7 +35,7 @@ namespace {
 struct Struct_14043fca0_data {
     unsigned char _pad_0[0x122];
     unsigned short limit;              // 122  src: GUESS (low)
-    unsigned short unk124;              // 124
+    unsigned short lodLevel;              // 124  src: GUESS (low)
     unsigned char _pad_126[0x6];
     unsigned int adjusted;  // 12C  src: GUESS (low)
 };
@@ -55,15 +55,15 @@ extern "C" void sub_14043fca0(Struct_14043fca0_base* self) {
     unsigned newCount = oldCount;  // src: GUESS (medium) (clamped count)
     if (uiMaxSkinnedTreesToRender_Trees < oldCount)
         newCount = uiMaxSkinnedTreesToRender_Trees;
-    float threshold = base->unk80 * kFloat_0p25;  // src: GUESS (medium) (scaled float from +0x80)
+    float threshold = base->farDistance * kFloat_0p25;  // src: GUESS (medium) (scaled float from +0x80)
     unsigned i = newCount;  // src: GUESS (high) (loop index)
     if (newCount < oldCount) {
         do {
-            Struct_14043fca0_entry* entry = (Struct_14043fca0_entry*)((char**)base->unk38)[(size_t)i];  // src: GUESS (medium) (element from array at +0x38)
-            if (threshold <= entry->unk158) {
-                Struct_14043fca0_data* data = (Struct_14043fca0_data*)entry->unk180;  // src: GUESS (low) (sub-object at +0x180)
+            Struct_14043fca0_entry* entry = (Struct_14043fca0_entry*)((char**)base->trees)[(size_t)i];  // src: GUESS (medium) (element from array at +0x38)
+            if (threshold <= entry->distance) {
+                Struct_14043fca0_data* data = (Struct_14043fca0_data*)entry->treeData;  // src: GUESS (low) (sub-object at +0x180)
                 if (data) {
-                    int adjusted = (int)data->unk124 - 1;  // src: GUESS (low) (field at +0x124 minus one)
+                    int adjusted = (int)data->lodLevel - 1;  // src: GUESS (low) (field at +0x124 minus one)
                     unsigned flag = (!bRenderSkinnedTrees_Trees && adjusted != 0);  // src: GUESS (low) (boolean-derived value)
                     int limit = data->limit;  // src: GUESS (low) (upper bound at +0x122)
                     if ((int)flag < limit)
@@ -81,7 +81,7 @@ extern "C" void sub_14043fca0(Struct_14043fca0_base* self) {
         if (newCount != curCount) {
             unsigned capacity = base->capacity;  // src: GUESS (medium) (capacity at +0x40)
             if (newCount > capacity) {
-                void** arr = &base->unk38;  // src: GUESS (medium) (array pointer at +0x38)
+                void** arr = &base->trees;  // src: GUESS (medium) (array pointer at +0x38)
                 bool resized;  // src: GUESS (medium) (resize result)
                 if (capacity)
                     resized = BSTArrayHeapAllocator_Reallocate(arr, newCount, curCount, 0, 0, 8);

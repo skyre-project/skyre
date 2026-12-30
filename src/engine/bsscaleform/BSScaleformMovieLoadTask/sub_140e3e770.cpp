@@ -9,7 +9,7 @@ namespace {
 // Struct_140e3e770_entry: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 6 accesses, class not known)
 struct Struct_140e3e770_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long length;  // 08  src: GUESS (medium)
 };
 }
 extern "C" unsigned long long sub_140e3e770(IntervalRangeArray* ranges /* src: GUESS (medium) */, s64 key /* src: GUESS (medium) */) {
@@ -31,9 +31,9 @@ extern "C" unsigned long long sub_140e3e770(IntervalRangeArray* ranges /* src: G
             if (key < entryStart) {
                 cmp = (unsigned)entryStart - (unsigned)key;
             } else {
-                if (key <= entryStart - 1 + ((Struct_140e3e770_entry*)entry)->unk08)
+                if (key <= entryStart - 1 + ((Struct_140e3e770_entry*)entry)->length)
                     return midIdx;  // src: GUESS (low)
-                cmp = (unsigned)entryStart - 1u + ((unsigned)((Struct_140e3e770_entry*)entry)->unk08 - (unsigned)key);
+                cmp = (unsigned)entryStart - 1u + ((unsigned)((Struct_140e3e770_entry*)entry)->length - (unsigned)key);
             }
             if (cmp == 0)
                 return midIdx;  // src: GUESS (low)
@@ -53,9 +53,9 @@ extern "C" unsigned long long sub_140e3e770(IntervalRangeArray* ranges /* src: G
         if (key < entryStart) {
             cmp = (unsigned)entryStart - (unsigned)key;
         } else {
-            if (key <= entryStart - 1 + ((Struct_140e3e770_entry*)entry)->unk08)
+            if (key <= entryStart - 1 + ((Struct_140e3e770_entry*)entry)->length)
                 return lowIdx;  // src: GUESS (low)
-            cmp = (unsigned)entryStart - 1u + ((unsigned)((Struct_140e3e770_entry*)entry)->unk08 - (unsigned)key);
+            cmp = (unsigned)entryStart - 1u + ((unsigned)((Struct_140e3e770_entry*)entry)->length - (unsigned)key);
         }
         if (cmp == 0)
             return lowIdx;  // src: GUESS (low)
@@ -69,9 +69,9 @@ extern "C" unsigned long long sub_140e3e770(IntervalRangeArray* ranges /* src: G
         if (key < entryStart) {
             cmp = (unsigned)entryStart - (unsigned)key;
         } else {
-            if (key <= entryStart - 1 + ((Struct_140e3e770_entry*)entry)->unk08)
+            if (key <= entryStart - 1 + ((Struct_140e3e770_entry*)entry)->length)
                 return lastIdx;  // src: GUESS (low)
-            cmp = (unsigned)entryStart - 1u + ((unsigned)((Struct_140e3e770_entry*)entry)->unk08 - (unsigned)key);
+            cmp = (unsigned)entryStart - 1u + ((unsigned)((Struct_140e3e770_entry*)entry)->length - (unsigned)key);
         }
         if (cmp >= 0)
             return lastIdx;  // src: GUESS (low)

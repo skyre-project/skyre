@@ -116,7 +116,7 @@ namespace {
 // Struct_1409cd720_bufData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd720_bufData {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd720_bufData) == 0x18, "Struct_1409cd720_bufData layout");
 }
@@ -124,25 +124,25 @@ namespace {
 // Struct_1409cd720_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cd720_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char callbackMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cd720_self) == 0x28, "Struct_1409cd720_self layout");
 }
 namespace {
 // Struct_1409cd720_oldBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd720_oldBuf {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cd720_oldBuf) == 0x10, "Struct_1409cd720_oldBuf layout");
 }
 namespace {
 // Struct_1409cd720_prevBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd720_prevBuf {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cd720_prevBuf) == 0x10, "Struct_1409cd720_prevBuf layout");
 }
@@ -418,32 +418,32 @@ long long SkyrimScript__SoundCallbackMgr::LoadGame(BSMemStorage* stream /* src: 
                 bufData = (Struct_1409cd720_bufData*)(newBuf + 2);
                 slots[3] = (long long)bufData;
                 BSTArrayHeapAllocator_ctor(bufData);
-                BSTArrayBase_ctor(&bufData->unk10);
+                BSTArrayBase_ctor(&bufData->count);
             } else {
                 buf = nullptr;
             }
-            if (buf != &prevBuf->unk00) {
-                oldBuf = (Struct_1409cd720_oldBuf*)&prevBuf->unk00;
+            if (buf != &prevBuf->refCount) {
+                oldBuf = (Struct_1409cd720_oldBuf*)&prevBuf->refCount;
                 if (buf)
                     _InterlockedIncrement(buf);
                 prevBuf = (Struct_1409cd720_prevBuf*)buf;
                 slots[0] = (long long)buf;
                 if (oldBuf) {
                     // last reference dropped: release the payload (sub_1409cad00 = ReleaseAllEntries)
-                    if (_InterlockedExchangeAdd(&oldBuf->unk00, 0xFFFFFFFF) == 1) {
-                        ReleaseAllEntries((void*)&oldBuf->unk08);
+                    if (_InterlockedExchangeAdd(&oldBuf->refCount, 0xFFFFFFFF) == 1) {
+                        ReleaseAllEntries((void*)&oldBuf->entries);
                         operator_delete_sized((void*)oldBuf, 0x20);
                     }
                     prevBuf = (Struct_1409cd720_prevBuf*)slots[0];
                 }
             }
-            ok = SkyrimScript_LoadKeyedPointerArray(stream, (char*)&prevBuf->unk08);  // src: GUESS (low)
+            ok = SkyrimScript_LoadKeyedPointerArray(stream, (char*)&prevBuf->entries);  // src: GUESS (low)
             // sub_1409ce0d0 = BSTHashMap_InsertOrUpdate
             if (ok)
-                BSTHashMap_InsertOrUpdate_ce0d0(((Struct_1409cd720_self*)this)->unk20, &entryTotal, slots, &entryOut);
+                BSTHashMap_InsertOrUpdate_ce0d0(((Struct_1409cd720_self*)this)->callbackMap, &entryTotal, slots, &entryOut);
         }
     }
-    if (prevBuf && _InterlockedExchangeAdd(&prevBuf->unk00, 0xFFFFFFFF) == 1) {
+    if (prevBuf && _InterlockedExchangeAdd(&prevBuf->refCount, 0xFFFFFFFF) == 1) {
         oldSlot = slots[0];
         ReleaseAllEntries((void*)(slots[0] + 8));
         operator_delete_sized((void*)oldSlot, 0x20);

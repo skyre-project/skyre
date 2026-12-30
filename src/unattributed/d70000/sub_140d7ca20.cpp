@@ -11,7 +11,7 @@ namespace {
 struct Struct_140d7ca20_dst {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* ref;  // 10  src: GUESS (low)
 };
@@ -28,12 +28,12 @@ extern "C" void* sub_140d7ca20(Struct_140d7ca20_dst* dst /* src: GUESS (medium) 
         if (oldRef)
             GFxResource_AddRef_077d0(oldRef);
     }
-    if (dst->unk08 == 0) {
+    if (dst->valueType == 0) {
         Opaque_140d7ca20_oldPtr* oldPtr = (Opaque_140d7ca20_oldPtr*)(dst->ref);  // src: GUESS (medium)
         if (oldPtr)
             GFxResource_Release_07fb0(oldPtr);
     }
-    dst->unk08 = srcRec->key;
+    dst->valueType = srcRec->key;
     Opaque_140d7ca20_newRef* newRef = (Opaque_140d7ca20_newRef*)(srcRec->value);  // src: GUESS (medium)
     dst->ref = newRef;
     return newRef;  // src: GUESS (low)

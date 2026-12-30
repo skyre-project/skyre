@@ -10,15 +10,15 @@
 namespace {
 // Struct_1411ebd20_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ebd20_base {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
+    unsigned int maxX;                 // 00  src: GUESS (low)
+    unsigned int maxY;                 // 04  src: GUESS (low)
+    unsigned int maxZ;                 // 08  src: GUESS (low)
+    unsigned int minX;                 // 0C  src: GUESS (low)
+    unsigned int minY;                 // 10  src: GUESS (low)
+    unsigned int minZ;                 // 14  src: GUESS (low)
+    unsigned long long triangles;           // 18  src: GUESS (low) (field of BSNavmeshBounds)
+    unsigned long long vertices;           // 20  src: GUESS (low) (field of BSNavmeshBounds)
+    unsigned int numTriangles;                 // 28  src: GUESS (low) (field of BSNavmeshBounds)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411ebd20_base) == 0x30, "Struct_1411ebd20_base layout");
@@ -63,12 +63,12 @@ namespace {
 // Struct_1411ec200_bounds: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSNavmeshBounds at the same offsets
 struct Struct_1411ec200_bounds {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int maxX;                 // 00  src: GUESS (low)
+    unsigned int maxY;                 // 04  src: GUESS (low)
+    unsigned int maxZ;                 // 08  src: GUESS (low)
+    unsigned int minX;                 // 0C  src: GUESS (low)
+    unsigned int minY;                 // 10  src: GUESS (low)
+    unsigned int minZ;                 // 14  src: GUESS (low)
     unsigned long long triangles;       // 18  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pTriangles)
     unsigned long long vertices;        // 20  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pVertices)
     unsigned short numTriangles;               // 28
@@ -108,16 +108,16 @@ void* BSNavmeshBounds::Construct_1411ebd20() {
     void* self /* src: GUESS (medium) */ = (void*)this;
     Struct_1411ebd20_base* base = (Struct_1411ebd20_base*)self;  // src: GUESS (medium)
     // 0x00-0x14: six floats, min = -FLT_MAX (0xFF7FFFFF), max = +FLT_MAX (0x7F7FFFFF)
-    base->unk00 = 0xFF7FFFFFu;
-    base->unk04 = 0xFF7FFFFFu;
-    base->unk08 = 0xFF7FFFFFu;
-    base->unk0C = 0x7F7FFFFFu;
-    base->unk10 = 0x7F7FFFFFu;
-    base->unk14 = 0x7F7FFFFFu;
+    base->maxX = 0xFF7FFFFFu;
+    base->maxY = 0xFF7FFFFFu;
+    base->maxZ = 0xFF7FFFFFu;
+    base->minX = 0x7F7FFFFFu;
+    base->minY = 0x7F7FFFFFu;
+    base->minZ = 0x7F7FFFFFu;
     // 0x18-0x2C: trailing fields cleared
-    base->unk18 = 0;
-    base->unk20 = 0;
-    base->unk28 = 0;
+    base->triangles = 0;
+    base->vertices = 0;
+    base->numTriangles = 0;
     return self;  // src: GUESS (low)
 }
 
@@ -241,12 +241,12 @@ void BSNavmeshBounds::Clear() {
     SKD_FN(1411ec200);
     Struct_1411ec200_bounds* bounds /* src: GUESS (medium) */ = (Struct_1411ec200_bounds*)this;
     // 0xFF7FFFFF = -FLT_MAX, 0x7F7FFFFF = FLT_MAX (min/max sentinels)
-    bounds->unk00 = 0xFF7FFFFF;
-    bounds->unk04 = 0xFF7FFFFF;
-    bounds->unk08 = 0xFF7FFFFF;
-    bounds->unk0C = 0x7F7FFFFF;
-    bounds->unk10 = 0x7F7FFFFF;
-    bounds->unk14 = 0x7F7FFFFF;
+    bounds->maxX = 0xFF7FFFFF;
+    bounds->maxY = 0xFF7FFFFF;
+    bounds->maxZ = 0xFF7FFFFF;
+    bounds->minX = 0x7F7FFFFF;
+    bounds->minY = 0x7F7FFFFF;
+    bounds->minZ = 0x7F7FFFFF;
     u64 block18 = bounds->triangles;  // src: GUESS (low)
     if (block18) {
         if (MemoryManager_Instance_uiinitFence != 2) {

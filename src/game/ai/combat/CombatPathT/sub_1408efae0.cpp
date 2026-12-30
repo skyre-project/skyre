@@ -15,8 +15,8 @@ struct MemoryManager;
 namespace {
 // Struct_1408efae0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408efae0_oldObj {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequestAdapter)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408efae0_oldObj) == 0x10, "Struct_1408efae0_oldObj layout");
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1408efae0_oldObj) == 0x10, "Struct_1408efae0_oldObj 
 namespace {
 // Struct_1408efae0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408efae0_slot {
-    void* unk00;  // 00
+    void* adapter;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408efae0_slot) == 0x8, "Struct_1408efae0_slot layout");
 }
@@ -50,16 +50,16 @@ extern "C" CombatPathingRequestAdapter* sub_1408efae0(Struct_1408efae0_slot* slo
             request = request->Construct_1404f5230();
         newObj = primary->Construct(request);  // src: GUESS (low)
     }
-    oldObj = (Struct_1408efae0_oldObj*)slot->unk00;
-    if (newObj == slot->unk00)
-        return (CombatPathingRequestAdapter*)(slot->unk00);  // src: GUESS (low)
+    oldObj = (Struct_1408efae0_oldObj*)slot->adapter;
+    if (newObj == slot->adapter)
+        return (CombatPathingRequestAdapter*)(slot->adapter);  // src: GUESS (low)
     if (newObj)
         _InterlockedIncrement((volatile long*)&newObj->_refCount);
-    slot->unk00 = newObj;
+    slot->adapter = newObj;
     if (oldObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
-        return (CombatPathingRequestAdapter*)(slot->unk00);  // src: GUESS (low)
+        return (CombatPathingRequestAdapter*)(slot->adapter);  // src: GUESS (low)
     }
     return newObj;  // src: GUESS (low)
 }

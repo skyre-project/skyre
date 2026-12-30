@@ -7,10 +7,10 @@
 namespace {
 // Struct_140aaa600_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aaa600_a1 {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* next;                        // 10  src: GUESS (medium)
+    void* target;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aaa600_a1) == 0x20, "Struct_140aaa600_a1 layout");
 }
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_140aaa600_a1) == 0x20, "Struct_140aaa600_a1 layout")
 namespace {
 // Struct_140aaa600_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aaa600_a2 {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aaa600_a2) == 0x18, "Struct_140aaa600_a2 layout");
 }
@@ -38,14 +38,14 @@ extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
 extern "C" void sub_140aaa600(Struct_140aaa600_a1* dstBase /* name src: FO4_PDB */, Struct_140aaa600_a2* srcBase /* name src: FO4_PDB */) {
     char buffer[40];
     hkCachedHashMap_ctor_b5560((void**)buffer);
-    for (; srcBase; srcBase = (Struct_140aaa600_a2*)srcBase->unk10)
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)buffer, (const char*)srcBase->unk00, srcBase);
-    for (; dstBase; dstBase = (Struct_140aaa600_a1*)dstBase->unk10) {
-        if (hkCachedHashMap_getWithDefault(buffer, dstBase->unk00, 0)) {
-            void* oldObject = *(void**)dstBase->unk18;
+    for (; srcBase; srcBase = (Struct_140aaa600_a2*)srcBase->next)
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)buffer, (const char*)srcBase->name, srcBase);
+    for (; dstBase; dstBase = (Struct_140aaa600_a1*)dstBase->next) {
+        if (hkCachedHashMap_getWithDefault(buffer, dstBase->name, 0)) {
+            void* oldObject = *(void**)dstBase->target;
             if (oldObject)
                 RefCountedObject_Release(oldObject);
-            *(void**)dstBase->unk18 = 0;
+            *(void**)dstBase->target = 0;
         }
     }
     hkCachedHashMap_dtor_b55b0(buffer);

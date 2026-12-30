@@ -99,7 +99,7 @@ namespace {
 // Struct_140756e50_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140756e50_this_h {
     unsigned char _pad_0[0x7F4];
-    unsigned char unk7F4[0x8];  // 7F4
+    unsigned char actionLinks[0x8];  // 7F4  src: GUESS (low)
 };
 }
 
@@ -154,14 +154,14 @@ struct Struct_1407514f0_entries_el {
 namespace {
 // Struct_140756e50_unk04_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140756e50_unk04_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char handle[0xC];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140756e50_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140756e50_this_el {
-    int unk00;                          // 00
+    int next;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -361,7 +361,7 @@ namespace {
 // Struct_140756e50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140756e50_this {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char actionHandles[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140756e50_this) == 0x8, "Struct_140756e50_this layout");
 }
@@ -465,7 +465,7 @@ namespace {
 // Struct_1407549e0_prevLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407549e0_prevLink {
     unsigned char _pad_0[0x8];
-    Struct_1407549e0_cur* unk08;  // 08
+    Struct_1407549e0_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407549e0_prevLink) == 0x10, "Struct_1407549e0_prevLink layout");
 }
@@ -473,7 +473,7 @@ static_assert(sizeof(Struct_1407549e0_prevLink) == 0x10, "Struct_1407549e0_prevL
 namespace {
 // Struct_1407549e0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407549e0_prev {
-    unsigned int unk00;  // 00
+    unsigned int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -506,7 +506,7 @@ struct Opaque_14075b510_data;
 namespace {
 // Struct_1407549e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407549e0_cur {
-    unsigned int unk00;  // 00
+    unsigned int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -633,7 +633,7 @@ namespace {
 // Struct_14075cae0_src1Rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075cae0_src1Rec {
     unsigned char _pad_0[0x90];
-    Struct_14075cae0_slotList* unk90;  // 90
+    Struct_14075cae0_slotList* tintMasks;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075cae0_src1Rec) == 0x98, "Struct_14075cae0_src1Rec layout");
 }
@@ -645,7 +645,7 @@ namespace {
 // Struct_14075cae0_src2Rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075cae0_src2Rec {
     unsigned char _pad_0[0x90];
-    Struct_14075cae0_src2Arr* unk90;  // 90
+    Struct_14075cae0_src2Arr* tintMasks;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075cae0_src2Rec) == 0x98, "Struct_14075cae0_src2Rec layout");
 }
@@ -654,10 +654,10 @@ namespace {
 // Struct_14075cae0_srcItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075cae0_srcItem {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char type;  // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    Struct_14075cae0_srcSub* unk18;     // 18
+    unsigned char texture[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_14075cae0_srcSub* defaultColor;     // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14075cae0_srcItem) == 0x20, "Struct_14075cae0_srcItem layout");
 }
@@ -666,7 +666,7 @@ namespace {
 // Struct_14075cae0_srcSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075cae0_srcSub {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int color;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14075cae0_srcSub) == 0x38, "Struct_14075cae0_srcSub layout");
@@ -676,9 +676,9 @@ namespace {
 // Struct_140776a80_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140776a80_entry {
     unsigned char _pad_0[0x20];
-    Struct_140776a80_unk20_el* unk20;  // 20
+    Struct_140776a80_unk20_el* members;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int memberCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140776a80_entry) == 0x38, "Struct_140776a80_entry layout");
@@ -1507,9 +1507,9 @@ struct SpinLockGuard {
 namespace {
 // Struct_14075cae0_src2Arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14075cae0_src2Arr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14075cae0_src2Arr) == 0x18, "Struct_14075cae0_src2Arr layout");
@@ -1893,7 +1893,7 @@ struct Struct_140776a80_table {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;  // 12
+    unsigned short groupCount;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140776a80_table) == 0x18, "Struct_140776a80_table layout");
@@ -3187,10 +3187,10 @@ void PlayerCharacter::HavokActivateDroppedReference() {
     prevLink = (Struct_1407549e0_prevLink*)listHead;
     node = (Struct_1407549e0_cur*)listHead;
 loop:
-    if (!node->next && !node->unk00)
+    if (!node->next && !node->handle)
         return;
     outPtr = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&node->unk00, &outPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&node->handle, &outPtr);
     ref = outPtr;
     guard.p = ref;
     if (!ref)
@@ -3207,21 +3207,21 @@ loop:
         bhkWorld_Activate(eventTarget, 1, 1, 0);
     }
 label10:
-    keyId = node->unk00;
+    keyId = node->handle;
     if (keyId) {
         head2 = (Struct_1407549e0_cur*)*(char**)&this->droppedRefList.next;
         if (head2 || *listHead) {
             cur = (Struct_1407549e0_cur*)listHead;
             prev = (Struct_1407549e0_prev*)listHead;
             for (;;) {
-                if (cur->unk00 == keyId)
+                if (cur->handle == keyId)
                     break;
-                prev = (Struct_1407549e0_prev*)&cur->unk00;
+                prev = (Struct_1407549e0_prev*)&cur->handle;
                 cur = (Struct_1407549e0_cur*)cur->next;
                 if (!cur)
                     goto label23;
             }
-            if (&cur->unk00 != listHead) {
+            if (&cur->handle != listHead) {
                 prev->next = cur->next;
                 cur->next = 0;
                 BSSimpleList_Clear_7f760((LN*)cur, 0, 0);
@@ -3230,7 +3230,7 @@ label10:
             }
             if (head2) {
                 *(void**)&this->droppedRefList.next = head2->next;
-                *listHead = head2->unk00;
+                *listHead = head2->handle;
                 head2->next = 0;
                 BSSimpleList_Clear_7f760((LN*)head2, 0, 0);
                 freed = (char*)head2;
@@ -3240,7 +3240,7 @@ label10:
         }
     }
 label23:
-    node = prevLink->unk08;
+    node = prevLink->next;
     goto label24;
 label22:
     ((void (*)(void*, int))operator_delete_sized)(freed, 0x10);
@@ -3259,7 +3259,7 @@ namespace {
 // Struct_140756e50_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140756e50_this_a {
     unsigned char _pad_0[0x8];
-    int unk08[1];  // 08
+    int nextIndices[1];  // 08  src: GUESS (low)
 };
 }
 
@@ -3275,21 +3275,21 @@ void PlayerCharacter::RemovePlayerAction(int aeAction /* name src: FO4_PDB */, l
         s64 recOff = 3 * recIdx;  // record byte offset in 4-byte units (src: GUESS (medium))
         bool matched = false;  // src: GUESS (low)
         if (cur == aeAction) {
-            if (!apActObject || apActObject == HRef((char*)&((Struct_140756e50_unk04_el*)(((Struct_140756e50_this*)this)->unk04))[recIdx]).p)
+            if (!apActObject || apActObject == HRef((char*)&((Struct_140756e50_unk04_el*)(((Struct_140756e50_this*)this)->actionHandles))[recIdx]).p)
                 matched = true;
         }
         if (matched) {
             // unlink: head update if first record, otherwise prev->next update
             if (cur == this->mostRecentAction)
-                this->mostRecentAction = ((Struct_140756e50_this_a*)this)->unk08[recOff];
+                this->mostRecentAction = ((Struct_140756e50_this_a*)this)->nextIndices[recOff];
             else
-                ((Struct_140756e50_this_el*)((Struct_140756e50_this_h*)this)->unk7F4)[prev].unk00 = ((Struct_140756e50_this_a*)this)->unk08[recOff];
-            cur = ((Struct_140756e50_this_a*)this)->unk08[recOff];
+                ((Struct_140756e50_this_el*)((Struct_140756e50_this_h*)this)->actionLinks)[prev].next = ((Struct_140756e50_this_a*)this)->nextIndices[recOff];
+            cur = ((Struct_140756e50_this_a*)this)->nextIndices[recOff];
             ((unsigned*)this)[recOff] = 0xBF800000u;  // float -1.0f: record reset
-            ((Struct_140756e50_this_a*)this)->unk08[recOff] = 0x10;  // reset next link
+            ((Struct_140756e50_this_a*)this)->nextIndices[recOff] = 0x10;  // reset next link
         } else {
             prev = cur;
-            cur = ((Struct_140756e50_this_a*)this)->unk08[recOff];
+            cur = ((Struct_140756e50_this_a*)this)->nextIndices[recOff];
         }
     }
 }
@@ -4698,7 +4698,7 @@ void PlayerCharacter::CreateTintingTextureArrayFromRace() {
                 Struct_14075cae0_src1Rec* src1Rec = (Struct_14075cae0_src1Rec*)*(char**)(src1Base + 8LL * src1Idx + 0x4A8);  // src: GUESS (medium)
                 if (!src1Rec)
                     break;
-                Struct_14075cae0_slotList* src1Arr = src1Rec->unk90;  // src: GUESS (medium)
+                Struct_14075cae0_slotList* src1Arr = src1Rec->tintMasks;  // src: GUESS (medium)
                 if (!src1Arr || entryIdx >= src1Arr->expectedCount)
                     break;
 
@@ -4706,9 +4706,9 @@ void PlayerCharacter::CreateTintingTextureArrayFromRace() {
                 int src2Idx = Actor_GetSex((char*)this);  // src: GUESS (medium)
                 Struct_14075cae0_src2Rec* src2Rec = (Struct_14075cae0_src2Rec*)*(char**)(src2Base + 8LL * src2Idx + 0x4A8);  // src: GUESS (medium)
                 if (src2Rec) {
-                    Struct_14075cae0_src2Arr* src2Arr = src2Rec->unk90;  // src: GUESS (medium)
-                    if (src2Arr && entryIdx < src2Arr->unk10) {
-                        Struct_14075cae0_srcItem* srcItem = (Struct_14075cae0_srcItem*)((char**)src2Arr->unk00)[entryIdx];  // src: GUESS (medium)
+                    Struct_14075cae0_src2Arr* src2Arr = src2Rec->tintMasks;  // src: GUESS (medium)
+                    if (src2Arr && entryIdx < src2Arr->size) {
+                        Struct_14075cae0_srcItem* srcItem = (Struct_14075cae0_srcItem*)((char**)src2Arr->entries)[entryIdx];  // src: GUESS (medium)
                         if (srcItem) {
                             // Grow the destination array when this index is new.
                             if (entryIdx >= this->tintMasks.size) {
@@ -4721,10 +4721,10 @@ void PlayerCharacter::CreateTintingTextureArrayFromRace() {
                                 ((Entry_14075cae0**)this->tintMasks.data)[newSlot] = newEntry;
                             }
                             Entry_14075cae0* dstEntry = ((Entry_14075cae0**)this->tintMasks.data)[entryIdx];  // src: GUESS (medium)
-                            dstEntry->p0 = &srcItem->unk08;
-                            dstEntry->f10 = srcItem->unk02;
-                            Struct_14075cae0_srcSub* srcSub = srcItem->unk18;  // src: GUESS (medium)
-                            dstEntry->f8 = srcSub ? srcSub->unk30 : 0xFFFFFFFFu;
+                            dstEntry->p0 = &srcItem->texture;
+                            dstEntry->f10 = srcItem->type;
+                            Struct_14075cae0_srcSub* srcSub = srcItem->defaultColor;  // src: GUESS (medium)
+                            dstEntry->f8 = srcSub ? srcSub->color : 0xFFFFFFFFu;
                             dstEntry->fC = RaceTintingTemplateEntry_GetDefaultTintingValue((char*)srcItem);
                         }
                     }
@@ -4760,8 +4760,8 @@ void PlayerCharacter::FillTintingTextureArrayFromNPC(TESNPC* lookupSource /* src
         Struct_14075cae0_src2Rec* slotEntry = (Struct_14075cae0_src2Rec*)*(char**)(slotTable + 8 * (long long)slotIdx + 0x4a8);  // src: GUESS (low)
         Struct_14075cae0_src2Arr* entryList;  // src: GUESS (low)
         short* recordDef = 0;  // src: GUESS (low)
-        if (slotEntry && (entryList = slotEntry->unk90) != 0 && slot < entryList->unk10)
-            recordDef = *(short**)((char*)entryList->unk00 + 8 * slot);
+        if (slotEntry && (entryList = slotEntry->tintMasks) != 0 && slot < entryList->size)
+            recordDef = *(short**)((char*)entryList->entries + 8 * slot);
         if (recordDef) {
             Struct_1403c86b0* lookupResult = TESNPC_FindTintLayerById(lookupSource, *recordDef);  // src: GUESS (low)
             if (lookupResult) {
@@ -5424,17 +5424,17 @@ void PlayerCharacter::CollectMatchingRefFormIDs() {
     Struct_140776a80_table* table = (Struct_140776a80_table*)pCombatManager;  // src: GUESS (medium) global form table
     Struct_140776a80_table* tableCopy = table;  // src: GUESS (low) restored after the callee call
     unsigned index = 0;  // src: GUESS (medium)
-    while (index < table->unk12) {
+    while (index < table->groupCount) {
         char* entries = (char*)table->entries;  // src: GUESS (medium)
         Struct_140776a80_entry* entry = (Struct_140776a80_entry*)((char**)entries)[(size_t)index];  // src: GUESS (medium)
         if (entry) {
             // CombatGroup::ContainsTarget
             if (CombatGroup_IsTarget_18c50(((char**)entries)[(size_t)index], g_pPlayer)) {
                 unsigned j = 0;  // src: GUESS (medium)
-                if (entry->unk30) {
+                if (entry->memberCount) {
                     do {
                         {
-                            unsigned handle = entry->unk20[(size_t)j].unk00;  // src: GUESS (medium) form ID handle
+                            unsigned handle = entry->members[(size_t)j].unk00;  // src: GUESS (medium) form ID handle
                             char* refData = 0;  // src: GUESS (medium) out of BSPointerHandle::get
                             // BSPointerHandle::get
                             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refData);
@@ -5453,7 +5453,7 @@ void PlayerCharacter::CollectMatchingRefFormIDs() {
                             }
                         }
                         ++j;
-                    } while (j < entry->unk30);
+                    } while (j < entry->memberCount);
                     table = tableCopy;
                 }
             }

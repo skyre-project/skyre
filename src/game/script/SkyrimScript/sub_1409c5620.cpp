@@ -8,7 +8,7 @@ namespace {
 // Struct_1409c5620_scrapArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c5620_scrapArray {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c5620_scrapArray) == 0x10, "Struct_1409c5620_scrapArray layout");
 }
@@ -17,12 +17,12 @@ namespace {
 // Struct_1409c5620_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c5620_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* resolver;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char variable[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char resolvedName[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char marker[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char requestName[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c5620_self) == 0x40, "Struct_1409c5620_self layout");
 }
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_1409c5620_self) == 0x40, "Struct_1409c5620_self layo
 namespace {
 // Struct_1409c5620_resultRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c5620_resultRef {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c5620_resultRef) == 0x10, "Struct_1409c5620_resultRef layout");
 }
@@ -68,7 +68,7 @@ extern "C" void sub_1409c5620(Struct_1409c5620_self* self /* src: GUESS (medium)
             crt_Init_thread_footer(&SkyrimScript_ResolveCachedResult_guard);
         }
     }
-    if (!((char*)self)[0x10] && self->unk08) {
+    if (!((char*)self)[0x10] && self->resolver) {
         ((char*)self)[0x10] = 1;
         volatile Struct_1409c5620_resultRef* resultRef = nullptr;  // src: GUESS (medium)
         // scrap-array header: 0x20 bytes on stack, element count at +0x10 and size at +0x18
@@ -80,13 +80,13 @@ extern "C" void sub_1409c5620(Struct_1409c5620_self* self /* src: GUESS (medium)
         int(&sizeRef)[2] = *reinterpret_cast<int(*)[2]>(scrapArray + 0x18);  // src: GUESS (low)
         char callbackOk;  // src: GUESS (low)
         BSTArrayBase_ctor(sizeRef);
-        char* obj = self->unk08;
+        char* obj = self->resolver;
         if ((*(char (**)(void*, char*, volatile long**, char*, char*, void*))(*(char**)obj + 8))(
-                obj, &callbackOk, (volatile long**)&resultRef, (char*)&self->unk38, (char*)&self->unk18, scrapArray)) {
-            BSFixedString_assign_b11e0(&self->unk28, (char**)&resultRef->unk08);
-            BSFixedString_assign_b11e0(&self->unk30, g_strSign);
+                obj, &callbackOk, (volatile long**)&resultRef, (char*)&self->requestName, (char*)&self->variable, scrapArray)) {
+            BSFixedString_assign_b11e0(&self->resolvedName, (char**)&resultRef->name);
+            BSFixedString_assign_b11e0(&self->marker, g_strSign);
         }
-        char* elemPtr = ((Struct_1409c5620_scrapArray*)scrapArray)->unk08;  // src: GUESS (medium)
+        char* elemPtr = ((Struct_1409c5620_scrapArray*)scrapArray)->entries;  // src: GUESS (medium)
         if (elemPtr) {
             if (sizeRef[0]) {
                 int remaining = sizeRef[0];  // src: GUESS (medium)
@@ -100,7 +100,7 @@ extern "C" void sub_1409c5620(Struct_1409c5620_self* self /* src: GUESS (medium)
             sizeRef[0] = 0;
         }
         BSTArrayBase_dtor_e0ca0();
-        volatile long* refObj = &resultRef->unk00;  // src: GUESS (medium)
+        volatile long* refObj = &resultRef->refCount;  // src: GUESS (medium)
         if (refObj) {
             // refcount drop; free the object when the last reference is released
             if (_InterlockedExchangeAdd(refObj, -1) == 1) {

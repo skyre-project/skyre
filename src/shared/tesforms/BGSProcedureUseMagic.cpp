@@ -17,7 +17,7 @@ namespace {
 // Struct_14048edf0_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14048edf0_arContext {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_14048edf0_statA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048edf0_statA {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int countBound;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14048edf0_statA) == 0x18, "Struct_14048edf0_statA layout");
@@ -92,7 +92,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src: FO4_PDB */) {
     SKD_FN(14048edf0);
     long long returnValue = (long long)*arContext;  // src: GUESS (medium) holds the return value
-    if (((Struct_14048edf0_arContext*)(**arContext))->unkF8) {
+    if (((Struct_14048edf0_arContext*)(**arContext))->currentProcess) {
         Struct_14048edf0_rec* rec = (Struct_14048edf0_rec*)arContext[1];  // src: GUESS (low) record slot pair at ctx+8
         IAIWorldLocation* proc = (IAIWorldLocation*)rec->proc;  // src: GUESS (low) cached dispatch object [retyped proc -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
         if (!proc || ((returnValue = proc->IsValid()), !(unsigned char)returnValue)) {
@@ -103,11 +103,11 @@ long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src:
             Struct_14044bcd0* lookupKey = (Struct_14044bcd0*)((*arContext)[2]);  // src: GUESS (low) key passed to both lookups
             Struct_14048edf0_statA* statA = (Struct_14048edf0_statA*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 8, lookupKey);  // src: GUESS (low) first lookup result
             Struct_14048edf0_statA* statB = (Struct_14048edf0_statA*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 9, lookupKey);  // src: GUESS (low) second lookup result
-            int hiVal = statA->unk10;  // src: GUESS (low) upper bound candidate
-            int loVal = statB->unk10;  // src: GUESS (low) lower bound candidate
+            int hiVal = statA->countBound;  // src: GUESS (low) upper bound candidate
+            int loVal = statB->countBound;  // src: GUESS (low) lower bound candidate
             if (hiVal <= loVal) {
                 loVal = hiVal;
-                hiVal = statB->unk10;
+                hiVal = statB->countBound;
             }
             if (loVal < 1)
                 loVal = 1;

@@ -11,7 +11,7 @@ namespace {
 // Struct_14136ef70_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136ef70_a3 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* collectionId;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136ef70_a3) == 0x28, "Struct_14136ef70_a3 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14136ef70_v10p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136ef70_v10p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136ef70_v10p) == 0xC, "Struct_14136ef70_v10p layout");
 }
@@ -28,11 +28,11 @@ static_assert(sizeof(Struct_14136ef70_v10p) == 0xC, "Struct_14136ef70_v10p layou
 namespace {
 // Struct_14136ef70_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136ef70_v8 {
-    unsigned long long unk00;  // 00
+    unsigned long long heapText;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long heapTextEnd;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136ef70_v8) == 0x28, "Struct_14136ef70_v8 layout");
 }
@@ -74,12 +74,12 @@ extern "C" void* sub_14136ef70(Struct_14134b2f0* self, unsigned long long* share
     Struct_14136ef70_v10p* sessionBlock;
 
     url = (Struct_14136ef70_v8*)bnet_Url_ctor(urlBuffer, str_ugcmodsV2Collection_7);
-    bnet_Url_AppendPath(urlBuffer, preferenceQuery->unk20);
+    bnet_Url_AppendPath(urlBuffer, preferenceQuery->collectionId);
     bnet_Url_AppendPath(urlBuffer, str_preference_2);
-    if (url->unk10 == url->unk00)
-        arg = &url->unk20;
+    if (url->heapTextEnd == url->heapText)
+        arg = &url->inlineText;
     else
-        arg = (void*)url->unk00;
+        arg = (void*)url->heapText;
     bnet_Request_ctor_d39a0(self, 0xA, arg, 2, 0, 0);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
@@ -104,7 +104,7 @@ extern "C" void* sub_14136ef70(Struct_14134b2f0* self, unsigned long long* share
     tokenSession[1] = 0;
     sessionBlock = (Struct_14136ef70_v10p*)sharedSession[1];
     if (sessionBlock) {
-        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+        _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
     }
     tokenSession[0] = sharedSession[0];
     tokenSession[1] = sharedSession[1];
@@ -115,7 +115,7 @@ extern "C" void* sub_14136ef70(Struct_14134b2f0* self, unsigned long long* share
     userSession[1] = 0;
     sessionBlock = (Struct_14136ef70_v10p*)sharedSession[1];
     if (sessionBlock) {
-        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+        _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
     }
     userSession[0] = sharedSession[0];
     userSession[1] = sharedSession[1];

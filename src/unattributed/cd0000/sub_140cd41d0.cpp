@@ -5,7 +5,7 @@
 namespace {
 // Struct_140cd41d0_nodeRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd41d0_nodeRef {
-    void* unk00;  // 00
+    void* node;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd41d0_nodeRef) == 0x8, "Struct_140cd41d0_nodeRef layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140cd41d0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd41d0_next {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd41d0_next) == 0x10, "Struct_140cd41d0_next layout");
 }
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140cd41d0_outNext) == 0x8, "Struct_140cd41d0_outNext
 namespace {
 // Struct_140cd41d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd41d0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd41d0_node) == 0x10, "Struct_140cd41d0_node layout");
 }
@@ -47,12 +47,12 @@ extern "C" void* sub_140cd41d0(void* a1 /* src: GUESS (low) unused */,
                                Struct_140cd41d0_outNext* outNext /* src: GUESS (medium) out-slot for successor */,
                                Struct_140cd41d0_nodeRef* nodeRef /* src: GUESS (medium) points at node pointer */) {
     (void)a1;
-    Struct_140cd41d0_node* node = (Struct_140cd41d0_node*)nodeRef->unk00;  // src: GUESS (medium) list node
-    Struct_140cd41d0_next* next = (Struct_140cd41d0_next*)node->unk00;  // src: GUESS (medium) successor node
-    *(void**)node->unk08 = next;  // prev->next = next
-    next->unk08 = node->unk08;  // next->prev = prev
-    node->unk08 = 0;
-    node->unk00 = 0;
+    Struct_140cd41d0_node* node = (Struct_140cd41d0_node*)nodeRef->node;  // src: GUESS (medium) list node
+    Struct_140cd41d0_next* next = (Struct_140cd41d0_next*)node->next;  // src: GUESS (medium) successor node
+    *(void**)node->prev = next;  // prev->next = next
+    next->prev = node->prev;  // next->prev = prev
+    node->prev = 0;
+    node->next = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(node, false);

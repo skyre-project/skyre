@@ -9,9 +9,9 @@ namespace {
 // Struct_141131920_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141131920_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    char* rootNode;                        // 10  src: GUESS (medium)
+    unsigned int rootIndex;                 // 18  src: GUESS (medium)
+    unsigned int leafCount;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141131920_a1) == 0x20, "Struct_141131920_a1 layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_141131920_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141131920_p {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int rightIndex;                 // 18  src: GUESS (low)
+    unsigned int nextIndex;                 // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141131920_p) == 0x20, "Struct_141131920_p layout");
 }
@@ -53,19 +53,19 @@ extern "C" unsigned int sub_141131920(__m128* self, __m128* aabb /* src: GUESS (
     L.w[4] = (unsigned int)quantizedMin.m128i_i32[1] >> 0xF;
     L.w[2] = (unsigned int)quantizedMax.m128i_i32[2] >> 0xF;
     L.w[5] = (unsigned int)quantizedMin.m128i_i32[2] >> 0xF;
-    unsigned int newIndex = hkAabbTreeNodeManager_pushBack_36300(self + 2, self + 1, &((Struct_141131920_a1*)self)->unk18, L.w);
+    unsigned int newIndex = hkAabbTreeNodeManager_pushBack_36300(self + 2, self + 1, &((Struct_141131920_a1*)self)->rootIndex, L.w);
     unsigned int unk18 = newIndex;
     unsigned int allocatedIndex;
-    if (((Struct_141131920_a1*)self)->unk18 == 0x7FFFFFFF) {
+    if (((Struct_141131920_a1*)self)->rootIndex == 0x7FFFFFFF) {
         Struct_141131920_p* p = (Struct_141131920_p*)sub_141135e40((char*)(self + 2), (char*)(unsigned long long)newIndex);
-        p->unk18 |= 0x7FFFFFFFu;
-        p->unk1C = 0x7FFFFFFFu;
-        ((Struct_141131920_a1*)self)->unk10 = (char*)p;
-        ((Struct_141131920_a1*)self)->unk18 = unk18;
+        p->rightIndex |= 0x7FFFFFFFu;
+        p->nextIndex = 0x7FFFFFFFu;
+        ((Struct_141131920_a1*)self)->rootNode = (char*)p;
+        ((Struct_141131920_a1*)self)->rootIndex = unk18;
     } else {
-        hkAabbTreeNodeManager_allocNode_36180(self + 2, self + 1, &((Struct_141131920_a1*)self)->unk18, &allocatedIndex);
-        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_linkLeaf(self, ((Struct_141131920_a1*)self)->unk18, unk18, allocatedIndex);
+        hkAabbTreeNodeManager_allocNode_36180(self + 2, self + 1, &((Struct_141131920_a1*)self)->rootIndex, &allocatedIndex);
+        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_linkLeaf(self, ((Struct_141131920_a1*)self)->rootIndex, unk18, allocatedIndex);
     }
-    ++((Struct_141131920_a1*)self)->unk1C;
+    ++((Struct_141131920_a1*)self)->leafCount;
     return unk18;
 }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140db9410_unk290: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db9410_unk290 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long lowercaseNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db9410_unk290) == 0x10, "Struct_140db9410_unk290 layout");
 }
@@ -39,8 +39,8 @@ namespace {
 // Struct_140db9410_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db9410_v12 {
     unsigned char _pad_0[0x288];
-    long long unk288;                   // 288
-    long long unk290;                   // 290
+    long long protoName;                   // 288  src: GUESS (medium)
+    long long constructorName;                   // 290  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db9410_v12) == 0x298, "Struct_140db9410_v12 layout");
 }
@@ -60,9 +60,9 @@ extern "C" char sub_140db9410(long long objectInterface /* src: GUESS (medium) *
             GASString_ResolveLowercase_Impl((unsigned long long*)node);
             node = name->pNode;
         }
-        matchesConstructor = ((Struct_140db9410_unk290*)context->unk290)->unk08 == (long long)node->pLower;
+        matchesConstructor = ((Struct_140db9410_unk290*)context->constructorName)->lowercaseNode == (long long)node->pLower;
     } else {
-        matchesConstructor = context->unk290 == (long long)node;
+        matchesConstructor = context->constructorName == (long long)node;
     }
     isConstructor2 = matchesConstructor;
     if (!matchesConstructor) {
@@ -72,9 +72,9 @@ extern "C" char sub_140db9410(long long objectInterface /* src: GUESS (medium) *
                 GASString_ResolveLowercase_Impl((unsigned long long*)node);
                 node = name->pNode;
             }
-            matchesProto = ((Struct_140db9410_unk290*)reloadedContext->unk288)->unk08 == (long long)node->pLower;
+            matchesProto = ((Struct_140db9410_unk290*)reloadedContext->protoName)->lowercaseNode == (long long)node->pLower;
         } else {
-            matchesProto = reloadedContext->unk288 == (long long)node;
+            matchesProto = reloadedContext->protoName == (long long)node;
         }
         if (!matchesProto)
             return GASObject_GetMemberRaw(objectInterface, (long long*)stringContext, (long long*)name, value);

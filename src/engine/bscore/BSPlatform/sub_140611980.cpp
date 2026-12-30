@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_140611980_entry) == 0x40, "Struct_140611980_entry la
 namespace {
 // Struct_140611980_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140611980_key {
-    unsigned int unk00;                 // 00
+    unsigned int contentId;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* altName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140611980_key) == 0x20, "Struct_140611980_key layout");
 }
@@ -49,21 +49,21 @@ extern "C" char* sub_140611980(Struct_140611980_key* key /* src: GUESS (medium) 
         } rec;  // src: GUESS (medium) scratch record
         static_assert(sizeof(rec) == 0x28, "retail size");
         unsigned(&ids)[2] = rec.ids;  // src: GUESS (medium) alias of rec.ids
-        ids[0] = key->unk00;
+        ids[0] = key->contentId;
         ids[1] = key->unk04;
         LocStr& primaryName = rec.s1;  // src: GUESS (medium) first key string
         primaryName.p = nullptr;
         primaryName.n = 0;
         const char* name1Src = str_Empty_19;  // src: GUESS (medium) default string when key+8 is empty
-        if (key->unk08)
-            name1Src = (char*)key->unk08;
+        if (key->name)
+            name1Src = (char*)key->name;
         BSString_Set_0d710((BSStr*)&primaryName, name1Src, 0);
         LocStr& secondaryName = rec.s2;  // src: GUESS (medium) second key string
         secondaryName.p = nullptr;
         secondaryName.n = 0;
         const char* name2Src = str_Empty_19;  // src: GUESS (medium) default string when key+0x18 is empty
-        if (key->unk18)
-            name2Src = (char*)key->unk18;
+        if (key->altName)
+            name2Src = (char*)key->altName;
         BSString_Set_0d710((BSStr*)&secondaryName, name2Src, 0);
         const char* entryName = str_Empty_19;  // src: GUESS (medium) entry name, defaulted if empty
         if (entry->entryName)

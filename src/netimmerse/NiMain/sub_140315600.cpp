@@ -6,9 +6,9 @@ namespace {
 // Struct_140315600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140315600_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
+    long long buckets;                    // 10  src: GUESS (medium)
     unsigned int bucketIndex;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -19,18 +19,18 @@ static_assert(sizeof(Struct_140315600_self) == 0x20, "Struct_140315600_self layo
 extern "C" long long sub_140315600(Struct_140315600_self* self /* src: GUESS (medium) */) {
     unsigned int bucketIndex = 0;  // src: GUESS (medium)
     long long lastHead = 0;  // src: GUESS (low)
-    if (self->unk08) {
+    if (self->bucketCount) {
         do {
             // drain each bucket's chain before moving to the next bucket
-            for (lastHead = self->unk10; ((long long*)lastHead)[(unsigned long long)bucketIndex]; lastHead = self->unk10) {
-                long long bucketTable = self->unk10;  // src: GUESS (medium)
+            for (lastHead = self->buckets; ((long long*)lastHead)[(unsigned long long)bucketIndex]; lastHead = self->buckets) {
+                long long bucketTable = self->buckets;  // src: GUESS (medium)
                 s64* node = (s64*)((void**)bucketTable)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
                 ((long long*)bucketTable)[(unsigned long long)bucketIndex] = *node;
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, node);  // class: RECORDED (receiver seen in the original game)
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->DeleteItem)(self, node);  // class: RECORDED (receiver seen in the original game)
             }
             bucketIndex = bucketIndex + 1;
-        } while (bucketIndex < self->unk08);
+        } while (bucketIndex < self->bucketCount);
         self->bucketIndex = 0;
     } else {
         self->bucketIndex = bucketIndex;

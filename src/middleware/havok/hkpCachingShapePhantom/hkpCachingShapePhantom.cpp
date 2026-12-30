@@ -87,7 +87,7 @@ namespace {
 // Struct_140b661d0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b661d0_a1 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char startPosition[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b661d0_a1) == 0x128, "Struct_140b661d0_a1 layout");
 }
@@ -108,7 +108,7 @@ namespace {
 struct Struct_140b661d0_a3 {
     unsigned char _pad_0[0x10];
     float maxExtraPenetration;                        // 10  src: GUESS (medium)
-    float unk14;                        // 14
+    float startPointTolerance;                        // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b661d0_a3) == 0x18, "Struct_140b661d0_a3 layout");
 }
@@ -269,14 +269,14 @@ void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, voi
     const __m128* startPos = (const __m128*)a2__p;
     const Struct_140b661d0_a3* endPos = (const Struct_140b661d0_a3*)a3__p;
     hkpCachingShapePhantom* const self_ = (hkpCachingShapePhantom*)phantom;
-    *(__m128*)((Struct_140b661d0_a1*)phantom)->unk120 = *startPos;
+    *(__m128*)((Struct_140b661d0_a1*)phantom)->startPosition = *startPos;
 
     void* shape = phantom->collidable.shape;
     hkpWorld* unk10 = self_->world;
     hkpProcessCollisionInput* srcCfg = unk10->collisionInput;
 
     HkAabb aabb;
-    float extraRadius = srcCfg->tolerance * kFloat_0p5_copy3 + endPos->unk14;
+    float extraRadius = srcCfg->tolerance * kFloat_0p5_copy3 + endPos->startPointTolerance;
     ((void(__fastcall*)(void*, char*, float, HkAabb*))(*(const hkpShape_vtbl**)shape)->getAabbImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
         shape, (char*)&phantom->motionState, extraRadius, &aabb);
 
@@ -300,7 +300,7 @@ void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, voi
     ci.f28 = cfg->createPredictiveAgents;
     ci.f30 = *(__m128*)((Struct_140b661d0_cfg*)cfg)->unk30;
     ci.f40 = *(__m128*)((Struct_140b661d0_cfg*)cfg)->unk40;
-    float a3_14 = endPos->unk14;
+    float a3_14 = endPos->startPointTolerance;
     ci.f50 = *(__m128*)((Struct_140b661d0_cfg*)cfg)->unk50;
     uint64_t cfg90 = (uint64_t)cfg->config;
     ci.path = diff;

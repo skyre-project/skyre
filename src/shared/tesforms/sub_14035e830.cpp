@@ -18,7 +18,7 @@ namespace {
 // Struct_14035e830_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035e830_refBase {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035e830_refBase) == 0x38, "Struct_14035e830_refBase layout");
 }
@@ -57,16 +57,16 @@ extern "C" char sub_14035e830(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         if ((void*)refr == TESObjectREFR_pPlayerRefr) {
             sub_14078e1a0(g_pPlayer->skills, iLevel);
         } else {
-            TESActorBaseData_SetLevel((TESActorBaseData*)&refBase->unk30, (char*)(unsigned short)iLevel);
+            TESActorBaseData_SetLevel((TESActorBaseData*)&refBase->actorBaseData, (char*)(unsigned short)iLevel);
             if (hasExtraFlag)
-                TESActorBaseData_SetFlagBit((TESActorBaseData*)&refBase->unk30, 0x80, 1, 1);
+                TESActorBaseData_SetFlagBit((TESActorBaseData*)&refBase->actorBaseData, 0x80, 1, 1);
             if (slot1 != 0xFFFFFFFFu) {
-                sub_1401dd450(&refBase->unk30, (char*)(unsigned short)slot1);
-                TESActorBaseData_SetFlagBit((TESActorBaseData*)&refBase->unk30, 0x80, 1, 1);
+                sub_1401dd450(&refBase->actorBaseData, (char*)(unsigned short)slot1);
+                TESActorBaseData_SetFlagBit((TESActorBaseData*)&refBase->actorBaseData, 0x80, 1, 1);
             }
             if (slot2 != 0xFFFFFFFFu) {
-                sub_1401dd470(&refBase->unk30, (char*)(unsigned short)slot2);
-                TESActorBaseData_SetFlagBit((TESActorBaseData*)&refBase->unk30, 0x80, 1, 1);
+                sub_1401dd470(&refBase->actorBaseData, (char*)(unsigned short)slot2);
+                TESActorBaseData_SetFlagBit((TESActorBaseData*)&refBase->actorBaseData, 0x80, 1, 1);
             }
             TESContainer* ownerNode = refr->GetContainer();  // src: GUESS (low) (owner lookup result)
             InventoryChanges* handle = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)refr);  // src: GUESS (low) (handle from refr)

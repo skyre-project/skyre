@@ -7,7 +7,7 @@ namespace {
 // Struct_140dd4b80_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd4b80_state {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd4b80_state) == 0x10, "Struct_140dd4b80_state layout");
 }
@@ -40,7 +40,7 @@ extern "C" __m128 xmmword_141A2B270;
 extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* outPosition /* src: GUESS (medium) */, __m128* outBounds /* src: GUESS (medium) */, int indexOffset /* src: GUESS (medium) */) {
     Struct_140dd4b80_state* state = (Struct_140dd4b80_state*)a1->state;
     long long offset = indexOffset;
-    char* tf = state->unk08;
+    char* tf = state->character;
     if (tf) {
         unsigned long long mat[3];
         __m128 enclosed;

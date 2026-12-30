@@ -17,18 +17,18 @@ namespace {
 // Struct_140677370_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140677370_this {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleRefObject;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0xA0];
-    unsigned int unkC8;  // C8
+    unsigned int lifeState;  // C8  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140677370_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140677370_DAT_143230778 {
     unsigned char _pad_0[0xBE8];
-    unsigned char unkBE8;  // BE8
+    unsigned char playerFlags;  // BE8  src: GUESS (low)
     unsigned char _pad_BE9[0x3];
-    unsigned char unkBEC;  // BEC
+    unsigned char otherFlags;  // BEC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140677370_DAT_143230778) == 0xBED, "Struct_140677370_DAT_143230778 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140677370_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140677370_ref {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140677370_ref) == 0x2C, "Struct_140677370_ref layout");
 }
@@ -82,7 +82,7 @@ unsigned Actor::WarpTo(ptrdiff_t pos /* src: GUESS (medium) */, float heading /*
 
     BSAutoLock_BSSpinLock_ctor(&lockGuard, (long long)this + 0x284);
     char ok;  // src: GUESS (low)
-    if ((((Struct_140677370_this*)((long long*)this))->unkC8 & 0x3c000) != 0 && (ok = Actor_CanInteractionTeleport(this), ok == '\0'))
+    if ((((Struct_140677370_this*)((long long*)this))->lifeState & 0x3c000) != 0 && (ok = Actor_CanInteractionTeleport(this), ok == '\0'))
         Actor_StopInteractingQuick(this, 1);
     if ((long long)this->currentProcess != 0)
         AIProcess_ClearKnockState((long long)this->currentProcess, this);
@@ -104,8 +104,8 @@ unsigned Actor::WarpTo(ptrdiff_t pos /* src: GUESS (medium) */, float heading /*
     this->SetAngleOnReferenceX(pitch);
 
     if (((destCell_ == 0 || (ok = TES_IsCellLoaded(g_tes, destCell_, 0), ok == '\0')) ||
-         ((((Struct_140677370_DAT_143230778*)g_pPlayer)->unkBEC & 1) != 0 ||
-          (((Struct_140677370_DAT_143230778*)g_pPlayer)->unkBE8 & 2) != 0)) &&
+         ((((Struct_140677370_DAT_143230778*)g_pPlayer)->otherFlags & 1) != 0 ||
+          (((Struct_140677370_DAT_143230778*)g_pPlayer)->playerFlags & 2) != 0)) &&
         (ok = this->IsMountedBy((Actor*)g_pPlayer), ok == '\0'))
         ExtraDataList_AddBadPositionExtra((long long*)this + 0xe);
 
@@ -123,13 +123,13 @@ unsigned Actor::WarpTo(ptrdiff_t pos /* src: GUESS (medium) */, float heading /*
         ev.newLoc = newWorldspace;
         BSTEventSource_SendEvent_fabd0(lv + 0x108, (long long**)&ev);
         if (ev.ref != 0) {
-            int o = _InterlockedExchangeAdd((long*)&((Struct_140677370_ref*)ev.ref)->unk28, -1);
+            int o = _InterlockedExchangeAdd((long*)&((Struct_140677370_ref*)ev.ref)->refCount, -1);
             if (((unsigned)(o - 1) & 0x3ff) == 0)
                 ((VF)((const IMovementSetStaticAvoider_vtbl*)(ev.ref[4]))->ResetErrorTracker)(ev.ref + 4);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         int o = _InterlockedExchangeAdd((long*)&this->_refCount, -1);
         if (((unsigned)(o - 1) & 0x3ff) == 0)
-            ((VF)(*(const Actor_vtbl**)&((Struct_140677370_this*)((long long*)this))->unk20)->InitializeDataComponent)((long long*)this + 4);
+            ((VF)(*(const Actor_vtbl**)&((Struct_140677370_this*)((long long*)this))->handleRefObject)->InitializeDataComponent)((long long*)this + 4);
     }
 
     unsigned status = (unsigned char)TES_IsCellLoaded(g_tes, destCell_, 1);  // src: GUESS (medium)

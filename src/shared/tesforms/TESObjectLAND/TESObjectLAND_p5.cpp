@@ -212,7 +212,7 @@ namespace {
 // Struct_1402b3c30_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b3c30_child {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b3c30_child) == 0x120, "Struct_1402b3c30_child layout");
 }
@@ -221,7 +221,7 @@ namespace {
 // field names: those of TESObjectLAND at the same offsets
 struct Struct_1402b3c30_self {
     unsigned char _pad_0[0x28];
-    char unk28;  // 28
+    char landFlags;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x17];
     void* loadedData;  // 40
 };
@@ -231,10 +231,10 @@ namespace {
 // Struct_1402b3c30_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402b3c30_target {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    int unkF0;                          // F0
+    float boundCenterX;                        // E4  src: GUESS (medium)
+    float boundCenterY;                        // E8  src: GUESS (medium)
+    float boundCenterZ;                        // EC  src: GUESS (medium)
+    int boundRadius;                          // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_1402b3c30_target) == 0xF8, "Struct_1402b3c30_target layout");
@@ -481,14 +481,14 @@ long long TESObjectLAND::RunGeometryEnumBlock(int index /* src: GUESS (medium) *
     SKD_FN(1402b3c30);
     Struct_1402b3c30_self* self /* src: GUESS (medium) */ = (Struct_1402b3c30_self*)this;
     long long result = (long long)self;
-    if ((self->unk28 & 8) != 0) {
+    if ((self->landFlags & 8) != 0) {
         Struct_1402b3c30_child* child = (Struct_1402b3c30_child*)((char**)self->loadedData)[(long long)index];  // src: GUESS (medium)
-        Struct_1402b3c30_target* target = (Struct_1402b3c30_target*)*(char**)(child->unk118);  // src: GUESS (medium)
+        Struct_1402b3c30_target* target = (Struct_1402b3c30_target*)*(char**)(child->children);  // src: GUESS (medium)
         float sphere[4];  // src: GUESS (low) copied from target+0xe4..0xf0
-        sphere[0] = target->unkE4;
-        sphere[1] = target->unkE8;
-        sphere[2] = target->unkEC;
-        *(int*)&sphere[3] = target->unkF0;
+        sphere[0] = target->boundCenterX;
+        sphere[1] = target->boundCenterY;
+        sphere[2] = target->boundCenterZ;
+        *(int*)&sphere[3] = target->boundRadius;
         result = NiBound_TestIntersect(0.0f, sweepStart, NiPoint3_ZERO, sphere, NiPoint3_ZERO);
         if ((char)result)
             return callback(target, callbackData);  // src: GUESS (low)

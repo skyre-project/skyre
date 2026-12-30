@@ -20,11 +20,11 @@ static_assert(sizeof(Struct_140e54e50_a1) == 0x40, "Struct_140e54e50_a1 layout")
 namespace {
 // Struct_140e54e50_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e54e50_v13 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e54e50_v13) == 0x20, "Struct_140e54e50_v13 layout");
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140e54e50_v13) == 0x20, "Struct_140e54e50_v13 layout
 namespace {
 // Struct_140e54e50_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e54e50_v4 {
-    char unk00;  // 00
+    char valueType;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
     char css;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
@@ -67,7 +67,7 @@ extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium)
     if (fnCall->NArgs < 1) {
         Struct_140e54e50_v4* unk08 = (Struct_140e54e50_v4*)fnCall->Result;
         GASValue_DropRefs((unsigned char*)unk08);
-        unk08->unk00 = 2;
+        unk08->valueType = 2;
         unk08->css = 0;
         return r;
     }
@@ -76,13 +76,13 @@ extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium)
     char* cssArg = GASFnCall_Arg((void**)fnCall, 0);
     GASValue_ctor_0b700(buffer, cssArg);
     GASValue_ToStringImpl(buffer, (long long*)&cssNode, fnCall->Env, -1, 0);
-    char css = GFxTextStyleManager_ParseCSS(styleSheet + 0x68, (char*)cssNode->unk00, cssNode->unk18);
+    char css = GFxTextStyleManager_ParseCSS(styleSheet + 0x68, (char*)cssNode->chars, cssNode->length);
     Struct_140e54e50_v4* resultValue = (Struct_140e54e50_v4*)fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
-    resultValue->unk00 = 2;
+    resultValue->valueType = 2;
     resultValue->css = css;
     Struct_140e54e50_v13* cssCopy = cssNode;
-    if ((cssCopy->unk10)-- == 1)
+    if ((cssCopy->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)cssCopy);
     GASValue_dtor(buffer);
     return r;

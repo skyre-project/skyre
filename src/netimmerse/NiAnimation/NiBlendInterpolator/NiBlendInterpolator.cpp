@@ -54,7 +54,7 @@ namespace {
 // Struct_140f5c550_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f5c550_base {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int updateTime;  // 18  src: GUESS (medium)
 };
 }
 
@@ -126,7 +126,7 @@ static_assert(sizeof(Struct_140f5c550_entry) == 0x18, "Struct_140f5c550_entry la
 namespace {
 // Struct_140f5c550_stateByte: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5c550_stateByte {
-    char unk00;  // 00
+    char nextHighPriority;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140f5c550_stateByte) == 0x8, "Struct_140f5c550_stateByte layout");
@@ -135,13 +135,13 @@ static_assert(sizeof(Struct_140f5c550_stateByte) == 0x8, "Struct_140f5c550_state
 namespace {
 // Struct_140f5c410_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5c410_slot {
-    void* unk00;                        // 00
+    void* interpolator;                        // 00  src: GUESS (medium)
     float weight;                        // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int normalizedWeight;                 // 0C  src: GUESS (low)
     char priority;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x3];
-    float unk14;                        // 14
-    unsigned int unk18;                 // 18
+    float easeSpinner;                        // 14  src: GUESS (medium)
+    unsigned int updateTime;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f5c410_slot) == 0x20, "Struct_140f5c410_slot layout");
@@ -434,20 +434,20 @@ char NiBlendInterpolator::AddInterpInfo(void* object__p /* src: GUESS (medium) *
     if (i == slotCount && !this->ReallocateArrays())
         return 0xff;
     Struct_140f5c410_slot* slot = (Struct_140f5c410_slot*)&((Struct_NiBlendInterpolator_interpArray_el*)this->interpArray)[(unsigned long long)i];  // src: GUESS (medium)
-    NiRefObject* oldObject = (NiRefObject*)slot->unk00;  // src: GUESS (high)
+    NiRefObject* oldObject = (NiRefObject*)slot->interpolator;  // src: GUESS (high)
     if (oldObject != object) {
         // Take a reference on the new object and release the old one.
         if (object)
             _InterlockedIncrement((volatile long*)&object->_refCount);
-        slot->unk00 = object;
+        slot->interpolator = object;
         if (oldObject && _InterlockedExchangeAdd((volatile long*)&oldObject->_refCount, -1) == 1)
             oldObject->DeleteThis();
     }
-    slot->unk14 = value;
+    slot->easeSpinner = value;
     slot->weight = weight;
-    slot->unk0C = 0;
+    slot->normalizedWeight = 0;
     slot->priority = priority;
-    slot->unk18 = 0xff7fffff;
+    slot->updateTime = 0xff7fffff;
     if (priority > (char)this->nextHighPriority) {
         char otherPriority = this->highPriority;  // src: GUESS (low)
         if (priority <= otherPriority) {
@@ -492,11 +492,11 @@ char* NiBlendInterpolator::RemoveInterpInfo(unsigned char slotIndex /* src: GUES
             slotObj->DeleteThis();
     }
     Struct_140f5c550_stateByte* stateByte = (Struct_140f5c550_stateByte*)&this->nextHighPriority;  // src: GUESS (medium)
-    if (oldState == this->highPriority || oldState == stateByte->unk00) {
+    if (oldState == this->highPriority || oldState == stateByte->nextHighPriority) {
         // The removed slot held the minimum state; rescan the remaining slots.
         unsigned char count = this->arraySize;  // src: GUESS (medium)
         char* stateAlias = (char*)&this->nextHighPriority;  // src: GUESS (medium)
-        stateByte->unk00 = 0x80;
+        stateByte->nextHighPriority = 0x80;
         this->highPriority = (char)0x80;
         if (count) {
             char* cur = (char*)this->interpArray;  // src: GUESS (medium)
@@ -542,12 +542,12 @@ char* NiBlendInterpolator::RemoveInterpInfo(unsigned char slotIndex /* src: GUES
         char* base = (char*)this->interpArray;  // src: GUESS (medium)
         long long offset = 0x20LL * this->singleIdx;  // src: GUESS (medium)
         this->singleInterpolator = (NiKeyBasedInterpolator*)(*(void**)(offset + base));
-        stateByte = (Struct_140f5c550_stateByte*)(unsigned long long)((Struct_140f5c550_base*)((char*)base + offset))->unk18;
+        stateByte = (Struct_140f5c550_stateByte*)(unsigned long long)((Struct_140f5c550_base*)((char*)base + offset))->updateTime;
         *(uint32_t*)&this->singleTime = (unsigned int)(unsigned long long)stateByte;
     }
     } else if (!newCount) {
         // No slots left: reset the state bytes and times to their sentinel values.
-        stateByte->unk00 = 0x80;
+        stateByte->nextHighPriority = 0x80;
         *(unsigned short*)&this->singleIdx = 0x80FF;
         this->singleInterpolator = 0;
         *(uint32_t*)&this->singleTime = 0xFF7FFFFF;

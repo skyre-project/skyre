@@ -7,8 +7,8 @@ namespace {
 // Struct_140dcf9d0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcf9d0_e {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    char* next;                        // 08  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pPrev;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf9d0_e) == 0x20, "Struct_140dcf9d0_e layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140dcf9d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcf9d0_obj {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf9d0_obj) == 0x10, "Struct_140dcf9d0_obj layout");
 }
@@ -29,7 +29,7 @@ struct Struct_140dcf9d0_a1 {
     unsigned char _pad_0[0x98];
     unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
     unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
-    Struct_140dcf9d0_obj* unkC8;        // C8
+    Struct_140dcf9d0_obj* listeners;        // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dcf9d0_a1) == 0xD0, "Struct_140dcf9d0_a1 layout");
 }
@@ -43,14 +43,14 @@ extern "C" char sub_140dcf9d0(Struct_140dcf9d0_a1* gcObject /* src: GUESS (mediu
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)gcObject, collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->unk98, (char*)collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->unkB0, (char*)collector);
-    Struct_140dcf9d0_obj* obj = gcObject->unkC8;
+    Struct_140dcf9d0_obj* obj = gcObject->listeners;
     if (obj) {
-        unsigned long long n = obj->unk08;
+        unsigned long long n = obj->count;
         for (unsigned long long i = 0; i < n; ++i) {
-            Struct_140dcf9d0_e* e = (Struct_140dcf9d0_e*)*(char**)(*(char**)(gcObject->unkC8));
-            e = (Struct_140dcf9d0_e*)((char**)*(char**)(gcObject->unkC8))[i];
+            Struct_140dcf9d0_e* e = (Struct_140dcf9d0_e*)*(char**)(*(char**)(gcObject->listeners));
+            e = (Struct_140dcf9d0_e*)((char**)*(char**)(gcObject->listeners))[i];
             if (e) {
-                unsigned* rc = (unsigned*)&e->unk10;
+                unsigned* rc = (unsigned*)&e->refCount;
                 if ((--*rc & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)e);
                 } else {
@@ -60,7 +60,7 @@ extern "C" char sub_140dcf9d0(Struct_140dcf9d0_a1* gcObject /* src: GUESS (mediu
                     if (!((v >> 0x1b) & 1)) {
                         GRefCountBaseGC_323* hn = (GRefCountBaseGC_323*)(char*)collector->pLastPtr->pNext;
                         e->pPrev = (char*)(void*)hn->pPrev;
-                        e->unk08 = (char*)hn;
+                        e->next = (char*)hn;
                         *(void**)&hn->pPrev = e;
                         *(char**)&collector->pLastPtr->pNext = (char*)e;
                         collector->pLastPtr = (GRefCountBaseGC_323*)e;

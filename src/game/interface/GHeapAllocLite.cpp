@@ -124,13 +124,13 @@ namespace {
 // Struct_1411b1a00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1a00_node {
     unsigned char _pad_0[0x8];
-    Struct_1411b1a00_node* unk08;  // 08
+    Struct_1411b1a00_node* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    Struct_1411b1a00_node* unk20;       // 20
+    void* firstChild;                        // 18  src: GUESS (medium)
+    Struct_1411b1a00_node* nextSibling;       // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
     void* unk40;                        // 40
-    unsigned long long unk48;           // 48
+    unsigned long long mask;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b1a00_node) == 0x50, "Struct_1411b1a00_node layout");
 }
@@ -158,11 +158,11 @@ struct Struct_1411b1a00_cur {
     unsigned char _pad_0[0x8];
     void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* firstChild;                        // 18  src: GUESS (medium)
+    void* nextSibling;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
     Struct_1411b1a00_cur_unk40* unk40;  // 40
-    unsigned long long unk48;           // 48
+    unsigned long long mask;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b1a00_cur) == 0x50, "Struct_1411b1a00_cur layout");
 }
@@ -653,7 +653,7 @@ long long GHeapAllocLite::TraverseSceneGraph(void* node__p, void* state__p, void
         Struct_1411b1a00_cur* head = (Struct_1411b1a00_cur*)node;  // src: GUESS (medium)
         do {
             // Recurse into the first-child list before handling this level's siblings.
-            GHeapAllocLite_TraverseSceneGraph(ctx, (Struct_1411b1a00_node*)(head->unk18), state, (long long)visitor, flags);  // src: GUESS (low)
+            GHeapAllocLite_TraverseSceneGraph(ctx, (Struct_1411b1a00_node*)(head->firstChild), state, (long long)visitor, flags);  // src: GUESS (low)
             Struct_1411b1a00_cur* cur = head;  // src: GUESS (medium)
             do {
                 state->unk30 = cur->unk40->unk28;
@@ -661,11 +661,11 @@ long long GHeapAllocLite::TraverseSceneGraph(void* node__p, void* state__p, void
                 // Dispatch visitor vfunc slot 1 with the node's mask shifted by the value at ctx.
                 result = (*(long long (**)(void*, void*, void*, unsigned long long, int))(*(char**)visitor + 8))(
                     visitor, state, cur,
-                    cur->unk48 << ctx->unk00,
+                    cur->mask << ctx->unk00,
                     flags);
                 cur = (Struct_1411b1a00_cur*)cur->next;
             } while (cur != head);
-            head = (Struct_1411b1a00_cur*)head->unk20;
+            head = (Struct_1411b1a00_cur*)head->nextSibling;
         } while (head);
     }
     return result;

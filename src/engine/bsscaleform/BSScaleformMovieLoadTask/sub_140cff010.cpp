@@ -12,10 +12,10 @@ struct Struct_140cff010_strBuf {
     long long buffer;                    // 00  src: GUESS (medium)
     long long length;                    // 08  src: GUESS (medium)
     long long capacity;                    // 10  src: GUESS (low)
-    long long unk18;                    // 18
-    char unk20;                         // 20
+    long long growSize;                    // 18  src: GUESS (medium)
+    char isLengthCached;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
-    long long unk28;  // 28
+    long long heap;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cff010_strBuf) == 0x30, "Struct_140cff010_strBuf layout");
 }
@@ -43,24 +43,24 @@ extern "C" unsigned long long sub_140cff010(Struct_140cff010_strBuf* strBuf /* s
             ++srcLen;
         } while (numBuf[srcLen]);
     }
-    if (!strBuf->unk20)
+    if (!strBuf->isLengthCached)
         pos = UTF8Util_GetByteIndex(pos, (const char*)strBuf->buffer, 0xFFFFFFFFFFFFFFFFull);
     s64 newLen = srcLen + oldLen;  // src: GUESS (medium)
     if ((unsigned long long)newLen >= (unsigned long long)strBuf->capacity) {
         long long oldBuf = strBuf->buffer;  // src: GUESS (medium) current data pointer
-        long long newCap = ~(strBuf->unk18 - 1) & (strBuf->unk18 + newLen);  // src: GUESS (medium) grown capacity, aligned
+        long long newCap = ~(strBuf->growSize - 1) & (strBuf->growSize + newLen);  // src: GUESS (medium) grown capacity, aligned
         strBuf->capacity = newCap;
         long long newBuf;  // src: GUESS (medium) reallocated data pointer
         if (oldBuf)
             newBuf = ((long long (*)(void*, long long, long long))GMemory_pGlobalHeap->vtbl->Realloc)(GMemory_pGlobalHeap, oldBuf, newCap);
         else
-            newBuf = (*(long long (**)(void*, long long, long long))(*(char**)strBuf->unk28 + 0x50))((void*)strBuf->unk28, newCap, 0);
+            newBuf = (*(long long (**)(void*, long long, long long))(*(char**)strBuf->heap + 0x50))((void*)strBuf->heap, newCap, 0);
         strBuf->buffer = newBuf;
     }
     memmove((char*)(pos + strBuf->buffer + srcLen), (const char*)(pos + strBuf->buffer), oldLen - pos + 1);
     memcpy((char*)(pos + strBuf->buffer), numBuf, srcLen);
     strBuf->length = newLen;
-    strBuf->unk20 = 0;
+    strBuf->isLengthCached = 0;
     ((char*)strBuf->buffer)[newLen] = 0;
     return formattedLen;  // src: GUESS (low)
 }

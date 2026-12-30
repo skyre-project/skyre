@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_14052ed50_cur) == 0x18, "Struct_14052ed50_cur layout
 namespace {
 // Struct_14052ed50_header: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14052ed50_header {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* head;                        // 00  src: GUESS (medium)
+    void* tail;                        // 08  src: GUESS (medium)
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14052ed50_header) == 0x18, "Struct_14052ed50_header layout");
@@ -30,7 +30,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" void sub_14052ed50(Struct_14052ed50_header* list /* src: GUESS (medium) */) {
     Struct_14052ed50_header* header = list;  // src: GUESS (medium)
-    Struct_14052ed50_cur* node = (Struct_14052ed50_cur*)header->unk00;  // src: GUESS (medium)
+    Struct_14052ed50_cur* node = (Struct_14052ed50_cur*)header->head;  // src: GUESS (medium)
     if (node) {
         do {
             // Unlink the node before freeing it.
@@ -40,7 +40,7 @@ extern "C" void sub_14052ed50(Struct_14052ed50_header* list /* src: GUESS (mediu
             operator_delete_sized(cur, 0x18);
         } while (node);
     }
-    header->unk10 = 0;
-    header->unk00 = 0;
-    header->unk08 = 0;
+    header->count = 0;
+    header->head = 0;
+    header->tail = 0;
 }

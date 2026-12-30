@@ -18,9 +18,9 @@
 namespace {
 // Struct_14014a050_arr_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14014a050_arr_el {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
 };
 }
 
@@ -28,9 +28,9 @@ namespace {
 // Struct_14014a050_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014a050_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // +08
+    unsigned int capacity;  // +08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014a050_arr) == 0x18, "Struct_14014a050_arr layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_14014a050_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14014a050_out {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014a050_out) == 0x10, "Struct_14014a050_out layout");
 }
@@ -116,7 +116,7 @@ extern "C" bool sub_14014a050(EffectSetting* self, TESFile* mod) {
                             if ((char*)(r.cur + 1) <= r.base + r.size) {
                                 volatile unsigned t = *r.cur;
                                 if (r.swap) t = _byteswap_ulong(t);
-                                out->unk08 = t;
+                                out->mappedValue = t;
                                 r.cur = r.cur + 1;
                             }
                         }
@@ -128,20 +128,20 @@ extern "C" bool sub_14014a050(EffectSetting* self, TESFile* mod) {
                         unsigned idx = 0;
                         unsigned long long found = 0;
                         for (;;) {
-                            if (*(unsigned*)&arr->unk10[0] <= idx) {
+                            if (*(unsigned*)&arr->count[0] <= idx) {
                                 if (found == 0) {
                                     AllocFunctor fn;
                                     fn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                                     fn.arr = arr;
-                                    unsigned at = BSTArrayBase_AddUninitialized((char*)&arr->unk10, &fn, arr->unk08, 0x10);
+                                    unsigned at = BSTArrayBase_AddUninitialized((char*)&arr->count, &fn, arr->capacity, 0x10);
                                     fn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                                     if (at != 0xffffffff)
                                         *(Rec16*)&((Struct_14014a050_arr_el*)(FLD<char*>(arr, 0)))[(unsigned long long)at] = *(Rec16*)e;
                                 }
                                 break;
                             }
-                            if (*(unsigned*)&((Struct_14014a050_arr_el*)(FLD<char*>(arr, 0)))[(unsigned long long)idx].unk00 == *e)
-                                found = ((Struct_14014a050_arr_el*)(FLD<char*>(arr, 0)))[(unsigned long long)idx].unk08;
+                            if (*(unsigned*)&((Struct_14014a050_arr_el*)(FLD<char*>(arr, 0)))[(unsigned long long)idx].key == *e)
+                                found = ((Struct_14014a050_arr_el*)(FLD<char*>(arr, 0)))[(unsigned long long)idx].mappedValue;
                             idx++;
                             if (found != 0) break;
                         }

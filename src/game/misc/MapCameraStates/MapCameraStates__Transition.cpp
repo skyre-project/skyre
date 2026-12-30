@@ -23,11 +23,11 @@ namespace {
 // Struct_1409987e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409987e0_this {
     unsigned char _pad_0[0x70];
-    char* unk70;                        // 70
-    float unk78;                        // 78
-    char unk7C;                         // 7C
+    char* worldState;                        // 70  src: GUESS (medium)
+    float thresholdZ;                        // 78  src: GUESS (medium)
+    char hasTriggered;                         // 7C  src: GUESS (medium)
     unsigned char _pad_7D[0x3];
-    unsigned int unk80;  // 80
+    unsigned int moveMode;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1409987e0_this) == 0x88, "Struct_1409987e0_this layout");
@@ -77,7 +77,7 @@ char MapCameraStates__Transition::Exit() {
 // sub_1409987e0  name: MapCameraStates::Transition::Update  // src: LE_MAP (?Update@Transition@MapCameraStates@@MAEXAAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x3 of MapCameraStates::Transition)
 __int64 MapCameraStates__Transition::Update(void* arg /* src: GUESS (low) */) {
     SKD_FN(1409987e0);
-    MapCameraStates__World* inner = (MapCameraStates__World*)((Struct_1409987e0_this*)this)->unk70;  // src: GUESS (medium) sub-object at +0x70
+    MapCameraStates__World* inner = (MapCameraStates__World*)((Struct_1409987e0_this*)this)->worldState;  // src: GUESS (medium) sub-object at +0x70
     if (inner && (int)inner->id == 0) {
         MapCameraStates_World_UpdateLandHeightPick(inner);  // TESForm::UpdateOffsetPosition
         ((TESCameraState*)inner)->GetTranslation(&this->zoomDestination);
@@ -89,17 +89,17 @@ __int64 MapCameraStates__Transition::Update(void* arg /* src: GUESS (low) */) {
         float b;
     } s = {0, 0.0f};  // src: GUESS (medium) out-param filled by the virtual query
     __int64 retVal = ((long long (*)(void*, void*))(*(const MapCameraStates__Transition_vtbl**)this)->GetTranslation)(this, &s.a);  // src: GUESS (medium) virtual query fills s
-    if (!((Struct_1409987e0_this*)this)->unk7C) {  // already triggered once
-        unsigned mode = ((Struct_1409987e0_this*)this)->unk80;  // src: GUESS (medium) 1 = above threshold, 2 = below
+    if (!((Struct_1409987e0_this*)this)->hasTriggered) {  // already triggered once
+        unsigned mode = ((Struct_1409987e0_this*)this)->moveMode;  // src: GUESS (medium) 1 = above threshold, 2 = below
         retVal = mode;
         if (mode == 1) {
-            if (s.b > ((Struct_1409987e0_this*)this)->unk78) {
+            if (s.b > ((Struct_1409987e0_this*)this)->thresholdZ) {
                 retVal = WorldCameraMode_DoCameraMoveTransition();  // Sky::Reset  // src: GUESS (low)
-                ((Struct_1409987e0_this*)this)->unk7C = 1;
+                ((Struct_1409987e0_this*)this)->hasTriggered = 1;
             }
-        } else if (mode == 2 && s.b < ((Struct_1409987e0_this*)this)->unk78) {
+        } else if (mode == 2 && s.b < ((Struct_1409987e0_this*)this)->thresholdZ) {
             WorldCameraMode_UndoCameraMoveTransition();  // TES::ResetSkyAndWeatherState
-            ((Struct_1409987e0_this*)this)->unk7C = 1;
+            ((Struct_1409987e0_this*)this)->hasTriggered = 1;
         }
     }
     return retVal;  // src: GUESS (low)

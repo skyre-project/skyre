@@ -13,9 +13,9 @@ namespace {
 // Struct_141188870_self_h: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141188870_self_h {
     unsigned char _pad_0[0x148];
-    unsigned char unk148[0x290];        // 148
-    unsigned char unk3D8[0x80];         // 3D8
-    unsigned char unk458[0x8];          // 458
+    unsigned char vertexShaders[0x290];        // 148  src: GUESS (medium)
+    unsigned char blendStates[0x80];         // 3D8  src: GUESS (medium)
+    unsigned char rasterizerStates[0x8];          // 458  src: GUESS (medium)
 };
 }
 
@@ -23,10 +23,10 @@ namespace {
 // Struct_141188870_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141188870_a1 {
     unsigned char _pad_0[0xD8];
-    unsigned char unkD8[0xE8];          // D8  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0[0x2F8];        // 1C0  src: SHAPE (embedded object: address only)
-    unsigned char unk4B8[0x64];         // 4B8  src: SHAPE (embedded object: address only)
-    unsigned char unk51C[0x4];          // 51C  src: SHAPE (embedded object: address only)
+    unsigned char savedRenderTarget[0xE8];          // D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char constantData[0x2F8];        // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char userMatrix[0x64];         // 4B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char quadMatrix[0x4];          // 51C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141188870_a1) == 0x520, "Struct_141188870_a1 layout");
 }
@@ -61,7 +61,7 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
     float ady = dy < 0 ? -dy : dy;
     self->unk4B0 = adx;
     self->unk4B4 = ady;
-    vslot<void (*)(void*, int, char*, char*)>(ctx, 0x2C8)(ctx, 1, (char*)((Struct_141188870_a1*)self)->unkD8, (char*)&self->unkE0);
+    vslot<void (*)(void*, int, char*, char*)>(ctx, 0x2C8)(ctx, 1, (char*)((Struct_141188870_a1*)self)->savedRenderTarget, (char*)&self->unkE0);
 
     int R0 = viewInfo[0], R1 = viewInfo[1], R2 = viewInfo[2], R3 = viewInfo[3], R4 = viewInfo[4], R5 = viewInfo[5], R6 = viewInfo[6], R7 = viewInfo[7], R8 = viewInfo[8],
         R9 = viewInfo[9];
@@ -175,7 +175,7 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
     self->unk4E0 = m1;
     self->unk4D8 = -1.0f - (m0 * visibleLeft);
     self->unk4E4 = 1.0f - (m1 * visibleTop);
-    GMatrix2D_Append(&self->unk4D0, (float*)((Struct_141188870_a1*)self)->unk4B8);
+    GMatrix2D_Append(&self->unk4D0, (float*)((Struct_141188870_a1*)self)->userMatrix);
 
     long long* unk728 = (long long*)&self->unk728;
     GArrayDataBase_GRenderer_BlendType_Resize(unk728, 0);
@@ -199,7 +199,7 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
         if (unk720 < 0xF)
             idx = unk720;
         vslot<void (*)(void*, long long, void*, unsigned)>(ctx, 0x118)(
-            ctx, ((long long*)((Struct_141188870_self_h*)self)->unk3D8)[kBlendModeToBlendStateIndex[idx]], destination, 0xFFFFFFFFu);
+            ctx, ((long long*)((Struct_141188870_self_h*)self)->blendStates)[kBlendModeToBlendStateIndex[idx]], destination, 0xFFFFFFFFu);
     }
     self->unk718 = 1;
     self->unk71C = 1;
@@ -215,7 +215,7 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
         unkCC = 1;
     if (self->unkCC != unkCC) {
         self->unkCC = unkCC;
-        vslot<void (*)(void*, long long, int, int)>(ctx, 0x58)(ctx, ((long long*)((Struct_141188870_self_h*)self)->unk148)[unkCC], 0, 0);
+        vslot<void (*)(void*, long long, int, int)>(ctx, 0x58)(ctx, ((long long*)((Struct_141188870_self_h*)self)->vertexShaders)[unkCC], 0, 0);
     }
     if (self->unkD0 != 1) {
         vslot<void (*)(void*, long long, int, int)>(ctx, 0x48)(ctx, self->unk248, 0, 0);

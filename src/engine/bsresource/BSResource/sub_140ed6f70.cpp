@@ -11,7 +11,7 @@ namespace {
 // Struct_140ed6f70_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed6f70_owner {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* currentBlock;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed6f70_owner) == 0x40, "Struct_140ed6f70_owner layout");
 }
@@ -19,13 +19,13 @@ static_assert(sizeof(Struct_140ed6f70_owner) == 0x40, "Struct_140ed6f70_owner la
 namespace {
 // Struct_140ed6f70_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed6f70_block {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long position;                    // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* buffer;                        // 10  src: GUESS (medium)
     unsigned int length;                 // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    void* dataStart;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed6f70_block) == 0x28, "Struct_140ed6f70_block layout");
 }
@@ -44,31 +44,31 @@ extern "C" unsigned sub_140ed6f70(Struct_140ed6f70_owner* owner /* src: GUESS (m
     s64 mask = alignment - 1LL;  // src: GUESS (high) alignment mask
     long long off = pos & mask;  // src: GUESS (high) offset of request inside aligned block
     s64 base = pos - off;  // src: GUESS (high) aligned start position
-    block->unk00 = base;
+    block->position = base;
     unsigned long long need = -(long long)alignment & (off + mask + len);  // src: GUESS (high) aligned read size
-    if (block->unk08 < need) {
-        owner->unk38 = 0;
+    if (block->capacity < need) {
+        owner->currentBlock = 0;
         return 5;
     } else {
-        char* data = (char*)block->unk10;  // src: GUESS (medium) block buffer base
-        block->unk20 = &data[off];
+        char* data = (char*)block->buffer;  // src: GUESS (medium) block buffer base
+        block->dataStart = &data[off];
         int readStatus = BSSystemFile_DoReadAsync(state, data, need, base, owner);  // src: GUESS (medium) read result code
         *state &= 0xA0000000;
         *state |= readStatus;
         if (readStatus) {
             if (readStatus != 1) {
                 if (readStatus == 2) {
-                    owner->unk38 = block;
+                    owner->currentBlock = block;
                     return 1;
                 }
                 if (readStatus == 4) {
-                    owner->unk38 = block;
+                    owner->currentBlock = block;
                     return 2;
                 }
             }
             retval = 3;
         }
-        owner->unk38 = block;
+        owner->currentBlock = block;
         return retval;  // src: GUESS (low)
     }
 }

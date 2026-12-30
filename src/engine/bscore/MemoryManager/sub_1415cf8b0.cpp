@@ -7,14 +7,14 @@ namespace {
 struct Struct_1415cf8b0_entry {
     void* dispatchPtr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long nameCapacity;           // 18  src: GUESS (medium)
+    unsigned long long itemsBegin;           // 20  src: GUESS (medium)
+    unsigned long long itemsEnd;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    unsigned int unk50;  // 50
+    unsigned int categoryId;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
     unsigned long long pendingLimit;           // 58  src: GUESS (low)
-    char unk60;                         // 60
+    char isComplete;                         // 60  src: GUESS (medium)
     unsigned char _pad_61[0x3];
     unsigned int unk64;  // 64
 };
@@ -29,22 +29,22 @@ extern "C" void sub_1415cf8b0() {
     for (unsigned __int64 entryIndex = 0; (unsigned int)entryIndex < g_StaticInit_TeardownHolder_BSTArrayBase; entryIndex = (unsigned int)(entryIndex + 1)) {  // src: GUESS (medium)
         unsigned int waitParam = 0xA;  // src: GUESS (low) default value passed as 3rd arg
         Struct_1415cf8b0_entry* entry = (Struct_1415cf8b0_entry*)*(char**)(g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator + 8 * entryIndex);  // src: GUESS (medium)
-        if (!entry->unk60) {
+        if (!entry->isComplete) {
             unsigned __int64 pendingLimit = entry->pendingLimit;  // src: GUESS (low)
             if (pendingLimit) {
                 // count of already-completed items, derived from the (end - begin) >> 3 span
-                unsigned __int64 completedCount = (entry->unk28 - entry->unk20) >> 3;  // src: GUESS (low)
+                unsigned __int64 completedCount = (entry->itemsEnd - entry->itemsBegin) >> 3;  // src: GUESS (low)
                 if (completedCount >= pendingLimit) {
-                    entry->unk60 = 1;  // mark entry as drained
+                    entry->isComplete = 1;  // mark entry as drained
                     continue;
                 }
                 waitParam = (unsigned int)pendingLimit - (unsigned int)completedCount;
                 if (waitParam > 0x96u) waitParam = 0x96u;  // clamp to 150
             }
             char* dispatchPtr = *(char**)(g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator + 8 * entryIndex);  // src: GUESS (low)
-            if (entry->unk18 >= 0x10)
+            if (entry->nameCapacity >= 0x10)
                 dispatchPtr = (char*)entry->dispatchPtr;  // inline buffer vs. heap pointer
-            RequestMarketplaceCategoryItems(entry->unk50, dispatchPtr, waitParam, entry->unk64);
+            RequestMarketplaceCategoryItems(entry->categoryId, dispatchPtr, waitParam, entry->unk64);
         }
     }
 }

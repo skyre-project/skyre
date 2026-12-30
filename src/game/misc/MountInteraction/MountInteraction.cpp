@@ -81,7 +81,7 @@ namespace {
 // Struct_14073d090_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073d090_obj {
     char* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073d090_obj) == 0x10, "Struct_14073d090_obj layout");
 }
@@ -90,8 +90,8 @@ namespace {
 // Struct_14073d300_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073d300_holder {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073d300_holder) == 0x2C, "Struct_14073d300_holder layout");
 }
@@ -190,8 +190,8 @@ namespace {
 // Struct_14073d090_actorRefr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073d090_actorRefr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    Struct_14073d090_unk38* unk38;      // 38
+    unsigned char handleRefObject[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_14073d090_unk38* animGraphHolder;      // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073d090_actorRefr) == 0x40, "Struct_14073d090_actorRefr layout");
 }
@@ -200,9 +200,9 @@ namespace {
 // Struct_14073d300_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073d300_obj {
     unsigned char _pad_0[0x20];
-    Struct_14073d300_unk20* unk20;      // 20
-    unsigned char unk28[0xA0];          // 28  src: SHAPE (embedded object: address only)
-    unsigned int unkC8;                 // C8
+    Struct_14073d300_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0xA0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int stateFlags;                 // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_14073d300_obj) == 0xD0, "Struct_14073d300_obj layout");
@@ -607,8 +607,8 @@ unsigned int MountInteraction::DesyncImpl(bool skipRefresh /* src: GUESS (medium
         Struct_14073d090_actorRefr* targetObj = (Struct_14073d090_actorRefr*)targetGuard.p;  // src: GUESS (medium)
         if (targetObj) {
             if (actorRefr) {
-                if ((*(bool (**)(void*, char**))(actorRefr->unk38)->unk10)(&actorRefr->unk38, &actorNode)) {
-                    if ((*(bool (**)(void*, char**))(targetObj->unk38)->unk10)(&targetObj->unk38, &targetNode)) {
+                if ((*(bool (**)(void*, char**))(actorRefr->animGraphHolder)->unk10)(&actorRefr->animGraphHolder, &actorNode)) {
+                    if ((*(bool (**)(void*, char**))(targetObj->animGraphHolder)->unk10)(&targetObj->animGraphHolder, &targetNode)) {
                         char* outBuf = (char*)&this->copyOnMountChannelA;  // src: GUESS (low) -- passed as third arg
                         BSAnimationGraphManager_RemoveDependentManager((BSAnimationGraphManager*)actorNode, &targetNode, outBuf);
                         char** handles = (char**)(*(void**)&this->copyOnMountChannelA);  // src: GUESS (low) -- array at +0x20
@@ -618,7 +618,7 @@ unsigned int MountInteraction::DesyncImpl(bool skipRefresh /* src: GUESS (medium
                                 size_t remaining = count;  // src: GUESS (low)
                                 do {
                                     Struct_14073d090_obj* obj = (Struct_14073d090_obj*)*handles;  // src: GUESS (low)
-                                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                                     ++handles;
                                     --remaining;
@@ -633,7 +633,7 @@ unsigned int MountInteraction::DesyncImpl(bool skipRefresh /* src: GUESS (medium
         release_ref(targetNode);
         release_ref(actorNode);
         if (actorRefr)
-            release_obj((char*)&actorRefr->unk20);
+            release_obj((char*)&actorRefr->handleRefObject);
     }
     return (unsigned int)(bool)(hadFirst);
 }
@@ -671,7 +671,7 @@ unsigned MountInteraction::Process() {
     Struct_14073d300_holder* holder = 0;  // src: GUESS (medium) second ref-counted object filled by ::RefrInteraction_GetTargetAsActor
     Struct_14073d300_obj* obj = target;  // src: GUESS (medium) working copy of target
     if (target && (int)Actor_GetProcessLevel_af250((char*)target) <= 1 && this->GetTargetAsActor((void**)&holder)) {
-        if ((((obj->unkC8) & 0x3C000) - 0xC000) & 0xFFFEFFFF) {
+        if ((((obj->stateFlags) & 0x3C000) - 0xC000) & 0xFFFEFFFF) {
             MountInteraction* selfRef = this;  // src: GUESS (medium) temporary ref to this
             _InterlockedIncrement((volatile long*)&this->_refCount);
             RefrInteraction_EndInteraction((long long*)&selfRef, 2);
@@ -685,15 +685,15 @@ unsigned MountInteraction::Process() {
         }
     }
     if (holder) {
-        NiRefObject* holderInner = (NiRefObject*)&holder->unk20;  // src: GUESS (medium) embedded object of holder
+        NiRefObject* holderInner = (NiRefObject*)&holder->handleRefObject;  // src: GUESS (medium) embedded object of holder
         // release holder's embedded ref; destroy on last release
-        if (((_InterlockedExchangeAdd((volatile long*)&holder->unk28, -1) - 1) & 0x3FF) == 0)
+        if (((_InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) - 1) & 0x3FF) == 0)
             holderInner->DeleteThis();
         obj = target;
     }
     // release the final ref on obj; destroy on last release
-    if (obj && ((_InterlockedExchangeAdd((volatile long*)&obj->unk28, -1) - 1) & 0x3FF) == 0)
-        ((NiRefObject*)&obj->unk20)->DeleteThis();
+    if (obj && ((_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1) & 0x3FF) == 0)
+        ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
     return result;
 }
 

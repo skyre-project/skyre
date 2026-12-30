@@ -25,11 +25,11 @@ namespace {
 // Struct_140bb40f0_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140bb40f0_unk00 {
     unsigned char _pad_0[0xA];
-    signed char unk0A;  // 0A
+    signed char isActive;  // 0A  src: GUESS (low)
     unsigned char _pad_B[0x5];
-    long long unk10;  // 10
+    long long generator;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x2];
-    signed char unk1A;  // 1A
+    signed char isTransitionActive;  // 1A  src: GUESS (low)
 };
 }
 
@@ -64,7 +64,7 @@ namespace {
 // Struct_140bb3da0_arContext: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb3da0_arContext {
     unsigned char _pad_0[0x30];
-    unsigned char unk30;  // 30
+    unsigned char updateFlags;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb3da0_arContext) == 0x31, "Struct_140bb3da0_arContext layout");
 }
@@ -113,10 +113,10 @@ namespace {
 // Struct_140bb3da0_t3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3da0_t3 {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int duration;  // 50  src: GUESS (low) (field of hkbBlendingTransitionEffect)
     unsigned char _pad_54[0x2C];
-    int unk80;                          // 80
-    int unk84;                          // 84
+    int timeRemaining;                          // 80  src: GUESS (low) (field of hkbBlendingTransitionEffect)
+    int timeInTransition;                          // 84  src: GUESS (low) (field of hkbBlendingTransitionEffect)
 };
 static_assert(sizeof(Struct_140bb3da0_t3) == 0x88, "Struct_140bb3da0_t3 layout");
 }
@@ -124,7 +124,7 @@ static_assert(sizeof(Struct_140bb3da0_t3) == 0x88, "Struct_140bb3da0_t3 layout")
 namespace {
 // Struct_140bb42e0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb42e0_cursor {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -135,8 +135,8 @@ static_assert(sizeof(Struct_140bb42e0_cursor) == 0x18, "Struct_140bb42e0_cursor 
 namespace {
 // Struct_140bb42e0_cursor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb42e0_cursor2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int endTime;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -200,8 +200,8 @@ namespace {
 // Struct_140bb4400_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb4400_ctx {
     unsigned char _pad_0[0x98];
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
+    void* nodeInfos;                        // 98  src: GUESS (medium)
+    void* nodeIndexMap;                        // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb4400_ctx) == 0xA8, "Struct_140bb4400_ctx layout");
 }
@@ -210,9 +210,9 @@ namespace {
 // Struct_140bb4400_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb4400_entry {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int sharedIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
-    unsigned char unk89;  // 89
+    unsigned char isShared;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140bb4400_entry) == 0x90, "Struct_140bb4400_entry layout");
@@ -234,7 +234,7 @@ namespace {
 struct Struct_140bb40f0_arr {
     unsigned char _pad_0[0x8];
     int usedCount;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb40f0_arr) == 0x10, "Struct_140bb40f0_arr layout");
 }
@@ -473,16 +473,16 @@ void BSCyclicBlendTransitionGenerator::handleEvent(char* arContext /* name src: 
                         char* fromEffect = (char*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
                         ((void (*)(void*, void*))(*(const hkbTransitionEffect_vtbl**)fromEffect)->setFromGenerator)(fromEffect, this->transitionBlenderGenerator);
                         Struct_140bb3da0_t3* effectState = (Struct_140bb3da0_t3*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
-                        effectState->unk80 = effectState->unk50;
-                        effectState->unk84 = 0;
+                        effectState->timeRemaining = effectState->duration;
+                        effectState->timeInTransition = 0;
                     }
-                    ((Struct_140bb3da0_arContext*)arContext)->unk30 |= kInt8_2;
+                    ((Struct_140bb3da0_arContext*)arContext)->updateFlags |= kInt8_2;
                 }
             }
         }
     } else if (*aEvent == this->eventToFreezeBlendValueId) {
         this->currentMode = 1;
-        ((Struct_140bb3da0_arContext*)arContext)->unk30 |= kInt8_2;
+        ((Struct_140bb3da0_arContext*)arContext)->updateFlags |= kInt8_2;
         bool found = false;  // src: GUESS (medium) binding-name search result
         hkbBindable* gen = (hkbBindable*)BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(this, (Struct_140b1bff0*)arContext, this->blenderGenerator);  // src: GUESS (medium) generator lookup
         hkbVariableBindingSet* bind = (hkbVariableBindingSet*)(gen ? (char*)gen->variableBindingSet : nullptr);  // src: GUESS (medium) variable binding set
@@ -549,7 +549,7 @@ __int64 BSCyclicBlendTransitionGenerator::getChildren(unsigned char aFlags /* na
     bindableCount = BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren(this);  // src: GUESS (low)
     arr = (Struct_140bb40f0_arr*)arChildrenInfo->unk00;
     usedCount = bindableCount;
-    capacity = arr->unk0C & 0x3fffffff;
+    capacity = arr->capacityAndFlags & 0x3fffffff;
     if (capacity < (int)bindableCount) {
         int grownCap = 2 * capacity;  // src: GUESS (low) doubled growth
         int newCap = bindableCount;  // src: GUESS (low)
@@ -563,14 +563,14 @@ __int64 BSCyclicBlendTransitionGenerator::getChildren(unsigned char aFlags /* na
     if (unk50Val) {
         **(long long**)arChildrenInfo->unk00 = unk50Val;
         bindableCount = (long long)arChildrenInfo->unk00;
-        ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->unk00))->unk0A = flagBit;
+        ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->unk00))->isActive = flagBit;
     }
     if (this->currentMode == 2) {
         unk90Val = (long long)this->transitionBlenderGenerator;
         if (unk90Val) {
-            ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->unk00))->unk10 = unk90Val;
+            ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->unk00))->generator = unk90Val;
             bindableCount = (long long)arChildrenInfo->unk00;
-            ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->unk00))->unk1A = flagBit;
+            ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->unk00))->isTransitionActive = flagBit;
         }
     }
     arChildrenInfo->unk0A = flagBit;
@@ -584,7 +584,7 @@ unsigned long long* BSCyclicBlendTransitionGenerator::Generate(Opaque_140bb42e0_
     Struct_140bb3c80_tls* tlsTrace = (Struct_140bb3c80_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) TLS trace buffer
     Struct_140bb42e0_cursor* cursor = (Struct_140bb42e0_cursor*)tlsTrace->cursor;  // src: GUESS (medium) trace write cursor
     if ((unsigned long long)cursor < tlsTrace->bufferEnd) {
-        cursor->unk00 = str_TtBSCyclicBlendTransitionGeneratorGenerate;
+        cursor->timerName = str_TtBSCyclicBlendTransitionGeneratorGenerate;
         unsigned long long tsc = __rdtsc();  // src: GUESS (medium) timestamp
         cursor->tsc = tsc;
         tlsTrace->cursor = (unsigned long long)&cursor->unk10;
@@ -602,9 +602,9 @@ unsigned long long* BSCyclicBlendTransitionGenerator::Generate(Opaque_140bb42e0_
     Struct_140bb3c80_tls* tlsAfter = result;  // src: GUESS (medium) same buffer
     Struct_140bb42e0_cursor2* cursor2 = (Struct_140bb42e0_cursor2*)result->cursor;  // src: GUESS (medium) trace write cursor
     if ((unsigned long long)cursor2 < result->bufferEnd) {
-        cursor2->unk00 = str_Et;
+        cursor2->timerName = str_Et;
         result = (Struct_140bb3c80_tls*)__rdtsc();
-        cursor2->unk08 = (unsigned int)(unsigned long long)result;
+        cursor2->endTime = (unsigned int)(unsigned long long)result;
         tlsAfter->cursor = (unsigned long long)&cursor2->unk10;
     }
     return (unsigned long long*)result;
@@ -623,11 +623,11 @@ void* BSCyclicBlendTransitionGenerator::UpdateSync(char* context /* src: GUESS (
     Struct_140bb4400_ctx* ctx = contextData->context;  // src: GUESS (low)
     if ((unsigned char)node->cloneState == 2)
         node = (BGSGamebryoSequenceGenerator*)hkbBehaviorGraph_getNodeClone_ce660((char*)ctx, (char*)node);
-    int index = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)ctx->unkA0, (char*)node, 0);  // src: GUESS (low)
-    Struct_140bb4400_entry* table = *(Struct_140bb4400_entry**)(ctx->unk98);  // src: GUESS (low)
+    int index = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)ctx->nodeIndexMap, (char*)node, 0);  // src: GUESS (low)
+    Struct_140bb4400_entry* table = *(Struct_140bb4400_entry**)(ctx->nodeInfos);  // src: GUESS (low)
     Struct_140bb4400_entry* entry = table + (long long)index;  // src: GUESS (low)
-    if (entry->unk89)
-        entry = table + (long long)entry->unk68;
+    if (entry->isShared)
+        entry = table + (long long)entry->sharedIndex;
     hkString_memCpy(outBuffer, (char*)entry, (char*)0x50);
     ((Struct_140bb4400_outBuffer*)outBuffer)->unk4E = 0;
     return outBuffer;

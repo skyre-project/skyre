@@ -178,7 +178,7 @@ namespace {
 // Struct_141058280_dstParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058280_dstParent {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058280_dstParent) == 0x28, "Struct_141058280_dstParent layout");
 }
@@ -187,7 +187,7 @@ namespace {
 // Struct_141058280_srcParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058280_srcParent {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058280_srcParent) == 0x28, "Struct_141058280_srcParent layout");
 }
@@ -301,7 +301,7 @@ namespace {
 // Struct_141058280_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141058280_state {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058280_state) == 0x6C, "Struct_141058280_state layout");
 }
@@ -310,7 +310,7 @@ namespace {
 // Struct_141058280_dstNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141058280_dstNode {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;  // 20
+    unsigned short flags;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058280_dstNode) == 0x22, "Struct_141058280_dstNode layout");
 }
@@ -390,7 +390,7 @@ namespace {
 // Struct_141058280_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141058280_target {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long localFrame;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xB4];
     char unkFC;  // FC
     unsigned char _pad_FD[0x3];
@@ -1215,24 +1215,24 @@ void bhkRigidBody::CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, c
     Struct_141058280_target* target = (Struct_141058280_target*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
     if ((*(unsigned short*)&this->world >> 9) & 1)
         target->unkFC = 1;
-    float stateValue = ((Struct_141058280_state*)state)->unk68;  // src: GUESS (medium)
+    float stateValue = ((Struct_141058280_state*)state)->scale;  // src: GUESS (medium)
     float zeroF = kFloat_1_copy10;  // src: GUESS (medium)
     if (stateValue != zeroF)
         bhkRigidBody_ApplyScale(target, stateValue);
-    target->unk40 = (unsigned long long)((hkpEntity*)this->referencedObject)->localFrame;
+    target->localFrame = (unsigned long long)((hkpEntity*)this->referencedObject)->localFrame;
     bhkWorldObject_CopyMembers(this, dstNode, state);
-    ((Struct_141058280_dstNode*)dstNode)->unk20 =
-        (((Struct_141058280_dstNode*)dstNode)->unk20 | *(unsigned short*)&this->world) & 0xFC07;
+    ((Struct_141058280_dstNode*)dstNode)->flags =
+        (((Struct_141058280_dstNode*)dstNode)->flags | *(unsigned short*)&this->world) & 0xFC07;
     unsigned srcFlags = 0;  // src: GUESS (medium)
     Struct_141058280_srcParent* srcParent = (Struct_141058280_srcParent*)this->referencedObject;  // src: GUESS (medium)
-    hkpCollidable* srcParentData = (hkpCollidable*)&srcParent->unk20;  // src: GUESS (low)
+    hkpCollidable* srcParentData = (hkpCollidable*)&srcParent->collidable;  // src: GUESS (low)
     if (!srcParent) srcParentData = 0;
     if (srcParent && srcParentData)
         srcFlags = srcParentData->broadPhaseHandle.collisionFilterInfo;
-    if (((srcFlags >> 13) & 1) || ((Struct_141058280_state*)state)->unk68 != zeroF) {
+    if (((srcFlags >> 13) & 1) || ((Struct_141058280_state*)state)->scale != zeroF) {
         unsigned dstFlags = 0;  // src: GUESS (medium)
         Struct_141058280_dstParent* dstParent = (Struct_141058280_dstParent*)*(char**)&((bhkRefObject*)dstNode)->referencedObject;  // src: GUESS (medium)
-        hkpCollidable* dstParentData = (hkpCollidable*)&dstParent->unk20;  // src: GUESS (low)
+        hkpCollidable* dstParentData = (hkpCollidable*)&dstParent->collidable;  // src: GUESS (low)
         if (!dstParent) dstParentData = 0;
         if (dstParent && dstParentData)
             dstFlags = dstParentData->broadPhaseHandle.collisionFilterInfo;

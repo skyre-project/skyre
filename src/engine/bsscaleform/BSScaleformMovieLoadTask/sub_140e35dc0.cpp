@@ -8,8 +8,8 @@ struct Opaque_140e355a0_ctx;
 namespace {
 // Struct_140e35dc0_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e35dc0_args {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned long long count;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e35dc0_args) == 0x10, "Struct_140e35dc0_args layout");
 }
@@ -40,10 +40,10 @@ extern "C" __int64 sub_140e35dc0(Opaque_140e355a0_ctx* self /* src: GUESS (low) 
     int chLast2;  // src: GUESS (medium)
     s64 compareLen;  // src: GUESS (medium)
     const char* expectedFalse;  // src: GUESS (medium)
-    arg = (int*)args->unk00;
+    arg = (int*)args->entries;
     itemIndex = 0;
     result = 0;
-    if (*arg != 2 || (result = 1, args->unk08 >= 2)) {
+    if (*arg != 2 || (result = 1, args->count >= 2)) {
         result *= 3;
         argType = arg[2 * result];
         if (!argType || (argType == 1 && *(unsigned long long*)&arg[2 * result + 4] > 2)) {
@@ -103,16 +103,16 @@ extern "C" __int64 sub_140e35dc0(Opaque_140e355a0_ctx* self /* src: GUESS (low) 
                 LABEL_39:
                     diffFalse = chLast2 - (int)result;
                 LABEL_40:
-                    if (!diffFalse && items->unk08) {
+                    if (!diffFalse && items->count) {
                         do
-                            result = GFxTextFormat_SetKerning(((void**)items->unk00)[itemIndex++], false);
-                        while (itemIndex < items->unk08);
+                            result = GFxTextFormat_SetKerning(((void**)items->entries)[itemIndex++], false);
+                        while (itemIndex < items->count);
                     }
                 }
-            } else if (items->unk08) {
+            } else if (items->count) {
                 do
-                    result = GFxTextFormat_SetKerning(((void**)items->unk00)[itemIndex++], true);
-                while (itemIndex < items->unk08);
+                    result = GFxTextFormat_SetKerning(((void**)items->entries)[itemIndex++], true);
+                while (itemIndex < items->count);
             }
         }
     }

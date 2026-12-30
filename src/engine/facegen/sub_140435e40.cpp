@@ -6,12 +6,12 @@ namespace {
 // Struct_140435e40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140435e40_self {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (low)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long entries;           // 28  src: GUESS (low)
+    unsigned int lock;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
     char unk38;  // 38
     unsigned char _pad_39[0x7];
@@ -23,11 +23,11 @@ extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 
 extern "C" char* sub_140435e40(Struct_140435e40_self* self /* src: GUESS (high) */) {
     try {
-        (*(unsigned long long*)&self->unk0C) = 0;
-        self->unk14 = 0;
-        self->unk18 = g_BSFaceGenKeyframeMultiple_ctor_data;
-        self->unk28 = 0;
-        BSReadWriteLock_ctor(&self->unk30);  // src: GUESS (low)
+        (*(unsigned long long*)&self->capacity) = 0;
+        self->lastFreeIndex = 0;
+        self->sentinel = g_BSFaceGenKeyframeMultiple_ctor_data;
+        self->entries = 0;
+        BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
         self->unk38 = 0;
     } catch (...) {
         throw;

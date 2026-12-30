@@ -14,7 +14,7 @@ namespace {
 // Struct_1408f17a0_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f17a0_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f17a0_oldObj) == 0x10, "Struct_1408f17a0_oldObj layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1408f17a0_oldObj) == 0x10, "Struct_1408f17a0_oldObj 
 namespace {
 // Struct_1408f17a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f17a0_slot {
-    void* unk00;  // 00
+    void* request;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f17a0_slot) == 0x8, "Struct_1408f17a0_slot layout");
 }
@@ -37,20 +37,20 @@ extern "C" CombatPathingRequestMultiGoal* sub_1408f17a0(Struct_1408f17a0_slot* s
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     obj = (CombatPathingRequestMultiGoal*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, 0);
     if (obj)
-        obj = obj->CopyFrom((char*)slot->unk00);  // copy the current slot contents into the new object
-    oldObj = (Struct_1408f17a0_oldObj*)slot->unk00;
+        obj = obj->CopyFrom((char*)slot->request);  // copy the current slot contents into the new object
+    oldObj = (Struct_1408f17a0_oldObj*)slot->request;
     // same object already in the slot: nothing to swap
-    if (obj == slot->unk00)
-        return (CombatPathingRequestMultiGoal*)(slot->unk00);  // src: GUESS (low)
+    if (obj == slot->request)
+        return (CombatPathingRequestMultiGoal*)(slot->request);  // src: GUESS (low)
     // take a reference on the new object before publishing it
     if (obj)
         _InterlockedIncrement((volatile long*)&obj->_refCount);
-    slot->unk00 = obj;
+    slot->request = obj;
     if (oldObj) {
         // refcount drop; last reference releases via vtable slot 0
-        if (_InterlockedExchangeAdd((volatile long*)oldObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)oldObj->refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
-        return (CombatPathingRequestMultiGoal*)(slot->unk00);  // src: GUESS (low)
+        return (CombatPathingRequestMultiGoal*)(slot->request);  // src: GUESS (low)
     }
     return obj;
 }

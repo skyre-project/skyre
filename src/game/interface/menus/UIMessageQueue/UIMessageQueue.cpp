@@ -26,14 +26,14 @@ namespace {
 // Struct_14116e030_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14116e030_this_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // 10
+    unsigned char message[0x10];  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14116e030_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14116e030_slotPtr {
-    void* unk00;  // 00
+    void* message;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116e030_slotPtr) == 0x8, "Struct_14116e030_slotPtr layout");
 }
@@ -43,7 +43,7 @@ namespace {
 struct Struct_14116e030_entry {
     void* unk00;                        // 00
     char unk08;                         // 08
-    char unk09;                         // 09
+    char isPooled;                         // 09  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14116e030_entry) == 0x10, "Struct_14116e030_entry layout");
@@ -226,7 +226,7 @@ namespace {
 // Struct_14116e0d0_entries_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14116e0d0_entries_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char entries[0x8];  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -234,8 +234,8 @@ namespace {
 struct Struct_14116e0d0_queue {
     unsigned char _pad_0[0x8];
     unsigned char messages[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x328];         // 10  src: SHAPE (embedded object: address only)
-    int unk338;                         // 338
+    unsigned char lock[0x328];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int count;                         // 338  src: GUESS (medium)
     unsigned char _pad_33C[0x4];
     unsigned int index;  // 340  src: GUESS (low)
 };
@@ -244,8 +244,8 @@ static_assert(sizeof(Struct_14116e0d0_queue) == 0x344, "Struct_14116e0d0_queue l
 namespace {
 // Struct_14116e0d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14116e0d0_entry {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long menuName;                    // 00  src: GUESS (medium)
+    int messageType;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14116e0d0_entry) == 0x10, "Struct_14116e0d0_entry layout");
@@ -299,15 +299,15 @@ long long UIMessageQueue::ProcessCommands() {
             if (slot >= 0x40) {
                 break;
             }
-            Struct_14116e030_slotPtr* slotPtr = (Struct_14116e030_slotPtr*)&((Struct_14116e030_this_el*)this)[(unsigned long long)(slot + 0x1c)].unk10[0];  // src: GUESS (medium)
-            Struct_14116e030_entry* entry = (Struct_14116e030_entry*)slotPtr->unk00;  // src: GUESS (medium)
+            Struct_14116e030_slotPtr* slotPtr = (Struct_14116e030_slotPtr*)&((Struct_14116e030_this_el*)this)[(unsigned long long)(slot + 0x1c)].message[0];  // src: GUESS (medium)
+            Struct_14116e030_entry* entry = (Struct_14116e030_entry*)slotPtr->message;  // src: GUESS (medium)
             if (!entry) {
                 goto clear;
             }
-            if (!entry->unk09) {
+            if (!entry->isPooled) {
                 lastResult = (long long)((PolymorphicObject*)entry)->DeletingDtor(1);
             clear:
-                slotPtr->unk00 = 0;
+                slotPtr->message = 0;
             } else {
                 entry->unk08 = 0;
             }
@@ -452,15 +452,15 @@ long long UIMessageQueue::HasMessage(clib::BSFixedString* key /* src: GUESS (med
     char* entries = (char*)&queue->messages;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (medium)
     // spin-lock acquire on queue+0x10
-    while (_InterlockedCompareExchange((volatile long*)&queue->unk10, 1, 0));
+    while (_InterlockedCompareExchange((volatile long*)&queue->lock, 1, 0));
     _mm_mfence();
-    int remaining = queue->unk338;  // src: GUESS (medium)
+    int remaining = queue->count;  // src: GUESS (medium)
     unsigned index = queue->index;  // src: GUESS (medium)
     if (remaining) {
         for (;;) {
             --remaining;
-            Struct_14116e0d0_entry* entry = (Struct_14116e0d0_entry*)*ARRAY_ELEMENT(char*, ((Struct_14116e0d0_entries_h*)entries)->unk10, index);  // src: GUESS (medium)
-            if ((!BSFixedString_length(key) || entry->unk00 == (long long)key->data) && entry->unk08 == id) {
+            Struct_14116e0d0_entry* entry = (Struct_14116e0d0_entry*)*ARRAY_ELEMENT(char*, ((Struct_14116e0d0_entries_h*)entries)->entries, index);  // src: GUESS (medium)
+            if ((!BSFixedString_length(key) || entry->menuName == (long long)key->data) && entry->messageType == id) {
                 found = 1;
                 break;
             }
@@ -471,6 +471,6 @@ long long UIMessageQueue::HasMessage(clib::BSFixedString* key /* src: GUESS (med
     }
     _mm_mfence();
     // spin-lock release
-    _InterlockedCompareExchange((volatile long*)&queue->unk10, 0, 1);
+    _InterlockedCompareExchange((volatile long*)&queue->lock, 0, 1);
     return found;  // src: GUESS (low)
 }

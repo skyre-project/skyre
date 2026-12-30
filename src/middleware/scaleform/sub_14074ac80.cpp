@@ -8,7 +8,7 @@ namespace {
 // Struct_14074ac80_data_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14074ac80_data_c {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* ownerQuest;  // 08  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_14074ac80_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14074ac80_data {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* ownerQuest;  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,14 +24,14 @@ namespace {
 // Struct_14074ac80_data_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14074ac80_data_b {
     unsigned char _pad_0[0xDF];
-    unsigned char unkDF;  // DF
+    unsigned char questType;  // DF  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14074ac80_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074ac80_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char objectives[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14074ac80_data_el) == 0x10, "Struct_14074ac80_data_el layout");
@@ -41,7 +41,7 @@ namespace {
 // Struct_14074ac80_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074ac80_v3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int state;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14074ac80_v3) == 0x10, "Struct_14074ac80_v3 layout");
 }
@@ -58,12 +58,12 @@ extern "C" unsigned char sub_14074ac80(PlayerCharacter* self) {
         data = nullptr;
     while (1) {
         uint64_t objectiveCount = (*(clib::BSTScatterTable*)(&self->objectives.capacity)).pad08;
-        char* objectivesEnd = (unsigned int)objectiveCount ? (char*)((Struct_14074ac80_data_el*)self->objectives.data)[objectiveCount].unk00 : nullptr;
+        char* objectivesEnd = (unsigned int)objectiveCount ? (char*)((Struct_14074ac80_data_el*)self->objectives.data)[objectiveCount].objectives : nullptr;
         if ((char*)data == objectivesEnd)
             break;
-        if (TESQuest_GetActive(((Struct_14074ac80_data*)(*(char**)data))->unk08) &&
-            (((Struct_14074ac80_data_b*)(((Struct_14074ac80_data_c*)(*(char**)data))->unk08))->unkDF != 6 ||
-             (g_BGSQuestObjective_SetState_flag && data->unk0C == 1))) {
+        if (TESQuest_GetActive(((Struct_14074ac80_data*)(*(char**)data))->ownerQuest) &&
+            (((Struct_14074ac80_data_b*)(((Struct_14074ac80_data_c*)(*(char**)data))->ownerQuest))->questType != 6 ||
+             (g_BGSQuestObjective_SetState_flag && data->state == 1))) {
             result = 1;
         }
         ++data;

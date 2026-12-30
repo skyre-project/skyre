@@ -12,7 +12,7 @@ namespace {
 // Struct_14098efd0_msg_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098efd0_msg_2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* text;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098efd0_msg_2) == 0x20, "Struct_14098efd0_msg_2 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14098efd0_msg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098efd0_msg {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int messageType;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098efd0_msg) == 0x24, "Struct_14098efd0_msg layout");
 }
@@ -145,26 +145,26 @@ BSEventNotifyControl UISaveLoadManager::QueueRecordMessage(Opaque_14098efd0_reco
             if (idx != 1) goto L15;
             if (BSSaveDataEvent_GetResult((char*)&key) == 1) {
                 sourceStr = g_strOnSaveDataEventSaveCANCEL;
-                msg->unk20 = 8;
+                msg->messageType = 8;
             } else {
                 sourceStr = g_strOnSaveDataEventLoadFAILED;
-                msg->unk20 = 0xB;
+                msg->messageType = 0xB;
             }
         } else if (BSSaveDataEvent_GetResult((char*)&key) == 1) {
             sourceStr = g_strOnSaveDataEventSaveCANCEL;
-            msg->unk20 = 9;
+            msg->messageType = 9;
         } else {
             sourceStr = g_strOnSaveDataEventLoadCANCEL;
-            msg->unk20 = 0xC;
+            msg->messageType = 0xC;
         }
     } else if (BSSaveDataEvent_GetResult((char*)&key) == 1) {
-        msg->unk20 = 7;
+        msg->messageType = 7;
         sourceStr = g_strOnSaveDataEventSaveSUCCESS;
     } else {
-        msg->unk20 = 0xA;
+        msg->messageType = 0xA;
         sourceStr = g_strOnSaveDataEventLoadSUCCESS;
     }
-    BSFixedString_assign_b11e0(&((Struct_14098efd0_msg_2*)msg)->unk18, (char**)sourceStr);
+    BSFixedString_assign_b11e0(&((Struct_14098efd0_msg_2*)msg)->text, (char**)sourceStr);
 L15:
     // register the classified record with the UI message queue
     UIMessageQueue_AddMessage(g_pUIMessageQueue, &UISaveLoadManager_pInstance->menuName, 0, (IUIMessageData*)msg);

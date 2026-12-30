@@ -7,7 +7,7 @@ namespace {
 // Struct_1409a5b40_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a5b40_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char statList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a5b40_unk08) == 0x10, "Struct_1409a5b40_unk08 layout");
 }
@@ -43,28 +43,28 @@ extern "C" uint64_t sub_1409a5b40(_A0x5c8159ce__GetMiscStatInfoFunc* self, void*
             val.p0 = nullptr;
             val.type = 4;
             val.u = v;
-            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->unk08, (char*)&val);
+            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->statList, (char*)&val);
         }
         if (!JournalStats_AddFavoriteName((char*)self, statName)) {
             GFxVal val;
             val.p0 = nullptr;
             val.type = 3;
             val.d = intValue;
-            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->unk08, (char*)&val);
+            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->statList, (char*)&val);
         }
         {
             GFxVal val;
             val.p0 = nullptr;
             val.type = 3;
             val.d = statType;
-            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->unk08, (char*)&val);
+            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->statList, (char*)&val);
         }
         {
             GFxVal val;
             val.p0 = nullptr;
             val.type = 2;
             val.b = boolValue;
-            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->unk08, (char*)&val);
+            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->statList, (char*)&val);
         }
     }
     return 1;

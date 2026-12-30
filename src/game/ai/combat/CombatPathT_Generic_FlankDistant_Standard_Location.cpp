@@ -39,17 +39,17 @@ static_assert(sizeof(Struct_140893e90_this) == 0x80, "Struct_140893e90_this layo
 namespace {
 // Struct_140894220_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894220_request {
-    void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk118;                // 118
-    unsigned int unk11C;                // 11C
+    void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int flankReferenceX;                // 118  src: GUESS (low)
+    unsigned int flankReferenceY;                // 11C  src: GUESS (low)
     unsigned int flankReferenceZ;                // 120  src: GUESS (medium)
-    unsigned int unk124;                // 124
+    unsigned int flankCenterX;                // 124  src: GUESS (low)
     unsigned int flankCenterY;                // 128  src: GUESS (medium)
     unsigned int flankCenterZ;                // 12C  src: GUESS (medium)
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 138  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894220_request) == 0x140, "Struct_140894220_request layout");
 }
@@ -255,15 +255,15 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::SetPathingRequest() {
     request = (Struct_140894220_request*)alloc;
     if (alloc) {
         alloc->Construct();
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
-        request->unk118 = this->unk40;
-        request->unk11C = this->unk44;
+        request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
+        request->flankReferenceX = this->unk40;
+        request->flankReferenceY = this->unk44;
         request->flankReferenceZ = this->flankReferenceZ;
-        request->unk124 = this->unk4C;
+        request->flankCenterX = this->unk4C;
         request->flankCenterY = this->flankCenterY;
         request->flankCenterZ = this->flankCenterZ;
         request->unk130 = this->unk58;
-        _mm_storeu_si128((__m128i*)&request->unk138,
+        _mm_storeu_si128((__m128i*)&request->searchPolicy,
                          _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
     } else {
         request = 0;
@@ -273,7 +273,7 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::SetPathingRequest() {
     if ((char*)request == oldRequest)
         return this->request;
     if (request)
-        _InterlockedIncrement((volatile long*)&request->unk08);
+        _InterlockedIncrement((volatile long*)&request->refCount);
     this->request = request;
     if (!oldRequest)
         return request;  // ((char*)this): GUESS (low)

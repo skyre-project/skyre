@@ -12,9 +12,9 @@ namespace {
 // Struct_14146d930_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14146d930_rec {
     unsigned char _pad_0[0x78];
-    long long unk78;  // 78
+    long long operationId;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    long long unk88;  // 88
+    long long resultCode;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146d930_rec) == 0x90, "Struct_14146d930_rec layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14146d930_raw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14146d930_raw {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long operationId;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146d930_raw) == 0x10, "Struct_14146d930_raw layout");
 }
@@ -34,9 +34,9 @@ struct Struct_14146d930_a1 {
     unsigned char _pad_0[0x180];
     long long opid;  // 180  src: GUESS (low)
     unsigned char _pad_188[0x209A];
-    unsigned char unk2222[0x6];         // 2222  src: SHAPE (embedded object: address only)
-    unsigned char unk2228[0x58];        // 2228  src: SHAPE (embedded object: address only)
-    void* unk2280;                      // 2280
+    unsigned char isTerminated[0x6];         // 2222  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char socketHolder[0x58];        // 2228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* connection;                      // 2280  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14146d930_a1) == 0x2288, "Struct_14146d930_a1 layout");
 }
@@ -113,12 +113,12 @@ struct ProxyObj {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14146d930(Struct_14146d930_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, StrView* view /* src: GUESS (medium) */, unsigned char opcode /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, long long* onDone /* src: GUESS (medium) */) {
-    if (!*(char*)&self->unk2222) {
-        long long* ws = (long long*)self->unk2280;
+    if (!*(char*)&self->isTerminated) {
+        long long* ws = (long long*)self->connection;
         if (ws) {
             if (!(*(char (**)(long long*))(*(char**)ws + 0x20))(ws)) {
                 LockPtr lp;
-                bnet_SharedState_Lock_671f0(&self->unk2228, &lp);
+                bnet_SharedState_Lock_671f0(&self->socketHolder, &lp);
                 long long socketPtr = lp.p;
                 if (socketPtr) {
                     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
@@ -144,8 +144,8 @@ extern "C" void* sub_14146d930(Struct_14146d930_a1* self /* src: GUESS (medium) 
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(proxy.raw, 0x2000000000013LL);
     RecPair h;
     (*(void (**)(long long*, RecPair*))(*(char**)onDone + 0x18))(onDone, &h);
-    ((Struct_14146d930_rec*)h.rec)->unk78 = ((Struct_14146d930_raw*)proxy.raw)->unk08;
-    ((Struct_14146d930_rec*)h.rec)->unk88 = 0x2000000000013LL;
+    ((Struct_14146d930_rec*)h.rec)->operationId = ((Struct_14146d930_raw*)proxy.raw)->operationId;
+    ((Struct_14146d930_rec*)h.rec)->resultCode = 0x2000000000013LL;
     {
         ErrStr msg;
         memset(&msg, 0, sizeof(long long) * 4);

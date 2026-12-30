@@ -36,7 +36,7 @@ namespace {
 // Struct_140f0db80_weight: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f0db80_weight {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char weight[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0db80_weight) == 0x8, "Struct_140f0db80_weight layout");
 }
@@ -94,7 +94,7 @@ namespace {
 // Struct_140f0db80_boneData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f0db80_boneData {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long vertexWeights;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0db80_boneData) == 0x50, "Struct_140f0db80_boneData layout");
 }
@@ -109,9 +109,9 @@ namespace {
 // Struct_140f0db80_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0db80_entry {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x14];          // 34
+    unsigned char bound[0x14];          // 34  src: GUESS (medium)
     void* weights;                        // 48  src: GUESS (low)
-    unsigned short unk50;               // 50
+    unsigned short vertexCount;               // 50  src: GUESS (medium)
     unsigned char _pad_52[0x6];
 };
 static_assert(sizeof(Struct_140f0db80_entry) == 0x58, "Struct_140f0db80_entry layout");
@@ -375,7 +375,7 @@ long long NiSkinData::SaveBinary_140f0db80(NiStream* stream) {
     tag = 1;
     *(int*)&archive->_absoluteCurrentPos += bytesHeader;
     NiBinaryStream* archive2 = stream->oStr;  // src: GUESS (medium)
-    bool hasWeights = ((Struct_140f0db80_boneData*)self->boneData)->unk48 != 0;  // src: GUESS (low)
+    bool hasWeights = ((Struct_140f0db80_boneData*)self->boneData)->vertexWeights != 0;  // src: GUESS (low)
     int bytesFlag = SerCall((char*)archive2, &hasWeights, 1, &tag);  // src: GUESS (medium)
     result = bytesFlag;
     *(int*)&archive2->_absoluteCurrentPos += bytesFlag;
@@ -384,15 +384,15 @@ long long NiSkinData::SaveBinary_140f0db80(NiStream* stream) {
         do {
             Struct_140f0db80_entry* entry = &((Struct_140f0db80_entry*)self->boneData)[boneIndex];  // src: GUESS (medium)
             NiTransform_SaveBinary(entry, stream);
-            NiBound_SaveBinary(&entry->unk34, stream);
+            NiBound_SaveBinary(&entry->bound, stream);
             NiBinaryStream* archive3 = stream->oStr;  // src: GUESS (medium)
             tag = 2;
-            int bytesEntry = SerCall((char*)archive3, &entry->unk50, 2, &tag);  // src: GUESS (medium)
+            int bytesEntry = SerCall((char*)archive3, &entry->vertexCount, 2, &tag);  // src: GUESS (medium)
             result = bytesEntry;
             *(int*)&archive3->_absoluteCurrentPos += bytesEntry;
             if (hasWeights) {
                 unsigned int j = 0;  // src: GUESS (medium)
-                if (entry->unk50) {
+                if (entry->vertexCount) {
                     do {
                         char* weights = (char*)entry->weights;  // src: GUESS (medium)
                         NiBinaryStream* archive4 = stream->oStr;  // src: GUESS (medium)
@@ -402,10 +402,10 @@ long long NiSkinData::SaveBinary_140f0db80(NiStream* stream) {
                         tag = 4;
                         *(int*)&archive4->_absoluteCurrentPos += bytesIndex;
                         NiBinaryStream* archive5 = stream->oStr;  // src: GUESS (medium)
-                        int bytesWeight = SerCall((char*)archive5, &weight->unk04, 4, &tag);  // src: GUESS (low)
+                        int bytesWeight = SerCall((char*)archive5, &weight->weight, 4, &tag);  // src: GUESS (low)
                         *(int*)&archive5->_absoluteCurrentPos += bytesWeight;
                         ++j;
-                        result = entry->unk50;
+                        result = entry->vertexCount;
                     } while (j < (unsigned int)result);
                     self = this;
                 }

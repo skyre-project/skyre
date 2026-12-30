@@ -8,8 +8,8 @@ namespace {
 // Struct_140d72bc0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d72bc0_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    void* output;                        // 30  src: GUESS (medium)
+    unsigned long long outputSize;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d72bc0_a1) == 0x40, "Struct_140d72bc0_a1 layout");
 }
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140d72bc0_a1) == 0x40, "Struct_140d72bc0_a1 layout")
 namespace {
 // Struct_140d72bc0_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d72bc0_v19 {
-    void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    void* content;                        // 00  src: GUESS (low)
+    unsigned char length;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140d72bc0_v19) == 0x10, "Struct_140d72bc0_v19 layout");
@@ -79,12 +79,12 @@ extern "C" void sub_140d72bc0(GMsgFormat* self) {
     }
     unsigned int resultKind = (*(unsigned int*)&self->Result);
     if (!resultKind) {
-        GString_AssignString_fe010((long long*)((Struct_140d72bc0_a1*)self)->unk30, (char*)self, self->StrSize);
+        GString_AssignString_fe010((long long*)((Struct_140d72bc0_a1*)self)->output, (char*)self, self->StrSize);
         return;
     }
     unsigned int kindRemainder = resultKind - 1;
     if (!kindRemainder) {
-        long long* buffer = (long long*)((Struct_140d72bc0_a1*)self)->unk30;
+        long long* buffer = (long long*)((Struct_140d72bc0_a1*)self)->output;
         unsigned long long unk00 = (int64_t)dataList->pData;
         GStringBuffer_Reserve((char*)buffer, self->StrSize + (unsigned long long)buffer[1]);
         if (!unk00)
@@ -104,14 +104,14 @@ extern "C" void sub_140d72bc0(GMsgFormat* self) {
             else
                 copiedType = (unsigned int*)(copiedElement + 4);
             if (*copiedType) {
-                if (*copiedType == 2 && copiedRecord->unk00) {
-                    void* obj = copiedRecord->unk00;
+                if (*copiedType == 2 && copiedRecord->content) {
+                    void* obj = copiedRecord->content;
                     unsigned long long out[2];
                     (*(void (**)(void*, unsigned long long*))(*(char**)obj + 0x20))(obj, out);
                     Scaleform_StringBuffer_AppendString(buffer, (const void*)out[0], out[1]);
                 }
             } else {
-                Scaleform_StringBuffer_AppendString(buffer, copiedRecord->unk00, copiedRecord->unk08);
+                Scaleform_StringBuffer_AppendString(buffer, copiedRecord->content, copiedRecord->length);
             }
             ++index;
             i += 3;
@@ -119,10 +119,10 @@ extern "C" void sub_140d72bc0(GMsgFormat* self) {
         return;
     }
     if (kindRemainder == 1) {
-        long long* outputBuffer = (long long*)((Struct_140d72bc0_a1*)self)->unk30;
-        ((void (*)(GMsgFormat*, void*, unsigned long long))self->vtbl->vf1)(self, outputBuffer, ((Struct_140d72bc0_a1*)self)->unk38);
+        long long* outputBuffer = (long long*)((Struct_140d72bc0_a1*)self)->output;
+        ((void (*)(GMsgFormat*, void*, unsigned long long))self->vtbl->vf1)(self, outputBuffer, ((Struct_140d72bc0_a1*)self)->outputSize);
         unsigned long long strSize = self->StrSize;
-        unsigned long long cap = ((Struct_140d72bc0_a1*)self)->unk38 - 1;
+        unsigned long long cap = ((Struct_140d72bc0_a1*)self)->outputSize - 1;
         if (cap < strSize)
             strSize = cap;
         *(unsigned char*)((char*)outputBuffer + strSize) = 0;

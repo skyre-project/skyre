@@ -21,7 +21,7 @@ struct Struct_140f16660_dst {
     unsigned char _pad_0[0x18];
     unsigned int size;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* ppcValue;                        // 20  src: GUESS (low) (field of NiSwitchStringExtraData)
     int index;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -110,19 +110,19 @@ NiObject* NiSwitchStringExtraData::CreateClone(void* cloningProcess__p /* src: G
         } else {
             dst->index = -1;
         }
-        dst->unk20 = (char**)crt_NiMalloc(8LL * this->size);
+        dst->ppcValue = (char**)crt_NiMalloc(8LL * this->size);
         for (uint32_t i = 0; i < this->size; ++i) {  // src: GUESS (high)
             const char* str = ((const char**)this->ppcValue)[i];  // src: GUESS (medium)
             if (str) {
                 size_t len = strlen(str) + 1;  // src: GUESS (medium)
-                ((char**)dst->unk20)[i] = (char*)crt_NiMalloc(len);
-                strcpy_s(((char**)dst->unk20)[i], len, ((const char**)this->ppcValue)[i]);
+                ((char**)dst->ppcValue)[i] = (char*)crt_NiMalloc(len);
+                strcpy_s(((char**)dst->ppcValue)[i], len, ((const char**)this->ppcValue)[i]);
             } else {
-                ((char**)dst->unk20)[i] = nullptr;
+                ((char**)dst->ppcValue)[i] = nullptr;
             }
         }
     } else {
-        dst->unk20 = nullptr;
+        dst->ppcValue = nullptr;
         dst->size = 0;
     }
     return (NiObject*)(dst);

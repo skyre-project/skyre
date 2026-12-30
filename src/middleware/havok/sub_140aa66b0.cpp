@@ -6,9 +6,9 @@
 namespace {
 // Struct_140aa66b0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa66b0_arr {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned int elementCount;                 // 08  src: GUESS (medium)
+    int hashMod;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa66b0_arr) == 0x10, "Struct_140aa66b0_arr layout");
 }
@@ -22,9 +22,9 @@ struct Alloc140aa66b0 {
 
 extern "C" void sub_140aa66b0(Struct_140aa66b0_arr* arr, Alloc140aa66b0* alloc) {
     hkMapBase_unsigned_long_long_unsigned_long_long_clear(arr);
-    if ((arr->unk08 & 0x80000000u) == 0)
-        alloc->v2((void*)arr->unk00, (arr->unk0C + 1) * 0x10);
-    arr->unk0C = -1;
-    arr->unk00 = 0;
-    arr->unk08 = 0;
+    if ((arr->elementCount & 0x80000000u) == 0)
+        alloc->v2((void*)arr->entries, (arr->hashMod + 1) * 0x10);
+    arr->hashMod = -1;
+    arr->entries = 0;
+    arr->elementCount = 0;
 }

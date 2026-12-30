@@ -7,9 +7,9 @@
 namespace {
 // Struct_1409b7790_oldVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7790_oldVal {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b7790_oldVal) == 0x18, "Struct_1409b7790_oldVal layout");
 }
@@ -21,9 +21,9 @@ struct Struct_1409b7790_entry;
 namespace {
 // Struct_1409b7790_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7790_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* mappedItem;                        // 08  src: GUESS (low)
     Struct_1409b7790_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7790_entry) == 0x18, "Struct_1409b7790_entry layout");
@@ -44,21 +44,21 @@ extern "C" unsigned int sub_1409b7790(clib::BSTScatterTable* self /* src: GUESS 
     Struct_1409b7790_entry* entry = &((Struct_1409b7790_entry*)buckets)[bucketIndex];  // src: GUESS (medium)
     if (entry->next == nullptr)
         return 0;
-    while (entry->unk00 != *key) {
+    while (entry->key != *key) {
         entry = entry->next;  // chain link
         if ((char*)entry == (char*)self->sentinel)
             return 0;
     }
-    volatile long* newVal = (volatile long*)entry->unk08;  // src: GUESS (medium)
+    volatile long* newVal = (volatile long*)entry->mappedItem;  // src: GUESS (medium)
     volatile Struct_1409b7790_oldVal* oldVal = (Struct_1409b7790_oldVal*)*out;  // src: GUESS (medium)
-    if (newVal != &oldVal->unk00) {
+    if (newVal != &oldVal->refCount) {
         if (newVal)
             _InterlockedIncrement(newVal);
         *out = newVal;
         if (oldVal) {
             // Release the previous value; free it when the last reference drops.
-            if (_InterlockedDecrement(&oldVal->unk00) == 0) {
-                ClearSharedEntryArray((char*)&oldVal->unk10);
+            if (_InterlockedDecrement(&oldVal->refCount) == 0) {
+                ClearSharedEntryArray((char*)&oldVal->entryArray);
                 operator_delete_sized((void*)oldVal, 0x38);
             }
         }

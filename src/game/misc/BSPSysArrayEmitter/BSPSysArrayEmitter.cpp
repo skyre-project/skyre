@@ -42,11 +42,11 @@ namespace {
 // Struct_140fe0960_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe0960_slots {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];           // 80
+    unsigned char objects[0x8];           // 80  src: GUESS (low) (field of BSPSysArrayEmitter)
     void* table;                        // 88  src: GUESS (low)
     unsigned char _pad_90[0x2];
-    unsigned short unk92;               // 92
-    unsigned short unk94;               // 94
+    unsigned short objectsSize;               // 92  src: GUESS (low) (field of BSPSysArrayEmitter)
+    unsigned short avObjectUsedCount;               // 94  src: GUESS (low) (field of BSPSysArrayEmitter)
     unsigned char _pad_96[0x2];
 };
 static_assert(sizeof(Struct_140fe0960_slots) == 0x98, "Struct_140fe0960_slots layout");
@@ -123,7 +123,7 @@ namespace {
 // Struct_140fe1390_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe1390_self {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char objects[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPSysArrayEmitter)
 };
 static_assert(sizeof(Struct_140fe1390_self) == 0x88, "Struct_140fe1390_self layout");
 }
@@ -131,9 +131,9 @@ namespace {
 // Struct_140fe1390_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe1390_arr {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    unsigned long long storage;           // 08  src: GUESS (medium)
+    int capacityAndSize;                          // 10  src: GUESS (low)
+    int countAndGrowth;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe1390_arr) == 0x18, "Struct_140fe1390_arr layout");
 }
@@ -180,7 +180,7 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
     ((void (*)(char*, char*, char*))NiPSysVolumeEmitter_CopyMembers)((char*)this, (char*)slots, (char*)srcRecord);
     unsigned int count = this->objectsSize;  // src: GUESS (medium)
     if (this->objectsSize) {
-        NiTPointerArray_Resize((char*)&slots->unk80, this->objectsSize);  // src: GUESS (low)
+        NiTPointerArray_Resize((char*)&slots->objects, this->objectsSize);  // src: GUESS (low)
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
         int* tlsCounter = &tls->initThreadEpoch;  // src: GUESS (low)
         unsigned long long offset = 8ULL * count;  // src: GUESS (medium)
@@ -197,18 +197,18 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
                 }
             }
             char* dstTable;  // src: GUESS (medium)
-            if (count < slots->unk92) {
+            if (count < slots->objectsSize) {
                 dstTable = (char*)slots->table;
                 if (*(long long*)(srcTable + offset) == NiTObjectArray_SetAtGrow_static_pNiRefObject) {
                     if (*(long long*)(offset + dstTable) != NiTObjectArray_SetAtGrow_static_pNiRefObject)
-                        --slots->unk94;
+                        --slots->avObjectUsedCount;
                 } else if (*(long long*)(offset + dstTable) == NiTObjectArray_SetAtGrow_static_pNiRefObject) {
-                    ++slots->unk94;
+                    ++slots->avObjectUsedCount;
                 }
             } else {
-                slots->unk92 = count + 1;
+                slots->objectsSize = count + 1;
                 if (*(long long*)(srcTable + offset) != NiTObjectArray_SetAtGrow_static_pNiRefObject)
-                    ++slots->unk94;
+                    ++slots->avObjectUsedCount;
                 dstTable = (char*)slots->table;
             }
             Struct_140fe0960_slot* slot = (Struct_140fe0960_slot*)(offset + dstTable);  // src: GUESS (medium)
@@ -405,10 +405,10 @@ __int64 BSPSysArrayEmitter::Construct_140fe1390() {
     } catch (...) { throw; }
     *(void**)self = BSPSysArrayEmitter_vftable;
     self_->unk78 = 2;
-    Struct_140fe1390_arr* arr = (Struct_140fe1390_arr*)((Struct_140fe1390_self*)self)->unk80;  // src: GUESS (medium) embedded array at +0x80
-    arr->unk10 = 0;
-    arr->unk14 = 0x10000;
-    arr->unk08 = 0;
+    Struct_140fe1390_arr* arr = (Struct_140fe1390_arr*)((Struct_140fe1390_self*)self)->objects;  // src: GUESS (medium) embedded array at +0x80
+    arr->capacityAndSize = 0;
+    arr->countAndGrowth = 0x10000;
+    arr->storage = 0;
     arr->unk00 = NiTPrimitiveArray_NiPointer_NiAVObject_vftable;
     return obj;  // src: GUESS (low)
 }

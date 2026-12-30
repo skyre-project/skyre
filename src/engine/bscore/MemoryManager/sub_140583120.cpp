@@ -9,11 +9,11 @@ namespace {
 // Struct_140583120_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140583120_obj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int resultCode;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x8];
-    unsigned int unk24;  // 24
+    unsigned int contentId;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x10];
     unsigned char unk38[0x1];  // 38 only its address is used: extent unknown
 };
@@ -47,10 +47,10 @@ extern "C" bool sub_140583120(void** ctrlHandle /* src: GUESS (high) */) {
     CtrlRelease g;  // src: GUESS (medium) (scope guard releasing the control block)
     g.a = ctrlHandle;
     Struct_140583120_obj* obj = (Struct_140583120_obj*)*ctrlHandle;  // src: GUESS (medium) (object pointer from handle)
-    bool result = BSPlatform_IsErrorResult(obj->unk18) == 0;  // src: GUESS (medium)
-    if (obj->unk18 == 0x1D)
+    bool result = BSPlatform_IsErrorResult(obj->resultCode) == 0;  // src: GUESS (medium)
+    if (obj->resultCode == 0x1D)
         result = true;
-    unsigned int id = obj->unk24;  // src: GUESS (medium) (lookup key)
+    unsigned int id = obj->contentId;  // src: GUESS (medium) (lookup key)
     void** cur = (void**)g_StaticVector_Destroy_vector;  // src: GUESS (medium) (iterator over global list)
     void** end = (void**)g_ClearDeferredDeleteQueue_ptr;  // src: GUESS (medium) (end of global list)
     bool found = false;  // src: GUESS (medium) (set when a matching id is seen)
@@ -64,7 +64,7 @@ extern "C" bool sub_140583120(void** ctrlHandle /* src: GUESS (high) */) {
         } while (cur != end);
     }
     if (found) {
-        const char* nm = (const char*)obj->unk08;  // src: GUESS (medium) (name string)
+        const char* nm = (const char*)obj->name;  // src: GUESS (medium) (name string)
         if (!nm) nm = str_Empty_19;
         sub_1405838b0(*cur, nm, &obj->unk38);
     } else {

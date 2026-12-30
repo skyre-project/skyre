@@ -6,8 +6,8 @@ namespace {
 // Struct_14082bd20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082bd20_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x800];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk808;                // 808
+    unsigned char entries[0x800];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int count;                // 808  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082bd20_self) == 0x80C, "Struct_14082bd20_self layout");
 }
@@ -29,9 +29,9 @@ extern "C" unsigned char sub_14082bd20(Struct_14082bd20_self* self /* src: GUESS
     void* allocator[4];  // src: GUESS (low)
     allocator[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2048_vftable;
     allocator[1] = self;
-    char* heapPtrField = (char*)self->unk08;  // src: GUESS (low)
-    char* data = (*(int*)self >= 0) ? *(char**)heapPtrField : (char*)self->unk08;  // src: GUESS (medium)
-    unsigned char inserted = BSTArrayBase_InsertUninitialized(&self->unk808, allocator, data,  // src: GUESS (low)
+    char* heapPtrField = (char*)self->entries;  // src: GUESS (low)
+    char* data = (*(int*)self >= 0) ? *(char**)heapPtrField : (char*)self->entries;  // src: GUESS (medium)
+    unsigned char inserted = BSTArrayBase_InsertUninitialized(&self->count, allocator, data,  // src: GUESS (low)
                                                               *(int*)self & 0x7FFFFFFF, index, 0x10);  // src: GUESS (medium)
     if (inserted) {
         if (*(int*)self >= 0)

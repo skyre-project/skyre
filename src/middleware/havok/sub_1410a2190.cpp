@@ -8,10 +8,10 @@
 namespace {
 // Struct_1410a2190_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a2190_v14 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int endTimeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a2190_v14) == 0x18, "Struct_1410a2190_v14 layout");
 }
@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_1410a2190_v14) == 0x18, "Struct_1410a2190_v14 layout
 namespace {
 // Struct_1410a2190_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a2190_v7 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a2190_v7) == 0x18, "Struct_1410a2190_v7 layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_1410a2190_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a2190_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a2190_Value) == 0x20, "Struct_1410a2190_Value layout");
 }
@@ -44,7 +44,7 @@ struct Struct_1410a2190_v13 {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a2190_v13) == 0x20, "Struct_1410a2190_v13 layout");
 }
@@ -73,12 +73,12 @@ struct Opaque_1410a2190_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1410a2190(__m128i* self, Opaque_1410a2190_a2* constraints, Opaque_1410a2190_a3* root, float timestep) {
     Struct_1410a2190_Value* Value = (Struct_1410a2190_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410a2190_v7* unk08 = (Struct_1410a2190_v7*)Value->unk08;
-    if ((char*)unk08 < (char*)Value->unk18) {
-        unk08->unk00 = str_TtConstraintProjector;
+    Struct_1410a2190_v7* unk08 = (Struct_1410a2190_v7*)Value->writeCursor;
+    if ((char*)unk08 < (char*)Value->bufferEnd) {
+        unk08->timerName = str_TtConstraintProjector;
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        Value->writeCursor = (unsigned long long)&unk08->nextRecord;
     }
     Cons c;
     hkpConstraintProjector_ctor(&c, 0);
@@ -102,12 +102,12 @@ extern "C" unsigned long long sub_1410a2190(__m128i* self, Opaque_1410a2190_a2* 
     Struct_1410a2190_v13* monitorStream = (Struct_1410a2190_v13*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410a2190_v14* monitorEntry = (Struct_1410a2190_v14*)monitorStream->monitorEntry;
     unsigned long long endTimeWord;
-    if ((char*)monitorEntry < (char*)monitorStream->unk18) {
-        monitorEntry->unk00 = str_Et;
+    if ((char*)monitorEntry < (char*)monitorStream->bufferEnd) {
+        monitorEntry->timerName = str_Et;
         unsigned long long endTimeStamp = __rdtsc();
         endTimeWord = (endTimeStamp >> 32) << 32;
         monitorEntry->endTimeStamp = endTimeStamp;
-        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->nextRecord;
     }
     return hkpConstraintProjectorInternal_dtor(&c, endTimeWord, monitorStream);
 }

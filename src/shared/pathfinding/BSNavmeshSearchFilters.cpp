@@ -23,7 +23,7 @@ namespace {
 // Struct_1411fee00_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411fee00_ref {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char refCount[0x8];  // 18  src: GUESS (medium)
 };
 }
 
@@ -101,8 +101,8 @@ namespace {
 // Struct_1411fee00_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411fee00_request {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0xC];           // A0  src: SHAPE (embedded object: address only)
-    float unkAC;                        // AC
+    unsigned char filterCenter[0xC];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float filterRadius;                        // AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411fee00_request) == 0xB0, "Struct_1411fee00_request layout");
 }
@@ -111,9 +111,9 @@ namespace {
 // Struct_1411fee00_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411fee00_e {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
+    float costMultiplier;                        // 04  src: GUESS (medium)
     unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
+    float crossingMultiplier;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411fee00_e) == 0x10, "Struct_1411fee00_e layout");
 }
@@ -254,10 +254,10 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
     this->allowedNavmeshInfos = navmesh;
     BSNavmeshArrayLock_ctor(&this->highLevelSolutionFilterLockMeshes[0], navmesh);  // src: GUESS (low)
     unsigned fltMax = 0x7F7FFFFF;
-    float radius = ((Struct_1411fee00_request*)request)->unkAC;
+    float radius = ((Struct_1411fee00_request*)request)->filterRadius;
     if (radius == *(float*)&fltMax)
         radius = 0.0f;
-    this->distFromCenterFilterCenter = ((Struct_1411fee00_request*)request)->unkA0;
+    this->distFromCenterFilterCenter = ((Struct_1411fee00_request*)request)->filterCenter;
     this->distFromCenterFilterSqrRadius = radius * radius;
     unsigned flags = request->actorAttributes.data;
     this->doorFilterActorLockData = request->actorAttributes.lockData;
@@ -296,9 +296,9 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
             data = *(char**)data;
         Struct_1411fee00_e* e = &((Struct_1411fee00_e*)data)[(unsigned long long)idx];
         *(unsigned*)e = 0x40;
-        e->unk04 = cost40;
+        e->costMultiplier = cost40;
         e->unk08 = 0x3F800000;
-        e->unk0C = scale40;
+        e->crossingMultiplier = scale40;
     }
     bool none = !hasFlag20 && !hasFlag40;
     if (!hasFlag10)
@@ -313,16 +313,16 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
             data = *(char**)data;
         Struct_1411fee00_e* e = &((Struct_1411fee00_e*)data)[(unsigned long long)idx];
         *(unsigned*)e = 0x200;
-        e->unk04 = cost200;
+        e->costMultiplier = cost200;
         e->unk08 = 0x3F800000;
-        e->unk0C = scale200;
+        e->crossingMultiplier = scale200;
     }
     if (actorRadius > radiusLimit)
         this->triangleFlagsFilterCantHaveFlags |= 0x10;
     *(unsigned long long*)&this->avoidNodeFilterAvoidNodes = (unsigned long long)(request->restrictions).avoidNodeArray;
     char* ref = (char*)(request->restrictions).avoidNodeArray;
     if (ref)
-        _InterlockedIncrement((volatile long*)&((Struct_1411fee00_ref*)ref)->unk18[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_1411fee00_ref*)ref)->refCount[0]);
     *(char**)&this->avoidNodeFilterAvoidNodes = ref;
     this->maxEdgeLength = fMaxEdgeLength_Pathfinding;
     return this;  // src: GUESS (low)

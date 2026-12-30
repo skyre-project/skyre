@@ -9,7 +9,7 @@ namespace {
 // Struct_141517ad0_child_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141517ad0_child_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141517ad0_child_2) == 0x10, "Struct_141517ad0_child_2 layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_141517ad0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141517ad0_child {
     unsigned char _pad_0[0x2B];
-    unsigned char unk2B;                // 2B
-    unsigned int unk2C;                 // 2C
+    unsigned char typeCode;                // 2B  src: GUESS (low)
+    unsigned int flags;                 // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141517ad0_child) == 0x30, "Struct_141517ad0_child layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_141517ad0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141517ad0_root {
     unsigned char _pad_0[0x128];
-    Struct_141517ad0_holder* unk128;  // 128
+    Struct_141517ad0_holder* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141517ad0_root) == 0x130, "Struct_141517ad0_root layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_141517ad0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141517ad0_container {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -85,7 +85,7 @@ extern "C" unsigned int sub_141517ad0(void* node /* src: GUESS (medium) */, Stru
     if (node) {
         Struct_141517ad0_root* root = (Struct_141517ad0_root*)(*(void* (**)(void*))(*(char**)node + 0x38))(node);  // src: GUESS (low)
         if (root) {
-            Struct_141517ad0_holder* holder = root->unk128;  // src: GUESS (low)
+            Struct_141517ad0_holder* holder = root->shaderProperty;  // src: GUESS (low)
             if (holder) {
                 if ((char*)(*(void* (**)(void*))(holder->unk00)->unk10)(holder) == BSLightingShaderProperty_ms_RTTI) {
                     void* childBuf[20];  // src: GUESS (medium) batch of up to 20 entries
@@ -97,11 +97,11 @@ extern "C" unsigned int sub_141517ad0(void* node /* src: GUESS (medium) */, Stru
                         do {
                             Struct_141517ad0_child* child = (Struct_141517ad0_child*)*entry;  // src: GUESS (medium)
                             if (child) {
-                                _InterlockedIncrement((volatile long*)((Struct_141517ad0_child_2*)child)->unk08);  // hold a ref while visiting
-                                if ((child->unk2C & 0x100) != 0 && child->unk2B == 6)
+                                _InterlockedIncrement((volatile long*)((Struct_141517ad0_child_2*)child)->refCount);  // hold a ref while visiting
+                                if ((child->flags & 0x100) != 0 && child->typeCode == 6)
                                     sub_141518520(child, visitMode->unk00);
                             }
-                            if (child && _InterlockedExchangeAdd((volatile long*)((Struct_141517ad0_child_2*)child)->unk08, -1) == 1)
+                            if (child && _InterlockedExchangeAdd((volatile long*)((Struct_141517ad0_child_2*)child)->refCount, -1) == 1)
                                 ((NiRefObject*)child)->DeleteThis();  // last ref: release
                             ++entry;
                             --remaining;
@@ -117,7 +117,7 @@ extern "C" unsigned int sub_141517ad0(void* node /* src: GUESS (medium) */, Stru
             if (childCount) {
                 unsigned long long offset = 0;  // src: GUESS (medium) byte offset into child array
                 while (result != 1) {
-                    void* child = *(void**)((char*)container->unk118 + offset);  // src: GUESS (medium)
+                    void* child = *(void**)((char*)container->children + offset);  // src: GUESS (medium)
                     result = sub_141517ad0(child, visitMode);
                     ++index;
                     offset += 8;

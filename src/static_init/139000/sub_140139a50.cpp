@@ -11,7 +11,7 @@ namespace {
 // Struct_140139a50_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140139a50_dst_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char vector[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140139a50_dst_2) == 0x30, "Struct_140139a50_dst_2 layout");
 }
@@ -82,8 +82,8 @@ extern "C" char** sub_140139a50(Vec* v, char** out, char* where)
             d->f20 = s->f20;
             d->i24 = s->i24;
 
-            Vec* dv = (Vec*)((Struct_140139a50_dst_2*)dst)->unk28;
-            Vec* sv = (Vec*)((Struct_140139a50_dst_2*)src)->unk28;
+            Vec* dv = (Vec*)((Struct_140139a50_dst_2*)dst)->vector;
+            Vec* sv = (Vec*)((Struct_140139a50_dst_2*)src)->vector;
             if (dv != sv) {
                 if (dv->first != 0) {
                     freeBlock(dv->first, dv->end);

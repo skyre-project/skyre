@@ -96,13 +96,13 @@ namespace {
 // Struct_1410e0e60_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e0e60_self_b {
     unsigned char _pad_0[0x16C];
-    signed char unk16C;  // 16C
+    signed char smallSizeRow;  // 16C  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1410e0e60_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e0e60_self_el {
-    int unk00;  // 00
+    int blockCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
 };
 static_assert(sizeof(Struct_1410e0e60_self_el) == 0x10, "Struct_1410e0e60_self_el layout");
@@ -124,7 +124,7 @@ namespace {
 struct Struct_1410e0e60_rowEntry {
     unsigned char _pad_0[0x18];
     void* freeHead;                        // 18  src: GUESS (low)
-    int unk20;                          // 20
+    int blockCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1410e0e60_rowEntry) == 0x28, "Struct_1410e0e60_rowEntry layout");
@@ -135,7 +135,7 @@ namespace {
 // Struct_1410e0e60_self_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1410e0e60_self_a {
     unsigned char _pad_0[0x198];
-    int unk198[1];  // 198
+    int largeSizeRows[1];  // 198  src: GUESS (medium)
 };
 }
 // Opaque_1410e11a0_data: an object the code only passes on; src: SHAPE (class not known)
@@ -272,18 +272,18 @@ void hkThreadMemory::blockFree_1410e0e60(HkThreadFreeListNode* block /* src: GUE
     }
     int row;  // src: GUESS (medium)
     if (size > 0x280)
-        row = ((Struct_1410e0e60_self_a*)self)->unk198[((long long)(size - 1) >> 0xa)];
+        row = ((Struct_1410e0e60_self_a*)self)->largeSizeRows[((long long)(size - 1) >> 0xa)];
     else
-        row = ((Struct_1410e0e60_self_b*)((char*)self + ((long long)(size + 0xf) >> 4)))->unk16C;
+        row = ((Struct_1410e0e60_self_b*)((char*)self + ((long long)(size + 0xf) >> 4)))->smallSizeRow;
     // Row already at its cap: hand the block to the trimming path instead of pushing it.
-    if (self[((long long)row + 2)].unk00 >= (((hkThreadMemory*)self)->maxNumElemsOnFreeList)) {
+    if (self[((long long)row + 2)].blockCount >= (((hkThreadMemory*)self)->maxNumElemsOnFreeList)) {
         hkThreadMemory_onRowFull((char*)self, row, (void**)block);
         return;
     }
     // Push onto the row's singly linked free list: block->next = old head; head = block; count++.
-    Struct_1410e0e60_rowEntry* rowEntry = (Struct_1410e0e60_rowEntry*)(&self[(long long)row].unk00);  // src: GUESS (medium)
+    Struct_1410e0e60_rowEntry* rowEntry = (Struct_1410e0e60_rowEntry*)(&self[(long long)row].blockCount);  // src: GUESS (medium)
     Opaque_1410e0e60_freeHead* freeHead = (Opaque_1410e0e60_freeHead*)rowEntry->freeHead;  // src: GUESS (high)
-    ++rowEntry->unk20;
+    ++rowEntry->blockCount;
     *(void**)&block->next = freeHead;
     rowEntry->freeHead = block;
 }

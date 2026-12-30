@@ -90,7 +90,7 @@ namespace {
 // Struct_140721110_payloadObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140721110_payloadObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140721110_payloadObj) == 0x10, "Struct_140721110_payloadObj layout");
@@ -204,8 +204,8 @@ namespace {
 // Struct_1407319d0_mh: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407319d0_mh {
     unsigned char _pad_0[0xA0];
-    void* unkA0;                        // A0
-    void* unkA8;                        // A8
+    void* chairBedRef;                        // A0  src: GUESS (medium)
+    void* chairBedNext;                        // A8  src: GUESS (medium)
     unsigned char _pad_B0[0x158];
     unsigned int currentFurnitureHandle; // 208  // src: FO4_PDB (confidence: medium) (MiddleHighProcessData::hCurrentFurniture)
     unsigned char _pad_20C[0x4];
@@ -499,10 +499,10 @@ namespace {
 // Struct_140721110_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140721110_node {
     void* listLink;                        // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long item;                    // 08  src: GUESS (medium)
+    void* extraList;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x20];
-    Struct_140721110_payloadObj* unk38;                        // 38
+    Struct_140721110_payloadObj* loadTask;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140721110_node) == 0x40, "Struct_140721110_node layout");
 }
@@ -1453,15 +1453,15 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* key /* src: GUESS (low) */, voi
     Struct_140721110_node* node = (Struct_140721110_node*)*listLink;  // src: GUESS (medium)
     while (node) {
         if (matched) break;
-        if (node->unk08 == ((long long)key) && (void*)node->unk10 == key2) {
-            IOTask* pendingJob = (IOTask*)node->unk38;  // src: GUESS (medium)
+        if (node->item == ((long long)key) && (void*)node->extraList == key2) {
+            IOTask* pendingJob = (IOTask*)node->loadTask;  // src: GUESS (medium)
             matched = 1;
             if (pendingJob)
                 IOManager_TryCancelTask(pIOManager, pendingJob, 0);
             *listLink = node->listLink;
-            Struct_140721110_payloadObj* payloadObj = node->unk38;  // src: GUESS (medium)
+            Struct_140721110_payloadObj* payloadObj = node->loadTask;  // src: GUESS (medium)
             if (payloadObj) {
-                if (_InterlockedExchangeAdd((volatile long*)&payloadObj->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&payloadObj->refCount, -1) == 1)
                     ((PolymorphicObject*)payloadObj)->DeletingDtor(1);
             }
             ((void (*)(void*, unsigned))operator_delete_sized)(node, 0x48);
@@ -2748,7 +2748,7 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
     if (state != 3) {
         if (!ref) {
             Struct_1407319d0_mh* mh = (Struct_1407319d0_mh*)this->middleHigh;  // src: GUESS (medium) (middle-high process data)
-            ListNode_1407319d0* head = (ListNode_1407319d0*)&mh->unkA0;  // src: GUESS (medium) (candidate list head)
+            ListNode_1407319d0* head = (ListNode_1407319d0*)&mh->chairBedRef;  // src: GUESS (medium) (candidate list head)
             unsigned count = 0;  // src: GUESS (medium) (number of live candidates)
             for (ListNode_1407319d0* n = head; n; n = n->next)  // src: GUESS (medium) (list walk cursor)
                 if (n->item)
@@ -2760,7 +2760,7 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
                 if (TESObjectREFR_GetOwner((TESObjectREFR*)ref)) {
                     // remove ref from the candidate list
                     mh = (Struct_1407319d0_mh*)this->middleHigh;
-                    head = (ListNode_1407319d0*)&mh->unkA0;
+                    head = (ListNode_1407319d0*)&mh->chairBedRef;
                     ListNode_1407319d0* next = head->next;  // src: GUESS (medium) (second list node)
                     if (ref && (next || head->item)) {
                         ListNode_1407319d0* prev = head;  // src: GUESS (medium) (node before cur)
@@ -2827,7 +2827,7 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
             goto finish;
         {
             Struct_1407319d0_mh* mh = (Struct_1407319d0_mh*)this->middleHigh;  // src: GUESS (medium) (middle-high process data)
-            if (mh->unkA8 || mh->unkA0)
+            if (mh->chairBedNext || mh->chairBedRef)
                 goto finish;
         }
     }
@@ -2842,7 +2842,7 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
     AIProcess_SetCurrentActionComplete(this, true);
     {
         Struct_1407319d0_mh* mh = (Struct_1407319d0_mh*)this->middleHigh;  // src: GUESS (medium) (middle-high process data)
-        ListNode_1407319d0* head = (ListNode_1407319d0*)&mh->unkA0;  // src: GUESS (medium) (candidate list head)
+        ListNode_1407319d0* head = (ListNode_1407319d0*)&mh->chairBedRef;  // src: GUESS (medium) (candidate list head)
         for (ListNode_1407319d0* n = head->next; n;) {  // src: GUESS (medium) (list drain cursor)
             ListNode_1407319d0* next = n->next;  // src: GUESS (medium) (following node)
             n->next = nullptr;

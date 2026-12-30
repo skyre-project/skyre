@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_14054b7b0_rtti_unk00) == 0xC8, "Struct_14054b7b0_rtt
 namespace {
 // Struct_14054b7b0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b7b0_rtti {
-    Struct_14054b7b0_rtti_unk00* unk00;  // 00
+    Struct_14054b7b0_rtti_unk00* typeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054b7b0_rtti) == 0x8, "Struct_14054b7b0_rtti layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_14054b7b0_tblCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054b7b0_tblCtx {
     unsigned long long table;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long targetArray;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054b7b0_tblCtx) == 0x10, "Struct_14054b7b0_tblCtx layout");
 }
@@ -442,11 +442,11 @@ namespace {
 // Struct_140bc1a80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc1a80_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x30];          // 10
+    unsigned char boundChannels[0x30];          // 10  src: GUESS (low) (field of BSAnimationGraphManager)
     int storageMode;                          // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140bc1a80_self) == 0x58, "Struct_140bc1a80_self layout");
@@ -591,10 +591,10 @@ void BSAnimationGraphManager::UpdateChildFlagsFromTable(uint64_t** scatterCtx /*
             base = ((void**)this->graphs.data);
         }
         Struct_14054b7b0_rtti* slot = (Struct_14054b7b0_rtti*)&base[i];  // src: GUESS (medium) current child
-        if (slot->unk00) {
+        if (slot->typeName) {
             Struct_14054b7b0_rtti* rtti = (Struct_14054b7b0_rtti*)BShkbAnimationGraph_GetClassID();  // src: GUESS (medium) child RTTI
-            if (rtti->unk00 == BShkbAnimationGraph_GraphTypeName) {
-                char* key = (char*)&slot->unk00->unkC0;  // src: GUESS (medium) scatter key
+            if (rtti->typeName == BShkbAnimationGraph_GraphTypeName) {
+                char* key = (char*)&slot->typeName->unkC0;  // src: GUESS (medium) scatter key
                 Struct_14054b7b0_tblCtx* tblCtx = (Struct_14054b7b0_tblCtx*)*scatterCtx;  // src: GUESS (medium) table context
                 ScatterTable* tbl = (ScatterTable*)tblCtx->table;
                 unsigned hash = 0;  // src: GUESS (low) key hash
@@ -607,7 +607,7 @@ void BSAnimationGraphManager::UpdateChildFlagsFromTable(uint64_t** scatterCtx /*
                             if (cur->key == (uint64_t)key) {
                                 uint32_t idx = cur->value;  // src: GUESS (medium) index into flag array
                                 if (idx != 0xFFFFFFFFu) {
-                                    char* arr = *(char**)tblCtx->unk08;  // src: GUESS (medium) entry array
+                                    char* arr = *(char**)tblCtx->targetArray;  // src: GUESS (medium) entry array
                                     *(uint8_t*)&((Struct_14054b7b0_arr_el*)arr)[(size_t)idx].unk2D = 1;
                                 }
                                 break;
@@ -639,11 +639,11 @@ void BSAnimationGraphManager::CollectSynchronizedClipGenerators(char** ctxRef /*
             if ((*(int*)&this->graphs.capacity) >= 0)
                 base = ((char*)this->graphs.data);
             Struct_14054b7b0_rtti* slot = (Struct_14054b7b0_rtti*)(base + (size_t)i * 8);  // src: GUESS (medium)
-            if (slot->unk00) {
+            if (slot->typeName) {
                 typedef void* (*GetTypeFn)(char*);
-                Struct_14054b7b0_rtti* typeInfo = (Struct_14054b7b0_rtti*)((GetTypeFn)BShkbAnimationGraph_GetClassID)((char*)slot->unk00);  // src: GUESS (medium)
-                if (typeInfo->unk00 == BShkbAnimationGraph_GraphTypeName) {
-                    BShkbAnimationGraph* item = (BShkbAnimationGraph*)(slot->unk00);  // src: GUESS (medium)
+                Struct_14054b7b0_rtti* typeInfo = (Struct_14054b7b0_rtti*)((GetTypeFn)BShkbAnimationGraph_GetClassID)((char*)slot->typeName);  // src: GUESS (medium)
+                if (typeInfo->typeName == BShkbAnimationGraph_GraphTypeName) {
+                    BShkbAnimationGraph* item = (BShkbAnimationGraph*)(slot->typeName);  // src: GUESS (medium)
                     Struct_1405510d0_ctx* ctx = (Struct_1405510d0_ctx*)*ctxRef;  // src: GUESS (low)
                     Visitor vis(((void* const*)ctx->unk00));  // src: GUESS (high)
                     sub_140bca0d0(item, &vis);
@@ -778,18 +778,18 @@ bool BSAnimationGraphManager::RegisterSubGraph(volatile int** handleSlot /* src:
 __int64 BSAnimationGraphManager::ForEachElement() {
     SKD_FN(140bc1a80);
     Struct_140bc1a80_self* self /* src: GUESS (medium) */ = (Struct_140bc1a80_self*)this;
-    __int64 result = self->unk50;  // src: GUESS (medium) element count, returned as the result when no call is made
+    __int64 result = self->graphCount;  // src: GUESS (medium) element count, returned as the result when no call is made
     if ((unsigned int)result) {
         int storageMode = self->storageMode;  // src: GUESS (low) sign selects heap vs inline storage
-        void** it = &self->unk48;  // src: GUESS (medium) iteration start
+        void** it = &self->graphs;  // src: GUESS (medium) iteration start
         if (storageMode >= 0)
-            it = (void**)self->unk48;
-        void** base = &self->unk48;  // src: GUESS (medium) array base
+            it = (void**)self->graphs;
+        void** base = &self->graphs;  // src: GUESS (medium) array base
         if (storageMode >= 0)
-            base = (void**)self->unk48;
+            base = (void**)self->graphs;
         void** end = &base[result];  // src: GUESS (medium) one past last element
         if (it != end) {
-            char* ctx = (char*)&self->unk10;  // src: GUESS (low) context passed to each element call
+            char* ctx = (char*)&self->boundChannels;  // src: GUESS (low) context passed to each element call
             do {
                 result = BShkbAnimationGraph_SetVariables(*it++, ctx);
             } while (it != end);

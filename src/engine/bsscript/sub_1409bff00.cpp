@@ -9,7 +9,7 @@ namespace {
 // Struct_1409bff00_entryData: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1409bff00_entryData {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_1409bff00_entryData) == 0x28, "Struct_1409bff00_entryData layout");
@@ -21,9 +21,9 @@ struct Struct_1409bff00_header {
     unsigned char _pad_0[0x4];
     int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int lastFreeIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
+    void* heap;                        // 18  src: GUESS (medium)
     void* entries;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bff00_header) == 0x28, "Struct_1409bff00_header layout");
@@ -42,9 +42,9 @@ extern "C" void sub_1409bff00(Struct_1409bff00_header* header /* src: GUESS (med
             do {
                 --count;
                 // Only live slots (+0x18 within the entry data) own a sub-object and string to release.
-                if (entryData->unk18) {
+                if (entryData->next) {
                     EmptyFunction_c1380(entries, entryData);
-                    entryData->unk18 = 0;
+                    entryData->next = 0;
                     BSScript_SimpleValue_dtor(entryData);
                     BSFixedString_Release(entries);
                 }
@@ -54,12 +54,12 @@ extern "C" void sub_1409bff00(Struct_1409bff00_header* header /* src: GUESS (med
             entries = (char*)header->entries;
         }
         // Free the entry block through the heap at +0x18, then reset the header.
-        ScrapHeap_Deallocate((ScrapHeap*)header->unk18, entries);
+        ScrapHeap_Deallocate((ScrapHeap*)header->heap, entries);
         *(long long*)&header->count = 0;
         header->entries = 0;
-        header->unk0C = 0;
+        header->lastFreeIndex = 0;
     } else {
         *(long long*)&header->count = 0;
-        header->unk0C = 0;
+        header->lastFreeIndex = 0;
     }
 }

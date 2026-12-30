@@ -257,7 +257,7 @@ namespace {
 // Struct_140744600_mount: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140744600_mount {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140744600_mount) == 0x68, "Struct_140744600_mount layout");
 }
@@ -273,9 +273,9 @@ namespace {
 // Struct_140744600_mountNow: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140744600_mountNow {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* parentCell;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x60];
-    unsigned int unkC8;  // C8
+    unsigned int lifeState;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_140744600_mountNow) == 0xD0, "Struct_140744600_mountNow layout");
@@ -284,7 +284,7 @@ namespace {
 // Struct_140744600_travelTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140744600_travelTarget {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int lifeState;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140744600_travelTarget) == 0xCC, "Struct_140744600_travelTarget layout");
 }
@@ -590,8 +590,8 @@ struct Ent {
 namespace {
 // Struct_14074b6a0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074b6a0_owner {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074b6a0_owner) == 0x8, "Struct_14074b6a0_owner layout");
 }
@@ -1744,7 +1744,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
 
     if (this->GetMount(&mount) && onMount) {
         speedScale = fFlyingMountFastTravelDragonSpeed_GENERAL;
-        mountAnim = (TESObjectCELL*)((Struct_140744600_mount*)mount)->unk60;
+        mountAnim = (TESObjectCELL*)((Struct_140744600_mount*)mount)->parentCell;
     }
 
     float travelTime = pathLen / (fFastTravelSpeedMult * speedScale);  // src: GUESS (medium)
@@ -1830,7 +1830,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
     Struct_140744600_mountNow* mountNow = (Struct_140744600_mountNow*)mount;  // src: GUESS (low)
     if (mountNow) {
         TESObjectCELL* mountNode;  // src: GUESS (low)
-        if ((sameOwner || onMount) && (mountNode = (TESObjectCELL*)mountNow->unk60) != nullptr) {
+        if ((sameOwner || onMount) && (mountNode = (TESObjectCELL*)mountNow->parentCell) != nullptr) {
             mountNode->RemoveReference((TESObjectREFR*)mountNow);
         } else {
             Actor_Dismount(this, 2);
@@ -1844,7 +1844,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
     pos.y = apRef->data.location.y;
     pos.z = apRef->data.location.z;
     if (mountNow) {
-        unsigned int flags = mountNow->unkC8 & 0x1C0000;
+        unsigned int flags = mountNow->lifeState & 0x1C0000;
         if (flags != 0 && flags != 0x140000) {
             pos.z += fFlyingMountFastTravelArrivalHeight_GENERAL;
         }
@@ -1913,7 +1913,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
                 travelTarget = (Struct_140744600_travelTarget*)mount;
             }
             if (travelTarget) {
-                unsigned int flags = travelTarget->unkC8 & 0x1C0000;
+                unsigned int flags = travelTarget->lifeState & 0x1C0000;
                 if (flags == 0 || flags == 0x140000) {
                     Actor_WarpTo(
                         (long long*)travelTarget,
@@ -2531,14 +2531,14 @@ unsigned long PlayerCharacter::RemoveQuestTargets(TESQuest* keyValue /* src: GUE
     if (owner) {
         _mm_lfence();
         lockResult = GetCurrentThreadId();
-        if ((long)owner->unk00 == (long)lockResult) {
-            if ((long)owner->unk04 == 1) {
+        if ((long)owner->owningThread == (long)lockResult) {
+            if ((long)owner->lockCount == 1) {
                 // Last recursion level: clear owner, then drop the count to zero.
-                owner->unk00 = 0;
+                owner->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }

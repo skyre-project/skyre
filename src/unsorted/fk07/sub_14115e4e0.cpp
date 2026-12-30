@@ -14,7 +14,7 @@ struct Opaque_14115e4e0_field40;
 namespace {
 // Struct_14115e4e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14115e4e0_a2 {
-    void* unk00;  // 00
+    void* nodes;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115e4e0_a2) == 0x8, "Struct_14115e4e0_a2 layout");
 }
@@ -71,22 +71,22 @@ extern "C" int sub_14115e4e0(BuildContext* buildCtx /* src: GUESS (low) */, Stru
     int count = endIdx - startIdx;
 
     if (endIdx == startIdx) {
-        sub_141160410(outStream->unk00, buildCtx->nodeIdx, buildCtx->field_40);
+        sub_141160410(outStream->nodes, buildCtx->nodeIdx, buildCtx->field_40);
         return 1;
     }
     if (count == 1) {
-        sub_1411604a0(outStream->unk00, *buildCtx->pData, outBuffer, buildCtx->nodeIdx, startIdx, buildCtx->field_40);
+        sub_1411604a0(outStream->nodes, *buildCtx->pData, outBuffer, buildCtx->nodeIdx, startIdx, buildCtx->field_40);
         return 1;
     }
     if (count <= 4) {
-        *leafCounter += hkKdTreeBuildingUtils_WriteLeaf(outStream->unk00, *buildCtx->pData, outBuffer, buildCtx->nodeIdx, startIdx, count, buildCtx->field_40);
+        *leafCounter += hkKdTreeBuildingUtils_WriteLeaf(outStream->nodes, *buildCtx->pData, outBuffer, buildCtx->nodeIdx, startIdx, count, buildCtx->field_40);
         return 1;
     }
 
     SplitInfo split;
     __m128i bboxBlock;
     if (hkKdTreeBuilder_splitNode(buildCtx->pData, startIdx, endIdx, &split, leafCounter, &bboxBlock, &buildCtx->bboxMin, &buildCtx->mask) == 1) {
-        *leafCounter += hkKdTreeBuildingUtils_WriteLeaf(outStream->unk00, *buildCtx->pData, outBuffer, buildCtx->nodeIdx, buildCtx->startIdx, count, buildCtx->field_40);
+        *leafCounter += hkKdTreeBuildingUtils_WriteLeaf(outStream->nodes, *buildCtx->pData, outBuffer, buildCtx->nodeIdx, buildCtx->startIdx, count, buildCtx->field_40);
         return 1;
     }
 
@@ -106,7 +106,7 @@ extern "C" int sub_14115e4e0(BuildContext* buildCtx /* src: GUESS (low) */, Stru
 
     intptr_t nodeIdx = buildCtx->nodeIdx;
     entry.s.low = ((leftNode - (int)nodeIdx) << 3) | ((int)axis & 3) | 0x80000000u;
-    ((uint64_t*)(outStream->unk00))[nodeIdx] = entry.raw;
+    ((uint64_t*)(outStream->nodes))[nodeIdx] = entry.raw;
 
     __m128 defaultMask = g_InitMovemaskLaneMaskTable_vector;
     __m128 bboxMax = buildCtx->bboxMax;

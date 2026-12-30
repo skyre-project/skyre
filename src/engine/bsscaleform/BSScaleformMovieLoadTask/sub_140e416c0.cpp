@@ -24,7 +24,7 @@ namespace {
 // Struct_140e416c0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e416c0_a0 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long paraStart;  // 38  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140e416c0_xfffffffffffffffcULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e416c0_xfffffffffffffffcULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140e416c0_paraList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e416c0_paraList {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e416c0_paraList) == 0xC, "Struct_140e416c0_paraList layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140e416c0_text: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e416c0_text {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char paragraphs[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long count;                    // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e416c0_text) == 0x28, "Struct_140e416c0_text layout");
@@ -83,7 +83,7 @@ namespace {
 // Struct_140e416c0_para: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e416c0_para {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x28];
     unsigned long long paraStart;  // 38  src: GUESS (low)
 };
@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_140e416c0_para) == 0x40, "Struct_140e416c0_para layo
 namespace {
 // Struct_140e416c0_run: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e416c0_run {
-    void* unk00;                        // 00
+    void* text;                        // 00  src: GUESS (medium)
     unsigned long long runLength;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* paraFmtSrc;  // 18  src: GUESS (low)
@@ -188,7 +188,7 @@ inline void destroyTFRefs(TF& T) {
 extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (medium) */, Struct_140e416c0_outChar* outChar /* src: GUESS (medium) */, Struct_140dfd750* outPara /* src: GUESS (medium) */, unsigned long long rangeBegin /* src: GUESS (medium) */, unsigned long long rangeEnd /* src: GUESS (medium) */) {
     u64 rangeOffset;  // retail reads this stack slot uninitialised when rangeBegin is outside every paragraph
     unsigned long long lo = 0;  // src: GUESS (medium) (binary search lower index)
-    Struct_140e416c0_paraList* paraList = (Struct_140e416c0_paraList*)&text->unk18;  // src: GUESS (medium) (paragraph array at text+0x18)
+    Struct_140e416c0_paraList* paraList = (Struct_140e416c0_paraList*)&text->paragraphs;  // src: GUESS (medium) (paragraph array at text+0x18)
     unsigned long long remaining = rangeEnd - rangeBegin;  // src: GUESS (medium) (chars left in range)
     long long count = text->count;  // src: GUESS (medium) (paragraph count)
     while (count > 0) {
@@ -198,7 +198,7 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
         bool left;
         if (rangeBegin < paraStart)
             left = true;
-        else if (rangeBegin < paraStart + para->unk08)
+        else if (rangeBegin < paraStart + para->length)
             left = true;
         else
             left = (int)((unsigned)paraStart - (unsigned)rangeBegin) >= 0;
@@ -215,11 +215,11 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
     if (lo < (unsigned long long)text->count) {
         Struct_140e416c0_para* para2 = (Struct_140e416c0_para*)((char**)(*(char**)paraList))[lo];  // src: GUESS (low)
         unsigned long long start2 = para2->paraStart;
-        found = (rangeBegin >= start2 && rangeBegin < start2 + para2->unk08) || (unsigned)start2 == (unsigned)rangeBegin;
+        found = (rangeBegin >= start2 && rangeBegin < start2 + para2->length) || (unsigned)start2 == (unsigned)rangeBegin;
     }
     if (found) {
         paraIdx = (int)lo;
-        offset = rangeBegin - ((Struct_140e416c0_a0*)(((char**)(*(char**)paraList))[(int)lo]))->unk38;
+        offset = rangeBegin - ((Struct_140e416c0_a0*)(((char**)(*(char**)paraList))[(int)lo]))->paraStart;
         rangeOffset = offset;
     } else {
         offset = rangeOffset;
@@ -250,17 +250,17 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
     if (remaining) {
         while (true) {
             long long curIdx = paraIdx;  // src: GUESS (low) (saved paragraph index)
-            if (!paraList || paraIdx < 0 || paraIdx >= paraList->unk08)
+            if (!paraList || paraIdx < 0 || paraIdx >= paraList->count)
                 break;
             Struct_140e416c0_run* run = (Struct_140e416c0_run*)((char**)(*(char**)paraList))[paraIdx];  // src: GUESS (medium) (current paragraph)
             unsigned long long runLen = run->runLength;  // src: GUESS (medium) (paragraph length)
             if (runLen) {
                 unsigned long long lastIdx = runLen - 1;  // src: GUESS (low) (last char index)
                 unsigned short* lastChar;  // src: GUESS (low) (last char pointer)
-                if (!run->unk00)
+                if (!run->text)
                     lastChar = 0;
                 else {
-                    lastChar = (unsigned short*)run->unk00 + lastIdx;  // src: GUESS (confidence: low) (read off the code: run->unk00 -> unsigned short*)
+                    lastChar = (unsigned short*)run->text + lastIdx;  // src: GUESS (confidence: low) (read off the code: run->text -> unsigned short*)
                     if (lastIdx >= runLen)
                         lastChar = 0;
                 }
@@ -307,7 +307,7 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
             }
             remaining -= runLen;
             paraIdx = curIdx + 1;
-            if (curIdx >= *(long long*)&paraList->unk08)
+            if (curIdx >= *(long long*)&paraList->count)
                 paraIdx = curIdx;
             if (!remaining)
                 break;
@@ -324,7 +324,7 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
     dropXadd(L.o2a);
-    long result = _InterlockedDecrement((volatile long*)&((Struct_140e416c0_xfffffffffffffffcULL*)(L.o1a & 0xfffffffffffffffcULL))->unk08[0]);
+    long result = _InterlockedDecrement((volatile long*)&((Struct_140e416c0_xfffffffffffffffcULL*)(L.o1a & 0xfffffffffffffffcULL))->refCount[0]);
     if (!result)
         return freeBlock0(L.o1a);
     return (long long)(unsigned)result;

@@ -12,10 +12,10 @@
 namespace {
 // Struct_140c043b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c043b0_v10 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c043b0_v10) == 0x18, "Struct_140c043b0_v10 layout");
 }
@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_140c043b0_v10) == 0x18, "Struct_140c043b0_v10 layout
 namespace {
 // Struct_140c043b0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c043b0_v17 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c043b0_v17) == 0x18, "Struct_140c043b0_v17 layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_140c043b0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c043b0_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c043b0_Value) == 0x20, "Struct_140c043b0_Value layout");
 }
@@ -61,7 +61,7 @@ struct Struct_140c043b0_result {
     unsigned char _pad_0[0x8];
     unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c043b0_result) == 0x20, "Struct_140c043b0_result layout");
 }
@@ -73,12 +73,12 @@ extern "C" char DAT_1419c09c0[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140c043b0(hkpSimpleWorldRayCaster* self, hkpBroadPhase* broadphase, hkpWorldRayCastInput* input, long long filter, hkpWorldRayCastOutput* output) {
     Struct_140c043b0_Value* Value = (Struct_140c043b0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c043b0_v10* unk08 = (Struct_140c043b0_v10*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_TtRayCastSimpl;
+    Struct_140c043b0_v10* unk08 = (Struct_140c043b0_v10*)Value->writeCursor;
+    if ((unsigned long long)unk08 < Value->bufferEnd) {
+        unk08->timerName = str_TtRayCastSimpl;
         unsigned int t = __rdtsc();
-        unk08->unk08 = t;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        unk08->timestamp = t;
+        Value->writeCursor = (unsigned long long)&unk08->nextRecord;
     }
     self->result = output;
     long long rayFilter = filter + 0x28;
@@ -110,11 +110,11 @@ extern "C" unsigned long long* sub_140c043b0(hkpSimpleWorldRayCaster* self, hkpB
     ((void (*)(void*, void*, void*, long long))(*(hkpBroadPhase_vtbl**)broadphase)->castRay)(broadphase, &rayInput, self, 0);
     Struct_140c043b0_result* result = (Struct_140c043b0_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c043b0_v17* timerCommand = (Struct_140c043b0_v17*)result->timerCommand;
-    if ((unsigned long long)timerCommand < result->unk18) {
-        timerCommand->unk00 = str_Et;
+    if ((unsigned long long)timerCommand < result->bufferEnd) {
+        timerCommand->timerName = str_Et;
         unsigned long long tsc = __rdtsc();
         timerCommand->tsc = tsc;
-        result->timerCommand = (unsigned long long)&timerCommand->unk10;
+        result->timerCommand = (unsigned long long)&timerCommand->nextRecord;
         return (unsigned long long*)tsc;
     }
     return (unsigned long long*)result;

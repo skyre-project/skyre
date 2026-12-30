@@ -25,7 +25,7 @@ namespace {
 // Struct_1405e05e0_particleShaders_data_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1405e05e0_particleShaders_data_el {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* emitter;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e05e0_particleShaders_data_el) == 0x10, "Struct_1405e05e0_particleShaders_data_el layout");
 }
@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_1405e05e0_particleShaders_data_el) == 0x10, "Struct_
 namespace {
 // Struct_1405e05e0_table_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1405e05e0_table_el {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* shaderProperty;                        // 00  src: GUESS (medium)
+    void* emitter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e05e0_table_el) == 0x10, "Struct_1405e05e0_table_el layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1405e05e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e05e0_entry {
     unsigned char _pad_0[0x8];
-    s64* unk08;  // 08
+    s64* texture;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e05e0_entry) == 0x10, "Struct_1405e05e0_entry layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_1405e05e0_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e05e0_req {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int entryFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e05e0_req) == 0x10, "Struct_1405e05e0_req layout");
 }
@@ -199,23 +199,23 @@ bool ShaderReferenceEffect::CheckTextures() {
                 unsigned idx = 0;  // src: GUESS (medium) loop index over particleShaders
                 if (this->particleShaders.size) {
                     do {
-                        BSParticleShaderCollisionEmitter* entryObj = (BSParticleShaderCollisionEmitter*)ARRAY_ELEMENT(Struct_1405e05e0_particleShaders_data_el, this->particleShaders.data, idx)->unk08;  // src: GUESS (medium) entry object
+                        BSParticleShaderCollisionEmitter* entryObj = (BSParticleShaderCollisionEmitter*)ARRAY_ELEMENT(Struct_1405e05e0_particleShaders_data_el, this->particleShaders.data, idx)->emitter;  // src: GUESS (medium) entry object
                         if (entryObj) {
                             TESEffectShader_StopParticleEmitter(this->effectData, entryObj);
                             char* shaderTable = (char*)this->particleShaders.data;  // src: GUESS (medium) table base
-                            NiRefObject* oldRef = (NiRefObject*)ARRAY_ELEMENT(Struct_1405e05e0_particleShaders_data_el, shaderTable, idx)->unk08;  // src: GUESS (medium) previous ref
+                            NiRefObject* oldRef = (NiRefObject*)ARRAY_ELEMENT(Struct_1405e05e0_particleShaders_data_el, shaderTable, idx)->emitter;  // src: GUESS (medium) previous ref
                             if (oldRef) {
-                                ARRAY_ELEMENT(Struct_1405e05e0_particleShaders_data_el, shaderTable, idx)->unk08 = 0;
+                                ARRAY_ELEMENT(Struct_1405e05e0_particleShaders_data_el, shaderTable, idx)->emitter = 0;
                                 if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                                     oldRef->DeleteThis();
                             }
                             char* table = (char*)this->particleShaders.data;  // src: GUESS (medium) table base
-                            BSParticleShaderCollisionEmitter* newRef = (BSParticleShaderCollisionEmitter*)this->CreateEmitter((BSShaderProperty*)ARRAY_ELEMENT(Struct_1405e05e0_table_el, table, idx)->unk00);  // src: GUESS (low) resolved ref
-                            NiRefObject* curRef = (NiRefObject*)ARRAY_ELEMENT(Struct_1405e05e0_table_el, table, idx)->unk08;  // src: GUESS (medium) stored ref
+                            BSParticleShaderCollisionEmitter* newRef = (BSParticleShaderCollisionEmitter*)this->CreateEmitter((BSShaderProperty*)ARRAY_ELEMENT(Struct_1405e05e0_table_el, table, idx)->shaderProperty);  // src: GUESS (low) resolved ref
+                            NiRefObject* curRef = (NiRefObject*)ARRAY_ELEMENT(Struct_1405e05e0_table_el, table, idx)->emitter;  // src: GUESS (medium) stored ref
                             if ((void*)curRef != newRef) {
                                 if (newRef)
                                     _InterlockedIncrement((volatile long*)&newRef->_refCount);
-                                ARRAY_ELEMENT(Struct_1405e05e0_table_el, table, idx)->unk08 = newRef;
+                                ARRAY_ELEMENT(Struct_1405e05e0_table_el, table, idx)->emitter = newRef;
                                 if (curRef && _InterlockedExchangeAdd((volatile long*)&curRef->_refCount, -1) == 1)
                                     curRef->DeleteThis();
                             }
@@ -240,9 +240,9 @@ bool ShaderReferenceEffect::CheckTextures() {
         do {
             size_t byteOffset = (size_t)idx << 4;  // src: GUESS (medium) 0x10 stride
             Struct_1405e05e0_req* req = (Struct_1405e05e0_req*)*(char**)((char*)this->textureRequests.data + byteOffset);  // src: GUESS (low) request ptr
-            if (req && ((((req->unk0C) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
+            if (req && ((((req->entryFlags) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
                 Struct_1405e05e0_entry* entry = (Struct_1405e05e0_entry*)((char*)this->textureRequests.data + byteOffset);  // src: GUESS (medium) request entry
-                s64* handle = entry->unk08;  // src: GUESS (low) request handle
+                s64* handle = entry->texture;  // src: GUESS (low) request handle
                 if (*handle == 0)
                     BSTextureDB_GetTextureFromHandle(handle, entry);
                 ++readyCount;

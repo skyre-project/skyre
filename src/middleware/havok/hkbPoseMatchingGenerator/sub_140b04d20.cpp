@@ -14,7 +14,7 @@ namespace {
 // Struct_140b04d20_track: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b04d20_track {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int blendWeight;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b04d20_track) == 0x44, "Struct_140b04d20_track layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140b04d20_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b04d20_rb {
     unsigned char _pad_0[0x230];
-    unsigned char unk230[0x8];  // 230  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b04d20_rb) == 0x238, "Struct_140b04d20_rb layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140b04d20_activeTrack: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b04d20_activeTrack {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int blendWeight;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b04d20_activeTrack) == 0x44, "Struct_140b04d20_activeTrack layout");
 }
@@ -120,11 +120,11 @@ extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* generator /* src: GUESS 
                             Struct_140b04d20_track* track = (Struct_140b04d20_track*)*(char**)((char*)generator->children.data + off);
                             off += 8;
                             ++k;
-                            track->unk40 = 0;
+                            track->blendWeight = 0;
                         } while (k < generator->children.size);
                     }
                     Struct_140b04d20_activeTrack* activeTrack = (Struct_140b04d20_activeTrack*)((char**)generator->children.data)[generator->currentMatch];
-                    activeTrack->unk40 = 0x3F800000u;
+                    activeTrack->blendWeight = 0x3F800000u;
                 } else {
                     if (matched == generator->bestMatch)
                         generator->timeSinceBetterMatch = timestep + generator->timeSinceBetterMatch;
@@ -144,7 +144,7 @@ extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* generator /* src: GUESS 
                             char** bodies = (char**)ragdoll->rigidBodies.data;
                             if (bodies[rbIdx] != nullptr) {
                                 Struct_140b04d20_rb* rb = (Struct_140b04d20_rb*)((int)rbIdx < 0 ? nullptr : bodies[rbIdx]);
-                                __m128 v = *(__m128*)&rb->unk230;
+                                __m128 v = *(__m128*)&rb->linearVelocity;
                                 __m128 v2 = _mm_mul_ps(v, v);
                                 __m128 sum = _mm_add_ss(_mm_shuffle_ps(v2, v2, 0x55), v2);
                                 __m128 z = _mm_shuffle_ps(v2, v2, 0xAA);
@@ -174,13 +174,13 @@ extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* generator /* src: GUESS 
             float delta = timestep * generator->blendSpeed;
             Struct_140b04d20_track* track = (Struct_140b04d20_track*)*(char**)((char*)generator->children.data + off);
             if (i == generator->currentMatch) {
-                __m128 w = _mm_add_ss(_mm_set_ss(delta), _mm_load_ss((float*)&track->unk40));
+                __m128 w = _mm_add_ss(_mm_set_ss(delta), _mm_load_ss((float*)&track->blendWeight));
                 w = _mm_min_ss(w, _mm_set_ss(one));
-                _mm_store_ss((float*)&track->unk40, w);
+                _mm_store_ss((float*)&track->blendWeight, w);
             } else {
-                __m128 w = _mm_sub_ss(_mm_load_ss((float*)&track->unk40), _mm_set_ss(delta));
+                __m128 w = _mm_sub_ss(_mm_load_ss((float*)&track->blendWeight), _mm_set_ss(delta));
                 w = _mm_max_ss(w, _mm_setzero_ps());
-                _mm_store_ss((float*)&track->unk40, w);
+                _mm_store_ss((float*)&track->blendWeight, w);
             }
             ++i;
             off += 8;

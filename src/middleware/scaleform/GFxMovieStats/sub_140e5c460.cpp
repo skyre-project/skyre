@@ -7,7 +7,7 @@ namespace {
 // Struct_140e5c460_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e5c460_idx {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140e5c460_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e5c460_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140e5c460_srcObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e5c460_srcObj {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long markerCount;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5c460_srcObj) == 0x50, "Struct_140e5c460_srcObj layout");
 }
@@ -47,14 +47,14 @@ extern "C" void sub_140e5c460(GFxMovieStats* dstObj /* src: GUESS (medium) */, G
     dstObj->MaxFrame = maxCount18;
 
     // Named-entry list at +0x40 (count at +0x48): append entries from src that dst lacks.
-    for (unsigned long long idx = 0; idx < (((Struct_140e5c460_srcObj*)srcObj)->unk48); ++idx) {  // src: GUESS (medium)
-        unsigned long long dstCount = (((Struct_140e5c460_srcObj*)dstObj)->unk48);  // src: GUESS (medium)
+    for (unsigned long long idx = 0; idx < (((Struct_140e5c460_srcObj*)srcObj)->markerCount); ++idx) {  // src: GUESS (medium)
+        unsigned long long dstCount = (((Struct_140e5c460_srcObj*)dstObj)->markerCount);  // src: GUESS (medium)
         unsigned long long k = 0;  // src: GUESS (medium)
         if (dstCount) {
             char* entry = (char*)(*(void**)&dstObj->Markers);  // src: GUESS (medium)
             while (strcmp(
-                       (const char*)((((Struct_140e5c460_idx*)(((char**)(*(void**)&srcObj->Markers))[idx]))->unk10 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
-                       (const char*)((((Struct_140e5c460_entry*)(*(char**)entry))->unk10 & 0xFFFFFFFFFFFFFFFCull) + 0xC)) != 0) {
+                       (const char*)((((Struct_140e5c460_idx*)(((char**)(*(void**)&srcObj->Markers))[idx]))->name & 0xFFFFFFFFFFFFFFFCull) + 0xC),
+                       (const char*)((((Struct_140e5c460_entry*)(*(char**)entry))->name & 0xFFFFFFFFFFFFFFFCull) + 0xC)) != 0) {
                 ++k;
                 entry += 8;
                 if (k >= dstCount)
@@ -64,8 +64,8 @@ extern "C" void sub_140e5c460(GFxMovieStats* dstObj /* src: GUESS (medium) */, G
         }
     append: {
         char** slotPtr = &((char**)(*(void**)&dstObj->Markers))[idx];  // src: GUESS (medium)
-        BSTArray_Resize_5fd90(&(*(void**)&dstObj->Markers), &(*(void**)&dstObj->Markers), (((Struct_140e5c460_srcObj*)dstObj)->unk48) + 1);
-        char** endPtr = &((char**)(*(void**)&dstObj->Markers))[(((Struct_140e5c460_srcObj*)dstObj)->unk48)];  // src: GUESS (medium)
+        BSTArray_Resize_5fd90(&(*(void**)&dstObj->Markers), &(*(void**)&dstObj->Markers), (((Struct_140e5c460_srcObj*)dstObj)->markerCount) + 1);
+        char** endPtr = &((char**)(*(void**)&dstObj->Markers))[(((Struct_140e5c460_srcObj*)dstObj)->markerCount)];  // src: GUESS (medium)
         void* existing = *(void**)slotPtr;  // src: GUESS (medium)
         if (existing) {
             RefCountImpl_AddRef(existing);

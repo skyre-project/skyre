@@ -13,7 +13,7 @@ namespace {
 // Struct_1407c8800_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c8800_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_1407c8800_out: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c8800_out {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -29,9 +29,9 @@ namespace {
 // Struct_1407c8800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c8800_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x28];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char entryMap[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entryTable[0x28];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c8800_self) == 0x50, "Struct_1407c8800_self layout");
 }
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1407c8800_self) == 0x50, "Struct_1407c8800_self layo
 namespace {
 // Struct_1407c8800_DAT_143252070_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c8800_DAT_143252070_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char head[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1407c8800_DAT_143252070_el) == 0x18, "Struct_1407c8800_DAT_143252070_el layout");
@@ -52,7 +52,7 @@ namespace {
 // Struct_1407c8800_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c8800_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1407c8800_tlsBlock) == 0x2A10, "Struct_1407c8800_tlsBlock layout");
@@ -113,12 +113,12 @@ extern "C" __int64 sub_1407c8800(Struct_1407c8800_self* self /* src: GUESS (medi
                                  s64* out /* src: GUESS (medium) */) {
     unsigned char ok = 1;  // src: GUESS (medium) success flag returned to caller
     {
-        LockGuard g((char*)&self->unk48);  // src: GUESS (low) RAII lock on the cache mutex at self+0x48
-        if (!BSTHashMap_Find_c83c0(&self->unk18, key, out)) {
+        LockGuard g((char*)&self->lock);  // src: GUESS (low) RAII lock on the cache mutex at self+0x48
+        if (!BSTHashMap_Find_c83c0(&self->entryMap, key, out)) {
             __int64 found = 0;  // src: GUESS (medium) cache hit object
             ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread slot table
             Struct_1407c8800_tlsBlock* tlsBlock = (Struct_1407c8800_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) this thread's cache state
-            if (GetStaticTableInstance_guard_2 > tlsBlock->unk2A08) {
+            if (GetStaticTableInstance_guard_2 > tlsBlock->initEpoch) {
                 crt_Init_thread_header(&GetStaticTableInstance_guard_2);
                 if (GetStaticTableInstance_guard_2 == -1) {
                     crt_memset(GetStaticTableInstance_static_data_3, 0, 0x1820);
@@ -134,7 +134,7 @@ extern "C" __int64 sub_1407c8800(Struct_1407c8800_self* self /* src: GUESS (medi
             BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key->data);
             if (GetStaticTableInstance_static_ptr_2) {
                 unsigned idx = hash & (*(unsigned*)GetStaticTableInstance_static_qword_2 - 1);  // src: GUESS (medium) bucket index
-                Node* node = (Node*)((Struct_1407c8800_DAT_143252070_el*)GetStaticTableInstance_static_ptr_2)[(size_t)idx].unk00;  // src: GUESS (medium) current chain node
+                Node* node = (Node*)((Struct_1407c8800_DAT_143252070_el*)GetStaticTableInstance_static_ptr_2)[(size_t)idx].head;  // src: GUESS (medium) current chain node
                 if (node->next) {
                     while (node->key != (unsigned long long)key->data) {
                         node = node->next;
@@ -149,14 +149,14 @@ extern "C" __int64 sub_1407c8800(Struct_1407c8800_self* self /* src: GUESS (medi
             __int64 oldVal = *out;  // src: GUESS (medium) previously held result
             if (found != oldVal) {
                 if (found)
-                    _InterlockedIncrement((volatile long*)&((Struct_1407c8800_a2*)found)->unk08[0]);
+                    _InterlockedIncrement((volatile long*)&((Struct_1407c8800_a2*)found)->refCount[0]);
                 *out = found;
-                if (oldVal && _InterlockedExchangeAdd((volatile long*)&((Struct_1407c8800_out*)oldVal)->unk08[0], -1) == 1)
+                if (oldVal && _InterlockedExchangeAdd((volatile long*)&((Struct_1407c8800_out*)oldVal)->refCount[0], -1) == 1)
                     ((PolymorphicObject*)oldVal)->DeletingDtor(1);
             }
             if (*out) {
                 Opaque_1407c8800_resultRef* resultRef;  // src: GUESS (low) extra output slot
-                BSTScatterTable_InsertOrAssign_c7cb0((char*)&self->unk20, (unsigned long long*)key, out, &resultRef);
+                BSTScatterTable_InsertOrAssign_c7cb0((char*)&self->entryTable, (unsigned long long*)key, out, &resultRef);
             } else {
                 ok = 0;
             }

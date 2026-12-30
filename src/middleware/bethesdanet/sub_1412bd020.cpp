@@ -6,7 +6,7 @@ namespace {
 // Struct_1412bd020_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd020_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* callback;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bd020_a1) == 0x48, "Struct_1412bd020_a1 layout");
 }
@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_1412bd020_a1) == 0x48, "Struct_1412bd020_a1 layout")
 namespace {
 // Struct_1412bd020_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd020_v3 {
-    unsigned long long unk00;           // 00
+    unsigned long long requestId;           // 00  src: GUESS (medium)
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
-    unsigned long long unk10;           // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned long long errorKey;           // 10  src: GUESS (medium)
+    unsigned char logInfo[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bd020_v3) == 0x20, "Struct_1412bd020_v3 layout");
 }
@@ -32,12 +32,12 @@ extern "C" long long sub_1412bd020(Struct_1412bd020_a1* self /* src: GUESS (medi
     char paramsStorage[0x450];
     Struct_1412bd020_v3* callbackParams = (Struct_1412bd020_v3*)bnet_CallbackParams_ctor_bbda0(paramsStorage, other);
     ((void (*)(unsigned long long, unsigned long long, char*))BSPlatform_LogOperationResult_Stripped)(
-        callbackParams->unk00, callbackParams->unk10, (char*)&callbackParams->unk18);
-    BSPlatform_BSAsyncRequestMap_Remove(callbackParams->unk00);
-    int status = BSPlatform_GetBNetResultFromError(callbackParams->unk10);
+        callbackParams->requestId, callbackParams->errorKey, (char*)&callbackParams->logInfo);
+    BSPlatform_BSAsyncRequestMap_Remove(callbackParams->requestId);
+    int status = BSPlatform_GetBNetResultFromError(callbackParams->errorKey);
     unsigned char unk08 = callbackParams->unk08;
-    unsigned long long unk00 = callbackParams->unk00;
-    void* unk40 = self->unk40;
+    unsigned long long unk00 = callbackParams->requestId;
+    void* unk40 = self->callback;
     int savedStatus = status;
     if (!unk40) {
         std_Xbad_function_call();

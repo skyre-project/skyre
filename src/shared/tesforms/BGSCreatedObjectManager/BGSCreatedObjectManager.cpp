@@ -356,10 +356,10 @@ namespace {
 // Struct_14063f870_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063f870_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x28];          // 30  src: SHAPE (embedded object: address only)
-    void* unk58;                        // 58
+    unsigned char fullName[0x28];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* effects;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14063f870_self) == 0x70, "Struct_14063f870_self layout");
@@ -376,7 +376,7 @@ namespace {
 // Struct_14063f870_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063f870_ptr {
     unsigned char _pad_0[0x10];
-    Struct_14063f870_ptr_unk10* unk10;  // 10
+    Struct_14063f870_ptr_unk10* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063f870_ptr) == 0x18, "Struct_14063f870_ptr layout");
 }
@@ -1038,12 +1038,12 @@ void BGSCreatedObjectManager::InitEnchantment(TESForm* self /* src: GUESS (high)
     if (other->formFlags != 0) {
         BGSCreatedObjectManager_SetEffectItemData(other, self);
     }
-    TESFullName* subObj = (TESFullName*)((Struct_14063f870_self*)self)->unk30;  // src: GUESS (medium)
+    TESFullName* subObj = (TESFullName*)((Struct_14063f870_self*)self)->fullName;  // src: GUESS (medium)
     int res = subObj->GetFullNameLength();  // src: GUESS (low)
-    if (res == 0 && ((Struct_14063f870_self*)self)->unk68 > (unsigned int)res) {
-        Struct_14063f870_ptr* ptr = (Struct_14063f870_ptr*)*(char**)((Struct_14063f870_self*)self)->unk58;  // src: GUESS (low)
+    if (res == 0 && ((Struct_14063f870_self*)self)->effectCount > (unsigned int)res) {
+        Struct_14063f870_ptr* ptr = (Struct_14063f870_ptr*)*(char**)((Struct_14063f870_self*)self)->effects;  // src: GUESS (low)
         if (ptr) {
-            char* inner = (char*)&ptr->unk10->unk20;  // src: GUESS (low)
+            char* inner = (char*)&ptr->baseEffect->unk20;  // src: GUESS (low)
             const char* str = (*(const char* (**)(char*))(*(char**)inner + 0x28))(inner);  // src: GUESS (low)
             subObj->SetFullName(str);
         }

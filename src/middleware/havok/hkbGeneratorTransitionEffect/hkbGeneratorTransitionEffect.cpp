@@ -20,7 +20,7 @@ namespace {
 // Struct_140b1cdd0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1cdd0_v18 {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char cloneState;  // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1cdd0_v18) == 0x43, "Struct_140b1cdd0_v18 layout");
 }
@@ -31,11 +31,11 @@ struct Struct_140b1cdd0_v21 {
     unsigned char _pad_0[0x40];
     float syncSpeed;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x9];
-    unsigned char unk4D;  // 4D
+    unsigned char hasSyncInfo;  // 4D  src: GUESS (low)
     unsigned char _pad_4E[0x1A];
-    int unk68;  // 68
+    int originalIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
-    unsigned char unk89;  // 89
+    unsigned char isEcho;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x2];
 };
 static_assert(sizeof(Struct_140b1cdd0_v21) == 0x8C, "Struct_140b1cdd0_v21 layout");
@@ -45,7 +45,7 @@ namespace {
 // Struct_140b1cdd0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1cdd0_v6 {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char cloneState;  // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1cdd0_v6) == 0x43, "Struct_140b1cdd0_v6 layout");
 }
@@ -54,12 +54,12 @@ namespace {
 // Struct_140b1cdd0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1cdd0_v9 {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
+    float syncSpeed;                        // 40  src: GUESS (medium)
+    float localTime;                        // 44  src: GUESS (low)
     unsigned char _pad_48[0x20];
-    int unk68;  // 68
+    int originalIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
-    unsigned char unk89;  // 89
+    unsigned char isEcho;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x2];
 };
 static_assert(sizeof(Struct_140b1cdd0_v9) == 0x8C, "Struct_140b1cdd0_v9 layout");
@@ -195,15 +195,15 @@ void* hkbGeneratorTransitionEffect::updateSync(char* contextPtr /* src: GUESS (m
     SKD_FN(140b1cdd0);
     hkbBehaviorGraph* rootBehaviorGraph = (hkbBehaviorGraph*)*(char**)&((hkbCharacter*)(*(char**)contextPtr))->behaviorGraph;
     Struct_140b1cdd0_v6* transitionGenerator = (Struct_140b1cdd0_v6*)this->transitionGenerator;
-    if (transitionGenerator->unk42 == 2)
+    if (transitionGenerator->cloneState == 2)
         transitionGenerator = (Struct_140b1cdd0_v6*)hkbBehaviorGraph_getNodeClone_ce660((char*)rootBehaviorGraph, (char*)transitionGenerator);
     int generatorIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)rootBehaviorGraph->activeNodeTemplateToIndexMap.unk00, (char*)transitionGenerator, 0);
     char* nodeInfos = *(char**)(rootBehaviorGraph->activeNodes);
     Struct_140b1cdd0_v9* object = (Struct_140b1cdd0_v9*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, nodeInfos, generatorIndex);
-    if (object->unk89)
-        object = (Struct_140b1cdd0_v9*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, nodeInfos, object->unk68);
+    if (object->isEcho)
+        object = (Struct_140b1cdd0_v9*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, nodeInfos, object->originalIndex);
 
-    float unk40 = object->unk40;
+    float unk40 = object->syncSpeed;
     if (unk40 != 0.0f) {
         float duration = this->duration;
         float quotient = 1.0f / unk40;
@@ -220,7 +220,7 @@ void* hkbGeneratorTransitionEffect::updateSync(char* contextPtr /* src: GUESS (m
         unsigned char f89 = (unsigned char)this->echoTransitionGenerator;
         this->justActivated = 0;
         if (f89)
-            hkbBehaviorGraph_startEchoOnSubgraph_ce230((char*)rootBehaviorGraph, this->duration - object->unk44, (char*)this->transitionGenerator);
+            hkbBehaviorGraph_startEchoOnSubgraph_ce230((char*)rootBehaviorGraph, this->duration - object->localTime, (char*)this->transitionGenerator);
         this->updateInternal((long long)(char*)rootBehaviorGraph);
     }
 
@@ -234,15 +234,15 @@ void* hkbGeneratorTransitionEffect::updateSync(char* contextPtr /* src: GUESS (m
         bool reset = true;
         if (syncDuration > 0.0f) {
             Struct_140b1cdd0_v18* toGenerator = (Struct_140b1cdd0_v18*)this->toGenerator;
-            if (toGenerator->unk42 == 2)
+            if (toGenerator->cloneState == 2)
                 toGenerator = (Struct_140b1cdd0_v18*)hkbBehaviorGraph_getNodeClone_ce660((char*)rootBehaviorGraph, (char*)toGenerator);
             int toGeneratorIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)rootBehaviorGraph->activeNodeTemplateToIndexMap.unk00, (char*)toGenerator, 0);
             char* reloadedNodeInfos = *(char**)(rootBehaviorGraph->activeNodes);
             Struct_140b1cdd0_v21* toNodeInfo = (Struct_140b1cdd0_v21*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, reloadedNodeInfos, toGeneratorIndex);
-            if (toNodeInfo->unk89)
-                toNodeInfo = (Struct_140b1cdd0_v21*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, reloadedNodeInfos, toNodeInfo->unk68);
+            if (toNodeInfo->isEcho)
+                toNodeInfo = (Struct_140b1cdd0_v21*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, reloadedNodeInfos, toNodeInfo->originalIndex);
             float syncSpeed = toNodeInfo->syncSpeed;
-            if (syncSpeed != 0.0f && toNodeInfo->unk4D && (unsigned char)this->syncToGeneratorStartTime) {
+            if (syncSpeed != 0.0f && toNodeInfo->hasSyncInfo && (unsigned char)this->syncToGeneratorStartTime) {
                 float t = 1.0f / syncSpeed - syncDuration;
                 float clampedDelay = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(t), _mm_setzero_ps()));
                 if (clampedDelay != 0.0f) {

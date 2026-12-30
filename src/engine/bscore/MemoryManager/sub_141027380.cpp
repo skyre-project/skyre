@@ -8,8 +8,8 @@
 namespace {
 // Struct_141027380_guid: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141027380_guid {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* guidLow;                        // 00  src: GUESS (medium)
+    void* guidHigh;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141027380_guid) == 0x10, "Struct_141027380_guid layout");
 }
@@ -18,11 +18,11 @@ namespace {
 // Struct_141027380_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141027380_info {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int rowPitch;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int slicePitch;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // 28
+    unsigned long long pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141027380_info) == 0x30, "Struct_141027380_info layout");
 }
@@ -58,11 +58,11 @@ extern "C" int sub_141027380(int flags /* src: GUESS (medium) */, Struct_141026e
     void* factory = DirectX_GetWIC();  // src: GUESS (medium)
     if (!factory)
         return 0x80004002;
-    if ((long long)guid->unk00 == str_Empty_17 && (long long)guid->unk08 == kInt64_0_copy2) {
+    if ((long long)guid->guidLow == str_Empty_17 && (long long)guid->guidHigh == kInt64_0_copy2) {
         hr = (*(int (**)(void*, unsigned int, unsigned int, unsigned int, unsigned long long))(*(char**)target + 0x38))(target, 0,
-                                                                                                                        info->unk18,
-                                                                                                                        info->unk20,
-                                                                                                                        info->unk28);
+                                                                                                                        info->rowPitch,
+                                                                                                                        info->slicePitch,
+                                                                                                                        info->pixels);
         if (hr < 0)
             return hr;  // src: GUESS (low)
         return 0;
@@ -80,9 +80,9 @@ extern "C" int sub_141027380(int flags /* src: GUESS (medium) */, Struct_141026e
         status = (*(int (**)(void*, void*, void**, unsigned int, unsigned long long, double, unsigned int))(*(char**)inner + 0x40))(inner, target, (void**)guid, accessMode, 0, 0.0, 0);
         if (status >= 0) {
             status = (*(int (**)(void*, unsigned int, unsigned int, unsigned int, unsigned long long))(*(char**)inner + 0x38))(inner, 0,
-                                                                                                                               info->unk18,
-                                                                                                                               info->unk20,
-                                                                                                                               info->unk28);
+                                                                                                                               info->rowPitch,
+                                                                                                                               info->slicePitch,
+                                                                                                                               info->pixels);
             if (status >= 0)
                 return 0;
         }

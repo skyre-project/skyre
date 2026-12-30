@@ -8,12 +8,12 @@ struct Opaque_140c6e1e0_tmp;
 namespace {
 // Struct_140c6e1e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c6e1e0_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* sourceObject;                        // 00  src: GUESS (low)
+    void* arraySlots;                        // 08  src: GUESS (low)
+    int arraySlotCount;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    void* valueSlots;                        // 18  src: GUESS (low)
+    int valueSlotCount;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c6e1e0_entry) == 0x28, "Struct_140c6e1e0_entry layout");
@@ -47,21 +47,21 @@ extern "C" __int64 sub_140c6e1e0(Struct_140c6e1e0_self* self /* src: GUESS (medi
     for (;;) {
         Struct_140c6e1e0_entry* node = (Struct_140c6e1e0_entry*)hkCachedHashMap_getValue((char*)cursorBase, (char*)cursor);  // src: GUESS (low) (current entry)
         Struct_140c6e1e0_entry* entry = node;  // src: GUESS (low) (alias of node)
-        if (!node->unk00)
+        if (!node->sourceObject)
             break;
         int j = 0;  // src: GUESS (medium) (index over entry's first array)
-        if (node->unk10 > 0) {
+        if (node->arraySlotCount > 0) {
             do {
                 Opaque_140c6e1e0_tmp* tmp;  // src: GUESS (medium) (scratch value)
-                hkRefPtr_ctor((char*)&tmp, (char*)entry->unk00);
-                hkDataArray_Value_assign((char*)entry->unk08 + ((long long)j << 4), &tmp);
+                hkRefPtr_ctor((char*)&tmp, (char*)entry->sourceObject);
+                hkDataArray_Value_assign((char*)entry->arraySlots + ((long long)j << 4), &tmp);
                 hkRefPtr_Release(&tmp);
                 ++j;
-            } while (j < entry->unk10);
+            } while (j < entry->arraySlotCount);
         }
         int i = 0;
-        for (; i < entry->unk20; ++i)
-            hkDataObject_Value_assign_const_hkDataObjectImpl((char*)entry->unk18 + ((long long)i << 4), (char*)entry->unk00);
+        for (; i < entry->valueSlotCount; ++i)
+            hkDataObject_Value_assign_const_hkDataObjectImpl((char*)entry->valueSlots + ((long long)i << 4), (char*)entry->sourceObject);
         cursor = (Opaque_140c6e1e0_cursor*)hkCachedHashMap_hkStringMapOperations_getNext((char*)cursorBase, (char*)cursor);
         hkCachedHashMap_isValid((char*)cursorBase, (char*)&ok, (char*)cursor);
         if (!ok)

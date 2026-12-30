@@ -53,13 +53,13 @@ namespace {
 // Struct_1401df4c0_otherForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401df4c0_otherForm {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char worldModels[0x38];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESBipedModelForm)
     unsigned char unk40[0x38];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x10];          // 78  src: SHAPE (embedded object: address only)
+    unsigned char inventoryIcons[0x10];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESBipedModelForm)
     unsigned char unk88[0x10];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
+    unsigned char messageIcons[0x18];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESBipedModelForm)
     unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkC8[0x8];           // C8  src: SHAPE (embedded object: address only)
+    unsigned char constraintTemplate[0x8];           // C8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESBipedModelForm)
 };
 static_assert(sizeof(Struct_1401df4c0_otherForm) == 0xD0, "Struct_1401df4c0_otherForm layout");
 }
@@ -239,13 +239,13 @@ void TESBipedModelForm::CopyComponent(BaseFormComponent* rhs) {
     Opaque_1401df4c0_castResult* castResult = (Opaque_1401df4c0_castResult*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESBipedModelForm_TypeDescriptor, 0);  // src: GUESS (medium) RTDynamicCast result
     if (castResult) {
         Struct_1401df4c0_otherForm* otherForm = (Struct_1401df4c0_otherForm*)castResult;  // cast target; its slots pair with self's (src: GUESS (low))
-        ((BaseFormComponent*)this->worldModels)->CopyComponent((BaseFormComponent*)&otherForm->unk08);
+        ((BaseFormComponent*)this->worldModels)->CopyComponent((BaseFormComponent*)&otherForm->worldModels);
         ((BaseFormComponent*)&this->worldModels[1])->CopyComponent((BaseFormComponent*)&otherForm->unk40);
-        ((BaseFormComponent*)&this->inventoryIcons)->CopyComponent((BaseFormComponent*)&otherForm->unk78);
-        ((BaseFormComponent*)this->messageIcons)->CopyComponent((BaseFormComponent*)&otherForm->unk98);
+        ((BaseFormComponent*)&this->inventoryIcons)->CopyComponent((BaseFormComponent*)&otherForm->inventoryIcons);
+        ((BaseFormComponent*)this->messageIcons)->CopyComponent((BaseFormComponent*)&otherForm->messageIcons);
         ((BaseFormComponent*)&((Struct_1401df2e0_base*)this)->unk88)->CopyComponent((BaseFormComponent*)&otherForm->unk88);
         ((BaseFormComponent*)&this->messageIcons[1])->CopyComponent((BaseFormComponent*)&otherForm->unkB0);
-        return (void)(((void* (*)(void*, void*))(*(const BaseFormComponent_vtbl**)&this->constraintTemplate)->CopyComponent)((char*)&this->constraintTemplate, &otherForm->unkC8));
+        return (void)(((void* (*)(void*, void*))(*(const BaseFormComponent_vtbl**)&this->constraintTemplate)->CopyComponent)((char*)&this->constraintTemplate, &otherForm->constraintTemplate));
     }
     return;  // src: GUESS (low)
 }

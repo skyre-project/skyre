@@ -7,8 +7,8 @@ namespace {
 // Struct_1401d6fb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d6fb0_self {
     unsigned char _pad_0[0x10];
-    long long unk10;  // +10
-    int unk18;  // 18
+    long long buckets;  // +10  src: GUESS (medium)
+    int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d6fb0_self) == 0x20, "Struct_1401d6fb0_self layout");
 }
@@ -37,15 +37,15 @@ extern "C" bool sub_1401d6fb0(long long* self /* src: GUESS (medium) (hash table
     int keyCopy;  // src: GUESS (medium) (scratch copy of key passed to the equality test)
     keyTmp = *key;
     unsigned bucketIndex = ((unsigned int (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->KeyToHashIndex)(self, &keyTmp);  // src: GUESS (high) (bucket index from vtbl[1])
-    Struct_1401d6fb0_node* node = (Struct_1401d6fb0_node*)((long long**)((Struct_1401d6fb0_self*)self)->unk10)[(unsigned long long)bucketIndex];  // src: GUESS (high) (head of bucket chain)
+    Struct_1401d6fb0_node* node = (Struct_1401d6fb0_node*)((long long**)((Struct_1401d6fb0_self*)self)->buckets)[(unsigned long long)bucketIndex];  // src: GUESS (high) (head of bucket chain)
     if (node != 0) {
         keyTmp = node->keyTmp;
         keyCopy = *key;
         if (((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, &keyCopy, &keyTmp)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            ((long long*)((Struct_1401d6fb0_self*)self)->unk10)[(unsigned long long)bucketIndex] = *(long long*)node;
+            ((long long*)((Struct_1401d6fb0_self*)self)->buckets)[(unsigned long long)bucketIndex] = *(long long*)node;
             ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
             ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->DeleteItem)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
-            ((Struct_1401d6fb0_self*)self)->unk18 = (int)*(long long*)&((Struct_1401d6fb0_self*)self)->unk18 + -1;
+            ((Struct_1401d6fb0_self*)self)->count = (int)*(long long*)&((Struct_1401d6fb0_self*)self)->count + -1;
             return true;
         }
         Struct_1401d6fb0_next* next = (Struct_1401d6fb0_next*)*(long long*)node;  // src: GUESS (medium) (next node in chain)
@@ -60,7 +60,7 @@ extern "C" bool sub_1401d6fb0(long long* self /* src: GUESS (medium) (hash table
                 prevNode->next = *(long long*)node;
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->DeleteItem)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
-                ((Struct_1401d6fb0_self*)self)->unk18 = (int)*(long long*)&((Struct_1401d6fb0_self*)self)->unk18 + -1;
+                ((Struct_1401d6fb0_self*)self)->count = (int)*(long long*)&((Struct_1401d6fb0_self*)self)->count + -1;
                 return true;
             }
         }

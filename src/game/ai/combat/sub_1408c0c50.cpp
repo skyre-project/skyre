@@ -12,7 +12,7 @@ namespace {
 // Struct_1408c0c50_refStandardA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c0c50_refStandardA {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c0c50_refStandardA) == 0xC, "Struct_1408c0c50_refStandardA layout");
 }
@@ -24,9 +24,9 @@ namespace {
 // Struct_1408c0c50_refToRelease: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c0c50_refToRelease {
     void* unk00;                        // 00
-    long unk08;                         // 08
+    long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0xF8];
-    unsigned char unk104;  // 104
+    unsigned char pathFlags;  // 104  src: GUESS (low)
     unsigned char _pad_105[0x3];
 };
 static_assert(sizeof(Struct_1408c0c50_refToRelease) == 0x108, "Struct_1408c0c50_refToRelease layout");
@@ -54,15 +54,15 @@ extern "C" CombatPathBuilderT* sub_1408c0c50(Struct_1408c0c50_refToRelease* owne
     Struct_1408c0c50_refToRelease* refToRelease;  // src: GUESS (medium) ref picked for release
     Struct_1408c0c50_refToRelease* refToReleaseB;  // src: GUESS (medium) ref picked for release
 
-    if ((owner->unk104 & 1) != 0) {
+    if ((owner->pathFlags & 1) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, 0);  // src: GUESS (low)
         if (builder) {
             refStandardB = owner;
-            _InterlockedIncrement(&owner->unk08);
+            _InterlockedIncrement(&owner->refCount);
             refStandardA = (Struct_1408c0c50_refStandardA*)owner;
-            _InterlockedIncrement(&owner->unk08);
+            _InterlockedIncrement(&owner->refCount);
             releaseMask = 3;
             ((CombatPathBuilderStandard*)builder)->Construct(&refStandardA, (volatile long**)params);
             *(void**)builder = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard_CombatPa_vftable;
@@ -73,12 +73,12 @@ extern "C" CombatPathBuilderT* sub_1408c0c50(Struct_1408c0c50_refToRelease* owne
             releaseMask &= ~2;
             refToRelease = (Struct_1408c0c50_refToRelease*)refStandardA;
             if (refStandardA) {
-                if (_InterlockedExchangeAdd((volatile long*)&refStandardA->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&refStandardA->refCount, -1) == 1)
                     ((PolymorphicObject*)refToRelease)->DeletingDtor(1);
             }
         }
         if ((releaseMask & 1) != 0 && refStandardB &&
-            _InterlockedExchangeAdd(&refStandardB->unk08, -1) == 1) {
+            _InterlockedExchangeAdd(&refStandardB->refCount, -1) == 1) {
             refToReleaseB = refStandardB;
             ((PolymorphicObject*)refToReleaseB)->DeletingDtor(1);
         }
@@ -88,9 +88,9 @@ extern "C" CombatPathBuilderT* sub_1408c0c50(Struct_1408c0c50_refToRelease* owne
         builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (low)
         if (builder) {
             refOpenB = owner;
-            _InterlockedIncrement(&owner->unk08);
+            _InterlockedIncrement(&owner->refCount);
             refOpenA = owner;
-            _InterlockedIncrement(&owner->unk08);
+            _InterlockedIncrement(&owner->refCount);
             releaseMask = 0xC;
             CombatPathBuilderOpen_ctor(builder, &refOpenA, params);  // src: GUESS (low)
             *(void**)builder = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater_CombatPathi_vftable;
@@ -101,12 +101,12 @@ extern "C" CombatPathBuilderT* sub_1408c0c50(Struct_1408c0c50_refToRelease* owne
             releaseMask &= ~8;
             refToRelease = refOpenA;
             if (refOpenA) {
-                if (_InterlockedExchangeAdd(&refOpenA->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd(&refOpenA->refCount, -1) == 1)
                     ((PolymorphicObject*)refToRelease)->DeletingDtor(1);
             }
         }
         if ((releaseMask & 4) != 0 && refOpenB &&
-            _InterlockedExchangeAdd(&refOpenB->unk08, -1) == 1) {
+            _InterlockedExchangeAdd(&refOpenB->refCount, -1) == 1) {
             refToReleaseB = refOpenB;
             ((PolymorphicObject*)refToReleaseB)->DeletingDtor(1);
         }

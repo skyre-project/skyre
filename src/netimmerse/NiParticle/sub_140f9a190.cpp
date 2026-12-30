@@ -7,7 +7,7 @@ namespace {
 // Struct_140f9a190_refVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9a190_refVal {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9a190_refVal) == 0xC, "Struct_140f9a190_refVal layout");
 }
@@ -27,9 +27,9 @@ struct Struct_140f9a190_node;
 namespace {
 // Struct_140f9a190_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9a190_node {
-    Struct_140f9a190_node* unk00;       // 00
-    Struct_140f9a190_node* unk08;       // 08
-    void* unk10;                        // 10
+    Struct_140f9a190_node* next;       // 00  src: GUESS (medium)
+    Struct_140f9a190_node* prev;       // 08  src: GUESS (medium)
+    void* element;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9a190_node) == 0x18, "Struct_140f9a190_node layout");
 }
@@ -47,27 +47,27 @@ extern "C" void* sub_140f9a190(clib::NiTPointerList* list /* src: GUESS (medium)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_140f9a190_node* node = (Struct_140f9a190_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
     if (node) {
-        node->unk00 = 0;
-        node->unk08 = 0;
-        node->unk10 = 0;
+        node->next = 0;
+        node->prev = 0;
+        node->element = 0;
     } else {
         node = 0;
     }
-    NiRefObject* oldRef = (NiRefObject*)node->unk10;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)node->element;  // src: GUESS (medium)
     Struct_140f9a190_refVal* refVal = (Struct_140f9a190_refVal*)newRef->refVal;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)refVal) {
         // take the new reference before releasing the old one
         if (refVal)
-            _InterlockedIncrement((volatile long*)&refVal->unk08);
-        node->unk10 = refVal;
+            _InterlockedIncrement((volatile long*)&refVal->refCount);
+        node->element = refVal;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, 0xFFFFFFFF) == 1)
             oldRef->DeleteThis();
     }
-    node->unk00 = 0;
-    node->unk08 = (*(Struct_140f9a190_node**)&list->tail);
+    node->next = 0;
+    node->prev = (*(Struct_140f9a190_node**)&list->tail);
     Struct_140f9a190_node* oldTail = (*(Struct_140f9a190_node**)&list->tail);  // src: GUESS (medium)
     if (oldTail)
-        oldTail->unk00 = node;
+        oldTail->next = node;
     else
         (*(Struct_140f9a190_node**)&list->head) = node;
     ++(*(int*)&list->numItems);

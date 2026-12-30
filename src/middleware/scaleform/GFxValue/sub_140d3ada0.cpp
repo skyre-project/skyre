@@ -8,7 +8,7 @@ namespace {
 // Struct_140d3ada0_middle: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3ada0_middle {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140d3ada0_result: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3ada0_result {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ extern "C" unsigned long long sub_140d3ada0(Struct_140d3b710* self, int depth) {
         do {
             long long half = sum >> 1;
             unsigned long long middle = half + (long long)result;
-            if (((Struct_140d3ada0_middle*)arr[middle])->unk24 < depth) {
+            if (((Struct_140d3ada0_middle*)arr[middle])->depth < depth) {
                 result = middle + 1;
                 sum += -1 - half;
             } else {
@@ -48,7 +48,7 @@ extern "C" unsigned long long sub_140d3ada0(Struct_140d3b710* self, int depth) {
     if (result >= (unsigned long long)unk08)
         return 0xFFFFFFFFFFFFFFFFull;
     long long* arr = (long long*)self->unk00;
-    if (((Struct_140d3ada0_result*)arr[result])->unk24 != depth)
+    if (((Struct_140d3ada0_result*)arr[result])->depth != depth)
         return 0xFFFFFFFFFFFFFFFFull;
     return result;
 }

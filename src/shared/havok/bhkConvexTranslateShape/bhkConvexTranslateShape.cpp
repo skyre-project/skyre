@@ -26,7 +26,7 @@ namespace {
 // Struct_1410ada00_refObj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ada00_refObj2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ada00_refObj2) == 0x48, "Struct_1410ada00_refObj2 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1410ada00_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ada00_refObj {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long childShape;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ada00_refObj) == 0x38, "Struct_1410ada00_refObj layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1410add10_transform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410add10_transform {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410add10_transform) == 0x6C, "Struct_1410add10_transform layout");
 }
@@ -94,8 +94,8 @@ namespace {
 // Struct_1410add10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410add10_node {
     unsigned char _pad_0[0x8];
-    Struct_1410add10_child* unk08;      // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    Struct_1410add10_child* childShape;      // 08  src: GUESS (medium)
+    unsigned char translation[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410add10_node) == 0x18, "Struct_1410add10_node layout");
 }
@@ -105,9 +105,9 @@ namespace {
 // Struct_1410ada00_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ada00_record {
     unsigned int unk00;                 // 00
-    float unk04;                        // 04
+    float radius;                        // 04  src: GUESS (low)
     unsigned long long refFieldValue;           // 08  src: GUESS (low)
-    float unk10;                        // 10
+    float translation;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410ada00_record) == 0x18, "Struct_1410ada00_record layout");
@@ -442,9 +442,9 @@ long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* sr
         Struct_1410ada00_record* record = 0;  // src: GUESS (medium)
         if (rec) {
             rec->unk00 = 0;
-            rec->unk04 = g_bhkConvexVerticesShape_Create_af070_float;
+            rec->radius = g_bhkConvexVerticesShape_Create_af070_float;
             rec->refFieldValue = 0;
-            _mm_storeu_ps(&rec->unk10, _mm_load_ps((const float*)kVec4_Zero_copy2));
+            _mm_storeu_ps(&rec->translation, _mm_load_ps((const float*)kVec4_Zero_copy2));
             record = rec;
         }
         *(char**)&this->serializable = (char*)record;
@@ -453,11 +453,11 @@ long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* sr
             u64 refFieldValue = 0;  // src: GUESS (low)
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
             if (refObj)
-                refFieldValue = ((Struct_1410ada00_refObj*)refObj)->unk30;
+                refFieldValue = ((Struct_1410ada00_refObj*)refObj)->childShape;
             record->refFieldValue = refFieldValue;
             Struct_1410ada00_refObj2* refObj2 = (Struct_1410ada00_refObj2*)this->referencedObject;  // src: GUESS (low)
-            const char* src = refObj2 ? (char*)&refObj2->unk40 : kVec4_Zero_copy2;  // src: GUESS (low)
-            _mm_storeu_ps(&record->unk10, _mm_loadu_ps((const float*)src));
+            const char* src = refObj2 ? (char*)&refObj2->translation : kVec4_Zero_copy2;  // src: GUESS (low)
+            _mm_storeu_ps(&record->translation, _mm_loadu_ps((const float*)src));
         }
     }
     return (long long)this->serializable;
@@ -513,13 +513,13 @@ long long bhkConvexTranslateShape::GetCollisionBounds(bhkShape* targetShape /* s
     char outBuf;  // src: GUESS (low) out-param for vfunc 0x178
     Struct_1410add10_node* node = (Struct_1410add10_node*)this->CreateCinfo((bool*)&outBuf);  // src: GUESS (medium)
     Struct_1410ad6e0_target* nodeAlias = (Struct_1410ad6e0_target*)node;  // src: GUESS (low)
-    Struct_1410add10_child* child = node->unk08;  // src: GUESS (medium)
+    Struct_1410add10_child* child = node->childShape;  // src: GUESS (medium)
     if (child)
         child = (Struct_1410add10_child*)child->next;
-    float scale = ((Struct_1410add10_transform*)transform)->unk68;  // src: GUESS (medium)
+    float scale = ((Struct_1410add10_transform*)transform)->scale;  // src: GUESS (medium)
     if (scale != 1.0f) {
         __m128 scaleVec = _mm_shuffle_ps(_mm_load_ss(&scale), _mm_load_ss(&scale), 0);  // src: GUESS (medium)
-        *(__m128*)&node->unk10 = _mm_mul_ps(scaleVec, *(__m128*)&node->unk10);
+        *(__m128*)&node->translation = _mm_mul_ps(scaleVec, *(__m128*)&node->translation);
         goto L7;
     }
     if (child && !(*(bool (**)(void*, void*))(child->unk00)->unk1A8)(child, transform))

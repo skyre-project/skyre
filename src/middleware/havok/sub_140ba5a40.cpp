@@ -25,8 +25,8 @@ struct Struct_140ba5a40_a2 {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    Struct_140ba5a40_a2_unk28* unk28;   // 28
-    Struct_140ba5a40_a2_unk30* unk30;   // 30
+    Struct_140ba5a40_a2_unk28* entityA;   // 28  src: GUESS (medium)
+    Struct_140ba5a40_a2_unk30* entityB;   // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba5a40_a2) == 0x38, "Struct_140ba5a40_a2 layout");
 }
@@ -37,7 +37,7 @@ extern "C" long long sub_140ba5a40(void* a1, Struct_140ba5a40_a2* pairRec /* src
     char* obj = (char*)pairRec->unk18;
     int r = (*(int (**)(void*))(*(char**)obj + 0x58))(obj);
     if (r != 0xB) {
-        void* p = hkAgentNnMachine_FindAgent((char*)&pairRec->unk28->unk20, (char*)&pairRec->unk30->unk20);
+        void* p = hkAgentNnMachine_FindAgent((char*)&pairRec->entityA->unk20, (char*)&pairRec->entityB->unk20);
         if (p)
             return ((long long (*)(void*))hkpWorldAgentUtil_removeAgentAndItsToiEvents)(p);
         return 0;

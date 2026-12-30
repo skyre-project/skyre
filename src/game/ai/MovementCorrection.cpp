@@ -42,12 +42,12 @@ namespace {
 // Struct_14121a2f0_state: a record only this function uses, as far as it is known; src: SHAPE (used as MovementCorrection by the code it comes from or goes to, field names from there)
 struct Struct_14121a2f0_state {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float offsetX;                        // 04  src: GUESS (medium)
+    float offsetY;                        // 08  src: GUESS (medium)
+    float offsetZ;                        // 0C  src: GUESS (medium)
+    float eulerX;                        // 10  src: GUESS (medium)
+    float eulerY;                        // 14  src: GUESS (medium)
+    float eulerZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x60];
     unsigned int correctionStartTime;                 // 7C
     unsigned int correctionEndTime;                 // 80
@@ -346,14 +346,14 @@ bool MovementCorrection::ComputeCorrectionFixedDelta(MovementTweenerArbiter* nod
     M3 tmp;  // src: GUESS (medium)
 
     ((void (*)(void* tweener /* src: GUESS (low) */, NiTransform* outPose /* src: GUESS (low) */))IMovementState_GetTransform)(node, (NiTransform*)out);
-    MovementUtils_ComputeRotationFromEulerAngles(state->unk18, state->unk10, state->unk14, &rot);
+    MovementUtils_ComputeRotationFromEulerAngles(state->eulerZ, state->eulerX, state->eulerY, &rot);
 
     const M3* res = (const M3*)((float* (*)(const void* A, void* out, const void* B))NiMatrix3_times)(out->rot.m, tmp.m, rot.m);  // src: GUESS (medium)
     out->rot = *res;
 
-    float vx = state->unk04;  // src: GUESS (medium)
-    float vy = state->unk08;  // src: GUESS (medium)
-    float vz = state->unk0C;  // src: GUESS (medium)
+    float vx = state->offsetX;  // src: GUESS (medium)
+    float vy = state->offsetY;  // src: GUESS (medium)
+    float vz = state->offsetZ;  // src: GUESS (medium)
 
     const float* m = out->rot.m;  // src: GUESS (medium)
     float ox = (vy * m[3] + vx * m[0]) + vz * m[6];
@@ -368,10 +368,10 @@ bool MovementCorrection::ComputeCorrectionFixedDelta(MovementTweenerArbiter* nod
     float twoPi = kFloat_6p283185;  // src: GUESS (low)
     float negPi = kFloat_Neg3p141593;  // src: GUESS (low)
 
-    float rx = state->unk10;  // src: GUESS (low)
+    float rx = state->eulerX;  // src: GUESS (low)
     out->euler[0] = rx;
-    *(uint32_t*)&out->euler[1] = *(const uint32_t*)&state->unk14;
-    *(uint32_t*)&out->euler[2] = *(const uint32_t*)&state->unk18;
+    *(uint32_t*)&out->euler[1] = *(const uint32_t*)&state->eulerY;
+    *(uint32_t*)&out->euler[2] = *(const uint32_t*)&state->eulerZ;
 
     if (rx > pi) {
         out->euler[0] = fmodf(rx - negPi, twoPi) - pi;

@@ -8,15 +8,15 @@ namespace {
 // Struct_140e3b7e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxStyledText::CharactersIterator at the same offsets
 struct Struct_140e3b7e0_self {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    void* textSource;                        // 00  src: GUESS (low)
+    unsigned long long position;           // 08  src: GUESS (medium)
+    unsigned long long formatIterator;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x40];
     unsigned long long FirstCharInParagraphIndex;           // 58
     void* placeHolder;                        // 60  src: GUESS (medium)
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    unsigned short unk78;               // 78
+    unsigned long long character;           // 68  src: GUESS (low)
+    unsigned long long placeHolderIndex;           // 70  src: GUESS (medium)
+    unsigned short placeHolderChar;               // 78  src: GUESS (medium)
     unsigned char _pad_7A[0x6];
 };
 static_assert(sizeof(Struct_140e3b7e0_self) == 0x80, "Struct_140e3b7e0_self layout");
@@ -27,9 +27,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" char* sub_140e3b7e0(Struct_140e3b7e0_self* self) {
     // sub_140e3b880 is AdvanceIterator; its result is the new handle entry
-    GFxTextParagraph__CharactersIterator* entry = (GFxTextParagraph__CharactersIterator*)GFxTextParagraph_CharactersIterator_times(&self->unk10);  // src: GUESS (medium)
-    self->unk78 = entry->PlaceHolder_Character;
-    self->unk70 = entry->PlaceHolder_Index + self->FirstCharInParagraphIndex;
+    GFxTextParagraph__CharactersIterator* entry = (GFxTextParagraph__CharactersIterator*)GFxTextParagraph_CharactersIterator_times(&self->formatIterator);  // src: GUESS (medium)
+    self->placeHolderChar = entry->PlaceHolder_Character;
+    self->placeHolderIndex = entry->PlaceHolder_Index + self->FirstCharInParagraphIndex;
     if (entry->PlaceHolder)
         ++*(int*)(entry->PlaceHolder);
     // release the previously held handle before replacing it
@@ -42,8 +42,8 @@ extern "C" char* sub_140e3b7e0(Struct_140e3b7e0_self* self) {
         }
     }
     *(unsigned long long*)&self->placeHolder = entry->PlaceHolder;
-    unsigned long long* vtbl = (unsigned long long*)self->unk00;  // src: GUESS (low)
+    unsigned long long* vtbl = (unsigned long long*)self->textSource;  // src: GUESS (low)
     unsigned long long* vfn0 = (unsigned long long*)vtbl[0];  // src: GUESS (low)
-    self->unk68 = vfn0[self->unk08];
+    self->character = vfn0[self->position];
     return (char*)&self->placeHolder;
 }

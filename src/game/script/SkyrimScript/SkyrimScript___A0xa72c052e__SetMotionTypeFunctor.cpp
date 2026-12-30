@@ -34,8 +34,8 @@ namespace {
 // Struct_140a48fd0_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a48fd0_stream {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* streamBuffer;                        // 10  src: GUESS (low) (field of BSStorage)
+    unsigned char useStreamBuffer[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSStorage)
 };
 static_assert(sizeof(Struct_140a48fd0_stream) == 0x20, "Struct_140a48fd0_stream layout");
 }
@@ -75,20 +75,20 @@ char SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::Save(void* stream /* src:
         return 0;
     flag = *((char*)&this->motionType);
     // Stream at +0x18 with a buffer at +0x10 takes the direct buffer path; otherwise use the virtual write.
-    if (*((char*)((Struct_140a48fd0_stream*)stream)->unk18) == 0 || ((Struct_140a48fd0_stream*)stream)->unk10 == 0) {
+    if (*((char*)((Struct_140a48fd0_stream*)stream)->useStreamBuffer) == 0 || ((Struct_140a48fd0_stream*)stream)->streamBuffer == 0) {
         if (((BSStorage*)stream)->Write(1, (const void*)&flag))
             return 0;
     } else {
         if (BSStorage_PrepareStreamBuffer((Stream*)stream, 1))
             return 0;
-        char** cursor = (char**)((char*)((Struct_140a48fd0_stream*)stream)->unk10 + 0x10);  // src: GUESS (medium) (write cursor in buffer)
+        char** cursor = (char**)((char*)((Struct_140a48fd0_stream*)stream)->streamBuffer + 0x10);  // src: GUESS (medium) (write cursor in buffer)
         **cursor = flag;
         ++*cursor;
     }
     flag = this->allowActivate != 0;
-    if (*((char*)((Struct_140a48fd0_stream*)stream)->unk18) && ((Struct_140a48fd0_stream*)stream)->unk10) {
+    if (*((char*)((Struct_140a48fd0_stream*)stream)->useStreamBuffer) && ((Struct_140a48fd0_stream*)stream)->streamBuffer) {
         if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1)) {
-            char** cursor = (char**)((char*)((Struct_140a48fd0_stream*)stream)->unk10 + 0x10);  // src: GUESS (medium) (write cursor in buffer)
+            char** cursor = (char**)((char*)((Struct_140a48fd0_stream*)stream)->streamBuffer + 0x10);  // src: GUESS (medium) (write cursor in buffer)
             **cursor = flag;
             ++*cursor;
             return 1;

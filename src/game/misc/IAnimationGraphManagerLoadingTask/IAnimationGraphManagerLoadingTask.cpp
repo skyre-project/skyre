@@ -19,7 +19,7 @@ struct Struct_1405547e0_unk98_el {
 namespace {
 // Struct_140554990_unk98_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140554990_unk98_el {
-    unsigned char unk00[0x118];  // 00
+    unsigned char projectFilename[0x118];  // 00  src: GUESS (medium)
 };
 }
 
@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_1405547e0_p1) == 0x110, "Struct_1405547e0_p1 layout"
 namespace {
 // Struct_140554990_tmp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140554990_tmp {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long allocator;                    // 00  src: GUESS (low)
+    long long entries;                    // 08  src: GUESS (medium)
+    int capacity;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140554990_tmp) == 0x18, "Struct_140554990_tmp layout");
@@ -225,9 +225,9 @@ char IAnimationGraphManagerLoadingTask::AttemptForceProcess() {
     } sa;  // src: GUESS (medium)
     static_assert(sizeof(sa) == 0x28, "retail size");
     char(&tmp)[0x18] = sa.tmp;  // src: GUESS (medium)
-    ((Struct_140554990_tmp*)tmp)->unk00 = 0;
-    ((Struct_140554990_tmp*)tmp)->unk08 = 0;
-    ((Struct_140554990_tmp*)tmp)->unk10 = 0;
+    ((Struct_140554990_tmp*)tmp)->allocator = 0;
+    ((Struct_140554990_tmp*)tmp)->entries = 0;
+    ((Struct_140554990_tmp*)tmp)->capacity = 0;
 
     ScrapGuard& g = sa.g;  // src: GUESS (medium)
     void* args[2];  // src: GUESS (medium)
@@ -259,7 +259,7 @@ char IAnimationGraphManagerLoadingTask::AttemptForceProcess() {
     this->ReportTaskFinished();
     this->loadState = 3;
 
-    Opaque_140554990_entries* entries = (Opaque_140554990_entries*)*(void**)&((Struct_140554990_tmp*)tmp)->unk08;  // src: GUESS (low)
+    Opaque_140554990_entries* entries = (Opaque_140554990_entries*)*(void**)&((Struct_140554990_tmp*)tmp)->entries;  // src: GUESS (low)
     if (entries) {
         unsigned count = *(unsigned*)g.d;  // src: GUESS (low)
         if (count) {

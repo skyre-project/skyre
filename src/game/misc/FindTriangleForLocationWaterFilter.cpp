@@ -11,7 +11,7 @@ namespace {
 // Struct_1411b8fe0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b8fe0_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int triangleFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b8fe0_entry) == 0x10, "Struct_1411b8fe0_entry layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1411b8fe0_posA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b8fe0_posA {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float height;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411b8fe0_posA) == 0x10, "Struct_1411b8fe0_posA layout");
@@ -37,7 +37,7 @@ FindTriangleForLocationWaterFilter* FindTriangleForLocationWaterFilter::Deleting
     return this;  // src: GUESS (low)
 }
 
-static __forceinline bool IsWaterTriangle(const Struct_1411b8fe0_entry* entry) { return (entry->unk0C >> 9) & 1; }
+static __forceinline bool IsWaterTriangle(const Struct_1411b8fe0_entry* entry) { return (entry->triangleFlags >> 9) & 1; }
 
 // sub_1411b8fe0  name: FindTriangleForLocationWaterFilter::IsValidTri  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of FindTriangleForLocationFilter; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1411b8fe0: height-window test chosen by flag 0x200 of the a3->tbl[a4] entry (0x10 bytes each, table at +0x28).
@@ -50,14 +50,14 @@ bool FindTriangleForLocationWaterFilter::IsValidTri_1411b8fe0(void* posA__p, BSN
     Struct_1411b8fe0_entry* entry = (Struct_1411b8fe0_entry*)&((clib::BSNavmeshTriangle*)owner->triangles.data)[(unsigned long long)index];  // src: GUESS (medium)
     // bit 9 (0x200) of the entry flags selects the two-sided window check
     if (entry && IsWaterTriangle(entry)) {
-        const float d = posA->unk08 - posB->unk08;
-        if (d >= 0.0f && !(posA->unk08 > ((float*)bounds)[4]))
+        const float d = posA->height - posB->height;
+        if (d >= 0.0f && !(posA->height > ((float*)bounds)[4]))
             return true;
         if (d < 0.0f && d >= *(float*)kFloat_Neg64)
             return true;
         return false;
     } else {
-        const float d = posA->unk08 - posB->unk08;
+        const float d = posA->height - posB->height;
         if (d >= 0.0f && !(d > bounds->maxDistAbove))
             return true;
         if (d < 0.0f && !(-d > bounds->maxDistBelow))

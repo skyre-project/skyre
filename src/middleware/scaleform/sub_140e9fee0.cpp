@@ -6,13 +6,13 @@
 namespace {
 // Struct_140e9fee0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9fee0_p {
-    long long unk00;  // 00
+    long long font;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    long long unk18;                    // 18
-    void* unk20;                        // 20
+    long long leftChild;                    // 18  src: GUESS (low)
+    void* rightChild;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x4];
-    unsigned short unk2C;               // 2C
-    unsigned short unk2E;               // 2E
+    unsigned short width;               // 2C  src: GUESS (medium)
+    unsigned short height;               // 2E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9fee0_p) == 0x30, "Struct_140e9fee0_p layout");
 }
@@ -21,10 +21,10 @@ extern "C" long long sub_140e9fee0(GFxGlyphSlotQueue* self, GFxGlyphNode* glyph,
     if (glyph) {
         Struct_140e9fee0_p* p = (Struct_140e9fee0_p*)glyph;
         do {
-            if (p->unk00)
-                *used += (unsigned int)p->unk2C * (unsigned int)p->unk2E;
-            r = sub_140e9fee0(self, (GFxGlyphNode*)(p->unk18), used);
-            p = (Struct_140e9fee0_p*)p->unk20;
+            if (p->font)
+                *used += (unsigned int)p->width * (unsigned int)p->height;
+            r = sub_140e9fee0(self, (GFxGlyphNode*)(p->leftChild), used);
+            p = (Struct_140e9fee0_p*)p->rightChild;
         } while (p);
         return r;
     }

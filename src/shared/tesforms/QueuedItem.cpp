@@ -18,7 +18,7 @@ namespace {
 // Struct_140734400_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140734400_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESBoundObject)
 };
 static_assert(sizeof(Struct_140734400_form) == 0x1B, "Struct_140734400_form layout");
 }
@@ -26,11 +26,11 @@ namespace {
 // Struct_140734400_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140734400_baseForm {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESBoundObject)
     unsigned char _pad_1B[0x1ED];
-    char* unk208;  // 208
+    char* armorAddons;  // 208  src: GUESS (medium)
     unsigned char _pad_210[0x8];
-    unsigned int unk218;  // 218
+    unsigned int armorAddonCount;  // 218  src: GUESS (medium)
     unsigned char _pad_21C[0x4];
 };
 static_assert(sizeof(Struct_140734400_baseForm) == 0x220, "Struct_140734400_baseForm layout");
@@ -58,7 +58,7 @@ struct Struct_140734400_owner {
     unsigned char _pad_0[0x8];
     Struct_140734400_owner_unk08* baseForm;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
-    long long unk38;                    // 38
+    long long handles;                    // 38  src: GUESS (medium)
     char unk40;                         // 40
     unsigned char _pad_41[0x7];
 };
@@ -121,7 +121,7 @@ namespace {
 // Struct_1407346c0_archiveOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407346c0_archiveOwner {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407346c0_archiveOwner) == 0x78, "Struct_1407346c0_archiveOwner layout");
 }
@@ -130,7 +130,7 @@ namespace {
 struct Struct_1407346c0_self {
     unsigned char _pad_0[0x8];
     unsigned long long object;          // 08  // src: FO4_PDB (confidence: medium) (QueuedItem::pObject)
-    unsigned long long unk10;           // 10
+    unsigned long long extraList;           // 10  src: GUESS (low)
     unsigned char _pad_18[0x28];
     unsigned char unk40[0x1];  // 40 only its address is used: extent unknown
 };
@@ -183,21 +183,21 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
     Struct_140734400_owner* owner /* src: GUESS (low) */ = (Struct_140734400_owner*)this;
     Struct_140734400_form* form;  // src: GUESS (medium)
     unsigned char formType;  // src: GUESS (high)
-    if (!actor || !(form = (Struct_140734400_form*)owner->baseForm) || !owner->unk40 || (formType = form->unk1A) > 0x2a ||
+    if (!actor || !(form = (Struct_140734400_form*)owner->baseForm) || !owner->unk40 || (formType = form->formType) > 0x2a ||
         !(0x60084000000ull & (1ull << formType)))
         return 0;
     int handleCount = Actor_ClampMovementModeForMount(g_pPlayer, 1);  // src: GUESS (low)
     Handles* handles = new Handles(handleCount);  // src: GUESS (low)
-    IntrusivePtr_Assign(&owner->unk38, handles);
+    IntrusivePtr_Assign(&owner->handles, handles);
     Coll coll;
     coll.vt = vtbl_1417e34c8;
     coll.rc = 0;
-    coll.p = owner->unk38;
+    coll.p = owner->handles;
     coll.n = handleCount;
     Rec rec;  // src: GUESS (low)
     ModelLoader_BoundObjectInfo_ctor(&rec, (TESBoundObject*)(owner->baseForm), actor);
     Struct_140734400_baseForm* baseForm = (Struct_140734400_baseForm*)owner->baseForm;  // src: GUESS (medium)
-    unsigned char kind = baseForm->unk1A;  // src: GUESS (medium)
+    unsigned char kind = baseForm->formType;  // src: GUESS (medium)
     unsigned key29[3], keyLoop[3], keyPair[3], keyWeapon[3];  // src: GUESS (low)
     unsigned* keyArgs;  // src: GUESS (low)
     void** entryPtr;  // src: GUESS (low)
@@ -212,9 +212,9 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
     if (kind != 0x2a) {
         TESRace* raceBits = (TESRace*)(*(long long*)&actor->race);  // src: GUESS (low)
         unsigned i = 0;  // src: GUESS (low)
-        if (baseForm->unk218) {
+        if (baseForm->armorAddonCount) {
             do {
-                TESObjectARMA* entry = (TESObjectARMA*)*(void**)(baseForm->unk208 + 8ull * i);  // src: GUESS (low)
+                TESObjectARMA* entry = (TESObjectARMA*)*(void**)(baseForm->armorAddons + 8ull * i);  // src: GUESS (low)
                 if (entry->UseModel(raceBits)) {
                     keyLoop[0] = rec.b;
                     keyLoop[1] = 3;
@@ -225,7 +225,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
                     TESModelDB_TESQueuedHandles_AddRequest((long long)handle, slotHandle, keyLoop);
                 }
                 ++i;
-            } while (i < baseForm->unk218);
+            } while (i < baseForm->armorAddonCount);
         }
         goto LABEL_21;
     }
@@ -272,16 +272,16 @@ void QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */) 
     Struct_1407346c0_archiveOwner* archiveOwner = (Struct_1407346c0_archiveOwner*)archive->GetActor();  // src: GUESS (low)
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)archive, self->object, 0u);
     unsigned recordIndex = 0xFFFFFFFFu;  // src: GUESS (medium) default record value when lookup fails
-    if (self->unk10 != 0) {
+    if (self->extraList != 0) {
         if (archiveOwner) {
-            InventoryChanges* ownerRef = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&archiveOwner->unk70);  // src: GUESS (low)
+            InventoryChanges* ownerRef = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&archiveOwner->extraList);  // src: GUESS (low)
             if (ownerRef)
-                recordIndex = sub_14023e490(ownerRef, (void*)self->object, (void*)self->unk10);
+                recordIndex = sub_14023e490(ownerRef, (void*)self->object, (void*)self->extraList);
         }
     }
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)archive, &recordIndex, 4u, 4u, 0u);
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)archive, &self->unk40, 1u, 1u, 0u);
-    ObjectEquipParams_SaveGame(&self->unk10, archive);
+    ObjectEquipParams_SaveGame(&self->extraList, archive);
 }
 
 // sub_140734790  name: QueuedItem::LoadGame  // src: LE_MAP (?LoadGame@QueuedItem@@QAEXPAVBGSLoadFormBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 3.8 above the next one)

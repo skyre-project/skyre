@@ -24,7 +24,7 @@ namespace {
 struct Struct_14042e630_obj {
     Struct_14042e630_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14042e630_obj) == 0x18, "Struct_14042e630_obj layout");
@@ -58,23 +58,23 @@ extern "C" unsigned int sub_14042e630(Struct_14042d600* self /* src: GUESS (medi
         held = obj;
         if (obj) {
             // CAS loop: take an extra reference (+0x1000) on obj's count
-            long cur = obj->unk10;  // src: GUESS (low)
+            long cur = obj->refCount;  // src: GUESS (low)
             long prev;  // src: GUESS (low)
             do {
                 prev = cur;
-                cur = _InterlockedCompareExchange((volatile long*)&obj->unk10, cur + 0x1000, cur);
+                cur = _InterlockedCompareExchange((volatile long*)&obj->refCount, cur + 0x1000, cur);
             } while (cur != prev);
             obj = held;
         }
         BSTSmartPointer_CompareExchange_51e20(&holder->unk20, &held, &ref);
         if (obj) {
             // CAS loop: drop the reference taken above (-0x1000); release if it was the last one
-            long cur2 = obj->unk10;  // src: GUESS (low)
+            long cur2 = obj->refCount;  // src: GUESS (low)
             long old, next;
             do {
                 old = cur2;
                 next = cur2 - 0x1000;
-                cur2 = _InterlockedCompareExchange((volatile long*)&obj->unk10, cur2 - 0x1000, cur2);
+                cur2 = _InterlockedCompareExchange((volatile long*)&obj->refCount, cur2 - 0x1000, cur2);
             } while (cur2 != old);
             if ((next & 0xFFFFF000) == 0)
                 ((PolymorphicObject*)held)->DeletingDtor(1);
@@ -92,12 +92,12 @@ extern "C" unsigned int sub_14042e630(Struct_14042d600* self /* src: GUESS (medi
     refNow = ref;
     if (refNow) {
         // CAS loop: drop the reference held in ref; release if it was the last one
-        long cur3 = refNow->unk10;  // src: GUESS (low)
+        long cur3 = refNow->refCount;  // src: GUESS (low)
         long old2, next2;
         do {
             old2 = cur3;
             next2 = cur3 - 0x1000;
-            cur3 = _InterlockedCompareExchange((volatile long*)&refNow->unk10, cur3 - 0x1000, cur3);
+            cur3 = _InterlockedCompareExchange((volatile long*)&refNow->refCount, cur3 - 0x1000, cur3);
         } while (cur3 != old2);
         if ((next2 & 0xFFFFF000) == 0)
             ((PolymorphicObject*)refNow)->DeletingDtor(1);

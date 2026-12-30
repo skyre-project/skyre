@@ -8,7 +8,7 @@
 namespace {
 // Struct_14133d380_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14133d380_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char userContent[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x2A0];
 };
 static_assert(sizeof(Struct_14133d380_data_el) == 0x2A8, "Struct_14133d380_data_el layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_14133d380_pField: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133d380_pField {
     unsigned char _pad_0[0x59A8];
-    unsigned long long unk59A8;  // 59A8
+    unsigned long long nextPlatforms;  // 59A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133d380_pField) == 0x59B0, "Struct_14133d380_pField layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_14133d380_castReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133d380_castReq {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133d380_castReq) == 0x88, "Struct_14133d380_castReq layout");
 }
@@ -42,8 +42,8 @@ namespace {
 // Struct_14133d380_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14133d380_a2 {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* begin;                        // 28  src: GUESS (medium)
+    void* end;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133d380_a2) == 0x38, "Struct_14133d380_a2 layout");
 }
@@ -143,8 +143,8 @@ extern "C" __int64 sub_14133d380(unsigned long long requestKey /* src: GUESS (lo
         unsigned int resCode = BSPlatform_GetBNetResultFromError(failure);
         UserContentArray arr;
         if (!resCode && payload) {
-            char* cur = (char*)payload->unk28;
-            char* end = cur + 0x59A8 * (((char*)payload->unk30 - cur) / 0x59A8);
+            char* cur = (char*)payload->begin;
+            char* end = cur + 0x59A8 * (((char*)payload->end - cur) / 0x59A8);
             if (cur != end) {
                 Struct_14133d380_pField* pField = (Struct_14133d380_pField*)(cur + 0xD58);
                 do {
@@ -163,15 +163,15 @@ extern "C" __int64 sub_14133d380(unsigned long long requestKey /* src: GUESS (lo
                         unsigned int idx = BSTArrayBase_AddUninitialized(&arr.size, &func, arr.cap, 0x2A8u);
                         func.vftable = vtbl_1417e1408;
                         _ReadWriteBarrier();
-                        BSPlatform_BSUserContent_ctor_84ba0(((Struct_14133d380_data_el*)arr.data)[(uintptr_t)idx].unk00, &tmp.uc);
+                        BSPlatform_BSUserContent_ctor_84ba0(((Struct_14133d380_data_el*)arr.data)[(uintptr_t)idx].userContent, &tmp.uc);
                     }
                     cur += 0x59A8;
-                    pField = (Struct_14133d380_pField*)&pField->unk59A8;
-                } while (cur != (char*)payload->unk28 + 0x59A8 * (((char*)payload->unk30 - (char*)payload->unk28) / 0x59A8));
+                    pField = (Struct_14133d380_pField*)&pField->nextPlatforms;
+                } while (cur != (char*)payload->begin + 0x59A8 * (((char*)payload->end - (char*)payload->begin) / 0x59A8));
             }
         }
 
-        void* fn = castReq->unk80;
+        void* fn = castReq->callback;
         if (fn) {
             unsigned long long keyCopy = requestKey;
             unsigned int resCopy = resCode;

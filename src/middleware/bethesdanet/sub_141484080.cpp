@@ -18,11 +18,11 @@ struct Struct_141484080_self {
     unsigned char _pad_0[0x8];
     char* pendingPtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char isFinished[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char jobQueues[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pendingItem;                        // 28  src: GUESS (low)
-    char* unk30;                        // 30
-    unsigned char unk38[0x28];          // 38  src: SHAPE (embedded object: address only)
+    char* itemDeleter;                        // 30  src: GUESS (medium)
+    unsigned char lock[0x28];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk60;                    // 60
 };
 static_assert(sizeof(Struct_141484080_self) == 0x68, "Struct_141484080_self layout");
@@ -44,8 +44,8 @@ struct LockGuard {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_141484080(Struct_141484080_self* self) {
-    if ((*(unsigned char (**)(char*))(*(char**)self + 0x38))((char*)self) && !*(char*)&self->unk18) {
-        char* lk = (char*)&self->unk38;
+    if ((*(unsigned char (**)(char*))(*(char**)self + 0x38))((char*)self) && !*(char*)&self->isFinished) {
+        char* lk = (char*)&self->lock;
         if (lk)
             ((void (*)(void*))bnet_SharedMutex_lock)(lk);
         {
@@ -56,14 +56,14 @@ extern "C" long long sub_141484080(Struct_141484080_self* self) {
                 if (pendingPtr && !(*(long long (**)(char*))(*(char**)pendingItem + 0x10))((char*)pendingItem))
                     pendingItem->pendingPtr = pendingPtr;
                 long long itemRef = (long long)pendingItem;
-                void (*deleter)(long long) = (void (*)(long long))self->unk30;
+                void (*deleter)(long long) = (void (*)(long long))self->itemDeleter;
                 self->pendingItem = 0;
-                self->unk30 = 0;
-                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk20, &itemRef);
+                self->itemDeleter = 0;
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->jobQueues, &itemRef);
                 if (deleter)
                     deleter(itemRef);
             }
-            _InterlockedExchange8((char*)&self->unk18, 1);
+            _InterlockedExchange8((char*)&self->isFinished, 1);
         }
     }
     long long r = (*(long long (**)(char*))(*(char**)self + 0x30))((char*)self);

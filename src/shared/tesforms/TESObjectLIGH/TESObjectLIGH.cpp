@@ -339,8 +339,8 @@ struct Opaque_140274ae0_keyPtr;
 namespace {
 // Struct_140274ae0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140274ae0_slot {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long color;           // 00  src: GUESS (medium)
+    unsigned int blue;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140274ae0_slot) == 0x10, "Struct_140274ae0_slot layout");
@@ -350,9 +350,9 @@ namespace {
 struct Struct_140274ae0_child {
     void* unk00;  // 00
     unsigned char _pad_8[0xE8];
-    long long unkF0;  // F0
+    long long emissiveColor;  // F0  src: GUESS (medium)
     unsigned char _pad_F8[0x30];
-    long long unk128;  // 128
+    long long shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140274ae0_child) == 0x130, "Struct_140274ae0_child layout");
 }
@@ -976,12 +976,12 @@ void TESObjectLIGH::StopParticlesRecursive(LightAttachParentNode* node /* src: G
             // zero means leaf: check the sentinel-keyed sub-link and reset its slot
             if (isInterior == 0) {
                 isInterior = ((long long (*)(void*))((void**)child->unk00)[7])(child);
-                if (isInterior != 0 && (child = (Struct_140274ae0_child*)child->unk128) != 0) {
+                if (isInterior != 0 && (child = (Struct_140274ae0_child*)child->shaderProperty) != 0) {
                     Opaque_140274ae0_keyPtr* keyPtr = (Opaque_140274ae0_keyPtr*)((void* (*)(void*))((void**)child->unk00)[2])(child);  // src: GUESS (low)
                     if ((char*)keyPtr == BSLightingShaderProperty_ms_RTTI) {
-                        Struct_140274ae0_slot* slot = (Struct_140274ae0_slot*)child->unkF0;  // src: GUESS (medium)
-                        slot->unk00 = (*(unsigned long long*)&NiColor_BLACK);
-                        slot->unk08 = (*(unsigned int*)&g_TESObjectLIGH_GenDynamic_float);
+                        Struct_140274ae0_slot* slot = (Struct_140274ae0_slot*)child->emissiveColor;  // src: GUESS (medium)
+                        slot->color = (*(unsigned long long*)&NiColor_BLACK);
+                        slot->blue = (*(unsigned int*)&g_TESObjectLIGH_GenDynamic_float);
                     }
                 }
             } else {

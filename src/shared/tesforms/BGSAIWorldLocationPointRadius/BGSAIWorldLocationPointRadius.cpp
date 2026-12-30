@@ -15,16 +15,16 @@ namespace {
 // Struct_140448c10_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140448c10_record {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int x;                 // 08  src: GUESS (medium)
+    unsigned int y;                 // 0C  src: GUESS (medium)
+    unsigned int z;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* parentCell;                        // 18  src: GUESS (medium)
     void* worldSpaceOrData;                        // 20  src: GUESS (low)
     float radius;                        // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     unsigned char unk30;                // 30
-    unsigned char unk31;                // 31
+    unsigned char isAtMinRadius;                // 31  src: GUESS (medium)
     unsigned char _pad_32[0x6];
 };
 static_assert(sizeof(Struct_140448c10_record) == 0x38, "Struct_140448c10_record layout");
@@ -44,13 +44,13 @@ namespace {
 // Struct_140448bc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140448bc0_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int x;                 // 08  src: GUESS (medium)
+    unsigned int y;                 // 0C  src: GUESS (medium)
+    unsigned int z;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long parentCell;                    // 18  src: GUESS (low) (field of BGSAIWorldLocationPointRadius)
+    long long worldSpace;                    // 20  src: GUESS (low) (field of BGSAIWorldLocationPointRadius)
+    long long radius;                    // 28  src: GUESS (low) (field of BGSAIWorldLocationPointRadius)
     unsigned short shouldOrient;        // 30  // src: FO4_PDB (confidence: medium) (BGSAIWorldLocationPointRadius::bShouldOrient)
     unsigned char _pad_32[0x6];
 };
@@ -93,14 +93,14 @@ char* BGSAIWorldLocationPointRadius::Clone() {
     TESObjectCELL* cell = this->parentCell;  // src: GUESS (medium) cell reference from the location
     BSTDerivedCreator* factory = (BSTDerivedCreator*)g_pAutoRegisterCreator_2;  // src: GUESS (medium) record factory singleton
     Struct_140448c10_record* record = (Struct_140448c10_record*)factory->CreateImpl();  // src: GUESS (medium) newly allocated record
-    record->unk08 = *(unsigned int*)&this->point.x;
-    record->unk0C = *(unsigned int*)&this->point.y;
-    record->unk10 = *(unsigned int*)&this->point.z;
-    record->unk18 = cell;
+    record->x = *(unsigned int*)&this->point.x;
+    record->y = *(unsigned int*)&this->point.y;
+    record->z = *(unsigned int*)&this->point.z;
+    record->parentCell = cell;
     record->worldSpaceOrData = worldSpaceOrData;
     record->radius = radius;
     record->unk30 = 0;
-    record->unk31 = fAIDistanceRadiusMinLocation >= radius;
+    record->isAtMinRadius = fAIDistanceRadiusMinLocation >= radius;
     if (cell) {
         TESObjectCELL* refOut = 0;  // src: GUESS (low) ref value written back to the record
         if (!worldSpaceOrData) {
@@ -111,7 +111,7 @@ char* BGSAIWorldLocationPointRadius::Clone() {
         record->worldSpaceOrData = worldSpaceOrData;
         if ((*(unsigned char*)&cell->cellFlags & 1) != 0)
             refOut = cell;
-        record->unk18 = refOut;
+        record->parentCell = refOut;
     }
     core1_tlsAllocTag = savedAllocTag;
     return (char*)record;  // src: GUESS (low)
@@ -202,12 +202,12 @@ char* BGSAIWorldLocationPointRadius::Construct() {
     SKD_FN(140448bc0);
     Struct_140448bc0_self* self /* src: GUESS (high) */ = (Struct_140448bc0_self*)this;
     self->unk00 = vtbl_1418c3e88;
-    self->unk08 = NiPoint3_INFINITY_POINT3;
-    self->unk0C = g_ConstructElem34Range_float;
-    self->unk10 = g_ConstructElem34Range_float_2;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
+    self->x = NiPoint3_INFINITY_POINT3;
+    self->y = g_ConstructElem34Range_float;
+    self->z = g_ConstructElem34Range_float_2;
+    self->parentCell = 0;
+    self->worldSpace = 0;
+    self->radius = 0;
     self->shouldOrient = 0x100;
     return (char*)self;  // src: GUESS (low)
 }

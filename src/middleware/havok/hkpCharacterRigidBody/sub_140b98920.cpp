@@ -12,10 +12,10 @@
 namespace {
 // Struct_140b98920_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98920_v15 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98920_v15) == 0x18, "Struct_140b98920_v15 layout");
 }
@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_140b98920_v15) == 0x18, "Struct_140b98920_v15 layout
 namespace {
 // Struct_140b98920_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98920_v7 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98920_v7) == 0x18, "Struct_140b98920_v7 layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_140b98920_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b98920_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98920_Value) == 0x20, "Struct_140b98920_Value layout");
 }
@@ -48,7 +48,7 @@ struct Struct_140b98920_v14 {
     unsigned char _pad_0[0x8];
     unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98920_v14) == 0x20, "Struct_140b98920_v14 layout");
 }
@@ -90,12 +90,12 @@ static_assert(sizeof(LocalArray) == 0x20, "LocalArray");
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140b98920(__int64* character /* src: GUESS (medium) */, __int64 stepInfo /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
     Struct_140b98920_Value* Value = (Struct_140b98920_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b98920_v7* unk08 = (Struct_140b98920_v7*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_TtcheckSupport;
+    Struct_140b98920_v7* unk08 = (Struct_140b98920_v7*)Value->writeCursor;
+    if ((unsigned long long)unk08 < Value->bufferEnd) {
+        unk08->timerName = str_TtcheckSupport;
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        Value->writeCursor = (unsigned long long)&unk08->nextRecord;
     }
     LocalArray arr;
     arr.data = 0;
@@ -119,11 +119,11 @@ extern "C" __int64 sub_140b98920(__int64* character /* src: GUESS (medium) */, _
         (*(void (**)(void*, void*, unsigned int, int*))(*character + 0x28))(character, &arr, 0u, out);
     Struct_140b98920_v14* monitorStream = (Struct_140b98920_v14*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b98920_v15* timerCommand = (Struct_140b98920_v15*)monitorStream->timerCommand;
-    if ((unsigned long long)timerCommand < monitorStream->unk18) {
-        timerCommand->unk00 = str_Et;
+    if ((unsigned long long)timerCommand < monitorStream->bufferEnd) {
+        timerCommand->timerName = str_Et;
         unsigned long long timeStamp = __rdtsc();
         timerCommand->timeStamp = timeStamp;
-        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->nextRecord;
     }
     int size = arr.size;
     __int64 initData = (__int64)arr.initData;

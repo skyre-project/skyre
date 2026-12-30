@@ -22,7 +22,7 @@ struct Opaque_140181b90_headLink;
 namespace {
 // Struct_140181c40_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140181c40_head {
-    long long unk00;                    // 00
+    long long crime;                    // 00  src: GUESS (medium)
     long long headNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140181c40_head) == 0x10, "Struct_140181c40_head layout");
@@ -65,24 +65,24 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList::Construct_140181c40(Crime* entry /* 
     Struct_140181c40_head* head = (Struct_140181c40_head*)MMAlloc(0x10);  // src: GUESS (medium)
     Struct_140181c40_head* list = (Struct_140181c40_head*)newHeadNode;  // src: GUESS (medium)
     if (head != 0) {
-        head->unk00 = 0;
+        head->crime = 0;
         head->headNode = 0;
         list = head;
     }
     this->crimes = (clib::BSSimpleList<Crime*>*)list;
     if (entry != 0) {
-        if (list->unk00 != 0) {
+        if (list->crime != 0) {
             // push the existing first entry into a new node so the param becomes the head
             Struct_140181c40* oldHeadCopy = (Struct_140181c40*)MMAlloc(0x10);  // src: GUESS (medium)
             if (oldHeadCopy != 0) {
-                *(long long*)&oldHeadCopy->unk00 = list->unk00;
+                *(long long*)&oldHeadCopy->unk00 = list->crime;
                 oldHeadCopy->unk08 = 0;
                 newHeadNode = oldHeadCopy;
             }
             *(long long*)&newHeadNode->unk08 = list->headNode;
             list->headNode = (long long)newHeadNode;
         }
-        list->unk00 = (long long)entry;
+        list->crime = (long long)entry;
     }
     return this;
 }

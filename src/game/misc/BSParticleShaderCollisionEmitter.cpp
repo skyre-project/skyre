@@ -31,7 +31,7 @@ namespace {
 // Struct_141535fb0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141535fb0_node_2 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141535fb0_node_2) == 0x80, "Struct_141535fb0_node_2 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_141535fb0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141535fb0_parent {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141535fb0_parent) == 0xA8, "Struct_141535fb0_parent layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_141535fb0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141535fb0_node {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x68];
-    unsigned char unkA0[0x84];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x84];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned short unk124;              // 124
     unsigned char _pad_126[0x2];
 };
@@ -148,12 +148,12 @@ bool BSParticleShaderCollisionEmitter::Generate_141535fb0(void* unused, clib::Ni
     } while (!node);
 
     Struct_141535fb0_parent* parent;
-    if (node->unk124 != 0 && (parent = (Struct_141535fb0_parent*)node->unk30) != nullptr) {
+    if (node->unk124 != 0 && (parent = (Struct_141535fb0_parent*)node->parent) != nullptr) {
         float t = (float)rand() * 0.000030518509f;
         float invT = 1.0f - t;
 
-        NiPoint3* nodePos = (NiPoint3*)&node->unkA0;
-        NiPoint3* parentPos = (NiPoint3*)&parent->unkA0;
+        NiPoint3* nodePos = (NiPoint3*)&node->position;
+        NiPoint3* parentPos = (NiPoint3*)&parent->position;
 
         float px = t * nodePos->x + invT * parentPos->x;
         float py = invT * parentPos->y + t * nodePos->y;
@@ -171,7 +171,7 @@ bool BSParticleShaderCollisionEmitter::Generate_141535fb0(void* unused, clib::Ni
 
         NiPoint3_Unitize(&outDir->x);
 
-        NiMatrix3* rot = (NiMatrix3*)((Struct_141535fb0_node_2*)node)->unk7C;
+        NiMatrix3* rot = (NiMatrix3*)((Struct_141535fb0_node_2*)node)->rotation;
         float vx = outDir->x;
         float vy = outDir->y;
         float vz = outDir->z;
@@ -184,7 +184,7 @@ bool BSParticleShaderCollisionEmitter::Generate_141535fb0(void* unused, clib::Ni
         outDir->y = ry;
         outDir->z = rz;
     } else {
-        *outPos = *(NiPoint3*)node->unkA0;
+        *outPos = *(NiPoint3*)node->position;
 
         float dz = (float)rand() * 0.000061037019f - 1.0f;
         float dy = (float)rand() * 0.000061037019f - 1.0f;

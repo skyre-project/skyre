@@ -9,9 +9,9 @@ namespace {
 // Struct_1411f3ed0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3ed0_entry {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3ed0_entry) == 0x48, "Struct_1411f3ed0_entry layout");
 }
@@ -21,8 +21,8 @@ namespace {
 struct Struct_1411f3ed0_held {
     char* unk00;  // 00
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long payload;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3ed0_held) == 0x48, "Struct_1411f3ed0_held layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_1411f3ed0_held) == 0x48, "Struct_1411f3ed0_held layo
 namespace {
 // Struct_1411f3ed0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f3ed0_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* mappedValue;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3ed0_node) == 0x18, "Struct_1411f3ed0_node layout");
@@ -66,13 +66,13 @@ extern "C" long long sub_1411f3ed0(Struct_1411f2e50* mgr /* src: GUESS (medium) 
         Struct_1411f3ed0_node* node = &((Struct_1411f3ed0_node*)table)[((unsigned long long)(obj->unk10A4 - 1) & (unsigned long long)hash)];  // src: GUESS (medium) current chain node in the selected bucket
         bool chainEnd = node->next == nullptr;  // src: GUESS (low) end-of-chain flag
         while (!chainEnd) {
-            if (node->unk00 == key) {
-                Struct_1411f3ed0_entry* entry = (Struct_1411f3ed0_entry*)node->unk08;  // src: GUESS (medium) matched entry pointer
+            if (node->key == key) {
+                Struct_1411f3ed0_entry* entry = (Struct_1411f3ed0_entry*)node->mappedValue;  // src: GUESS (medium) matched entry pointer
                 if (entry) {
                     held = (Struct_1411f3ed0_held*)entry;
-                    _InterlockedIncrement((volatile long*)&entry->unk28);  // take a reference before releasing the lock
+                    _InterlockedIncrement((volatile long*)&entry->refCount);  // take a reference before releasing the lock
                 }
-                result = held->unk40;
+                result = held->payload;
                 break;
             }
             node = (Struct_1411f3ed0_node*)node->next;
@@ -81,7 +81,7 @@ extern "C" long long sub_1411f3ed0(Struct_1411f2e50* mgr /* src: GUESS (medium) 
     }
     if (held) {
         // drop the reference; the last release calls the object's virtual slot 0
-        if (_InterlockedExchangeAdd((volatile long*)&held->unk28, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
             ((PolymorphicObject*)held)->DeletingDtor(1);
     }
     return result;

@@ -6,7 +6,7 @@
 namespace {
 // Struct_141562ed0_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562ed0_listHead {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562ed0_listHead) == 0x8, "Struct_141562ed0_listHead layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_141562ed0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562ed0_owner {
     unsigned char _pad_0[0x28];
-    Struct_141562ed0_owner_unk28* unk28;  // 28
+    Struct_141562ed0_owner_unk28* shaderCache;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562ed0_owner) == 0x30, "Struct_141562ed0_owner layout");
 }
@@ -49,16 +49,16 @@ extern "C" char DAT_143331f40[];
 // sub_141563360 is BSTScatterTable_InsertUnique_KeyAtValue (comment only).
 extern "C" void sub_141562ed0(Struct_141562ed0_owner* owner /* src: GUESS (low) */, Struct_141562ed0_outResult* outResult /* src: GUESS (medium) */, Struct_141562ed0_listHead* listHead /* src: GUESS (medium) */) {
     for (;;) {
-        Struct_141010250* node = (Struct_141010250*)listHead->unk00;  // src: GUESS (medium)
+        Struct_141010250* node = (Struct_141010250*)listHead->head;  // src: GUESS (medium)
         if (node) {
             // Pop the head node and unlink it before processing.
-            listHead->unk00 = ((void* (*)(void*, void*))ReturnZero_104c0)(BSGraphics_gRenderer, node);
+            listHead->head = ((void* (*)(void*, void*))ReturnZero_104c0)(BSGraphics_gRenderer, node);
             ((void (*)(void*, void*, void*))EmptyFunction_104e0)(BSGraphics_gRenderer, node, nullptr);
         }
         Struct_141010250* keyNode = node;  // src: GUESS (low)
         if (!node)
             break;
-        Opaque_141562ed0_table* table = (Opaque_141562ed0_table*)&owner->unk28->unk08;  // src: GUESS (medium)
+        Opaque_141562ed0_table* table = (Opaque_141562ed0_table*)&owner->shaderCache->unk08;  // src: GUESS (medium)
         int key = node->unk00;  // src: GUESS (medium)
         unsigned char found;  // src: GUESS (medium)
         if (!BSTScatterTable_InsertUnique_KeyAtValue(table, &key, &keyNode, &found))

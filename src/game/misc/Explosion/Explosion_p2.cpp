@@ -70,7 +70,7 @@ namespace {
 // Struct_1407e9090_v38: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e9090_v38 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e9090_v38) == 0x28, "Struct_1407e9090_v38 layout");
 }
@@ -142,7 +142,7 @@ namespace {
 // Struct_1407e9090_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e9090_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_1407e9090_DAT_1431a5720) == 0x24, "Struct_1407e9090_DAT_1431a5720 layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_1407e9090_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e9090_objectReference {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* light;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e9090_objectReference) == 0xA0, "Struct_1407e9090_objectReference layout");
 }
@@ -160,8 +160,8 @@ namespace {
 // Struct_1407e9090_v35: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e9090_v35 {
     unsigned char _pad_0[0xA0];
-    char* unkA0;                        // A0
-    char* unkA8;                        // A8
+    char* primarySound;                        // A0  src: GUESS (medium)
+    char* secondarySound;                        // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e9090_v35) == 0xB0, "Struct_1407e9090_v35 layout");
 }
@@ -217,7 +217,7 @@ namespace {
 // Struct_1407e9090_newLight: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e9090_newLight {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e9090_newLight) == 0xC, "Struct_1407e9090_newLight layout");
 }
@@ -755,7 +755,7 @@ bool Explosion::CheckInit3D() {
         this->flags |= 0x40u;
 
         float targetX, targetY, targetZ;
-        if (((Struct_1407e9090_DAT_1431a5720*)VATS_pInstance)->unk20) {
+        if (((Struct_1407e9090_DAT_1431a5720*)VATS_pInstance)->mode) {
             struct {
                 unsigned long long xy;
                 float z;
@@ -797,14 +797,14 @@ bool Explosion::CheckInit3D() {
         if (this->parentCell) {
             if (appTimer_2 < fHitEffectThresholdMod_Combat) {
                 if (this->Get3D2()) {
-                    TESObjectLIGH* lightForm = (TESObjectLIGH*)((Struct_1407e9090_objectReference*)this->data.objectReference)->unk98;  // src: GUESS (medium)
+                    TESObjectLIGH* lightForm = (TESObjectLIGH*)((Struct_1407e9090_objectReference*)this->data.objectReference)->light;  // src: GUESS (medium)
                     if (lightForm) {
                         NiAVObject* avObject = this->Get3D2();
                         Struct_1407e9090_newLight* newLight = (Struct_1407e9090_newLight*)lightForm->GenDynamic((long long*)this, (long long*)avObject, 0, 1, 0);  // src: GUESS (medium)
                         volatile Struct_1407e4b20_vftable* oldLight = (Struct_1407e4b20_vftable*)this->light;  // src: GUESS (medium)
                         if ((volatile long*)oldLight != (volatile long*)newLight) {
                             if (newLight)
-                                _InterlockedIncrement((volatile long*)&newLight->unk08);
+                                _InterlockedIncrement((volatile long*)&newLight->refCount);
                             *(long long**)&this->light = (long long*)newLight;
                             if (oldLight && _InterlockedExchangeAdd((volatile long*)oldLight->unk08, -1) == 1) {
                                 ((NiRefObject*)oldLight)->DeleteThis();
@@ -873,8 +873,8 @@ bool Explosion::CheckInit3D() {
             if (objectReference) {
                 char* soundForms[2];
                 int* soundHandles[2];
-                soundForms[0] = objectReference->unkA0;
-                soundForms[1] = objectReference->unkA8;
+                soundForms[0] = objectReference->primarySound;
+                soundForms[1] = objectReference->secondarySound;
                 soundHandles[0] = sound01;
                 soundHandles[1] = sound02;
                 for (size_t i = 0; i < 2; ++i) {
@@ -882,7 +882,7 @@ bool Explosion::CheckInit3D() {
                     if (soundForm) {
                         int* soundSlot = soundHandles[i];
                         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-                        audioManager->GetSoundHandle(soundSlot, &soundForm->unk20, 0x10);
+                        audioManager->GetSoundHandle(soundSlot, &soundForm->soundDescriptor, 0x10);
                         NiNode* node = (NiNode*)TESObjectREFR_Get3D2(this);
                         if (node) {
                             BSSoundHandle_SetPosition_c99c0(soundSlot, pos[0], this->data.location.y, this->data.location.z);
@@ -893,7 +893,7 @@ bool Explosion::CheckInit3D() {
                 }
             }
 
-            if ((BSSoundHandle_IsValid(sound01) || BSSoundHandle_IsValid(sound02)) && !((Struct_1407e9090_DAT_1431a5720*)VATS_pInstance)->unk20) {
+            if ((BSSoundHandle_IsValid(sound01) || BSSoundHandle_IsValid(sound02)) && !((Struct_1407e9090_DAT_1431a5720*)VATS_pInstance)->mode) {
                 ShakeCamera(fCameraShakeExplosionDistMult * this->radius, pos, 0.0f);
             }
 

@@ -10,7 +10,7 @@ namespace {
 // Struct_140a44e70_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a44e70_holder {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a44e70_holder) == 0x10, "Struct_140a44e70_holder layout");
 }
@@ -22,15 +22,15 @@ namespace {
 // Struct_140a44e70_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a44e70_functor {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned int eventId;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int refHandle;                 // 10  src: GUESS (medium)
     float dirX;                        // 14  src: GUESS (low)
     float dirY;                        // 18  src: GUESS (low)
     float dirZ;                        // 1C  src: GUESS (low)
-    int unk20;                          // 20
+    int magnitude;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* virtualMachine;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a44e70_functor) == 0x30, "Struct_140a44e70_functor layout");
 }
@@ -101,21 +101,21 @@ extern "C" char sub_140a44e70(volatile Struct_140a44e70_holder* holder /* src: G
     functor = (Struct_140a44e70_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
     if (functor) {
         unsigned* srcId = refr->GetHandle(&outId);  // src: GUESS (low)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->eventId = eventId;
         functor->unk00 = SkyrimScript_ApplyHavokImpulseFunctor_vftable;
-        functor->unk10 = *srcId;
+        functor->refHandle = *srcId;
         functor->dirX = dirX;
         functor->dirY = dirY;
         functor->dirZ = dirZ;
-        functor->unk20 = extra;
-        *(volatile int**)&functor->unk28 = (volatile int*)holder;
+        functor->magnitude = extra;
+        *(volatile int**)&functor->virtualMachine = (volatile int*)holder;
         if (holder)
-            _InterlockedIncrement((volatile long*)holder->unk08);
+            _InterlockedIncrement((volatile long*)holder->refCount);
     }
     hold.p = (char*)functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     // Hand the functor to the render-thread queue; RefHold releases our reference on exit.
     result = GameVM_pInstance->QueuePostRenderCall((void**)&hold.p);
     return result;

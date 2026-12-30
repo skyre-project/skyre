@@ -17,7 +17,7 @@ namespace {
 // Struct_140642750_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140642750_unk00 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642750_unk00) == 0x10, "Struct_140642750_unk00 layout");
 }
@@ -31,7 +31,7 @@ struct Struct_140642750_node;
 namespace {
 // Struct_140642750_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140642750_head {
-    Struct_140642750_node* unk00;  // 00
+    Struct_140642750_node* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642750_head) == 0x8, "Struct_140642750_head layout");
 }
@@ -39,9 +39,9 @@ namespace {
 // Struct_140642750_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140642750_node {
     long long next;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long prev;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int time;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140642750_node) == 0x20, "Struct_140642750_node layout");
@@ -71,7 +71,7 @@ long long BGSImpactManager::CleanCollisionSoundHistory(int now /* src: GUESS (lo
     unsigned int flags = 0;  // src: GUESS (low) loop parity bits
     Struct_140642750_node* node;  // src: GUESS (medium) current list node
     if (head)
-        node = head->unk00;
+        node = head->head;
     else
         node = nullptr;
     long long result;  // src: GUESS (low)
@@ -79,14 +79,14 @@ long long BGSImpactManager::CleanCollisionSoundHistory(int now /* src: GUESS (lo
         unsigned int nextFlags = flags | 1;  // src: GUESS (low)
         if ((long long*)node == *(long long**)&this->collisionSoundHistory)
             break;
-        result = (unsigned int)(now - node->unk18);
+        result = (unsigned int)(now - node->time);
         if ((unsigned int)result <= iCollisionSoundTimeDelta_Audio)
             break;
         flags = nextFlags & 0xFFFFFFFE;
         Opaque_140642750_next* next = (Opaque_140642750_next*)node->next;  // src: GUESS (medium) saved successor
-        *(long long*)node->unk08 = node->next;
-        ((Struct_140642750_unk00*)node->next)->unk08 = node->unk08;
-        node->unk08 = 0;
+        *(long long*)node->prev = node->next;
+        ((Struct_140642750_unk00*)node->next)->prev = node->prev;
+        node->prev = 0;
         node->next = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

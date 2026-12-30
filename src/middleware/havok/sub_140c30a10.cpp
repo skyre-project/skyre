@@ -6,7 +6,7 @@ namespace {
 // Struct_140c30a10_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c30a10_p_2 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacityAndFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a10_p_2) == 0x10, "Struct_140c30a10_p_2 layout");
 }
@@ -15,8 +15,8 @@ namespace {
 // Struct_140c30a10_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30a10_a3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char agentTrack[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entryEnd[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c30a10_a3) == 0x28, "Struct_140c30a10_a3 layout");
 }
@@ -24,21 +24,21 @@ static_assert(sizeof(Struct_140c30a10_a3) == 0x28, "Struct_140c30a10_a3 layout")
 namespace {
 // Struct_140c30a10_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30a10_p {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long sectors;                    // 00  src: GUESS (low)
+    long long sectorCount;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c30a10_p) == 0x10, "Struct_140c30a10_p layout");
 }
 extern "C" void hkAgent1nMachine_Create(void*);  // 140c9caf0
 
 extern "C" __int64 sub_140c30a10(__int64 a1, hkpAgent3Input* a2, Struct_140c30a10_a3* agentEntry /* src: GUESS (low) */) {
-    Struct_140c30a10_p* p = (Struct_140c30a10_p*)&agentEntry->unk08;
+    Struct_140c30a10_p* p = (Struct_140c30a10_p*)&agentEntry->agentTrack;
     if (p != 0) {
-        p->unk08 = 0;
-        p->unk00 = 0;
-        *(unsigned int*)&p->unk08 = 0;
-        ((Struct_140c30a10_p_2*)p)->unk0C = 0x80000000u;
+        p->sectorCount = 0;
+        p->sectors = 0;
+        *(unsigned int*)&p->sectorCount = 0;
+        ((Struct_140c30a10_p_2*)p)->capacityAndFlags = 0x80000000u;
     }
-    hkAgent1nMachine_Create(&agentEntry->unk08);
-    return (long long)&agentEntry->unk20;
+    hkAgent1nMachine_Create(&agentEntry->agentTrack);
+    return (long long)&agentEntry->entryEnd;
 }

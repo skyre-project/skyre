@@ -16,7 +16,7 @@ namespace {
 // Struct_1412c18c0_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c18c0_req {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c18c0_req) == 0x88, "Struct_1412c18c0_req layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_1412c18c0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c18c0_v6 {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* begin;                        // 28  src: GUESS (medium)
+    void* end;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c18c0_v6) == 0x38, "Struct_1412c18c0_v6 layout");
 }
@@ -120,8 +120,8 @@ extern "C" void sub_1412c18c0(void* a1, unsigned long long* payload /* src: GUES
             int res = BSPlatform_GetBNetResultFromError(payload[3]);
             Struct_1412c18c0_v6* nodes = (Struct_1412c18c0_v6*)payload[1];
             if (!res && nodes) {
-                RawNode* cur = (RawNode*)nodes->unk28;
-                RawNode* end = (RawNode*)nodes->unk30;
+                RawNode* cur = (RawNode*)nodes->begin;
+                RawNode* end = (RawNode*)nodes->end;
                 ptrdiff_t count = end - cur;
                 if (cur != cur + count) {
                     do {
@@ -134,10 +134,10 @@ extern "C" void sub_1412c18c0(void* a1, unsigned long long* payload /* src: GUES
                         func.vftbl = &vtbl_1417e1408;
                         BSPlatform_BSUserContent_ctor_84ba0(((Struct_1412c18c0_data_el*)alloc.data)[(size_t)idx].unk00, built);
                         ++cur;
-                    } while (cur != (RawNode*)nodes->unk28 + ((RawNode*)nodes->unk30 - (RawNode*)nodes->unk28));
+                    } while (cur != (RawNode*)nodes->begin + ((RawNode*)nodes->end - (RawNode*)nodes->begin));
                 }
             }
-            void* fn = req->unk80;
+            void* fn = req->callback;
             if (fn) {
                 unsigned long long key = payload[0];
                 int resCopy = res;

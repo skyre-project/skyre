@@ -11,7 +11,7 @@ namespace {
 // Struct_140d84b90_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d84b90_v17 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84b90_v17) == 0x14, "Struct_140d84b90_v17 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d84b90_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d84b90_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int RefCount;  // 08  src: GUESS (low) (field of GFxASCharacter)
 };
 static_assert(sizeof(Struct_140d84b90_v5) == 0xC, "Struct_140d84b90_v5 layout");
 }
@@ -56,7 +56,7 @@ extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
             char* characterArgument = GASFnCall_Arg(object, 0);
             target = (Struct_140d84b90_v5*)GASValue_ToASCharacter(characterArgument, (Struct_140d192f0*)object->Env);
             if (target)
-                ++target->unk08;
+                ++target->RefCount;
         } else {
             char* targetArgument = GASFnCall_Arg(object, 0);
             Struct_140d192f0* unk30 = (Struct_140d192f0*)object->Env;
@@ -66,15 +66,15 @@ extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
                 void* movieRoot = ((RetFn)GASEnvironment_GetMovieRoot)((char*)(Struct_140d192f0*)object->Env);
                 target = (Struct_140d84b90_v5*)GFxMovieRoot_GetLevelMovie(movieRoot, key);
                 if (target)
-                    ++target->unk08;
+                    ++target->RefCount;
             } else {
                 char* pathArgument = GASFnCall_Arg(object, 0);
                 Struct_140d84b90_v17* path;
                 GASValue_ToStringImpl(pathArgument, (long long*)&path, (long long)unk30, -1, 0);
                 target = (Struct_140d84b90_v5*)GASEnvironment_FindTarget((Struct_140d192f0*)object->Env, (long long*)&path, 0);
                 if (target)
-                    ++target->unk08;
-                if (--path->unk10 == 0)
+                    ++target->RefCount;
+                if (--path->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)path);
             }
         }

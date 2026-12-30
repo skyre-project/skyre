@@ -38,17 +38,17 @@ namespace {
 // Struct_1409c83f0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c83f0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c83f0_obj) == 0x10, "Struct_1409c83f0_obj layout");
 }
 namespace {
 // Struct_1409c83f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c83f0_p {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x10];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int capacity;                 // 14  src: GUESS (medium)
+    unsigned int freeCount;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c83f0_p) == 0x1C, "Struct_1409c83f0_p layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1409c83f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c83f0_a1 {
     unsigned char _pad_0[0x8];
-    Struct_1409c83f0_unk08_el* unk08;  // 08
+    Struct_1409c83f0_unk08_el* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -66,9 +66,9 @@ static_assert(sizeof(Struct_1409c83f0_a1) == 0x20, "Struct_1409c83f0_a1 layout")
 namespace {
 // Struct_1409c83f0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c83f0_arr {
-    Struct_1409c83f0_data* unk00;  // 00
+    Struct_1409c83f0_data* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409c83f0_arr) == 0x18, "Struct_1409c83f0_arr layout");
@@ -172,7 +172,7 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
     if (waitingScripts->count != 0) {
         bool not_a4 = !forceResume;
         do {
-            Entry* entry = (Entry*)(waitingScripts->unk08)[(size_t)idx].unk00;
+            Entry* entry = (Entry*)(waitingScripts->entries)[(size_t)idx].unk00;
             unsigned int stageId = entry->field4;
             bool res = not_a4;
 
@@ -201,7 +201,7 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
                     if (found && p) {
                         TagScope tag(0x14);
                         RemoveEntryByValue((char*)p, stageId, latentId);
-                        if (*(unsigned int*)&p->unk14 == *(unsigned int*)&p->unk18) {
+                        if (*(unsigned int*)&p->capacity == *(unsigned int*)&p->freeCount) {
                             BSTHashMap_Erase_cc6d0((char*)map, &key);
                         }
                     }
@@ -221,8 +221,8 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
         } while (idx < waitingScripts->count);
     }
 
-    Struct_1409c83f0_arr* arr = (Struct_1409c83f0_arr*)&waitingScripts->unk08;
-    Struct_1409c83f0_data* data = arr->unk00;
+    Struct_1409c83f0_arr* arr = (Struct_1409c83f0_arr*)&waitingScripts->entries;
+    Struct_1409c83f0_data* data = arr->entries;
     if (data) {
         unsigned int count = waitingScripts->count;
         if (count) {
@@ -230,7 +230,7 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
             size_t rem = count;
             do {
                 Struct_1409c83f0_obj* obj = (Struct_1409c83f0_obj*)*pObj;
-                if (obj && _InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1) {
+                if (obj && _InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1) {
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 }
                 pObj += 3;
@@ -238,6 +238,6 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
             } while (rem);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
 }

@@ -13,13 +13,13 @@ namespace {
 // Struct_1411f3000_instance: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3000_instance {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x40];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x40];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk50;                        // 50
     unsigned char _pad_58[0x818];
     void* unk870;  // 870
     unsigned char _pad_878[0x828];
-    unsigned char unk10A0[0x28];        // 10A0  src: SHAPE (embedded object: address only)
-    unsigned char unk10C8[0x8];         // 10C8  src: SHAPE (embedded object: address only)
+    unsigned char refEntries[0x28];        // 10A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCountedEntries[0x8];         // 10C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3000_instance) == 0x10D0, "Struct_1411f3000_instance layout");
 }
@@ -57,11 +57,11 @@ __int64 BSPathManager::Release() {
     __int64 initResult = BSTaskletManager_DestroyTaskGroup(memberBlock, ownerObj, 0);  // src: GUESS (medium)
     Struct_1411f3000_instance* instance = (Struct_1411f3000_instance*)objHandle->impl;  // src: GUESS (medium)
     if (instance) {
-        ReleaseRefCountedArrayEntries_f7590(&instance->unk10C8);
-        ClearRefEntryArray(&instance->unk10A0);
+        ReleaseRefCountedArrayEntries_f7590(&instance->refCountedEntries);
+        ClearRefEntryArray(&instance->refEntries);
         instance->unk870 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
         instance->unk50 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
-        BSTArray_dtor_f7630(&instance->unk10);
+        BSTArray_dtor_f7630(&instance->entryArray);
         operator_delete_sized(instance, 0x10E0);
     }
     objHandle->impl = 0;  // clears the caller's handle once the object is set up

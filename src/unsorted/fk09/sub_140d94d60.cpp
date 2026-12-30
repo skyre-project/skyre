@@ -6,7 +6,7 @@ namespace {
 // Struct_140d94d60_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d94d60_v1 {
     unsigned char _pad_0[0x88];
-    unsigned short unk88;  // 88
+    unsigned short flags;  // 88  src: GUESS (medium)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140d94d60_v1) == 0x90, "Struct_140d94d60_v1 layout");
@@ -34,16 +34,16 @@ namespace {
 // Struct_140d94d60_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d94d60_p {
     unsigned char _pad_0[0x110];
-    Struct_140d94d60_p_unk110* unk110;  // 110
-    Struct_140d94d60_p_unk118* unk118;  // 118
+    Struct_140d94d60_p_unk110* definition;  // 110  src: GUESS (low)
+    Struct_140d94d60_p_unk118* docView;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d94d60_p) == 0x120, "Struct_140d94d60_p layout");
 }
 
 extern "C" bool sub_140d94d60(Struct_140d94d60_p* textField /* src: GUESS (medium) */) {
     Struct_140d94d60_p* p = textField;
-    Struct_140d94d60_v1* unk180 = (Struct_140d94d60_v1*)p->unk118->unk180;
+    Struct_140d94d60_v1* unk180 = (Struct_140d94d60_v1*)p->docView->unk180;
     if (unk180)
-        return (unk180->unk88 >> 1) & 1;
-    return (p->unk110->unk70 >> 5) & 1;
+        return (unk180->flags >> 1) & 1;
+    return (p->definition->unk70 >> 5) & 1;
 }

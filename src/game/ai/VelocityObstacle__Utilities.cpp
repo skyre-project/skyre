@@ -27,13 +27,13 @@ extern "C" long long BSNavmeshMath_RaySphereIntersection(float* a1, float* a2, f
 namespace {
 // Struct_141248680_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141248680_record {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
-    float unk0C;                        // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int centerX;                          // 00  src: GUESS (low)
+    int centerY;                          // 04  src: GUESS (low)
+    int centerZ;                          // 08  src: GUESS (low)
+    float radius;                        // 0C  src: GUESS (medium)
+    int velocityX;                          // 10  src: GUESS (low)
+    int velocityY;                          // 14  src: GUESS (low)
+    int velocityZ;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141248680_record) == 0x20, "Struct_141248680_record layout");
@@ -157,13 +157,13 @@ char VelocityObstacle__Utilities::BuildVOForMovingSphere(float baseValue /* src:
     int dstX = dstVec[0];  // src: GUESS (medium)
     int dstY = dstVec[1];  // src: GUESS (medium)
     int dstZ = dstVec[2];  // src: GUESS (medium)
-    record->unk00 = srcVec[0];
-    record->unk04 = srcY;
-    record->unk08 = srcZ;
-    record->unk0C = sum;
-    record->unk10 = dstX;
-    record->unk14 = dstY;
-    record->unk18 = dstZ;
+    record->centerX = srcVec[0];
+    record->centerY = srcY;
+    record->centerZ = srcZ;
+    record->radius = sum;
+    record->velocityX = dstX;
+    record->velocityY = dstY;
+    record->velocityZ = dstZ;
     return 1;
 }
 

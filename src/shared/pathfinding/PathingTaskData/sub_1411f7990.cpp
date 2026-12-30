@@ -8,7 +8,7 @@ namespace {
 // Struct_1411f7990_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411f7990_data_el {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long refCounted;  // 08  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_1411f7990_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f7990_entries {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f7990_entries) == 0x10, "Struct_1411f7990_entries layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1411f7990_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f7990_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f7990_entry) == 0x10, "Struct_1411f7990_entry layout");
 }
@@ -51,12 +51,12 @@ extern "C" unsigned long long sub_1411f7990(Struct_1411f7990_entries* entries /*
         unsigned* data;  // src: GUESS (medium)
         // inline storage when the sign bit of the header is set, otherwise heap pointer at +8
         if ((int)*(unsigned*)entries < 0)
-            data = (unsigned int*)&entries->unk08;
+            data = (unsigned int*)&entries->items;
         else
-            data = (unsigned int*)entries->unk08;
+            data = (unsigned int*)entries->items;
         data[slotIndex * 4] = *(unsigned*)entry;
-        ((Struct_1411f7990_data_el*)data)[slotIndex].unk08 = entry->unk08;
-        int* refObj = (int*)entry->unk08;  // src: GUESS (medium)
+        ((Struct_1411f7990_data_el*)data)[slotIndex].refCounted = entry->refObject;
+        int* refObj = (int*)entry->refObject;  // src: GUESS (medium)
         // take a reference on the counted pointer copied into the slot
         if (refObj != 0)
             _InterlockedIncrement((long*)refObj);

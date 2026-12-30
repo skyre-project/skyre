@@ -13,8 +13,8 @@ namespace {
 // Struct_140a92bd0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a92bd0_result {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* sameLineComment;                        // 08  src: GUESS (medium)
+    void* trailingComment;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a92bd0_result) == 0x18, "Struct_140a92bd0_result layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a92bd0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a92bd0_v23 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* trailingComment;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a92bd0_v23) == 0x18, "Struct_140a92bd0_v23 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140a92bd0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a92bd0_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* comments;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a92bd0_a2) == 0x18, "Struct_140a92bd0_a2 layout");
 }
@@ -78,11 +78,11 @@ __forceinline void initEmpty(Str& s) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140a92bd0(Json__StyledWriter* writer /* src: GUESS (medium) */, Struct_140a92bd0_a2* object /* src: GUESS (low) */) {
     try {
-        Struct_140a92bd0_result* result = (Struct_140a92bd0_result*)object->unk10;
+        Struct_140a92bd0_result* result = (Struct_140a92bd0_result*)object->comments;
         unsigned long long position = -1;
         Str* self = (Str*)&writer->unk20;
         if (result) {
-            const char* unk08 = result->unk08;
+            const char* unk08 = result->sameLineComment;
             if (unk08) {
                 Str tmp;
                 initEmpty(tmp);
@@ -118,9 +118,9 @@ extern "C" void* sub_140a92bd0(Json__StyledWriter* writer /* src: GUESS (medium)
                 std_string_append_14530(self, p, moved.size);
                 destroyStr(moved);
                 destroyStr(tmp);
-                result = (Struct_140a92bd0_result*)object->unk10;
+                result = (Struct_140a92bd0_result*)object->comments;
             }
-            if (result && result->unk10) {
+            if (result && result->trailingComment) {
                 unsigned long long size = self->size;
                 unsigned long long v20 = self->res;
                 if (v20 == size) {
@@ -133,11 +133,11 @@ extern "C" void* sub_140a92bd0(Json__StyledWriter* writer /* src: GUESS (medium)
                     memmove(destination, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t, 1);
                     destination[1] = 0;
                 }
-                Struct_140a92bd0_v23* unk10 = (Struct_140a92bd0_v23*)object->unk10;
+                Struct_140a92bd0_v23* unk10 = (Struct_140a92bd0_v23*)object->comments;
                 const char* trailing;
                 unsigned long long trailingLength;
                 Str t2;
-                if (unk10 && (trailing = unk10->unk10) != 0) {
+                if (unk10 && (trailing = unk10->trailingComment) != 0) {
                     initEmpty(t2);
                     do { ++position; } while (trailing[position]);
                     trailingLength = position;

@@ -8,7 +8,7 @@ namespace {
 struct Struct_141409a90_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141409a90_a1) == 0x18, "Struct_141409a90_a1 layout");
 }
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_141409a90_a1) == 0x18, "Struct_141409a90_a1 layout")
 namespace {
 // Struct_141409a90_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141409a90_b {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long first;           // 00  src: GUESS (low)
+    unsigned long long last;           // 08  src: GUESS (low)
+    unsigned long long end;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned char unk20;                // 20
     unsigned char _pad_21[0x7];
@@ -44,13 +44,13 @@ extern "C" unsigned int DAT_1420d5024;
 extern "C" char* sub_141409a90(Struct_141409a90_a1* self /* src: GUESS (high) */, char* text /* src: GUESS (high) */) {
     sub_141458750((char*)self);
     self->unk00 = DAT_141b106d8;
-    Struct_141409a90_b* b = (Struct_141409a90_b*)&self->unk10;
-    b->unk00 = 0;
-    b->unk08 = 0;
-    b->unk10 = 0;
+    Struct_141409a90_b* b = (Struct_141409a90_b*)&self->text;
+    b->first = 0;
+    b->last = 0;
+    b->end = 0;
     b->unk18 = 0;
     b->unk20 = 0;
-    b->unk08 = b->unk00;
+    b->last = b->first;
     if (text) {
         unsigned long long n = bnet_StringLength(text);
         FixedString_Append_71510(b, text, n);

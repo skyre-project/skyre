@@ -78,8 +78,8 @@ static_assert(sizeof(Struct_1408d5980_clone) == 0x120, "Struct_1408d5980_clone l
 namespace {
 // Struct_1408d5880_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d5880_request {
-    void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk118;                       // 118
     unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
 };
@@ -272,7 +272,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CreatePathingRequest_1408d588
     request = (Struct_1408d5880_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (low)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover_Comba_vftable;
+        request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover_Comba_vftable;
         request->unk118 = *(void**)&this->unk40;
         NiRefObject* item = (NiRefObject*)*(void**)&this->unk40;  // src: GUESS (low) shared object taken from owner+0x40
         if (item)
@@ -286,7 +286,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CreatePathingRequest_1408d588
     if ((char*)request == oldRequest)
         return this->request;
     if (request)
-        _InterlockedIncrement((volatile long*)&request->unk08);
+        _InterlockedIncrement((volatile long*)&request->refCount);
     this->request = request;
     if (!oldRequest)
         return request;  // src: GUESS (low)

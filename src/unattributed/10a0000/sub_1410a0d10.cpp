@@ -9,8 +9,8 @@
 namespace {
 // Struct_1410a0d10_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a0d10_owner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a0d10_owner) == 0x8, "Struct_1410a0d10_owner layout");
 }
@@ -68,13 +68,13 @@ extern "C" Struct_1410a1030* sub_1410a0d10(Struct_1410a1030* self /* src: GUESS 
             Struct_1410a0d10_owner* owner = (Struct_1410a0d10_owner*)guard[0];  // src: GUESS (medium) lock owner record
             if (owner) {
                 _mm_lfence();
-                if ((unsigned long)owner->unk00 == GetCurrentThreadId()) {
-                    if ((long)owner->unk04 == 1) {
-                        owner->unk00 = 0;
+                if ((unsigned long)owner->ownerThread == GetCurrentThreadId()) {
+                    if ((long)owner->lockCount == 1) {
+                        owner->ownerThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&owner->unk04);
+                        _InterlockedDecrement((volatile long*)&owner->lockCount);
                     }
                 }
             }

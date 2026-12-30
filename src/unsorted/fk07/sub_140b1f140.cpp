@@ -6,7 +6,7 @@
 namespace {
 // Struct_140b1f140_unk48_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b1f140_unk48_el {
-    signed char unk00;                  // 00
+    signed char maxValue;                  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x3];          // 01
 };
 }
@@ -14,7 +14,7 @@ struct Struct_140b1f140_unk48_el {
 namespace {
 // Struct_140b1f140_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b1f140_unk40_el {
-    signed char unk00;                  // 00
+    signed char minValue;                  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x3];          // 01
 };
 }
@@ -23,10 +23,10 @@ namespace {
 // Struct_140b1f140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1f140_a1 {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long minValues;           // 40  src: GUESS (medium)
+    unsigned long long maxValues;           // 48  src: GUESS (medium)
     unsigned char _pad_50[0xC];
-    unsigned char unk5C;  // 5C
+    unsigned char isDirty;  // 5C  src: GUESS (medium)
     unsigned char _pad_5D[0x3];
 };
 static_assert(sizeof(Struct_140b1f140_a1) == 0x60, "Struct_140b1f140_a1 layout");
@@ -52,7 +52,7 @@ extern "C" void sub_140b1f140(
             uint8_t oldVal = *(uint8_t*)storage;
             *(uint8_t*)storage = newVal;
             if (markDirty && (oldVal != 0) != (newVal != 0)) {
-                owner->unk5C = 1;
+                owner->isDirty = 1;
             }
         }
         return;
@@ -98,8 +98,8 @@ extern "C" void sub_140b1f140(
 
     if (clamp) {
         int64_t idx = index;
-        int8_t maxVal = *(int8_t*)&((Struct_140b1f140_unk48_el*)owner->unk48)[idx].unk00;
-        int8_t minVal = *(int8_t*)&((Struct_140b1f140_unk40_el*)owner->unk40)[idx].unk00;
+        int8_t maxVal = *(int8_t*)&((Struct_140b1f140_unk48_el*)owner->maxValues)[idx].maxValue;
+        int8_t minVal = *(int8_t*)&((Struct_140b1f140_unk40_el*)owner->minValues)[idx].minValue;
         if (val < minVal) {
             val = minVal;
         } else if (val > maxVal) {

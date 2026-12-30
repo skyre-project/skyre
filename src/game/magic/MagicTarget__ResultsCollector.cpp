@@ -19,7 +19,7 @@ namespace {
 // Struct_1405d1ae0_args_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d1ae0_args_2 {
     unsigned char _pad_0[0x1A];
-    short unk1A;  // 1A
+    short testedCount;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d1ae0_args_2) == 0x1C, "Struct_1405d1ae0_args_2 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1405d1ae0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d1ae0_obj {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* fullName;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d1ae0_obj) == 0x38, "Struct_1405d1ae0_obj layout");
 }
@@ -57,10 +57,10 @@ void MagicTarget__ResultsCollector::ReportResults() {
     // Gate: all three pointers set, and args[1] matches the expected global
     if (args->caster != 0 && args->target != 0 && args->spell != 0 && (void*)args->caster == TESObjectREFR_pPlayerRefr) {
         Struct_1405d1ae0_obj* obj = (Struct_1405d1ae0_obj*)args->spell;  // src: GUESS (low) (target object for the vtable calls)
-        if (((int (*)(void*))(*(const TESFullName_vtbl**)&obj->unk30)->GetFullNameLength)(&obj->unk30) != 0) {
+        if (((int (*)(void*))(*(const TESFullName_vtbl**)&obj->fullName)->GetFullNameLength)(&obj->fullName) != 0) {
             if (((MagicItem*)args->spell)->GetSpellType() != 0 ||
                 ((int (*)(void*))(*(const MagicItem_vtbl**)((void*)args->spell))->GetDelivery)((void*)args->spell) != 1) {  // class: GUESS (confidence: medium) (read, not recorded)
-                if ((short)args->immunities != 0 && (short)args->immunities == ((Struct_1405d1ae0_args_2*)args)->unk1A) {
+                if ((short)args->immunities != 0 && (short)args->immunities == ((Struct_1405d1ae0_args_2*)args)->testedCount) {
                     Actor* magicItem = MagicTarget_GetTargetAsActor((MagicTarget*)args->target);  // src: GUESS (medium) (lookup result, passed on)
                     if (magicItem != 0 && TESForm_GetFullNameLength((TESForm*)magicItem->data.objectReference) != 0) {
                         char buf[0x400];

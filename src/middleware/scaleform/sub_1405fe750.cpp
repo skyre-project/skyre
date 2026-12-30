@@ -10,7 +10,7 @@ namespace {
 // Struct_1405fe750_copy: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405fe750_copy {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long callbackImpl;  // 38  src: GUESS (medium)
 };
 }
 
@@ -27,9 +27,9 @@ namespace {
 // Struct_1405fe750_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fe750_v6 {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    long long unk10;                    // 10
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    long long buffer;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fe750_v6) == 0x18, "Struct_1405fe750_v6 layout");
 }
@@ -62,10 +62,10 @@ extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struc
     Struct_1405fe750_v6* newBlock = (Struct_1405fe750_v6*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
     volatile signed __int32* sizeCounter = (volatile signed __int32*)newBlock;
     if (newBlock) {
-        newBlock->unk08 = 1;
-        newBlock->unk0C = 1;
+        newBlock->refCount = 1;
+        newBlock->weakCount = 1;
         newBlock->unk00 = std_Ref_count_resource_unsigned_char_ptr64_lambda_d87e5165e8580a06382cfba18d28ca5f_vftable;
-        newBlock->unk10 = unk10;
+        newBlock->buffer = unk10;
     } else {
         sizeCounter = nullptr;
     }
@@ -76,7 +76,7 @@ extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struc
     unsigned char contentIdStorage[40];
     // (fix 2026-10-27 split-local: retail v19 @rsp+0xc0 .. 0x40 bytes incl. copyTarget @+0x38 as ONE object)
     alignas(16) unsigned char copy[0x40];
-    __int64& copyTarget = *(__int64*)&((Struct_1405fe750_copy*)copy)->unk38;
+    __int64& copyTarget = *(__int64*)&((Struct_1405fe750_copy*)copy)->callbackImpl;
     void* completionFunction[8];
     completionFunction[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BNetStreamStatus_unsigned_ch;
     completionFunction[1] = (void*)ProcessTaskCompletion;

@@ -10,7 +10,7 @@ namespace {
 // Struct_1415e5bb0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e5bb0_child {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int layoutFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e5bb0_child) == 0xC, "Struct_1415e5bb0_child layout");
 }
@@ -23,8 +23,8 @@ namespace {
 struct Struct_1415e5bb0_owner {
     void* unk00;  // 00
     unsigned char _pad_8[0x50];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* childrenBegin;                        // 58  src: GUESS (medium)
+    void* childrenEnd;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e5bb0_owner) == 0x68, "Struct_1415e5bb0_owner layout");
 }
@@ -40,14 +40,14 @@ extern "C" bool sub_1415e5bb0(Struct_1415e56b0* self, Opaque_1415e5bb0_arg* arg)
     Struct_1415e5bb0_child* child;  // src: GUESS (medium) resolved child element
     if ((char*)owner->unk00 == vtbl_141b5a398) {
         // Sizing::mpBoxSizer: read child array directly instead of calling GetChild
-        char** begin = (char**)owner->unk58;  // src: GUESS (medium) child array begin
-        char** end = (char**)owner->unk60;  // src: GUESS (medium) child array end
+        char** begin = (char**)owner->childrenBegin;  // src: GUESS (medium) child array begin
+        char** end = (char**)owner->childrenEnd;  // src: GUESS (medium) child array end
         u64 count = end - begin;  // src: GUESS (medium) number of children
         child = 0;
         if (index < count) child = (Struct_1415e5bb0_child*)begin[index];
     } else {
         child = (Struct_1415e5bb0_child*)((char* (*)(void*, unsigned))((void**)owner->unk00)[0x1c])(owner, index);
     }
-    child->unk08 |= 0x800;
+    child->layoutFlags |= 0x800;
     return true;
 }

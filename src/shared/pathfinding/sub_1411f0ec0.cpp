@@ -19,7 +19,7 @@ namespace {
 // Struct_1411f0ec0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f0ec0_entry_2 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f0ec0_entry_2) == 0x18, "Struct_1411f0ec0_entry_2 layout");
 }
@@ -35,8 +35,8 @@ namespace {
 // Struct_1411f0ec0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f0ec0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    Struct_1411f0ec0_entry* unk40;      // 40
+    unsigned char infoMap[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    Struct_1411f0ec0_entry* entries;      // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f0ec0_self) == 0x48, "Struct_1411f0ec0_self layout");
 }
@@ -62,17 +62,17 @@ extern "C" __int64 sub_1411f0ec0(Struct_1411f0ec0_self* self /* src: GUESS (medi
 
     ClearPointerArray_DeleteElements(self, true);
     sub_1411f1fe0((PathingStreamMasterFileRead*)obj, self);
-    counts = (int*)&self->unk20;
-    entry = (Struct_1411f0ec0_entry_2*)self->unk40;
+    counts = (int*)&self->infoMap;
+    entry = (Struct_1411f0ec0_entry_2*)self->entries;
     if (entry) {
         count = counts[1];
         if (count) {
             do {
                 --count;
                 // release entries whose first slot is set
-                if (entry->unk10) {
+                if (entry->next) {
                     EmptyFunction_f1fd0(entry, ((Struct_1411f0ec0_entry_3*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);

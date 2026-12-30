@@ -5,7 +5,7 @@
 namespace {
 // Struct_140f02560_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f02560_payload {
-    void* unk00;  // 00
+    void* owner;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f02560_payload) == 0x8, "Struct_140f02560_payload layout");
 }
@@ -16,7 +16,7 @@ struct Struct_140f02560_table {
     unsigned char _pad_0[0x8];
     unsigned int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f02560_table) == 0x18, "Struct_140f02560_table layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_140f02560_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f02560_node {
     void* next;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
+    unsigned int key;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f02560_node) == 0x18, "Struct_140f02560_node layout");
 }
@@ -44,7 +44,7 @@ extern "C" long long sub_140f02560() {
     Struct_140f02560_node* node = 0;  // src: GUESS (low) current list node
     if (count) {
         while (1) {
-            node = (Struct_140f02560_node*)((char**)table->unk10)[(size_t)index];
+            node = (Struct_140f02560_node*)((char**)table->buckets)[(size_t)index];
             if (node)
                 break;
             index++;
@@ -53,19 +53,19 @@ extern "C" long long sub_140f02560() {
         }
         do {
             Struct_140f02560_table* table2 = (Struct_140f02560_table*)g_GetPerThreadEntry_ptr;  // src: GUESS (medium) reloaded table pointer
-            Struct_140f02560_payload* payload = (Struct_140f02560_payload*)node->unk10;  // src: GUESS (low) per-node payload
+            Struct_140f02560_payload* payload = (Struct_140f02560_payload*)node->payload;  // src: GUESS (low) per-node payload
             if (node->next) {
                 node = (Struct_140f02560_node*)node->next;
             } else {
                 // lookup returns the bucket index of the removed key; scan continues after it
-                int lookupIndex = (*(int (**)(void*, unsigned))(*(char**)g_GetPerThreadEntry_ptr + 8))(g_GetPerThreadEntry_ptr, node->unk08);  // src: GUESS (low) bucket index returned by lookup
+                int lookupIndex = (*(int (**)(void*, unsigned))(*(char**)g_GetPerThreadEntry_ptr + 8))(g_GetPerThreadEntry_ptr, node->key);  // src: GUESS (low) bucket index returned by lookup
                 unsigned count2 = table2->count;  // src: GUESS (medium) entry count
                 unsigned nextIndex = lookupIndex + 1;  // src: GUESS (low) next bucket after lookup
                 if (nextIndex >= count2) {
                     node = 0;
                 } else {
                     while (1) {
-                        node = (Struct_140f02560_node*)((char**)table2->unk10)[(size_t)nextIndex];
+                        node = (Struct_140f02560_node*)((char**)table2->buckets)[(size_t)nextIndex];
                         if (node)
                             break;
                         nextIndex++;
@@ -77,7 +77,7 @@ extern "C" long long sub_140f02560() {
                 }
             }
             if (payload) {
-                void* owner = payload->unk00;  // src: GUESS (low) object held by payload
+                void* owner = payload->owner;  // src: GUESS (low) object held by payload
                 if (owner)
                     ((PolymorphicObject*)owner)->DeletingDtor(1);
                 operator_delete_sized(payload, 0x10);

@@ -6,7 +6,7 @@ namespace {
 // Struct_141254e20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141254e20_a1 {
     unsigned char _pad_0[0xE0];
-    char* unkE0;  // E0
+    char* platform;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141254e20_a1) == 0xE8, "Struct_141254e20_a1 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_141254e20_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141254e20_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141254e20_a3) == 0x40, "Struct_141254e20_a3 layout");
 }
@@ -33,20 +33,20 @@ extern "C" long long sub_141254e20(Struct_141254e20_a1* self /* src: GUESS (medi
     v13_ff_t& resultBuffer = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
     typedef volatile long long v14_ff_t;
     v14_ff_t& copy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
-    if (((char*)self)[9] && self->unkE0) {
+    if (((char*)self)[9] && self->platform) {
         copy = 0;
-        char* obj = callbackHolder->unk38;
+        char* obj = callbackHolder->callback;
         if (obj)
             copy = (*(long long (**)(void*, void*))(*(char**)obj))(obj, resultBuffer);
         char* contentCopy = (char*)BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);
-        result = BSPlatform_Mods_UpdateContentPreference_c3f40(self->unkE0, contentCopy, resultBuffer);
+        result = BSPlatform_Mods_UpdateContentPreference_c3f40(self->platform, contentCopy, resultBuffer);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = callbackHolder->unk38;
+    char* unk38 = callbackHolder->callback;
     if (unk38) {
         bool nz = (unk38 != (char*)callbackHolder);
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, nz);
-        callbackHolder->unk38 = 0;
+        callbackHolder->callback = 0;
     }
     return result;
 }

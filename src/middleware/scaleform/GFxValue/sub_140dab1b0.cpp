@@ -12,7 +12,7 @@ namespace {
 // Struct_140dab1b0_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dab1b0_a2_2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char transformName[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab1b0_a2_2) == 0x78, "Struct_140dab1b0_a2_2 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140dab1b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dab1b0_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab1b0_v10) == 0x14, "Struct_140dab1b0_v10 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140dab1b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dab1b0_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab1b0_v11) == 0x14, "Struct_140dab1b0_v11 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140dab1b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dab1b0_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab1b0_v6) == 0x14, "Struct_140dab1b0_v6 layout");
 }
@@ -102,7 +102,7 @@ extern "C" GASFunctionRef* sub_140dab1b0(GASFunctionRef* constructor, GASGlobalC
         Struct_140dab1b0_v10* transformProto = (Struct_140dab1b0_v10*)GASTransformProto_ctor(protoMemory, (void**)&stringContext, prototype, constructor);
         object = (Struct_140dab1b0_v6*)transformProto;
         if (transformProto)
-            transformProto->unk10 = (transformProto->unk10 + 1) & 0x8fffffff;
+            transformProto->refCount = (transformProto->refCount + 1) & 0x8fffffff;
     }
     curObject = (unsigned long long)object;
     nameKey = 0xC;
@@ -114,9 +114,9 @@ extern "C" GASFunctionRef* sub_140dab1b0(GASFunctionRef* constructor, GASGlobalC
     {
         Struct_140dab1b0_v11* releasedProto = (Struct_140dab1b0_v11*)curObject;
         if (releasedProto) {
-            int unk10 = releasedProto->unk10;
+            int unk10 = releasedProto->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                releasedProto->unk10 = unk10 - 1;
+                releasedProto->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedProto);
             }
         }
@@ -128,14 +128,14 @@ extern "C" GASFunctionRef* sub_140dab1b0(GASFunctionRef* constructor, GASGlobalC
     (*(void (**)(void*, void*, void*, void*, void*))(packageVtable + 0x50))(
         (char*)&globalContext->FlashGeomPackage->objectInterfaceVtable,
         &stringContext,
-        ((Struct_140dab1b0_a2_2*)globalContext)->unk70,
+        ((Struct_140dab1b0_a2_2*)globalContext)->transformName,
         value,
         &nameKey);
     GASValue_dtor((char*)keyValues);
     if (object) {
-        int unk10 = object->unk10;
+        int unk10 = object->refCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            object->unk10 = unk10 - 1;
+            object->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)object);
         }
     }

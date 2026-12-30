@@ -120,7 +120,7 @@ struct Opaque_1407dada0_arg5;
 namespace {
 // Struct_1407dada0_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dada0_outSlot {
-    void* unk00;  // 00
+    void* loadRequest;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dada0_outSlot) == 0x8, "Struct_1407dada0_outSlot layout");
 }
@@ -303,9 +303,9 @@ unsigned char BGSAnimationSystemUtils::LoadAnimationSet(BGSLoadGameBuffer* self 
     slots[0] = AnimationStreamLoadGame_vftable;
     slots[1] = self;
     // release any previously held object before reloading (sub_140be7920 = AIProcess::RunLocked)
-    if (outSlot->unk00)
-        AnimationFileManagerSingleton_CancelRequest((*(void**)&g_pAnimationFileManagerSingleton), outSlot->unk00);
-    outSlot->unk00 = 0;
+    if (outSlot->loadRequest)
+        AnimationFileManagerSingleton_CancelRequest((*(void**)&g_pAnimationFileManagerSingleton), outSlot->loadRequest);
+    outSlot->loadRequest = 0;
     loaded = 0;
     ((IAnimationStreamRead*)slots)->ReadImpl_7((bool*)&loaded);
     if (loaded) {
@@ -315,9 +315,9 @@ unsigned char BGSAnimationSystemUtils::LoadAnimationSet(BGSLoadGameBuffer* self 
         if (!(*(void**)&g_pAnimationFileManagerSingleton) || forceCreate)
             sub_140be83e0(slots);
         else
-            outSlot->unk00 = AnimationFileManagerSingleton_LoadRequest((*(void**)&g_pAnimationFileManagerSingleton), flags, (void*)handle, handle2, requestArgs, slots);  // sub_140be82c0 = Actor::DispatchScannedResult
+            outSlot->loadRequest = AnimationFileManagerSingleton_LoadRequest((*(void**)&g_pAnimationFileManagerSingleton), flags, (void*)handle, handle2, requestArgs, slots);  // sub_140be82c0 = Actor::DispatchScannedResult
         if (deferred)
-            outSlot->unk00 = 0;
+            outSlot->loadRequest = 0;
     }
     return loaded;  // src: GUESS (low)
 }

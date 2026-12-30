@@ -8,7 +8,7 @@ namespace {
 // Struct_140c2af10_v15: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2af10_v15 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int secondMagic;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     int unk38;  // 38
 };
@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_140c2af10_v15) == 0x3C, "Struct_140c2af10_v15 layout
 namespace {
 // Struct_140c2af10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2af10_a1 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int firstMagic;                 // 00  src: GUESS (medium)
+    unsigned int secondMagic;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char layoutRules[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentsVersion[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2af10_a1) == 0x30, "Struct_140c2af10_a1 layout");
 }
@@ -42,15 +42,15 @@ extern "C" __int64 sub_140c2af10(Struct_140c2af10_a1* self /* src: GUESS (medium
     unsigned char buffer[0x40];
     unsigned char istreamStore[32];
     hkString_memSet((char*)buffer, (char*)0xFFFFFFFF, (char*)0x40);
-    bool zf = self->unk00 == 0x57E0E057u;
+    bool zf = self->firstMagic == 0x57E0E057u;
     *(unsigned*)buffer = 0x57E0E057u;
-    ((Struct_140c2af10_v15*)buffer)->unk04 = 0x10C0C010u;
+    ((Struct_140c2af10_v15*)buffer)->secondMagic = 0x10C0C010u;
     buffer[0x28] = 0;
     ((Struct_140c2af10_v15*)buffer)->unk38 = 0;
-    if (zf && self->unk04 == 0x10C0C010u &&
-        !((int (*)(char*, char*, char*))hkString_memCmp)((char*)&self->unk10, hkStructureLayout_HostLayoutRules, (char*)4)) {
+    if (zf && self->secondMagic == 0x10C0C010u &&
+        !((int (*)(char*, char*, char*))hkString_memCmp)((char*)&self->layoutRules, hkStructureLayout_HostLayoutRules, (char*)4)) {
         void* ownFactoryName = GetGlobal_34220();
-        if (!hkString_strCmp(&self->unk28, ownFactoryName)) {
+        if (!hkString_strCmp(&self->contentsVersion, ownFactoryName)) {
             if (*(char*)hkSerializeUtil_AreClassesUpToDate(&self, (__int64)self))
                 return hkBinaryPackfileReader_LoadOnHeap((__int64)self, memSize, nullptr);
         }

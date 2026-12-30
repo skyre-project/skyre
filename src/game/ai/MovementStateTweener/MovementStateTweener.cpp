@@ -26,7 +26,7 @@ struct Struct_141233870_self_b {
 namespace {
 // Struct_141233ae0_owner_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141233ae0_owner_b {
-    char* unk00;  // 00
+    char* movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_141233ae0_v11: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141233ae0_v11 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float angleY;  // 04  src: GUESS (low)
 };
 }
 
@@ -65,7 +65,7 @@ namespace {
 // Struct_141233ae0_xform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141233ae0_xform {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int unk2C;                          // 2C
 };
 static_assert(sizeof(Struct_141233ae0_xform) == 0x30, "Struct_141233ae0_xform layout");
@@ -377,7 +377,7 @@ void MovementStateTweener::DoGetMovementRotation(char* out /* src: GUESS (low) *
         transformObj = (Struct_141233460_ifc*)iface->GetInterface_3(IMovementQueryTweener_TypeString);
     else
         transformObj = 0;
-    IMovementState* ctrl = (IMovementState*)((Struct_141233ae0_owner_b*)owner)[-1].unk00;  // src: GUESS (low)
+    IMovementState* ctrl = (IMovementState*)((Struct_141233ae0_owner_b*)owner)[-1].movementState;  // src: GUESS (low)
     if (transformObj) {
         // splitlocal_fix: retail stack record rsp+0x20..0x2c {eulerAngles +0x0, angleX +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v11[0x0 + 0x10];  // src: GUESS (low)
@@ -391,10 +391,10 @@ void MovementStateTweener::DoGetMovementRotation(char* out /* src: GUESS (low) *
         angleX = 0;
         ctrl->DoGetMovementRotation((clib::NiPoint3*)&eulerAngles);
         char rotation[0x28];  // src: GUESS (low)
-        MovementUtils_ComputeRotationFromEulerAngles(*(float*)&angleX, *(float*)&eulerAngles, ((Struct_141233ae0_v11*)(&eulerAngles))->unk04, (M3*)rotation);
+        MovementUtils_ComputeRotationFromEulerAngles(*(float*)&angleX, *(float*)&eulerAngles, ((Struct_141233ae0_v11*)(&eulerAngles))->angleY, (M3*)rotation);
         char* vt = (char*)transformObj->unk00;  // src: GUESS (medium)
         char xform[0x30];  // src: GUESS (low)
-        *(long long*)((Struct_141233ae0_xform*)xform)->unk24 = 0;
+        *(long long*)((Struct_141233ae0_xform*)xform)->translation = 0;
         ((Struct_141233ae0_xform*)xform)->unk2C = 0;
         ((void (*)(void*, void*))(*(const IMovementQueryTweener_vtbl**)transformObj)->GetTransform)(transformObj, xform);
         char euler[0x30];  // src: GUESS (low)

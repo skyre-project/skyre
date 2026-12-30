@@ -58,7 +58,7 @@ namespace {
 // Struct_1408f47a0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f47a0_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 static_assert(sizeof(Struct_1408f47a0_DAT_1431a5690) == 0x124, "Struct_1408f47a0_DAT_1431a5690 layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_1408f47a0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f47a0_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_1408f47a0_DAT_1431a5720) == 0x24, "Struct_1408f47a0_DAT_1431a5720 layout");
 }
@@ -76,9 +76,9 @@ namespace {
 // Struct_1408f47a0_spcameraRoot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f47a0_spcameraRoot {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f47a0_spcameraRoot) == 0x78, "Struct_1408f47a0_spcameraRoot layout");
 }
@@ -110,7 +110,7 @@ struct Opaque_1408f56a0_version;
 namespace {
 // Struct_1408f47a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f47a0_p {
-    void* unk00;  // 00
+    void* controller;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f47a0_p) == 0x8, "Struct_1408f47a0_p layout");
 }
@@ -303,7 +303,7 @@ void FirstPersonState::Update() {
     PlayerCamera_UpdateTargetLooking(((char*)this->camera));
 
     if ((((Actor*)g_pPlayer)->actorState1.lifeState & 0x3C000) == 0xC000 || sub_1407517d0(((char*)g_pPlayer))) {
-        if ((((Struct_1408f47a0_DAT_1431a5690*)ControlMap_pInstance)->unk120 >> 1) & 1) {
+        if ((((Struct_1408f47a0_DAT_1431a5690*)ControlMap_pInstance)->enabledControls >> 1) & 1) {
             this->sittingRotation = fFirstPersonSittingRotationSpeed_Camera * (PlayerControls_pInstance)->data.lookInputVec.x + this->sittingRotation;
         } else {
             float currentSitting = this->sittingRotation;
@@ -343,7 +343,7 @@ void FirstPersonState::Update() {
     }
 
     float one = kFloat_1_copy10;
-    if (!((Struct_1408f47a0_DAT_1431a5720*)VATS_pInstance)->unk20) {
+    if (!((Struct_1408f47a0_DAT_1431a5720*)VATS_pInstance)->mode) {
         bool rescale;
         if ((*(unsigned char*)&this->cameraPitchOverride) || ((((Actor*)g_pPlayer)->actorState1.lifeState >> 0x1C) - 1) <= 0xD ||
             ((Actor*)*(char**)&g_pPlayer)->IsBlocking() || Actor_IsCasting(((char*)g_pPlayer), 0)) {
@@ -403,7 +403,7 @@ void FirstPersonState::Update() {
     bool controlsDriven = false;
     if (*(char**)Actor_QMovementControllerNPC(((char*)g_pPlayer))) {
         Struct_1408f47a0_p* p = (Struct_1408f47a0_p*)Actor_QMovementControllerNPC(((char*)g_pPlayer));
-        MovementControllerNPC* o = (MovementControllerNPC*)p->unk00;
+        MovementControllerNPC* o = (MovementControllerNPC*)p->controller;
         if (o->GetControlsDriven()) controlsDriven = true;
     }
     float frameTime = appTimer_2;
@@ -518,9 +518,9 @@ void FirstPersonState::Update() {
         m[6] = e;
         m[7] = g;
         m[8] = i;
-        ((Struct_1408f47a0_spcameraRoot*)spcameraRoot)->unk6C = camPos[0];
-        ((Struct_1408f47a0_spcameraRoot*)spcameraRoot)->unk70 = camPos[1];
-        ((Struct_1408f47a0_spcameraRoot*)spcameraRoot)->unk74 = camPos[2];
+        ((Struct_1408f47a0_spcameraRoot*)spcameraRoot)->translateX = camPos[0];
+        ((Struct_1408f47a0_spcameraRoot*)spcameraRoot)->translateY = camPos[1];
+        ((Struct_1408f47a0_spcameraRoot*)spcameraRoot)->translateZ = camPos[2];
         s64 zero = 0;
         NiAVObject_Update(spcameraRoot, &zero);
     }

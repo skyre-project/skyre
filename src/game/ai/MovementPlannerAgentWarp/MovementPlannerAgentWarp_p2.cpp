@@ -18,7 +18,7 @@ namespace {
 // Struct_1407aa3f0_outRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407aa3f0_outRef {
     unsigned char _pad_0[0xC0];
-    float unkC0;  // C0
+    float actorRadius;  // C0  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_1407aa3f0_old: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407aa3f0_old {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407aa3f0_old) == 0x10, "Struct_1407aa3f0_old layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1407aa3f0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407aa3f0_sub {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407aa3f0_sub) == 0x20, "Struct_1407aa3f0_sub layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_1407aa3f0_created: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407aa3f0_created {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407aa3f0_created) == 0xC, "Struct_1407aa3f0_created layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1407aa3f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407aa3f0_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407aa3f0_obj) == 0xC, "Struct_1407aa3f0_obj layout");
 }
@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_1407aa3f0_obj) == 0xC, "Struct_1407aa3f0_obj layout"
 namespace {
 // Struct_1407aa3f0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407aa3f0_slot {
-    void* unk00;  // 00
+    void* restrictions;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407aa3f0_slot) == 0x8, "Struct_1407aa3f0_slot layout");
 }
@@ -149,7 +149,7 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(void** outRef /* src: GUESS (
                 Struct_1407aa3f0_obj* obj = (Struct_1407aa3f0_obj*)factory->CreateImpl();  // src: GUESS (medium)
                 created = (Struct_1407aa3f0_created*)obj;
                 if (obj)
-                    _InterlockedIncrement((volatile long*)&obj->unk08);
+                    _InterlockedIncrement((volatile long*)&obj->refCount);
             }
         }
     }
@@ -158,12 +158,12 @@ done_lookup:
     void* old = *outRef;  // src: GUESS (medium)
     if (created != old) {
         if (created)
-            _InterlockedIncrement((volatile long*)&created->unk08);
+            _InterlockedIncrement((volatile long*)&created->refCount);
         *outRef = created;
-        if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1407aa3f0_old*)old)->unk08, -1) == 1)
+        if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1407aa3f0_old*)old)->refCount, -1) == 1)
             ((PolymorphicObject*)old)->DeletingDtor(1);
     }
-    if (created && _InterlockedExchangeAdd((volatile long*)&created->unk08, -1) == 1)
+    if (created && _InterlockedExchangeAdd((volatile long*)&created->refCount, -1) == 1)
         ((PolymorphicObject*)created)->DeletingDtor(1);
 
     BSPathingRequest* cur = (BSPathingRequest*)*outRef;  // src: GUESS (medium)
@@ -171,15 +171,15 @@ done_lookup:
     if (cur) {
         source->CopyTo(cur);
         Struct_1407aa3f0_slot* slot = (Struct_1407aa3f0_slot*)((char*)*outRef + 0x98);  // src: GUESS (low)
-        Opaque_1407aa3f0_sub* sub = (Opaque_1407aa3f0_sub*)slot->unk00;  // src: GUESS (low)
+        Opaque_1407aa3f0_sub* sub = (Opaque_1407aa3f0_sub*)slot->restrictions;  // src: GUESS (low)
         if (sub) {
-            slot->unk00 = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1407aa3f0_sub*)sub)->unk18, -1) == 1) {
+            slot->restrictions = nullptr;
+            if (_InterlockedExchangeAdd((volatile long*)((Struct_1407aa3f0_sub*)sub)->refCount, -1) == 1) {
                 BSTArray_dtor_6cf60((long long*)sub);
                 operator_delete_sized(sub, 0x20);
             }
         }
-        ((Struct_1407aa3f0_outRef*)(*outRef))->unkC0 = fWarpRequestActorRadius_Pathfinding;  // reset float field at +0xC0 of the assigned object
+        ((Struct_1407aa3f0_outRef*)(*outRef))->actorRadius = fWarpRequestActorRadius_Pathfinding;  // reset float field at +0xC0 of the assigned object
     }
     return res;
 }

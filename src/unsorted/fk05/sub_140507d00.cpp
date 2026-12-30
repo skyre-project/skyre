@@ -16,7 +16,7 @@ namespace {
 // Struct_140507d00_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140507d00_a1_3 {
     unsigned char _pad_0[0x160];
-    void* unk160;  // 160
+    void* loader;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140507d00_a1_3) == 0x168, "Struct_140507d00_a1_3 layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_140507d00_poolBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140507d00_poolBase {
     unsigned char _pad_0[0x5000];
-    unsigned char unk5000[0x1000];      // 5000  src: SHAPE (embedded object: address only)
-    int unk6000;                        // 6000
+    unsigned char freeSlots[0x1000];      // 5000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int freeIndex;                        // 6000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140507d00_poolBase) == 0x6004, "Struct_140507d00_poolBase layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140507d00_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140507d00_a1_2 {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+    unsigned char nodePool[0x8];  // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140507d00_a1_2) == 0x170, "Struct_140507d00_a1_2 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140507d00_created: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140507d00_created {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char isReady[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140507d00_created) == 0x18, "Struct_140507d00_created layout");
 }
@@ -65,10 +65,10 @@ namespace {
 // Struct_140507d00_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140507d00_a3 {
     unsigned char _pad_0[0xC];
-    long unk0C;                         // 0C
+    long state;                         // 0C  src: GUESS (medium)
     void* subNode;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* resourceStream;                        // 20  src: GUESS (medium)
     void* created;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140507d00_a3) == 0x30, "Struct_140507d00_a3 layout");
@@ -200,7 +200,7 @@ struct AllocObj {
 }  // namespace
 
 extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUESS (low) */, const char* resourcePath /* src: GUESS (low) */, Struct_140507d00_a3* cacheSlot /* src: GUESS (low) */, void** entryOut /* src: GUESS (low) */, void** streamSlots /* src: GUESS (low) */) {
-    volatile long* statePtr = &cacheSlot->unk0C;
+    volatile long* statePtr = &cacheSlot->state;
     long state = *statePtr;
     unsigned int retVal = 0;
     Ptr streamPtr;
@@ -227,7 +227,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUE
             }
         }
 
-        RefObj* oldObj = (RefObj*)cacheSlot->unk20;
+        RefObj* oldObj = (RefObj*)cacheSlot->resourceStream;
         RefObj* curObj = streamPtr.p;
         if (curObj != oldObj) {
             if (curObj) {
@@ -238,7 +238,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUE
                     v = _InterlockedCompareExchange(&curObj->refCount, v + 0x1000, v);
                 } while (v != prev);
             }
-            cacheSlot->unk20 = curObj;
+            cacheSlot->resourceStream = curObj;
             if (oldObj) {
                 long v = oldObj->refCount;
                 long prev;
@@ -255,7 +255,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUE
         }
 
         if (!streamPtr.p) {
-            BSResource_ResolveEntryRef(context, (char*)cacheSlot, (void*)resourcePath, (Loader*)(((Struct_140507d00_a1_3*)context)->unk160), &streamPtr);
+            BSResource_ResolveEntryRef(context, (char*)cacheSlot, (void*)resourcePath, (Loader*)(((Struct_140507d00_a1_3*)context)->loader), &streamPtr);
             if (!streamPtr.p) {
                 retVal = 1;
                 goto LABEL_DONE;
@@ -272,13 +272,13 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUE
                 BSResourceCacheSlot* subNode = (BSResourceCacheSlot*)cacheSlot->subNode;
                 if (subNode) {
                     cacheSlot->subNode = nullptr;
-                    Struct_140507d00_poolBase* poolBase = (Struct_140507d00_poolBase*)context->unk168;
-                    if ((uintptr_t)subNode >= (uintptr_t)poolBase && (uintptr_t)subNode < (uintptr_t)&poolBase->unk5000) {
+                    Struct_140507d00_poolBase* poolBase = (Struct_140507d00_poolBase*)context->nodePool;
+                    if ((uintptr_t)subNode >= (uintptr_t)poolBase && (uintptr_t)subNode < (uintptr_t)&poolBase->freeSlots) {
                         BSFixedString_Release((char**)&subNode->name);
                         ReleasePooledNodeRef((char*)subNode->node);
                         ReleasePooledNodeRef((char*)subNode->payload);
                         unsigned int qSpin = 0;
-                        uint32_t idx = _InterlockedExchangeAdd((volatile long*)&poolBase->unk6000, 1);
+                        uint32_t idx = _InterlockedExchangeAdd((volatile long*)&poolBase->freeIndex, 1);
                         volatile long long* slot = (volatile long long*)((char*)poolBase + (size_t)idx * 8 + 0x5000);
                         while (_InterlockedCompareExchange64(slot, (long long)subNode, 0) != 0) {
                             DWORD ms;
@@ -314,7 +314,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUE
                     if (BSStream_Load((char*)&bsStream, resourcePath, (void**)tmp46.buf)) {
                         AllocObj* created = new AllocObj(*streamSlots, (char*)&bsStream);
                         cacheSlot->created = created;
-                        *((char*)((Struct_140507d00_created*)created)->unk10) = 1;
+                        *((char*)((Struct_140507d00_created*)created)->isReady) = 1;
 
                         BSShaderResourceManager* allocMgr = (BSShaderResourceManager*)IRendererResourceManager_pInstance;
                         Opaque_140507d00_memPtr* memPtr = (Opaque_140507d00_memPtr*)*(void**)bsStream.words[0x4C];

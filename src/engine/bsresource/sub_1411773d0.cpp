@@ -13,7 +13,7 @@ namespace {
 struct Struct_1411773d0_owned {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411773d0_owned) == 0x10, "Struct_1411773d0_owned layout");
 }
@@ -24,12 +24,12 @@ struct Struct_1411773d0_table {
     unsigned char _pad_0[0x40];
     void* slots;                        // 40  src: GUESS (low)
     int capacity;                          // 48  src: GUESS (low)
-    int unk4C;                          // 4C
-    int unk50;                          // 50
+    int tombstoneCount;                          // 4C  src: GUESS (medium)
+    int count;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x8];
-    int unk5C;  // 5C
+    int lock;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0xC8];
-    unsigned char unk128[0x1];  // 128 only its address is used: extent unknown
+    unsigned char releaseQueue[0x1];  // 128 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411773d0_table) == 0x130, "Struct_1411773d0_table layout");
 }
@@ -42,7 +42,7 @@ extern "C" char DAT_1420d3070[];
 
 extern "C" void sub_1411773d0(Struct_1411773d0_table* table /* src: GUESS (medium) */, Struct_1411760b0* entry /* src: GUESS (medium) */, int depth /* src: GUESS (low) */) {
     // table lock word: bit 31 is the lock, a non-zero previous value means someone else holds it
-    if (_InterlockedCompareExchange((volatile long*)&table->unk5C, 0x80000000, 0)) goto LABEL_23;
+    if (_InterlockedCompareExchange((volatile long*)&table->lock, 0x80000000, 0)) goto LABEL_23;
     {
         int state = 2;  // src: GUESS (low) -- 2 = not removed, 3 = slot lookup done, 0 = removed
         if (ReturnTrue_76d20(entry, &entry->unk28) &&
@@ -59,20 +59,20 @@ extern "C" void sub_1411773d0(Struct_1411773d0_table* table /* src: GUESS (mediu
             }
             state = 0;
             ((char**)slots)[(unsigned)index] = g_BSResource_QTombstone_deadbeef;  // replace with tombstone
-            ++table->unk4C;
-            --table->unk50;
+            ++table->tombstoneCount;
+            --table->count;
         LABEL_9:
             _mm_mfence();
         }
-        table->unk5C = 0;  // release table lock
+        table->lock = 0;  // release table lock
         if (state && (state != 3 || _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
         LABEL_23:
-            BSResource_EntryQueue_Push_77120(&table->unk128, entry, depth + 1);
+            BSResource_EntryQueue_Push_77120(&table->releaseQueue, entry, depth + 1);
         } else {
             Struct_1411773d0_owned* owned = (Struct_1411773d0_owned*)entry->unk28;  // src: GUESS (medium)
             entry->unk28 = 0;
             if (owned != ScaleformFile_GetDefaultFile() && owned) {
-                BSFixedString_Release(&owned->unk08);
+                BSFixedString_Release(&owned->name);
                 operator_delete_sized(owned, 0x10);
             }
             if (entry) {

@@ -22,8 +22,8 @@ namespace {
 // Struct_1401de830_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401de830_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char aiData[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESAIForm)
+    unsigned char aiPackages[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESAIForm)
 };
 static_assert(sizeof(Struct_1401de830_self) == 0x20, "Struct_1401de830_self layout");
 }
@@ -122,20 +122,20 @@ TESAIForm* TESAIForm::CopyComponent_1401de830(BaseFormComponent* rhs) {
     TESAIForm* aiForm = (TESAIForm*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESAIForm_TypeDescriptor, 0);  // src: GUESS (medium)
     if (!aiForm)
         return aiForm;  // src: GUESS (low)
-    Struct_1401de830_dst* dst = (Struct_1401de830_dst*)((Struct_1401de830_self*)self)->unk08;  // src: GUESS (medium)
+    Struct_1401de830_dst* dst = (Struct_1401de830_dst*)((Struct_1401de830_self*)self)->aiData;  // src: GUESS (medium)
     if (dst) {
         Struct_1401de830_payload* payload = (Struct_1401de830_payload*)&aiForm->aiData;  // src: GUESS (medium)
         if (payload) {
             dst->unk00 = payload->unk00;
             dst->unk08 = payload->unk08;
-            return (TESAIForm*)(PackageList_Copy(((Struct_1401de830_self*)self)->unk18, &aiForm->aiPackages));  // src: GUESS (low)
+            return (TESAIForm*)(PackageList_Copy(((Struct_1401de830_self*)self)->aiPackages, &aiForm->aiPackages));  // src: GUESS (low)
         }
         *(unsigned long long*)dst = 0;
         dst->unk08 = 0;
     }
     *_errno() = 0x16;
     _invalid_parameter_noinfo();
-    return (TESAIForm*)(PackageList_Copy(((Struct_1401de830_self*)self)->unk18, &aiForm->aiPackages));  // src: GUESS (low)
+    return (TESAIForm*)(PackageList_Copy(((Struct_1401de830_self*)self)->aiPackages, &aiForm->aiPackages));  // src: GUESS (low)
 }
 
 // sub_1401dec00  name: TESAIForm::SetAIData  // src: FO4_PDB (TESAIForm::SetAIData, grow rv6 G1)

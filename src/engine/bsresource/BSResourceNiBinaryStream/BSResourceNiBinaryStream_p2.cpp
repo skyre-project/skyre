@@ -15,7 +15,7 @@ namespace {
 // Struct_140f014c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f014c0_owner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f014c0_owner) == 0x11, "Struct_140f014c0_owner layout");
 }
@@ -60,7 +60,7 @@ void BSResourceNiBinaryStream::dtor() {
             if ((unsigned long long)bufObj->unk08 < flushEnd && flushEnd <= (unsigned long long)bufObj->unk10) {
                 long long ioResult = 0;  // src: GUESS (low) out-param of owner flush vfunc
                 Struct_140f014c0_owner* owner = (Struct_140f014c0_owner*)bufObj->unk00;  // src: GUESS (medium) owner of the window
-                if ((owner->unk10 & 1) != 0) {
+                if ((owner->flags & 1) != 0) {
                     ((VF)(*(const BSResource__Stream_vtbl**)((long long*)owner))->DoWrite)((long long*)owner, (long long)bufObj->unk28, flushEnd - (long long)bufObj->unk08, &ioResult);  // class: GUESS (confidence: medium) (read, not recorded)
                     bufObj = this->buffer;
                 }

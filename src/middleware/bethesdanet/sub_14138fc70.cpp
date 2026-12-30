@@ -14,10 +14,10 @@ struct Struct_14138fc70_item {
     unsigned short unk00;               // 00
     unsigned short unk02;               // 02
     unsigned char pad04[4];             // 04
-    Struct_14138fc70_text unk08;        // 08
-    Struct_14138fc70_text unk38;        // 38
+    Struct_14138fc70_text text;        // 08  src: GUESS (low)
+    Struct_14138fc70_text otherText;        // 38  src: GUESS (low)
 };
-static_assert(offsetof(Struct_14138fc70_item, unk08) == 0x08 && offsetof(Struct_14138fc70_item, unk38) == 0x38 && sizeof(Struct_14138fc70_item) == 0x68,
+static_assert(offsetof(Struct_14138fc70_item, text) == 0x08 && offsetof(Struct_14138fc70_item, otherText) == 0x38 && sizeof(Struct_14138fc70_item) == 0x68,
               "Struct_14138fc70_item layout");
 
 // Opaque_14138fc70_allocator: not used; src: SHAPE
@@ -31,8 +31,8 @@ extern "C" Struct_14138fc70_item* sub_14138fc70(Struct_14138fc70_item* first /* 
     for (; first != last; ++first, ++to) {
         to->unk00 = first->unk00;
         to->unk02 = first->unk02;
-        FixedStringW_FixedStringW_Move_90360(&to->unk08, &first->unk08);
-        FixedStringW_FixedStringW_Move_90360(&to->unk38, &first->unk38);
+        FixedStringW_FixedStringW_Move_90360(&to->text, &first->text);
+        FixedStringW_FixedStringW_Move_90360(&to->otherText, &first->otherText);
     }
     return to;
 }

@@ -16,7 +16,7 @@ namespace {
 // Struct_1410e3f70_prevLink: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e3f70_prevLink {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e3f70_prevLink) == 0x20, "Struct_1410e3f70_prevLink layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1410e3f70_nextLink: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e3f70_nextLink {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long prev;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e3f70_nextLink) == 0x18, "Struct_1410e3f70_nextLink layout");
 }
@@ -60,9 +60,9 @@ extern "C" char sub_1410e3f70(bhkThreadMemorySource* self, u64* apBlock /* name 
                     u64 prevLink = ((Struct_140ced140_a1*)child)->unk10;  // src: GUESS (medium) previous link in the list
                     u64 nextLink = ((Struct_140ced140_a1*)child)->unk18;  // src: GUESS (medium) next link in the list
                     if (prevLink)
-                        ((Struct_1410e3f70_prevLink*)prevLink)->unk18 = nextLink;
+                        ((Struct_1410e3f70_prevLink*)prevLink)->next = nextLink;
                     if (nextLink)
-                        ((Struct_1410e3f70_nextLink*)nextLink)->unk10 = prevLink;
+                        ((Struct_1410e3f70_nextLink*)nextLink)->prev = prevLink;
                     ((Struct_140ced140_a1*)child)->unk10 = 0;
                     ((Struct_140ced140_a1*)child)->unk18 = 0;
                 }

@@ -9,8 +9,8 @@ struct Struct_141425570_self {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x20];
-    unsigned char unk40[0x38];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x2D0];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x38];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callback[0x2D0];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk348[0x8];          // 348  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141425570_self) == 0x350, "Struct_141425570_self layout");
@@ -29,8 +29,8 @@ extern "C" void** sub_141425570(Struct_141425570_self* self) {
     self->unk18 = bnet_ListenOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     std_shared_ptr_dtor_84e80((void**)&self->unk348);
-    bnet_Callback_dtor_03d50((char*)&self->unk78);
-    bnet_Operation_dtor_03f90((void**)&self->unk40);
+    bnet_Callback_dtor_03d50((char*)&self->callback);
+    bnet_Operation_dtor_03f90((void**)&self->operation);
     self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
     self->unk00 = bnet_Job_vftable;

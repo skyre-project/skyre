@@ -23,11 +23,11 @@ namespace {
 struct Struct_140bb6310_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned long long unk50;           // 50
+    unsigned char name[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSDecomposeVectorModifier)
+    unsigned long long vector;           // 50  src: GUESS (low) (field of BSDecomposeVectorModifier)
     unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
+    unsigned long long x;           // 60  src: GUESS (low) (field of BSDecomposeVectorModifier)
+    unsigned long long z;           // 68  src: GUESS (low) (field of BSDecomposeVectorModifier)
 };
 static_assert(sizeof(Struct_140bb6310_self) == 0x70, "Struct_140bb6310_self layout");
 }
@@ -63,15 +63,15 @@ namespace {
 struct Struct_140bb6470_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    unsigned long long unk30;  // 30
+    unsigned long long userData;  // 30  src: GUESS (low) (field of BSDecomposeVectorModifier)
     unsigned char _pad_38[0x10];
     unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    float unk50;  // 50
+    float vector;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
+    unsigned int x;                 // 60  src: GUESS (low) (field of BSDecomposeVectorModifier)
+    unsigned int y;                 // 64  src: GUESS (medium)
+    unsigned int z;                 // 68  src: GUESS (low) (field of BSDecomposeVectorModifier)
     unsigned int tailValue;                 // 6C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb6470_self) == 0x70, "Struct_140bb6470_self layout");
@@ -92,16 +92,16 @@ BSDecomposeVectorModifier* BSDecomposeVectorModifier::Construct_140bb6310() {
     this->areBindablesCached = 0;
     self->unk00 = hkbNode_vftable;
     this->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
     self->unk00 = BSDecomposeVectorModifier_vftable;
-    self->unk50 = 0;
+    self->vector = 0;
     self->unk58 = 0;
     this->userData |= 2;
-    self->unk60 = 0;
-    self->unk68 = 0;
+    self->x = 0;
+    self->z = 0;
     return (BSDecomposeVectorModifier*)self;  // src: GUESS (low)
 }
 
@@ -162,12 +162,12 @@ void* BSDecomposeVectorModifier::Construct_140bb6470(BSDecomposeVectorModifier* 
     self->unk00 = hkbModifier_vftable;
     self->enable = mod->enable;
     self->unk00 = BSDecomposeVectorModifier_vftable;
-    _mm_store_ps(&self->unk50, _mm_load_ps((float*)&mod->vector));
-    self->unk60 = mod->x;
-    self->unk64 = mod->unk64;
-    self->unk68 = mod->z;
+    _mm_store_ps(&self->vector, _mm_load_ps((float*)&mod->vector));
+    self->x = mod->x;
+    self->y = mod->unk64;
+    self->z = mod->z;
     unsigned int tailValue = mod->unk6C;  // src: GUESS (medium)
-    self->unk30 |= 2ULL;
+    self->userData |= 2ULL;
     self->tailValue = tailValue;
     return self;
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_1412811d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412811d0_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long length;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412811d0_self) == 0x10, "Struct_1412811d0_self layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_1412811d0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412811d0_other {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char inlineText[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412811d0_other) == 0x18, "Struct_1412811d0_other layout");
 }
@@ -41,18 +41,18 @@ extern "C" char DAT_141acd328[];
 #define EHC(x) try { x; } catch (...) { throw; }
 
 extern "C" char* sub_1412811d0(char* self, Struct_1412811d0_other* other) {
-    ((Struct_1412811d0_self*)self)->unk08 = 0;
+    ((Struct_1412811d0_self*)self)->length = 0;
     self[0x10] = 0;
-    u64 n = other->unk08;
-    char* src = (char*)&other->unk10;
+    u64 n = other->length;
+    char* src = (char*)&other->inlineText;
     if (src) {
         if (n) {
             EHC(FixedString_WarnUnless_83470(self, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer));
-            u64 avail = 0x1ff - ((Struct_1412811d0_self*)self)->unk08;
+            u64 avail = 0x1ff - ((Struct_1412811d0_self*)self)->length;
             if (avail <= n) n = avail;
-            EHC(crt_memcpy_s_85e00(self + 0x10 + *(u64*)&((Struct_1412811d0_self*)self)->unk08, n, src, n));
-            ((Struct_1412811d0_self*)self)->unk08 += n;
-            self[0x10 + ((Struct_1412811d0_self*)self)->unk08] = 0;
+            EHC(crt_memcpy_s_85e00(self + 0x10 + *(u64*)&((Struct_1412811d0_self*)self)->length, n, src, n));
+            ((Struct_1412811d0_self*)self)->length += n;
+            self[0x10 + ((Struct_1412811d0_self*)self)->length] = 0;
         }
     } else if (n) {
         bool r;
@@ -70,7 +70,7 @@ extern "C" char* sub_1412811d0(char* self, Struct_1412811d0_other* other) {
             if (c) EHC(bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr));
         }
     }
-    other->unk08 = 0;
+    other->length = 0;
     *src = 0;
     return self;
 }

@@ -15,8 +15,8 @@ namespace {
 // Struct_141349430_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141349430_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long end;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141349430_a1) == 0x18, "Struct_141349430_a1 layout");
 }
@@ -28,7 +28,7 @@ struct Struct_141349430_a2 {
     unsigned char _pad_4[0x4];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long textLength;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141349430_a2) == 0x20, "Struct_141349430_a2 layout");
 }
@@ -48,15 +48,15 @@ extern "C" void* std_vector_Emplace_reallocate_44a70(void* self, void* place, co
 extern "C" void FixedString_Append_47460(void* self, const char* text, unsigned long long length);  // 141347460
 
 extern "C" void sub_141349430(Struct_141349430_a1* list /* src: GUESS (low) */, Struct_141349430_a2* entry /* src: GUESS (low) */) {
-    Struct_141349430_end* end = (Struct_141349430_end*)list->unk08;
-    if (list->unk10 != (long long)end) {
+    Struct_141349430_end* end = (Struct_141349430_end*)list->end;
+    if (list->capacityEnd != (long long)end) {
         *(uint32_t*)end = entry->unk00;
         end->unk08 = entry->unk08;
         Struct_141349430_strDst* strDst = (Struct_141349430_strDst*)((long long)end + 0x10);
         strDst->unk08 = 0;
         strDst->unk10 = 0;
-        FixedString_Append_47460(strDst, (const char*)((long long)entry + 0x20), entry->unk18);
-        list->unk08 += 0x218;
+        FixedString_Append_47460(strDst, (const char*)((long long)entry + 0x20), entry->textLength);
+        list->end += 0x218;
     } else {
         std_vector_Emplace_reallocate_44a70(list, end, entry);
     }

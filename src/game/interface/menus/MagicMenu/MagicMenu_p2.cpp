@@ -237,7 +237,7 @@ namespace {
 // Struct_140953800_shout: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140953800_shout {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* shoutForm;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140953800_shout) == 0x20, "Struct_140953800_shout layout");
 }
@@ -245,7 +245,7 @@ namespace {
 // Struct_140953800_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140953800_unk00 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140953800_unk00) == 0xC0, "Struct_140953800_unk00 layout");
 }
@@ -256,7 +256,7 @@ namespace {
 struct Struct_140953800_effect {
     Struct_140953800_unk00* unk00;  // 00
     unsigned char _pad_8[0xA];
-    unsigned char unk12;  // 12
+    unsigned char wordFlags;  // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_140953800_effect) == 0x18, "Struct_140953800_effect layout");
@@ -540,7 +540,7 @@ __int64 MagicMenu::SpendSoul() {
     MagicMenu* self = owner;  // src: GUESS (medium) owner object, field +0x30 is the shout source
     __int64 shout = MagicItemList_GetSelectedItem(self->itemList);  // src: GUESS (low)
     if (shout) {
-        TESShout* shoutSpell = (TESShout*)((Struct_140953800_shout*)shout)->unk18;  // src: GUESS (medium)
+        TESShout* shoutSpell = (TESShout*)((Struct_140953800_shout*)shout)->shoutForm;  // src: GUESS (medium)
         if (shoutSpell) {
             if (((char*)shoutSpell)[0x1A] == 0x77) {
                 shout = shoutSpell->GetHighestKnownVariation();  // src: GUESS (low)
@@ -552,9 +552,9 @@ __int64 MagicMenu::SpendSoul() {
                     Struct_140953800_effect* effect;  // src: GUESS (low) first entry that passes the check
                     for (;; entry += 0x18) {
                         effect = (Struct_140953800_effect*)*(void**)entry;
-                        bool ok = (*(bool (**)(void*))(effect->unk00)->unkB8)(effect);  // src: GUESS (low)
+                        bool ok = (*(bool (**)(void*))(effect->unk00)->actorValueOwner)(effect);  // src: GUESS (low)
                         if (ok) {
-                            if ((effect->unk12 & 1) == 0)
+                            if ((effect->wordFlags & 1) == 0)
                                 break;
                         }
                         ++skipped;
@@ -569,7 +569,7 @@ __int64 MagicMenu::SpendSoul() {
                         UIUtils_PlayMenuSound_920a0("UIShoutLearnSingle");
                     }
                     TESForm_SetUnlockedFlag(effect, true);
-                    ActorValueOwner* uiObj = (ActorValueOwner*)((Struct_140953800_unk00*)g_pPlayer)->unkB8;  // src: GUESS (low)
+                    ActorValueOwner* uiObj = (ActorValueOwner*)((Struct_140953800_unk00*)g_pPlayer)->actorValueOwner;  // src: GUESS (low)
                     uiObj->ModActorValue(0, 0x85, kFloat_Neg1);
                     FxArgs0 responseArgs;  // src: GUESS (medium) DragonSoulSpent response payload
                     Opaque_140953800_unusedArg* unusedArg;  // src: GUESS (low) passed through, never set

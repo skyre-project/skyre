@@ -9,9 +9,9 @@ namespace {
 struct Struct_140a8e1c0_i {
     unsigned char _pad_0[0x10];
     unsigned long long length;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned long long keyCapacity;           // 18  src: GUESS (medium)
+    unsigned int index;                 // 20  src: GUESS (medium)
+    unsigned int kind;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8e1c0_i) == 0x28, "Struct_140a8e1c0_i layout");
 }
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140a8e1c0_i) == 0x28, "Struct_140a8e1c0_i layout");
 namespace {
 // Struct_140a8e1c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a8e1c0_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long argsBegin;           // 00  src: GUESS (medium)
+    unsigned long long argsEnd;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8e1c0_a1) == 0x10, "Struct_140a8e1c0_a1 layout");
 }
@@ -31,20 +31,20 @@ extern "C" void* Json_Value_find(char* p, const char* begin, const char* end);  
 extern "C" void* DAT_14325a7f0;
 
 extern "C" unsigned long long* sub_140a8e1c0(Struct_140a8e1c0_a1* path /* src: GUESS (high) */, unsigned long long* result /* src: GUESS (high) */, Struct_140a87520* current /* src: GUESS (high) */, unsigned long long* other /* src: GUESS (medium) */) {
-    Struct_140a8e1c0_i* i = (Struct_140a8e1c0_i*)path->unk00;
-    while ((char*)i != (char*)path->unk08) {
-        unsigned int t = i->unk24;
+    Struct_140a8e1c0_i* i = (Struct_140a8e1c0_i*)path->argsBegin;
+    while ((char*)i != (char*)path->argsEnd) {
+        unsigned int t = i->kind;
         if (t == 1) {
             if ((unsigned char)(char)current->unk08 != 6)
                 goto fail;
-            if (i->unk20 >= Json_Value_size((char*)current))
+            if (i->index >= Json_Value_size((char*)current))
                 goto fail;
-            current = (Struct_140a87520*)Json_Value_at_7da10((char*)current, i->unk20);
+            current = (Struct_140a87520*)Json_Value_at_7da10((char*)current, i->index);
         } else if (t == 2) {
             if ((unsigned char)(char)current->unk08 != 7)
                 goto fail;
             char* b = (char*)i;
-            if (i->unk18 >= 0x10)
+            if (i->keyCapacity >= 0x10)
                 b = *(char**)i;
             unsigned long long len = i->length;
             void* r = Json_Value_find((char*)current, b, b + len);

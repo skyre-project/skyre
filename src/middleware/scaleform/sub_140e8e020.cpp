@@ -6,9 +6,9 @@
 namespace {
 // Struct_140e8e020_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8e020_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* buffer;                        // 00  src: GUESS (medium)
+    void* count;                        // 08  src: GUESS (medium)
+    void* capacity;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8e020_a1) == 0x18, "Struct_140e8e020_a1 layout");
 }
@@ -16,19 +16,19 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e8e020(Struct_140e8e020_a1* self, unsigned long long capacity, unsigned long long extraTail) {
     int v;
-    if (capacity <= (unsigned long long)self->unk10) {
-        self->unk08 = 0;
+    if (capacity <= (unsigned long long)self->capacity) {
+        self->count = 0;
     } else {
         GMemoryHeap* mm = GMemory_pGlobalHeap;
-        mm->vtbl->Free(mm, self->unk00);
-        self->unk10 = (void*)(capacity + extraTail);
+        mm->vtbl->Free(mm, self->buffer);
+        self->capacity = (void*)(capacity + extraTail);
         if (capacity + extraTail) {
             v = 0x85;
             mm = GMemory_pGlobalHeap;
-            self->unk00 = mm->vtbl->AllocAutoHeap_E(mm, (void**)self, 8 * (capacity + extraTail), &v);
+            self->buffer = mm->vtbl->AllocAutoHeap_E(mm, (void**)self, 8 * (capacity + extraTail), &v);
         } else {
-            self->unk00 = 0;
+            self->buffer = 0;
         }
-        self->unk08 = 0;
+        self->count = 0;
     }
 }

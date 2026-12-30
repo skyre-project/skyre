@@ -17,7 +17,7 @@ namespace {
 // Struct_1403fbc00_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fbc00_v6 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fbc00_v6) == 0xC, "Struct_1403fbc00_v6 layout");
 }
@@ -27,9 +27,9 @@ namespace {
 struct Struct_1403fbc00_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* records;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int recordCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1403fbc00_a1) == 0x28, "Struct_1403fbc00_a1 layout");
@@ -43,9 +43,9 @@ extern "C" void* DAT_1421a05b8;
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_1403fbc00(Struct_1403fbc00_a1* self) {
     self->unk00 = FOCollisionListener_vftable;
-    Struct_1403fbc00_v2* unk10 = (Struct_1403fbc00_v2*)self->unk10;
+    Struct_1403fbc00_v2* unk10 = (Struct_1403fbc00_v2*)self->records;
     if (unk10) {
-        unsigned int unk20 = self->unk20;
+        unsigned int unk20 = self->recordCount;
         if (unk20) {
             unsigned long long remaining = unk20;
             do {
@@ -53,15 +53,15 @@ extern "C" void** sub_1403fbc00(Struct_1403fbc00_a1* self) {
                 if (actorCause)
                     ActorCause_DecRefCount(actorCause);
                 volatile Struct_1403fbc00_v6* object = (Struct_1403fbc00_v6*)*(volatile long**)unk10;
-                if (object && _InterlockedExchangeAdd((volatile long*)&object->unk08, -1) == 1)
+                if (object && _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) == 1)
                     ((NiRefObject*)object)->DeleteThis();
                 ++unk10;
                 --remaining;
             } while (remaining);
         }
-        self->unk20 = 0;
+        self->recordCount = 0;
     }
-    ReleaseRecordArray_fc660((char*)&self->unk10);
+    ReleaseRecordArray_fc660((char*)&self->records);
     g_pFOCollisionListener = 0;
     self->unk00 = hkpContactListener_vftable;
     return (void**)hkpContactListener_vftable;

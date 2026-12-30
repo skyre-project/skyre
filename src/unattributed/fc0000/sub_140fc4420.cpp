@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_140fc4420_unk00) == 0x50, "Struct_140fc4420_unk00 la
 namespace {
 // Struct_140fc4420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc4420_node {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    void* releasedObject;                        // 00  src: GUESS (low)
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc4420_node) == 0x10, "Struct_140fc4420_node layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140fc4420_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc4420_owner {
     Struct_140fc4420_unk00* unk00;      // 00
-    void* unk08;                        // 08
+    void* pointerArray;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
     void* countPtr;  // 28  src: GUESS (low)
 };
@@ -75,11 +75,11 @@ extern "C" void sub_140fc4420(unsigned long long* list /* src: GUESS (medium) no
             u64 bytes = (unsigned long long)count * 8;
             MemoryManager_AutoScrapBuffer_ctor(&buf, bytes, 8);
             snapshot = buf;
-            memcpy(buf, owner->unk08, bytes);  // copy so the scan is stable while nodes are released
+            memcpy(buf, owner->pointerArray, bytes);  // copy so the scan is stable while nodes are released
             keepHead = nullptr;
             keptCount = 0;
             for (node = (Struct_140fc4420_node*)list[7]; node; node = (Struct_140fc4420_node*)list[7]) {
-                list[7] = node->unk08;
+                list[7] = node->next;
                 idx = 0;
                 if (count) {
                     cursor = snapshot;
@@ -89,16 +89,16 @@ extern "C" void sub_140fc4420(unsigned long long* list /* src: GUESS (medium) no
                         if (idx >= count)
                             goto LABEL_8;
                     }
-                    node->unk08 = (unsigned long long)keepHead;  // node is in the snapshot: keep it for the next pass
+                    node->next = (unsigned long long)keepHead;  // node is in the snapshot: keep it for the next pass
                     keepHead = (unsigned long long*)node;
                     ++keptCount;
                 } else {
                 LABEL_8:
-                    node->unk08 = 0;
-                    (*(void (**)(void*, void*))(owner->unk00)->unk48)(owner, node->unk00);
-                    Struct_140fc4420_node* next = (Struct_140fc4420_node*)node->unk08;
+                    node->next = 0;
+                    (*(void (**)(void*, void*))(owner->unk00)->unk48)(owner, node->releasedObject);
+                    Struct_140fc4420_node* next = (Struct_140fc4420_node*)node->next;
                     if (next) {
-                        if (_InterlockedExchangeAdd((volatile long*)&next->unk08, -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&next->next, -1) == 1)
                             ((PolymorphicObject*)next)->DeletingDtor(1);
                     }
                     operator_delete_sized(node, 0x18);

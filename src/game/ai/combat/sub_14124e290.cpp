@@ -6,10 +6,10 @@
 namespace {
 // Struct_14124e290_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124e290_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* edges;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124e290_arr) == 0x18, "Struct_14124e290_arr layout");
 }
@@ -76,10 +76,10 @@ extern "C" void sub_14124e290(Struct_14124b080* self /* src: GUESS (medium) */) 
                             unsigned idx;  // src: GUESS (medium) index returned by array insert
                             {
                                 IAllocatorFunctor func(vtbl_1417e16e8, (char*)arr);
-                                idx = BSTArrayBase_AddUninitialized(&arr->unk10, &func, arr->unk08, 8u);
+                                idx = BSTArrayBase_AddUninitialized(&arr->count, &func, arr->capacity, 8u);
                             }
                             if (idx != 0xFFFFFFFFu)
-                                ((char**)arr->unk00)[idx] = created;
+                                ((char**)arr->edges)[idx] = created;
                         }
                     }
                     ++j;

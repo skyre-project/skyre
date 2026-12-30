@@ -12,7 +12,7 @@ namespace {
 // Struct_140d93d30_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d93d30_a2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char scales[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d93d30_a2) == 0x48, "Struct_140d93d30_a2 layout");
@@ -117,7 +117,7 @@ extern "C" int64_t sub_140d93d30(GFxEditTextCharacter* textField /* src: GUESS (
     displayInfo->Rotation = d7;
     displayInfo->Alpha = d6;
     displayInfo->Z = s18;
-    _mm_storeu_ps((float*)((Struct_140d93d30_a2*)displayInfo)->unk18, d8);
+    _mm_storeu_ps((float*)((Struct_140d93d30_a2*)displayInfo)->scales, d8);
 
     return 0x7FF;
 }

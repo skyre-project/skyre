@@ -74,9 +74,9 @@ namespace {
 // Struct_14039b500_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14039b500_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ownerQuest;  // 08  src: GUESS (low) (field of BGSQuestObjective)
     unsigned char _pad_10[0xF];
-    unsigned char unk1F;  // 1F
+    unsigned char state;  // 1F  src: GUESS (low) (field of BGSQuestObjective)
 };
 static_assert(sizeof(Struct_14039b500_node) == 0x20, "Struct_14039b500_node layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_14039b500_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14039b500_unk08 {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int instanceId;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14039b500_unk08) == 0x54, "Struct_14039b500_unk08 layout");
 }
@@ -177,10 +177,10 @@ struct TESObjectREFR;
 namespace {
 // Struct_14039ba30_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14039ba30_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* targetArray;                        // 00  src: GUESS (medium)
+    void* quest;                        // 08  src: GUESS (medium)
     void* pTarget;                        // 10  src: GUESS (low)
-    char unk18;                         // 18
+    char isBuildingPaths;                         // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_14039ba30_a2) == 0x20, "Struct_14039ba30_a2 layout");
@@ -431,7 +431,7 @@ void BGSQuestObjective::ClearTargetList() {
 void BGSQuestObjective::SetState(int newState /* src: GUESS (medium) */) {
     SKD_FN(14039b500);
     void* node /* src: GUESS (medium) */ = (void*)this;
-    TESQuest* owner = (TESQuest*)(((Struct_14039b500_node*)node)->unk08);  // src: GUESS (medium)
+    TESQuest* owner = (TESQuest*)(((Struct_14039b500_node*)node)->ownerQuest);  // src: GUESS (medium)
     if (!owner)
         return;
     unsigned char ownerFlags = *(unsigned char*)&owner->data.flags;  // src: GUESS (medium)
@@ -458,7 +458,7 @@ void BGSQuestObjective::SetState(int newState /* src: GUESS (medium) */) {
         HUDNotifications_ShowNotification(0x11, SkipIDTagPrefix(node), owner, (BGSQuestObjective*)node);
     } else if ((unsigned)(newState - 2) <= 3) {
         NodeArray arr;
-        TESQuest_GetVisibleObjectives(((Struct_14039b500_node*)node)->unk08, &arr, node);
+        TESQuest_GetVisibleObjectives(((Struct_14039b500_node*)node)->ownerQuest, &arr, node);
         // Notify siblings whose state matches the inverse of the new state's class.
         for (unsigned idx = 0; idx < arr.b.count; ++idx) {  // src: GUESS (high)
             ObjectiveStateNode* sibling = (ObjectiveStateNode*)((char**)arr.data)[idx];  // src: GUESS (medium)
@@ -467,12 +467,12 @@ void BGSQuestObjective::SetState(int newState /* src: GUESS (medium) */) {
                 bool inRange = (((sibState - 1) & 0xf9) == 0) && sibState != 7;  // src: GUESS (low)
                 if (inRange == ((((unsigned)newState - 3) & 0xfffffffdu) == 0)) {
                     sibling->state = newState;
-                    PlayerCharacter_UpdateInstancedQuestObjective(g_pPlayer, sibling, ((Struct_14039b500_unk08*)sibling->unk08)->unk50);
+                    PlayerCharacter_UpdateInstancedQuestObjective(g_pPlayer, sibling, ((Struct_14039b500_unk08*)sibling->unk08)->instanceId);
                 }
             }
         }
     }
-    if ((((Struct_14039b500_node*)node)->unk1F) == 1 &&
+    if ((((Struct_14039b500_node*)node)->state) == 1 &&
         !(((*(unsigned char*)&owner->data.flags >> 1) & 1) && owner->data.questType != 6)) {
         if (newState == 3)
             HUDNotifications_ShowNotification(newState + 0xf, SkipIDTagPrefix(node), owner, 0);
@@ -481,10 +481,10 @@ void BGSQuestObjective::SetState(int newState /* src: GUESS (medium) */) {
     }
     Transition transition;  // src: GUESS (medium)
     transition.node = (char*)node;
-    transition.oldState = (char)(((Struct_14039b500_node*)node)->unk1F);
+    transition.oldState = (char)(((Struct_14039b500_node*)node)->state);
     transition.newState = newState;
     BSTEventSource_Event_SendEvent_9c100(ObjectiveState_GetEventSource(), &transition);
-    ((Struct_14039b500_node*)node)->unk1F = newState;
+    ((Struct_14039b500_node*)node)->state = newState;
     PlayerCharacter_UpdateInstancedQuestObjective(g_pPlayer, node, owner->currentInstanceID);
 }
 
@@ -551,7 +551,7 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
     if (this->numTargets > 0) {
         do {
             TESQuestTarget* elem = (TESQuestTarget*)(((char**)this->targets)[i]);
-            ScrapArray* arr = (ScrapArray*)syncContext->unk00;
+            ScrapArray* arr = (ScrapArray*)syncContext->targetArray;
             unsigned idx = 0xFFFFFFFF;
             unsigned n = arr->size;
             unsigned j = 0;
@@ -567,7 +567,7 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
             }
             if (elem && (!elem->conditions.head || TESCondition_IsTrue_a6e70((TESCondition*)&elem->conditions.head, (ConditionEvalContext*)syncContext->pTarget))) {  // src: GUESS (confidence: low) (read off the code: member none)
                 if (idx == 0xFFFFFFFF) {
-                    ScrapArray* dst = (ScrapArray*)syncContext->unk00;
+                    ScrapArray* dst = (ScrapArray*)syncContext->targetArray;
                     unsigned newIdx;
                     {
                         IAllocatorFunctor func;
@@ -578,7 +578,7 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
                     if (newIdx != 0xFFFFFFFF)
                         dst->data[newIdx] = (char*)elem;
                 }
-                if (syncContext->unk18) {
+                if (syncContext->isBuildingPaths) {
                     ConditionEvalContext* pTarget = (ConditionEvalContext*)syncContext->pTarget;
                     if (pTarget->subject) {
                         TESObjectREFR* g = (TESObjectREFR*)g_pPlayer;
@@ -586,7 +586,7 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
                         PlayerCharacter_BuildPathToTarget(g, (Actor*)pTarget->subject, &elem->teleportPath, f);
                     } else {
                         unsigned handleTmp = 0;
-                        unsigned* h = elem->GetTargetRef(&handleTmp, 1, (TESQuest*)syncContext->unk08);
+                        unsigned* h = elem->GetTargetRef(&handleTmp, 1, (TESQuest*)syncContext->quest);
                         char* outObj = 0;
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &outObj);
                         RefGuard guard;
@@ -597,7 +597,7 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
                     }
                 }
             } else if (idx != 0xFFFFFFFF) {
-                ScrapArray* dst = (ScrapArray*)syncContext->unk00;
+                ScrapArray* dst = (ScrapArray*)syncContext->targetArray;
                 unsigned* pSize = &dst->size;
                 unsigned curSize = *pSize;
                 unsigned rem = curSize - idx - 1;

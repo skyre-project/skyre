@@ -17,7 +17,7 @@ namespace {
 // Struct_1410250e0_header: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410250e0_header {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short pixelDescriptor;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410250e0_header) == 0x12, "Struct_1410250e0_header layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_1410250e0_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410250e0_outPtr {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;               // 10
-    unsigned char unk12[0x6];           // 12  src: SHAPE (embedded object: address only)
+    unsigned short pixelDescriptor;               // 10  src: GUESS (low)
+    unsigned char pixels[0x6];           // 12  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410250e0_outPtr) == 0x18, "Struct_1410250e0_outPtr layout");
 }
@@ -146,10 +146,10 @@ struct RefGuard {
 namespace {
 // Struct_141044190_pixel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141044190_pixel {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char red;                // 00  src: GUESS (medium)
+    unsigned char green;                // 01  src: GUESS (medium)
+    unsigned char blue;                // 02  src: GUESS (medium)
+    unsigned char alpha;                // 03  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_141044190_pixel) == 0x8, "Struct_141044190_pixel layout");
@@ -189,7 +189,7 @@ int DirectX::SaveToTGAMemory(Struct_1410250e0* self /* src: GUESS (medium) */, v
     Struct_1410250e0_outPtr* outPtr = (Struct_1410250e0_outPtr*)outBuf->outPtr;  // src: GUESS (medium)
     if (outPtr && outSize >= 0x12) {
         _mm_storeu_si128((__m128i*)outPtr, _mm_loadu_si128((const __m128i*)header));
-        outPtr->unk10 = ((Struct_1410250e0_header*)header)->unk10;
+        outPtr->pixelDescriptor = ((Struct_1410250e0_header*)header)->pixelDescriptor;
     } else {
         if (outPtr) {
             crt_memset(outPtr, 0, outSize);
@@ -200,7 +200,7 @@ int DirectX::SaveToTGAMemory(Struct_1410250e0* self /* src: GUESS (medium) */, v
         _invalid_parameter_noinfo();
     }
     int* srcRow = (int*)self->unk28;  // src: GUESS (medium)
-    unsigned char* dstRow = (unsigned char*)&outPtr->unk12;  // src: GUESS (medium)
+    unsigned char* dstRow = (unsigned char*)&outPtr->pixels;  // src: GUESS (medium)
     u64 rowIndex = 0;  // src: GUESS (medium)
     if (self->unk08) {
         unsigned long long pixelCount = self->unk18;  // src: GUESS (low)
@@ -657,10 +657,10 @@ float DirectX::ComputeError(void* pixel__p, const uint8_t* palette /* src: GUESS
             if (best_rgb <= 0.0f)
                 break;
             const uint8_t* entry = palette + i * 4;  // src: GUESS (medium)
-            float diffR = (float)(const uint8_t)pixel->unk00 - (float)entry[0];  // src: GUESS (medium)
-            float diffG = (float)(const uint8_t)pixel->unk01 - (float)entry[1];  // src: GUESS (medium)
-            float diffB = (float)(const uint8_t)pixel->unk02 - (float)entry[2];  // src: GUESS (medium)
-            float diffA = (float)(const uint8_t)pixel->unk03 - (float)entry[3];  // src: GUESS (medium)
+            float diffR = (float)(const uint8_t)pixel->red - (float)entry[0];  // src: GUESS (medium)
+            float diffG = (float)(const uint8_t)pixel->green - (float)entry[1];  // src: GUESS (medium)
+            float diffB = (float)(const uint8_t)pixel->blue - (float)entry[2];  // src: GUESS (medium)
+            float diffA = (float)(const uint8_t)pixel->alpha - (float)entry[3];  // src: GUESS (medium)
             float dist = (diffG * diffG + diffR * diffR) + diffB * diffB + diffA * diffA;  // src: GUESS (medium)
             if (dist > best_rgb)
                 break;
@@ -676,9 +676,9 @@ float DirectX::ComputeError(void* pixel__p, const uint8_t* palette /* src: GUESS
             if (best_rgb <= 0.0f)
                 break;
             const uint8_t* entry = palette + i * 4;  // src: GUESS (medium)
-            float diffR = (float)(const uint8_t)pixel->unk00 - (float)entry[0];  // src: GUESS (medium)
-            float diffG = (float)(const uint8_t)pixel->unk01 - (float)entry[1];  // src: GUESS (medium)
-            float diffB = (float)(const uint8_t)pixel->unk02 - (float)entry[2];  // src: GUESS (medium)
+            float diffR = (float)(const uint8_t)pixel->red - (float)entry[0];  // src: GUESS (medium)
+            float diffG = (float)(const uint8_t)pixel->green - (float)entry[1];  // src: GUESS (medium)
+            float diffB = (float)(const uint8_t)pixel->blue - (float)entry[2];  // src: GUESS (medium)
             float dist = (diffG * diffG + diffR * diffR) + diffB * diffB;  // src: GUESS (medium)
             if (dist > best_rgb)
                 break;
@@ -692,7 +692,7 @@ float DirectX::ComputeError(void* pixel__p, const uint8_t* palette /* src: GUESS
             if (best_a <= 0.0f)
                 break;
             const uint8_t* entry = palette + i * 4;  // src: GUESS (medium)
-            float diffA = (float)(const uint8_t)pixel->unk03 - (float)entry[3];  // src: GUESS (medium)
+            float diffA = (float)(const uint8_t)pixel->alpha - (float)entry[3];  // src: GUESS (medium)
             float dist = diffA * diffA;  // src: GUESS (medium)
             if (dist > best_a)
                 break;

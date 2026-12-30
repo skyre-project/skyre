@@ -120,7 +120,7 @@ namespace {
 // Struct_1408b5770_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b5770_actor {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b5770_actor) == 0xC0, "Struct_1408b5770_actor layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_1408b5770_tlsObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b5770_tlsObj {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b5770_tlsObj) == 0x130, "Struct_1408b5770_tlsObj layout");
 }
@@ -150,8 +150,8 @@ namespace {
 // Struct_1408b5770_magicCaster: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b5770_magicCaster {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long currentSpell;           // 28  src: GUESS (low) (field of MagicCaster)
+    unsigned int state;                 // 30  src: GUESS (low) (field of MagicCaster)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1408b5770_magicCaster) == 0x38, "Struct_1408b5770_magicCaster layout");
@@ -342,7 +342,7 @@ void MagicFavorites::ValidateFavorites() {
 void MagicFavorites::ValidateFavoriteEntry() {
     SKD_FN(1408b5770);
     Struct_1408b5770_tlsObj* tlsObj = (Struct_1408b5770_tlsObj*)fav_tls6a0;
-    IterPair it = *(IterPair*)tlsObj->unk128;
+    IterPair it = *(IterPair*)tlsObj->contextStack;
     CombatBehaviorTreeNodeObjectBase* entry = (CombatBehaviorTreeNodeObjectBase*)(it.base ? (char**)(*it.base + it.offset) : nullptr);
 
     if (CombatBehaviorContextMagic_CheckDualCastSpells(entry)) {
@@ -365,12 +365,12 @@ void MagicFavorites::ValidateFavoriteEntry() {
                 baseCost = MagicItem_CalculateTotalGoldValue((MagicItem*)entry->name.data, (Actor*)actor);
             }
 
-            float finalCost = MagicFormulas_CalcDualCastCost(actor ? (char*)&actor->unkB8 : nullptr, baseCost);
+            float finalCost = MagicFormulas_CalcDualCastCost(actor ? (char*)&actor->actorValueOwner : nullptr, baseCost);
             int avIndex = MagicUtilities_GetAssociatedResource((const MagicItem*)entry->name.data, 0);
             if (avIndex == -1) {
                 costOk = true;
             } else {
-                ActorValueOwner* avOwner = (ActorValueOwner*)&actor->unkB8;
+                ActorValueOwner* avOwner = (ActorValueOwner*)&actor->actorValueOwner;
                 float curAv = avOwner->GetActorValue(avIndex);
                 costOk = (curAv >= finalCost);
             }
@@ -386,8 +386,8 @@ void MagicFavorites::ValidateFavoriteEntry() {
                     ActorRefGuard guard2(castTargetHandle);
                     Actor* actor2 = (Actor*)guard2.ptr;
                     Struct_1408b5770_magicCaster* magicCaster = (Struct_1408b5770_magicCaster*)((char* (*)(char*, unsigned int))(*(const Actor_vtbl**)actor2)->GetMagicCaster)((char*)actor2, 1);
-                    if ((uintptr_t)magicCaster->unk28 != 0) {
-                        if (magicCaster->unk30 != 6) {
+                    if ((uintptr_t)magicCaster->currentSpell != 0) {
+                        if (magicCaster->state != 6) {
                             stateOk = false;
                         }
                     }

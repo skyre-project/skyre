@@ -18,9 +18,9 @@ namespace {
 // Struct_140191aa0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140191aa0_entry {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int positionX;                          // 04  src: GUESS (low)
+    int positionY;                          // 08  src: GUESS (low)
+    int positionZ;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140191aa0_entry) == 0x10, "Struct_140191aa0_entry layout");
 }
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140191aa0_entry) == 0x10, "Struct_140191aa0_entry la
 namespace {
 // Struct_140191aa0_outRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140191aa0_outRef {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int positionX;                          // 00  src: GUESS (low)
+    int positionY;                          // 04  src: GUESS (low)
+    int positionZ;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* basePtr;  // 10  src: GUESS (low)
 };
@@ -61,9 +61,9 @@ extern "C" int sub_140191aa0(Struct_140191aa0_entry* entry /* src: GUESS (medium
         if (smartPtr)
             basePtr = (TESWorldSpace*)TESObjectREFR_GetSpace((TESObjectREFR*)smartPtr);
     }
-    outRef->unk00 = entry->unk04;
-    outRef->unk04 = entry->unk08;
-    outRef->unk08 = entry->unk0C;
+    outRef->positionX = entry->positionX;
+    outRef->positionY = entry->positionY;
+    outRef->positionZ = entry->positionZ;
     outRef->basePtr = basePtr;
-    return entry->unk0C;  // src: GUESS (low)
+    return entry->positionZ;  // src: GUESS (low)
 }

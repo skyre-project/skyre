@@ -16,11 +16,11 @@ namespace {
 // Struct_141137180_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141137180_a1 {
     unsigned char _pad_0[0x10];
-    Struct_141137180_a1_unk10* unk10;   // 10
-    unsigned short unk18;               // 18
+    Struct_141137180_a1_unk10* rootNode;   // 10  src: GUESS (medium)
+    unsigned short rootIndex;               // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x2];
-    unsigned int unk1C;                 // 1C
-    unsigned char unk20;                // 20
+    unsigned int leafCount;                 // 1C  src: GUESS (medium)
+    unsigned char nodeManager;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141137180_a1) == 0x28, "Struct_141137180_a1 layout");
@@ -33,13 +33,13 @@ extern "C" void sub_141137180(Struct_141137180_a1* self, unsigned short leafIdx 
     typedef void (*Fn)(void*, unsigned int);
     unsigned short nodeIndex;
     unsigned short savedLeafIdx = leafIdx;
-    if (self->unk10->unk28 & 0x8000) {
-        self->unk10 = 0;
-        self->unk18 = 0x7FFF;
+    if (self->rootNode->unk28 & 0x8000) {
+        self->rootNode = 0;
+        self->rootIndex = 0x7FFF;
     } else {
         hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u16_unlinkLeaf(self, leafIdx, &nodeIndex);
-        ((Fn)hkAabbTreeNodeManager_deleteNode_Thunk_35960)(&self->unk20, nodeIndex);
+        ((Fn)hkAabbTreeNodeManager_deleteNode_Thunk_35960)(&self->nodeManager, nodeIndex);
     }
-    ((Fn)hkAabbTreeNodeManager_deleteNode_Thunk_35960)(&self->unk20, savedLeafIdx);
-    --self->unk1C;
+    ((Fn)hkAabbTreeNodeManager_deleteNode_Thunk_35960)(&self->nodeManager, savedLeafIdx);
+    --self->leafCount;
 }

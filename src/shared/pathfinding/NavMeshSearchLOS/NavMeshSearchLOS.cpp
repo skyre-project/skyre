@@ -58,7 +58,7 @@ namespace {
 // Struct_1404eea10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404eea10_self {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char openNodeBuckets[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshSearchLOS)
 };
 static_assert(sizeof(Struct_1404eea10_self) == 0x80, "Struct_1404eea10_self layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_1404efae0_unk188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404efae0_unk188 {
     unsigned char _pad_0[0x60];
-    float unk60;  // 60
+    float targetPosition;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404efae0_unk188) == 0x64, "Struct_1404efae0_unk188 layout");
 }
@@ -89,8 +89,8 @@ static_assert(sizeof(Struct_1404efae0_losData) == 0x128, "Struct_1404efae0_losDa
 namespace {
 // Struct_1404efae0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404efae0_node {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int offset;                 // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404efae0_node) == 0x10, "Struct_1404efae0_node layout");
@@ -115,14 +115,14 @@ namespace {
 // Struct_1404efae0_bucketMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404efae0_bucketMap {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* losValues;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    unsigned int unk50;  // 50
+    unsigned int losValueCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1404efae0_bucketMap) == 0x58, "Struct_1404efae0_bucketMap layout");
@@ -425,7 +425,7 @@ NavMeshSearchLOS* NavMeshSearchLOS::Construct() {
     *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
     *(void**)&this->nodeMapEntries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
-    crt_memset(((Struct_1404eea10_self*)self)->unk78, 0, 0xA0ull);  // zero 160-byte block (src: GUESS (low))
+    crt_memset(((Struct_1404eea10_self*)self)->openNodeBuckets, 0, 0xA0ull);  // zero 160-byte block (src: GUESS (low))
     *(void**)&this->bestNodeSoFar = 0;
     *(void**)&this->lastSearchedNode = 0;
     *(void**)&this->startAStarNode = 0;
@@ -481,18 +481,18 @@ unsigned int NavMeshSearchLOS::IsGoalNode(char* apNode /* name src: FO4_PDB */) 
     char flagByte;  // src: GUESS (low)
     if (!buckets) goto L5;
     {
-        unsigned long long bucketIdx = (unsigned long long)(bucketMap->unk0C - 1) & (unsigned long long)hashedKey;  // src: GUESS (medium)
+        unsigned long long bucketIdx = (unsigned long long)(bucketMap->bucketCount - 1) & (unsigned long long)hashedKey;  // src: GUESS (medium)
         node = (Struct_1404efae0_node*)(buckets + (bucketIdx << 4));
     }
     if (!node->next) goto L5;
-    while (node->unk00 != objId) {
+    while (node->key != objId) {
         node = (Struct_1404efae0_node*)node->next;
-        if ((char*)node == (char*)bucketMap->unk18) goto L5;
+        if ((char*)node == (char*)bucketMap->sentinel) goto L5;
     }
     {
-        unsigned flagIdx = (unsigned)candKey16 + node->unk04;  // src: GUESS (low)
-        if (flagIdx >= bucketMap->unk50) goto L17;
-        flagByte = *(char*)((char*)bucketMap->unk30 + flagIdx);
+        unsigned flagIdx = (unsigned)candKey16 + node->offset;  // src: GUESS (low)
+        if (flagIdx >= bucketMap->losValueCount) goto L17;
+        flagByte = *(char*)((char*)bucketMap->losValues + flagIdx);
     }
     if (flagByte >= 0) goto L6;
     {
@@ -522,7 +522,7 @@ L6:
     }
 L17:
     if (!this->lastValidNode && (cand->navTriangleIndex != this->startNodeTriangle || cand->target != this->startNodeNavMesh)) {
-        float* center = &((Struct_1404efae0_unk188*)this->LOSMap)->unk60;  // src: GUESS (medium)
+        float* center = &((Struct_1404efae0_unk188*)this->LOSMap)->targetPosition;  // src: GUESS (medium)
         float dy = center[1] - cand->pos.y;  // src: GUESS (low)
         float dx = center[0] - cand->pos.x;  // src: GUESS (low)
         float dz = center[2] - cand->pos.z;  // src: GUESS (low)

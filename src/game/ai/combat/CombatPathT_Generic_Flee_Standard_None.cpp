@@ -40,14 +40,14 @@ static_assert(sizeof(Struct_1408a42b0_this) == 0x60, "Struct_1408a42b0_this layo
 namespace {
 // Struct_1408a4600_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a4600_request {
-    void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
-    int unk118;                         // 118
-    int unk11C;                         // 11C
+    void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int retreatCenterX;                         // 118  src: GUESS (low)
+    int retreatCenterY;                         // 11C  src: GUESS (low)
     int retreatCenterZ;                         // 120  src: GUESS (medium)
     int retreatRadius;                         // 124  src: GUESS (medium)
     unsigned long long unk128;          // 128
-    unsigned char unk130[0x8];          // 130  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a4600_request) == 0x138, "Struct_1408a4600_request layout");
 }
@@ -242,14 +242,14 @@ void* CombatPathT_Generic_Flee_Standard_None::CreatePathingRequest_1408a4600() {
     Struct_1408a4600_request* request = (Struct_1408a4600_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);  // src: GUESS (medium)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath_vftable;
+        request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath_vftable;
         // copy the request parameters from ((char*)this) into the new object
-        request->unk118 = (this->unk40);
-        request->unk11C = this->unk44;
+        request->retreatCenterX = (this->unk40);
+        request->retreatCenterY = this->unk44;
         request->retreatCenterZ = this->retreatCenterZ;
         request->retreatRadius = this->retreatRadius;
         request->unk128 = this->unk50;
-        _mm_storeu_si128((__m128i*)&request->unk130, _mm_loadu_si128((const __m128i*)((Struct_1408a42b0_this*)this)->unk58));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((const __m128i*)((Struct_1408a42b0_this*)this)->unk58));
     } else {
         request = 0;
     }
@@ -258,7 +258,7 @@ void* CombatPathT_Generic_Flee_Standard_None::CreatePathingRequest_1408a4600() {
         return this->request;
     // addref the new object before publishing it
     if (request)
-        _InterlockedIncrement((volatile long*)&request->unk08);
+        _InterlockedIncrement((volatile long*)&request->refCount);
     this->request = request;
     if (!oldRequest)
         return request;  // src: GUESS (low)

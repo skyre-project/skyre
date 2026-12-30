@@ -111,11 +111,11 @@ namespace {
 struct Struct_14083c5e0_copy {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    int unk30;                          // 30
-    int unk34;                          // 34
-    int unk38;                          // 38
-    int unk3C;                          // 3C
-    int unk40;                          // 40
+    int minRange;                          // 30  src: GUESS (low) (field of CombatInventoryItemMagic)
+    int maxRange;                          // 34  src: GUESS (low) (field of CombatInventoryItemMagic)
+    int tacticalDuration;                          // 38  src: GUESS (low) (field of CombatInventoryItemMagic)
+    int power;                          // 3C  src: GUESS (low) (field of CombatInventoryItemMagic)
+    int currentAV;                          // 40  src: GUESS (low) (field of CombatInventoryItemMagic)
     unsigned char _pad_44[0x4];
     unsigned long long effect;  // 48  src: GUESS (medium)
 };
@@ -470,11 +470,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCast
         return 0;
     ((CombatInventoryItem*)copy)->Construct_14082cc90(this);  // base-class copy; this: GUESS (low)
     copy->unk00 = CombatInventoryItemMagic_vftable;  // provisional vtable until fixup below
-    copy->unk30 = *(int*)&this->minRange;
-    copy->unk34 = *(int*)&this->maxRange;
-    copy->unk38 = *(int*)&this->tacticalDuration;
-    copy->unk3C = *(int*)&this->power;
-    copy->unk40 = *(int*)&this->currentAV;
+    copy->minRange = *(int*)&this->minRange;
+    copy->maxRange = *(int*)&this->maxRange;
+    copy->tacticalDuration = *(int*)&this->tacticalDuration;
+    copy->power = *(int*)&this->power;
+    copy->currentAV = *(int*)&this->currentAV;
     copy->effect = (unsigned long long)this->effect;
     copy->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterScript_vftable;  // final vtable for the derived type
     return copy;  // this: GUESS (low)
@@ -1243,11 +1243,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemPotion_CombatMagicCast
         ((CombatInventoryItem*)item)->Construct_14082cc90(this);
         item->unk00 = CombatInventoryItemMagic_vftable;  // vtable set before copying trailing fields
         // raw view of source for field copies
-        item->unk30 = *(const int*)((const char*)this + 0x30);
-        item->unk34 = *(const int*)((const char*)this + 0x34);
-        item->unk38 = *(const int*)((const char*)this + 0x38);
-        item->unk3C = *(const int*)((const char*)this + 0x3C);
-        item->unk40 = *(const int*)((const char*)this + 0x40);
+        item->minRange = *(const int*)((const char*)this + 0x30);
+        item->maxRange = *(const int*)((const char*)this + 0x34);
+        item->tacticalDuration = *(const int*)((const char*)this + 0x38);
+        item->power = *(const int*)((const char*)this + 0x3C);
+        item->currentAV = *(const int*)((const char*)this + 0x40);
         item->effect = *(const unsigned long long*)((const char*)this + 0x48);
         item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable;  // final vtable for the derived class
         return item;
@@ -1667,11 +1667,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemMagic_CombatMagicCaste
         // vtable slot set to the base type first, then the derived one once fields are copied
         obj->unk00 = CombatInventoryItemMagic_vftable;
         // copied as 32-bit ints to keep the float fields' move width unchanged
-        obj->unk30 = *(int*)&this->minRange;
-        obj->unk34 = *(int*)&this->maxRange;
-        obj->unk38 = *(int*)&this->tacticalDuration;
-        obj->unk3C = *(int*)&this->power;
-        obj->unk40 = *(int*)&this->currentAV;
+        obj->minRange = *(int*)&this->minRange;
+        obj->maxRange = *(int*)&this->maxRange;
+        obj->tacticalDuration = *(int*)&this->tacticalDuration;
+        obj->power = *(int*)&this->power;
+        obj->currentAV = *(int*)&this->currentAV;
         obj->effect = (unsigned long long)this->effect;
         obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterArmor_vftable;
         return obj;  // src: GUESS (low)
@@ -2063,11 +2063,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemPotion_CombatMagicCast
     ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
     // Set vtable pointer for the base part, then copy trailing fields from this.
     clone->unk00 = CombatInventoryItemMagic_vftable;
-    clone->unk30 = *(int*)&this->minRange;
-    clone->unk34 = *(int*)&this->maxRange;
-    clone->unk38 = *(int*)&this->tacticalDuration;
-    clone->unk3C = *(int*)&this->power;
-    clone->unk40 = *(int*)&this->currentAV;
+    clone->minRange = *(int*)&this->minRange;
+    clone->maxRange = *(int*)&this->maxRange;
+    clone->tacticalDuration = *(int*)&this->tacticalDuration;
+    clone->power = *(int*)&this->power;
+    clone->currentAV = *(int*)&this->currentAV;
     clone->effect = (unsigned long long)this->effect;
     // Final vtable pointer for the derived type.
     clone->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_2;

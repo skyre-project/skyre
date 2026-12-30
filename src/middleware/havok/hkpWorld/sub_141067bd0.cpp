@@ -17,7 +17,7 @@ namespace {
 // Struct_141067bd0_rcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067bd0_rcObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067bd0_rcObj) == 0xC, "Struct_141067bd0_rcObj layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_141067bd0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067bd0_v5 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067bd0_v5) == 0x28, "Struct_141067bd0_v5 layout");
 }
@@ -45,11 +45,11 @@ static_assert(sizeof(Struct_141067bd0_v5) == 0x28, "Struct_141067bd0_v5 layout")
 namespace {
 // Struct_141067bd0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141067bd0_v9 {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned char unk20;  // 20
+    unsigned char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char ownerType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_141067bd0_v9) == 0x30, "Struct_141067bd0_v9 layout");
@@ -90,12 +90,12 @@ extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
     if (!phantomObject)
         return 0;
 
-    char* unk10 = phantomObject->unk10;
+    char* unk10 = phantomObject->world;
     char* newShape = (char*)refObject->referencedObject;
     WriteLockGuard guard(unk10);
 
-    Struct_141067bd0_v9* unk20 = (Struct_141067bd0_v9*)&phantomObject->unk20;
-    Struct_141067bd0_v10* unk00 = (Struct_141067bd0_v10*)unk20->unk00;
+    Struct_141067bd0_v9* unk20 = (Struct_141067bd0_v9*)&phantomObject->collidable;
+    Struct_141067bd0_v10* unk00 = (Struct_141067bd0_v10*)unk20->shape;
     bool changed = (newShape != (char*)unk00);
     if (changed) {
         char buf[0x20];
@@ -103,9 +103,9 @@ extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
         (*(VFunc10*)(*(char**)a1 + 0x10))(a1, buf, 0);
 
         if (unk10) {
-            uint8_t kind = unk20->unk28;
+            uint8_t kind = unk20->ownerType;
             if (kind == 1) {
-                char* entity = (char*)unk20 + (int8_t)unk20->unk20;
+                char* entity = (char*)unk20 + (int8_t)unk20->ownerOffset;
                 if (entity) {
                     unsigned char outByte;
                     hkpWorld_RemoveEntity(unk10, &outByte, entity);
@@ -114,7 +114,7 @@ extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
                     hkpWorld_addEntity((long long)unk10, (long long*)entity, 1);
                 }
             } else if (kind == 2) {
-                char* ent = (char*)unk20 + (int8_t)unk20->unk20;
+                char* ent = (char*)unk20 + (int8_t)unk20->ownerOffset;
                 if (ent) {
                     hkpWorld_RemovePhantom(unk10, ent);
                     typedef void(__fastcall * VFunc18)(char*, char*);
@@ -129,7 +129,7 @@ extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
 
         if (unk00) {
             Struct_141067bd0_rcObj* rcObj = (Struct_141067bd0_rcObj*)unk00->rcObj;
-            if (_InterlockedExchangeAdd((volatile long*)&rcObj->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&rcObj->refCount, -1) == 1) {
                 typedef void(__fastcall * VFunc08)(char*);
                 (*(VFunc08*)(*(char**)rcObj + 0x8))((char*)rcObj);
             }

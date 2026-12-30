@@ -5,7 +5,7 @@ namespace {
 // Struct_141569470_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141569470_self_b {
     unsigned char _pad_0[0x20];
-    bool unk20;  // 20
+    bool hasFence;  // 20  src: GUESS (medium)
 };
 }
 struct BSGeometry;
@@ -14,8 +14,8 @@ namespace {
 // Struct_141569470_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141569470_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x2E];  // +18
-    char unk46;  // 46
+    unsigned char geometryList[0x2E];  // +18  src: GUESS (medium)
+    char isInUse;  // 46  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141569470_entry) == 0x47, "Struct_141569470_entry layout");
 }
@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_141569470_entry) == 0x47, "Struct_141569470_entry la
 namespace {
 // Struct_141569470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141569470_self {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long count;                    // 10  src: GUESS (medium)
+    long long fenceIndex;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141569470_self) == 0x20, "Struct_141569470_self layout");
 }
@@ -54,14 +54,14 @@ struct LightArray_141569470 {
 // body: MUDCRAB (unmapped/support/BSShaderPropertyLightData_1569470.cpp)
 extern "C" void sub_141569470(Struct_141569470_self* self /* src: GUESS (low) */, BSTriShape* context /* src: GUESS (low) */) {
     LightArray_141569470& lights = *(LightArray_141569470*)self;
-    ((Struct_141569470_self_b*)self)->unk20 = (int)self->unk18 != -1;
+    ((Struct_141569470_self_b*)self)->hasFence = (int)self->fenceIndex != -1;
     // walk back over the pending entries down to the fence
-    for (unsigned int i = lights.size - 1; lights.size != 0 && i >= *(unsigned int*)&self->unk18 && i != 0xffffffffu; --i) {
+    for (unsigned int i = lights.size - 1; lights.size != 0 && i >= *(unsigned int*)&self->fenceIndex && i != 0xffffffffu; --i) {
         Struct_141569470_entry* const entry = lights.data[i];  // src: GUESS (medium)
-        if (entry->unk46 == 0) {
-            NiTListBase_Remove((void*)&entry->unk18[0], context, 0);
+        if (entry->isInUse == 0) {
+            NiTListBase_Remove((void*)&entry->geometryList[0], context, 0);
             lights.Erase(i);
         }
     }
-    *(int*)&self->unk18 = -1;
+    *(int*)&self->fenceIndex = -1;
 }

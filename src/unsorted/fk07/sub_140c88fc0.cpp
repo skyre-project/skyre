@@ -9,7 +9,7 @@ namespace {
 // Struct_140c88fc0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c88fc0_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int time;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c88fc0_cur) == 0xC, "Struct_140c88fc0_cur layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140c88fc0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c88fc0_curEnd {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int time;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c88fc0_curEnd) == 0xC, "Struct_140c88fc0_curEnd layout");
 }
@@ -30,10 +30,10 @@ namespace {
 // Struct_140c88fc0_shapeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c88fc0_shapeA {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
+    unsigned long long rays;           // 20  src: GUESS (medium)
     int numRays;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    float unk30;  // 30
+    float radius;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140c88fc0_shapeA) == 0x38, "Struct_140c88fc0_shapeA layout");
@@ -43,9 +43,9 @@ namespace {
 // Struct_140c88fc0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c88fc0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long currentEntry;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long endEntry;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c88fc0_tls) == 0x20, "Struct_140c88fc0_tls layout");
 }
@@ -94,11 +94,11 @@ struct CdPoint {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140c88fc0_input* input, void* collector) {
     Struct_140c88fc0_tls* tls = (Struct_140c88fc0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c88fc0_cur* cur = (Struct_140c88fc0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
+    Struct_140c88fc0_cur* cur = (Struct_140c88fc0_cur*)tls->currentEntry;
+    if ((uint64_t)cur < tls->endEntry) {
         *(const char**)cur = str_TtmultiRayCvx;
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)cur + 0x10;
+        cur->time = __rdtsc();
+        tls->currentEntry = (uint64_t)cur + 0x10;
     }
 
     const Struct_140c88fc0_shapeA* shapeA = (Struct_140c88fc0_shapeA*)bodyA[0];
@@ -108,7 +108,7 @@ extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140
     hkTransform_setMulInverseMul_a4460(aTb, (const __m128*)bodyB[2], (const __m128*)bodyA[2]);
 
     int numRays = shapeA->numRays;
-    const __m128* rays = (const __m128* const)shapeA->unk20;
+    const __m128* rays = (const __m128* const)shapeA->rays;
 
     RayCastInput rayIn;
     rayIn.filterInfo = 0;
@@ -192,10 +192,10 @@ extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140
     }
 
     Struct_140c88fc0_tls* tlsEnd = (Struct_140c88fc0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c88fc0_curEnd* curEnd = (Struct_140c88fc0_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
+    Struct_140c88fc0_curEnd* curEnd = (Struct_140c88fc0_curEnd*)tlsEnd->currentEntry;
+    if ((uint64_t)curEnd < tlsEnd->endEntry) {
         *(const char**)curEnd = str_Et;
-        curEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)curEnd + 0x10;
+        curEnd->time = __rdtsc();
+        tlsEnd->currentEntry = (uint64_t)curEnd + 0x10;
     }
 }

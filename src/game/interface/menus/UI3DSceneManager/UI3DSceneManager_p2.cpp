@@ -28,8 +28,8 @@ namespace {
 // Struct_1409894d0_scene: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409894d0_scene {
     unsigned char _pad_0[0x174];
-    unsigned char unk174[0x10];         // 174
-    unsigned int unk184;                // 184
+    unsigned char port[0x10];         // 174  src: GUESS (low) (field of NiCamera)
+    unsigned int lodAdjust;                // 184  src: GUESS (low) (field of NiCamera)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_1409894d0_scene_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409894d0_scene_b {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* camera;  // 18  src: GUESS (low) (field of BSCullingProcess)
 };
 }
 
@@ -45,11 +45,11 @@ namespace {
 // Struct_1409894d0_scene_c: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1409894d0_scene_c {
     unsigned char _pad_0[0x148];
-    void* unk148;  // 148
+    void* activeShadowSceneNode;  // 148  src: GUESS (low) (field of BSShaderAccumulator)
     unsigned char _pad_150[0x10];
-    unsigned long long unk160;  // 160
+    unsigned long long shadowLightNumber;  // 160  src: GUESS (low) (field of BSShaderAccumulator)
     unsigned char _pad_168[0x10];
-    signed char unk178;  // 178
+    signed char useShadowMask;  // 178  src: GUESS (low) (field of BSShaderAccumulator)
 };
 }
 
@@ -551,7 +551,7 @@ unsigned UI3DSceneManager::CreateUICamera() {
     void* block = allocMM(0x188);  // src: GUESS (low)
     NiCamera* cam = block ? NiCamera_ctor(block) : 0;  // src: GUESS (low)
     assignRef(&*(void**)&((UI3DSceneManager*)scene)->camera, cam);
-    _mm_storeu_ps((float*)&((Struct_1409894d0_scene*)*(void**)&((UI3DSceneManager*)scene)->camera)->unk174[0], _mm_load_ps((float*)kVec4_0_1_1_0));
+    _mm_storeu_ps((float*)&((Struct_1409894d0_scene*)*(void**)&((UI3DSceneManager*)scene)->camera)->port[0], _mm_load_ps((float*)kVec4_0_1_1_0));
     float fovConst = fDefaultFOV_Display;  // src: GUESS (low)
     NiCamera* camObj = (NiCamera*)*(void**)&((UI3DSceneManager*)scene)->camera;  // src: GUESS (medium)
     if (camObj) {
@@ -578,7 +578,7 @@ unsigned UI3DSceneManager::CreateUICamera() {
     camBytes->minNearPlaneDist = 1.0f;
     u64 zeroTime = 0;  // src: GUESS (low)
     NiAVObject_Update(camBytes, (NiUpdateData*)&zeroTime);
-    ((Struct_1409894d0_scene*)*(void**)&((UI3DSceneManager*)scene)->camera)->unk184 = 0;
+    ((Struct_1409894d0_scene*)*(void**)&((UI3DSceneManager*)scene)->camera)->lodAdjust = 0;
 
     block = allocMM(0x301F8);
     *(void**)&((UI3DSceneManager*)scene)->cullingProcess = block ? BSCullingProcess_ctor((BSCullingProcess*)block, 0) : 0;  // src: GUESS (low)
@@ -588,13 +588,13 @@ unsigned UI3DSceneManager::CreateUICamera() {
     block = allocMM(0x180);
     assignRef(&*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum, block ? BSShaderAccumulator_ctor(block, 0x63) : 0);  // src: GUESS (low)
 
-    ((Struct_1409894d0_scene_b*)*(void**)&((UI3DSceneManager*)scene)->cullingProcess)->unk18 = *(void**)&((UI3DSceneManager*)scene)->camera;
+    ((Struct_1409894d0_scene_b*)*(void**)&((UI3DSceneManager*)scene)->cullingProcess)->camera = *(void**)&((UI3DSceneManager*)scene)->camera;
     block = allocMM(0x308);
     ShadowSceneNode* container = block ? ShadowSceneNode_ctor(block, 8, 8, 4, 0, 0, 0) : 0;  // src: GUESS (medium)
     *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode = container;
     container->sceneGraphIndex = 1;
     BSShaderManager_SetShadowSceneNode((void*)1, container);
-    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->unk148 = *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode;
+    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->activeShadowSceneNode = *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode;
     (*(void**)&((BSShaderAccumulator*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->activeShadowSceneNode) = *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode;
     (*(signed char*)&((BSShaderAccumulator*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->drawDecals) = 0;
     (*(signed char*)&((BSShaderAccumulator*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->drawBlendedDecals) = 0;
@@ -608,8 +608,8 @@ unsigned UI3DSceneManager::CreateUICamera() {
         *slot++ = entry;
         --remaining;
     } while (remaining);
-    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->unk178 = 0;
-    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->unk160 = 0xFFFF;
+    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->useShadowMask = 0;
+    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->shadowLightNumber = 0xFFFF;
     return oldTag;
 }
 

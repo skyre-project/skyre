@@ -27,8 +27,8 @@ namespace {
 // Struct_141524370_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141524370_obj {
     unsigned char _pad_0[0xA0];
-    unsigned long long unkA0;           // A0
-    unsigned int unkA8;                 // A8
+    unsigned long long tintColor;           // A0  src: GUESS (low)
+    unsigned int tintColorBlue;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_141524370_obj) == 0xB0, "Struct_141524370_obj layout");
@@ -94,7 +94,7 @@ BSLightingShaderMaterial* BSLightingShaderMaterialBase::CreateOnScrapHeap(int sh
         if (obj) {
             BSLightingShaderMaterialBase_ctor((BSLightingShaderMaterialBase*)obj);
             *(char**)obj = BSLightingShaderMaterialGlowmap_vftable;
-            obj->unkA0 = 0;
+            obj->tintColor = 0;
             material = (BSLightingShaderMaterialBase*)obj;
         } else {
             material = nullptr;
@@ -106,7 +106,7 @@ BSLightingShaderMaterial* BSLightingShaderMaterialBase::CreateOnScrapHeap(int sh
         if (obj) {
             BSLightingShaderMaterialBase_ctor((BSLightingShaderMaterialBase*)obj);
             *(char**)obj = BSLightingShaderMaterialParallax_vftable;
-            obj->unkA0 = 0;
+            obj->tintColor = 0;
             material = (BSLightingShaderMaterialBase*)obj;
         } else {
             material = nullptr;
@@ -128,8 +128,8 @@ BSLightingShaderMaterial* BSLightingShaderMaterialBase::CreateOnScrapHeap(int sh
         if (obj) {
             BSLightingShaderMaterialBase_ctor((BSLightingShaderMaterialBase*)obj);
             *(char**)obj = BSLightingShaderMaterialHairTint_vftable;
-            obj->unkA0 = *(unsigned long long*)NiColor_WHITE;  // default tint (1,1,1)
-            obj->unkA8 = *(unsigned*)g_Sky_ctor_float;
+            obj->tintColor = *(unsigned long long*)NiColor_WHITE;  // default tint (1,1,1)
+            obj->tintColorBlue = *(unsigned*)g_Sky_ctor_float;
             material = (BSLightingShaderMaterialBase*)obj;
         } else {
             material = nullptr;
@@ -159,7 +159,7 @@ BSLightingShaderMaterial* BSLightingShaderMaterialBase::CreateOnScrapHeap(int sh
         if (obj) {
             BSLightingShaderMaterialBase_ctor((BSLightingShaderMaterialBase*)obj);
             *(char**)obj = BSLightingShaderMaterialSnow_vftable;
-            _mm_storeu_si128((__m128i*)&obj->unkA0,
+            _mm_storeu_si128((__m128i*)&obj->tintColor,
                              _mm_loadu_si128((const __m128i*)NiColorA_WHITE));
             material = (BSLightingShaderMaterialBase*)obj;
         } else {

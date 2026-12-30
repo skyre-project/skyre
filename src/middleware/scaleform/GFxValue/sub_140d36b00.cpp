@@ -10,10 +10,10 @@ namespace {
 // Struct_140d36b00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d36b00_a1 {
     unsigned char _pad_0[0xB8];
-    void* unkB8;                        // B8
+    void* prev;                        // B8  src: GUESS (medium)
     void* next;                        // C0  src: GUESS (low)
     unsigned char _pad_C8[0x20];
-    unsigned int unkE8;  // E8
+    unsigned int flags;  // E8  src: GUESS (medium)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_140d36b00_a1) == 0xF0, "Struct_140d36b00_a1 layout");
@@ -26,9 +26,9 @@ __forceinline bool test_bit19(uint32_t v) {
 }
 
 extern "C" void sub_140d36b00(Struct_140d36b00_a1* self /* src: GUESS (medium) */, GFxMovieRoot* movieRoot) {
-    if (test_bit19(self->unkE8)) {
+    if (test_bit19(self->flags)) {
         if (!test_bit19(movieRoot->Flags)) {
-            Struct_140d310b0* i = (Struct_140d310b0*)self->unkB8;
+            Struct_140d310b0* i = (Struct_140d310b0*)self->prev;
             while (i) {
                 if (test_bit19(i->unkE8))
                     break;
@@ -40,7 +40,7 @@ extern "C" void sub_140d36b00(Struct_140d36b00_a1* self /* src: GUESS (medium) *
             else
                 *(void**)&movieRoot->pPlayListOptHead = next;
         }
-        self->unkE8 &= ~0x80000u;
+        self->flags &= ~0x80000u;
         self->next = nullptr;
         movieRoot->Flags |= 0x400u;
     }

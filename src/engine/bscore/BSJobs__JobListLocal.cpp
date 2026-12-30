@@ -14,7 +14,7 @@ namespace {
 // Struct_140ebc170_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ebc170_self_h {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70
+    unsigned char activeCounts[0x8];  // 70  src: GUESS (medium)
 };
 }
 
@@ -91,7 +91,7 @@ namespace {
 // Struct_140ebc170_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ebc170_unk00_el {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* jobArgument;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebc170_unk00_el) == 0x10, "Struct_140ebc170_unk00_el layout");
 }
@@ -133,14 +133,14 @@ namespace {
 // Struct_140ebbe30_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ebbe30_self_h {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70
+    unsigned char activeCounts[0x8];  // 70  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140ebbe30_sibling: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebbe30_sibling {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int ringIndex;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebbe30_sibling) == 0xCC, "Struct_140ebbe30_sibling layout");
 }
@@ -275,7 +275,7 @@ unsigned BSJobs__JobListLocal::RunJobsInternal(unsigned unused2 /* src: GUESS (h
         entryIndex = cursor[4];
         if (entryIndex > head)
             break;
-        entryTag = ((Struct_140ebc170_unk00_el*)self->unk00)[entryIndex].unk08;
+        entryTag = ((Struct_140ebc170_unk00_el*)self->unk00)[entryIndex].jobArgument;
         if (entryTag == BSJobs_JobListLocal_JOB_SIGNAL)
             ++cursor[3];
         else if (entryTag == BSJobs_JobListLocal_JOB_SYNCHRONIZE)
@@ -296,7 +296,7 @@ unsigned BSJobs__JobListLocal::RunJobsInternal(unsigned unused2 /* src: GUESS (h
                 if (eventPtr)
                     SetEvent(*eventPtr);
                 done = 1;
-                _InterlockedDecrement64(&((volatile long long*)((Struct_140ebc170_self_h*)self)->unk70)[self->unkC8]);
+                _InterlockedDecrement64(&((volatile long long*)((Struct_140ebc170_self_h*)self)->activeCounts)[self->unkC8]);
                 result |= 2u;
             }
         }
@@ -481,12 +481,12 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
         }
         *tlsSlot = savedTag;
         if (sibling)
-            *(void**)&self->unkA8 = &((unsigned long long*)sibling)[sibling->unkC8 + 0xE];
+            *(void**)&self->unkA8 = &((unsigned long long*)sibling)[sibling->ringIndex + 0xE];
         else
             *(void**)&self->unkA8 = 0;
         unsigned ringIndex = (self->unkC8 + 1) & 3;  // src: GUESS (medium)
         self->unkC8 = ringIndex;
-        ((unsigned long long*)((Struct_140ebbe30_self_h*)self)->unk70)[ringIndex] = 1;
+        ((unsigned long long*)((Struct_140ebbe30_self_h*)self)->activeCounts)[ringIndex] = 1;
         if (!wait) {
             BSResource_WorkerGroup_Run(self);
             return;

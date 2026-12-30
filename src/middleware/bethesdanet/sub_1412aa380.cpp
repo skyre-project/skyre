@@ -8,10 +8,10 @@ namespace {
 // Struct_1412aa380_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aa380_v2 {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    long long unk78;                    // 78
+    long long callback;                    // 08  src: GUESS (medium)
+    long long callbackDeleter;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long params;                    // 78  src: GUESS (low)
     unsigned char _pad_80[0x1D90];
     long long unk1E10;                  // 1E10
     char unk1E18;                       // 1E18
@@ -45,7 +45,7 @@ extern "C" char* sub_1412aa380(long long* source /* src: GUESS (medium) */) {
     void* callable = (void*)source[1];
     if (callable) {
         movedPair = (*(long long* (**)(void*, PairGuard*, char*, int))(*(char**)callable + 0x10))(
-            callable, &saved, (char*)&result->unk18, 0x60);
+            callable, &saved, (char*)&result->inlineStorage, 0x60);
         cleanupFlags = 1;
         unk08 = *movedPair;
     } else {
@@ -54,8 +54,8 @@ extern "C" char* sub_1412aa380(long long* source /* src: GUESS (medium) */) {
         cleanupFlags = 2;
         unk08 = 0;
     }
-    result->unk08 = unk08;
-    result->unk10 = movedPair[1];
+    result->callback = unk08;
+    result->callbackDeleter = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     if (cleanupFlags & 2) {
@@ -65,9 +65,9 @@ extern "C" char* sub_1412aa380(long long* source /* src: GUESS (medium) */) {
     }
     if ((cleanupFlags & 1) && saved.fn)
         saved.fn(saved.p);
-    bnet_CallbackParams_ctor(&result->unk78, nullptr, nullptr, nullptr);
+    bnet_CallbackParams_ctor(&result->params, nullptr, nullptr, nullptr);
     result->unk1E18 = 0;
-    result->unk78 = source[0xF];
+    result->params = source[0xF];
     result->unk1E10 = source[0x3C2];
     result->unk00 = vtbl_141ad8238;
     return (char*)result;

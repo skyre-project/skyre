@@ -18,9 +18,9 @@ namespace {
 struct Struct_140e16700_a2 {
     Struct_140e16700_unk00* unk00;  // 00
     unsigned char _pad_8[0x48];
-    void* unk50;  // 50
+    void* rangeData;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x4];
-    unsigned int unk5C;  // 5C
+    unsigned int rangeOffset;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e16700_a2) == 0x60, "Struct_140e16700_a2 layout");
 }
@@ -59,8 +59,8 @@ extern "C" void* sub_140e16700(void* stringOut /* src: GUESS (medium) */, Struct
     typedef uint32_t(__fastcall * GetCountFn)(void*);
     if ((*(GetCountFn*)(rangeSource->unk00)->unk70)(rangeSource) != 0) {
         do {
-            uint32_t offset = rangeSource->unk5C + 8 * i;
-            uint8_t* base = *(uint8_t**)rangeSource->unk50;
+            uint32_t offset = rangeSource->rangeOffset + 8 * i;
+            uint8_t* base = *(uint8_t**)rangeSource->rangeData;
             uint32_t offset1 = offset + 1;
 
             if (!hasRange) {

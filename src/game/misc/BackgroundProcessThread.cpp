@@ -19,7 +19,7 @@ namespace {
 struct Struct_140194e00_a0_2 {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long count;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_140194e00_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140194e00_r {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int state;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140194e00_r) == 0x10, "Struct_140194e00_r layout");
 }
@@ -45,8 +45,8 @@ namespace {
 // Struct_140194e00_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140194e00_res {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
+    int taskState;                          // 0C  src: GUESS (low) (field of IOTask)
+    unsigned int priority;                 // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140194e00_res) == 0x14, "Struct_140194e00_res layout");
 }
@@ -77,7 +77,7 @@ static __forceinline void recUnlock(unsigned long* p) {
 static __forceinline char scanQueues(long long* q, long long** pres) {
     char found = 0;
     unsigned long long i = 0;
-    if ((int)((Struct_140194e00_a0_2*)q)->unk10 != 0) {
+    if ((int)((Struct_140194e00_a0_2*)q)->count != 0) {
         do {
             long long lv = ((long long*)*(long long*)&((SynchronizedPriorityQueue*)q)->queues)[i];
             unsigned long* lk = 0;
@@ -138,7 +138,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
         Struct_140194e00_res* res = 0;
         long long* q = (long long*)this->taskQueue;
         bool wait = false;
-        if ((int)((Struct_140194e00_a0_2*)q)->unk10 == 0) {
+        if ((int)((Struct_140194e00_a0_2*)q)->count == 0) {
             wait = true;
         } else {
             scanQueues(q, (long long**)&res);
@@ -149,15 +149,15 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
                     if ((char)this->exit != 0) break;
                     WaitForSingleObject(this->semaphoreHandle, 0xffffffff);
                     Struct_140194e00_r* r = (Struct_140194e00_r*)res;
-                    int st = res->unk0C;
+                    int st = res->taskState;
                     if (st != 6) {
-                        bool took = (_InterlockedCompareExchange((long*)&res->unk0C, 3, st) == st);
+                        bool took = (_InterlockedCompareExchange((long*)&res->taskState, 3, st) == st);
                         if (took) {
                             char c = ((IOTask*)res)->Process();
                             if (c != 0) {
                                 _InterlockedExchangeAdd((long*)((long long*)r + 1), 1);
                                 long long* g = *(long long**)&pIOManager->postProcessQueue;
-                                long long lv = ((long long*)((SynchronizedPriorityQueue*)g)->queues)[((unsigned long long)res->unk10 >> 0x10) & 0xff];
+                                long long lv = ((long long*)((SynchronizedPriorityQueue*)g)->queues)[((unsigned long long)res->priority >> 0x10) & 0xff];
                                 unsigned long* lk = 0;
                                 BSAutoLock_BSSpinLock_ctor(&lk, lv + 0x34);
                                 long long h = SynchronizedQueue_GetThreadInterface_9cdb0(lv);
@@ -169,7 +169,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
                                 if ((int)prev == 1)
                                     ((PolymorphicObject*)res)->DeletingDtor(1);
                             }
-                            _InterlockedCompareExchange((long*)&r->unk0C, 5, 3);
+                            _InterlockedCompareExchange((long*)&r->state, 5, 3);
                         }
                     }
                     q = (long long*)this->taskQueue;

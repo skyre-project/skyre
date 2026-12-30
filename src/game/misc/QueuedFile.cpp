@@ -26,7 +26,7 @@ namespace {
 // Struct_140fc8190_children: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fc8190_children {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char childArray[0x8];  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8190_children) == 0x10, "Struct_140fc8190_children layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140fc8190_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc8190_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8190_arr) == 0x10, "Struct_140fc8190_arr layout");
 }
@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_140fc7a10_child) == 0x40, "Struct_140fc7a10_child la
 namespace {
 // Struct_140fc8190_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc8190_slot {
-    void* unk00;  // 00
+    void* child;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8190_slot) == 0x8, "Struct_140fc8190_slot layout");
 }
@@ -271,7 +271,7 @@ void QueuedFile::SetParent(QueuedReference* newParent /* src: GUESS (high) */) {
         _InterlockedIncrement((volatile long*)&this->refCount);
         RefRelease keepAlive{((char*)this)};  // src: GUESS (medium)
         if (this) {
-            Struct_140fc8190_arr* arr = (Struct_140fc8190_arr*)((Struct_140fc8190_children*)curParent->children)->unk08;  // src: GUESS (medium)
+            Struct_140fc8190_arr* arr = (Struct_140fc8190_arr*)((Struct_140fc8190_children*)curParent->children)->childArray;  // src: GUESS (medium)
             FunctorObj functor;  // src: GUESS (medium)
             functor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_vftable;
             functor.p = (unsigned*)arr;
@@ -281,14 +281,14 @@ void QueuedFile::SetParent(QueuedReference* newParent /* src: GUESS (high) */) {
                 unsigned* data;  // src: GUESS (medium)
                 // High bit of arr[0] selects inline storage (arr+2) versus a heap pointer at arr+2.
                 if ((((unsigned*)arr)[0] & 0x80000000u) == 0)
-                    data = (unsigned int*)arr->unk08;
+                    data = (unsigned int*)arr->entries;
                 else
-                    data = (unsigned int*)&arr->unk08;
+                    data = (unsigned int*)&arr->entries;
                 Struct_140fc8190_slot* slot = ARRAY_ELEMENT(Struct_140fc8190_slot, data, idx);  // src: GUESS (medium)
-                slot->unk00 = this;
+                slot->child = this;
                 if (this)
                     _InterlockedIncrement((volatile long*)&this->refCount);
-                slot->unk00 = this;
+                slot->child = this;
             }
         }
     }

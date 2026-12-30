@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ac90e0_a2_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ac90e0_a2_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char motorGain[0x20];  // 00  src: GUESS (low)
 };
 }
 
@@ -15,9 +15,9 @@ namespace {
 // Struct_140ac90e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac90e0_node {
     unsigned char _pad_0[0xC2];
-    unsigned char unkC2;  // C2
+    unsigned char isMotorEnabled;  // C2  src: GUESS (medium)
     unsigned char _pad_C3[0xD];
-    unsigned long long unkD0;  // D0
+    unsigned long long motor;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac90e0_node) == 0xD8, "Struct_140ac90e0_node layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_140ac90e0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac90e0_rec {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* constraintInstance;                        // 10  src: GUESS (low)
+    char* constraintData;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac90e0_rec) == 0x20, "Struct_140ac90e0_rec layout");
 }
@@ -50,10 +50,10 @@ extern "C" int sub_140ac90e0(hkbRagdollDriver* self, char* pose /* src: GUESS (m
         if (idx < 0)
             continue;
         Struct_140ac90e0_rec* rec = (Struct_140ac90e0_rec*)((char**)t->constraints.data)[idx];
-        if (!rec || !rec->unk10)
+        if (!rec || !rec->constraintInstance)
             continue;
         long long sel = selectors[k];
-        Struct_140ac90e0_node* node = (Struct_140ac90e0_node*)rec->unk18;
+        Struct_140ac90e0_node* node = (Struct_140ac90e0_node*)rec->constraintData;
         float* ent = (sel == -1) ? nullptr : (float*)&((Struct_140ac90e0_a2_el*)pose)[sel];
         float w = weights[k];
         bool zero = !ent || !(*ent < 0.0f || *ent > 0.0f) || !(w < 0.0f || w > 0.0f);
@@ -61,13 +61,13 @@ extern "C" int sub_140ac90e0(hkbRagdollDriver* self, char* pose /* src: GUESS (m
         char* arg = nullptr;
         if (kind == 2) {
             if (zero) {
-                if (node->unkC2)
+                if (node->isMotorEnabled)
                     hkpLimitedHingeConstraintData_setMotorEnabled((char*)node, (char*)rec, nullptr);
                 continue;
             }
-            if (!node->unkC2)
+            if (!node->isMotorEnabled)
                 hkpLimitedHingeConstraintData_setMotorEnabled((char*)node, (char*)rec, (char*)1);
-            arg = (char*)node->unkD0;
+            arg = (char*)node->motor;
         } else if (kind == 7) {
             char tmp[0x60];
             if (zero) {

@@ -241,10 +241,10 @@ namespace {
 // Struct_140f6b530_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6b530_entry {
     float time;                        // 00  src: GUESS (low)
-    unsigned char unk04[0x20];          // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x10];          // 24  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0xC];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char localTransform[0x20];          // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char deltaTranslate[0x10];          // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char deltaRotateX[0xC];           // 34  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char deltaScale[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6b530_entry) == 0x48, "Struct_140f6b530_entry layout");
 }
@@ -634,7 +634,7 @@ char NiBlendAccumTransformInterpolator::StoreSingleValue(float time /* src: GUES
         interp = *(char**)((char*)this->interpArray + 0x20 * slot);
         if (entry->time != time) {
             if (time < entry->time) {
-                if (fl((char*)&entry->unk40) == negMax && fl((char*)&entry->unk34) == negMax && fl((char*)&entry->unk24) == negMax) {
+                if (fl((char*)&entry->deltaScale) == negMax && fl((char*)&entry->deltaRotateX) == negMax && fl((char*)&entry->deltaTranslate) == negMax) {
                     (*(void (**)(void*, void*, void*))(*(char**)interp + 0x190))(interp, &endKeyBits, &beginKeyBits);
                     initRec(&recBegin);
                     (*(void (**)(void*, float, void*, void*))(*(char**)interp + 0x128))(interp, *(float*)&endKeyBits, interpTarget, &recBegin);
@@ -643,14 +643,14 @@ char NiBlendAccumTransformInterpolator::StoreSingleValue(float time /* src: GUES
                     initRec(&recMid);
                     NiQuatTransform_HierInvert(&recBegin, &recMid);
                     rec = (Rec*)NiQuatTransform_HierApply(&recEnd, &scratch, &recMid);
-                    copyRec((char*)&entry->unk24, (const char*)rec);
+                    copyRec((char*)&entry->deltaTranslate, (const char*)rec);
                 }
                 if (fl((char*)&this->accumulatedTransformValueScale) != negMax || fl((char*)&this->accumulatedTransformValueRotateX) != negMax || fl((char*)&this->accumulatedTransformValueTranslate) != negMax) {
-                    copied = (Struct_140f6b530_copied*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslate.x, &scratch, &entry->unk24);
+                    copied = (Struct_140f6b530_copied*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslate.x, &scratch, &entry->deltaTranslate);
                     copyRec((char*)&this->accumulatedTransformValueTranslate, (const char*)copied);
                 }
             }
-            (*(void (**)(void*, float, void*, void*))(*(char**)interp + 0x128))(interp, time, interpTarget, &entry->unk04);
+            (*(void (**)(void*, float, void*, void*))(*(char**)interp + 0x128))(interp, time, interpTarget, &entry->localTransform);
         }
         entry->time = time;
         if (((char*)this)[0x70])

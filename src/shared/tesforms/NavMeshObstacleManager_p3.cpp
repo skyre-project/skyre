@@ -355,22 +355,22 @@ namespace {
 // Struct_1404cf4a0_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404cf4a0_body {
     unsigned char _pad_0[0x170];
-    float unk170;  // 170
+    float rotationRowX;  // 170  src: GUESS (medium)
     unsigned char _pad_174[0xC];
-    float unk180;  // 180
+    float rotationRowY;  // 180  src: GUESS (medium)
     unsigned char _pad_184[0xC];
-    float unk190;  // 190
+    float rotationRowZ;  // 190  src: GUESS (medium)
     unsigned char _pad_194[0xC];
-    float unk1A0;  // 1A0
+    float translation;  // 1A0  src: GUESS (medium)
     unsigned char _pad_1A4[0x3C];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char quaternion[0x8];  // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1404cf4a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cf4a0_this {
     unsigned char _pad_0[0x24];
-    float unk24;  // 24
+    float centerY;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x71];
     unsigned char exterior;  // 99  // src: FO4_PDB (confidence: medium) (BSNavmeshObstacleData::bExterior)
     unsigned char _pad_9A[0x2];
@@ -409,16 +409,16 @@ namespace {
 // Struct_1404d0e00_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d0e00_item {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int state;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* owner;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d0e00_item) == 0x20, "Struct_1404d0e00_item layout");
 }
 namespace {
 // Struct_1404d0e00_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d0e00_res {
-    void* unk00;  // 00
+    void* navMesh;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d0e00_res) == 0x8, "Struct_1404d0e00_res layout");
 }
@@ -427,11 +427,11 @@ namespace {
 struct Struct_1404d0e00_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    long unk30;  // 30
+    long refCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC4];
-    void* unkF8;  // F8
+    void* obstacles;  // F8  src: GUESS (medium)
     unsigned char _pad_100[0x8];
-    unsigned int unk108;  // 108
+    unsigned int obstacleCount;  // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1404d0e00_obj) == 0x110, "Struct_1404d0e00_obj layout");
@@ -848,10 +848,10 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
         return false;
 
     const float kScale = 69.99124908447266f;  // src: GUESS (medium) (Havok->game unit factor)
-    const float* rowX = &body->unk170;  // src: GUESS (medium) (rotation row 0)
-    const float* rowY = &body->unk180;  // src: GUESS (medium) (rotation row 1)
-    const float* rowZ = &body->unk190;  // src: GUESS (medium) (rotation row 2)
-    const float* tr = &body->unk1A0;  // src: GUESS (medium) (translation)
+    const float* rowX = &body->rotationRowX;  // src: GUESS (medium) (rotation row 0)
+    const float* rowY = &body->rotationRowY;  // src: GUESS (medium) (rotation row 1)
+    const float* rowZ = &body->rotationRowZ;  // src: GUESS (medium) (rotation row 2)
+    const float* tr = &body->translation;  // src: GUESS (medium) (translation)
 
     NiTransformL M;  // src: GUESS (medium) (world transform)
     M.m[0] = rowX[0];
@@ -882,8 +882,8 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
 
     *(float*)&self->centerX = M.t[0];
     *(float*)&self->centerZ = M.t[2];
-    ((Struct_1404cf4a0_this*)self)->unk24 = M.t[1];
-    memcpy(&self->rotHandle, &body->unk1E0, 16);
+    ((Struct_1404cf4a0_this*)self)->centerY = M.t[1];
+    memcpy(&self->rotHandle, &body->quaternion, 16);
 
     // pick the rotation column with the largest |z| (sign-corrected)
     float vx, vy, vz, sgn;  // src: GUESS (low) (picked column and its sign)
@@ -981,7 +981,7 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
         for (int j = 0; j < 8; ++j) {  // src: GUESS (high) (corner index)
             float kx = K[j][0], ky = K[j][1], kz = K[j][2];  // src: GUESS (low) (frame B corner)
             W[j][0] = ((ky * b1 + B[0] * kx) + kz * b2) + tx;
-            W[j][1] = ((kx * b3 + ky * b4) + kz * b5) + ((Struct_1404cf4a0_this*)self)->unk24;
+            W[j][1] = ((kx * b3 + ky * b4) + kz * b5) + ((Struct_1404cf4a0_this*)self)->centerY;
             W[j][2] = ((kx * b6 + ky * b7) + kz * b8) + (*(float*)&self->centerZ);
         }
     }
@@ -993,7 +993,7 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
                 if (nearBorder(v)) {
                     W[j][axis] = v + 30.0f;
                     float dx = W[j][0] - *(float*)&self->centerX;  // src: GUESS (low) (offset from origin)
-                    float dy = W[j][1] - ((Struct_1404cf4a0_this*)self)->unk24;  // src: GUESS (low) (offset from origin)
+                    float dy = W[j][1] - ((Struct_1404cf4a0_this*)self)->centerY;  // src: GUESS (low) (offset from origin)
                     float dz = W[j][2] - (*(float*)&self->centerZ);  // src: GUESS (low) (offset from origin)
                     K[j][0] = (dy * b3 + B[0] * dx) + dz * b6;
                     K[j][1] = (dy * b4 + b1 * dx) + dz * b7;
@@ -1151,24 +1151,24 @@ void NavMeshObstacleManager::CheckTasks() {
                                 {
                                     RefPtr30 tmp;
                                     Struct_1404d0e00_res* res = (Struct_1404d0e00_res*)NavMeshArray_GetNavMeshByIndex((char*)arr, (void**)&tmp.p, idx);
-                                    obj = (Struct_1404d0e00_obj*)res->unk00;
+                                    obj = (Struct_1404d0e00_obj*)res->navMesh;
                                     if (obj) {
-                                        _InterlockedIncrement(&obj->unk30);
+                                        _InterlockedIncrement(&obj->refCount);
                                     }
                                 }
 
                                 unsigned int j = 0;
-                                if (obj->unk108 > 0) {
+                                if (obj->obstacleCount > 0) {
                                     do {
-                                        Struct_1404d0e00_item* item = (Struct_1404d0e00_item*)*(char**)((char*)obj->unkF8 + j * 8);
-                                        if (item->unk10 == 1) {
-                                            RefPtr08 sub((char*)item->unk18);
+                                        Struct_1404d0e00_item* item = (Struct_1404d0e00_item*)*(char**)((char*)obj->obstacles + j * 8);
+                                        if (item->state == 1) {
+                                            RefPtr08 sub((char*)item->owner);
                                         }
                                         ++j;
-                                    } while (j < obj->unk108);
+                                    } while (j < obj->obstacleCount);
                                 }
 
-                                if (_InterlockedExchangeAdd(&obj->unk30, -1) == 1) {
+                                if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
                                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                                 }
                                 ++idx;

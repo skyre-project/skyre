@@ -8,12 +8,12 @@ namespace {
 // Struct_140918300_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140918300_a1 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 0C  src: GUESS (medium)
     void* chainEnd;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140918300_a1) == 0x28, "Struct_140918300_a1 layout");
 }
@@ -53,12 +53,12 @@ extern "C" char sub_140918300(Struct_140918300_a1* object /* src: GUESS (low) */
     curHashValue = hashValue;
 
 top:
-    unk20 = (Node*)object->unk20;
+    unk20 = (Node*)object->entries;
     if (!unk20) {
         BSScatterTable_Grow_24bc0((char*)object);
         goto top;
     }
-    slotMask = object->unk04 - 1;
+    slotMask = object->capacity - 1;
     homeSlot = unk20 + (curHashValue & slotMask);
     if (homeSlot->next) {
         next = unk20 + (curHashValue & slotMask);
@@ -69,28 +69,28 @@ top:
             }
             next = next->next;
         } while (next != (Node*)object->chainEnd);
-        unk08 = object->unk08;
+        unk08 = object->freeCount;
         emptySlot = 0;
         if (!unk08) {
             BSScatterTable_Grow_24bc0((char*)object);
             goto top;
         }
-        unk0C = object->unk0C;
+        unk0C = object->lastFreeIndex;
         do {
             unk0C = slotMask & (unk0C - 1);
-            object->unk0C = unk0C;
+            object->lastFreeIndex = unk0C;
             freeSlot = unk20 + unk0C;
             if (freeSlot->next)
                 freeSlot = emptySlot;
             emptySlot = freeSlot;
         } while (!freeSlot);
-        object->unk08 = unk08 - 1;
+        object->freeCount = unk08 - 1;
         if (!emptySlot) {
             BSScatterTable_Grow_24bc0((char*)object);
             goto top;
         }
         BSCRC32_CRC_4Bytes(&occupantHash, homeSlot->key);
-        entry = unk20 + (occupantHash & (unsigned)(object->unk04 - 1));
+        entry = unk20 + (occupantHash & (unsigned)(object->capacity - 1));
         if (homeSlot == entry) {
             reloadedNext = homeSlot->next;
             emptySlot->key = *keyPtr;
@@ -112,7 +112,7 @@ top:
         homeSlot->key = *keyPtr;
         homeSlot->val = *valuePtr;
         homeSlot->next = chainEnd;
-        --object->unk08;
+        --object->freeCount;
     }
     return 1;
 }

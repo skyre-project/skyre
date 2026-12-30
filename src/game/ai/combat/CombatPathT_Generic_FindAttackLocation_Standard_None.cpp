@@ -61,15 +61,15 @@ static_assert(sizeof(Struct_140890ac0_src_2) == 0x168, "Struct_140890ac0_src_2 l
 namespace {
 // Struct_140890990_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140890990_request {
-    void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* sharedRef;                       // 118  src: GUESS (low)
-    int unk120;                         // 120
+    int searchCenterX;                         // 120  src: GUESS (low)
     int searchCenterY;                         // 124  src: GUESS (medium)
     int searchCenterZ;                         // 128  src: GUESS (medium)
     int unk12C;                         // 12C
-    unsigned char unk130[0x30];         // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    unsigned char visitedCells[0x30];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char searchPolicy[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140890990_request) == 0x168, "Struct_140890990_request layout");
 }
@@ -293,18 +293,18 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
     request = (Struct_140890990_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, 0);  // src: GUESS (low)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
+        request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
         request->sharedRef = *(void**)&this->unk40;
         sharedRef = *(char**)&this->unk40;
         if (sharedRef)
             _InterlockedIncrement((volatile long*)(sharedRef + 8));
         request->sharedRef = sharedRef;
-        request->unk120 = this->unk48;
+        request->searchCenterX = this->unk48;
         request->searchCenterY = this->searchCenterY;
         request->searchCenterZ = this->searchCenterZ;
         request->unk12C = this->unk54;
-        CopyScatterTable(&request->unk130, &this->visitedCells);  // src: GUESS (low)
-        _mm_storeu_si128((__m128i*)&request->unk160, _mm_loadu_si128((__m128i*)((Struct_140890610_this*)this)->unk88));
+        CopyScatterTable(&request->visitedCells, &this->visitedCells);  // src: GUESS (low)
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_140890610_this*)this)->unk88));
     } else {
         request = 0;
     }
@@ -313,7 +313,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
         return this->request;
     // take a reference for the slot, then release the previous occupant
     if (request)
-        _InterlockedIncrement((volatile long*)&request->unk08);
+        _InterlockedIncrement((volatile long*)&request->refCount);
     this->request = request;
     if (!prevRequest)
         return request;  // src: GUESS (low)

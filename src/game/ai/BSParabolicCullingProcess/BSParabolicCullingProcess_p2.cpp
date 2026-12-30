@@ -11,13 +11,13 @@ namespace {
 // Struct_141586c90_world: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_141586c90_world {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float forwardY;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    float unk18;  // 18
+    float forwardZ;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x8];
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int posX;                          // 24  src: GUESS (low)
+    int posY;                          // 28  src: GUESS (low)
+    int posZ;                          // 2C  src: GUESS (low)
 };
 }
 struct NiPoint3;
@@ -45,17 +45,17 @@ void BSParabolicCullingProcess::SetCamera(NiCamera* cam /* src: GUESS (medium) *
     char tmp[36];  // src: GUESS (low)
     // world translate-relevant column of the camera's world transform
     pos[0] = *(float*)&cam->world;
-    pos[1] = ((Struct_141586c90_world*)(&cam->world))->unk0C;
-    pos[2] = ((Struct_141586c90_world*)(&cam->world))->unk18;
+    pos[1] = ((Struct_141586c90_world*)(&cam->world))->forwardY;
+    pos[2] = ((Struct_141586c90_world*)(&cam->world))->forwardZ;
     float* planeCoeffs = (float*)NiPlane_ctor_f74a0(tmp, (const NiPoint3*)pos, (const NiPoint3*)(((unsigned char*)&cam->world) + 0x24));  // src: GUESS (medium)
     this->equatorialPlane.normal.x = planeCoeffs[0];
     this->equatorialPlane.normal.y = planeCoeffs[1];
     this->equatorialPlane.normal.z = planeCoeffs[2];
     this->equatorialPlane.constant = planeCoeffs[3];
     // copy the camera's world translate into the light position as raw dwords
-    *(int*)&this->lightPosition.x = ((Struct_141586c90_world*)(&cam->world))->unk24;
-    *(int*)&this->lightPosition.y = ((Struct_141586c90_world*)(&cam->world))->unk28;
-    *(int*)&this->lightPosition.z = ((Struct_141586c90_world*)(&cam->world))->unk2C;
+    *(int*)&this->lightPosition.x = ((Struct_141586c90_world*)(&cam->world))->posX;
+    *(int*)&this->lightPosition.y = ((Struct_141586c90_world*)(&cam->world))->posY;
+    *(int*)&this->lightPosition.z = ((Struct_141586c90_world*)(&cam->world))->posZ;
     this->lightRadius = radius;
     this->cameraRadius = radius;
     this->planes.activePlanes = 0;

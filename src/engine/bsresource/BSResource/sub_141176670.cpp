@@ -13,17 +13,17 @@ namespace {
 // Struct_141176670_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141176670_self_h {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char lanes[0x8];  // 128  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141176670_self_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_141176670_self_el {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
+    unsigned char head[0x8];           // 08  src: GUESS (medium)
+    unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
 
@@ -50,11 +50,11 @@ extern "C" char sub_141176670(char* self) {
 
     Struct_1411760b0* node = 0;  // src: GUESS (high) (popped queue node)
     // queue head pointer for this stripe
-    s64* stripeHead = (s64*)&((Struct_141176670_self_el*)((Struct_141176670_self_h*)self)->unk128)[stripe].unk08[0];  // src: GUESS (high) (head pointer of stripe queue)
+    s64* stripeHead = (s64*)&((Struct_141176670_self_el*)((Struct_141176670_self_h*)self)->lanes)[stripe].head[0];  // src: GUESS (high) (head pointer of stripe queue)
     char popped;  // src: GUESS (medium) (1 if a node was popped)
     for (;;) {
         // spin on the stripe's lock word
-        while (_InterlockedCompareExchange((volatile long*)&((Struct_141176670_self_el*)((Struct_141176670_self_h*)self)->unk128)[stripe], 1, 0))
+        while (_InterlockedCompareExchange((volatile long*)&((Struct_141176670_self_el*)((Struct_141176670_self_h*)self)->lanes)[stripe], 1, 0))
             Sleep(0);
         _mm_mfence();
         Struct_141176670_head* head = (Struct_141176670_head*)(*stripeHead);  // src: GUESS (high) (current head node)
@@ -65,12 +65,12 @@ extern "C" char sub_141176670(char* self) {
             head->stripeHead = 0;
             // list emptied: point the tail at the head slot
             if (!*stripeHead)
-                *(long long**)&((Struct_141176670_self_el*)((Struct_141176670_self_h*)self)->unk128)[stripe].unk10[0] = stripeHead;
+                *(long long**)&((Struct_141176670_self_el*)((Struct_141176670_self_h*)self)->lanes)[stripe].tail[0] = stripeHead;
         } else {
             popped = 0;
         }
         // release the stripe lock
-        *(volatile long*)&((Struct_141176670_self_el*)((Struct_141176670_self_h*)self)->unk128)[stripe].unk00 = 0;
+        *(volatile long*)&((Struct_141176670_self_el*)((Struct_141176670_self_h*)self)->lanes)[stripe].lock = 0;
         _mm_mfence();
         if (!popped)
             break;

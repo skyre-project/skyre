@@ -7,7 +7,7 @@ namespace {
 // Struct_14130abf0_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14130abf0_self_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130abf0_self_el) == 0x18, "Struct_14130abf0_self_el layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14130abf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130abf0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int index;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130abf0_self) == 0xC, "Struct_14130abf0_self layout");
 }
@@ -25,17 +25,17 @@ namespace {
 // Struct_14130abf0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130abf0_v {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130abf0_v) == 0x18, "Struct_14130abf0_v layout");
 }
 extern "C" unsigned __int64 std_vector_Emplace_reallocate_f8870(__int64* self, char* place, unsigned __int64* item);  // 1412f8870
 
 extern "C" void sub_14130abf0(Struct_14130abf0_self* self, unsigned long long* src) {
-    Struct_14130abf0_v* v = (Struct_14130abf0_v*)((Struct_14130abf0_self_el*)self)[(long long)self->unk08].unk10;
-    unsigned long long* end = (unsigned long long*)v->unk08;
-    if ((unsigned long long*)v->unk10 == end) {
+    Struct_14130abf0_v* v = (Struct_14130abf0_v*)((Struct_14130abf0_self_el*)self)[(long long)self->index].items;
+    unsigned long long* end = (unsigned long long*)v->end;
+    if ((unsigned long long*)v->capacityEnd == end) {
         std_vector_Emplace_reallocate_f8870((__int64*)v, (char*)end, src);
         return;
     }
@@ -43,5 +43,5 @@ extern "C" void sub_14130abf0(Struct_14130abf0_self* self, unsigned long long* s
     end[1] = src[1];
     src[0] = 0;
     src[1] = 0;
-    *(unsigned long long*)&v->unk08 += 0x10;
+    *(unsigned long long*)&v->end += 0x10;
 }

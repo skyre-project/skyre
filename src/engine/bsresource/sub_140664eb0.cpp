@@ -14,12 +14,12 @@ struct Struct_140664eb0_cache {
     unsigned char _pad_0[0x40];
     void* table;                        // 40  src: GUESS (low)
     unsigned int capacity;                 // 48  src: GUESS (low)
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
+    unsigned int tombstoneCount;                 // 4C  src: GUESS (medium)
+    unsigned int count;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x8];
-    unsigned int unk5C;  // 5C
+    unsigned int lock;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0xC8];
-    unsigned char unk128[0x1];  // 128 only its address is used: extent unknown
+    unsigned char releaseQueue[0x1];  // 128 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140664eb0_cache) == 0x130, "Struct_140664eb0_cache layout");
 }
@@ -72,8 +72,8 @@ extern "C" void sub_140664eb0(Struct_140664eb0_cache* cache /* src: GUESS (mediu
                               Struct_140508860* node /* src: GUESS (medium) */,
                               int idx /* src: GUESS (low) */) {
     // Bail to the recycler path if the cache's lock word at +0x5C is already held
-    if (_InterlockedCompareExchange((VL*)&cache->unk5C, 0x80000000, 0) != 0) {
-        BSResource_EntryBucketQueue_Push_64e40(&cache->unk128, node, idx + 0x1F);
+    if (_InterlockedCompareExchange((VL*)&cache->lock, 0x80000000, 0) != 0) {
+        BSResource_EntryBucketQueue_Push_64e40(&cache->releaseQueue, node, idx + 0x1F);
         return;
     }
     int state = 2;  // src: GUESS (medium)
@@ -90,17 +90,17 @@ extern "C" void sub_140664eb0(Struct_140664eb0_cache* cache /* src: GUESS (mediu
             if (!--cap) goto done;
         }
         tbl[h] = (long long)BSResource_QTombstone_deadbeef;
-        ++cache->unk4C;
-        --cache->unk50;
+        ++cache->tombstoneCount;
+        --cache->count;
         state = 0;
     done:
         _mm_mfence();
     }
-    cache->unk5C = 0;
+    cache->lock = 0;
     if (state) {
         if (state != 3 || !sub_140fd5dd0(node, &node->unk28) ||
             _InterlockedCompareExchange((VL*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000) {
-            BSResource_EntryBucketQueue_Push_64e40(&cache->unk128, node, idx + 0x1F);
+            BSResource_EntryBucketQueue_Push_64e40(&cache->releaseQueue, node, idx + 0x1F);
             return;
         }
     }

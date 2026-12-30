@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_141560720_unk08_el) == 0x30, "Struct_141560720_unk08
 namespace {
 // Struct_141560720_listEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141560720_listEntry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_141560720_listEntry) == 0x10, "Struct_141560720_list
 namespace {
 // Struct_141560720_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141560720_bucket {
-    int unk00;                          // 00
+    int key;                          // 00  src: GUESS (medium)
     unsigned int recordIndex;                 // 04  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
 };
@@ -35,42 +35,42 @@ namespace {
 // Struct_141560720_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141560720_self {
     unsigned char _pad_0[0x8];
-    Struct_141560720_unk08_el* unk08;  // 08
+    Struct_141560720_unk08_el* records;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x1C];
-    int unk2C;  // 2C
+    int capacity;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* sentinel;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     void* buckets;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    int unk58;  // 58
+    int headKey;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    long long unk60;  // 60
+    long long headNext;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141560720_self) == 0x68, "Struct_141560720_self layout");
 }
 extern "C" long long SortGeometryListByDepth(void* p, void* a2, char zero, char flag);  // 141555540
 
 extern "C" void sub_141560720(Struct_141560720_self* self /* src: GUESS (medium) */, float* transform /* src: GUESS (low) */) {
-    Struct_141560720_listEntry* listEntry = (Struct_141560720_listEntry*)&self->unk58;  // src: GUESS (medium)
-    if (self->unk60 != 0 || listEntry->unk00 != 0) {
+    Struct_141560720_listEntry* listEntry = (Struct_141560720_listEntry*)&self->headKey;  // src: GUESS (medium)
+    if (self->headNext != 0 || listEntry->key != 0) {
         do {
             char* buckets = (char*)self->buckets;  // src: GUESS (medium)
             unsigned recordIndex = 0;  // src: GUESS (medium)
-            int key = listEntry->unk00;  // src: GUESS (medium)
+            int key = listEntry->key;  // src: GUESS (medium)
             if (buckets) {
-                Struct_141560720_bucket* bucket = (Struct_141560720_bucket*)(buckets + 0x10 * (unsigned)(key & (unsigned)(self->unk2C - 1)));  // src: GUESS (medium)
+                Struct_141560720_bucket* bucket = (Struct_141560720_bucket*)(buckets + 0x10 * (unsigned)(key & (unsigned)(self->capacity - 1)));  // src: GUESS (medium)
                 if (bucket->next != nullptr) {
-                    while (bucket->unk00 != key) {
+                    while (bucket->key != key) {
                         bucket = (Struct_141560720_bucket*)bucket->next;
-                        if ((char*)bucket == (char*)self->unk38)
+                        if ((char*)bucket == (char*)self->sentinel)
                             goto LABEL_10;
                     }
                     recordIndex = bucket->recordIndex;
                 }
             }
         LABEL_10: {
-            char* record = (char*)(self->unk08)[(unsigned long long)recordIndex].unk00;  // src: GUESS (medium)
+            char* record = (char*)(self->records)[(unsigned long long)recordIndex].unk00;  // src: GUESS (medium)
             // Slot index over the 5 record slots; null slots are skipped.
             for (unsigned i = 0; i < 5; ++i) {  // src: GUESS (medium)
                 s64* slot = (s64*)(record + 8 * (int)i);  // src: GUESS (medium)

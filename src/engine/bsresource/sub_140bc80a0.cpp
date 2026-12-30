@@ -15,9 +15,9 @@ namespace {
 // Struct_140bc80a0_cached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc80a0_cached {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // +04
-    unsigned int unk08;  // +08
-    int unk0C;  // 0C
+    unsigned int extension;  // +04  src: GUESS (low)
+    unsigned int directoryHash;  // +08  src: GUESS (low)
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc80a0_cached) == 0x10, "Struct_140bc80a0_cached layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140bc80a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc80a0_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc80a0_entry) == 0x28, "Struct_140bc80a0_entry layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140bc80a0_found) == 0x28, "Struct_140bc80a0_found la
 namespace {
 // Struct_140bc80a0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc80a0_out {
-    Struct_140bc80a0_found* unk00;  // 00
+    Struct_140bc80a0_found* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc80a0_out) == 0x8, "Struct_140bc80a0_out layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140bc80a0_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc80a0_map {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hitCount;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
     unsigned int lockWord;  // 1C  src: GUESS (low)
 };
@@ -103,11 +103,11 @@ extern "C" bool sub_140bc80a0(char* self, u32* id /* src: GUESS (high) */, Struc
         char** slot = HashTable_FindSlot(map, id, g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry);  // src: GUESS (medium)
         if (slot) {
             Struct_140bc80a0_cached* cached = (Struct_140bc80a0_cached*)*slot;  // src: GUESS (medium)
-            if (cached && (char*)cached != g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry && cached->unk08 == id[2] &&
-                (((u64)cached->unk04 << 32) | *(u32*)cached) == (((u64)id[1] << 32) | id[0])) {
-                _InterlockedIncrement((volatile long*)&cached->unk0C);
+            if (cached && (char*)cached != g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry && cached->directoryHash == id[2] &&
+                (((u64)cached->extension << 32) | *(u32*)cached) == (((u64)id[1] << 32) | id[0])) {
+                _InterlockedIncrement((volatile long*)&cached->refCount);
                 entry = (Struct_140bc80a0_entry*)cached;
-                ++map->unk14;
+                ++map->hitCount;
             }
         }
         _mm_mfence();
@@ -117,13 +117,13 @@ extern "C" bool sub_140bc80a0(char* self, u32* id /* src: GUESS (high) */, Struc
             Struct_140bc80a0_found* found = (Struct_140bc80a0_found*)entry;  // src: GUESS (medium)
             if (BSResource_BPlusTree_Cursor_RefreshEntry((BPlusTreeCursorState*)(loc.raw + 8), id, &found)) {
                 entry = (Struct_140bc80a0_entry*)BSResource_EntryDB_GetOrCreateEntry_c70d0(map, id);
-                if (!*(void**)&entry->unk20) {
+                if (!*(void**)&entry->stream) {
                     char scratch[8];  // src: GUESS (low)
-                    BSResource_CreateEntryStream((BPlusTreeCursorState*)(loc.raw + 8), found, &entry->unk20, scratch);
+                    BSResource_CreateEntryStream((BPlusTreeCursorState*)(loc.raw + 8), found, &entry->stream, scratch);
                 }
             }
         }
     }
-    *(char**)&out->unk00 = (char*)entry;
+    *(char**)&out->entry = (char*)entry;
     return entry != 0;
 }

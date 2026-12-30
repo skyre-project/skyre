@@ -26,7 +26,7 @@ struct Struct_1415e6ae0_child {
     void* itemEnd;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
     void* entryIt;                        // 58  src: GUESS (low)
-    void* unk60;                        // 60
+    void* entriesEnd;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e6ae0_child) == 0x68, "Struct_1415e6ae0_child layout");
 }
@@ -43,7 +43,7 @@ extern "C" void sub_1415e6ae0(UI_bottomBar* self) {
             void* releaseFn = childVtbl[1];  // src: GUESS (medium) vtable slot 1, release for non-box children
             if ((void*)childVtbl == (void*)vtbl_141b5a398) {
                 char** entryIt = (char**)child->entryIt;  // src: GUESS (medium) current entry node slot
-                if (entryIt != (char**)child->unk60) {
+                if (entryIt != (char**)child->entriesEnd) {
                     do {
                         Struct_1415e6ae0_node* node = (Struct_1415e6ae0_node*)*entryIt;  // src: GUESS (medium) entry node
                         char** payload = (char**)node->innerPayload;  // src: GUESS (medium) detached payload object
@@ -78,10 +78,10 @@ extern "C" void sub_1415e6ae0(UI_bottomBar* self) {
                             operator_delete_sized(node, 0x30);
                             entryIt = (char**)child->entryIt;
                         }
-                        memmove(entryIt, entryIt + 1, (char*)child->unk60 - (char*)(entryIt + 1));
-                        *(long long*)&child->unk60 += -8;
+                        memmove(entryIt, entryIt + 1, (char*)child->entriesEnd - (char*)(entryIt + 1));
+                        *(long long*)&child->entriesEnd += -8;
                         entryIt = (char**)child->entryIt;
-                    } while (entryIt != (char**)child->unk60);
+                    } while (entryIt != (char**)child->entriesEnd);
                 }
             } else {
                 ((void (*)(void*))releaseFn)(child);

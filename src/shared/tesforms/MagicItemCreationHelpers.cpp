@@ -35,7 +35,7 @@ extern "C" void sub_140148740(char* obj, char* ctx);
 namespace {
 // Struct_140640400_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140640400_container {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -83,18 +83,18 @@ void MagicItemCreationHelpers::DestroyCreatedItem(void* container__p, unsigned i
     SKD_FN(140640400);
     Struct_140640400_container* container /* src: GUESS (medium) */ = (Struct_140640400_container*)container__p;
     if (index < container->count &&
-        --*(int*)((char*)container->unk00 + ((size_t)index << 4) + 8) == 0) {
-        g_pTESDataHandler->ReleaseForm((TESForm*)*(char**)((char*)container->unk00 + ((size_t)index << 4)));
-        void* ptr = *(void**)((char*)container->unk00 + ((size_t)index << 4));  // src: GUESS (medium)
+        --*(int*)((char*)container->entries + ((size_t)index << 4) + 8) == 0) {
+        g_pTESDataHandler->ReleaseForm((TESForm*)*(char**)((char*)container->entries + ((size_t)index << 4)));
+        void* ptr = *(void**)((char*)container->entries + ((size_t)index << 4));  // src: GUESS (medium)
         int moveCount = 1;  // src: GUESS (medium) (number of trailing entries to shift down)
         if (ptr) {
             ((PolymorphicObject*)ptr)->DeletingDtor(1);
         }
-        *(void**)((char*)container->unk00 + ((size_t)index << 4)) = 0;
+        *(void**)((char*)container->entries + ((size_t)index << 4)) = 0;
         unsigned int count = container->count;  // src: GUESS (medium)
         unsigned int tail = count - index - 1;  // src: GUESS (medium)
         if (tail < (unsigned int)moveCount) moveCount = tail;
-        BSTArrayBase_MoveItems(&container->count, container->unk00, index, count - moveCount, moveCount, 0x10);
+        BSTArrayBase_MoveItems(&container->count, container->entries, index, count - moveCount, moveCount, 0x10);
         --*(int*)&container->count;
     }
 }

@@ -13,7 +13,7 @@
 namespace {
 // Struct_1407ce940_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407ce940_a1_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char graph[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_1407ce940_refHolder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407ce940_refHolder {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -29,8 +29,8 @@ struct Actor;
 namespace {
 // Struct_1407ce940_lockRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ce940_lockRecord {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ce940_lockRecord) == 0x8, "Struct_1407ce940_lockRecord layout");
 }
@@ -50,10 +50,10 @@ namespace {
 struct Struct_1407ce940_entryList {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
     void* entries;                        // 48  src: GUESS (low)
-    unsigned int unk50;                 // 50
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1407ce940_entryList) == 0x58, "Struct_1407ce940_entryList layout");
@@ -93,11 +93,11 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
         BSAutoLock_BSSpinLock_ctor(guard, (void*)((long long)entryList + 0xA0));
         int keepVisiting = 1;  // src: GUESS (medium) loop continues while callback returns 1
         unsigned int entryIndex = 0;  // src: GUESS (medium) loop index over the entry array
-        while (entryIndex < entryList->unk50) {
+        while (entryIndex < entryList->graphCount) {
             if (keepVisiting != 1)
                 break;
             char* entries = (char*)&entryList->entries;  // src: GUESS (low) inline or heap array base
-            if (entryList->unk40 >= 0)
+            if (entryList->graphCapacity >= 0)
                 entries = (char*)entryList->entries;
             keepVisiting = RagdollSystemUtils_EaseInRagdollConstraints_operator(&fb, (char*)ARRAY_ELEMENT(Struct_1407ce940_a1_el, entries, entryIndex));
             entryIndex++;
@@ -105,19 +105,19 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
         Struct_1407ce940_lockRecord* lockRecord = (Struct_1407ce940_lockRecord*)guard[0];  // src: GUESS (medium) thread-owned lock record
         if (lockRecord) {
             _mm_lfence();
-            if (lockRecord->unk00 == GetCurrentThreadId()) {
-                if (lockRecord->unk04 == 1) {
-                    lockRecord->unk00 = 0;
+            if (lockRecord->owningThread == GetCurrentThreadId()) {
+                if (lockRecord->lockCount == 1) {
+                    lockRecord->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockRecord->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&lockRecord->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockRecord->unk04);
+                    _InterlockedDecrement((volatile long*)&lockRecord->lockCount);
                 }
             }
         }
         threadState->tlsField = savedTlsField;
     }
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&((Struct_1407ce940_refHolder*)refHolder)->unk08[0], -1) == 1)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&((Struct_1407ce940_refHolder*)refHolder)->refCount[0], -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     actor->boolFlags &= ~0x20000000u;
     if (TaskQueueInterface_ShouldUseTaskQueue()) {

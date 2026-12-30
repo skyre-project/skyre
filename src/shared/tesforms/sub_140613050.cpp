@@ -7,7 +7,7 @@
 namespace {
 // Struct_140613050_slot: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140613050_slot {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140613050_slotArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140613050_slotArray {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613050_slotArray) == 0x20, "Struct_140613050_slotArray layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_140613050_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140613050_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char baseArray[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613050_self) == 0x38, "Struct_140613050_self layout");
 }
@@ -50,22 +50,22 @@ struct LockGuard {
 
 extern "C" __int64 sub_140613050(clib::BSTScatterTable* self /* src: GUESS (high) (a1 is the object whose +0x30 lock and +0x28 array are used) */) {
     {
-        LockGuard g((char*)((Struct_140613050_self*)self)->unk30);
+        LockGuard g((char*)((Struct_140613050_self*)self)->lock);
         Struct_140613050_slotArray* slotArray = (Struct_140613050_slotArray*)*(char**)&self->entries;  // src: GUESS (medium) (base of the slot array at +0x28)
         int count;  // src: GUESS (medium) (live slot count at +0xC)
         if (slotArray) {
             count = self->capacity;
             if (count) {
-                char* slot = (char*)&slotArray->unk18;  // src: GUESS (low) (walks 0x20-byte entries, pointer at +0x18 of each)
+                char* slot = (char*)&slotArray->next;  // src: GUESS (low) (walks 0x20-byte entries, pointer at +0x18 of each)
                 do {
                     --count;
                     if (*(void**)slot) {
-                        Opaque_140613050_ptr* ptr = (Opaque_140613050_ptr*)((Struct_140613050_slot*)slot)[-1].unk00;  // src: GUESS (low) (object released through MemoryManager)
+                        Opaque_140613050_ptr* ptr = (Opaque_140613050_ptr*)((Struct_140613050_slot*)slot)[-1].buffer;  // src: GUESS (low) (object released through MemoryManager)
                         // one-time init of the memory manager singleton before first use
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
-                        ((Struct_140613050_slot*)slot)[-1].unk00 = 0;
+                        ((Struct_140613050_slot*)slot)[-1].buffer = 0;
                         *(void**)slot = 0;
                     }
                     slot += 0x20;
@@ -79,5 +79,5 @@ extern "C" __int64 sub_140613050(clib::BSTScatterTable* self /* src: GUESS (high
         self->free = count;
         self->good = count;
     }
-    return TArrayBase_Destroy((char*)((Struct_140613050_self*)self)->unk08);
+    return TArrayBase_Destroy((char*)((Struct_140613050_self*)self)->baseArray);
 }

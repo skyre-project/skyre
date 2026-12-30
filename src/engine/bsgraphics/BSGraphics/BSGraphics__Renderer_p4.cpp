@@ -7,7 +7,7 @@
 namespace {
 // Struct_14100a050_unkA68_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100a050_unkA68_el {
-    void* unk00;                        // 00
+    void* renderTargetView;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_14100a050_dataBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100a050_dataBase_2 {
     unsigned char _pad_0[0x2730];
-    unsigned char unk2730[0x8];  // 2730  src: SHAPE (embedded object: address only)
+    unsigned char cubeMapViews[0x8];  // 2730  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a050_dataBase_2) == 0x2738, "Struct_14100a050_dataBase_2 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14100a050_dataBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100a050_dataBase {
     unsigned char _pad_0[0x27C8];
-    unsigned char unk27C8[0x8];  // 27C8  src: SHAPE (embedded object: address only)
+    unsigned char clearColor[0x8];  // 27C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a050_dataBase) == 0x27D0, "Struct_14100a050_dataBase layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_14100a050_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100a050_self_2 {
     unsigned char _pad_0[0xA68];
-    unsigned char unkA68[0x15B8];       // A68  src: SHAPE (embedded object: address only)
-    unsigned char unk2020[0x40];        // 2020  src: SHAPE (embedded object: address only)
-    unsigned char unk2060[0x8];         // 2060  src: SHAPE (embedded object: address only)
+    unsigned char renderTargets[0x15B8];       // A68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char depthViews[0x40];        // 2020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char readOnlyDepthViews[0x8];         // 2060  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a050_self_2) == 0x2068, "Struct_14100a050_self_2 layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_14100a050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100a050_self {
     unsigned char _pad_0[0x32];
-    unsigned char unk32;  // 32
+    unsigned char isDepthReadOnly;  // 32  src: GUESS (medium)
     unsigned char _pad_33[0x27A5];
-    unsigned char unk27D8[0x8];  // 27D8  src: SHAPE (embedded object: address only)
+    unsigned char clearColor[0x8];  // 27D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a050_self) == 0x27E0, "Struct_14100a050_self layout");
 }
@@ -98,11 +98,11 @@ void BSGraphics__Renderer::ApplyState(char deferred /* src: GUESS (low) */) {
         if (g_BSGraphics_Renderer_SetRenderTarget_index != -1) {
             count = 1;
             Struct_14100a050_dataBase* dataBase = (Struct_14100a050_dataBase*)BSGraphics_pData;  // src: GUESS (medium)
-            Opaque_14100a050_obj0* obj0 = (Opaque_14100a050_obj0*)((void**)(((Struct_14100a050_dataBase_2*)dataBase)->unk2730))[((long long)g_BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget_int + (long long)g_BSGraphics_Renderer_SetRenderTarget_index * 8)];  // src: GUESS (medium)
+            Opaque_14100a050_obj0* obj0 = (Opaque_14100a050_obj0*)((void**)(((Struct_14100a050_dataBase_2*)dataBase)->cubeMapViews))[((long long)g_BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget_int + (long long)g_BSGraphics_Renderer_SetRenderTarget_index * 8)];  // src: GUESS (medium)
             boundObjects[0] = obj0;
             if (g_BSGraphics_Renderer_ApplyState_int_2 == 0) {
                 void* renderer = BSGraphics_pContext;  // src: GUESS (high)
-                ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)renderer)->ClearRenderTargetView)(renderer, obj0, &dataBase->unk27C8);
+                ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)renderer)->ClearRenderTargetView)(renderer, obj0, &dataBase->clearColor);
                 g_BSGraphics_Renderer_ApplyState_int_2 = 4;
             }
         } else {
@@ -112,11 +112,11 @@ void BSGraphics__Renderer::ApplyState(char deferred /* src: GUESS (low) */) {
                 long long index = slotState[-12];  // src: GUESS (medium)
                 if ((int)index == -1)
                     break;
-                Opaque_14100a050_obj* obj = (Opaque_14100a050_obj*)((Struct_14100a050_unkA68_el*)(((Struct_14100a050_self_2*)self)->unkA68))[index].unk00;  // src: GUESS (medium)
+                Opaque_14100a050_obj* obj = (Opaque_14100a050_obj*)((Struct_14100a050_unkA68_el*)(((Struct_14100a050_self_2*)self)->renderTargets))[index].renderTargetView;  // src: GUESS (medium)
                 *dst = obj;
                 if (*slotState == 0) {
                     void* renderer = BSGraphics_pContext;  // src: GUESS (high)
-                    ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)renderer)->ClearRenderTargetView)(renderer, obj, &self->unk27D8);
+                    ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)renderer)->ClearRenderTargetView)(renderer, obj, &self->clearColor);
                     *slotState = 4;
                 }
                 ++dst;
@@ -125,15 +125,15 @@ void BSGraphics__Renderer::ApplyState(char deferred /* src: GUESS (low) */) {
         }
         int mode = g_BSGraphics_Renderer_ApplyState_int;  // src: GUESS (medium)
         if (mode == 0) {
-            self->unk32 = 0;
+            self->isDepthReadOnly = 0;
             mode = g_BSGraphics_Renderer_ApplyState_int;
         }
         if (g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword != -1) {
             long long slotIdx = (long long)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword * 0x13 + (unsigned long long)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_int;  // src: GUESS (medium)
-            if (self->unk32 != 0)
-                stateObj = ((void**)(((Struct_14100a050_self_2*)self)->unk2060))[slotIdx];
+            if (self->isDepthReadOnly != 0)
+                stateObj = ((void**)(((Struct_14100a050_self_2*)self)->readOnlyDepthViews))[slotIdx];
             else
-                stateObj = ((void**)(((Struct_14100a050_self_2*)self)->unk2020))[slotIdx];
+                stateObj = ((void**)(((Struct_14100a050_self_2*)self)->depthViews))[slotIdx];
             if (stateObj != 0) {
                 unsigned int modeCode;  // src: GUESS (medium)
                 if (mode == 0) {

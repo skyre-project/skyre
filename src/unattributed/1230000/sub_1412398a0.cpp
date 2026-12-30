@@ -17,10 +17,10 @@ namespace {
 // Struct_1412398a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412398a0_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412398a0_arr) == 0x20, "Struct_1412398a0_arr layout");
 }
@@ -234,15 +234,15 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
     if (useFirst) {
         arr = (Struct_1412398a0_arr*)&self->leftPOVs;
         ScrapFunctor fn(((char*)arr));  // src: GUESS (low)
-        idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk18, (IAllocatorFunctor*)&fn, arr->unk10, 8);
+        idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, (IAllocatorFunctor*)&fn, arr->capacity, 8);
     } else {
         arr = (Struct_1412398a0_arr*)&self->rightPOVs;
         ScrapFunctor fn(((char*)arr));  // src: GUESS (low)
-        idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk18, (IAllocatorFunctor*)&fn, arr->unk10, 8);
+        idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, (IAllocatorFunctor*)&fn, arr->capacity, 8);
     }
 
     if (idx != 0xFFFFFFFF) {
-        ((CornerNode**)arr->unk08)[idx] = node;
+        ((CornerNode**)arr->entries)[idx] = node;
     }
 
     ((PathElem*)((char*)path->data + off))->dword30 = *(uint32_t*)&node->qword34;

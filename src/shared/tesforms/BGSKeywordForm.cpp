@@ -13,8 +13,8 @@ namespace {
 // Struct_14041e180_a0: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_14041e180_a0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* flags;                        // 08  src: GUESS (medium)
+    void* result;                        // 10  src: GUESS (low)
 };
 }
 extern "C" char DAT_1417f7fe0[];
@@ -196,21 +196,21 @@ long long BGSKeywordForm::sub_14041e180(void** outs /* src: GUESS (medium) */) {
         if (!entry)
             continue;
         if (BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x13D)) {
-            *(unsigned int*)((Struct_14041e180_a0*)outs)->unk08 = 0;
+            *(unsigned int*)((Struct_14041e180_a0*)outs)->flags = 0;
             break;
         }
         if (BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x14F)) {
-            *(void**)((Struct_14041e180_a0*)outs)->unk10 = g_ClassifyEntryFlagsAndDispatch_data_2;
+            *(void**)((Struct_14041e180_a0*)outs)->result = g_ClassifyEntryFlagsAndDispatch_data_2;
         } else if (BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x150)) {
-            *(void**)((Struct_14041e180_a0*)outs)->unk10 = g_ClassifyEntryFlagsAndDispatch_data;
+            *(void**)((Struct_14041e180_a0*)outs)->result = g_ClassifyEntryFlagsAndDispatch_data;
         } else if (BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x155) || BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x156)) {
-            *(unsigned int*)((Struct_14041e180_a0*)outs)->unk08 |= 1u;
+            *(unsigned int*)((Struct_14041e180_a0*)outs)->flags |= 1u;
         } else if (BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x157) || BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x158)) {
-            *(unsigned int*)((Struct_14041e180_a0*)outs)->unk08 |= 2u;
+            *(unsigned int*)((Struct_14041e180_a0*)outs)->flags |= 2u;
         } else if (BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x151) || BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x152)) {
-            *(unsigned int*)((Struct_14041e180_a0*)outs)->unk08 |= 4u;
+            *(unsigned int*)((Struct_14041e180_a0*)outs)->flags |= 4u;
         } else if (BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x153) || BGSDefaultObjectManager_IsDefaultObject(outs[0], entry, 0x154)) {
-            *(unsigned int*)((Struct_14041e180_a0*)outs)->unk08 |= 8u;
+            *(unsigned int*)((Struct_14041e180_a0*)outs)->flags |= 8u;
         }
     }
     BGSKeyword* result = this->GetDefaultKeyword();  // src: GUESS (medium)

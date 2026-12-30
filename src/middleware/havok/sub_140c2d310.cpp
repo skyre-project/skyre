@@ -9,7 +9,7 @@ namespace {
 // Struct_140c2d310_p70_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2d310_p70_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2d310_p70_2) == 0x18, "Struct_140c2d310_p70_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140c2d310_p70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2d310_p70 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2d310_p70) == 0x18, "Struct_140c2d310_p70 layout");
 }
@@ -65,10 +65,10 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
             hkSimplexSolverSolveTest1d(&f, self->entries[0].p8, &tmp);
             Struct_140c2d310_p70* resultOut = (Struct_140c2d310_p70*)self->p70;
             if (f) {
-                hkSimplexSolverSolve2d(self, self->entries[0].p8, self->entries[1].p8, self->p68 + 0x10, &resultOut->unk10);
+                hkSimplexSolverSolve2d(self, self->entries[0].p8, self->entries[1].p8, self->p68 + 0x10, &resultOut->position);
                 return;
             }
-            *(__m128*)&resultOut->unk10 = tmp;
+            *(__m128*)&resultOut->position = tmp;
             self->entries[0] = self->entries[1];
             self->count = 1;
             return;
@@ -97,7 +97,7 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
                 self->entries[1] = self->entries[2];
                 --self->count;
             } else {
-                *(__m128*)((Struct_140c2d310_p70_2*)self->p70)->unk10 = tmp;
+                *(__m128*)((Struct_140c2d310_p70_2*)self->p70)->position = tmp;
                 self->entries[0] = self->entries[2];
                 self->count = 1;
             }
@@ -132,7 +132,7 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
             void* vertC = self->entries[2].p8;
             void* vertD = self->entries[3].p8;
             int oldCount = self->count;
-            __m128 best = *(__m128*)((Struct_140c2d310_p70_2*)self->p68)->unk10;
+            __m128 best = *(__m128*)((Struct_140c2d310_p70_2*)self->p68)->position;
 
             hkSimplexSolverSolve3d(self, vertA, vertB, vertC, 0, &best, &best);
             if (oldCount == self->count) {
@@ -143,7 +143,7 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
                         hkSimplexSolverSolve3d(self, vertB, vertC, vertD, 0, &best, &best);
                 }
             }
-            *(__m128*)((Struct_140c2d310_p70_2*)self->p70)->unk10 = best;
+            *(__m128*)((Struct_140c2d310_p70_2*)self->p70)->position = best;
 
             int maxPrio = self->entries[0].p10->priority;
             if (maxPrio < 0)

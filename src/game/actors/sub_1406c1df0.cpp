@@ -12,14 +12,14 @@ namespace {
 // Struct_1406c1df0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406c1df0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18
-    void* unk30;                        // 30
+    unsigned char pendingAdds[0x18];          // 18  src: GUESS (medium)
+    void* pendingRemoves;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned long unk48;  // 48
+    unsigned long lock;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1406c1df0_self) == 0x58, "Struct_1406c1df0_self layout");
@@ -75,26 +75,26 @@ extern "C" void sub_1406c1df0(Struct_1406c1df0_self* self, long long item /* src
     Actor* itemVal = (Actor*)item;  // src: GUESS (medium) copy passed by address to sub_1406bcdc0
     Opaque_1406c1df0_guard* guard = 0;  // src: GUESS (medium) lock-guard token filled by sub_140199fa0
     // BSAutoLock<BSSpinLock> acquire on self+0x48
-    BSAutoLock_BSSpinLock_ctor(&guard, &self->unk48);
+    BSAutoLock_BSSpinLock_ctor(&guard, &self->lock);
     LockRel rel;  // src: GUESS (medium) releases the lock on scope exit
     rel.lockToken = guard;
 
-    if (self->unk50) {
-        if (FindIdx((clib::BSTArray<void>*)&self->unk18, item) == 0xFFFFFFFF)
-            BSTArray_PushBack_bcdc0(&self->unk18, &itemVal);
+    if (self->isNotifying) {
+        if (FindIdx((clib::BSTArray<void>*)&self->pendingAdds, item) == 0xFFFFFFFF)
+            BSTArray_PushBack_bcdc0(&self->pendingAdds, &itemVal);
     } else {
         if (FindIdx((clib::BSTArray<void>*)self, item) == 0xFFFFFFFF)
             BSTArray_PushBack_bcdc0(self, &itemVal);
     }
 
     // Remove the item from the second array, shifting the tail down by up to one element.
-    unsigned idx = FindIdx((clib::BSTArray<void>*)&self->unk30, item);  // src: GUESS (medium) index of item to remove
+    unsigned idx = FindIdx((clib::BSTArray<void>*)&self->pendingRemoves, item);  // src: GUESS (medium) index of item to remove
     if (idx != 0xFFFFFFFF) {
         unsigned cnt = self->count;  // src: GUESS (medium) element count
         unsigned n = cnt - idx - 1;  // src: GUESS (medium) number of trailing elements to move
         if (n > 1)
             n = 1;
-        BSTArrayBase_MoveItems(&self->count, self->unk30, idx, cnt - n, n, 8);
+        BSTArrayBase_MoveItems(&self->count, self->pendingRemoves, idx, cnt - n, n, 8);
         --*(int*)&self->count;
     }
 }

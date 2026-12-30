@@ -44,7 +44,7 @@ namespace {
 struct Struct_140f544d0_elem20 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x11];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk19[0x7];           // 19  src: SHAPE (embedded object: address only)
+    unsigned char priority[0x7];           // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f544d0_elem20) == 0x20, "Struct_140f544d0_elem20 layout");
 }
@@ -160,21 +160,21 @@ namespace {
 struct Struct_140f54f40_otherBase {
     unsigned char _pad_0[0x10];
     void* otherName;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int arraySize;                          // 18  src: GUESS (low) (field of NiControllerSequence)
+    int arrayGrowBy;                          // 1C  src: GUESS (low) (field of NiControllerSequence)
     void* otherInterp;                        // 20  src: GUESS (low)
     void* otherIdTags;                        // 28  src: GUESS (low)
-    float unk30;                        // 30
+    float seqWeight;                        // 30  src: GUESS (low) (field of NiControllerSequence)
     unsigned char _pad_34[0x4];
     void* otherTextKeys;                        // 38  src: GUESS (low)
-    unsigned int unk40;                 // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    float unk4C;                        // 4C
+    unsigned int cycleType;                 // 40  src: GUESS (low) (field of NiControllerSequence)
+    float frequency;                        // 44  src: GUESS (low) (field of NiControllerSequence)
+    float beginKeyTime;                        // 48  src: GUESS (low) (field of NiControllerSequence)
+    float endKeyTime;                        // 4C  src: GUESS (low) (field of NiControllerSequence)
     unsigned char _pad_50[0x10];
     void* otherOwner;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x20];
-    unsigned long long unk88;  // 88
+    unsigned long long accumRootName;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f54f40_otherBase) == 0x90, "Struct_140f54f40_otherBase layout");
 }
@@ -638,7 +638,7 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
             NiObject* blendLink = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
             AssignSmartPtr((RefObj_140f544d0**)&elem20->unk08, (RefObj_140f544d0*)blendLink);
 
-            StreamRead((char*)stream, &elem20->unk19, 1, 1);
+            StreamRead((char*)stream, &elem20->priority, 1, 1);
 
             long long* elem28 = (long long*)((Struct_140f544d0_unk00_el_2*)this->idTagArray.unk00)[(unsigned long long)i].unk00;  // src: GUESS (medium) (idTag array element)
             stream->LoadFixedString(elem28);
@@ -840,7 +840,7 @@ bool NiControllerSequence::IsEqual(NiObject* object) {
             return false;
     }
     int count = this->arraySize;  // src: GUESS (high) interp array length, compared against other
-    if (count != otherBase->unk18 || (int)this->arrayGrowBy != otherBase->unk1C)
+    if (count != otherBase->arraySize || (int)this->arrayGrowBy != otherBase->arrayGrowBy)
         return false;
     unsigned int i = 0;  // src: GUESS (medium) loop index over interp array items
     if (count) {
@@ -874,7 +874,7 @@ bool NiControllerSequence::IsEqual(NiObject* object) {
             i = i + 1;
         } while (i < this->arraySize);
     }
-    if (otherBase->unk30 != this->seqWeight)
+    if (otherBase->seqWeight != this->seqWeight)
         return false;
     NiTextKeyExtraData* selfTextKeys = this->textKeys;  // src: GUESS (high) text key data of this
     void* otherTextKeys = otherBase->otherTextKeys;  // src: GUESS (high) text key data of other
@@ -884,18 +884,18 @@ bool NiControllerSequence::IsEqual(NiObject* object) {
     } else if (otherTextKeys) {
         return false;
     }
-    if (this->cycleType != otherBase->unk40 || otherBase->unk44 != this->frequency || otherBase->unk48 != this->beginKeyTime || otherBase->unk4C != this->endKeyTime)
+    if (this->cycleType != otherBase->cycleType || otherBase->frequency != this->frequency || otherBase->beginKeyTime != this->beginKeyTime || otherBase->endKeyTime != this->endKeyTime)
         return false;
     NiControllerManager* selfOwner = this->owner;  // src: GUESS (high) owning manager of this
     Opaque_140f54f40_otherOwner* otherOwner = (Opaque_140f54f40_otherOwner*)otherBase->otherOwner;  // src: GUESS (high) owning manager of other
     if (!selfOwner) {
         if (!otherOwner)
-            return (unsigned long long)this->accumRootName.data == otherBase->unk88;
+            return (unsigned long long)this->accumRootName.data == otherBase->accumRootName;
         return false;
     }
     if (!otherOwner || !VCallE0(selfOwner, otherOwner))
         return false;
-    return (unsigned long long)this->accumRootName.data == otherBase->unk88;
+    return (unsigned long long)this->accumRootName.data == otherBase->accumRootName;
 }
 
 // sub_140f57d50  name: NiControllerSequence::Activate  // src: COMMONLIB (CommonLibSSE-po3)

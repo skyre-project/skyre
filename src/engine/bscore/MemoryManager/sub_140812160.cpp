@@ -7,9 +7,9 @@ namespace {
 // Struct_140812160_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140812160_entryObj {
     unsigned char _pad_0[0x58];
-    long long unk58;  // 58
+    long long entries;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    int unk68;  // 68
+    int entryCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140812160_entryObj) == 0x70, "Struct_140812160_entryObj layout");
@@ -32,12 +32,12 @@ extern "C" void sub_140812160(clib::BSTScatterTable* self /* src: GUESS (medium)
                 if (*entry) {
                     Struct_140812160_entryObj* entryObj = (Struct_140812160_entryObj*)RECORD_OF(HashTableSlot, next, entry)->value;  // src: GUESS (medium)
                     if (entryObj) {
-                        if (entryObj->unk58) {
-                            BSTArrayHeapAllocator_Deallocate(&entryObj->unk58);
-                            entryObj->unk68 = 0;
+                        if (entryObj->entries) {
+                            BSTArrayHeapAllocator_Deallocate(&entryObj->entries);
+                            entryObj->entryCount = 0;
                         }
-                        BSTArrayBase_dtor_e0ca0(&entryObj->unk68);
-                        BSTArrayHeapAllocator_dtor(&entryObj->unk58);
+                        BSTArrayBase_dtor_e0ca0(&entryObj->entryCount);
+                        BSTArrayHeapAllocator_dtor(&entryObj->entries);
                         operator_delete_sized(entryObj, 0x70);
                     }
                     *entry = 0;

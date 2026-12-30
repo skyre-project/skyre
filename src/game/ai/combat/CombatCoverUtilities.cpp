@@ -62,7 +62,7 @@ namespace {
 // Struct_1408154e0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408154e0_DAT_143254a78 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* coverMap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408154e0_DAT_143254a78) == 0x38, "Struct_1408154e0_DAT_143254a78 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1408154e0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408154e0_holder {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* coverLocation;  // 18  src: GUESS (low) (field of CombatCoverSearchResult)
 };
 static_assert(sizeof(Struct_1408154e0_holder) == 0x20, "Struct_1408154e0_holder layout");
 }
@@ -307,7 +307,7 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
                                              validator, &secondPoint, (char*)&cfg->searchDataThreatLocation[0])) {
                             status = 14;
                         } else {
-                            Struct_1408141f0* obj = CombatCoverMap_ReserveCover(((Struct_1408154e0_DAT_143254a78*)pCombatManager)->unk30, self, &cfg->searchDataActorHandle, radius);  // src: GUESS (medium)
+                            Struct_1408141f0* obj = CombatCoverMap_ReserveCover(((Struct_1408154e0_DAT_143254a78*)pCombatManager)->coverMap, self, &cfg->searchDataActorHandle, radius);  // src: GUESS (medium)
                             if (!obj) {
                                 status = 15;
                             } else {
@@ -335,10 +335,10 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
                                     SpinLockGuard lockGuard((volatile unsigned long*)&cfg->unk74[12]);  // src: GUESS (medium)
                                     Struct_1408154e0_holder* holder = (Struct_1408154e0_holder*)cfg->coverSearchResult;  // src: GUESS (medium)
                                     if (holder) {
-                                        RefObj* old = (RefObj*)holder->unk18;  // src: GUESS (medium)
+                                        RefObj* old = (RefObj*)holder->coverLocation;  // src: GUESS (medium)
                                         if (old != (RefObj*)obj) {
                                             _InterlockedIncrement(&((RefObj*)obj)->refCount);
-                                            holder->unk18 = obj;
+                                            holder->coverLocation = obj;
                                             if (old) {
                                                 if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
                                                     (*(void(__fastcall**)(RefObj*))(old->vtable)->unk08)(old);

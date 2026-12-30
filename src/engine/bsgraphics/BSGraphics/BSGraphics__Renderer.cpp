@@ -325,7 +325,7 @@ struct IUnknownLike {
 namespace {
 // Struct_1410097f0_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410097f0_self_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char window[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_1410097f0_self_el) == 0x50, "Struct_1410097f0_self_el layout");
@@ -334,7 +334,7 @@ namespace {
 // Struct_1410097f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410097f0_entry {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long windowHandle;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x10];
     void* swapChain;  // 70  src: GUESS (low)
 };
@@ -462,12 +462,12 @@ namespace {
 namespace {
 // Struct_14100c2f0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100c2f0_record {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08
+    unsigned long long vertexBuffer;           // 00  src: GUESS (medium)
+    unsigned char indexBuffer[0x8];           // 08  src: GUESS (medium)
     unsigned long long rowBits;           // 10  src: GUESS (low)
     int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
+    int vertexDataSize;                          // 1C  src: GUESS (medium)
+    int refCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
     unsigned long long buffer;  // 30  src: GUESS (low)
 };
@@ -511,12 +511,12 @@ namespace {
 namespace {
 // Struct_14100d270_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100d270_node {
-    long long unk00;                    // 00
-    unsigned char unk08[0x8];           // 08
+    long long vertexBuffer;                    // 00  src: GUESS (medium)
+    unsigned char indexBuffer[0x8];           // 08  src: GUESS (medium)
     unsigned long long count;           // 10  src: GUESS (low)
     int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
+    int vertexDataSize;                          // 1C  src: GUESS (medium)
+    int refCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
     long long unk30;  // 30
 };
@@ -537,12 +537,12 @@ namespace {
 // Struct_14100de60_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100de60_w {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
-    char unk1C;                         // 1C
-    char unk1D;                         // 1D
+    unsigned short height;               // 18  src: GUESS (medium)
+    unsigned short width;               // 1A  src: GUESS (medium)
+    char mipCount;                         // 1C  src: GUESS (low)
+    char format;                         // 1D  src: GUESS (medium)
     unsigned short unk1E;               // 1E
-    int unk20;                          // 20
+    int refCount;                          // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100de60_w) == 0x24, "Struct_14100de60_w layout");
 }
@@ -592,7 +592,7 @@ namespace {
 // Struct_14100e080_DAT_143330188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100e080_DAT_143330188 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* device;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100e080_DAT_143330188) == 0x40, "Struct_14100e080_DAT_143330188 layout");
 }
@@ -603,9 +603,9 @@ namespace {
 struct Struct_14100e080_record {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long resourceView;                    // 10  src: GUESS (medium)
     long long unk18;                    // 18
-    int unk20;                          // 20
+    int refCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14100e080_record) == 0x28, "Struct_14100e080_record layout");
@@ -740,8 +740,8 @@ namespace {
 // Struct_14100ffe0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100ffe0_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    char unk10;                         // 10
+    unsigned char resourceStream[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSIStream)
+    char isValid;                         // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100ffe0_src) == 0x11, "Struct_14100ffe0_src layout");
 }
@@ -802,9 +802,9 @@ namespace {
 // Struct_141010ae0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010ae0_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* query;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x11];
-    char unk21;  // 21
+    char isEnded;  // 21  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_141010ae0_node) == 0x28, "Struct_141010ae0_node layout");
@@ -813,9 +813,9 @@ namespace {
 // Struct_141010ae0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010ae0_table {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int capacity;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* sentinel;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     void* buckets;  // 48  src: GUESS (low)
 };
@@ -824,8 +824,8 @@ static_assert(sizeof(Struct_141010ae0_table) == 0x50, "Struct_141010ae0_table la
 namespace {
 // Struct_141010ae0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010ae0_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* timer;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010ae0_entry) == 0x18, "Struct_141010ae0_entry layout");
@@ -1273,12 +1273,12 @@ void BSGraphics__Renderer::KillWindow(unsigned int windowIndex /* src: GUESS (me
 void BSGraphics__Renderer::ResetWindow(unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(1410097f0);
     RendererContext* self /* src: GUESS (medium) */ = (RendererContext*)this;
-    Struct_1410097f0_entry* entry = (Struct_1410097f0_entry*)((Struct_1410097f0_self_el*)self)[index].unk00;  // src: GUESS (medium) per-slot record, stride 0x50
+    Struct_1410097f0_entry* entry = (Struct_1410097f0_entry*)((Struct_1410097f0_self_el*)self)[index].window;  // src: GUESS (medium) per-slot record, stride 0x50
     if (!entry->swapChain)
         return;
 
     RECT Rect;  // src: GUESS (medium) client rect from GetClientRect
-    GetClientRect((HWND)entry->unk58, &Rect);
+    GetClientRect((HWND)entry->windowHandle, &Rect);
 
     bool needResize = false;  // src: GUESS (medium) set when client size differs from swap chain
     ModeDesc mode;  // src: GUESS (medium) display mode descriptor passed to swap chain
@@ -1310,11 +1310,11 @@ void BSGraphics__Renderer::ResetWindow(unsigned int index /* src: GUESS (medium)
         ((void (*)(void*, ModeDesc*))(*(IDXGISwapChain_vtbl**)sc)->ResizeTarget)(sc, &mode);
     }
     // Show the window unless it is minimized.
-    if (!IsIconic((HWND)entry->unk58))
-        ShowWindow((HWND)entry->unk58, SW_SHOWNORMAL);
+    if (!IsIconic((HWND)entry->windowHandle))
+        ShowWindow((HWND)entry->windowHandle, SW_SHOWNORMAL);
     // Non-windowed case: re-place the window as not-topmost (HWND_NOTOPMOST == -2), no move/size.
     if (!self->wantsFullScreen)
-        SetWindowPos((HWND)entry->unk58, HWND_NOTOPMOST, 0, 0, 0, 0, 3u);
+        SetWindowPos((HWND)entry->windowHandle, HWND_NOTOPMOST, 0, 0, 0, 0, 3u);
 }
 
 // sub_141009960  name: BSGraphics::Renderer::UpdateViewPort  // src: COMMONLIB (CommonLibSSE-po3)
@@ -1483,9 +1483,9 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14100c2f0_record* record = (Struct_14100c2f0_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
     record->rowBits = rowBits;
-    record->unk20 = 1;
+    record->refCount = 1;
     record->unk18 = -1;
-    record->unk1C = scale * (int)((rowBits >> 2) & 0x3C);
+    record->vertexDataSize = scale * (int)((rowBits >> 2) & 0x3C);
     u64 mulHi;  // src: GUESS (low)
     unsigned long long mulLo = _umul128(2ULL, count, &mulHi);  // src: GUESS (low)
     u64 bufBytes = mulHi ? 0xFFFFFFFFFFFFFFFFULL : mulLo;  // src: GUESS (low)
@@ -1504,7 +1504,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
         char* vtblObj = (char*)owner->device;  // src: GUESS (medium)
         ((void (*)(void*, Desc_14100c2f0*, long long*, unsigned long long*, unsigned long long))(*(ID3D11Device_vtbl**)vtblObj)->CreateBuffer)(vtblObj, &desc1, &argHandle, (unsigned long long*)record, 0xFFFFFFFFFFFFFFFEULL);
     } else {
-        record->unk00 = 0;
+        record->vertexBuffer = 0;
     }
     Desc_14100c2f0 desc2;  // src: GUESS (medium)
     desc2.a = count * 2;
@@ -1513,7 +1513,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
     desc2.d = 0;
     const Opaque_14100c2f0_srcData* srcPtr = srcData;  // src: GUESS (low)
     char* vtblObj2 = (char*)owner->device;  // src: GUESS (medium)
-    ((void (*)(void*, Desc_14100c2f0*, const void**, void*))(*(ID3D11Device_vtbl**)vtblObj2)->CreateBuffer)(vtblObj2, &desc2, (const void**)&srcPtr, &record->unk08);
+    ((void (*)(void*, Desc_14100c2f0*, const void**, void*))(*(ID3D11Device_vtbl**)vtblObj2)->CreateBuffer)(vtblObj2, &desc2, (const void**)&srcPtr, &record->indexBuffer);
     return (unsigned long long*)record;  // src: GUESS (low)
 }
 
@@ -1568,9 +1568,9 @@ void* BSGraphics__Renderer::CreateDynamicLineShape(s64 srcA /* src: GUESS (low) 
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14100d270_node* node = (Struct_14100d270_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Struct_14100d270_node), 0, false);
     node->count = count;
-    node->unk20 = 1;
+    node->refCount = 1;
     node->unk18 = -1;
-    node->unk1C = scale * (int)((count >> 2) & 0x3C);
+    node->vertexDataSize = scale * (int)((count >> 2) & 0x3C);
     node->unk30 = 0;
     if (slot) {
         D3D11_BUFFER_DESC desc;
@@ -1582,9 +1582,9 @@ void* BSGraphics__Renderer::CreateDynamicLineShape(s64 srcA /* src: GUESS (low) 
         desc.StructureByteStride = 0;
         D3D11_SUBRESOURCE_DATA init;
         init.pSysMem = (const void*)srcA;
-        ((ID3D11Device*)this->device)->CreateBuffer(&desc, &init, (ID3D11Buffer**)&node->unk00);
+        ((ID3D11Device*)this->device)->CreateBuffer(&desc, &init, (ID3D11Buffer**)&node->vertexBuffer);
     } else {
-        node->unk00 = 0;
+        node->vertexBuffer = 0;
     }
     D3D11_BUFFER_DESC desc;
     desc.ByteWidth = weight * 2;
@@ -1595,7 +1595,7 @@ void* BSGraphics__Renderer::CreateDynamicLineShape(s64 srcA /* src: GUESS (low) 
     desc.StructureByteStride = 0;
     D3D11_SUBRESOURCE_DATA init;
     init.pSysMem = (const void*)extra;
-    ((ID3D11Device*)this->device)->CreateBuffer(&desc, &init, (ID3D11Buffer**)&node->unk08);
+    ((ID3D11Device*)this->device)->CreateBuffer(&desc, &init, (ID3D11Buffer**)&node->indexBuffer);
     return node;
 }
 
@@ -1697,12 +1697,12 @@ void* BSGraphics__Renderer::CreateTextureFromBuffer(int width, unsigned height, 
     Wrapper* result = 0;  // src: GUESS (medium) return value, the wrapper or null
     if (hr >= 0 && handle != 0) {
         w = new Wrapper();
-        ((Struct_14100de60_w*)w)->unk1A = desc[0];
-        ((Struct_14100de60_w*)w)->unk18 = desc[1];
-        ((Struct_14100de60_w*)w)->unk1D = desc[4];
-        ((Struct_14100de60_w*)w)->unk1C = 1;
+        ((Struct_14100de60_w*)w)->width = desc[0];
+        ((Struct_14100de60_w*)w)->height = desc[1];
+        ((Struct_14100de60_w*)w)->format = desc[4];
+        ((Struct_14100de60_w*)w)->mipCount = 1;
         ((Struct_14100de60_w*)w)->unk1E = 0;
-        ((Struct_14100de60_w*)w)->unk20 = 1;
+        ((Struct_14100de60_w*)w)->refCount = 1;
         w->handle = handle;
         result = w;
         if (kind == 3) {
@@ -1754,20 +1754,20 @@ void* BSGraphics__Renderer::CreateTextureFromFile(const char* path /* src: GUESS
             }
         }
         long long outValue = 0;  // src: GUESS (medium)
-        if (DirectX_CreateShaderResourceView(((Struct_14100e080_DAT_143330188*)(*(void**)&BSGraphics_pData))->unk38, (void*)frame.b, frame.a[0], argBuf, &outValue) >= 0) {
+        if (DirectX_CreateShaderResourceView(((Struct_14100e080_DAT_143330188*)(*(void**)&BSGraphics_pData))->device, (void*)frame.b, frame.a[0], argBuf, &outValue) >= 0) {
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             Struct_14100e080_record* record = (Struct_14100e080_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28u, 0, 0);  // src: GUESS (medium)
             if (record) {
                 record->unk00 = 0;
                 record->unk08 = 0;
-                record->unk10 = 0;
+                record->resourceView = 0;
                 record->unk18 = 0;
-                record->unk20 = 0;
+                record->refCount = 0;
                 result = record;
             }
-            result->unk20 = 1;
-            result->unk10 = outValue;
+            result->refCount = 1;
+            result->resourceView = outValue;
         }
     }
     *tlsCounter = savedCounter;
@@ -1933,9 +1933,9 @@ u64* BSGraphics__Renderer::CreatePixelShaderFromStream(void* src__p) {
     SKD_FN(14100ffe0);
     Struct_14100ffe0_src* src /* src: GUESS (medium) */ = (Struct_14100ffe0_src*)src__p;
     u64 val2 = 0;  // src: GUESS (low)
-    if (!src->unk10)
+    if (!src->isValid)
         return nullptr;
-    char* payload = (char*)&src->unk08;  // stream handle at src+8 (src: GUESS (low))
+    char* payload = (char*)&src->resourceStream;  // stream handle at src+8 (src: GUESS (low))
     int magic;  // src: GUESS (high)
     BSIOStreamTraits_Read(payload, &magic, 4);  // src: GUESS (low)
     if (magic != 0x11223344)
@@ -2079,21 +2079,21 @@ void* BSGraphics__Renderer::CleanupCommandBuffer(unsigned long long* key /* src:
     BSCRC32_CRC_8Bytes(&hash, *key);
     char* buckets = (char*)table->buckets;  // src: GUESS (high)
     if (!buckets) return 0;
-    unsigned mask = table->unk2C - 1;  // src: GUESS (high)
+    unsigned mask = table->capacity - 1;  // src: GUESS (high)
     Struct_141010ae0_entry* entry = (Struct_141010ae0_entry*)(buckets + 0x18ULL * (hash & mask));  // src: GUESS (medium)
     if (!entry->next) return 0;
     // walk the collision chain until the key matches or the chain end is reached
-    while (entry->unk00 != *key) {
+    while (entry->key != *key) {
         entry = (Struct_141010ae0_entry*)entry->next;
-        if ((char*)entry == (char*)table->unk38) return entry;
+        if ((char*)entry == (char*)table->sentinel) return entry;
     }
-    Struct_141010ae0_node* node = (Struct_141010ae0_node*)entry->unk08;  // src: GUESS (medium)
+    Struct_141010ae0_node* node = (Struct_141010ae0_node*)entry->timer;  // src: GUESS (medium)
     if (node) {
         // first use of this node: flag it and notify the global object
-        if (!node->unk21) {
-            node->unk21 = 1;
+        if (!node->isEnded) {
+            node->isEnded = 1;
             void* obj = (*(void**)&BSGraphics_pContext);  // src: GUESS (medium)
-            return ((void* (*)(void*, void*))(*(ID3D11DeviceContext_vtbl**)obj)->End)(obj, node->unk08);
+            return ((void* (*)(void*, void*))(*(ID3D11DeviceContext_vtbl**)obj)->End)(obj, node->query);
         }
     }
     return entry;  // src: GUESS (low)

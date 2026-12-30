@@ -6,9 +6,9 @@
 namespace {
 // Struct_1402f7390_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f7390_vec {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f7390_vec) == 0x14, "Struct_1402f7390_vec layout");
 }
@@ -16,16 +16,16 @@ extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);  // 140ce2900
 
 extern "C" void sub_1402f7390(Struct_1402f7390_vec* vec /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */) {
-    if (vec->unk10 != 0) {
-        char* elements = (vec->unk00 < 0) ? (char*)((int*)vec + 2) : *(char**)((int*)vec + 2);  // src: GUESS (medium)
-        char* elemEnd = elements + (size_t)(unsigned int)vec->unk10 * 8;  // src: GUESS (medium)
+    if (vec->count != 0) {
+        char* elements = (vec->capacity < 0) ? (char*)((int*)vec + 2) : *(char**)((int*)vec + 2);  // src: GUESS (medium)
+        char* elemEnd = elements + (size_t)(unsigned int)vec->count * 8;  // src: GUESS (medium)
         for (char* elem = elements; elem != elemEnd; elem += 8)  // src: GUESS (medium)
             operator_delete_sized(*(void**)elem, 0x10);
     }
-    char* storage = (vec->unk00 < 0) ? (char*)((int*)vec + 2) : *(char**)((int*)vec + 2);  // src: GUESS (medium)
+    char* storage = (vec->capacity < 0) ? (char*)((int*)vec + 2) : *(char**)((int*)vec + 2);  // src: GUESS (medium)
     if (storage) {
         if (flag)
             BSTSmallArrayHeapAllocatorCore_Deallocate(vec);
-        vec->unk10 = 0;
+        vec->count = 0;
     }
 }

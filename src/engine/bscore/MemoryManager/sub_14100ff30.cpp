@@ -15,7 +15,7 @@ namespace {
 // Struct_14100ff30_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100ff30_block {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char pixelShader[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
@@ -55,6 +55,6 @@ extern "C" void* sub_14100ff30(Opaque_14100ff30_unusedArg* unusedArg /* src: GUE
     }
     // vfunc +0x78 on the global object; receives the block's inner pointer (block + 8)
     ((void (*)(void*, void*, void*, unsigned long long, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreatePixelShader)(
-        BSGraphics_pDevice, shaderBytecode, bytecodeLength, 0, &block->unk08);
+        BSGraphics_pDevice, shaderBytecode, bytecodeLength, 0, &block->pixelShader);
     return block;  // src: GUESS (low)
 }

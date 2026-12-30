@@ -5,7 +5,7 @@ namespace {
 // Struct_1404e1f50_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e1f50_self_2 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1f50_self_2) == 0x8, "Struct_1404e1f50_self_2 layout");
 }
@@ -14,8 +14,8 @@ namespace {
 // Struct_1404e1f50_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e1f50_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    long long unk10;  // 10
+    unsigned char mappedItem[0x8];  // +08  src: GUESS (low)
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1f50_entry) == 0x18, "Struct_1404e1f50_entry layout");
 }
@@ -26,7 +26,7 @@ struct Struct_1404e1f50_self {
     unsigned char _pad_0[0xC];
     int good;  // 0C
     unsigned char _pad_10[0x608];
-    char* unk618;  // 618
+    char* entries;  // 618  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1f50_self) == 0x620, "Struct_1404e1f50_self layout");
 }
@@ -34,24 +34,24 @@ extern "C" void EmptyFunction_e2090();  // 1404e2090
 
 extern "C" void sub_1404e1f50(Struct_1404e1f50_self* self /* src: GUESS (medium) */) {
     try {
-        char* entry = self->unk618;  // src: GUESS (medium)
+        char* entry = self->entries;  // src: GUESS (medium)
         if (entry) {
-            int remaining = ((Struct_1404e1f50_self_2*)self)->unk04;  // src: GUESS (medium)
+            int remaining = ((Struct_1404e1f50_self_2*)self)->capacity;  // src: GUESS (medium)
             if (remaining) {
                 do {
                     --remaining;
-                    if (((Struct_1404e1f50_entry*)entry)->unk10) {
-                        ((void (*)(void*, void*))EmptyFunction_e2090)(entry, (char*)&((Struct_1404e1f50_entry*)entry)->unk08[0]);
-                        ((Struct_1404e1f50_entry*)entry)->unk10 = 0;
+                    if (((Struct_1404e1f50_entry*)entry)->next) {
+                        ((void (*)(void*, void*))EmptyFunction_e2090)(entry, (char*)&((Struct_1404e1f50_entry*)entry)->mappedItem[0]);
+                        ((Struct_1404e1f50_entry*)entry)->next = 0;
                     }
                     entry += 0x18;
                 } while (remaining);
             }
-            *(long long*)&((Struct_1404e1f50_self_2*)self)->unk04 = 0;
-            self->unk618 = 0;
+            *(long long*)&((Struct_1404e1f50_self_2*)self)->capacity = 0;
+            self->entries = 0;
             self->good = 0;
         } else {
-            *(long long*)&((Struct_1404e1f50_self_2*)self)->unk04 = 0;
+            *(long long*)&((Struct_1404e1f50_self_2*)self)->capacity = 0;
             self->good = 0;
         }
     } catch (...) {

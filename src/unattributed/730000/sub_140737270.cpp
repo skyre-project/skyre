@@ -9,10 +9,10 @@ namespace {
 // Struct_140737270_DAT_1432309c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140737270_DAT_1432309c8 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // +60
-    unsigned int unk68;  // 68
+    unsigned char tagArray[0x8];  // +60  src: GUESS (medium)
+    unsigned int tagCapacity;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
-    unsigned int unk70;  // 70
+    unsigned int tagCount;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140737270_DAT_1432309c8) == 0x74, "Struct_140737270_DAT_1432309c8 layout");
 }
@@ -24,7 +24,7 @@ struct Struct_140737270_cur;
 namespace {
 // Struct_140737270_arrBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140737270_arrBase {
-    Struct_140737270_cur* unk00;  // 00
+    Struct_140737270_cur* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140737270_arrBase) == 0x8, "Struct_140737270_arrBase layout");
 }
@@ -49,15 +49,15 @@ struct AllocGuard {
 extern "C" long long sub_140737270(BGSFootstep* self /* src: GUESS (medium) */) {
     unsigned flags = 0;  // src: GUESS (low)
     char* keyField = (char*)&self->tag;  // src: GUESS (medium) key read from a1+0x20
-    Struct_140737270_arrBase* arrBase = (Struct_140737270_arrBase*)&((Struct_140737270_DAT_1432309c8*)g_Main_ctor_pBSTEventSource)->unk60[0];  // src: GUESS (medium) BSTArray header
-    unsigned cnt = ((Struct_140737270_DAT_1432309c8*)g_Main_ctor_pBSTEventSource)->unk70;
-    void** cur = cnt ? (void**)arrBase->unk00 : nullptr;  // src: GUESS (medium) iterator
+    Struct_140737270_arrBase* arrBase = (Struct_140737270_arrBase*)&((Struct_140737270_DAT_1432309c8*)g_Main_ctor_pBSTEventSource)->tagArray[0];  // src: GUESS (medium) BSTArray header
+    unsigned cnt = ((Struct_140737270_DAT_1432309c8*)g_Main_ctor_pBSTEventSource)->tagCount;
+    void** cur = cnt ? (void**)arrBase->entries : nullptr;  // src: GUESS (medium) iterator
     bool notFound = true;  // src: GUESS (medium)
     for (;;) {
         bool hasNext = false;  // src: GUESS (low)
         if (notFound) {
             flags |= 1u;
-            void** end = cnt ? ((void**)arrBase->unk00) + cnt : nullptr;  // src: GUESS (medium)
+            void** end = cnt ? ((void**)arrBase->entries) + cnt : nullptr;  // src: GUESS (medium)
             if (cur != end)
                 hasNext = true;
         }
@@ -70,10 +70,10 @@ extern "C" long long sub_140737270(BGSFootstep* self /* src: GUESS (medium) */) 
     if (notFound) {
         // Key absent: append it to the array via the allocator.
         AllocGuard g(((char*)arrBase));
-        unsigned idx = BSTArrayBase_AddUninitialized((char*)&((Struct_140737270_DAT_1432309c8*)g_Main_ctor_pBSTEventSource)->unk70, &g,
-                                                     ((Struct_140737270_DAT_1432309c8*)g_Main_ctor_pBSTEventSource)->unk68, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((char*)&((Struct_140737270_DAT_1432309c8*)g_Main_ctor_pBSTEventSource)->tagCount, &g,
+                                                     ((Struct_140737270_DAT_1432309c8*)g_Main_ctor_pBSTEventSource)->tagCapacity, 8);
         if (idx != 0xFFFFFFFFu)
-            BSFixedString_ctor_b1040(&((void**)arrBase->unk00)[idx], keyField);
+            BSFixedString_ctor_b1040(&((void**)arrBase->entries)[idx], keyField);
     }
     return 1;
 }

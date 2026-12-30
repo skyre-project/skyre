@@ -8,9 +8,9 @@ namespace {
 // Struct_14100a810_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100a810_entry {
     unsigned char _pad_0[0xA48];
-    void* unkA48;  // A48
+    void* texture;  // A48  src: GUESS (medium)
     unsigned char _pad_A50[0x8];
-    void* unkA58;  // A58
+    void* resourceView;  // A58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a810_entry) == 0xA60, "Struct_14100a810_entry layout");
 }
@@ -35,14 +35,14 @@ extern "C" void sub_14100a810(long long ctx /* src: GUESS (low) */, int slotInde
     if (slotIndex == -1) return;
     if (!bValidateRenderTargets_Display) return;
     Struct_14100a810_entry* slot = (Struct_14100a810_entry*)(BSGraphics_pData + 0x30LL * slotIndex);  // src: GUESS (medium) slot table entry
-    if (slot->unkA48) {
-        void* getterA = slot->unkA58;  // src: GUESS (low) object at +0xa58
+    if (slot->texture) {
+        void* getterA = slot->resourceView;  // src: GUESS (low) object at +0xa58
         Buf bufA;  // src: GUESS (medium) out-param for vfunc +0x40
         bufA.a = 0;
         bufA.b = 0;
         bufA.c = 0;
         (*(void (**)(void*, Buf*))(*(char**)getterA + 0x40))(getterA, &bufA);
-        void* getterB = slot->unkA48;  // src: GUESS (low) object at +0xa48
+        void* getterB = slot->texture;  // src: GUESS (low) object at +0xa48
         Big bufB;  // src: GUESS (medium) out-param for vfunc +0x50
         bufB.q[0] = 0;
         bufB.q[1] = 0;
@@ -61,9 +61,9 @@ extern "C" void sub_14100a810(long long ctx /* src: GUESS (low) */, int slotInde
             bufC.b = 0;
             bufC.c = 0;
             Struct_14100a810_entry* entry = (Struct_14100a810_entry*)(BSGraphics_pData + 0x30LL * idx);  // src: GUESS (medium) slot table entry
-            void* getterC = entry->unkA58;  // src: GUESS (low) object at +0xa58
+            void* getterC = entry->resourceView;  // src: GUESS (low) object at +0xa58
             (*(void (**)(void*, Buf*))(*(char**)getterC + 0x40))(getterC, &bufC);
-            void* getterD = entry->unkA48;  // src: GUESS (low) object at +0xa48
+            void* getterD = entry->texture;  // src: GUESS (low) object at +0xa48
             if (getterD) {
                 Big bufD;  // src: GUESS (medium) out-param for vfunc +0x50
                 bufD.q[0] = 0;

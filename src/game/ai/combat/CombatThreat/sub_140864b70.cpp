@@ -12,7 +12,7 @@ namespace {
 // Struct_140864b70_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140864b70_a2 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864b70_a2) == 0xC0, "Struct_140864b70_a2 layout");
 }
@@ -25,15 +25,15 @@ namespace {
 // field names: those of CombatThreat at the same offsets
 struct Struct_140864b70_item {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float locationX;                        // 18  src: GUESS (medium)
+    float locationY;                        // 1C  src: GUESS (medium)
+    float locationZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x20];
     unsigned int ownerHandle;  // 44
     unsigned char _pad_48[0x10];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    float directionX;                        // 58  src: GUESS (medium)
+    float directionY;                        // 5C  src: GUESS (medium)
+    float directionZ;                        // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140864b70_item) == 0x68, "Struct_140864b70_item layout");
@@ -134,10 +134,10 @@ extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TE
     while (cur != sentinel) {
         Struct_140864b70_item* item = (Struct_140864b70_item*)cur->value;  // src: GUESS (medium) table entry payload
         if (item->ownerHandle != handle) {
-            float dz = actor->data.location.z - item->unk20;  // src: GUESS (low) position delta
-            float dy = actor->data.location.y - item->unk1C;  // src: GUESS (low) position delta
-            float dx = actor->data.location.x - item->unk18;  // src: GUESS (low) position delta
-            float dot = dx * item->unk58 + dy * item->unk5C + dz * item->unk60;  // src: GUESS (low) facing dot
+            float dz = actor->data.location.z - item->locationZ;  // src: GUESS (low) position delta
+            float dy = actor->data.location.y - item->locationY;  // src: GUESS (low) position delta
+            float dx = actor->data.location.x - item->locationX;  // src: GUESS (low) position delta
+            float dot = dx * item->directionX + dy * item->directionY + dz * item->directionZ;  // src: GUESS (low) facing dot
             if (dot > 0.0f) {
                 Opaque_140864b70_a3* tgt = filterArg;  // src: GUESS (low) comparison target
                 unsigned char buf[0x50];  // src: GUESS (medium) scratch buffer
@@ -165,7 +165,7 @@ extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TE
         } while (rem);
     }
 
-    char* avOwner = (char*)((Struct_140864b70_a2*)queryActor)->unkB8;  // src: GUESS (medium) actor value owner
+    char* avOwner = (char*)((Struct_140864b70_a2*)queryActor)->actorValueOwner;  // src: GUESS (medium) actor value owner
     float div = (*(float (**)(char*, uint32_t))(*(char**)avOwner + 8))(avOwner, 0x18);  // src: GUESS (medium) actor value 0x18
     total /= div;
     return total;

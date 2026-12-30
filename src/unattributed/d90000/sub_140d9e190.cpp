@@ -27,9 +27,9 @@ namespace {
 struct Struct_140d9e190_self {
     Struct_140d9e190_unk00* unk00;  // 00
     unsigned char _pad_8[0x110];
-    Struct_140d9e190_self_unk118* unk118;  // 118
+    Struct_140d9e190_self_unk118* docView;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x40];
-    unsigned char unk160;  // 160
+    unsigned char flags;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_140d9e190_self) == 0x168, "Struct_140d9e190_self layout");
@@ -38,16 +38,16 @@ extern "C" void GDocView_SetAutoSizeX(GFxTextDocView* p);  // 140e4fab0
 extern "C" unsigned char GDocView_SetAutoSizeY(GFxTextDocView* p);  // 140e4fad0
 
 extern "C" long long sub_140d9e190(Struct_140d9e190_self* self /* src: GUESS (high) */) {
-    GFxTextDocView* child = (GFxTextDocView*)self->unk118;  // src: GUESS (medium) sub-object at +0x118
-    unsigned char enabled = self->unk160 & 1;  // src: GUESS (medium) bit0 of +0x160
+    GFxTextDocView* child = (GFxTextDocView*)self->docView;  // src: GUESS (medium) sub-object at +0x118
+    unsigned char enabled = self->flags & 1;  // src: GUESS (medium) bit0 of +0x160
     if (enabled && !(child->Flags & 8))
         GDocView_SetAutoSizeX(child);
     else
         child->Flags &= 0xfe;
     if (enabled)
-        GDocView_SetAutoSizeY((GFxTextDocView*)self->unk118);
+        GDocView_SetAutoSizeY((GFxTextDocView*)self->docView);
     else
-        self->unk118->unk1C6 &= 0xfd;
+        self->docView->unk1C6 &= 0xfd;
     // Tail-call virtual slot 0x2c0 (no class header available to name it).
     return ((long long (*)(void*))(*(GFxCharacter_vtbl**)self)->SetNeedToUpdateGeomData)(self);  // class: GUESS (confidence: medium) (read, not recorded)
 }

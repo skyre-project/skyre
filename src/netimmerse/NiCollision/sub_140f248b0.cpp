@@ -11,7 +11,7 @@ namespace {
 // Struct_140f248b0_objA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f248b0_objA {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* collisionData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f248b0_objA) == 0x48, "Struct_140f248b0_objA layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140f248b0_shapeB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f248b0_shapeB {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char worldVelocity[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f248b0_shapeB) == 0x28, "Struct_140f248b0_shapeB layout");
 }
@@ -55,14 +55,14 @@ extern "C" char sub_140f248b0(
     Vec3* outNormalA /* src: GUESS (medium) */,
     Vec3* outNormalB /* src: GUESS (medium) */) {
     // Both objects need a shape pointer (+0x40) before any test can run.
-    NiCollisionData* shapeA = (NiCollisionData*)((Struct_140f248b0_objA*)objA)->unk40;  // src: GUESS (medium)
-    Struct_140f225a0* shapeB = (Struct_140f225a0*)((Struct_140f248b0_objA*)objB)->unk40;  // src: GUESS (medium)
+    NiCollisionData* shapeA = (NiCollisionData*)((Struct_140f248b0_objA*)objA)->collisionData;  // src: GUESS (medium)
+    Struct_140f225a0* shapeB = (Struct_140f225a0*)((Struct_140f248b0_objA*)objB)->collisionData;  // src: GUESS (medium)
     if (!shapeA || !shapeB)
         return 0;
 
     __int64 boundB = shapeB->unk38;  // src: GUESS (low)
     __int64 velA = (__int64)&shapeA->worldVelocity.x;  // src: GUESS (low)
-    __int64 velB = (__int64)((Struct_140f248b0_shapeB*)shapeB)->unk24;  // src: GUESS (low)
+    __int64 velB = (__int64)((Struct_140f248b0_shapeB*)shapeB)->worldVelocity;  // src: GUESS (low)
 
     if (shapeA->modelABV) {
         if (boundB) {

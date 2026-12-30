@@ -15,7 +15,7 @@ struct Struct_1414a1460_self {
     unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x20];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char instructions[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a1460_self) == 0xA8, "Struct_1414a1460_self layout");
 }
@@ -27,7 +27,7 @@ extern "C" void BSScript_UnlinkedTypes_InstructionStream_dtor(void* self);  // 1
 
 extern "C" void sub_1414a1460(Struct_1414a1460_self* self) {
     // +0xA0 is the temp block list (InstructionStream teardown)
-    BSScript_UnlinkedTypes_InstructionStream_dtor(&self->unkA0);
+    BSScript_UnlinkedTypes_InstructionStream_dtor(&self->instructions);
     // BSTArray::Clear on each array, last to first
     BSTArray_Clear_ba870(&self->unk80);
     BSTArray_Clear_ba870(&self->unk60);

@@ -6,8 +6,8 @@
 namespace {
 // Struct_1413c4ed0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c4ed0_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* createName;                        // 00  src: GUESS (low)
+    void* initialOptInName;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -24,8 +24,8 @@ extern "C" char DAT_141b08a88[];
 extern "C" void* sub_1413c4ed0() {
     Struct_1413c4ed0_p* p = (Struct_1413c4ed0_p*)g_bnet_ModDetails_dtor_pItem(0x1b0);
     crt_memset(&p->unk18, 0, 0x198);
-    p->unk00 = str_marketingPreferencesCreate;
-    p->unk08 = str_marketingPreferencesInitialOptIn;
+    p->createName = str_marketingPreferencesCreate;
+    p->initialOptInName = str_marketingPreferencesInitialOptIn;
     p->unk10 = nullptr;
     p->unk18 = nullptr;
     p->unk20 = nullptr;

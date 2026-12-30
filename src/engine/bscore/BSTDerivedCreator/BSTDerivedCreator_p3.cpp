@@ -24,7 +24,7 @@ namespace {
 // Struct_1408e9ea0_combatPath: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e9ea0_combatPath {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char request[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e9ea0_combatPath) == 0x40, "Struct_1408e9ea0_combatPath layout");
 }
@@ -34,9 +34,9 @@ namespace {
 struct Struct_1408e9ea0_result {
     char* unk00;  // 00
     unsigned char _pad_8[0x48];
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
+    float destinationX;                        // 50  src: GUESS (low)
+    float destinationY;                        // 54  src: GUESS (low)
+    float destinationZ;                        // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
     unsigned long long unk60;           // 60
     float unk68;                        // 68
@@ -4321,10 +4321,10 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestLanding() {
     *(unsigned long long*)&combatPath->retryTimer.startTime = 0;
     *(unsigned long long*)&combatPath->waitTimer.startTime = 0;
     combatPath->pathController = 0;
-    CombatPathRequestLanding_ctor_db060((char*)((Struct_1408e9ea0_combatPath*)combatPath)->unk38);
-    result->unk50 = NiPoint3_ZERO;
-    result->unk54 = g_HighProcessData_ctor_float;
-    result->unk58 = g_HighProcessData_ctor_float_2;
+    CombatPathRequestLanding_ctor_db060((char*)((Struct_1408e9ea0_combatPath*)combatPath)->request);
+    result->destinationX = NiPoint3_ZERO;
+    result->destinationY = g_HighProcessData_ctor_float;
+    result->destinationZ = g_HighProcessData_ctor_float_2;
     result->unk60 = 0;
     result->unk68 = kFloat_Neg1_copy2;
     result->unk00 = CombatPathT_CombatPathRequestLanding_CombatPathDestinationLocation_vftable;

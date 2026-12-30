@@ -7,12 +7,12 @@ namespace {
 // Struct_1415c40a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c40a0_a1 {
     unsigned char _pad_0[0x68];
-    float unk68;                        // 68
+    float startValue;                        // 68  src: GUESS (low)
     float unk6C;                        // 6C
-    float unk70;                        // 70
-    unsigned int unk74;                 // 74
-    float unk78;                        // 78
-    unsigned char unk7C[0x8];           // 7C
+    float targetValue;                        // 70  src: GUESS (low)
+    unsigned int isTransitioning;                 // 74  src: GUESS (low)
+    float duration;                        // 78  src: GUESS (low)
+    unsigned char elapsedTime[0x8];           // 7C  src: GUESS (low)
     char level;                         // 84  src: GUESS (low)
     unsigned char _pad_85[0x3];
 };
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1415c40a0_a1) == 0x88, "Struct_1415c40a0_a1 layout")
 extern "C" void sub_1415c40a0(Struct_1415c40a0_a1* object /* src: GUESS (low) */, uint8_t level /* src: GUESS (low) */) {
     object->level = level;
     float v = level;
-    if (v != object->unk70) {
+    if (v != object->targetValue) {
         float unk68;
         float unk78;
         if (v == 0.25f) {
@@ -32,11 +32,11 @@ extern "C" void sub_1415c40a0(Struct_1415c40a0_a1* object /* src: GUESS (low) */
             unk68 = 0.25f;
             unk78 = 0.15f;
         }
-        object->unk68 = unk68;
-        (*(uint64_t*)&object->unk7C) = 0;
-        object->unk70 = v;
-        object->unk78 = unk78;
+        object->startValue = unk68;
+        (*(uint64_t*)&object->elapsedTime) = 0;
+        object->targetValue = v;
+        object->duration = unk78;
         object->unk6C = 0.25f;
-        object->unk74 = 1;
+        object->isTransitioning = 1;
     }
 }

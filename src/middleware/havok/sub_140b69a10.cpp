@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_140b69a10_vec4) == 0x10, "Struct_140b69a10_vec4 layo
 // Struct_140b69a10_motion: the fields this function uses of the motion object (unk<offset>); src: SHAPE (a view, class not known)
 struct alignas(16) Struct_140b69a10_motion {
     unsigned char _pad_0[0x70];
-    Struct_140b69a10_vec4 unk70;  // 70  src: GUESS (low) (reference point the position is measured from)
+    Struct_140b69a10_vec4 centerOfMass;  // 70  src: GUESS (low) (reference point the position is measured from); name src: GUESS (medium)
     unsigned char _pad_80[0x5C];
     unsigned int index;                 // DC  src: GUESS (low) (32-bit value copied out as the index); name src: GUESS (low)
-    Struct_140b69a10_vec4 unkE0;        // E0  src: GUESS (low) (per-axis vector dotted with the direction)
-    Struct_140b69a10_vec4 unkF0;        // F0  src: GUESS (low) (per-axis scale of the cross product term)
+    Struct_140b69a10_vec4 linearVelocity;        // E0  src: GUESS (low) (per-axis vector dotted with the direction); name src: GUESS (low)
+    Struct_140b69a10_vec4 angularVelocity;        // F0  src: GUESS (low) (per-axis scale of the cross product term); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b69a10_motion) == 0x100, "Struct_140b69a10_motion layout");
 static_assert(offsetof(Struct_140b69a10_motion, index) == 0xDC, "Struct_140b69a10_motion::unkDC offset");
@@ -35,20 +35,20 @@ extern "C" unsigned int* sub_140b69a10(
     float* projected /* src: GUESS (high) */,
     unsigned int* index /* src: GUESS (high) */) {
     // offset of the point from the reference point
-    const float dx = position->x - self->unk70.x;
-    const float dy = position->y - self->unk70.y;
-    const float dz = position->z - self->unk70.z;
+    const float dx = position->x - self->centerOfMass.x;
+    const float dy = position->y - self->centerOfMass.y;
+    const float dz = position->z - self->centerOfMass.z;
 
     // dot product of the +0xE0 vector with the direction
-    const float e0 = self->unkE0.x * direction->x;
-    const float e1 = self->unkE0.y * direction->y;
-    const float e2 = self->unkE0.z * direction->z;
+    const float e0 = self->linearVelocity.x * direction->x;
+    const float e1 = self->linearVelocity.y * direction->y;
+    const float e2 = self->linearVelocity.z * direction->z;
     const float dot = e2 + (e1 + e0);
 
     // cross product of the direction with the offset, scaled per axis by the +0xF0 vector
-    const float c0 = (direction->y * dz - direction->z * dy) * self->unkF0.x;
-    const float c1 = (direction->z * dx - direction->x * dz) * self->unkF0.y;
-    const float c2 = (direction->x * dy - direction->y * dx) * self->unkF0.z;
+    const float c0 = (direction->y * dz - direction->z * dy) * self->angularVelocity.x;
+    const float c1 = (direction->z * dx - direction->x * dz) * self->angularVelocity.y;
+    const float c2 = (direction->x * dy - direction->y * dx) * self->angularVelocity.z;
     const float cross = c2 + (c1 + c0);
 
     *projected = cross + dot;

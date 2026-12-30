@@ -655,16 +655,16 @@ namespace {
 // Struct_14029ade0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029ade0_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029ade0_p) == 0x14, "Struct_14029ade0_p layout");
 }
 namespace {
 // Struct_14029ade0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14029ade0_node {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    char unk08;                         // 08
+    unsigned int formID;                 // 00  src: GUESS (medium)
+    unsigned int handle;                 // 04  src: GUESS (medium)
+    char isInverted;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -673,8 +673,8 @@ static_assert(sizeof(Struct_14029ade0_node) == 0x18, "Struct_14029ade0_node layo
 namespace {
 // Struct_14029ade0_node2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14029ade0_node2 {
-    unsigned int unk00;                 // 00
-    char unk04;                         // 04
+    unsigned int formID;                 // 00  src: GUESS (medium)
+    char isDisabled;                         // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -1895,18 +1895,18 @@ char BGSLocation::IsRefDisabled(unsigned int formId /* src: GUESS (high) */) {
     Struct_14029ade0_node* node;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hashLo, formId);
     if (g_BGSLocation_IsRefDisabled_ptr_2 && (node = &((Struct_14029ade0_node*)g_BGSLocation_IsRefDisabled_ptr_2)[(hashLo & (unsigned)(g_BGSLocation_IsRefDisabled_int - 1))], *(char**)&node->next)) {
-        while (node->unk00 != formId) {
+        while (node->formID != formId) {
             node = (Struct_14029ade0_node*)node->next;
             if ((char*)node == g_BGSLocation_IsRefDisabled_ptr)
                 goto LABEL_5;
         }
-        key.h = node->unk04;
-        key.f = node->unk08;
+        key.h = node->handle;
+        key.f = node->isInverted;
         {
             Hold holder;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer(&key.h, &holder.p);
             if (holder.p) {
-                unsigned flags = ((Struct_14029ade0_p*)holder.p)->unk10 >> 11;  // src: GUESS (medium)
+                unsigned flags = ((Struct_14029ade0_p*)holder.p)->formFlags >> 11;  // src: GUESS (medium)
                 if (key.f)
                     *(unsigned char*)&flags = ~*(unsigned char*)&flags;
                 result = flags & 1;
@@ -1923,12 +1923,12 @@ char BGSLocation::IsRefDisabled(unsigned int formId /* src: GUESS (high) */) {
             if (g_BGSLocation_IsRefDisabled_ptr_4) {
                 Struct_14029ade0_node2* node2 = &((Struct_14029ade0_node2*)g_BGSLocation_IsRefDisabled_ptr_4)[(hashHi & (unsigned)(g_BGSLocation_IsRefDisabled_int_2 - 1))];  // src: GUESS (medium)
                 if (node2->next) {
-                    while (node2->unk00 != formId) {
+                    while (node2->formID != formId) {
                         node2 = (Struct_14029ade0_node2*)node2->next;
                         if ((char*)node2 == g_BGSLocation_IsRefDisabled_ptr_3)
                             return result;
                     }
-                    return node2->unk04;
+                    return node2->isDisabled;
                 }
             }
             return result;

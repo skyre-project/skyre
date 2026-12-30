@@ -4,7 +4,7 @@
 namespace {
 // Struct_140ea31e0_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea31e0_out_2 {
-    unsigned char unk00[0x1];           // 00  src: SHAPE (embedded object: address only)
+    unsigned char macAddress[0x1];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk01[0x1];           // 01  src: SHAPE (embedded object: address only)
     unsigned char unk02[0x1];           // 02  src: SHAPE (embedded object: address only)
     unsigned char unk03[0x1];           // 03  src: SHAPE (embedded object: address only)
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140ea31e0_out_2) == 0x8, "Struct_140ea31e0_out_2 lay
 namespace {
 // Struct_140ea31e0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea31e0_out {
-    unsigned long long unk00;  // 00
+    unsigned long long macAddress;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea31e0_out) == 0x8, "Struct_140ea31e0_out layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140ea31e0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea31e0_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int deviceHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ea31e0_rec) == 0x10, "Struct_140ea31e0_rec layout");
@@ -51,11 +51,11 @@ extern "C" unsigned int sub_140ea31e0(void* deviceId /* src: GUESS (medium) */, 
     report[7] = 0;
     b = (unsigned char*)report;
     b[0] = 0x12;
-    if (libScePad_GetFeatureReport(rec->unk08, report, 0x10))
+    if (libScePad_GetFeatureReport(rec->deviceHandle, report, 0x10))
         return 0x809200FFu;
-    out->unk00 = 0;
+    out->macAddress = 0;
     b = (unsigned char*)report;
-    *((unsigned char*)((Struct_140ea31e0_out_2*)out)->unk00) = b[6];
+    *((unsigned char*)((Struct_140ea31e0_out_2*)out)->macAddress) = b[6];
     *((unsigned char*)((Struct_140ea31e0_out_2*)out)->unk01) = b[5];
     *((unsigned char*)((Struct_140ea31e0_out_2*)out)->unk02) = b[4];
     *((unsigned char*)((Struct_140ea31e0_out_2*)out)->unk03) = b[3];

@@ -7,13 +7,13 @@ namespace {
 struct Struct_14131abb0_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* begin;                        // 10  src: GUESS (low)
+    void* end;                        // 18  src: GUESS (low)
+    void* capacityEnd;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x408];
-    void* unk430;                       // 430
-    void* unk438;                       // 438
-    void* unk440;                       // 440
+    void* otherBegin;                       // 430  src: GUESS (low)
+    void* otherEnd;                       // 438  src: GUESS (low)
+    void* otherCapacityEnd;                       // 440  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14131abb0_p) == 0x448, "Struct_14131abb0_p layout");
 }
@@ -26,27 +26,27 @@ extern "C" void* sub_14131abb0(Struct_14131abb0_p* p) {
     void* result = bnet_ExternalAuthInfo_vftable;
     try {
         p->unk00 = bnet_ExternalAuthInfo_vftable;
-        void* buffer = p->unk430;
+        void* buffer = p->otherBegin;
         if (buffer) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 result = (void*)g_bnet_ModDetails_dtor_ptr;
                 if (g_bnet_ModDetails_dtor_ptr)
                     g_bnet_ModDetails_dtor_ptr(buffer);
             }
-            p->unk430 = 0;
-            p->unk438 = 0;
-            p->unk440 = 0;
+            p->otherBegin = 0;
+            p->otherEnd = 0;
+            p->otherCapacityEnd = 0;
         }
-        void* heldBuffer = p->unk10;
+        void* heldBuffer = p->begin;
         if (heldBuffer) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 result = (void*)g_bnet_ModDetails_dtor_ptr;
                 if (g_bnet_ModDetails_dtor_ptr)
                     g_bnet_ModDetails_dtor_ptr(heldBuffer);
             }
-            p->unk10 = 0;
-            p->unk18 = 0;
-            p->unk20 = 0;
+            p->begin = 0;
+            p->end = 0;
+            p->capacityEnd = 0;
         }
     } catch (...) {
         throw;

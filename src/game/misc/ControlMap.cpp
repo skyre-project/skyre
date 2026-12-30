@@ -21,7 +21,7 @@ namespace {
 // Struct_140ceeaa0_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ceeaa0_inner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // +10
+    unsigned char count[0x8];  // +10  src: GUESS (medium)
     unsigned char unk18[0x18];  // +18
     unsigned char unk30[0x18];  // +30
     void* unk48;                        // 48
@@ -202,9 +202,9 @@ static_assert(sizeof(Struct_140cefbe0_cur) == 0x18, "Struct_140cefbe0_cur layout
 namespace {
 // Struct_140cefbe0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cefbe0_bucket {
-    Struct_140cefbe0_unk00_el* unk00;                        // 00
+    Struct_140cefbe0_unk00_el* entries;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cefbe0_bucket) == 0x18, "Struct_140cefbe0_bucket layout");
@@ -575,7 +575,7 @@ char* ControlMap::Construct_140ceeaa0() {
   ControlMap_pInstance = self;
   char* inner = (char*)&((ControlMap*)self)->sinks.data;  // src: GUESS (medium) -- subobject at +8, used by the first pairs
   EHCALL(BSTArrayHeapAllocator_ctor(inner));
-  EHCALL(BSTArrayBase_ctor((char*)&((Struct_140ceeaa0_inner*)inner)->unk10[0]));
+  EHCALL(BSTArrayBase_ctor((char*)&((Struct_140ceeaa0_inner*)inner)->count[0]));
   PAIR((char*)&((Struct_140ceeaa0_inner*)inner)->unk18[0]);
   PAIR((char*)&((Struct_140ceeaa0_inner*)inner)->unk30[0]);
   ((Struct_140ceeaa0_inner*)inner)->unk48 = 0;
@@ -730,10 +730,10 @@ unsigned int ControlMap::IsEventDefined(s64* key /* src: GUESS (medium) */) {
             long long table = (long long)self->controlMap[*idx];   // src: GUESS (medium) per-id handler table
             if (table) {
                 Struct_140cefbe0_bucket* bucket = &((Struct_140cefbe0_bucket*)table)[(int)level];       // src: GUESS (medium) bucket for this level
-                unsigned n = bucket->unk10;                // src: GUESS (medium) entry count in bucket
-                Struct_140cefbe0_cur* cur = (Struct_140cefbe0_cur*)(n ? (char*)bucket->unk00 : 0);                     // src: GUESS (medium) entry cursor
+                unsigned n = bucket->count;                // src: GUESS (medium) entry count in bucket
+                Struct_140cefbe0_cur* cur = (Struct_140cefbe0_cur*)(n ? (char*)bucket->entries : 0);                     // src: GUESS (medium) entry cursor
                 while (1) {
-                    char* last = n ? (char*)(bucket->unk00)[(long long)n].unk00 : 0; // src: GUESS (medium) end cursor
+                    char* last = n ? (char*)(bucket->entries)[(long long)n].unk00 : 0; // src: GUESS (medium) end cursor
                     if ((char*)cur == last)
                         break;
                     if (*(long long*)cur == *key) {

@@ -11,7 +11,7 @@ namespace {
 // Struct_141471b40_R: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141471b40_R {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int documentId;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x8AC];
     long long unk918;                   // 918
     long long unk920;                   // 920
@@ -182,7 +182,7 @@ extern "C" long long** sub_141471b40(long long** result /* src: GUESS (low) */, 
         unsigned copy = documentId;
         alignas(16) char R[0x948];
         bnet_FixedVector_unsigned_int_FixedVector_Move(R, &languageText);
-        ((Struct_141471b40_R*)R)->unk68 = copy;
+        ((Struct_141471b40_R*)R)->documentId = copy;
         bnet_FixedString_ctor_71ea0(R + 0x70, &sUrl);
         FixedString_FixedString_Move_7c310(R + 0x890, &documentTypeText);
         FixedString_FixedString_Move_0c6e0(R + 0x8D0, &sName);

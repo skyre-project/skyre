@@ -16,9 +16,9 @@ namespace {
 // Struct_14025f2b0_bodyInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025f2b0_bodyInfo {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14025f2b0_bodyInfo) == 0x128, "Struct_14025f2b0_bodyInfo layout");
@@ -29,7 +29,7 @@ namespace {
 struct Struct_14025f2b0_collisionObj {
     Struct_14025f2b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025f2b0_collisionObj) == 0x48, "Struct_14025f2b0_collisionObj layout");
 }
@@ -52,7 +52,7 @@ extern "C" char sub_14025f2b0(Struct_14025f2b0_collisionObj* collisionObj /* src
     char scratch;  // src: GUESS (low) (out-buffer for the virtual call)
     if (!collisionObj)
         return 0;
-    rootNode = (bhkNiCollisionObject*)RTDynamicCast_a97da(collisionObj->unk40, 0, NiCollisionObject_TypeDescriptor, bhkNiCollisionObject_TypeDescriptor, 0);
+    rootNode = (bhkNiCollisionObject*)RTDynamicCast_a97da(collisionObj->collisionObject, 0, NiCollisionObject_TypeDescriptor, bhkNiCollisionObject_TypeDescriptor, 0);
     if (rootNode && (body = RTDynamicCast_a97da(rootNode->body, 0, bhkWorldObject_TypeDescriptor, bhkRigidBody_TypeDescriptor, 0)) != 0) {
         unsigned bodyFlags = *(unsigned*)((char*)(*(void* (**)(void*, char*))(*(char**)body + 0x178))(body, &scratch) + 0x30);  // src: GUESS (low)
         switch (bodyFlags & 0x7F) {
@@ -74,12 +74,12 @@ extern "C" char sub_14025f2b0(Struct_14025f2b0_collisionObj* collisionObj /* src
     LABEL_6:
         bodyInfo = (Struct_14025f2b0_bodyInfo*)(*(void* (**)(void*))(collisionObj->unk00)->unk18)(collisionObj);
         children = bodyInfo;
-        if (bodyInfo && children->unk122) {
+        if (bodyInfo && children->childCount) {
             do {
                 if (!found)
-                    found = sub_14025f2b0(((Struct_14025f2b0_collisionObj**)children->unk118)[childIndex]);  // src: GUESS (low) [retyped children->unk118 -> Struct_14025f2b0_collisionObj: GUESS (confidence: low), read off the code]
+                    found = sub_14025f2b0(((Struct_14025f2b0_collisionObj**)children->children)[childIndex]);  // src: GUESS (low) [retyped children->children -> Struct_14025f2b0_collisionObj: GUESS (confidence: low), read off the code]
                 childIndex = childIndex + 1;
-            } while (childIndex < children->unk122);
+            } while (childIndex < children->childCount);
         }
         return found;  // src: GUESS (low)
     }

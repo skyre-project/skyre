@@ -8,9 +8,9 @@
 namespace {
 // Struct_140ce3b10_byteOff: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140ce3b10_byteOff {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int firstDelta;                 // 00  src: GUESS (low)
+    unsigned int secondDelta;                 // 04  src: GUESS (low)
+    unsigned int thirdDelta;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140ce3b10_byteOff2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ce3b10_byteOff2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int delta;  // 04  src: GUESS (low)
 };
 }
 
@@ -72,9 +72,9 @@ extern "C" unsigned long long sub_140ce3b10(BSTimer* self /* src: GUESS (medium)
                         filled = filled + 4 * quads;
                         do {
                             byteOff += 0x10;
-                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].unk00 = 0x3C83126F;
-                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].unk04 = 0x3C83126F;
-                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].unk08 = 0x3C83126F;
+                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].firstDelta = 0x3C83126F;
+                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].secondDelta = 0x3C83126F;
+                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].thirdDelta = 0x3C83126F;
                             ret = self->highPrecisionInitTime;
                             *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].unk0C = 0x3C83126F;
                             --quadsLeft;
@@ -86,7 +86,7 @@ extern "C" unsigned long long sub_140ce3b10(BSTimer* self /* src: GUESS (medium)
                         do {
                             ret = self->highPrecisionInitTime;
                             byteOff2 += 4;
-                            *(unsigned*)&((Struct_140ce3b10_byteOff2*)((char*)byteOff2 + self->highPrecisionInitTime))[-1].unk04 = 0x3C83126F;
+                            *(unsigned*)&((Struct_140ce3b10_byteOff2*)((char*)byteOff2 + self->highPrecisionInitTime))[-1].delta = 0x3C83126F;
                             --tail;
                         } while (tail);
                     }

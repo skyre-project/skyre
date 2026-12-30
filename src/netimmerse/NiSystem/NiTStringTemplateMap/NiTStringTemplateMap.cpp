@@ -13,8 +13,8 @@ namespace {
 // Struct_140f7e3e0_pkItem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f7e3e0_pkItem {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* key;                        // 08  src: GUESS (medium)
+    void* sequence;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e3e0_pkItem) == 0x18, "Struct_140f7e3e0_pkItem layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140f7e3e0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f7e3e0_ret {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e3e0_ret) == 0x10, "Struct_140f7e3e0_ret layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140f7e3e0_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7e3e0_curRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e3e0_curRef) == 0xC, "Struct_140f7e3e0_curRef layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140f7e3e0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7e3e0_oldRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e3e0_oldRef) == 0xC, "Struct_140f7e3e0_oldRef layout");
 }
@@ -224,20 +224,20 @@ long long NiTStringTemplateMap::SetValue(void* pkItem /* name src: FO4_PDB */, c
         do ++len;
         while (pcKey[len]);
         char* heapStr = (char*)crt_NiMalloc(len + 1);  // src: GUESS (medium)
-        ((Struct_140f7e3e0_pkItem*)pkItem)->unk08 = heapStr;
+        ((Struct_140f7e3e0_pkItem*)pkItem)->key = heapStr;
         strcpy_s(heapStr, len + 1, pcKey);
     } else {
-        *(const char**)&((Struct_140f7e3e0_pkItem*)pkItem)->unk08 = pcKey;
+        *(const char**)&((Struct_140f7e3e0_pkItem*)pkItem)->key = pcKey;
     }
-    Struct_140f7e3e0_oldRef* oldRef = (Struct_140f7e3e0_oldRef*)((Struct_140f7e3e0_pkItem*)pkItem)->unk10;  // src: GUESS (medium)
+    Struct_140f7e3e0_oldRef* oldRef = (Struct_140f7e3e0_oldRef*)((Struct_140f7e3e0_pkItem*)pkItem)->sequence;  // src: GUESS (medium)
     ret = (long long)*val;
     if (oldRef != (void*)ret) {
         if (ret)
-            _InterlockedIncrement((volatile long*)((Struct_140f7e3e0_ret*)ret)->unk08);
-        *(long long*)&((Struct_140f7e3e0_pkItem*)pkItem)->unk10 = ret;
+            _InterlockedIncrement((volatile long*)((Struct_140f7e3e0_ret*)ret)->refCount);
+        *(long long*)&((Struct_140f7e3e0_pkItem*)pkItem)->sequence = ret;
         if (oldRef) {
             // release the previous referenced object; destroy it when count hits zero
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1);
             if ((int)ret == 1)
                 ret = ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)(oldRef);
         }
@@ -245,7 +245,7 @@ long long NiTStringTemplateMap::SetValue(void* pkItem /* name src: FO4_PDB */, c
     Struct_140f7e3e0_curRef* curRef = (Struct_140f7e3e0_curRef*)*val;  // src: GUESS (medium)
     if (curRef) {
         // drop the reference taken from *srcRef; destroy at zero
-        if (_InterlockedExchangeAdd((volatile long*)&curRef->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&curRef->refCount, -1) == 1)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)curRef)->DeleteThis)(curRef);
     }
     return ret;  // src: GUESS (low)

@@ -8,7 +8,7 @@ namespace {
 // Struct_141250680_chunk: the fields this code uses; src: SHAPE (class not known)
 struct Struct_141250680_chunk {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* refObject;  // 28  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_141250680_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141250680_unk08 {
     unsigned char _pad_0[0x5000];
-    unsigned char unk5000[0x8];  // 5000
+    unsigned char pageEnd[0x8];  // 5000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141250680_unk08) == 0x5008, "Struct_141250680_unk08 layout");
 }
@@ -58,12 +58,12 @@ extern "C" void sub_141250680(Struct_141250680* self /* src: GUESS (medium) */, 
         // Drain the pending-chunk counter; each chunk drops one reference, and pages advance on overflow.
         if (self->unk38 != 0) {
             do {
-                RefObj* obj = (RefObj*)((Struct_141250680_chunk*)self->unk30)->unk28;  // src: GUESS (low)
+                RefObj* obj = (RefObj*)((Struct_141250680_chunk*)self->unk30)->refObject;  // src: GUESS (low)
                 if (obj && _InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
                     ((NiRefObject*)obj)->DeleteThis();
                 }
                 *(char**)&self->unk30 += 0x50;
-                if ((char*)self->unk30 >= (char*)((Struct_141250680_unk08*)self->unk08)->unk5000) {
+                if ((char*)self->unk30 >= (char*)((Struct_141250680_unk08*)self->unk08)->pageEnd) {
                     sub_141250870(self, releaseNow);
                 }
             } while (--(self->unk38) != 0);

@@ -21,7 +21,7 @@ namespace {
 // Struct_140804930_handle: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140804930_handle {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shapeHolder;  // 10  src: GUESS (low)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_140804930_coll: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140804930_coll {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140804930_coll) == 0x50, "Struct_140804930_coll layout");
 }
@@ -56,8 +56,8 @@ namespace {
 // Struct_140804930_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140804930_body {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    float unk50;                        // 50
+    unsigned char rotation[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkRigidBodyT)
+    float translation;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140804930_body) == 0x54, "Struct_140804930_body layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140804930_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140804930_t {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* baseType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140804930_t) == 0x10, "Struct_140804930_t layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_140804930_shapeHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140804930_shapeHolder {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140804930_shapeHolder) == 0x18, "Struct_140804930_shapeHolder layout");
 }
@@ -123,9 +123,9 @@ extern "C" unsigned long long sub_140804930(Req* req /* src: GUESS (high) */, BS
     Struct_140804930_coll* coll = (Struct_140804930_coll*)*(char**)&body->referencedObject;  // src: GUESS (medium)
     char* handle = coll ? (char*)((Struct_140804930_coll_2*)coll)->unk20 : 0;  // src: GUESS (medium)
     if (handle == 0 || *(char**)handle == 0) return 0;
-    Struct_140804930_shapeHolder* shapeHolder = (Struct_140804930_shapeHolder*)((Struct_140804930_handle*)(*(char**)handle))->unk10;  // src: GUESS (medium)
+    Struct_140804930_shapeHolder* shapeHolder = (Struct_140804930_shapeHolder*)((Struct_140804930_handle*)(*(char**)handle))->shapeHolder;  // src: GUESS (medium)
     if (shapeHolder == 0) return 0;
-    unsigned layer = coll ? coll->unk4C : 0;  // src: GUESS (medium)
+    unsigned layer = coll ? coll->collisionFilterInfo : 0;  // src: GUESS (medium)
     if ((layer & 0x7f) != 8 && (layer & 0x7f) != 0x21) return 0;
     if ((layer & 0x1f00) == 0x1300) return 0;
     if (req->onlySolid != 0 && (layer & 0x1f00) == 0x100) return 0;
@@ -149,15 +149,15 @@ extern "C" unsigned long long sub_140804930(Req* req /* src: GUESS (high) */, BS
     Struct_140804930_c2* shapeInfo = (Struct_140804930_c2*)*(char**)&body->referencedObject;  // src: GUESS (low)
     if (scale != 0 && (shapeInfo == 0 || shapeInfo->unk10 == 0 || scale->heirGain == 1.0f)) {
         NiTransform_ToHavokMatrix(xf, &ref->world);
-        for (Struct_140804930_t* t = (Struct_140804930_t*)body->GetRTTI(); t != 0; t = (Struct_140804930_t*)t->unk08) {  // src: GUESS (medium)
+        for (Struct_140804930_t* t = (Struct_140804930_t*)body->GetRTTI(); t != 0; t = (Struct_140804930_t*)t->baseType) {  // src: GUESS (medium)
             if ((char*)t == bhkRigidBodyT_ms_RTTI) {
                 alignas(16) __m128 a[4], b[4];  // src: GUESS (low)
                 a[0] = xf[0];
                 a[1] = xf[1];
                 a[2] = xf[2];
                 a[3] = xf[3];
-                hkRotation_set(b, ((Struct_140804930_body*)body)->unk40);
-                b[3] = _mm_loadu_ps(&((Struct_140804930_body*)body)->unk50);
+                hkRotation_set(b, ((Struct_140804930_body*)body)->rotation);
+                b[3] = _mm_loadu_ps(&((Struct_140804930_body*)body)->translation);
                 hkTransform_setMul(xf, a, b);
                 break;
             }
@@ -167,7 +167,7 @@ extern "C" unsigned long long sub_140804930(Req* req /* src: GUESS (high) */, BS
     }
     hkVector4_setTransformedInversePos(&in.from, xf, scaledStart);
     hkVector4_setTransformedInversePos(&in.to, xf, scaledEnd);
-    hkpShape* shape = (hkpShape*)shapeHolder->unk10;  // src: GUESS (medium)
+    hkpShape* shape = (hkpShape*)shapeHolder->shape;  // src: GUESS (medium)
     char hit;  // src: GUESS (low) (cast result, unused afterwards)
     ((void (*)(void*, char*, RayIn*, RayOut*))(*(const hkpShape_vtbl**)shape)->castRayImpl)(shape, &hit, &in, &out);
     if (!(out.hitFraction >= 1.0f)) {

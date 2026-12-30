@@ -24,7 +24,7 @@ namespace {
 // Struct_1414af8d0_linker: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414af8d0_linker {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* vm;                        // 08  src: GUESS (low) (field of BSScript__LinkerProcessor)
 };
 static_assert(sizeof(Struct_1414af8d0_linker) == 0x10, "Struct_1414af8d0_linker layout");
 }
@@ -244,6 +244,6 @@ BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::VirtualM
     BindPolicy* const policy = (BindPolicy*)this->objectBindPolicy;
     policy->vm = this;
     ((BindPolicy*)this->objectBindPolicy)->bindInterface = &((Struct_1414af8d0_a0*)vtables)->unk10;
-    ((Struct_1414af8d0_linker*)this->linker)->unk08 = this;
+    ((Struct_1414af8d0_linker*)this->linker)->vm = this;
     return this;
 }

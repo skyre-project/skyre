@@ -30,14 +30,14 @@ namespace {
 // Struct_14122a080_newFirst: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122a080_newFirst {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14122a080_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122a080_self_b {
-    char* unk00;                        // 00
+    char* movementState;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14122a080_cache: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14122a080_cache {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -65,7 +65,7 @@ namespace {
 // Struct_14122a080_oldFirst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122a080_oldFirst {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14122a080_oldFirst) == 0x10, "Struct_14122a080_oldFirst layout");
@@ -75,7 +75,7 @@ namespace {
 // Struct_14122a480_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122a480_rc {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14122a480_rc) == 0x10, "Struct_14122a480_rc layout");
@@ -113,8 +113,8 @@ namespace {
 // Struct_14122a080_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122a080_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int state;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     char* firstVal;                        // 28  src: GUESS (low)
     void* secondPtr;                        // 30  src: GUESS (low)
@@ -144,7 +144,7 @@ struct Opaque_141229dc0_key;
 namespace {
 // Struct_14122a080_firstNow: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14122a080_firstNow {
-    void* unk00;  // 00
+    void* _refCount;  // 00  src: GUESS (low) (field of BSPathingRequest)
     unsigned char _pad_8[0xF0];
     void* cache;  // F8  src: GUESS (medium)
 };
@@ -168,11 +168,11 @@ namespace {
 // Struct_14122a480_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14122a480_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
-    int unk10;                          // 10
+    unsigned char lock[0x8];           // 08  src: GUESS (medium)
+    int state;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* request;                        // 18  src: GUESS (medium)
+    void* path;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122a480_a1) == 0x28, "Struct_14122a480_a1 layout");
 }
@@ -351,14 +351,14 @@ void MovementAgentPathFollowerVirtual::UpdateLargeDelta(Opaque_141229fe0_ctx* ct
 void MovementAgentPathFollowerVirtual::SetNewPath(int64_t* newFirst /* src: GUESS (medium) */, volatile long** newSecond /* src: GUESS (medium) */) {
     SKD_FN(14122a080);
     Struct_14122a080_self* self /* src: GUESS (medium) */ = (Struct_14122a080_self*)this;
-    LockGuard_14122a080 g((char*)&self->unk18);
+    LockGuard_14122a080 g((char*)&self->lock);
     if (*newSecond != (volatile long*)self->secondPtr) {
         int64_t newFirstVal = *newFirst;  // src: GUESS (medium)
         Struct_14122a080_oldFirst* oldFirst = (Struct_14122a080_oldFirst*)self->firstVal;  // src: GUESS (medium)
         if ((char*)newFirstVal != (char*)oldFirst) {
-            if (newFirstVal) _InterlockedIncrement((volatile long*)&((Struct_14122a080_newFirst*)newFirstVal)->unk08[0]);
+            if (newFirstVal) _InterlockedIncrement((volatile long*)&((Struct_14122a080_newFirst*)newFirstVal)->refCount[0]);
             *(int64_t*)&self->firstVal = newFirstVal;
-            if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->unk08, -1) == 1)
+            if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->refCount, -1) == 1)
                 ((PolymorphicObject*)oldFirst)->DeletingDtor(1);
         }
         volatile long* newSecondPtr = *newSecond;  // src: GUESS (medium)
@@ -375,21 +375,21 @@ void MovementAgentPathFollowerVirtual::SetNewPath(int64_t* newFirst /* src: GUES
         if (!first->defaultParameters) {
             int64_t cache = 0;  // src: GUESS (medium)
             // retail +0xcb: mov rcx,[rbx-0x10]; mov rax,[rcx]; call [rax+0x70] -- the OBJECT is the pointer kept at a1-0x10
-            IMovementState* owner = (IMovementState*)((Struct_14122a080_self_b*)self)[-1].unk00;  // src: GUESS (medium)
+            IMovementState* owner = (IMovementState*)((Struct_14122a080_self_b*)self)[-1].movementState;  // src: GUESS (medium)
             ((void (*)(void*, long long*))(*(const IMovementState_vtbl**)owner)->DoMakeDefaultMovementParameters)(owner, &cache);
             Struct_14122a080_firstNow* firstNow = (Struct_14122a080_firstNow*)self->firstVal;  // src: GUESS (medium)
             PathingRequestFlee* oldCache = (PathingRequestFlee*)firstNow->cache;  // src: GUESS (medium) [retyped oldCache -> PathingRequestFlee: GUESS (confidence: medium), read off the code]
             if ((char*)cache != (char*)oldCache) {
-                if (cache) _InterlockedIncrement((volatile long*)&((Struct_14122a080_cache*)cache)->unk08[0]);
+                if (cache) _InterlockedIncrement((volatile long*)&((Struct_14122a080_cache*)cache)->refCount[0]);
                 *(int64_t*)&firstNow->cache = cache;
                 if (oldCache && _InterlockedExchangeAdd((volatile long*)&oldCache->_refCount, -1) == 1)
                     ((PolymorphicObject*)oldCache)->DeletingDtor(1);
             }
             char* cacheObj = (char*)cache;  // src: GUESS (medium)
-            if (cache && _InterlockedExchangeAdd((volatile long*)&((Struct_14122a080_cache*)cache)->unk08[0], -1) == 1)
+            if (cache && _InterlockedExchangeAdd((volatile long*)&((Struct_14122a080_cache*)cache)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)cacheObj)->DeletingDtor(1);
         }
-        self->unk20 = 1;
+        self->state = 1;
     }
 }
 
@@ -508,20 +508,20 @@ unsigned int MovementAgentPathFollowerVirtual::StopMoving(int release /* src: GU
     SKD_FN(14122a480);
     Struct_14122a480_a1* follower = (Struct_14122a480_a1*)this;
     try {
-        clib::BSReadWriteLock* rbx = (clib::BSReadWriteLock*)&follower->unk08;
+        clib::BSReadWriteLock* rbx = (clib::BSReadWriteLock*)&follower->lock;
         BSReadWriteLock_LockForWrite((volatile unsigned long*)rbx);
         unsigned int esi = 0;
         if (!release) {
-            follower->unk10 = 3;
-            Struct_14122a480_rc* rc = (Struct_14122a480_rc*)follower->unk18;
+            follower->state = 3;
+            Struct_14122a480_rc* rc = (Struct_14122a480_rc*)follower->request;
             if (rc) {
-                follower->unk18 = 0;
-                if (_InterlockedExchangeAdd((volatile long*)&rc->unk08, -1) == 1)
+                follower->request = 0;
+                if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1)
                     ((PolymorphicObject*)rc)->DeletingDtor(1);
             }
-            volatile long* p = (volatile long*)follower->unk20;
+            volatile long* p = (volatile long*)follower->path;
             if (p) {
-                follower->unk20 = 0;
+                follower->path = 0;
                 if (_InterlockedExchangeAdd(p, -1) == 1) {
                     BSPathingSolution_dtor((char*)p);
                     operator_delete_sized((void*)p, 0xb0);

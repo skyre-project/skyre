@@ -10,7 +10,7 @@ namespace {
 // Struct_140d40be0_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d40be0_uintptr_t {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ extern "C" Struct_140d40be0* sub_140d40be0(Struct_140d40be0* self, char flags) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk20);
         }
     }
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40be0_uintptr_t*)(self->unk10 & ~(uintptr_t)3))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40be0_uintptr_t*)(self->unk10 & ~(uintptr_t)3))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk10 & ~(uintptr_t)3));
     if (flags & 1) {
         if (!(flags & 4)) {

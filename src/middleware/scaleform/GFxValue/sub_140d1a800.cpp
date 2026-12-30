@@ -13,7 +13,7 @@ namespace {
 // Struct_140d1a800_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d1a800_unkF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d1a800_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1a800_unk30 {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1a800_unk30) == 0xF8, "Struct_140d1a800_unk30 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140d1a800_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1a800_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1a800_v7) == 0x14, "Struct_140d1a800_v7 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140d1a800_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1a800_v3 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* stateBag;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1a800_v3) == 0x18, "Struct_140d1a800_v3 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140d1a800_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1a800_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1a800_v9) == 0x14, "Struct_140d1a800_v9 layout");
 }
@@ -74,9 +74,9 @@ extern "C" void sub_140d1a800(GASFnCall* self) {
     GASEnvironment* environment = (GASEnvironment*)(*(void**)&self->Env);
     if (environment) {
         Struct_140d1a800_v3* movieRoot = (Struct_140d1a800_v3*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)environment->Target)->vf15)(environment->Target);
-        void* imeManager = (*(void* (**)(void*, int))(movieRoot->unk10 + 0x18))(&movieRoot->unk10, 0x1B);
-        Struct_140d1a800_v9* constStringNode = (Struct_140d1a800_v9*)GASStringManager_CreateConstStringNode(((Struct_140d1a800_unkF0*)(((Struct_140d1a800_unk30*)(*(void**)&self->Env))->unkF0))->unk4F8, "UNKNOWN", 7, 0);
-        ++constStringNode->unk10;
+        void* imeManager = (*(void* (**)(void*, int))(movieRoot->stateBag + 0x18))(&movieRoot->stateBag, 0x1B);
+        Struct_140d1a800_v9* constStringNode = (Struct_140d1a800_v9*)GASStringManager_CreateConstStringNode(((Struct_140d1a800_unkF0*)(((Struct_140d1a800_unk30*)(*(void**)&self->Env))->globalContext))->stringManager, "UNKNOWN", 7, 0);
+        ++constStringNode->refCount;
         if (imeManager) {
             unsigned long long languageText;
             unsigned long long* languageString = (unsigned long long*)(*(void* (**)(void*, unsigned long long*))(*(char**)imeManager + 0x28))(imeManager, &languageText);
@@ -91,9 +91,9 @@ extern "C" void sub_140d1a800(GASFnCall* self) {
             GASValue_DropRefs(resultValue);
         resultValue->T = 5;
         resultValue->unk08 = constStringNode;
-        ++constStringNode->unk10;
+        ++constStringNode->refCount;
         Obj* nodeRef = (Obj*)constStringNode;
-        if (--((Struct_140d1a800_v7*)nodeRef)->unk10 == 0)
+        if (--((Struct_140d1a800_v7*)nodeRef)->refCount == 0)
             GASStringNode_ReleaseNode(nodeRef);
         if (imeManager)
             RefCountImpl_Release(imeManager);

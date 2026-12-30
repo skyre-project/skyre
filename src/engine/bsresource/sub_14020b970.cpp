@@ -11,7 +11,7 @@ namespace {
 // Struct_14020b970_unk168: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14020b970_unk168 {
     unsigned char _pad_0[0x8000];
-    unsigned char unk8000[0x8];  // 8000
+    unsigned char recycleIndex[0x8];  // 8000  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_14020b970_poolBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14020b970_poolBase {
     unsigned char _pad_0[0x6000];
-    unsigned char unk6000[0x8];  // 6000
+    unsigned char recycleRing[0x8];  // 6000  src: GUESS (medium)
 };
 }
 struct BSResourceOpenContext;
@@ -28,7 +28,7 @@ namespace {
 // Struct_14020b970_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020b970_self {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+    unsigned char requestPool[0x8];  // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020b970_self) == 0x170, "Struct_14020b970_self layout");
 }
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_14020b970_self) == 0x170, "Struct_14020b970_self lay
 namespace {
 // Struct_14020b970_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020b970_outRef {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020b970_outRef) == 0x8, "Struct_14020b970_outRef layout");
 }
@@ -130,13 +130,13 @@ extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: 
         unsigned long long blkPtr = (unsigned long long)*blkSlot;  // src: GUESS (medium)
         if (blkPtr) {
             *blkSlot = 0;
-            unsigned long long poolBase = (unsigned long long)((Struct_14020b970_self*)self)->unk168;  // src: GUESS (medium)
+            unsigned long long poolBase = (unsigned long long)((Struct_14020b970_self*)self)->requestPool;  // src: GUESS (medium)
             if (blkPtr >= poolBase && blkPtr < poolBase + 0x6000) {
                 BSFixedString_Release((void*)(blkPtr + 0x10));
                 unsigned int tries = 0;  // src: GUESS (medium)
-                unsigned int idx = _InterlockedExchangeAdd((volatile long*)&((Struct_14020b970_unk168*)poolBase)->unk8000[0], 1);  // src: GUESS (medium)
+                unsigned int idx = _InterlockedExchangeAdd((volatile long*)&((Struct_14020b970_unk168*)poolBase)->recycleIndex[0], 1);  // src: GUESS (medium)
                 unsigned long long slot = poolBase + 8ull * idx;  // src: GUESS (medium)
-                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_14020b970_poolBase*)slot)->unk6000[0], blkPtr, 0)) {
+                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_14020b970_poolBase*)slot)->recycleRing[0], blkPtr, 0)) {
                     unsigned long ms;  // src: GUESS (low)
                     if (tries >= 10000) {
                         ms = 1;
@@ -160,9 +160,9 @@ extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: 
         } while (c != c0);
     }
 done: {
-    Struct_140152b50* old = (Struct_140152b50*)outRef->unk00;  // src: GUESS (medium)
+    Struct_140152b50* old = (Struct_140152b50*)outRef->entry;  // src: GUESS (medium)
     if (obj != old) {
-        outRef->unk00 = obj;
+        outRef->entry = obj;
         BSModelDB_ReleaseEntry(old);
     }
 }

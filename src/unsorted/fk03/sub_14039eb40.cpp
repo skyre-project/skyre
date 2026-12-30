@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_14039eb40_p) == 0x28, "Struct_14039eb40_p layout");
 namespace {
 // Struct_14039eb40_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14039eb40_arr {
-    Struct_14039eb40_unk00_el* unk00;  // 00
+    Struct_14039eb40_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14039eb40_arr) == 0x8, "Struct_14039eb40_arr layout");
 }
 
 extern "C" void sub_14039eb40(Struct_14039eb40_arr* arr, uint32_t start, uint32_t count) {
-    Struct_14039eb40_p* p = (Struct_14039eb40_p*)(arr->unk00)[start].unk00;
+    Struct_14039eb40_p* p = (Struct_14039eb40_p*)(arr->entries)[start].unk00;
     if (count) {
         size_t n = count;
         do {

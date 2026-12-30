@@ -9,16 +9,16 @@ namespace {
 // Struct_140bea660_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bea660_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140bea660_data_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140bea660_data_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int fileHash;                 // 00  src: GUESS (low)
+    unsigned int extHash;                 // 04  src: GUESS (low)
+    unsigned int dirHash;                 // 08  src: GUESS (low)
 };
 }
 extern "C" char vtbl_1417e16e8[];
@@ -51,13 +51,13 @@ extern "C" long long* sub_140bea660(long long* self, Struct_140be7410* src /* sr
         unsigned* srcEnd = srcElem + (unsigned long long)src->unk18 * 3;  // src: GUESS (medium)
         for (; srcElem != srcEnd; srcElem += 3) {
             Functor allocator(self);  // src: GUESS (medium)
-            unsigned slot = BSTArrayBase_AddUninitialized(self + 2, &allocator, (int)((Struct_140bea660_a0*)self)->unk08, 0xc);  // src: GUESS (medium)
+            unsigned slot = BSTArrayBase_AddUninitialized(self + 2, &allocator, (int)((Struct_140bea660_a0*)self)->capacity, 0xc);  // src: GUESS (medium)
             if (slot != 0xffffffff) {
                 long long data = *self;  // src: GUESS (medium)
                 unsigned long long slotIdx = slot;  // src: GUESS (low)
-                *(unsigned*)&((Struct_140bea660_data_el*)data)[slotIdx].unk00 = srcElem[0];
-                *(unsigned*)&((Struct_140bea660_data_el*)data)[slotIdx].unk04 = srcElem[1];
-                *(unsigned*)&((Struct_140bea660_data_el*)data)[slotIdx].unk08 = srcElem[2];
+                *(unsigned*)&((Struct_140bea660_data_el*)data)[slotIdx].fileHash = srcElem[0];
+                *(unsigned*)&((Struct_140bea660_data_el*)data)[slotIdx].extHash = srcElem[1];
+                *(unsigned*)&((Struct_140bea660_data_el*)data)[slotIdx].dirHash = srcElem[2];
             }
         }
     }

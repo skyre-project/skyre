@@ -4,27 +4,27 @@
 namespace {
 // Struct_140a7b550_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7b550_self {
-    char unk00;  // 00
+    char keyChars;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0xF];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned long long keyLength;           // 10  src: GUESS (medium)
+    unsigned long long keyCapacity;           // 18  src: GUESS (medium)
+    unsigned int index;                 // 20  src: GUESS (medium)
+    unsigned int kind;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7b550_self) == 0x28, "Struct_140a7b550_self layout");
 }
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 
 extern "C" void* sub_140a7b550(Struct_140a7b550_self* self, const char* src) {
-    self->unk10 = 0;
-    self->unk18 = 0xF;
+    self->keyLength = 0;
+    self->keyCapacity = 0xF;
     unsigned long long n = 0xFFFFFFFFFFFFFFFFULL;
-    self->unk00 = 0;
+    self->keyChars = 0;
     do {
         ++n;
     } while (src[n]);
     std_string_assign_0d1b0((long long*)self, src, n);
-    self->unk20 = 0;
-    self->unk24 = 2;
+    self->index = 0;
+    self->kind = 2;
     return self;
 }

@@ -477,7 +477,7 @@ namespace {
 // Struct_14043b120_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043b120_obj {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x38];
     Struct_14043b120_parent* skinInstance;  // 130  // src: FO4_PDB (confidence: medium) (BSGeometry::spSkinInstance)
 };
@@ -486,7 +486,7 @@ static_assert(sizeof(Struct_14043b120_obj) == 0x138, "Struct_14043b120_obj layou
 namespace {
 // Struct_14043b120_objSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043b120_objSlot {
-    Struct_14043b120_obj* unk00;  // 00
+    Struct_14043b120_obj* geometry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043b120_objSlot) == 0x8, "Struct_14043b120_objSlot layout");
 }
@@ -867,15 +867,15 @@ bool BSFaceGenUtils::LoadFaceGenGeometry(void* objSlot__p, void* source__p) {
     int initParams[3] = {0, 3, 0x1010100};  // src: GUESS (low)
     BSModelDB_Demand_c92c0((char*)source, &acquired.p, initParams);
     if (acquired.p) {
-        if (objSlot->unk00) {
-            NiObjectNET_RemoveAllControllers(objSlot->unk00);
-            NiObjectNET_RemoveAllExtraData_eb0f0((NiObjectNET*)objSlot->unk00);
-            Struct_14043b120_obj* obj = objSlot->unk00;  // src: GUESS (medium)
+        if (objSlot->geometry) {
+            NiObjectNET_RemoveAllControllers(objSlot->geometry);
+            NiObjectNET_RemoveAllExtraData_eb0f0((NiObjectNET*)objSlot->geometry);
+            Struct_14043b120_obj* obj = objSlot->geometry;  // src: GUESS (medium)
             Struct_14043b120_parent* parent = obj->skinInstance;  // src: GUESS (medium)
             if (parent)
                 parent->rootParent = obj;
             // flag 0x2 at +0xf4 marks the object as loaded into the slot
-            objSlot->unk00->unkF4 |= 2u;
+            objSlot->geometry->flags |= 2u;
         } else {
             ok = false;
         }

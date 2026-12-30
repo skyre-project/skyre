@@ -14,11 +14,11 @@ namespace {
 // Struct_1404e6b80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e6b80_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
+    long long extraEntries;                    // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;                 // 28
+    unsigned int extraCount;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1404e6b80_self) == 0x30, "Struct_1404e6b80_self layout");
@@ -63,16 +63,16 @@ Struct_1404e6a50* TeleportPath::Construct_1404e6a50() {
 void TeleportPath::Destruct_1404e6b80() {
     SKD_FN(1404e6b80);
     char* self = (char*)this;
-  if (((Struct_1404e6b80_self*)self)->unk18 != 0) {
-    EHCALL(((void (*)(void* a))BSTArrayHeapAllocator_Deallocate)((char*)&((Struct_1404e6b80_self*)self)->unk18));
-    ((Struct_1404e6b80_self*)self)->unk28 = 0;
+  if (((Struct_1404e6b80_self*)self)->extraEntries != 0) {
+    EHCALL(((void (*)(void* a))BSTArrayHeapAllocator_Deallocate)((char*)&((Struct_1404e6b80_self*)self)->extraEntries));
+    ((Struct_1404e6b80_self*)self)->extraCount = 0;
   }
-  EHCALL(BSTArrayBase_dtor_e0ca0((char*)&((Struct_1404e6b80_self*)self)->unk28));
-  EHCALL(BSTArrayHeapAllocator_dtor((char*)&((Struct_1404e6b80_self*)self)->unk18));
+  EHCALL(BSTArrayBase_dtor_e0ca0((char*)&((Struct_1404e6b80_self*)self)->extraCount));
+  EHCALL(BSTArrayHeapAllocator_dtor((char*)&((Struct_1404e6b80_self*)self)->extraEntries));
   if (*(long long*)self != 0) {
     EHCALL(((void (*)(void* a))BSTArrayHeapAllocator_Deallocate)(self));
-    ((Struct_1404e6b80_self*)self)->unk10 = 0;
+    ((Struct_1404e6b80_self*)self)->count = 0;
   }
-  EHCALL(BSTArrayBase_dtor_e0ca0((char*)&((Struct_1404e6b80_self*)self)->unk10));
+  EHCALL(BSTArrayBase_dtor_e0ca0((char*)&((Struct_1404e6b80_self*)self)->count));
   EHCALL(BSTArrayHeapAllocator_dtor(self));
 }

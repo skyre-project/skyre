@@ -12,7 +12,7 @@ namespace {
 // Struct_140982f20_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140982f20_newRef {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int refCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140982f20_newRef) == 0x24, "Struct_140982f20_newRef layout");
 }
@@ -22,7 +22,7 @@ namespace {
 struct Struct_140982f20_oldRef {
     char* unk00;  // 00
     unsigned char _pad_8[0x18];
-    int unk20;  // 20
+    int refCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140982f20_oldRef) == 0x28, "Struct_140982f20_oldRef layout");
@@ -33,7 +33,7 @@ namespace {
 struct Struct_140982f20_ref {
     char* unk00;  // 00
     unsigned char _pad_8[0x18];
-    int unk20;  // 20
+    int refCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140982f20_ref) == 0x28, "Struct_140982f20_ref layout");
@@ -61,10 +61,10 @@ namespace {
 struct Struct_140982f20_target {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    int unk40;                          // 40
-    int unk44;                          // 44
+    int starKind;                          // 40  src: GUESS (medium)
+    int actorValue;                          // 44  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    Struct_140982f20_target_unk50* unk50;  // 50
+    Struct_140982f20_target_unk50* sceneNode;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140982f20_target) == 0x58, "Struct_140982f20_target layout");
 }
@@ -78,16 +78,16 @@ __forceinline float csqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss
 
 extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src: GUESS (medium) */, Struct_140982f20_refSlot* refSlot /* src: GUESS (medium) */) {
     Struct_140982f20_target* target = (Struct_140982f20_target*)refSlot->ref;  // src: GUESS (medium)
-    int kind = target->unk40;  // src: GUESS (low)
+    int kind = target->starKind;  // src: GUESS (low)
     float posX;  // src: GUESS (medium)
     float posY;  // src: GUESS (medium)
     // Only kinds 0 and 2 are candidates for the hit test.
     if (!kind || kind == 2) {
-        int key = target->unk44;  // src: GUESS (low)
+        int key = target->actorValue;  // src: GUESS (low)
         if (key == self->currentTreeActorValue || (!self->unk34 && (key == self->unk14 || key == self->unk18))) {
             // Project the target's world point to screen space (NiCamera::WorldPtToScreenPt).
             NiCamera_WorldPtToScreenPt(*(void**)self->camera,
-                                       (const NiPoint3*)&target->unk50->unkA0,
+                                       (const NiPoint3*)&target->sceneNode->unkA0,
                                        &posX, &posY, kFloat_1em5);
             if (csqrt((posY - self->cursorPosY) * (posY - self->cursorPosY) + (posX - self->unk28) * (posX - self->unk28)) < self->closestDistance) {
                 Struct_140982f20_newRef* newRef = (Struct_140982f20_newRef*)refSlot->ref;  // src: GUESS (medium)
@@ -95,9 +95,9 @@ extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src:
                 // Swap the held ref: addref the new one, release the old one (refcount at +0x20).
                 if ((char*)refSlot->ref != (char*)oldRef) {
                     if (newRef)
-                        _InterlockedIncrement((volatile long*)&newRef->unk20);
+                        _InterlockedIncrement((volatile long*)&newRef->refCount);
                     self->selectedStar = newRef;
-                    if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk20, -1) == 1)
+                    if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                 }
                 // Store the new screen-space distance as the stored threshold value.
@@ -107,7 +107,7 @@ extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src:
     }
     // Drop the reference taken from refSlot at the top; free when it was the last one.
     Struct_140982f20_ref* ref = (Struct_140982f20_ref*)refSlot->ref;  // src: GUESS (medium)
-    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk20, -1) == 1)
+    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
         ((PolymorphicObject*)ref)->DeletingDtor(1);
     return 1;
 }

@@ -16,7 +16,7 @@ namespace {
 // Struct_140ea8ab0_attrs: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea8ab0_attrs {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int versionNumber;  // 08  src: GUESS (low)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140ea8ab0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea8ab0_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* path;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea8ab0_slot) == 0x10, "Struct_140ea8ab0_slot layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140ea8ab0_r: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea8ab0_r {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x6];  // 02  src: SHAPE (embedded object: address only)
+    unsigned char version[0x6];  // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x1E0];
 };
 static_assert(sizeof(Struct_140ea8ab0_r) == 0x1E8, "Struct_140ea8ab0_r layout");
@@ -51,7 +51,7 @@ namespace {
 // Struct_140ea8ab0_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea8ab0_t {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int deviceId;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea8ab0_t) == 0x8, "Struct_140ea8ab0_t layout");
 }
@@ -229,7 +229,7 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                 Struct_140ea8ab0_slot* slot = (Struct_140ea8ab0_slot*)g_PadOtherPaths;
                                 bool matched = false;
                                 for (; (char*)slot < g_PadOtherPaths + 0x40; ++slot) {
-                                    wchar_t* sp = (wchar_t*)slot->unk08;
+                                    wchar_t* sp = (wchar_t*)slot->path;
                                     if (sp) {
                                         long long d = (char*)path - (char*)sp;
                                         int diff;
@@ -286,7 +286,7 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                             bool reject = false;
                                             HidAttrs attrs;
                                             *(unsigned long long*)&attrs = 0;
-                                            ((Struct_140ea8ab0_attrs*)(&attrs))->unk08 = 0;
+                                            ((Struct_140ea8ab0_attrs*)(&attrs))->versionNumber = 0;
                                             attrs.Size = 0xc;
                                             if (!HidD_GetAttributes_b9424(h, &attrs)) {
                                                 WStr tmp;
@@ -315,7 +315,7 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                                 for (; (char*)r < g_PadDevices + 8 * 0x1e8 + 0x22; ++r) {
                                                                     if (*(long long*)((char*)r - 0x22) &&
                                                                         scePad_IsSupportedDevice(*(unsigned short*)((char*)r - 2), *(unsigned short*)r,
-                                                                                                 *(int*)r->unk02)) {
+                                                                                                 *(int*)r->version)) {
                                                                         unsigned char j = 0;
                                                                         for (; j < 6; ++j)
                                                                             if ((unsigned char)((char*)r)[j + 7] != mac[j])
@@ -329,7 +329,7 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                                     fill = false;
                                                                     Struct_140ea8ab0_slot* s = (Struct_140ea8ab0_slot*)g_PadOtherPaths;
                                                                     for (; (char*)s < g_PadOtherPaths + 0x40; ++s)
-                                                                        if (!s->unk08)
+                                                                        if (!s->path)
                                                                             break;
                                                                     if ((char*)s < g_PadOtherPaths + 0x40) {
                                                                         unsigned long long len = -1;
@@ -338,10 +338,10 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                                         while (path[len]);
                                                                         ++len;
                                                                         void* p = hookAlloc(len * 2);
-                                                                        s->unk08 = p;
+                                                                        s->path = p;
                                                                         if (p) {
                                                                             memset(p, 0, len * 2);
-                                                                            wcsncpy_s((wchar_t*)s->unk08, len, detail->DevicePath, -1);
+                                                                            wcsncpy_s((wchar_t*)s->path, len, detail->DevicePath, -1);
                                                                         }
                                                                         ((char*)s)[0] = 1;
                                                                         ((char*)s)[1] = mac[0];
@@ -402,7 +402,7 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                                 if (!((char*)t)[0])
                                                                     break;
                                                             if ((char*)t < g_PadFirstAdapters + 0x20) {
-                                                                t->unk04 = id;
+                                                                t->deviceId = id;
                                                                 ((char*)t)[0] = 1;
                                                             }
                                                         }

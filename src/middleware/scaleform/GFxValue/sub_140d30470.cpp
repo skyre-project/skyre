@@ -14,7 +14,7 @@ namespace {
 // Struct_140d30470_xFFFFFFFFFFFFF800ULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d30470_xFFFFFFFFFFFFF800ULL {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* emptyString;  // 40  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d30470_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d30470_xFFFFFFFFFFFFFFFCULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d30470_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d30470_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d30470_v9) == 0x18, "Struct_140d30470_v9 layout");
@@ -50,9 +50,9 @@ extern "C" GFxCharacterHandle* sub_140d30470(GFxCharacterHandle* self, void** na
     Struct_140d30470* nameNode = (Struct_140d30470*)*name;
     self->Name = nameNode;
     ++nameNode->unk10;
-    Struct_140d30470_v9* emptyNode = (Struct_140d30470_v9*)((Struct_140d30470_xFFFFFFFFFFFFF800ULL*)(*(char**)((uintptr_t)(*name) & 0xFFFFFFFFFFFFF800ULL)))->unk40;
+    Struct_140d30470_v9* emptyNode = (Struct_140d30470_v9*)((Struct_140d30470_xFFFFFFFFFFFFF800ULL*)(*(char**)((uintptr_t)(*name) & 0xFFFFFFFFFFFFF800ULL)))->emptyString;
     self->NamePath = emptyNode;
-    ++emptyNode->unk10;
+    ++emptyNode->refCount;
     Struct_140d30470* originalName = (Struct_140d30470*)*name;
     self->OriginalName = originalName;
     ++originalName->unk10;
@@ -81,7 +81,7 @@ extern "C" GFxCharacterHandle* sub_140d30470(GFxCharacterHandle* self, void** na
     if (--stringNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)stringNode);
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d30470_xFFFFFFFFFFFFFFFCULL*)(ppath & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d30470_xFFFFFFFFFFFFFFFCULL*)(ppath & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCULL));
     return self;
 }

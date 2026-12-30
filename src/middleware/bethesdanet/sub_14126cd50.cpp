@@ -25,11 +25,11 @@ using Items = bnet::SmallVector<Struct_14126cd50_item, 12>;
 // Struct_14126cd50_record: src: SHAPE
 struct Struct_14126cd50_record {
     Struct_14126cd50_base base;         // 0000
-    Struct_14126cd50_entry unk5750;     // 5750
+    Struct_14126cd50_entry mediaInfo;     // 5750  src: GUESS (medium)
     Entries entries;                    // 5CF8  // src: GUESS (low)
     Items items;                        // A0F8  // src: GUESS (low)
     Struct_14126cd50_list lists[12];    // AA18  // src: GUESS (low)
-    Struct_14126cd50_list unkAB38;      // AB38
+    Struct_14126cd50_list extraList;      // AB38  src: GUESS (low)
     unsigned long long unkAB50;         // AB50
 };
 static_assert(offsetof(Struct_14126cd50_record, entries) == 0x5CF8 && offsetof(Struct_14126cd50_record, items) == 0xA0F8 &&
@@ -81,11 +81,11 @@ __forceinline void CopyVector(bnet::SmallVector<T, 12>* self, const bnet::SmallV
 
 extern "C" Struct_14126cd50_record* sub_14126cd50(Struct_14126cd50_record* self /* src: GUESS (high) */, Struct_14126cd50_record* other /* src: GUESS (high) */) {
     sub_14126cf30(&self->base, &other->base);
-    bnet_Mods_MediaInfo_ctor_6d710(&self->unk5750, &other->unk5750);
+    bnet_Mods_MediaInfo_ctor_6d710(&self->mediaInfo, &other->mediaInfo);
     CopyVector(&self->entries, &other->entries, std_vector_ctor_6c790, bnet_FixedVector_clear_74700, std_vector_assign_0x5A8, bnet_Mods_MediaInfo_ctor_6d710);
     CopyVector(&self->items, &other->items, std_vector_ctor_6cad0, bnet_FixedVector_clear_74840, std_vector_assign_0xC0, unknown_copy_constructor);
     EHVectorCopyConstructorIterator(self->lists, other->lists, sizeof(Struct_14126cd50_list), 12, std_vector_ctor_6c910, std_vector_dtor_6e7a0);
-    std_vector_ctor_6c5e0(&self->unkAB38, &other->unkAB38);
+    std_vector_ctor_6c5e0(&self->extraList, &other->extraList);
     self->unkAB50 = other->unkAB50;
     return self;
 }

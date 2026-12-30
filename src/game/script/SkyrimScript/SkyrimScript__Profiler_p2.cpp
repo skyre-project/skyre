@@ -63,7 +63,7 @@ namespace {
 // Struct_1409c5280_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c5280_this {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int capacity;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c5280_this) == 0x8, "Struct_1409c5280_this layout");
 }
@@ -81,8 +81,8 @@ namespace {
 // Struct_1409c5280_elements: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c5280_elements {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char log[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409c5280_elements) == 0x20, "Struct_1409c5280_elements layout");
@@ -273,7 +273,7 @@ struct HashNode {
 namespace {
 // Struct_1409c3640_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c3640_entry {
-    unsigned int unk00;                 // 00
+    unsigned int stackId;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* job;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -322,8 +322,8 @@ struct Guard_1409c3640 {  // src: GUESS (medium)
 namespace {
 // Struct_1409c37c0_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c37c0_lockOwner {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c37c0_lockOwner) == 0x8, "Struct_1409c37c0_lockOwner layout");
 }
@@ -682,13 +682,13 @@ void SkyrimScript__Profiler::ClearEntries() noexcept {
     Struct_1409c5280_elements* elements = (Struct_1409c5280_elements*)*(long long*)&this->stackLogs.free;  // src: GUESS (medium)
     long long zero = 0;  // src: GUESS (high)
     if (elements != 0) {
-        int remaining = ((Struct_1409c5280_this*)this)->unk04;  // src: GUESS (medium)
+        int remaining = ((Struct_1409c5280_this*)this)->capacity;  // src: GUESS (medium)
         if (remaining != 0) {
             do {
                 remaining = remaining - 1;
-                if (elements->unk10 != 0) {
-                    EmptyFunction_c5890(elements, &elements->unk08);
-                    elements->unk10 = zero;
+                if (elements->next != 0) {
+                    EmptyFunction_c5890(elements, &elements->log);
+                    elements->next = zero;
                 }
                 elements = (Struct_1409c5280_elements*)(&elements->unk18);
             } while (remaining != 0);
@@ -696,12 +696,12 @@ void SkyrimScript__Profiler::ClearEntries() noexcept {
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(elements, 0);
-        *(long long*)&((Struct_1409c5280_this*)this)->unk04 = zero;
+        *(long long*)&((Struct_1409c5280_this*)this)->capacity = zero;
         *(long long*)&this->stackLogs.free = zero;
         this->lock.lockCount = (int)zero;
         return;
     }
-    *(long long*)&((Struct_1409c5280_this*)this)->unk04 = zero;
+    *(long long*)&((Struct_1409c5280_this*)this)->capacity = zero;
     this->lock.lockCount = (int)zero;
 }
 
@@ -712,7 +712,7 @@ void SkyrimScript__Profiler::Clear_1409c5340() {
   try {
     Struct_1409c5340_entry* entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;  // src: GUESS (medium) first entry of the 0x18-stride array
     if (entry) {
-      int remaining = ((Struct_1409c5280_this*)this)->unk04;  // src: GUESS (medium) entry count
+      int remaining = ((Struct_1409c5280_this*)this)->capacity;  // src: GUESS (medium) entry count
       if (remaining) {
         do {
           --remaining;
@@ -728,11 +728,11 @@ void SkyrimScript__Profiler::Clear_1409c5340() {
       if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
       MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-      *(long long*)&((Struct_1409c5280_this*)this)->unk04 = 0;
+      *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
       *(char**)&this->stackLogs.free = 0;
       this->lock.lockCount = 0;
     } else {
-      *(long long*)&((Struct_1409c5280_this*)this)->unk04 = 0;
+      *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
       this->lock.lockCount = 0;
     }
   } catch (...) {
@@ -750,7 +750,7 @@ void SkyrimScript__Profiler::ClearEntries_1409c5400() noexcept {
     Struct_1409c5400_arr* arr = (Struct_1409c5400_arr*)*(long long*)&this->stackLogs.free;  // src: GUESS (medium) element storage pointer
     long long zero = 0;  // src: GUESS (medium) zero constant used to clear fields
     if (arr != 0) {
-        int n = ((Struct_1409c5280_this*)this)->unk04;  // src: GUESS (medium) element count
+        int n = ((Struct_1409c5280_this*)this)->capacity;  // src: GUESS (medium) element count
         if (n != 0) {
             do {
                 n = n - 1;
@@ -764,13 +764,13 @@ void SkyrimScript__Profiler::ClearEntries_1409c5400() noexcept {
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
-        *(long long*)&((Struct_1409c5280_this*)this)->unk04 = zero;
+        *(long long*)&((Struct_1409c5280_this*)this)->capacity = zero;
         *(long long*)&this->stackLogs.free = zero;
         this->lock.lockCount = (int)zero;
         return;
     }
     // no storage allocated: only reset the header fields
-    *(long long*)&((Struct_1409c5280_this*)this)->unk04 = zero;
+    *(long long*)&((Struct_1409c5280_this*)this)->capacity = zero;
     this->lock.lockCount = (int)zero;
 }
 
@@ -857,7 +857,7 @@ unsigned long SkyrimScript__Profiler::UnregisterStackForProfile(unsigned int key
         Struct_1409c3640_entry* entry = (Struct_1409c3640_entry*)(buckets + 0x18ULL * (bucketHash & (unsigned)((int)self->unk1C - 1)));  // src: GUESS (medium)
         bool hasNext = entry->next != nullptr;  // src: GUESS (medium)
         while (hasNext) {
-            if (entry->unk00 == key) {
+            if (entry->stackId == key) {
                 Struct_140ff9de0* job = (Struct_140ff9de0*)entry->job;  // src: GUESS (medium)
                 if (job) {
                     // Log elapsed time since start, then mark job DONE.
@@ -959,13 +959,13 @@ L24:
     if (lockOwner) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (lockOwner->unk00 == result) {
-            if (lockOwner->unk04 == 1) {
-                lockOwner->unk00 = 0;
+        if (lockOwner->owningThread == result) {
+            if (lockOwner->lockCount == 1) {
+                lockOwner->owningThread = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                result = _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
             }
         }
     }

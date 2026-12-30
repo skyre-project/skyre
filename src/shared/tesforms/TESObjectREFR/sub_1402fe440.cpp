@@ -11,7 +11,7 @@ namespace {
 // Struct_1402fe440_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402fe440_a0 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* animGraphHolder;  // 38  src: GUESS (medium)
 };
 }
 struct BSDismemberSkinInstance;
@@ -22,7 +22,7 @@ namespace {
 // Struct_1402fe440_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402fe440_found {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* controllers;  // 18  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1402fe440_found) == 0x20, "Struct_1402fe440_found layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_1402fe440_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fe440_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x50];
-    unsigned int unk68;  // 68
+    unsigned int state;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1402fe440_entry) == 0x70, "Struct_1402fe440_entry layout");
@@ -43,11 +43,11 @@ namespace {
 // Struct_1402fe440_skinInst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402fe440_skinInst {
     unsigned char _pad_0[0x10];
-    char unk10;  // 10
+    char managerFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
     void* unk18;  // 18
     unsigned char _pad_20[0x30];
-    unsigned long long unk50;  // 50
+    unsigned long long sequences;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2];
     unsigned short count;  // 5A  src: GUESS (low)
     unsigned char _pad_5C[0x4];
@@ -68,7 +68,7 @@ extern "C" char sub_1402fe440(TESObjectREFR* arRefr /* name src: FO4_PDB */, cha
     unsigned i;  // src: GUESS (medium)
     Struct_1402fe440_skinInst* skinInst;  // src: GUESS (low)
     unsigned count;  // src: GUESS (medium)
-    *arbHasGraph = IAnimationGraphManagerHolder_HasAnimationGraphManager((IAnimationGraphManagerHolder*)&(((Struct_1402fe440_a0*)arRefr)->unk38));
+    *arbHasGraph = IAnimationGraphManagerHolder_HasAnimationGraphManager((IAnimationGraphManagerHolder*)&(((Struct_1402fe440_a0*)arRefr)->animGraphHolder));
     TESBoundObject* baseForm = arRefr->data.objectReference;  // src: GUESS (low)
     char matchesType = ((char)baseForm->formType == 0x28);  // src: GUESS (low)
     *arbIsUsedFurniture = matchesType;
@@ -86,9 +86,9 @@ extern "C" char sub_1402fe440(TESObjectREFR* arRefr /* name src: FO4_PDB */, cha
     found = (uintptr_t)arRefr->Get3D2();
     i = 0;
     if (found) {
-        found = (uintptr_t)NiDynamicCast(NiControllerManager_ms_RTTI, ((Struct_1402fe440_found*)found)->unk18);
+        found = (uintptr_t)NiDynamicCast(NiControllerManager_ms_RTTI, ((Struct_1402fe440_found*)found)->controllers);
         skinInst = (Struct_1402fe440_skinInst*)found;
-        if (found && (skinInst->unk10 & 8)) {
+        if (found && (skinInst->managerFlags & 8)) {
             count = skinInst->count;
             goto LABEL_10;
         }
@@ -102,13 +102,13 @@ LABEL_10:
         do {
             if (*arbShouldSaveControllers)
                 break;
-            found = skinInst->unk50;
+            found = skinInst->sequences;
             Struct_1402fe440_entry* entry = (Struct_1402fe440_entry*)*(char**)(found + byteOff);  // src: GUESS (low)
             if (entry) {
-                if (entry->unk68) {
-                    found = (unsigned)_stricmp((const char*)entry->unk10, animGroupInfo);
+                if (entry->state) {
+                    found = (unsigned)_stricmp((const char*)entry->name, animGroupInfo);
                     if ((unsigned)found) {
-                        found = (unsigned)_stricmp((const char*)entry->unk10, g_pszSpecialIdle);
+                        found = (unsigned)_stricmp((const char*)entry->name, g_pszSpecialIdle);
                         if ((unsigned)found)
                             *arbShouldSaveControllers = 1;
                     }

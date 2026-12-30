@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140504230_unk28_el) == 0x10, "Struct_140504230_unk28
 namespace {
 // Struct_140504230_outPath: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140504230_outPath {
-    void* unk00;  // 00
+    void* solution;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140504230_outPath) == 0x8, "Struct_140504230_outPath layout");
 }
@@ -236,17 +236,17 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
                         center[1] = y * scale;
                         center[2] = (zCoordC + z) * scale;
 
-                        Struct_141204a20* out1 = (Struct_141204a20*)outPath->unk00;
+                        Struct_141204a20* out1 = (Struct_141204a20*)outPath->solution;
                         unsigned long long navHandleA = BSNavmesh_QNavmeshInfo(loc1.mesh);
                         BSPathingSolution_AddVirtualPathingNode((char*)out1, startPoint, (void*)navHandleA);
 
-                        Struct_141204a20* out2 = (Struct_141204a20*)outPath->unk00;
+                        Struct_141204a20* out2 = (Struct_141204a20*)outPath->solution;
                         unsigned long long navHandleB = BSNavmesh_QNavmeshInfo((char*)mesh);
                         BSPathingSolution_AddVirtualPathingNode((char*)out2, center, (void*)navHandleB);
 
-                        BSPathingSolution_SetLoadedVirtualNodeIndices((char*)outPath->unk00, nullptr, (char*)1);
+                        BSPathingSolution_SetLoadedVirtualNodeIndices((char*)outPath->solution, nullptr, (char*)1);
 
-                        pathFound = BSPathing_PathSmoother_SplitWaterAndLedges(BSPathing_pInstance, *query, outPath->unk00, startPoint, center, &arr3.arr, &arr4.arr);  // src: GUESS (low)
+                        pathFound = BSPathing_PathSmoother_SplitWaterAndLedges(BSPathing_pInstance, *query, outPath->solution, startPoint, center, &arr3.arr, &arr4.arr);  // src: GUESS (low)
                     }
                 }
                 if (ref2 && _InterlockedExchangeAdd(&ref2->refCount, -1) == 1) {

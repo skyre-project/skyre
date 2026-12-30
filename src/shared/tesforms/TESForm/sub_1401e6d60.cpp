@@ -11,7 +11,7 @@ namespace {
 // Struct_1401e6d60_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e6d60_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char form[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e6d60_entry_2) == 0x10, "Struct_1401e6d60_entry_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1401e6d60_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e6d60_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e6d60_entry) == 0x18, "Struct_1401e6d60_entry layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1401e6d60_sysB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e6d60_sysB {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char formMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e6d60_sysB) == 0x10, "Struct_1401e6d60_sysB layout");
 }
@@ -76,9 +76,9 @@ extern "C" void sub_1401e6d60() {
             if (remaining) {
                 do {
                     --remaining;
-                    if (entry->unk10) {
-                        BSTScatterTableKernel_NoOpFunctor_e7cd0(entry, ((Struct_1401e6d60_entry_2*)entry)->unk08);
-                        entry->unk10 = nullptr;
+                    if (entry->next) {
+                        BSTScatterTableKernel_NoOpFunctor_e7cd0(entry, ((Struct_1401e6d60_entry_2*)entry)->form);
+                        entry->next = nullptr;
                         BSFixedString_Release(entry);
                     }
                     ++entry;
@@ -92,7 +92,7 @@ extern "C" void sub_1401e6d60() {
         }
         sysB->unk0C = 0;
         sysB->unk10 = nullptr;
-        BSTHashMap_BSFixedString_TESForm_dtor(((Struct_1401e6d60_sysB*)sysB)->unk08);
+        BSTHashMap_BSFixedString_TESForm_dtor(((Struct_1401e6d60_sysB*)sysB)->formMap);
         ((void (*)(void*, unsigned))operator_delete_sized)(sysB, 0x30);
         TESForm_pAllFormsByEditorID = nullptr;
     }

@@ -9,9 +9,9 @@ namespace {
 // Struct_140c95900_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c95900_a1_3 {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned char unk0A;                // 0A
+    unsigned short simplexSize;               // 06  src: GUESS (low)
+    unsigned short dimensions;               // 08  src: GUESS (low)
+    unsigned char maxVertexCount;                // 0A  src: GUESS (low)
     unsigned char unk0B;                // 0B
 };
 static_assert(sizeof(Struct_140c95900_a1_3) == 0xC, "Struct_140c95900_a1_3 layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_140c95900_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c95900_a3 {
     unsigned char _pad_0[0x2B];
-    unsigned char unk2B[0x5];  // 2B  src: SHAPE (embedded object: address only)
+    unsigned char isFullShape[0x5];  // 2B  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c95900_a3) == 0x30, "Struct_140c95900_a3 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140c95900_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c95900_a1_2 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x6];  // 02  src: SHAPE (embedded object: address only)
+    unsigned char vertexIds[0x6];  // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c95900_a1_2) == 0x8, "Struct_140c95900_a1_2 layout");
 }
@@ -62,11 +62,11 @@ struct Out {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_140c95900(Struct_140c95900_a1_2* resultRec /* src: GUESS (low) */, long long* shapeA /* src: GUESS (medium) */, __m128* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */) {
-    if (*((char*)((Struct_140c95900_a3*)shapeB)->unk2B))
+    if (*((char*)((Struct_140c95900_a3*)shapeB)->isFullShape))
         return hkpGskCache_init(resultRec, shapeA, shapeB, bToA);
 
-    *(unsigned int*)resultRec->unk02 = 0x10000;
-    (((Struct_140c95900_a1_3*)resultRec)->unk06) = 2;
+    *(unsigned int*)resultRec->vertexIds = 0x10000;
+    (((Struct_140c95900_a1_3*)resultRec)->simplexSize) = 2;
     __m128 m0 = bToA[0];
     __m128 m1 = bToA[1];
     __m128 m2 = bToA[2];
@@ -87,7 +87,7 @@ extern "C" int sub_140c95900(Struct_140c95900_a1_2* resultRec /* src: GUESS (low
         _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xD2), _mm_shuffle_ps(d1, d1, 0xC9)),
         _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xC9), _mm_shuffle_ps(d1, d1, 0xD2)));
     __m128 ref;
-    (*(void (**)(long long*, char*, int, __m128*))(*shapeA + 0x78))(shapeA, (char*)resultRec->unk02, 1, &ref);
+    (*(void (**)(long long*, char*, int, __m128*))(*shapeA + 0x78))(shapeA, (char*)resultRec->vertexIds, 1, &ref);
     __m128 t = _mm_mul_ps(_mm_sub_ps(ref, pts[0]), n);
     float s = _mm_cvtss_f32(_mm_shuffle_ps(t, t, 0x55)) + _mm_cvtss_f32(t);
     __m128 z = _mm_shuffle_ps(t, t, 0xAA);
@@ -97,12 +97,12 @@ extern "C" int sub_140c95900(Struct_140c95900_a1_2* resultRec /* src: GUESS (low
     (*(void (**)(long long*, __m128*, Out*))(*shapeA + 0x70))(shapeA, &n, &out);
 
     (*(short*)resultRec) = out.s;
-    (((Struct_140c95900_a1_3*)resultRec)->unk08) = 0x301;
+    (((Struct_140c95900_a1_3*)resultRec)->dimensions) = 0x301;
     int result = (*(int (**)(long long*))(*shapeA + 0x58))(shapeA);
     int statusBits = 0xF;
     (((Struct_140c95900_a1_3*)resultRec)->unk0B) = 0;
     if (result <= 3)
         statusBits = (unsigned char)result;
-    (((Struct_140c95900_a1_3*)resultRec)->unk0A) = (statusBits & 0xF) | 0x30;
+    (((Struct_140c95900_a1_3*)resultRec)->maxVertexCount) = (statusBits & 0xF) | 0x30;
     return result;
 }

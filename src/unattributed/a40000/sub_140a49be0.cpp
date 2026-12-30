@@ -19,11 +19,11 @@ namespace {
 // Struct_140a49be0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a49be0_functor {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
+    int refCount;                          // 08  src: GUESS (medium)
+    int stackID;                          // 0C  src: GUESS (low)
+    unsigned int refHandle;                 // 10  src: GUESS (medium)
     float scale;                        // 14  src: GUESS (low)
-    void* unk18;                        // 18
+    void* virtualMachine;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a49be0_functor) == 0x20, "Struct_140a49be0_functor layout");
 }
@@ -57,12 +57,12 @@ extern "C" bool sub_140a49be0(BSScript__Internal__VirtualMachine* self /* src: G
     Struct_140a49be0_functor* functor = (Struct_140a49be0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
     if (functor) {
         unsigned* srcOut = src->GetHandle(&srcValue);  // src: GUESS (medium)
-        functor->unk08 = 0;
-        functor->unk0C = key;
+        functor->refCount = 0;
+        functor->stackID = key;
         functor->unk00 = SkyrimScript_SetScaleFunctor_vftable;
-        functor->unk10 = *srcOut;
+        functor->refHandle = *srcOut;
         functor->scale = scale;
-        functor->unk18 = self;
+        functor->virtualMachine = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);
     } else {
@@ -70,7 +70,7 @@ extern "C" bool sub_140a49be0(BSScript__Internal__VirtualMachine* self /* src: G
     }
     guard.p = (char*)functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     bool result = GameVM_pInstance->QueuePostRenderCall((void**)&guard.p);  // src: GUESS (medium)
     return result;
 }

@@ -6,7 +6,7 @@ namespace {
 // Struct_140576470_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140576470_a1 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int loadState;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140576470_a1) == 0x1C, "Struct_140576470_a1 layout");
 }
@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_140576470_a1) == 0x1C, "Struct_140576470_a1 layout")
 namespace {
 // Struct_140576470_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140576470_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int type;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* objectHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140576470_a2) == 0x18, "Struct_140576470_a2 layout");
 }
@@ -52,18 +52,18 @@ struct GFxVal {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140576470(Struct_140576470_a1* object /* src: GUESS (low) */, Struct_140576470_a2* target /* src: GUESS (low) */) {
-    if (object->unk18 == 2) {
+    if (object->loadState == 2) {
         GFxVal pval;
-        if (((target->unk08 & 0x8Fu) - 6) <= 2) {
+        if (((target->type & 0x8Fu) - 6) <= 2) {
             char* x = ImageRequest_GetName((char*)object);
-            bool flag = (target->unk08 & 0x8F) == 8;
-            if (GFxValue_ObjectInterface_GetMember((void**)target->unk00, (VObj*)target->unk10, x, (char*)&pval, flag)) {
+            bool flag = (target->type & 0x8F) == 8;
+            if (GFxValue_ObjectInterface_GetMember((void**)target->objectInterface, (VObj*)target->objectHandle, x, (char*)&pval, flag)) {
                 GFxVal loadState(0.0);
                 char resolve = (pval.type & 0x8F) == 8;
                 GFxValue_ObjectInterface_SetMember((void**)pval.p0, (char*)pval.pval, "imageLoadState", &loadState, resolve);
             }
         }
     }
-    *(uint64_t*)&object->unk18 = 3;
+    *(uint64_t*)&object->loadState = 3;
     return BSScaleformExternalTexture_ReleaseTexture((unsigned long long*)object);
 }

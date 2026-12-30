@@ -13,7 +13,7 @@ namespace {
 // Struct_140d5f5e0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5f5e0_v16 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5f5e0_v16) == 0x14, "Struct_140d5f5e0_v16 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d5f5e0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5f5e0_v18 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5f5e0_v18) == 0x14, "Struct_140d5f5e0_v18 layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_140d5f5e0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5f5e0_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int length;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5f5e0_v5) == 0x1C, "Struct_140d5f5e0_v5 layout");
 }
@@ -106,7 +106,7 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
     char* classArgument = GASFnCall_Arg((char*)fnCall, 0);
     GASValue_ToStringImpl(classArgument, &className, (char*)environment, 0xffffffffu, 0);
     Struct_140d5f5e0_v5* object = (Struct_140d5f5e0_v5*)className;
-    if (object->unk18) {
+    if (object->length) {
         unsigned char registeredClass = GASGlobalContext_FindRegisteredClass(thisInterface, (char*)&fnCall->Env->StringContext_pContext, &className, &pctorFunction);
         long long thisPtr = (long long)fnCall->ThisPtr;
         GFxASCharacter* targetSprite;
@@ -163,15 +163,15 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
         GRefCountNTSImpl_Release(targetSprite);
         object = (Struct_140d5f5e0_v5*)className;
     }
-    if (--object->unk10 == 0)
+    if (--object->refCount == 0)
         GASStringNode_ReleaseNode(object);
     unsigned char flags = pctorFunction.flags;
     if (!(flags & 2)) {
         Struct_140d5f5e0_v16* constructorRef = (Struct_140d5f5e0_v16*)pctorFunction.a;
         if (constructorRef) {
-            unsigned unk10 = constructorRef->unk10;
+            unsigned unk10 = constructorRef->refCount;
             if (unk10 & 0x3ffffff) {
-                constructorRef->unk10 = unk10 - 1;
+                constructorRef->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(constructorRef);
                 flags = pctorFunction.flags;
             }
@@ -181,9 +181,9 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
     if (!(flags & 1)) {
         Struct_140d5f5e0_v18* v18 = pctorFunction.b;
         if (v18) {
-            unsigned c = v18->unk10;
+            unsigned c = v18->refCount;
             if (c & 0x3ffffff) {
-                v18->unk10 = c - 1;
+                v18->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(v18);
             }
         }

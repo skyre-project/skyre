@@ -9,7 +9,7 @@ namespace {
 // Struct_140fcb560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fcb560_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcb560_self) == 0x48, "Struct_140fcb560_self layout");
 }
@@ -19,7 +19,7 @@ namespace {
 struct Struct_140fcb560_newRef2 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcb560_newRef2) == 0xC, "Struct_140fcb560_newRef2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 struct Struct_140fcb560_oldRef {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcb560_oldRef) == 0xC, "Struct_140fcb560_oldRef layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_140fcb560_oldRef2 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcb560_oldRef2) == 0xC, "Struct_140fcb560_oldRef2 layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_140fcb740(char* node, void* refSlot /* src: GUESS (medium) *
 extern "C" void sub_140fcb0f0(char* self /* src: GUESS (medium) */, char* node /* src: GUESS (medium) */);
 
 extern "C" unsigned sub_140fcb560(Struct_140fcb560_self* self /* src: GUESS (high) */, unsigned* key /* src: GUESS (medium) */, volatile int** slot /* src: GUESS (medium) */, void** cachedNode /* src: GUESS (medium) */) {
-    Struct_140152b50* node = (Struct_140152b50*)BSResource_EntryDB_FindOrCreateEntry_0b450(&self->unk40, key);  // src: GUESS (medium)
+    Struct_140152b50* node = (Struct_140152b50*)BSResource_EntryDB_FindOrCreateEntry_0b450(&self->entryDatabase, key);  // src: GUESS (medium)
     Struct_140152b50* prevNode = (Struct_140152b50*)*cachedNode;  // src: GUESS (medium) [retyped prevNode -> Struct_140152b50: GUESS (confidence: low), read off the code]
     if (node != prevNode) {
         // Cache the new node and release the previous one.
@@ -72,7 +72,7 @@ extern "C" unsigned sub_140fcb560(Struct_140fcb560_self* self /* src: GUESS (hig
                 _InterlockedIncrement((volatile long*)&((NiRefObject*)newRef)->_refCount);
             *(volatile int**)&node->unk28 = newRef;
             if (oldRef) {
-                if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                     ((NiRefObject*)oldRef)->DeleteThis();
             }
         }
@@ -97,10 +97,10 @@ extern "C" unsigned sub_140fcb560(Struct_140fcb560_self* self /* src: GUESS (hig
             volatile Struct_140fcb560_newRef2* newRef2 = (Struct_140fcb560_newRef2*)*slot;  // src: GUESS (medium)
             if (&oldRef2->unk00 != &newRef2->unk00) {
                 if (newRef2)
-                    _InterlockedIncrement((volatile long*)&newRef2->unk08);
+                    _InterlockedIncrement((volatile long*)&newRef2->refCount);
                 *(volatile int**)&node->unk28 = &newRef2->unk00;
                 if (oldRef2) {
-                    if (_InterlockedExchangeAdd((volatile long*)&oldRef2->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&oldRef2->refCount, -1) == 1)
                         ((NiRefObject*)oldRef2)->DeleteThis();
                 }
             }

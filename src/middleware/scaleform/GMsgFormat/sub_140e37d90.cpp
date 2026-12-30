@@ -19,8 +19,8 @@ namespace {
 struct Struct_140e37d90_pool {
     void* allocator;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x200];
-    void* unk208;                       // 208
-    unsigned long long unk210;          // 210
+    void* allocCursor;                       // 208  src: GUESS (medium)
+    unsigned long long bytesLeft;          // 210  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e37d90_pool) == 0x218, "Struct_140e37d90_pool layout");
 }
@@ -36,20 +36,20 @@ extern "C" int sub_140e37d90(Struct_140e37d90_self* self /* src: GUESS (high) */
         Struct_140e37d90_pool* pool = (Struct_140e37d90_pool*)&self->MemPool;  // src: GUESS (medium) -- pool sub-object at +0x1e0
         do {
             char* obj;  // src: GUESS (medium) -- pooled block for this iteration
-            if (pool->unk210 < 0x30u) {
+            if (pool->bytesLeft < 0x30u) {
                 char* allocator = (char*)pool->allocator;  // src: GUESS (medium)
                 if (!allocator)
                     allocator = GMemory_pGlobalHeap;
                 obj = (*(char* (**)(char*, int, int, int))(*(char**)allocator + 0x48))(allocator, 0x30, 8, 0);
             } else {
-                obj = (char*)pool->unk208;
+                obj = (char*)pool->allocCursor;
                 uint64_t aligned = ((uint64_t)obj + 0x2f) & 0xFFFFFFFFFFFFFFF8ULL;  // src: GUESS (medium) -- 8-byte aligned bump pointer
-                *(uint64_t*)&pool->unk208 = aligned + 8;
+                *(uint64_t*)&pool->allocCursor = aligned + 8;
                 uint64_t remain = (aligned + 8) - (uint64_t)pool - 8;  // src: GUESS (low)
                 if (remain >= 0x200)
-                    pool->unk210 = 0;
+                    pool->bytesLeft = 0;
                 else
-                    pool->unk210 = 0x200 - remain;
+                    pool->bytesLeft = 0x200 - remain;
             }
             char* item;  // src: GUESS (medium) -- initialised object, or null if allocation failed
             if (obj)

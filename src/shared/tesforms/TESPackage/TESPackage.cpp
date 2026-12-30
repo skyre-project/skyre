@@ -464,12 +464,12 @@ namespace {
 // Struct_140496a80_dialogue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140496a80_dialogue {
     unsigned char _pad_0[0xE0];
-    unsigned long long unkE0;  // +E0
-    unsigned long long unkE8;  // +E8
-    unsigned short unkF0;  // F0
+    unsigned long long talkingActorHandle;  // +E0  src: GUESS (low) (field of DialoguePackage)
+    unsigned long long actorHandle;  // +E8  src: GUESS (low) (field of DialoguePackage)
+    unsigned short actorHeadTrack;  // F0  src: GUESS (low) (field of DialoguePackage)
     unsigned char _pad_F2[0x2];
-    unsigned char unkF4[0x8];           // F4  src: SHAPE (embedded object: address only)
-    unsigned char unkFC;                // FC
+    unsigned char eventWaitTimer[0x8];           // F4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of DialoguePackage)
+    unsigned char sceneGenerated;                // FC  src: GUESS (low) (field of DialoguePackage)
     unsigned char _pad_FD[0x1];
 };
 static_assert(sizeof(Struct_140496a80_dialogue) == 0x100, "Struct_140496a80_dialogue layout");
@@ -494,9 +494,9 @@ namespace {
 // Struct_14049e750_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049e750_p {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* location;                        // 08  src: GUESS (medium)
+    void* otherLocation;                        // 10  src: GUESS (low)
+    void* dialogueLocation;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049e750_p) == 0x20, "Struct_14049e750_p layout");
 }
@@ -1987,11 +1987,11 @@ unsigned long long* TESPackage::CreatePackage(unsigned packType /* src: GUESS (m
         if (dialogue != 0) {
             ((TESPackage*)dialogue)->Construct();
             *(unsigned long long*)dialogue = (unsigned long long)DialoguePackage_vftable;
-            dialogue->unkE0 = 0;
-            dialogue->unkE8 = 0;
-            dialogue->unkF0 = 1;
-            *(unsigned long long*)dialogue->unkF4 = 0;
-            dialogue->unkFC = 0;
+            dialogue->talkingActorHandle = 0;
+            dialogue->actorHandle = 0;
+            dialogue->actorHeadTrack = 1;
+            *(unsigned long long*)dialogue->eventWaitTimer = 0;
+            dialogue->sceneGenerated = 0;
             result = (TESPackage*)dialogue;
         }
         break;
@@ -2067,24 +2067,24 @@ unsigned TESPackage::GetSecondLocationRadius() {
     unsigned char t = this->packData.packType;
     char* sub;
     if (t == 0x0F || t == 0x1C) {
-        sub = (char*)p->unk18;
+        sub = (char*)p->dialogueLocation;
     } else if (t == 3) {
         _ReadWriteBarrier();
-        sub = (char*)p->unk08;
+        sub = (char*)p->location;
     } else if (t == 2) {
         _ReadWriteBarrier();
-        sub = (char*)p->unk08;
+        sub = (char*)p->location;
     } else if (t == 9) {
         _ReadWriteBarrier();
-        sub = (char*)p->unk08;
+        sub = (char*)p->location;
     } else if (t == 8) {
         _ReadWriteBarrier();
-        sub = (char*)p->unk08;
+        sub = (char*)p->location;
     } else if (t == 1) {
         _ReadWriteBarrier();
-        sub = (char*)p->unk08;
+        sub = (char*)p->location;
     } else if (t == 0x10) {
-        sub = (char*)p->unk10;
+        sub = (char*)p->otherLocation;
     } else {
         return 0;
     }

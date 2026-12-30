@@ -23,14 +23,14 @@
 namespace {
 // Struct_14122d770_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122d770_self_b {
-    void* unk00;                        // 00
+    void* movementState;                        // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14122d770_begin_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122d770_begin_el {
-    unsigned char unk00[0xA8];          // 00
+    unsigned char obstacle[0xA8];          // 00  src: GUESS (low)
 };
 }
 
@@ -67,7 +67,7 @@ namespace {
 // Struct_14122d340_oldChild_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122d340_oldChild_2 {
     unsigned char _pad_0[0x2C0];
-    unsigned char unk2C0[0x8];          // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];          // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122d340_oldChild_2) == 0x2C8, "Struct_14122d340_oldChild_2 layout");
 }
@@ -112,13 +112,13 @@ namespace {
 // Struct_14122d340_newChild: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122d340_newChild {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacityFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2A4];
-    unsigned char unk2B0[0x8];  // +2B0
+    unsigned char size[0x8];  // +2B0  src: GUESS (low)
     int unk2B8;                         // 2B8
     unsigned char _pad_2BC[0x4];
-    unsigned char unk2C0[0x2A];  // +2C0
-    unsigned char unk2EA;               // 2EA
+    unsigned char location[0x2A];  // +2C0  src: GUESS (medium)
+    unsigned char flags;               // 2EA  src: GUESS (medium)
     unsigned char _pad_2EB[0x5];
     unsigned long long unk2F0;          // 2F0
 };
@@ -129,7 +129,7 @@ namespace {
 // Struct_14122d770_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14122d770_cur {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
+    unsigned int type;                 // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_14122d770_cur) == 0xA8, "Struct_14122d770_cur layout");
@@ -142,7 +142,7 @@ namespace {
 // Struct_14122d770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122d770_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x2A0];         // 48  src: SHAPE (embedded object: address only)
+    unsigned char obstacles[0x2A0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int count;                // 2E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122d770_self) == 0x2EC, "Struct_14122d770_self layout");
@@ -174,7 +174,7 @@ namespace {
 // Struct_14122d770_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122d770_dst {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
+    unsigned int type;                 // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_14122d770_dst) == 0xA8, "Struct_14122d770_dst layout");
@@ -185,10 +185,10 @@ namespace {
 // Struct_14122d770_scrap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14122d770_scrap {
     unsigned char _pad_0[0x8];
-    Struct_14122d770_dst* unk08;                        // 08
+    Struct_14122d770_dst* entries;                        // 08  src: GUESS (medium)
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;                 // 18
+    unsigned int size;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14122d770_scrap) == 0x20, "Struct_14122d770_scrap layout");
@@ -337,13 +337,13 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Construct(
   newChild = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2F8, 0, false);
   if (newChild) {
     *(unsigned*)newChild = 0;
-    ((Struct_14122d340_newChild*)newChild)->unk08 = 0x80000000;
-    cur = (char*)&((Struct_14122d340_newChild*)newChild)->unk08;
-    CALL(BSTArrayBase_ctor((char*)&((Struct_14122d340_newChild*)newChild)->unk2B0[0]));
+    ((Struct_14122d340_newChild*)newChild)->capacityFlags = 0x80000000;
+    cur = (char*)&((Struct_14122d340_newChild*)newChild)->capacityFlags;
+    CALL(BSTArrayBase_ctor((char*)&((Struct_14122d340_newChild*)newChild)->size[0]));
     ((Struct_14122d340_newChild*)newChild)->unk2B8 = -1;
-    CALL(BSPathingLocation_ctor_b65c0((char*)&((Struct_14122d340_newChild*)newChild)->unk2C0[0]));
+    CALL(BSPathingLocation_ctor_b65c0((char*)&((Struct_14122d340_newChild*)newChild)->location[0]));
     ((Struct_14122d340_newChild*)newChild)->unk2F0 = 0;
-    ((Struct_14122d340_newChild*)newChild)->unk2EA |= 2;
+    ((Struct_14122d340_newChild*)newChild)->flags |= 2;
   } else {
     newChild = 0;
   }
@@ -354,7 +354,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Construct(
       _InterlockedIncrement((volatile long*)newChild);
     *(char**)&this->pendingObstacles = newChild;
     if (oldChild && _InterlockedExchangeAdd((volatile long*)oldChild, -1) == 1) {
-      BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)oldChild)->unk2C0));
+      BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)oldChild)->location));
       BSTArray_dtor_12bf0(&oldChild->unk08);
       CALL(operator_delete_sized(oldChild, 0x2F8));
     }
@@ -381,7 +381,7 @@ void MovementPlannerAgentNavmeshBounds::Destruct() {
     // refcount release at 0x50: last reference destroys the shared object (size 0x2F8)
     Struct_14122d340* sharedB = this->pendingObstacles;  // src: GUESS (low)
     if (sharedB && _InterlockedExchangeAdd((volatile long*)sharedB, -1) == 1) {
-        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)sharedB)->unk2C0));
+        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)sharedB)->location));
         BSTArray_dtor_12bf0(&sharedB->unk08);
         operator_delete_sized(sharedB, 0x2f8);
     }
@@ -421,24 +421,24 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
     // `this` is the IMovementPlannerAgent sub-object at +0x18 (retail: MovementPlannerAgentNavmeshBounds's vtable for IMovementPlannerAgent, slot 0x2); the object is `outer`
     MovementPlannerAgentNavmeshBounds* outer = reinterpret_cast<MovementPlannerAgentNavmeshBounds*>(reinterpret_cast<char*>(this) - 0x18);
     Struct_14122d770_self* self /* src: GUESS (low) */ = (Struct_14122d770_self*)this;
-    ActorState* owner = *(ActorState**)&((Struct_14122d770_self_b*)self)[-1].unk00;  // src: GUESS (medium) owner sits 8 bytes before self [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
+    ActorState* owner = *(ActorState**)&((Struct_14122d770_self_b*)self)[-1].movementState;  // src: GUESS (medium) owner sits 8 bytes before self [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
     unsigned result = ((unsigned char (*)(char *))(*(const IMovementState_vtbl**)owner)->DoGetCollisionFilter)((char*)owner);
     if ((unsigned char)result) {
         Struct_14122d770_scrap* scrap = (Struct_14122d770_scrap*)output->unk40;  // src: GUESS (medium) scrap array object
-        unsigned needed = scrap->unk18 + self->count;  // src: GUESS (medium) required slots
+        unsigned needed = scrap->size + self->count;  // src: GUESS (medium) required slots
         unsigned capacity = scrap->capacity;  // src: GUESS (medium) current capacity
         bool grown = true;  // src: GUESS (medium) reservation succeeded
         if (capacity < needed) {
             ScrapFunctor functor = { vtbl_1417efb40, (char*)scrap };  // src: GUESS (low)
             // BSTArray_ResizeCapacity (sub_140ce0c10)
-            result = BSTArrayBase_SetAllocSize(&scrap->unk18, &functor, capacity, needed, 0xa8);  // src: GUESS (low)
+            result = BSTArrayBase_SetAllocSize(&scrap->size, &functor, capacity, needed, 0xa8);  // src: GUESS (low)
             grown = (unsigned char)result != 0;
         }
         if (grown) {
             unsigned long long count = self->count;  // src: GUESS (medium) entry count
             if (count) {
-                char* begin = (char*)&self->unk48;  // src: GUESS (medium) inline or heap data start
-                Struct_14122d770_cur* cur = (Struct_14122d770_cur*)&self->unk48;  // src: GUESS (medium) iterator over source entries
+                char* begin = (char*)&self->obstacles;  // src: GUESS (medium) inline or heap data start
+                Struct_14122d770_cur* cur = (Struct_14122d770_cur*)&self->obstacles;  // src: GUESS (medium) iterator over source entries
                 if ((outer->unk58) >= 0) {
                     cur = (Struct_14122d770_cur*)*(char**)begin;
                     begin = *(char**)begin;
@@ -447,13 +447,13 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
                 for (; (char*)cur != end; ++cur) {
                     ScrapFunctor functor = { vtbl_1417efb40, (char*)scrap };  // src: GUESS (low)
                     // BSTArrayBase::ReserveSlot (sub_140ce0a20)
-                    result = BSTArrayBase_AddUninitialized(&scrap->unk18, &functor, scrap->capacity, 0xa8);  // src: GUESS (low)
+                    result = BSTArrayBase_AddUninitialized(&scrap->size, &functor, scrap->capacity, 0xa8);  // src: GUESS (low)
                     functor.vt = vtbl_1417e1408;
                     if (result != 0xffffffffu) {
-                        Struct_14122d770_dst* dst = &scrap->unk08[result];  // src: GUESS (medium) destination slot
+                        Struct_14122d770_dst* dst = &scrap->entries[result];  // src: GUESS (medium) destination slot
                         TargetObj_ctor_46fa0(dst, cur);
-                        result = cur->unkA0;
-                        dst->unkA0 = result;
+                        result = cur->type;
+                        dst->type = result;
                     }
                 }
             }
@@ -659,7 +659,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Destruct_1
     // refcounted object at 0x50; last release tears down its subobjects and frees it
     Struct_14122d340* refObjB /* src: GUESS (low) */ = this->pendingObstacles;
     if (refObjB && _InterlockedExchangeAdd((volatile long*)refObjB, -1) == 1) {
-        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)refObjB)->unk2C0));
+        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)refObjB)->location));
         BSTArray_dtor_12bf0(&refObjB->unk08);
         operator_delete_sized(refObjB, 0x2f8);
     }

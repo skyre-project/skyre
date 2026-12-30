@@ -10,23 +10,23 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 namespace {
 // the record at +0x18: the element count; its destructor is the call the original ends with
 struct Struct_1403ba870_base {
-    unsigned int unk00;  // +18 element count
+    unsigned int count;  // +18 element count  src: GUESS (medium)
     ~Struct_1403ba870_base() noexcept { BSTArrayBase_dtor_e0ca0(this); }
 };
 // Struct_1403ba870_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ba870_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // +08
+    char* entries;  // +08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    Struct_1403ba870_base unk18;  // +18
+    Struct_1403ba870_base count;  // +18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ba870_self) == 0x20, "Struct_1403ba870_self layout");
 }
 // body: MUDCRAB (unmapped/support/BSTArray_3ba870.cpp)
 extern "C" void sub_1403ba870(Struct_1403ba870_self* self) noexcept {
-    char* elem = self->unk08;  // src: GUESS (medium) element buffer at +8
+    char* elem = self->entries;  // src: GUESS (medium) element buffer at +8
     if (elem) {
-        unsigned remaining = self->unk18.unk00;  // src: GUESS (medium) loop counter seeded from count
+        unsigned remaining = self->count.count;  // src: GUESS (medium) loop counter seeded from count
         if (remaining) {
             u64 n = remaining;  // src: GUESS (low) widened loop counter
             do {
@@ -38,8 +38,8 @@ extern "C" void sub_1403ba870(Struct_1403ba870_self* self) noexcept {
         }
         // free the element buffer, then reset the count
         BSScrapArrayAllocator_Deallocate(self);
-        self->unk18.unk00 = 0;
+        self->count.count = 0;
     }
     // the base record's destructor runs last, as the original's tail call
-    self->unk18.~Struct_1403ba870_base();
+    self->count.~Struct_1403ba870_base();
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_1409943e0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409943e0_it {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refHandle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409943e0_it) == 0xC, "Struct_1409943e0_it layout");
 }
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1409943e0_a1) == 0x302A8, "Struct_1409943e0_a1 layou
 namespace {
 // Struct_1409943e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409943e0_a2 {
-    void* unk00;  // 00
+    void* targetRef;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409943e0_a2) == 0x8, "Struct_1409943e0_a2 layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_1409943e0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409943e0_target {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float x;                        // 54  src: GUESS (medium)
+    float y;                        // 58  src: GUESS (medium)
+    float z;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409943e0_target) == 0x60, "Struct_1409943e0_target layout");
 }
@@ -89,15 +89,15 @@ extern "C" bool sub_1409943e0(Container* container /* src: GUESS (low) */, Struc
     unsigned handle = 0;
     bool found = false;
     for (Entry* it = container->begin(); !found && it != container->end().p; ++it) {
-        handle = ((Struct_1409943e0_it*)it)->unk08;
+        handle = ((Struct_1409943e0_it*)it)->refHandle;
         RefGuard ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
-        Struct_1409943e0_target* target = (Struct_1409943e0_target*)focusRequest->unk00;
+        Struct_1409943e0_target* target = (Struct_1409943e0_target*)focusRequest->targetRef;
         if (ref.p == (char*)target) {
             float pos[3];
-            pos[0] = target->unk54;
-            pos[1] = target->unk58;
-            pos[2] = target->unk5C;
+            pos[0] = target->x;
+            pos[1] = target->y;
+            pos[2] = target->z;
             LocalMapCamera_FocusOnPosition((LocalMapCamera*)((Struct_1409943e0_a1*)container)->unk302A0, pos);
             found = true;
         }

@@ -25,7 +25,7 @@ namespace {
 // Struct_140351530_queryHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140351530_queryHandle {
     unsigned char _pad_0[0x30];
-    Struct_140351530_unk30* unk30;  // 30
+    Struct_140351530_unk30* fullName;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140351530_queryHandle) == 0x38, "Struct_140351530_queryHandle layout");
 }
@@ -52,12 +52,12 @@ extern "C" char sub_140351530(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                     *((long long*)afReturnValue) = 0x3FF0000000000000LL;
                     ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) (global log sink)
                     char* actorName = ((char* (*)(char*))TESObjectREFR_GetBaseFullName)((char*)actor);  // src: GUESS (low)
-                    char* refName = (*(char* (**)(void*))(refObj->unk30)->unk28)(&refObj->unk30);  // src: GUESS (low)
+                    char* refName = (*(char* (**)(void*))(refObj->fullName)->unk28)(&refObj->fullName);  // src: GUESS (low)
                     ConsoleLog_PrintLine(logger, str_SpellSRemovedFromS, refName, actorName);
                 } else {
                     ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) (global log sink)
                     char* actorName = ((char* (*)(char*))TESObjectREFR_GetBaseFullName)((char*)actor);  // src: GUESS (low)
-                    char* refName = (*(char* (**)(void*))(refObj->unk30)->unk28)(&refObj->unk30);  // src: GUESS (low)
+                    char* refName = (*(char* (**)(void*))(refObj->fullName)->unk28)(&refObj->fullName);  // src: GUESS (low)
                     ConsoleLog_PrintLine(logger, str_SpellSNotFoundInS, refName, actorName);
                 }
             }

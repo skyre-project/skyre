@@ -10,9 +10,9 @@ struct Struct_1413dd970_a1 {
     unsigned char _pad_0[0x38];
     long long buffer;                    // 38  src: GUESS (low)
     unsigned long long byteCount;           // 40  src: GUESS (low)
-    unsigned long long unk48;           // 48
+    unsigned long long bytesRemaining;           // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413dd970_a1) == 0x60, "Struct_1413dd970_a1 layout");
 }
@@ -37,10 +37,10 @@ struct Guard {
 }
 
 extern "C" long long sub_1413dd970(Struct_1413dd970_a1* self /* src: GUESS (medium) */, long long buffer /* src: GUESS (medium) */, unsigned long long byteCount /* src: GUESS (medium) */) {
-    Guard g((char*)&self->unk58, byteCount);
+    Guard g((char*)&self->lock, byteCount);
     char* request = (char*)self - 0x148;
     bool wasStopped = (*(unsigned int (**)(void*))(*(char**)request + 0x58))(request) != 0;
-    bool isTooLarge = self->unk48 == 0 || self->unk48 < byteCount;
+    bool isTooLarge = self->bytesRemaining == 0 || self->bytesRemaining < byteCount;
     long long result;
     if (wasStopped || isTooLarge) {
         result = 0x2000000000016LL;
@@ -48,12 +48,12 @@ extern "C" long long sub_1413dd970(Struct_1413dd970_a1* self /* src: GUESS (medi
     } else {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                unsigned long long unk48 = self->unk48;
+                unsigned long long unk48 = self->bytesRemaining;
                 unsigned long long requestName = (*(unsigned long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
                 bnet_Log_BDK_Network_f8170(0, str_WritingChunkWritingOfBytesRemaining, requestName, byteCount, unk48);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                unsigned long long unk48 = self->unk48;
+                unsigned long long unk48 = self->bytesRemaining;
                 unsigned long long secondName = (*(unsigned long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
                 bnet_ReportLog_bdk_network_f81e0(0, str_WritingChunkWritingOfBytesRemaining, secondName, byteCount, unk48);
             }

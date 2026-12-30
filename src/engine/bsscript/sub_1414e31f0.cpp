@@ -7,9 +7,9 @@
 namespace {
 // Struct_1414e31f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e31f0_self {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk10;           // 10
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned int unk20;                 // 20
@@ -36,8 +36,8 @@ struct PtrGuard {
 
 extern "C" Struct_1414e31f0* sub_1414e31f0(Struct_1414e31f0_self* self /* src: GUESS (high) */, void* const* src /* src: GUESS (medium) */) {
     // clear the flags dword first
-    self->unk00 = 0;
-    PtrGuard guard = {(void**)&self->unk08};  // src: GUESS (low)
+    self->refCount = 0;
+    PtrGuard guard = {(void**)&self->name};  // src: GUESS (low)
     BSFixedString_ctor_b1040(guard.p, (void*)src);
     self->unk10 = 0;
     Opaque_1414e31f0_defaults* defaults = (Opaque_1414e31f0_defaults*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)

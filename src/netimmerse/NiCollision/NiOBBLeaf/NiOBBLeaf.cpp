@@ -17,13 +17,13 @@ struct Struct_140f41600_query {
     unsigned char _pad_0[0x10];
     char unk10;  // 10
     unsigned char _pad_11[0x17];
-    void* unk28;  // 28
+    void* hitEntries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x2];
-    unsigned short unk32;  // 32
+    unsigned short allocatedHits;  // 32  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    unsigned int unk38;  // 38
+    unsigned int hitCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xD];
-    char unk49;  // 49
+    char isNormalWanted;  // 49  src: GUESS (medium)
     unsigned char _pad_4A[0x6];
 };
 static_assert(sizeof(Struct_140f41600_query) == 0x50, "Struct_140f41600_query layout");
@@ -164,13 +164,13 @@ long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, 
     *outHit = hit;
 
     if (hit) {
-        unsigned int count = ((Struct_140f41600_query*)query)->unk38;
-        unsigned short cap = ((Struct_140f41600_query*)query)->unk32;
+        unsigned int count = ((Struct_140f41600_query*)query)->hitCount;
+        unsigned short cap = ((Struct_140f41600_query*)query)->allocatedHits;
         HitEntry* entry;
 
         // hit list: reuse a slot when below capacity, otherwise allocate a new entry
         if (count < cap) {
-            entry = ((HitEntry**)((Struct_140f41600_query*)query)->unk28)[count];
+            entry = ((HitEntry**)((Struct_140f41600_query*)query)->hitEntries)[count];
             NiRefObject* oldRef = (NiRefObject*)entry->ref;
             if ((char*)oldRef != ref) {
                 if (ref) {
@@ -196,16 +196,16 @@ long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, 
                 _InterlockedIncrement((volatile long*)(ref + 8));
                 ((HitEntry*)outHit)->ref = ref;
             }
-            NiTArray_SetSize_230c0(query + 0x20, ((Struct_140f41600_query*)query)->unk32, (long long*)&outHit);
+            NiTArray_SetSize_230c0(query + 0x20, ((Struct_140f41600_query*)query)->allocatedHits, (long long*)&outHit);
         }
 
-        ++((Struct_140f41600_query*)query)->unk38;
+        ++((Struct_140f41600_query*)query)->hitCount;
         entry->pos.x = hitPos.x;
         entry->pos.y = hitPos.y;
         entry->pos.z = hitPos.z;
         entry->dist = *(float*)&stamp;
 
-        if (((Struct_140f41600_query*)query)->unk49 != 0) {
+        if (((Struct_140f41600_query*)query)->isNormalWanted != 0) {
             float* edgeEndPtr = (float*)this->vertex1;
             float* edgeStartPtr = (float*)this->vertex0;
             float originX = edgeStartPtr[0];

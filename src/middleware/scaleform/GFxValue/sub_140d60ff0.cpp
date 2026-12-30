@@ -9,8 +9,8 @@
 namespace {
 // Struct_140d60ff0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d60ff0_a2 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long topLeft;                    // 00  src: GUESS (medium)
+    long long bottomRight;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d60ff0_a2) == 0x10, "Struct_140d60ff0_a2 layout");
 }
@@ -19,12 +19,12 @@ namespace {
 // Struct_140d60ff0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d60ff0_b {
     unsigned char _pad_0[0x58];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
-    float unk64;                        // 64
-    float unk68;                        // 68
-    float unk6C;                        // 6C
+    float matrixScaleX;                        // 58  src: GUESS (medium)
+    float matrixShearX;                        // 5C  src: GUESS (low)
+    float matrixTranslateX;                        // 60  src: GUESS (medium)
+    float matrixShearY;                        // 64  src: GUESS (low)
+    float matrixScaleY;                        // 68  src: GUESS (medium)
+    float matrixTranslateY;                        // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d60ff0_b) == 0x70, "Struct_140d60ff0_b layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d60ff0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d60ff0_t {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d60ff0_t) == 0xA0, "Struct_140d60ff0_t layout");
 }
@@ -52,20 +52,20 @@ extern "C" long long sub_140d60ff0(GFxSprite* self, Struct_140d60ff0_a2* out /* 
     if (hitAreaHandle) {
         Struct_140d60ff0_t* t = (Struct_140d60ff0_t*)GFxCharacterHandle_ResolveCharacter(hitAreaHandle, (long long)self->pRoot);
         if (t)
-            rbx = GASObjectInterface_ToSprite_14810((void**)&t->unk98);
+            rbx = GASObjectInterface_ToSprite_14810((void**)&t->objectInterface);
     }
     GFxMatrix2D_SetIdentity(localMatrix);
     if (rbx) {
         Struct_140d60ff0_b* b = (Struct_140d60ff0_b*)rbx;
-        localMatrix[0] = b->unk58;
-        localMatrix[1] = b->unk5C;
-        localMatrix[2] = b->unk60;
-        localMatrix[3] = b->unk64;
-        localMatrix[4] = b->unk68;
-        localMatrix[5] = b->unk6C;
+        localMatrix[0] = b->matrixScaleX;
+        localMatrix[1] = b->matrixShearX;
+        localMatrix[2] = b->matrixTranslateX;
+        localMatrix[3] = b->matrixShearY;
+        localMatrix[4] = b->matrixScaleY;
+        localMatrix[5] = b->matrixTranslateY;
         (*(void (**)(void*, float*))(*(char**)b + 0x1e8))(b, boundsMatrix);
-        out->unk00 = 0;
-        out->unk08 = 0;
+        out->topLeft = 0;
+        out->bottomRight = 0;
         GMatrix2D_EncloseTransform(localMatrix, (float*)out, boundsMatrix);
     } else {
         GFxMatrix2D_SetIdentity(boundsMatrix);

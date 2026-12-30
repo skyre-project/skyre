@@ -8,7 +8,7 @@ namespace {
 // Struct_141152520_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141152520_v6 {
     unsigned char _pad_0[0xE08];
-    char* unkE08;  // E08
+    char* prevPool;  // E08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141152520_v6) == 0xE10, "Struct_141152520_v6 layout");
 }
@@ -17,12 +17,12 @@ namespace {
 // Struct_141152520_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141152520_v3 {
     unsigned char _pad_0[0xD90];
-    unsigned char unkD90;  // D90
+    unsigned char lastElement;  // D90  src: GUESS (low)
     unsigned char _pad_D91[0x6F];
-    void* unkE00;                       // E00
-    void* unkE08;                       // E08
-    void* unkE10;                       // E10
-    int unkE18;                         // E18
+    void* freeList;                       // E00  src: GUESS (medium)
+    void* prevPool;                       // E08  src: GUESS (medium)
+    void* nextPool;                       // E10  src: GUESS (medium)
+    int usedCount;                         // E18  src: GUESS (medium)
     unsigned char _pad_E1C[0x4];
 };
 static_assert(sizeof(Struct_141152520_v3) == 0xE20, "Struct_141152520_v3 layout");
@@ -37,7 +37,7 @@ struct Obj_sub_141152520 {
 extern "C" void* sub_141152520(Obj_sub_141152520* self /* src: GUESS (medium) */) {
     char* unkE00 = 0;
     Struct_141152520_v3* result = (Struct_141152520_v3*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockAlloc(0xE20);
-    char* unkD90 = (char*)&result->unkD90;
+    char* unkD90 = (char*)&result->lastElement;
     int index = 0x1F;
     do {
         *(char**)unkD90 = unkE00;
@@ -45,13 +45,13 @@ extern "C" void* sub_141152520(Obj_sub_141152520* self /* src: GUESS (medium) */
         unkD90 -= 0x70;
         index -= 1;
     } while (index >= 0);
-    result->unkE18 = 0;
-    result->unkE00 = unkE00;
-    result->unkE08 = 0;
-    result->unkE10 = self->__vftable;
+    result->usedCount = 0;
+    result->freeList = unkE00;
+    result->prevPool = 0;
+    result->nextPool = self->__vftable;
     self->__vftable = result;
-    Struct_141152520_v6* unkE10 = (Struct_141152520_v6*)result->unkE10;
+    Struct_141152520_v6* unkE10 = (Struct_141152520_v6*)result->nextPool;
     if (unkE10)
-        unkE10->unkE08 = (char*)result;
+        unkE10->prevPool = (char*)result;
     return result;
 }

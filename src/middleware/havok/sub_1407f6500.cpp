@@ -19,7 +19,7 @@ namespace {
 // Struct_1407f6500_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f6500_v6 {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* havokWorld;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f6500_v6) == 0x438, "Struct_1407f6500_v6 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1407f6500_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f6500_v10 {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* shape;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f6500_v10) == 0x90, "Struct_1407f6500_v10 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1407f6500_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f6500_v16 {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* shape;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f6500_v16) == 0x90, "Struct_1407f6500_v16 layout");
 }
@@ -98,11 +98,11 @@ extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_
         Struct_1407f6500_v6* havokWorld = (Struct_1407f6500_v6*)(*(char* (**)(void*))(*(char**)collision + 0x140))(collision);
         g.p = (char*)havokWorld;
         if (havokWorld) {
-            char* unk430 = havokWorld->unk430;
+            char* unk430 = havokWorld->havokWorld;
             if (unk430) bhkWorld_LockForWrite(unk430);
         }
         Struct_1407f6500_v10* rigidBody = (Struct_1407f6500_v10*)(*(char* (**)(void*))(*(char**)collision + 0x138))(collision);
-        void* o = rigidBody->unk88;
+        void* o = rigidBody->shape;
         int unk18 = (*(int (**)(void*))(*(char**)o + 0xd0))(o);
         self->unk18 = unk18;
         hkMemoryRouter* V = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -116,7 +116,7 @@ extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_
         }
         self->unk10 = current;
         Struct_1407f6500_v16* physicsNode = (Struct_1407f6500_v16*)(*(char* (**)(void*))(*(char**)collision + 0x138))(collision);
-        void* o2 = physicsNode->unk88;
+        void* o2 = physicsNode->shape;
         (*(void (**)(void*, __m128*, void*))(*(char**)o2 + 0xe0))(o2, v, self->unk10);
     }
     return self;

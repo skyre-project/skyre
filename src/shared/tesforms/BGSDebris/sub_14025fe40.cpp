@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_14025fe40_nextInList) == 0x10, "Struct_14025fe40_nex
 namespace {
 // Struct_14025fe40_listOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025fe40_listOwner {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (low)
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025fe40_listOwner) == 0x10, "Struct_14025fe40_listOwner layout");
 }
@@ -27,21 +27,21 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 #include "call_noexcept.h"
 
 extern "C" void sub_14025fe40(Struct_14025fe40_listOwner* listOwner /* src: GUESS (low) */) throw(...) {
-    Struct_14025fe40_nextInList* node = (Struct_14025fe40_nextInList*)listOwner->unk08;  // src: GUESS (medium)
+    Struct_14025fe40_nextInList* node = (Struct_14025fe40_nextInList*)listOwner->head;  // src: GUESS (medium)
     if (node) {
         do {
             Struct_14025fe40_nextInList* nextInList = node->nextInList;  // src: GUESS (high)
             node->nextInList = 0;  // unlink before clearing the child
-            Struct_14025fe40_nextInList* ownerHeadNode = (Struct_14025fe40_nextInList*)listOwner->unk08;  // src: GUESS (medium)
+            Struct_14025fe40_nextInList* ownerHeadNode = (Struct_14025fe40_nextInList*)listOwner->head;  // src: GUESS (medium)
             if (ownerHeadNode) {
                 CallNoexcept(sub_14025fe40, (Struct_14025fe40_listOwner*)ownerHeadNode);
                 CallNoexcept(operator_delete_sized, (void*)(ownerHeadNode), 0x10);  // free the 0x10-byte node
             }
-            listOwner->unk08 = nextInList;
+            listOwner->head = nextInList;
             node = nextInList;
         } while (node);
-        listOwner->unk00 = 0;
+        listOwner->item = 0;
     } else {
-        listOwner->unk00 = 0;
+        listOwner->item = 0;
     }
 }

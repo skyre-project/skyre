@@ -9,12 +9,12 @@ namespace {
 // Struct_1412b4f70_DAT_143352188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412b4f70_DAT_143352188 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1800];
-    unsigned long long unk1818;  // 1818
+    unsigned long long entries;  // 1818  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b4f70_DAT_143352188) == 0x1820, "Struct_1412b4f70_DAT_143352188 layout");
 }
@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_1412b4f70_DAT_143352188) == 0x1820, "Struct_1412b4f7
 namespace {
 // Struct_1412b4f70_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b4f70_node {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* name;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b4f70_node) == 0x18, "Struct_1412b4f70_node layout");
@@ -399,10 +399,10 @@ extern "C" const char* sub_1412b4f70(int key /* src: GUESS (medium) */) {
         if (BSPlatform_GetErrorName_map_guard == -1) {
             memset(BSPlatform_GetErrorName_map, 0, 0x1820);
             _ReadWriteBarrier();
-            *(uint64_t*)&((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk04 = 0;
-            ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk10 = DAT_1420d5dc4;
+            *(uint64_t*)&((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->capacity = 0;
+            ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->sentinel = DAT_1420d5dc4;
             ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk0C = 0;
-            ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk1818 = 0;
+            ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->entries = 0;
             crt_atexit(BSScatterTable_Clear_On);
             crt_Init_thread_footer(&BSPlatform_GetErrorName_map_guard);
         }
@@ -423,18 +423,18 @@ extern "C" const char* sub_1412b4f70(int key /* src: GUESS (medium) */) {
     const char* result = str_Empty_19;
     BSCRC32_CRC_4Bytes(&hash, (unsigned int)key);
 
-    char* buckets = (char*)((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk1818;
+    char* buckets = (char*)((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->entries;
     if (buckets) {
-        uint32_t mask = ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk04 - 1;
+        uint32_t mask = ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->capacity - 1;
         Struct_1412b4f70_node* node = (Struct_1412b4f70_node*)(buckets + 24ULL * (hash & mask));
         if (node->next != nullptr) {
-            char* sentinel = (char*)((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk10;
-            while (node->unk00 != key) {
+            char* sentinel = (char*)((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->sentinel;
+            while (node->key != key) {
                 node = (Struct_1412b4f70_node*)node->next;
                 if ((char*)node == sentinel)
                     return result;
             }
-            return node->unk08;
+            return node->name;
         }
     }
     return result;

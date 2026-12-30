@@ -12,7 +12,7 @@ namespace {
 // Struct_14055f4b0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055f4b0_buf {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int recordOffset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055f4b0_buf) == 0xC, "Struct_14055f4b0_buf layout");
 }
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_14055f4b0_v3) == 0x10, "Struct_14055f4b0_v3 layout")
 extern "C" __declspec(safebuffers) void sub_14055f4b0(CombatBehaviorTreeNodeObject* a1, Struct_14055ebd0* apThread /* name src: FO4_PDB */) {
     unsigned long long buf[2];
     ByteBuffer_ReserveAdvance(apThread, buf, 0x10);
-    unsigned recordOffset = ((Struct_14055f4b0_buf*)buf)->unk08;  // src: GUESS (confidence: medium)
+    unsigned recordOffset = ((Struct_14055f4b0_buf*)buf)->recordOffset;  // src: GUESS (confidence: medium)
     Struct_14055f4b0_v3* rec = (Struct_14055f4b0_v3*)((char*)apThread->unk00 + recordOffset);  // src: GUESS (confidence: medium)
     rec->unk00 = 3;
     *(unsigned long long*)((Struct_14055f4b0_v3_2*)rec)->unk04 = 0x3a83126fULL;

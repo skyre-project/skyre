@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140c46390_a1_unk00) == 0x28, "Struct_140c46390_a1_un
 namespace {
 // Struct_140c46390_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c46390_a1 {
-    Struct_140c46390_a1_unk00* unk00;   // 00
-    int unk08;                          // 08
+    Struct_140c46390_a1_unk00* elements;   // 00  src: GUESS (medium)
+    int size;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c46390_a1) == 0x10, "Struct_140c46390_a1 layout");
@@ -41,12 +41,12 @@ extern "C" __m128* sub_140c46390(Struct_140c46390_a1* self, __m128* outVec /* sr
         sub_140c46150(self, &scaleVector);
         return outVec;
     } else {
-        long long byteCount = 0x10LL * ((self->unk08 + 3) >> 2);
-        *(__m128*)self->unk00 = *(__m128*)kVec4_1_0_0_0;
-        unsigned long long vectorEnd = (unsigned long long)((char*)self->unk00 + byteCount);
-        char* unk10 = (char*)&self->unk00->unk10;
+        long long byteCount = 0x10LL * ((self->size + 3) >> 2);
+        *(__m128*)self->elements = *(__m128*)kVec4_1_0_0_0;
+        unsigned long long vectorEnd = (unsigned long long)((char*)self->elements + byteCount);
+        char* unk10 = (char*)&self->elements->unk10;
         if ((unsigned long long)unk10 < vectorEnd) {
-            char* unk20 = (char*)&self->unk00->unk20;
+            char* unk20 = (char*)&self->elements->unk20;
             *(__m128*)unk10 = _mm_setzero_ps();
             unsigned long long n = (((vectorEnd - (unsigned long long)unk10) - 1) >> 3) & 0x1ffffffffffffffeULL;
             __movsq((unsigned long long*)unk20, (unsigned long long*)unk10, n);

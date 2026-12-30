@@ -7,7 +7,7 @@ namespace {
 // Struct_14127b4f0_DAT_1431e0138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14127b4f0_DAT_1431e0138 {
     unsigned char _pad_0[0xA];
-    unsigned char unk0A[0x6];  // 0A  src: SHAPE (embedded object: address only)
+    unsigned char isEnabled[0x6];  // 0A  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127b4f0_DAT_1431e0138) == 0x10, "Struct_14127b4f0_DAT_1431e0138 layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_14127b4f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127b4f0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    void* text;                        // 08  src: GUESS (medium)
+    unsigned short length;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_14127b4f0_a1) == 0x18, "Struct_14127b4f0_a1 layout");
@@ -42,9 +42,9 @@ struct Lam {
 extern "C" unsigned sub_14127b4f0(Struct_14127b4f0_a1* self /* src: GUESS (medium) */, void* outText /* src: GUESS (medium) */) {
     unsigned status = 2;
     BSString_Set_0d710(outText, str_Empty_19, 0);
-    if (!g_pBSPlatform_BSBethesdaPlatform || !*((char*)((Struct_14127b4f0_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk0A))
+    if (!g_pBSPlatform_BSBethesdaPlatform || !*((char*)((Struct_14127b4f0_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->isEnabled))
         return 3;
-    if (self->unk10 == 0) {
+    if (self->length == 0) {
         alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v8 (f), class 25
         typedef Lam f_ff_t;
         f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
@@ -59,11 +59,11 @@ extern "C" unsigned sub_14127b4f0(Struct_14127b4f0_a1* self /* src: GUESS (mediu
         return status;
     }
     BSString_Set_0d710(outText, str_Empty_19, 0);
-    if (!g_pBSPlatform_BSBethesdaPlatform || !*((char*)((Struct_14127b4f0_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk0A))
+    if (!g_pBSPlatform_BSBethesdaPlatform || !*((char*)((Struct_14127b4f0_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->isEnabled))
         return 3;
     const char* s = str_Empty_19;
-    if (self->unk08)
-        s = (const char*)self->unk08;
+    if (self->text)
+        s = (const char*)self->text;
     BSString_Set_0d710(outText, s, 0);
     return 0;
 }

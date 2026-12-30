@@ -7,7 +7,7 @@ namespace {
 // Struct_14133d920_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133d920_v6 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133d920_v6) == 0x10, "Struct_14133d920_v6 layout");
 }
@@ -16,14 +16,14 @@ namespace {
 // Struct_14133d920_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133d920_a1 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long pageNumber;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long pageSize;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned long long unk48;           // 48
+    unsigned char language[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long languageLength;           // 48  src: GUESS (medium)
     unsigned char _pad_50[0x260];
-    unsigned char unk2B0[0x8];  // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char platforms[0x8];  // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133d920_a1) == 0x2B8, "Struct_14133d920_a1 layout");
 }
@@ -41,32 +41,32 @@ extern "C" long long sub_14133d920(Struct_14133d920_a1* self /* src: GUESS (medi
     if (languageName && *languageName) {
         char* text = (char*)sub_1412b4b20();
         if (((char*)self)[0x150]) {
-            Struct_14133d920_v6* languageText = (Struct_14133d920_v6*)bnet_Optional_value_84170(&self->unk40);
-            languageText->unk08 = 0;
+            Struct_14133d920_v6* languageText = (Struct_14133d920_v6*)bnet_Optional_value_84170(&self->language);
+            languageText->length = 0;
             ((char*)languageText)[0x10] = 0;
             FixedString_Assign_OrWarn_70690(languageText, text);
         } else {
-            self->unk48 = 0;
+            self->languageLength = 0;
             ((char*)self)[0x50] = 0;
-            FixedString_Assign_OrWarn_70690(&self->unk40, text);
+            FixedString_Assign_OrWarn_70690(&self->language, text);
             ((char*)self)[0x150] = 1;
         }
     }
     unsigned long long platformId = sub_1412e28b0();
-    bnet_FixedVector_push_back_74a60(&self->unk2B0, &platformId);
+    bnet_FixedVector_push_back_74a60(&self->platforms, &platformId);
     if (((char*)self)[0x28]) {
-        *(unsigned long long*)bnet_Optional_Get_Checked(&self->unk20) = 1;
+        *(unsigned long long*)bnet_Optional_Get_Checked(&self->pageNumber) = 1;
     } else {
-        self->unk20 = 1;
+        self->pageNumber = 1;
         ((char*)self)[0x28] = 1;
     }
     if (((char*)self)[0x38]) {
         long long b = kInt32_100_copy2;
-        void* r = bnet_Optional_Get_Checked(&self->unk30);
+        void* r = bnet_Optional_Get_Checked(&self->pageSize);
         *(long long*)r = b;
         return (long long)r;
     } else {
-        self->unk30 = kInt32_100_copy2;
+        self->pageSize = kInt32_100_copy2;
         ((char*)self)[0x38] = 1;
         return kInt32_100_copy2;
     }

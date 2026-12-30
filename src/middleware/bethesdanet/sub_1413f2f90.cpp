@@ -7,7 +7,7 @@ namespace {
 struct Struct_1413f2f90_a1 {
     unsigned char _pad_0[0x48];
     long long unk48;                    // 48
-    unsigned char unk50[0x60];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char secondText[0x60];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unkB0;                    // B0
     unsigned char unkB8;                // B8
     unsigned char _pad_B9[0x7];
@@ -20,7 +20,7 @@ namespace {
 struct Struct_1413f2f90_a2 {
     unsigned char _pad_0[0x48];
     long long unk48;                    // 48
-    unsigned char unk50[0x60];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char secondText[0x60];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unkB0;                    // B0
     unsigned char unkB8;                // B8
     unsigned char _pad_B9[0x7];
@@ -34,7 +34,7 @@ extern "C" void FixedString_FixedString_Move_7c470(void* dst, void* src);  // 14
 extern "C" void* sub_1413f2f90(Struct_1413f2f90_a1* dest /* src: GUESS (high) */, Struct_1413f2f90_a2* source /* src: GUESS (high) */) {
     FixedString_FixedString_Move_0c6e0((long long*)dest, (long long*)source);
     dest->unk48 = source->unk48;
-    FixedString_FixedString_Move_7c470(&dest->unk50, &source->unk50);
+    FixedString_FixedString_Move_7c470(&dest->secondText, &source->secondText);
     dest->unkB0 = source->unkB0;
     dest->unkB8 = source->unkB8;
     return dest;

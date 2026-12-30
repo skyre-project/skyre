@@ -56,7 +56,7 @@ namespace {
 // Struct_140ef54c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef54c0_this {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef54c0_this) == 0x8, "Struct_140ef54c0_this layout");
 }
@@ -649,7 +649,7 @@ void BSFlattenedBoneTree::ReleaseEntries() {
     try {
         Struct_140ef54c0_entries* entries = (Struct_140ef54c0_entries*)this->extra;  // src: GUESS (medium) (array base from this->extra)
         if (entries) {
-            int remaining = ((Struct_140ef54c0_this*)this)->unk04;  // src: GUESS (high) (loop counter, decremented per entry)
+            int remaining = ((Struct_140ef54c0_this*)this)->count;  // src: GUESS (high) (loop counter, decremented per entry)
             if (remaining) {
                 do {
                     --remaining;
@@ -665,11 +665,11 @@ void BSFlattenedBoneTree::ReleaseEntries() {
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             MemoryManager_Instance_cbuffer.Deallocate((char*)entries, false);
-            *(unsigned long long*)&((Struct_140ef54c0_this*)this)->unk04 = 0;
+            *(unsigned long long*)&((Struct_140ef54c0_this*)this)->count = 0;
             this->extra = 0;
             *(uint32_t*)&this->unk0C = 0;
         } else {
-            *(unsigned long long*)&((Struct_140ef54c0_this*)this)->unk04 = 0;
+            *(unsigned long long*)&((Struct_140ef54c0_this*)this)->count = 0;
             *(uint32_t*)&this->unk0C = 0;
         }
     } catch (...) {

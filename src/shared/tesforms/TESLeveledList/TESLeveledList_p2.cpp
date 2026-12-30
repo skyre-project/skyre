@@ -291,10 +291,10 @@ static_assert(sizeof(Struct_1401e9a80_unk08_el) == 0x28, "Struct_1401e9a80_unk08
 namespace {
 // Struct_1401e9a80_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e9a80_entry {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* form;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char itemExtra[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e9a80_entry) == 0x18, "Struct_1401e9a80_entry layout");
 }
@@ -302,9 +302,9 @@ namespace {
 // Struct_1401e9a80_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e9a80_list {
     unsigned char _pad_0[0x8];
-    Struct_1401e9a80_unk08_el* unk08;  // 08
+    Struct_1401e9a80_unk08_el* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401e9a80_list) == 0x20, "Struct_1401e9a80_list layout");
@@ -942,9 +942,9 @@ void TESLeveledList::CombineCalcedObjects(void* self__p, void* list__p) {
     SKD_FN(1401e9a80);
     ScrapArr_1401e9a80* self /* src: GUESS (high) */ = (ScrapArr_1401e9a80*)self__p;
     Struct_1401e9a80_list* list /* src: GUESS (low) */ = (Struct_1401e9a80_list*)list__p;
-    for (unsigned int i /* src: GUESS (high) */ = 0; i < list->unk18; i++) {
-        Struct_1401e9a80_entry* entry = (Struct_1401e9a80_entry*)(list->unk08)[(size_t)i].unk00;  // src: GUESS (medium)
-        ((void (*)(void* self, void* form, int count, ContainerEntryRecord* extra))TESLeveledList_AddCalcedObject)(self, entry->unk00, entry->unk08, (ContainerEntryRecord*)&entry->unk10);
+    for (unsigned int i /* src: GUESS (high) */ = 0; i < list->entryCount; i++) {
+        Struct_1401e9a80_entry* entry = (Struct_1401e9a80_entry*)(list->entries)[(size_t)i].unk00;  // src: GUESS (medium)
+        ((void (*)(void* self, void* form, int count, ContainerEntryRecord* extra))TESLeveledList_AddCalcedObject)(self, entry->form, entry->count, (ContainerEntryRecord*)&entry->itemExtra);
     }
 }
 

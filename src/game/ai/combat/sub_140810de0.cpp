@@ -17,7 +17,7 @@ namespace {
 // Struct_140810de0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140810de0_entry {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long ownedBuffer;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140810de0_entry) == 0x18, "Struct_140810de0_entry layout");
 }
@@ -45,9 +45,9 @@ extern "C" long long sub_140810de0(clib::BSTScatterTableBody* list /* src: GUESS
             do {
                 --count;
                 // release the entry's owned buffer if one is set
-                if (entry->unk10) {
+                if (entry->ownedBuffer) {
                     EmptyFunction_10fa0(entry, ((Struct_140810de0_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->ownedBuffer = 0;
                 }
                 ++entry;
             } while (count);

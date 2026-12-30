@@ -20,8 +20,8 @@ namespace {
 // Struct_1413d4330_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d4330_slot {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned char unk10;                // 10
+    long long length;                    // 08  src: GUESS (medium)
+    unsigned char inlineText;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1413d4330_slot) == 0x18, "Struct_1413d4330_slot layout");
@@ -74,8 +74,8 @@ extern "C" void sub_1413d4330(Struct_1413d4330_param_1* self /* src: GUESS (medi
     unsigned long long idx = (unsigned long long)self->unk217F8 + 1;
     if (idx < 0xb) {
         Struct_1413d4330_slot* slot = (Struct_1413d4330_slot*)((long long)self + 0x217d0 + idx * 0x30);
-        slot->unk08 = 0;
-        slot->unk10 = 0;
+        slot->length = 0;
+        slot->inlineText = 0;
         FixedString_Append_79590((long long)slot, w.d0, w.d8);
         self->unk217F8 = self->unk217F8 + 1;
     }

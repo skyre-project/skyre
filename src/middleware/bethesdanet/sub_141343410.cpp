@@ -4,9 +4,9 @@
 namespace {
 // Struct_141343410_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141343410_self {
-    char* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    char* allocator;                        // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (medium)
+    long long entries;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141343410_self) == 0x18, "Struct_141343410_self layout");
 }
@@ -19,9 +19,9 @@ struct Rel {
 extern "C" long long sub_141343410(void* transport /* src: GUESS (medium) */) {
     Rel g{(char*)transport};
     Struct_141343410_self* self = (Struct_141343410_self*)transport;
-    char* unk10 = (char*)self->unk10;
+    char* unk10 = (char*)self->entries;
     if (unk10) {
-        long long unk08 = self->unk08;
+        long long unk08 = self->count;
         if (unk08) {
             char* cursor = unk10;
             do {
@@ -31,14 +31,14 @@ extern "C" long long sub_141343410(void* transport /* src: GUESS (medium) */) {
                 --unk08;
             } while (unk08);
         }
-        char* owner = self->unk00;
+        char* owner = self->allocator;
         (*(void (**)(void*, long long))(*(char**)owner + 8))(owner, (long long)unk10);
-        self->unk10 = 0;
-        self->unk08 = 0;
+        self->entries = 0;
+        self->count = 0;
         return 0;
     } else {
-        self->unk10 = 0;
-        self->unk08 = 0;
+        self->entries = 0;
+        self->count = 0;
         return 0;
     }
 }

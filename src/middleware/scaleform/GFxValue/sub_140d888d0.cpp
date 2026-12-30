@@ -9,7 +9,7 @@ namespace {
 // Struct_140d888d0_name: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d888d0_name {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
 };
 }
 
@@ -17,18 +17,18 @@ namespace {
 // Struct_140d888d0_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d888d0_xFFFFFFFFFFFFFFFCULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d888d0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d888d0_v11 {
-    char* unk00;  // 00
+    char* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d888d0_v11) == 0x20, "Struct_140d888d0_v11 layout");
@@ -38,8 +38,8 @@ namespace {
 // Struct_140d888d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d888d0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long environment;                    // 08  src: GUESS (medium)
+    void* queryString;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d888d0_a1) == 0x18, "Struct_140d888d0_a1 layout");
 }
@@ -67,18 +67,18 @@ extern "C" void sub_140d888d0(Struct_140d888d0_a1* self, char** name, char* valu
     Struct_140d888d0_v11* object;
     GStringBuffer_ctor_fcaa0((char*)buffer, GMemory_pGlobalHeap);
     GString_ctor_fc9d0(&nameString);
-    sub_140d1f2e0(*(char**)*name, (char*)(unsigned long long)((Struct_140d888d0_name*)(*name))->unk18, (char*)&nameString);
+    sub_140d1f2e0(*(char**)*name, (char*)(unsigned long long)((Struct_140d888d0_name*)(*name))->length, (char*)&nameString);
     Scaleform_StringBuffer_AppendString(buffer, (char*)(nameString & 0xFFFFFFFFFFFFFFFCULL) + 0xC, *(unsigned long long*)(nameString & 0xFFFFFFFFFFFFFFFCULL) & 0x7FFFFFFFFFFFFFFFULL);
     Scaleform_StringBuffer_AppendString(buffer, str_Char3D, 0xFFFFFFFFFFFFFFFFULL);
     GString_Clear(&nameString);
-    GASValue_ToStringImpl(value, (long long*)&object, self->unk08, -1, 0);
-    sub_140d1f2e0(object->unk00, (char*)(unsigned long long)object->unk18, (char*)&nameString);
+    GASValue_ToStringImpl(value, (long long*)&object, self->environment, -1, 0);
+    sub_140d1f2e0(object->chars, (char*)(unsigned long long)object->length, (char*)&nameString);
     Scaleform_StringBuffer_AppendString(buffer, (char*)(nameString & 0xFFFFFFFFFFFFFFFCULL) + 0xC, *(unsigned long long*)(nameString & 0xFFFFFFFFFFFFFFFCULL) & 0x7FFFFFFFFFFFFFFFULL);
     Scaleform_StringBuffer_AppendString(buffer, DAT_141a2ede4, 0xFFFFFFFFFFFFFFFFULL);
-    GString_assign_fd330(self->unk10, buffer);
-    if (--(object->unk10) == 0)
+    GString_assign_fd330(self->queryString, buffer);
+    if (--(object->refCount) == 0)
         GASStringNode_ReleaseNode((Obj*)object);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d888d0_xFFFFFFFFFFFFFFFCULL*)(nameString & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d888d0_xFFFFFFFFFFFFFFFCULL*)(nameString & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1) {
         char* g = GMemory_pGlobalHeap;
         ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(nameString & 0xFFFFFFFFFFFFFFFCULL));
     }

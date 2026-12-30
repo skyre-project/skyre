@@ -48,7 +48,7 @@ namespace {
 // Struct_140779270_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140779270_sub {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140779270_sub) == 0x18, "Struct_140779270_sub layout");
 }
@@ -150,14 +150,14 @@ namespace {
 struct Struct_140779270_this {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char regionSounds[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerRegionState)
+    unsigned char borderRegions[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerRegionState)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned short unk40;               // 40
+    unsigned short isCellWithinBorder;               // 40  src: GUESS (low) (field of PlayerRegionState)
     unsigned char _pad_42[0x6];
-    char* unk48;                        // 48
-    char* unk50;                        // 50
-    char* unk58;                        // 58
+    char* lastKnownWeatherRegion;                        // 48  src: GUESS (low) (field of PlayerRegionState)
+    char* musicType;                        // 50  src: GUESS (low) (field of PlayerRegionState)
+    char* eventSource;                        // 58  src: GUESS (low) (field of PlayerRegionState)
 };
 static_assert(sizeof(Struct_140779270_this) == 0x60, "Struct_140779270_this layout");
 }
@@ -211,9 +211,9 @@ namespace {
 // Struct_1409a4870_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a4870_this {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409a4870_this) == 0x20, "Struct_1409a4870_this layout");
@@ -223,9 +223,9 @@ namespace {
 // Struct_1409a48d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a48d0_this {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409a48d0_this) == 0x20, "Struct_1409a48d0_this layout");
@@ -235,9 +235,9 @@ namespace {
 // Struct_1409a4a70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a4a70_this {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409a4a70_this) == 0x20, "Struct_1409a4a70_this layout");
@@ -1772,24 +1772,24 @@ BSTEventSink* BSTEventSink::Construct_140779270(char* target /* src: GUESS (low)
     uintptr_t selfPlus8 = (uintptr_t)((Struct_140779270_this*)this)->unk08;  // src: GUESS (low)
     PlayerRegionState_pInstance = selfPlus8 ? (char*)(selfPlus8 - 8) : 0;
     *(char**)this = PlayerRegionState_vftable;
-    Struct_140779270_sub* sub = (Struct_140779270_sub*)((Struct_140779270_this*)this)->unk10;  // src: GUESS (low) first embedded sub-object
+    Struct_140779270_sub* sub = (Struct_140779270_sub*)((Struct_140779270_this*)this)->regionSounds;  // src: GUESS (low) first embedded sub-object
     try {
         BSTArrayHeapAllocator_ctor((char*)sub);
     } catch (...) { throw; }
     try {
-        BSTArrayBase_ctor((char*)&sub->unk10);
+        BSTArrayBase_ctor((char*)&sub->count);
     } catch (...) { throw; }
-    sub = (Struct_140779270_sub*)((Struct_140779270_this*)this)->unk28;
+    sub = (Struct_140779270_sub*)((Struct_140779270_this*)this)->borderRegions;
     try {
         BSTArrayHeapAllocator_ctor((char*)sub);
     } catch (...) { throw; }
     try {
         BSTArrayBase_ctor((char*)((Struct_140779270_this*)this)->unk38);
     } catch (...) { throw; }
-    ((Struct_140779270_this*)this)->unk40 = 0x101;
-    ((Struct_140779270_this*)this)->unk48 = 0;
-    ((Struct_140779270_this*)this)->unk50 = 0;
-    ((Struct_140779270_this*)this)->unk58 = target;
+    ((Struct_140779270_this*)this)->isCellWithinBorder = 0x101;
+    ((Struct_140779270_this*)this)->lastKnownWeatherRegion = 0;
+    ((Struct_140779270_this*)this)->musicType = 0;
+    ((Struct_140779270_this*)this)->eventSource = target;
     if (target)
         try {
             BSTEventSource_BGSActorCellEvent_RegisterSink(target, (char*)this);
@@ -1956,12 +1956,12 @@ void** BSTEventSink::Destruct_1409a4870() {
     SKD_FN(1409a4870);
     try {
         // Release the held sub-object only if it was set.
-        if (((Struct_1409a4870_this*)this)->unk08) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->unk08));
-            ((Struct_1409a4870_this*)this)->unk18 = 0;
+        if (((Struct_1409a4870_this*)this)->entries) {
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
+            ((Struct_1409a4870_this*)this)->entryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->unk18);
-        BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->unk08);
+        BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
+        BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->entries);
     } catch (...) {
         throw;
     }
@@ -1976,12 +1976,12 @@ void** BSTEventSink::Destruct_1409a48d0() {
     SKD_FN(1409a48d0);
     try {
         // tear down the first member only when it is set
-        if (((Struct_1409a48d0_this*)this)->unk08) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a48d0_this*)this)->unk08));
-            ((Struct_1409a48d0_this*)this)->unk18 = 0;
+        if (((Struct_1409a48d0_this*)this)->entries) {
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a48d0_this*)this)->entries));
+            ((Struct_1409a48d0_this*)this)->entryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&((Struct_1409a48d0_this*)this)->unk18);
-        BSTArrayHeapAllocator_dtor(&((Struct_1409a48d0_this*)this)->unk08);
+        BSTArrayBase_dtor_e0ca0(&((Struct_1409a48d0_this*)this)->entryCount);
+        BSTArrayHeapAllocator_dtor(&((Struct_1409a48d0_this*)this)->entries);
         (*(void**)this) = BSTEventSink_WeaponAttack_Event_vftable;
         return (void**)BSTEventSink_WeaponAttack_Event_vftable;
     } catch (...) {
@@ -1994,12 +1994,12 @@ void** BSTEventSink::Destruct_1409a48d0() {
 void** BSTEventSink::Construct_Event() {
     SKD_FN(1409a4930);
     try {
-        if (((Struct_1409a4870_this*)this)->unk08) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->unk08));
-            ((Struct_1409a4870_this*)this)->unk18 = 0;
+        if (((Struct_1409a4870_this*)this)->entries) {
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
+            ((Struct_1409a4870_this*)this)->entryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->unk18);
-        BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->unk08);
+        BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
+        BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->entries);
         (*(void**)this) = BSTEventSink_ShoutAttack_Event_vftable;  // store vtbl_141915ce8 at offset 0
     } catch (...) {
         throw;
@@ -2014,13 +2014,13 @@ void** BSTEventSink::Destruct_1409a4990() {
     try {
         (*(void**)this) = FavoriteShoutHandler_vftable;
         ShoutAttack_NotifyEventSource(this);
-        if (((Struct_1409a4870_this*)this)->unk08) {
+        if (((Struct_1409a4870_this*)this)->entries) {
             // holder at +8 is BSTArrayBase-style; release its buffer first
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->unk08));
-            ((Struct_1409a4870_this*)this)->unk18 = 0;
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
+            ((Struct_1409a4870_this*)this)->entryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->unk18);
-        BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->unk08);
+        BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
+        BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->entries);
         (*(void**)this) = BSTEventSink_ShoutAttack_Event_vftable;
         return (void**)BSTEventSink_ShoutAttack_Event_vftable;
     } catch (...) {
@@ -2035,11 +2035,11 @@ void* BSTEventSink::Destruct_1409a4a00() {
     HandlerGuard g = {((char*)this)};  // src: GUESS (low) scope guard; resets vptr on exit
     *(void**)this = FavoriteSpellHandler_vftable;
     sub_1407ad400((long long)this);
-    if (((Struct_1409a4870_this*)this)->unk08) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->unk08));  // BSTArrayBase::FreeBuffer
-        ((Struct_1409a4870_this*)this)->unk18 = 0;
+    if (((Struct_1409a4870_this*)this)->entries) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));  // BSTArrayBase::FreeBuffer
+        ((Struct_1409a4870_this*)this)->entryCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->unk18);
+    BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
     return BSTEventSink_SpellAttack_Event_vftable;
 }
 
@@ -2049,12 +2049,12 @@ void** BSTEventSink::Destruct_1409a4a70() {
     SKD_FN(1409a4a70);
     (*(void**)this) = FavoriteWeaponHandler_vftable;  // vptr at offset 0 set to the handler's table first
     sub_14073e450(this);
-    if (((Struct_1409a4a70_this*)this)->unk08) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4a70_this*)this)->unk08));
-        ((Struct_1409a4a70_this*)this)->unk18 = 0;
+    if (((Struct_1409a4a70_this*)this)->entries) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4a70_this*)this)->entries));
+        ((Struct_1409a4a70_this*)this)->entryCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&((Struct_1409a4a70_this*)this)->unk18);
-    BSTArrayHeapAllocator_dtor(&((Struct_1409a4a70_this*)this)->unk08);
+    BSTArrayBase_dtor_e0ca0(&((Struct_1409a4a70_this*)this)->entryCount);
+    BSTArrayHeapAllocator_dtor(&((Struct_1409a4a70_this*)this)->entries);
     (*(void**)this) = BSTEventSink_WeaponAttack_Event_vftable;  // final vptr: base BSTEventSink table
     return (void**)BSTEventSink_WeaponAttack_Event_vftable;
 }

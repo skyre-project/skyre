@@ -10,12 +10,12 @@ namespace {
 struct Struct_1414da7d0_func {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned short unk38;               // 38
+    unsigned short paramCount;               // 38  src: GUESS (medium)
     unsigned char _pad_3A[0x3E];
-    unsigned short unk78;  // 78
+    unsigned short localCount;  // 78  src: GUESS (medium)
     unsigned char _pad_7A[0x26];
     unsigned char functionCode[0x8];    // A0  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::Function::FunctionCode)
-    unsigned short unkA8;               // A8
+    unsigned short instructionCount;               // A8  src: GUESS (medium)
     unsigned char _pad_AA[0x6];
 };
 static_assert(sizeof(Struct_1414da7d0_func) == 0xB0, "Struct_1414da7d0_func layout");
@@ -129,7 +129,7 @@ extern "C" bool sub_1414da7d0(Struct_1414da7d0_func* func /* src: GUESS (medium)
     if (self_->unk10)
         flags |= 2;
 
-    if (ok && WriteU8(stream, flags) && Stream_WriteU16(stream, func->unk38) == 0) {
+    if (ok && WriteU8(stream, flags) && Stream_WriteU16(stream, func->paramCount) == 0) {
         ok = true;
         for (uint32_t i = 0; i < self_->unk38; ++i) {
             FixedStr identifier;
@@ -148,7 +148,7 @@ extern "C" bool sub_1414da7d0(Struct_1414da7d0_func* func /* src: GUESS (medium)
         return ok && WriteU16(stream, 0) && WriteU16(stream, 0);
     }
 
-    if (!ok || Stream_WriteU16(stream, func->unk78) != 0)
+    if (!ok || Stream_WriteU16(stream, func->localCount) != 0)
         return false;
 
     for (uint32_t i = 0; i < self_->unk78; ++i) {
@@ -161,7 +161,7 @@ extern "C" bool sub_1414da7d0(Struct_1414da7d0_func* func /* src: GUESS (medium)
             return false;
     }
 
-    if (Stream_WriteU16(stream, func->unkA8) != 0)
+    if (Stream_WriteU16(stream, func->instructionCount) != 0)
         return false;
 
     WriteInstructionsFunctor fn(ctx, stream);

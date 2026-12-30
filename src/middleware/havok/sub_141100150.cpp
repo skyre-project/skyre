@@ -9,7 +9,7 @@ namespace {
 // Struct_141100150_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141100150_a1 {
     unsigned char _pad_0[0x1C6];
-    unsigned char unk1C6[0x2];  // 1C6  src: SHAPE (embedded object: address only)
+    unsigned char hasIndices[0x2];  // 1C6  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141100150_a1) == 0x1C8, "Struct_141100150_a1 layout");
 }
@@ -19,11 +19,11 @@ namespace {
 struct Struct_141100150_node {
     void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
-    int unk40;                          // 40
-    int unk44;                          // 44
-    int unk48;                          // 48
+    int normalX;                          // 40  src: GUESS (low)
+    int normalY;                          // 44  src: GUESS (low)
+    int normalZ;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
-    unsigned long long unk50;  // 50
+    unsigned long long planeOffset;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141100150_node) == 0x58, "Struct_141100150_node layout");
 }
@@ -106,7 +106,7 @@ extern "C" bool sub_141100150(__m128* hull /* src: GUESS (medium) */, __m128* po
             int64_t ly = iy;
             int64_t lz = iz;
             do {
-                int64_t val = (int64_t)node->unk50 + node->unk44 * ly + node->unk48 * lz + node->unk40 * lx;
+                int64_t val = (int64_t)node->planeOffset + node->normalY * ly + node->normalZ * lz + node->normalX * lx;
                 if (val > 0) {
                     return false;
                 }
@@ -116,7 +116,7 @@ extern "C" bool sub_141100150(__m128* hull /* src: GUESS (medium) */, __m128* po
         return true;
     }
 
-    if (*((char*)((Struct_141100150_a1*)hull)->unk1C6) == 0) {
+    if (*((char*)((Struct_141100150_a1*)hull)->hasIndices) == 0) {
         hkErrStream_ctor(stream.data, buf, 0x200);
         void* s1 = hkOstream_write_char_const((char*)&stream, "No index available (");
         char* s2 = hkOstream_write_unsigned_int((char*)s1, hull[0x1c].m128_i32[0]);

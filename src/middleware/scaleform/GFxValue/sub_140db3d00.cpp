@@ -36,7 +36,7 @@ namespace {
 // Struct_140db3d00_root0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db3d00_root0 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char arrayName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db3d00_root0) == 0x28, "Struct_140db3d00_root0 layout");
 }
@@ -44,9 +44,9 @@ static_assert(sizeof(Struct_140db3d00_root0) == 0x28, "Struct_140db3d00_root0 la
 namespace {
 // Struct_140db3d00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db3d00_node {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db3d00_node) == 0x18, "Struct_140db3d00_node layout");
@@ -94,17 +94,17 @@ inline char* MakeStr(char* env, const char* text, int len) {
 
 extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium) */, GASEnvironment* object /* src: GUESS (low) */, long long* str /* src: GUESS (low) */, const char* delim /* src: GUESS (low) */, int maxn /* src: GUESS (low) */) {
     GASGlobalContext* root0 = object->StringContext_pContext;
-    self->unk00 = (long long)GASEnvironment_OperatorNew_2c5e0(object, (char*)(void*)root0->pGlobal, ((Struct_140db3d00_root0*)root0)->unk20, 0, 0xffffffffu);
+    self->unk00 = (long long)GASEnvironment_OperatorNew_2c5e0(object, (char*)(void*)root0->pGlobal, ((Struct_140db3d00_root0*)root0)->arrayName, 0, 0xffffffffu);
     int limit = 0;
     if (maxn >= 0) limit = maxn;
     Struct_140db3d00_node* node = (Struct_140db3d00_node*)*str;
-    char* unk00 = (char*)node->unk00;
+    char* unk00 = (char*)node->chars;
 
     if (!delim) {
         StrVal strVal;
         strVal.type = 5;
         strVal.ptr = (long long)node;
-        ++node->unk10;
+        ++node->refCount;
         GASArrayObject_PushBack_6cd40((char*)self->unk00, (char*)&strVal);
         GASValue_dtor((char*)&strVal);
         return (long long*)self;

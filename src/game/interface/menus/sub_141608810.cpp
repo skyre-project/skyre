@@ -8,10 +8,10 @@ struct Opaque_141608810_oldBuf;
 namespace {
 // Struct_141608810_nameString: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141608810_nameString {
-    unsigned long long unk00;  // 00
+    unsigned long long heapText;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long size;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141608810_nameString) == 0x20, "Struct_141608810_nameString layout");
 }
@@ -26,11 +26,11 @@ extern "C" void sub_141608810(UI_Text2* self /* src: GUESS (low) */, Struct_1416
     Struct_141608810_nameString* nameString = (Struct_141608810_nameString*)&base->unk58;  // src: GUESS (medium)
     // Inline small-string buffers: capacity >= 0x10 means the data pointer is heap-held.
     const void* otherData = otherString;  // src: GUESS (medium)
-    if (otherString->unk18 >= 0x10)
-        otherData = (const void*)otherString->unk00;
+    if (otherString->capacity >= 0x10)
+        otherData = (const void*)otherString->heapText;
     const void* nameData = nameString;  // src: GUESS (medium)
-    if (nameString->unk18 >= 0x10)
-        nameData = (const void*)nameString->unk00;
+    if (nameString->capacity >= 0x10)
+        nameData = (const void*)nameString->heapText;
     unsigned long long size = nameString->size;  // src: GUESS (medium)
     unsigned long long* otherSizePtr = &otherString->size;  // src: GUESS (medium)
     if (size != otherString->size || crt_memcmp(nameData, otherData, size)) {
@@ -41,8 +41,8 @@ extern "C" void sub_141608810(UI_Text2* self /* src: GUESS (low) */, Struct_1416
         base->debugText = 0;
         if ((unsigned long long*)nameString != (unsigned long long*)otherString) {
             const void* srcData = otherString;  // src: GUESS (medium)
-            if (otherString->unk18 >= 0x10)
-                srcData = (const void*)otherString->unk00;
+            if (otherString->capacity >= 0x10)
+                srcData = (const void*)otherString->heapText;
             std_string_assign_0d1b0(nameString, srcData, *otherSizePtr);
         }
         // Flag +0xE0 set: also keep an uppercased copy at +0x78.

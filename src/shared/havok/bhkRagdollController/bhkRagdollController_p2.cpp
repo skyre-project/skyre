@@ -871,9 +871,9 @@ namespace {
 // Struct_14106d290_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106d290_node_2 {
     unsigned char _pad_0[0x230];
-    float unk230;                       // 230
+    float linearVelocity;                       // 230  src: GUESS (medium)
     unsigned char _pad_234[0xC];
-    float unk240;                       // 240
+    float angularVelocity;                       // 240  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106d290_node_2) == 0x244, "Struct_14106d290_node_2 layout");
 }
@@ -881,7 +881,7 @@ namespace {
 // Struct_14106d290_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106d290_unk40 {
     unsigned char _pad_0[0x30];
-    int unk30;                          // 30
+    int boneCount;                          // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106d290_unk40) == 0x34, "Struct_14106d290_unk40 layout");
 }
@@ -889,9 +889,9 @@ namespace {
 // Struct_14106d290_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106d290_d {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* rigidBodies;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    char* unk30;                        // 30
+    char* bodyIndices;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106d290_d) == 0x38, "Struct_14106d290_d layout");
 }
@@ -899,7 +899,7 @@ namespace {
 // Struct_14106d290_firstElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106d290_firstElem {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* world;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106d290_firstElem) == 0x18, "Struct_14106d290_firstElem layout");
 }
@@ -2228,7 +2228,7 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
     }
 
     Struct_14106d290* ragdoll = self->unk50;  // src: GUESS (low) pose-source table owner
-    intptr_t count = ((Struct_14106d290_unk40*)ragdoll->unk40)->unk30;
+    intptr_t count = ((Struct_14106d290_unk40*)ragdoll->unk40)->boneCount;
     int count32 = count;
 
     hkMemoryRouter* tls1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -2263,14 +2263,14 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
         ptrdiff_t diff = buf1 - buf2;
         do {
             Struct_14106d290_d* d = (Struct_14106d290_d*)*(char**)&self->unk50;
-            intptr_t idx = *(int*)(d->unk30 + i * 4);
+            intptr_t idx = *(int*)(d->bodyIndices + i * 4);
             if ((int)idx >= 0) {
-                bhkRagdollController* node = (bhkRagdollController*)*(char**)(d->unk10 + idx * 8);
+                bhkRagdollController* node = (bhkRagdollController*)*(char**)(d->rigidBodies + idx * 8);
                 if (node) {
                     uint32_t tmp = node->unk160;
                     if (IsDynamicMotionType(&tmp)) {
-                        _mm_storeu_ps((float*)(outCursor + diff), _mm_loadu_ps(&((Struct_14106d290_node_2*)node)->unk230));
-                        _mm_storeu_ps((float*)outCursor, _mm_loadu_ps(&((Struct_14106d290_node_2*)node)->unk240));
+                        _mm_storeu_ps((float*)(outCursor + diff), _mm_loadu_ps(&((Struct_14106d290_node_2*)node)->linearVelocity));
+                        _mm_storeu_ps((float*)outCursor, _mm_loadu_ps(&((Struct_14106d290_node_2*)node)->angularVelocity));
                     }
                 }
             }
@@ -2280,7 +2280,7 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
     }
 
     Struct_14106d290_firstElem* firstElem = (Struct_14106d290_firstElem*)**(char***)((char*)self->unk50 + 0x10);
-    char* world = firstElem ? (char*)firstElem->unk10 : nullptr;
+    char* world = firstElem ? (char*)firstElem->world : nullptr;
     {
         LockGuard lock(world);
 
@@ -2291,9 +2291,9 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
             ptrdiff_t diff = buf1 - buf2;
             do {
                 Struct_14106d290_d* d = (Struct_14106d290_d*)*(char**)&self->unk50;
-                intptr_t idx = *(int*)(d->unk30 + off);
+                intptr_t idx = *(int*)(d->bodyIndices + off);
                 if ((int)idx >= 0) {
-                    char* node = *(char**)(d->unk10 + idx * 8);
+                    char* node = *(char**)(d->rigidBodies + idx * 8);
                     if (node) {
                         BoneMap* map = *(BoneMap**)((char*)self->unk358 + 0x30);
                         uint32_t found = 0xFFFFFFFFU;

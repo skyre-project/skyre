@@ -6,9 +6,9 @@ namespace {
 // Struct_140b8b770_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8b770_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scheme;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0xE];
-    char unk1E;  // 1E
+    char hasFirstBasis;  // 1E  src: GUESS (low)
     unsigned char _pad_1F[0x1];
 };
 static_assert(sizeof(Struct_140b8b770_a1) == 0x20, "Struct_140b8b770_a1 layout");
@@ -18,9 +18,9 @@ namespace {
 // Struct_140b8b770_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8b770_v1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    void* commands;                        // 20  src: GUESS (medium)
+    int commandCount;                          // 28  src: GUESS (medium)
+    int capacityAndFlags;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8b770_v1) == 0x30, "Struct_140b8b770_v1 layout");
 }
@@ -28,13 +28,13 @@ struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 extern "C" void* sub_140b8b770(Struct_140b8b770_a1* self) {
-    Struct_140b8b770_v1* unk08 = (Struct_140b8b770_v1*)self->unk08;
-    if (unk08->unk28 == (unk08->unk2C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk08->unk20, 4);
-    void* result = unk08->unk20;
-    int i = unk08->unk28;
+    Struct_140b8b770_v1* unk08 = (Struct_140b8b770_v1*)self->scheme;
+    if (unk08->commandCount == (unk08->capacityAndFlags & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk08->commands, 4);
+    void* result = unk08->commands;
+    int i = unk08->commandCount;
     ((int*)result)[i] = 0xA;
-    (unk08->unk28)++;
-    self->unk1E = 1;
+    (unk08->commandCount)++;
+    self->hasFirstBasis = 1;
     return result;
 }

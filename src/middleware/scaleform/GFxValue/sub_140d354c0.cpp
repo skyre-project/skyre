@@ -11,10 +11,10 @@ namespace {
 // Struct_140d354c0_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d354c0_self {
     unsigned char _pad_0[0x100];
-    long long unk100;                   // 100
-    long long unk108;                   // 108
+    long long perspectiveMatrix;                   // 100  src: GUESS (medium)
+    long long viewMatrix;                   // 108  src: GUESS (medium)
     unsigned char _pad_110[0x20];
-    void* unk130;  // 130
+    void* worldMatrix;  // 130  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d354c0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d354c0_v16 {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char screenToWorld[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d354c0_v16) == 0x118, "Struct_140d354c0_v16 layout");
 }
@@ -33,7 +33,7 @@ struct Struct_140d354c0_a1_2 {
     unsigned char _pad_0[0x30];
     void* unk30;  // 30
     unsigned char _pad_38[0x20];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char localMatrix[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk70;                    // 70
     long long unk78;                    // 78
     long long unk80;                    // 80
@@ -81,7 +81,7 @@ extern "C" GFxSprite* sub_140d354c0(GFxGenericCharacter* self, float* point /* s
     if (!((unsigned char (*)(GFxGenericCharacter*))self->vtbl->GetVisible)(self))
         return nullptr;
 
-    transform = *(const Transform24*)((Struct_140d354c0_a1_2*)self)->unk58;
+    transform = *(const Transform24*)((Struct_140d354c0_a1_2*)self)->localMatrix;
 
     if ((self->pMatrix3D_1) == 0) {
         char* c = (char*)(self->pParent);
@@ -98,7 +98,7 @@ extern "C" GFxSprite* sub_140d354c0(GFxGenericCharacter* self, float* point /* s
         if (c) {
             perspective3D = GFxCharacter_GetPerspective3D(c, 1);
         } else if (((long long (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self)) {
-            perspective3D = ((Struct_140d354c0_self*)(((char* (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self)))->unk100;
+            perspective3D = ((Struct_140d354c0_self*)(((char* (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self)))->perspectiveMatrix;
         } else {
             perspective3D = 0;
         }
@@ -109,7 +109,7 @@ extern "C" GFxSprite* sub_140d354c0(GFxGenericCharacter* self, float* point /* s
         char* c = (char*)(self->pParent);
         if (!c) {
             if (((long long (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self))
-                copy = ((Struct_140d354c0_self*)(((char* (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self)))->unk108;
+                copy = ((Struct_140d354c0_self*)(((char* (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self)))->viewMatrix;
             goto LABEL_16;
         }
         view3D = GFxCharacter_GetView3D(c, 1);
@@ -123,10 +123,10 @@ LABEL_16:
         *(long long*)(((char* (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self) + 0x128) = copy;
     NiMatrix4_SetIdentity(buffer);
     GFxCharacter_GetWorldMatrix3D(self, buffer);
-    ((Struct_140d354c0_self*)(((char* (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self)))->unk130 = buffer;
+    ((Struct_140d354c0_self*)(((char* (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self)))->worldMatrix = buffer;
     {
         Struct_140d354c0_v16* movieRoot = (Struct_140d354c0_v16*)((char* (*)(GFxGenericCharacter*))self->vtbl->GetMovieRoot)(self);
-        GScreenToWorld_GetWorldPoint(&movieRoot->unk110, ptOut);
+        GScreenToWorld_GetWorldPoint(&movieRoot->screenToWorld, ptOut);
     }
 
 LABEL_21:

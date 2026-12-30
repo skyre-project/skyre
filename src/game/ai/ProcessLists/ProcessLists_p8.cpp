@@ -35,7 +35,7 @@ namespace {
 // Struct_14077c5f0_self: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14077c5f0_self {
     unsigned char _pad_0[0x1DC];
-    unsigned int unk1DC;  // 1DC
+    unsigned int updateIndex;  // 1DC  src: GUESS (medium)
 };
 }
 
@@ -122,14 +122,14 @@ void ProcessLists::UpdateMiddleHighList(Struct_14077c280* budget /* src: GUESS (
     Actor* self = (Actor*)this;
     RefPtr ref;
     unsigned int count = *(unsigned int*)&self->extraList;
-    unsigned int idx = ((Struct_14077c5f0_self*)self)->unk1DC;
+    unsigned int idx = ((Struct_14077c5f0_self*)self)->updateIndex;
     // Restart the scan from the beginning when the index is stale or a reset is forced.
     if (idx >= count || forceReset) {
-        ((Struct_14077c5f0_self*)self)->unk1DC = 0;
+        ((Struct_14077c5f0_self*)self)->updateIndex = 0;
         idx = 0;
     }
     for (; idx < *(unsigned int*)&self->extraList;
-         idx = ((Struct_14077c5f0_self*)self)->unk1DC + 1, ((Struct_14077c5f0_self*)self)->unk1DC = idx) {
+         idx = ((Struct_14077c5f0_self*)self)->updateIndex + 1, ((Struct_14077c5f0_self*)self)->updateIndex = idx) {
         if (*abortFlag) {
             break;
         }

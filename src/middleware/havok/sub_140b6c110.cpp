@@ -11,10 +11,10 @@
 namespace {
 // Struct_140b6c110_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6c110_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6c110_cur) == 0x18, "Struct_140b6c110_cur layout");
 }
@@ -40,18 +40,18 @@ extern "C" void sub_140b6c110(hkpWorld* world /* src: GUESS (high) */, hkpSimula
             MonitorStream* stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b6c110_cur* cur = (Struct_140b6c110_cur*)stream->current;
             if ((char*)cur < stream->memoryEnd) {
-                cur->unk00 = str_TtpostCollCb;
-                cur->unk08 = __rdtsc();
-                stream->current = (char*)&cur->unk10;
+                cur->timerName = str_TtpostCollCb;
+                cur->timestamp = __rdtsc();
+                stream->current = (char*)&cur->nextRecord;
             }
             void* listener = ((void**)world->islandPostCollideListeners.data)[i];
             (*(void (**)(void*, void*, void*))(*(char**)listener + 0x08))(listener, island, stepInfo);
             stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
             cur = (Struct_140b6c110_cur*)stream->current;
             if ((char*)cur < stream->memoryEnd) {
-                cur->unk00 = str_Et;
-                cur->unk08 = __rdtsc();
-                stream->current = (char*)&cur->unk10;
+                cur->timerName = str_Et;
+                cur->timestamp = __rdtsc();
+                stream->current = (char*)&cur->nextRecord;
             }
         }
     }

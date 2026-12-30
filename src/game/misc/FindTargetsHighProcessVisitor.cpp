@@ -12,7 +12,7 @@ namespace {
 // Struct_1407ef530_args: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1407ef530_args {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* source;  // 08  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -23,7 +23,7 @@ namespace {
 // Struct_1407ef530_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ef530_target {
     unsigned char _pad_0[0xA0];
-    long long unkA0;  // A0
+    long long magicTarget;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ef530_target) == 0xA8, "Struct_1407ef530_target layout");
 }
@@ -39,11 +39,11 @@ namespace {
 // Struct_1407ef530_sourceRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ef530_sourceRef {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x5C];
-    float unkBC;                        // BC
+    float magnitude;                        // BC  src: GUESS (low)
     void* spellHolder;                        // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ef530_sourceRef) == 0xC8, "Struct_1407ef530_sourceRef layout");
@@ -74,16 +74,16 @@ char FindTargetsHighProcessVisitor::sub_1407ef530(int* handleSlot /* src: GUESS 
     if (target) {
         Actor* otherActor = (Actor*)(*(char**)args);  // src: GUESS (medium) first field of args, compared to target
         if (((char*)target) != ((char*)otherActor) && (!otherActor || Actor_GetHostileToActor((Actor*)target, otherActor))) {
-            Struct_1407ef530_sourceRef* sourceRef = (Struct_1407ef530_sourceRef*)((Struct_1407ef530_args*)args)->unk08;  // src: GUESS (medium) second field of args, has position
-            float fx = sourceRef->unk54 - target->data.location.x;
-            float fy = sourceRef->unk58 - target->data.location.y;
-            float fz = sourceRef->unk5C - target->data.location.z;
+            Struct_1407ef530_sourceRef* sourceRef = (Struct_1407ef530_sourceRef*)((Struct_1407ef530_args*)args)->source;  // src: GUESS (medium) second field of args, has position
+            float fx = sourceRef->positionX - target->data.location.x;
+            float fy = sourceRef->positionY - target->data.location.y;
+            float fz = sourceRef->positionZ - target->data.location.z;
             float distanceSq = fx * fx + fy * fy + fz * fz;
             if (distanceSq <= args[4]) {  // squared distance gate
                 Struct_1407ef530_spellHolder* spellHolder = (Struct_1407ef530_spellHolder*)sourceRef->spellHolder;  // src: GUESS (low)
                 SpellItem* spell = (SpellItem*)spellHolder->spell;  // src: GUESS (low) spell to cast
                 if (spell) {
-                    if (!MagicTarget_IsSpellTarget((MagicTarget*)&((Struct_1407ef530_target*)target)->unkA0, spell)) {
+                    if (!MagicTarget_IsSpellTarget((MagicTarget*)&((Struct_1407ef530_target*)target)->magicTarget, spell)) {
                         Guard g;
                         char* magicCaster;  // src: GUESS (low) caster used for the cast
                         Character* actorObj = (Character*)*(void**)args;  // src: GUESS (medium) same as otherActor [retyped actorObj -> Character: GUESS (confidence: medium), read off the code]
@@ -93,7 +93,7 @@ char FindTargetsHighProcessVisitor::sub_1407ef530(int* handleSlot /* src: GUESS 
                             magicCaster = g.d + 0x10;  // retail lea rcx,[rsp+0x60]: the caster sub-object of the guard object (rsp+0x50)
                         bool skipFlag = false;  // src: GUESS (low) constant false argument
                         typedef void (*Fn)(void*, void*, int, void*, float, bool, float, long long);
-                        ((void (*)(void*, void*, int, void*, float, bool, float, long long))(*(const MagicCaster_vtbl**)magicCaster)->CastSpellImmediate)(magicCaster, spell, 0, target, 1.0f, skipFlag, sourceRef->unkBC, 0LL);
+                        ((void (*)(void*, void*, int, void*, float, bool, float, long long))(*(const MagicCaster_vtbl**)magicCaster)->CastSpellImmediate)(magicCaster, spell, 0, target, 1.0f, skipFlag, sourceRef->magnitude, 0LL);
                     }
                 }
             }

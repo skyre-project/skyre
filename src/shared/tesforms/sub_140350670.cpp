@@ -12,9 +12,9 @@
 namespace {
 // Struct_140350670_vecPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140350670_vecPtr {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140350670_vecPtr) == 0xC, "Struct_140350670_vecPtr layout");
 }
@@ -63,7 +63,7 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
 
     // Rotation 1: angle from getter at 0x290, sin/cos via sub_1415a8050.
     Struct_140350670_vecPtr* vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingAngle(scratch);  // src: GUESS (medium)
-    float angle = vecPtr->unk00;  // src: GUESS (medium)
+    float angle = vecPtr->x;  // src: GUESS (medium)
     __m128 trig = sincosf_a8050(angle);  // src: GUESS (low)
     float sine = _mm_cvtss_f32(trig);  // src: GUESS (low)
     float cosine = _mm_cvtss_f32(_mm_shuffle_ps(trig, trig, 1));  // src: GUESS (low)
@@ -80,7 +80,7 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
 
     // Rotation 2: same getter, second component.
     vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingAngle(scratch);
-    angle = vecPtr->unk04;
+    angle = vecPtr->y;
     trig = sincosf_a8050(angle);
     sine = _mm_cvtss_f32(trig);
     cosine = _mm_cvtss_f32(_mm_shuffle_ps(trig, trig, 1));
@@ -97,7 +97,7 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
 
     // Rotation 3: third component; final basis columns kept in registers.
     vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingAngle(scratch);
-    angle = vecPtr->unk08;
+    angle = vecPtr->z;
     trig = sincosf_a8050(angle);
     sine = _mm_cvtss_f32(trig);
     cosine = _mm_cvtss_f32(_mm_shuffle_ps(trig, trig, 1));
@@ -116,8 +116,8 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     // Position from getter at 0x298 goes into the output record.
     vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingLocation(scratch);
     *(int*)&outRec->local.translate.x = *(int*)vecPtr;
-    outRec->local.translate.y = vecPtr->unk04;
-    outRec->local.translate.z = vecPtr->unk08;
+    outRec->local.translate.y = vecPtr->y;
+    outRec->local.translate.z = vecPtr->z;
     _mm_storeu_ps(&outRec->local.rotate.entry[0][0], col0);
     _mm_storeu_ps(&outRec->local.rotate.entry[1][1], col1);
     *(int*)&outRec->local.rotate.entry[2][2] = tail;

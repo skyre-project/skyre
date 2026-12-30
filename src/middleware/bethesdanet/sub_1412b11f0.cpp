@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_1412b11f0_data) == 0x20, "Struct_1412b11f0_data layo
 namespace {
 // Struct_1412b11f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b11f0_self {
-    char* unk00;                        // 00
+    char* entries;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412b11f0_self) == 0x18, "Struct_1412b11f0_self layout");
@@ -33,9 +33,9 @@ extern "C" bool sub_1412b11f0(Struct_1412b11f0_self* self, unsigned want /* src:
     unsigned oldCount;
     unsigned oldCapacity;
     if (want == 0) {
-        Struct_1412b11f0_data* data = (Struct_1412b11f0_data*)self->unk00;
+        Struct_1412b11f0_data* data = (Struct_1412b11f0_data*)self->entries;
         if (data) {
-            unsigned n = self->unk10;
+            unsigned n = self->count;
             if (n) {
                 char* p = (char*)&data->unk18;
                 unsigned remaining = n;
@@ -49,7 +49,7 @@ extern "C" bool sub_1412b11f0(Struct_1412b11f0_self* self, unsigned want /* src:
         }
         goto done;
     }
-    oldCount = self->unk10;
+    oldCount = self->count;
     if (want == oldCount) {
         r = true;
         goto done;
@@ -68,10 +68,10 @@ extern "C" bool sub_1412b11f0(Struct_1412b11f0_self* self, unsigned want /* src:
         r = BSTArrayHeapAllocator_Allocate((void**)self, want, 0x38);
     if (!r)
         return false;
-    oldCount = self->unk10;
+    oldCount = self->count;
 grow:
     BSTArray_DestroyItems_af040(self, oldCount, want - oldCount);
 done:
-    self->unk10 = want;
+    self->count = want;
     return r;
 }

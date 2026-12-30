@@ -7,15 +7,15 @@ namespace {
 struct Struct_140ed0430_base {
     void* sinks;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* pendingRegisters;  // 18
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int pendingAddCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     void* pendingUnregisters;  // 30
     unsigned char _pad_38[0x8];
-    int unk40;  // 40
+    int pendingRemoveCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140ed0430_base) == 0x48, "Struct_140ed0430_base layout");
@@ -30,25 +30,25 @@ extern "C" void sub_140ed0430(Struct_140ed0430_base* self) {
     // word; otherwise initialise the paired word via ca0. Then f30 finishes the slot.
     if (base->pendingUnregisters) {
         BSTArrayHeapAllocator_Deallocate(&base->pendingUnregisters);
-        base->unk40 = 0;
+        base->pendingRemoveCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&base->unk40);
+        BSTArrayBase_dtor_e0ca0(&base->pendingRemoveCount);
     }
     BSTArrayHeapAllocator_dtor(&base->pendingUnregisters);
 
     if (base->pendingRegisters) {
         BSTArrayHeapAllocator_Deallocate(&base->pendingRegisters);
-        base->unk28 = 0;
+        base->pendingAddCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&base->unk28);
+        BSTArrayBase_dtor_e0ca0(&base->pendingAddCount);
     }
     BSTArrayHeapAllocator_dtor(&base->pendingRegisters);
 
     if (base->sinks) {
         BSTArrayHeapAllocator_Deallocate(base);
-        base->unk10 = 0;
+        base->count = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&base->unk10);
+        BSTArrayBase_dtor_e0ca0(&base->count);
     }
     BSTArrayHeapAllocator_dtor(base);
 }

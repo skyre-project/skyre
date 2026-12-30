@@ -14,14 +14,14 @@ namespace {
 // Struct_140885af0_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140885af0_unk158_b {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140885af0_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140885af0_targetRef {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float posX;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885af0_targetRef) == 0x58, "Struct_140885af0_targetRef layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140885af0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140885af0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885af0_unk158) == 0x28, "Struct_140885af0_unk158 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140885af0_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140885af0_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885af0_ptr_tls6a0) == 0x160, "Struct_140885af0_ptr_tls6a0 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140885af0_newReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140885af0_newReq {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885af0_newReq) == 0xC, "Struct_140885af0_newReq layout");
 }
@@ -126,7 +126,7 @@ void CombatBehaviorCircleDistant::Enter() {
     SKD_FN(140885af0);
     CombatBehaviorCircleDistant* outReq /* src: GUESS (medium) */ = this;
     Struct_140882580* tlsBlock = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium)
-    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->unk158)->unk20;  // src: GUESS (medium)
+    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->unk158)->context;  // src: GUESS (medium)
     unsigned int attempt = 0;  // src: GUESS (high)
 
     Actor* actor;  // src: GUESS (medium)
@@ -151,7 +151,7 @@ void CombatBehaviorCircleDistant::Enter() {
     }
     guard1.ptr = (char*)actor;
 
-    CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->unk158)->unk20;  // src: GUESS (medium)
+    CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->unk158)->context;  // src: GUESS (medium)
     Struct_140885af0_targetRef* targetRef;  // src: GUESS (medium)
     unsigned int handle2;  // src: GUESS (medium)
     if (targetCtx->useActorPointers) {
@@ -173,7 +173,7 @@ void CombatBehaviorCircleDistant::Enter() {
     }
     guard2.ptr = (char*)targetRef;
 
-    float* targetPos = &targetRef->unk54;  // src: GUESS (high)
+    float* targetPos = &targetRef->posX;  // src: GUESS (high)
     if (!actor->IsMovementAnimationDriven()) {
         if (actor->IsPointInViewCone(targetPos, kFloat_1p047198)) {
             float deltaZ = actor->data.location.z - targetPos[2];  // src: GUESS (medium)
@@ -201,7 +201,7 @@ void CombatBehaviorCircleDistant::Enter() {
                 float radius = actor->GetBoundRadius();  // src: GUESS (medium)
                 radius = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(radius), _mm_set_ss(fCombatCircleMinMovementDistance)));
 
-                CombatController* navCtx = (CombatController*)(((Struct_140885af0_unk158_b*)(((Struct_140885af0_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20);  // src: GUESS (medium)
+                CombatController* navCtx = (CombatController*)(((Struct_140885af0_unk158_b*)(((Struct_140885af0_ptr_tls6a0*)ptr_tls6a0)->controller))->combatController);  // src: GUESS (medium)
                 flipDir ^= 1;
                 float fParam = CombatPath_CalculateSpeed_d9bb0((char*)actor, 1, (int)flipDir + 2);  // src: GUESS (low)
                 if (CombatController_CheckStraightPath(navCtx, candPos, fParam, radius)) {
@@ -209,7 +209,7 @@ void CombatBehaviorCircleDistant::Enter() {
                     NiRefObject* oldReq = (NiRefObject*)outReq->path;  // src: GUESS (medium)
                     if ((long long*)oldReq != (long long*)newReq) {
                         if (newReq) {
-                            _InterlockedIncrement((volatile long*)&newReq->unk08);
+                            _InterlockedIncrement((volatile long*)&newReq->refCount);
                         }
                         outReq->path = newReq;
                         if (oldReq && _InterlockedExchangeAdd((volatile long*)&oldReq->_refCount, -1) == 1) {

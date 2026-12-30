@@ -5,15 +5,15 @@
 namespace {
 // Struct_140eddd40_inputs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eddd40_inputs {
-    float unk00;                        // 00
+    float entryXX;                        // 00  src: GUESS (medium)
     float sample;                        // 04  src: GUESS (low)
-    float unk08;                        // 08
+    float entryXZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float entryYY;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float entryZX;                        // 18  src: GUESS (medium)
+    float entryZY;                        // 1C  src: GUESS (medium)
+    float entryZZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140eddd40_inputs) == 0x28, "Struct_140eddd40_inputs layout");
@@ -41,18 +41,18 @@ extern "C" char sub_140eddd40(Struct_140eddd40_inputs* inputs /* src: GUESS (low
     *outAsin = asinAngle;
     if (asinAngle >= kFloat_1p570796) goto L5;
     if (asinAngle > kFloat_Neg1p570796) {
-        *outPitch = -FastATan2Approx(inputs->unk1C, inputs->unk10);
-        *outRoll = -FastATan2Approx(inputs->unk08, inputs->unk00);
+        *outPitch = -FastATan2Approx(inputs->entryZY, inputs->entryYY);
+        *outRoll = -FastATan2Approx(inputs->entryXZ, inputs->entryXX);
         return 1;
     }
     {
-        float pitch = FastATan2Approx(-inputs->unk18, inputs->unk20);  // src: GUESS (low)
+        float pitch = FastATan2Approx(-inputs->entryZX, inputs->entryZZ);  // src: GUESS (low)
         *outRoll = 0.0f;
         *outPitch = pitch;
         return 0;
     }
 L5:
-    negPitch = -FastATan2Approx(-inputs->unk18, inputs->unk20);
+    negPitch = -FastATan2Approx(-inputs->entryZX, inputs->entryZZ);
     *outRoll = 0.0f;
     *outPitch = negPitch;
     return 0;

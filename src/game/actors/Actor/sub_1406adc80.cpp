@@ -16,7 +16,7 @@ namespace {
 // Struct_1406adc80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406adc80_self {
     unsigned char _pad_0[0x38];
-    Struct_1406adc80_unk38* unk38;  // 38
+    Struct_1406adc80_unk38* graphManagerHolder;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406adc80_self) == 0x40, "Struct_1406adc80_self layout");
 }
@@ -25,11 +25,11 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" bool sub_1406adc80(Struct_1406adc80_self* self /* src: GUESS (low) */, __int64 headingContext /* src: GUESS (low) */, __int64 pitchContext /* src: GUESS (low) */) {
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (high) (callee is FixedStrings::GetSingleton)
     bool result = false;
-    if ((*(unsigned char (**)(void*, void*, __int64))(self->unk38)->unk80)(
-            &self->unk38, &fixedStrings->aimHeadingCurrent, headingContext)) {
+    if ((*(unsigned char (**)(void*, void*, __int64))(self->graphManagerHolder)->unk80)(
+            &self->graphManagerHolder, &fixedStrings->aimHeadingCurrent, headingContext)) {
         FixedStrings* fixedStrings2 = FixedStrings_GetSingleton();  // src: GUESS (medium) (second singleton fetch, same callee)
-        if ((*(unsigned char (**)(void*, void*, __int64))(self->unk38)->unk80)(
-                &self->unk38, &fixedStrings2->aimPitchCurrent, pitchContext)) {
+        if ((*(unsigned char (**)(void*, void*, __int64))(self->graphManagerHolder)->unk80)(
+                &self->graphManagerHolder, &fixedStrings2->aimPitchCurrent, pitchContext)) {
             return true;
         }
     }

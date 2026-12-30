@@ -6,10 +6,10 @@
 namespace {
 // Struct_1409c6040_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c6040_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long entry;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c6040_node) == 0x18, "Struct_1409c6040_node layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1409c6040_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c6040_nextNode {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c6040_nextNode) == 0x18, "Struct_1409c6040_nextNode layout");
 }
@@ -45,13 +45,13 @@ extern "C" unsigned char sub_1409c6040(clib::BSTScatterTable* self, unsigned int
     if (buckets) {
         unsigned long long bucketIdx = (unsigned long long)hash & (unsigned)(self->capacity - 1);  // src: GUESS (medium)
         Struct_1409c6040_node* node = (Struct_1409c6040_node*)(buckets + bucketIdx * 0x18);  // src: GUESS (medium)
-        if ((char*)node->unk10 != 0) {
+        if ((char*)node->next != 0) {
             unsigned int key = *keyPtr;  // src: GUESS (medium)
             Struct_1409c6040_prevNode* prevNode = 0;  // src: GUESS (medium)
             char** link;  // src: GUESS (medium)
             for (;;) {
-                link = (char**)&node->unk10;
-                if (node->unk00 == key)
+                link = (char**)&node->next;
+                if (node->key == key)
                     break;
                 prevNode = (Struct_1409c6040_prevNode*)node;
                 node = (Struct_1409c6040_node*)*link;
@@ -69,16 +69,16 @@ extern "C" unsigned char sub_1409c6040(clib::BSTScatterTable* self, unsigned int
                 if (nextNode) {
                     // move the next chain entry into the vacated slot
                     _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)nextNode));
-                    node->unk10 = (unsigned long long)nextNode->unk10;
+                    node->next = (unsigned long long)nextNode->next;
                 } else {
                     // no successor: clear the slot and raise the CRT invalid-parameter path
                     *(unsigned long long*)node = 0;
-                    node->unk08 = 0;
-                    node->unk10 = 0;
+                    node->entry = 0;
+                    node->next = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
-                nextNode->unk10 = 0;
+                nextNode->next = 0;
             }
             ++*(int*)&self->free;
         }

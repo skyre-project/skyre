@@ -9,7 +9,7 @@ namespace {
 // Struct_1409cd910_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd910_refBlock {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cd910_refBlock) == 0x10, "Struct_1409cd910_refBlock layout");
 }
@@ -19,7 +19,7 @@ namespace {
 struct Struct_1409cd910_entry {
     unsigned char _pad_0[0x8];
     char* refBlock;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd910_entry) == 0x18, "Struct_1409cd910_entry layout");
 }
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_1409cd910_entry) == 0x18, "Struct_1409cd910_entry la
 namespace {
 // Struct_1409cd910_guardNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd910_guardNode {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd910_guardNode) == 0x8, "Struct_1409cd910_guardNode layout");
 }
@@ -62,15 +62,15 @@ extern "C" unsigned int sub_1409cd910(Struct_1409cd610* self /* src: GUESS (low)
         if (count) {
             do {
                 --count;
-                if (entry->unk10) {
+                if (entry->next) {
                     EmptyFunction_ce440(entry, &entry->refBlock);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                     Struct_1409cd910_refBlock* refBlock /* src: GUESS (medium) */ = (Struct_1409cd910_refBlock*)entry->refBlock;
                     if (refBlock) {
                         // Drop one reference; free the block when it was the last.
                         result = _InterlockedExchangeAdd((volatile long*)refBlock, -1);
                         if (result == 1) {
-                            ReleaseAllEntries(&refBlock->unk08);
+                            ReleaseAllEntries(&refBlock->entries);
                             operator_delete_sized(refBlock, 0x20);
                         }
                     }
@@ -87,13 +87,13 @@ extern "C" unsigned int sub_1409cd910(Struct_1409cd610* self /* src: GUESS (low)
     self->unk2C = count;
     Struct_1409cd910_guardNode* guardNode /* src: GUESS (medium) */ = guardStorage;
     // Release the lock only if this thread owns it.
-    if (guardNode && (_mm_lfence(), result = GetCurrentThreadId(), guardNode->unk00 == result)) {
-        if (guardNode->unk04 == 1) {
-            guardNode->unk00 = 0;
+    if (guardNode && (_mm_lfence(), result = GetCurrentThreadId(), guardNode->owningThread == result)) {
+        if (guardNode->lockCount == 1) {
+            guardNode->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&guardNode->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&guardNode->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&guardNode->unk04);
+            _InterlockedDecrement((volatile long*)&guardNode->lockCount);
         }
         return ts.old;
     }

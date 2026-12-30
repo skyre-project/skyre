@@ -7,7 +7,7 @@ namespace {
 // Struct_141392d80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141392d80_v5 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141392d80_v5) == 0x10, "Struct_141392d80_v5 layout");
 }
@@ -17,11 +17,11 @@ namespace {
 struct Struct_141392d80_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* weakControl;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    unsigned char unk38[0x28];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    void* resource;                        // 30  src: GUESS (medium)
+    unsigned char deleter[0x28];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sharedState[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141392d80_self) == 0x68, "Struct_141392d80_self layout");
 }
@@ -32,13 +32,13 @@ extern "C" char DAT_141b00440[];
 extern "C" long long DAT_143356648;
 
 extern "C" void* sub_141392d80(Struct_141392d80_self* self, char flags) {
-    std_shared_ptr_dtor_84e80((void**)&self->unk60);
-    void (*function)(void*) = *(void (**)(void*))(&self->unk38);
+    std_shared_ptr_dtor_84e80((void**)&self->sharedState);
+    void (*function)(void*) = *(void (**)(void*))(&self->deleter);
     if (function)
-        function(self->unk30);
-    self->unk30 = 0;
-    volatile Struct_141392d80_v5* unk10 = (Struct_141392d80_v5*)self->unk10;
-    if (unk10 && _InterlockedExchangeAdd((volatile long*)&unk10->unk0C, -1) == 1)
+        function(self->resource);
+    self->resource = 0;
+    volatile Struct_141392d80_v5* unk10 = (Struct_141392d80_v5*)self->weakControl;
+    if (unk10 && _InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)
         (*(void (**)(void*))(*(char**)unk10 + 8))((void*)unk10);
     self->unk00 = bnet_NotificationConnection_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_NotificationConnectionCount, -1);

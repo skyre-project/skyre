@@ -30,7 +30,7 @@ namespace {
 // Struct_140f9e8d0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9e8d0_subObj {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char localRotation[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     unsigned int unk68;                 // 68
 };
@@ -76,10 +76,10 @@ namespace {
 struct Struct_140f9e8d0_target {
     unsigned char _pad_0[0x68];
     unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    float unk78;                        // 78
+    unsigned int translateX;                 // 6C  src: GUESS (low)
+    unsigned int translateY;                 // 70  src: GUESS (low)
+    unsigned int translateZ;                 // 74  src: GUESS (low)
+    float scale;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9e8d0_target) == 0x7C, "Struct_140f9e8d0_target layout");
 }
@@ -297,15 +297,15 @@ long long NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData /* name src
     Struct_140f9e820_particleData* particleBlock = (Struct_140f9e820_particleData*)this->particleData;  // src: GUESS (medium) (particleData field, raw block for +0xa8 access)
     Struct_140f9e8d0_subObj* subObj = (Struct_140f9e8d0_subObj*)particleBlock->subObject;  // src: GUESS (low) (sub-object at +0xa8, shape only)
     // Copy the world transform (rotation rows and translation) into the sub-object.
-    _mm_storeu_ps((float*)&subObj->unk48, _mm_loadu_ps((float*)((char*)this + 0x7c)));
+    _mm_storeu_ps((float*)&subObj->localRotation, _mm_loadu_ps((float*)((char*)this + 0x7c)));
     _mm_storeu_ps((float*)&subObj->unk58, _mm_loadu_ps((float*)((char*)this + 0x8c)));
     subObj->unk68 = *(unsigned*)((char*)this + 0x9c);
     Struct_140f9e8d0_target* target = (Struct_140f9e8d0_target*)particleBlock->subObject;  // src: GUESS (low) (same sub-object reloaded)
-    target->unk6C = *(unsigned*)((char*)this + 0xa0);
-    target->unk70 = *(unsigned*)((char*)this + 0xa4);
-    target->unk74 = *(unsigned*)((char*)this + 0xa8);
+    target->translateX = *(unsigned*)((char*)this + 0xa0);
+    target->translateY = *(unsigned*)((char*)this + 0xa4);
+    target->translateZ = *(unsigned*)((char*)this + 0xa8);
     __m128 absMask = _mm_load_ps((const float*)kMask_AllA);  // src: GUESS (medium) (and-mask over scalar, abs-like)
-    _mm_store_ss(&target->unk78, _mm_and_ps(_mm_load_ss((const float*)((char*)this + 0xac)), absMask));
+    _mm_store_ss(&target->scale, _mm_and_ps(_mm_load_ss((const float*)((char*)this + 0xac)), absMask));
     Opaque_140f9e8d0_obj* obj = (Opaque_140f9e8d0_obj*)*(char**)(particleBlock->subObject);  // src: GUESS (low) (kept: load is part of codegen)
     obj = (Opaque_140f9e8d0_obj*)*(char**)particleBlock->subObject;
     return (*(long long (**)(void*, long long))(*(char**)(particleBlock->subObject) + 0x180))(particleBlock->subObject, (long long)apData);

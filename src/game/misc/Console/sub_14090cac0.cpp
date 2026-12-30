@@ -9,15 +9,15 @@ struct Opaque_14090cac0_resolved;
 namespace {
 // Struct_14090cac0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14090cac0_rec {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int nameLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* alias;                        // 10  src: GUESS (medium)
+    unsigned int aliasLength;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    int unk20;                          // 20
+    int deviceIndex;                          // 20  src: GUESS (medium)
     int currentId;                          // 24  src: GUESS (low)
-    unsigned int unk28;                 // 28
+    unsigned int modifierFlags;                 // 28  src: GUESS (medium)
     char flags;                         // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
 };
@@ -40,14 +40,14 @@ extern "C" __int64 sub_14090cac0(Struct_14090cac0_rec* rec /* src: GUESS (medium
     const char** token;  // src: GUESS (medium) walks DAT_1420ba890 token table
     ptrdiff_t remaining = 3;  // src: GUESS (high) three token passes
     int currentId;  // src: GUESS (medium) id stored at rec+0x24
-    rec->unk00 = 0;
-    rec->unk08 = 0;
+    rec->name = 0;
+    rec->nameLength = 0;
     BSString_Set_0d710(rec, name, 0);  // src: GUESS (low) sets the name string
-    rec->unk10 = 0;
-    rec->unk18 = 0;
-    BSString_Set_0d710(&rec->unk10, alias, 0);  // src: GUESS (low) sets the alias string
+    rec->alias = 0;
+    rec->aliasLength = 0;
+    BSString_Set_0d710(&rec->alias, alias, 0);  // src: GUESS (low) sets the alias string
     rec->currentId = -1;
-    rec->unk28 = 0;
+    rec->modifierFlags = 0;
     rec->flags = flags;
     token = (const char**)pModifierNameArray;
     do {
@@ -56,7 +56,7 @@ extern "C" __int64 sub_14090cac0(Struct_14090cac0_rec* rec /* src: GUESS (medium
         do ++tokenLen;
         while (tokenStr[tokenLen]);
         if (!_strnicmp(cursor, tokenStr, tokenLen)) {
-            rec->unk28 |= bit;
+            rec->modifierFlags |= bit;
             size_t skipLen = -1;  // src: GUESS (medium) strlen of matched token
             do ++skipLen;
             while ((*token)[skipLen]);
@@ -76,7 +76,7 @@ extern "C" __int64 sub_14090cac0(Struct_14090cac0_rec* rec /* src: GUESS (medium
         currentId = rec->currentId;
         int stored = 7;  // src: GUESS (medium) fallback value when lookup fails
         if (currentId != -1) stored = index;
-        rec->unk20 = stored;
+        rec->deviceIndex = stored;
         ++index;
     } while (index < 6);
     return (__int64)rec;  // src: GUESS (low)

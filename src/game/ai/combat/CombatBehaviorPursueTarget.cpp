@@ -12,7 +12,7 @@ namespace {
 // Struct_1408b2f60_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2f60_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b2f60_newRef) == 0xC, "Struct_1408b2f60_newRef layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1408b2f60_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2f60_ctx {
     unsigned char _pad_0[0x158];
-    Struct_1408b2f60_ctx_unk158* unk158;  // 158
+    Struct_1408b2f60_ctx_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b2f60_ctx) == 0x160, "Struct_1408b2f60_ctx layout");
 }
@@ -50,7 +50,7 @@ struct Struct_1408b2f60_aiState {
     unsigned int formIdA;                 // 28  src: GUESS (low)
     unsigned int formIdB;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    int unkC8;  // C8
+    int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     long long refA;                    // D0  src: GUESS (low)
     long long handleB;                    // D8  src: GUESS (low)
@@ -108,7 +108,7 @@ long long CombatBehaviorPursueTarget::Enter() {
     s64* slot /* src: GUESS (medium) */ = (s64*)this;
     Struct_1408b2f60_threadLocals* threadLocals = (Struct_1408b2f60_threadLocals*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     Struct_1408b2f60_ctx* ctx = threadLocals->context;  // src: GUESS (medium)
-    Struct_1408b2f60_aiState* aiState = (Struct_1408b2f60_aiState*)ctx->unk158->unk20;  // src: GUESS (medium)
+    Struct_1408b2f60_aiState* aiState = (Struct_1408b2f60_aiState*)ctx->controller->unk20;  // src: GUESS (medium)
     long long refA;  // src: GUESS (medium)
     unsigned formIdA;  // src: GUESS (medium)
     long long tempRefB[2];  // src: GUESS (low)
@@ -119,7 +119,7 @@ long long CombatBehaviorPursueTarget::Enter() {
     s64 pairB;  // src: GUESS (low)
     long long ret;  // src: GUESS (low)
 
-    if (aiState->unkC8) {
+    if (aiState->useActorPointers) {
         refA = aiState->refA;
         formIdA = 0;
     } else {
@@ -135,10 +135,10 @@ long long CombatBehaviorPursueTarget::Enter() {
         ctx = threadLocals->context;
     }
     tempRefA[1] = refA;
-    Struct_1408b2f60_aiState* aiStateB = (Struct_1408b2f60_aiState*)ctx->unk158->unk20;  // src: GUESS (medium)
+    Struct_1408b2f60_aiState* aiStateB = (Struct_1408b2f60_aiState*)ctx->controller->unk20;  // src: GUESS (medium)
     long long handleB;  // src: GUESS (medium)
     unsigned formIdB;  // src: GUESS (medium)
-    if (aiStateB->unkC8) {
+    if (aiStateB->useActorPointers) {
         handleB = aiStateB->handleB;
         formIdB = 0;
     } else {
@@ -157,7 +157,7 @@ long long CombatBehaviorPursueTarget::Enter() {
     volatile signed __int32* oldRef = (volatile signed __int32*)(*slot);  // src: GUESS (medium)
     if (*slot != (long long)newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk08);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         *slot = (long long)newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)oldRef + 2, 0xFFFFFFFF) == 1)
             (*(void(__fastcall**)(volatile signed __int32*))(*(long long*)oldRef + 8))(oldRef);

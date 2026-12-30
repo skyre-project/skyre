@@ -7,7 +7,7 @@ namespace {
 // Struct_140df8b30_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df8b30_a1_2 {
     unsigned char _pad_0[0x398];
-    void* unk398;  // 398
+    void* tagContainer;  // 398  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df8b30_a1_2) == 0x3A0, "Struct_140df8b30_a1_2 layout");
 }
@@ -30,9 +30,9 @@ extern "C" long long sub_140df8b30(Struct_140d7f5e0* object /* src: GUESS (low) 
     char buf[24];
     long long unk390 = object->unk390;
     if (unk390 == 1) {
-        long long containerVtable = *(long long*)(((Struct_140df8b30_a1_2*)object)->unk398);
+        long long containerVtable = *(long long*)(((Struct_140df8b30_a1_2*)object)->tagContainer);
         void* frameTags = GFxLoadProcess_TakeTags(object, buf, &object->unk3B8);
-        return (*(long long (**)(void*, void*))(containerVtable + 0x70))((((Struct_140df8b30_a1_2*)object)->unk398), frameTags);
+        return (*(long long (**)(void*, void*))(containerVtable + 0x70))((((Struct_140df8b30_a1_2*)object)->tagContainer), frameTags);
     } else {
         char* unk38 = (char*)object->unk38;
         char* timelineVtable = *(char**)unk38;

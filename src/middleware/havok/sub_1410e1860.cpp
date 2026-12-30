@@ -20,7 +20,7 @@ namespace {
 // field names: those of bhkThreadMemorySource at the same offsets
 struct Struct_1410e1860_a1 {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char memoryHeap[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only)
     unsigned long long rows;           // 38
     unsigned long long smallRowIndexes;           // 40
@@ -60,7 +60,7 @@ extern "C" void hkFreeListAllocator_initSizeTables(char* a);  // 1410e2ac0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int flags /* src: GUESS (low) */) {
     self->unk00 = hkMemoryAllocator_vftable;
-    char* unk08 = (char*)&self->unk08;
+    char* unk08 = (char*)&self->memoryHeap;
     IMemoryStore_ctor((void**)unk08);
     self->unk00 = bhkThreadMemorySource_vftable;
     *(void**)unk08 = bhkThreadMemorySource_vftable_IMemoryHeap;

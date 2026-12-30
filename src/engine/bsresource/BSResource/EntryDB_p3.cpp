@@ -42,9 +42,9 @@ namespace {
 struct Struct_140bc6b40_base {
     void* unk00;  // 00
     unsigned char _pad_8[0xC8];
-    unsigned char unkD0[0x120];         // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk1F0[0x48];         // 1F0  src: SHAPE (embedded object: address only)
-    unsigned char unk238[0x8];          // 238  src: SHAPE (embedded object: address only)
+    unsigned char queueManager[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char loadQueueCursor[0x48];         // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char requestPool[0x8];          // 238  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc6b40_base) == 0x240, "Struct_140bc6b40_base layout");
 }
@@ -54,9 +54,9 @@ namespace {
 struct Struct_140fcaaf0_base {
     void* unk00;  // 00
     unsigned char _pad_8[0xC8];
-    unsigned char unkD0[0x120];         // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk1F0[0x48];         // 1F0  src: SHAPE (embedded object: address only)
-    unsigned char unk238[0x8];          // 238  src: SHAPE (embedded object: address only)
+    unsigned char taskPool[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char loadQueueCursor[0x48];         // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char requestPool[0x8];          // 238  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcaaf0_base) == 0x240, "Struct_140fcaaf0_base layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140514d10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140514d10_this {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514d10_this) == 0x118, "Struct_140514d10_this layout");
 }
@@ -74,11 +74,11 @@ namespace {
 // Struct_140514d10_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514d10_slot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 08  src: GUESS (medium)
+    unsigned int tombstoneCount;                 // 0C  src: GUESS (medium)
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x8];
-    unsigned int unk1C;  // 1C
+    unsigned int lock;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514d10_slot) == 0x20, "Struct_140514d10_slot layout");
 }
@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_140514d10_slot) == 0x20, "Struct_140514d10_slot layo
 namespace {
 // Struct_140bc6b40_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc6b40_head {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc6b40_head) == 0x8, "Struct_140bc6b40_head layout");
 }
@@ -185,14 +185,14 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (lo
             while (_InterlockedCompareExchange(lock, 1, 0))
                 Sleep(0);
             _mm_mfence();
-            Struct_14050d9c0_node* front = (Struct_14050d9c0_node*)head->unk00;  // src: GUESS (medium)
+            Struct_14050d9c0_node* front = (Struct_14050d9c0_node*)head->head;  // src: GUESS (medium)
             bool popped;  // src: GUESS (medium)
             if (front) {
                 node = front;
-                head->unk00 = front->next;
+                head->head = front->next;
                 front->next = 0;
                 popped = true;
-                if (!head->unk00)
+                if (!head->head)
                     tail->tail = head;
             } else {
                 popped = false;
@@ -257,17 +257,17 @@ long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* 
     SKD_FN(140514d10);
     Guard_140514d10 guard;  // src: GUESS (low)
     BSResource_Table_FindOrCreateRecord(guard.buf, recordKey, recordData);  // src: GUESS (low)
-    Struct_140514d10_slot* slot = (Struct_140514d10_slot*)((Struct_140514d10_this*)this)->unk110;  // src: GUESS (low)
+    Struct_140514d10_slot* slot = (Struct_140514d10_slot*)((Struct_140514d10_this*)this)->entryTable;  // src: GUESS (low)
     // the lock word lives at slot + 0x1C
-    EntryLock_140514d10 lock{(volatile long*)&slot->unk1C};
+    EntryLock_140514d10 lock{(volatile long*)&slot->lock};
     lock.Acquire();
     void** entry = BSResource_EntryDB_BGSBtrDB_DBTraits_FindEntrySlot((char*)slot, recordKey, g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry);  // src: GUESS (low)
     if (entry && (void*)g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry != *entry) {
         *entry = g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry;
-        ++slot->unk0C;
-        --slot->unk10;
+        ++slot->tombstoneCount;
+        --slot->count;
         // compact when the table is large and more than half of it is in use
-        if (slot->unk08 > 0x20 && slot->unk0C > slot->unk08 / 2)
+        if (slot->capacity > 0x20 && slot->tombstoneCount > slot->capacity / 2)
             BSTScatterTable_Compact((char*)slot);
         _mm_mfence();
     }
@@ -282,7 +282,7 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
     SKD_FN(140bc6b40);
     Struct_140bc6b40_base* base = (Struct_140bc6b40_base*)this;  // src: GUESS (high) alias of self, same object
     base->unk00 = BSResource_EntryDB_BShkbHkxDB_DBTraits_vftable;
-    _m_prefetchw(&base->unk1F0);
+    _m_prefetchw(&base->loadQueueCursor);
     u64 bucketsLeft = 8;  // src: GUESS (medium) loop counter over 8 buckets
     do {
         unsigned bucketIdx;  // src: GUESS (medium) current bucket index from +0x1f0 counter
@@ -290,7 +290,7 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
         do {
             bucketIdx = this->loadQueueCursor;
             expectedIdx = bucketIdx;
-        } while (expectedIdx != (unsigned)_InterlockedCompareExchange((long*)&base->unk1F0,
+        } while (expectedIdx != (unsigned)_InterlockedCompareExchange((long*)&base->loadQueueCursor,
                                                                       ((unsigned char)bucketIdx + 1) & 7,
                                                                       expectedIdx));
         u64 bucketOffset = 3ull * bucketIdx;  // src: GUESS (medium) bucket index scaled by 3 (24-byte bucket stride)
@@ -302,14 +302,14 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
             while (_InterlockedCompareExchange(lock, 1, 0))
                 Sleep(0);
             _mm_mfence();
-            Struct_14050d9c0_node* front = (Struct_14050d9c0_node*)head->unk00;  // src: GUESS (medium) first entry in the list
+            Struct_14050d9c0_node* front = (Struct_14050d9c0_node*)head->head;  // src: GUESS (medium) first entry in the list
             bool gotNode;  // src: GUESS (medium) whether an entry was popped
             if (front) {
                 node = front;
-                head->unk00 = front->next;
+                head->head = front->next;
                 front->next = 0;
                 gotNode = true;
-                if (!head->unk00)
+                if (!head->head)
                     tail->tail = head;
             } else {
                 gotNode = false;
@@ -320,7 +320,7 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
                 break;
             Opaque_140bc6b40_payload* payload = (Opaque_140bc6b40_payload*)node->request;  // src: GUESS (medium) field handed to sub_140bc7860
             node->request = 0;
-            BSResource_LockFreePool_Release((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
+            BSResource_LockFreePool_Release((unsigned long long)&base->requestPool, (unsigned long long)payload);  // src: GUESS (low)
             unsigned flagsOld = node->state;  // src: GUESS (low) flags word of the node
             unsigned expectedFlags;  // src: GUESS (low) value read before the CAS
             do {
@@ -334,7 +334,7 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
     } while (bucketsLeft);
     sub_140bc7f40(base, 1);  // src: GUESS (low)
     BSResource_EntryDB_BShkbHkxDB_pInstance = 0;
-    QueueManager_dtor(&base->unkD0);  // src: GUESS (low)
+    QueueManager_dtor(&base->queueManager);  // src: GUESS (low)
     BSResource_IEntryDB_dtor_cd4c0((void**)base);  // src: GUESS (low)
     if (runPostCleanup & 1)
         operator_delete_sized(base, 0x8250);
@@ -347,14 +347,14 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
     SKD_FN(140fcaaf0);
     Struct_140fcaaf0_base* base = (Struct_140fcaaf0_base*)this;  // src: GUESS (medium) base pointer to the same object as self
     base->unk00 = BSResource_EntryDB_BSModelDB_DBTraits_vftable;
-    _m_prefetchw(&base->unk1F0);
+    _m_prefetchw(&base->loadQueueCursor);
     u64 bucketsLeft = 8;  // src: GUESS (high) loop runs once per bucket
     do {
         unsigned idx, expected;  // src: GUESS (medium) idx = current bucket index
         do {
             idx = this->loadQueueCursor;
             expected = idx;
-        } while (expected != (unsigned)_InterlockedCompareExchange((long*)&base->unk1F0,
+        } while (expected != (unsigned)_InterlockedCompareExchange((long*)&base->loadQueueCursor,
                                                                    ((unsigned char)idx + 1) & 7,
                                                                    expected));
         u64 bucketOffset = 3ull * idx;  // src: GUESS (medium) 24-byte bucket stride
@@ -366,14 +366,14 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
             while (_InterlockedCompareExchange(lock, 1, 0))
                 Sleep(0);
             _mm_mfence();
-            Struct_14050d9c0_node* item = (Struct_14050d9c0_node*)head->unk00;  // src: GUESS (medium) list entry
+            Struct_14050d9c0_node* item = (Struct_14050d9c0_node*)head->head;  // src: GUESS (medium) list entry
             bool gotItem;  // src: GUESS (high) true when an entry was popped
             if (item) {
                 node = item;
-                head->unk00 = item->next;
+                head->head = item->next;
                 item->next = 0;
                 gotItem = true;
-                if (!head->unk00)
+                if (!head->head)
                     tail->tail = head;
             } else {
                 gotItem = false;
@@ -385,7 +385,7 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
             Opaque_140fcaaf0_payload* payload = (Opaque_140fcaaf0_payload*)node->request;  // src: GUESS (medium) payload handed to pool
             node->request = 0;
             // Hand the payload back to the pool at +0x238 (known as BSResource_ReturnPoolSlot).
-            BSResource_EntryDB_FreeLoadRequest((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
+            BSResource_EntryDB_FreeLoadRequest((unsigned long long)&base->requestPool, (unsigned long long)payload);  // src: GUESS (low)
             unsigned flagWord = node->state;  // src: GUESS (medium) state word
             unsigned prevFlags;  // src: GUESS (medium) value seen before CAS
             do {
@@ -399,7 +399,7 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
     } while (bucketsLeft);
     sub_140fcb2f0(base, 1);  // src: GUESS (low) drain/teardown step (known as BSResource::DrainBucketLists)
     BSResource_EntryDB_BSModelDB_D_pInstance = 0;
-    BSTaskPool_dtor(&base->unkD0);  // src: GUESS (low) destroys member at +0xD0 (BSTaskPool)
+    BSTaskPool_dtor(&base->taskPool);  // src: GUESS (low) destroys member at +0xD0 (BSTaskPool)
     BSResource_IEntryDB_dtor_cd4c0((void**)base);  // src: GUESS (low) base teardown (BSResource::IEntryDB)
     if (flags & 1)
         operator_delete_sized(base, 0x8250);

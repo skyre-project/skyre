@@ -9,9 +9,9 @@ namespace {
 // Struct_1405f4500_tmp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f4500_tmp {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* title;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* bodyText;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f4500_tmp) == 0x20, "Struct_1405f4500_tmp layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1405f4500_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f4500_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f4500_a1) == 0x10, "Struct_1405f4500_a1 layout");
 }
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_1405f4500_a1) == 0x10, "Struct_1405f4500_a1 layout")
 namespace {
 // Struct_1405f4500_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f4500_a5 {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* method;                        // 00  src: GUESS (medium)
+    int thisOffset;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1405f4500_a5) == 0x10, "Struct_1405f4500_a5 layout");
@@ -79,7 +79,7 @@ extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GU
             long long& titleText = v15_s.a;
             int& titleSize = v15_s.b;
             char* fallbackTitle = str_Empty_19;
-            char* unk08 = ((Struct_1405f4500_tmp*)tmp)->unk08;
+            char* unk08 = ((Struct_1405f4500_tmp*)tmp)->title;
             if (unk08)
                 fallbackTitle = unk08;
             BSString_Set_0d710((BSStr*)&titleText, fallbackTitle, 0);
@@ -90,18 +90,18 @@ extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GU
             long long& bodyText = v17_s.a;
             int& bodySize = v17_s.b;
             char* bodyChars = str_Empty_19;
-            char* unk18 = ((Struct_1405f4500_tmp*)tmp)->unk18;
+            char* unk18 = ((Struct_1405f4500_tmp*)tmp)->bodyText;
             if (unk18)
                 bodyChars = unk18;
             BSString_Set_0d710((BSStr*)&bodyText, bodyChars, 0);
 
-            long long r = (*(long long (**)(char*, long long*, unsigned, void*))(requestFunction->unk00))(
-                (char*)(g_pBSPlatform_BSBethesdaPlatform + requestFunction->unk08), &requestCopy, requestFlags, fobj);
+            long long r = (*(long long (**)(char*, long long*, unsigned, void*))(requestFunction->method))(
+                (char*)(g_pBSPlatform_BSBethesdaPlatform + requestFunction->thisOffset), &requestCopy, requestFlags, fobj);
             long long result = r;
             if (r == -1)
                 BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);
             else
-                BNETRequestList_Add((char*)&self->unk08, requestCode, (void*)srcName, (void*)r);
+                BNETRequestList_Add((char*)&self->requestList, requestCode, (void*)srcName, (void*)r);
             return result;
         }
     }

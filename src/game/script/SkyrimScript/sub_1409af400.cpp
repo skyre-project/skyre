@@ -9,7 +9,7 @@ namespace {
 // Struct_1409af400_created: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409af400_created {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409af400_created) == 0x10, "Struct_1409af400_created layout");
 }
@@ -18,11 +18,11 @@ namespace {
 // Struct_1409af400_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409af400_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* handlePolicy;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0xC];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char callbackListBody[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409af400_entry) == 0x30, "Struct_1409af400_entry layout");
 }
@@ -32,7 +32,7 @@ namespace {
 struct Struct_1409af400_entryObj {
     char* unk00;  // 00
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char callbackLists[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409af400_entryObj) == 0x28, "Struct_1409af400_entryObj layout");
 }
@@ -63,7 +63,7 @@ extern "C" bool sub_1409af400(Struct_1409af0d0* cache /* src: GUESS (low) */, un
         found = true;
         unsigned int* keyTail /* src: GUESS (low) */ = keyPair + 2;
         void* cached /* src: GUESS (medium) */ = nullptr;
-        char innerOk /* src: GUESS (medium) */ = BSTHashMap_FindAndAssignRef(&entryObj->unk20, keyTail, &cached);
+        char innerOk /* src: GUESS (medium) */ = BSTHashMap_FindAndAssignRef(&entryObj->callbackLists, keyTail, &cached);
         Struct_1409af400_created* current /* src: GUESS (medium) */ = (Struct_1409af400_created*)cached;
         Struct_1409af400_created* created /* src: GUESS (medium) */ = nullptr;
         Opaque_1409af400_createdOut* createdOut /* src: GUESS (low) */ = nullptr;
@@ -77,37 +77,37 @@ extern "C" bool sub_1409af400(Struct_1409af0d0* cache /* src: GUESS (low) */, un
             Opaque_1409af400_createdOut* newObj /* src: GUESS (medium) */ = (Opaque_1409af400_createdOut*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
             createdOut = newObj;
             if (newObj)
-                created = (Struct_1409af400_created*)SkyrimScript_Internal_CallbackList_ctor(newObj, entry->unk10, entry->unk18, keyTail);
+                created = (Struct_1409af400_created*)SkyrimScript_Internal_CallbackList_ctor(newObj, entry->handlePolicy, entry->unk18, keyTail);
             if (created != current) {
                 Struct_1409af400_created* prev /* src: GUESS (medium) */ = current;
                 if (created) {
                     // Take a reference on the newly created object.
-                    _InterlockedIncrement((volatile long*)created->unk08);
+                    _InterlockedIncrement((volatile long*)created->refCount);
                     entry = (Struct_1409af400_entry*)entryObj;
                 }
                 current = created;
                 cached = created;
                 if (prev) {
                     // Drop our reference on the previous object; destroy it on last release.
-                    if (_InterlockedExchangeAdd((volatile long*)prev->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)prev->refCount, -1) == 1)
                         ((PolymorphicObject*)prev)->DeletingDtor(1);
                     current = (Struct_1409af400_created*)cached;
                     entry = (Struct_1409af400_entry*)entryObj;
                 }
             }
-            BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(&entry->unk28, keyTail, &cached, &createdOut);
+            BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(&entry->callbackListBody, keyTail, &cached, &createdOut);
             *threadSlot = savedSlot;
         }
         SkyrimScript_Internal_CallbackList_AddEvent((SkyrimScript__Internal__CallbackList*)current, dispatchArg);
         if (current) {
             // Release the reference taken for the dispatch; destroy on last release.
-            if (_InterlockedExchangeAdd((volatile long*)current->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)current->refCount, -1) == 1)
                 ((PolymorphicObject*)cached)->DeletingDtor(1);
             entry = (Struct_1409af400_entry*)entryObj;
         }
     }
     // Release the lookup's reference on the entry; destroy on last release.
-    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->unk08, -1) == 1)
+    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
         ((PolymorphicObject*)entryObj)->DeletingDtor(1);
     return found;  // src: GUESS (low)
 }

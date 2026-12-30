@@ -30,7 +30,7 @@ namespace {
 // Struct_140511fd0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140511fd0_p {
     unsigned char _pad_0[0x28];
-    Struct_140511fd0_subObj* unk28;  // 28
+    Struct_140511fd0_subObj* modelData;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511fd0_p) == 0x30, "Struct_140511fd0_p layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140511fd0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511fd0_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511fd0_entry) == 0x10, "Struct_140511fd0_entry layout");
 }
@@ -51,7 +51,7 @@ struct Struct_140511fd0_inner;
 namespace {
 // Struct_140511fd0_flagSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511fd0_flagSrc {
-    void* unk00;  // 00
+    void* enableFlag;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511fd0_flagSrc) == 0x8, "Struct_140511fd0_flagSrc layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140511fd0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511fd0_inner {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511fd0_inner) == 0x130, "Struct_140511fd0_inner layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140511fd0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511fd0_subObj {
     unsigned char _pad_0[0x8];
-    Struct_140511fd0_inner* unk08;  // 08
+    Struct_140511fd0_inner* geometry;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511fd0_subObj) == 0x10, "Struct_140511fd0_subObj layout");
 }
@@ -77,8 +77,8 @@ static_assert(sizeof(Struct_140511fd0_subObj) == 0x10, "Struct_140511fd0_subObj 
 namespace {
 // Struct_140511fd0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511fd0_table {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
     int lockVal;  // 1C  src: GUESS (low)
 };
@@ -132,18 +132,18 @@ extern "C" void sub_140511fd0(Struct_140511fd0_table* table /* src: GUESS (mediu
     } while (lockVal != expected);
 
     unsigned int idx = 0;  // src: GUESS (high)
-    if (table->unk08 > 0) {
+    if (table->count > 0) {
         do {
-            Struct_140511fd0_entry* entry = (Struct_140511fd0_entry*)((char**)table->unk00)[idx];  // src: GUESS (medium)
+            Struct_140511fd0_entry* entry = (Struct_140511fd0_entry*)((char**)table->entries)[idx];  // src: GUESS (medium)
             if (entry && (char*)entry != g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry) {
-                unsigned int state = (entry->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (medium)
+                unsigned int state = (entry->stateFlags & 0x70000000u) + 0xD0000000u;  // src: GUESS (medium)
                 if ((state & 0xEFFFFFFFu) == 0) {
-                    EntryPtr ref(((char**)table->unk00)[idx]);  // src: GUESS (medium)
-                    char* flag = (char*)flagSrc->unk00;  // src: GUESS (medium)
-                    Struct_140511fd0_subObj* subObj = ((Struct_140511fd0_p*)ref.p)->unk28;  // src: GUESS (medium)
+                    EntryPtr ref(((char**)table->entries)[idx]);  // src: GUESS (medium)
+                    char* flag = (char*)flagSrc->enableFlag;  // src: GUESS (medium)
+                    Struct_140511fd0_subObj* subObj = ((Struct_140511fd0_p*)ref.p)->modelData;  // src: GUESS (medium)
                     if (subObj) {
-                        Struct_140511fd0_inner* inner = subObj->unk08;  // src: GUESS (medium)
-                        BSShaderProperty* target = (BSShaderProperty*)inner->unk128;  // src: GUESS (medium)
+                        Struct_140511fd0_inner* inner = subObj->geometry;  // src: GUESS (medium)
+                        BSShaderProperty* target = (BSShaderProperty*)inner->shaderProperty;  // src: GUESS (medium)
                         if (target) {
                             target->SetFlags(0x37, *flag);
                         }
@@ -151,7 +151,7 @@ extern "C" void sub_140511fd0(Struct_140511fd0_table* table /* src: GUESS (mediu
                 }
             }
             ++idx;
-        } while (idx < table->unk08);
+        } while (idx < table->count);
     }
 
     // Release the table lock and fence before returning.

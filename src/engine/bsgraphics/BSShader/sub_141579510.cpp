@@ -9,7 +9,7 @@ namespace {
 // Struct_141579510_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141579510_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -25,11 +25,11 @@ extern "C" void sub_141579510(Struct_141579510_self* self /* src: GUESS (medium)
     try {
         int** entries = (int**)self->entries;  // src: GUESS (medium)
         if (!entries) {
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->capacity = 0;
             self->unk0C = 0;
             return;
         }
-        int remaining = self->unk04;  // src: GUESS (medium)
+        int remaining = self->capacity;  // src: GUESS (medium)
         if (remaining) {
             do {
                 --remaining;
@@ -48,7 +48,7 @@ extern "C" void sub_141579510(Struct_141579510_self* self /* src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-        *(long long*)&self->unk04 = 0;
+        *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->unk0C = 0;
     } catch (...) {

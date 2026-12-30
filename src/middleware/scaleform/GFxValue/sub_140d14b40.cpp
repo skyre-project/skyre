@@ -13,9 +13,9 @@ namespace {
 // Struct_140d14b40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14b40_entry {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long callback;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char userData[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d14b40_entry) == 0x40, "Struct_140d14b40_entry layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d14b40_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14b40_arr {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d14b40_arr) == 0x10, "Struct_140d14b40_arr layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140d14b40_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14b40_p0 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d14b40_p0) == 0x14, "Struct_140d14b40_p0 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140d14b40_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14b40_p1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d14b40_p1) == 0x14, "Struct_140d14b40_p1 layout");
 }
@@ -140,10 +140,10 @@ extern "C" char sub_140d14b40(GASObject* owner /* src: GUESS (medium) */, GASStr
     }
 
     Struct_140d14b40_arr* arr;
-    if (it.first && (arr = (Struct_140d14b40_arr*)*(char**)it.first) != nullptr && it.second <= arr->unk08) {
+    if (it.first && (arr = (Struct_140d14b40_arr*)*(char**)it.first) != nullptr && it.second <= arr->sizeMask) {
         Struct_140d14b40_entry* entry = (Struct_140d14b40_entry*)((Struct_140d14b40_arr_el*)arr)[it.second].unk00;
-        GASFunctionRefBase_Assign(&entry->unk20, &prop.v0);
-        GASValue_assign((unsigned char*)&entry->unk38, val);
+        GASFunctionRefBase_Assign(&entry->callback, &prop.v0);
+        GASValue_assign((unsigned char*)&entry->userData, val);
     } else {
         IterPair ins;
         ins.first = a3;
@@ -158,9 +158,9 @@ extern "C" char sub_140d14b40(GASObject* owner /* src: GUESS (medium) */, GASStr
     if ((f & 2) == 0) {
         Struct_140d14b40_p0* ownedFn = (Struct_140d14b40_p0*)prop.v0;
         if (ownedFn) {
-            uint32_t rc = ownedFn->unk10;
+            uint32_t rc = ownedFn->refCount;
             if ((rc & 0x3FFFFFF) != 0) {
-                ownedFn->unk10 = rc - 1;
+                ownedFn->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)ownedFn);
                 f = prop.flags;
             }
@@ -170,9 +170,9 @@ extern "C" char sub_140d14b40(GASObject* owner /* src: GUESS (medium) */, GASStr
     if ((f & 1) == 0) {
         Struct_140d14b40_p1* ownedFrame = (Struct_140d14b40_p1*)prop.v1;
         if (ownedFrame) {
-            uint32_t rc = ownedFrame->unk10;
+            uint32_t rc = ownedFrame->refCount;
             if ((rc & 0x3FFFFFF) != 0) {
-                ownedFrame->unk10 = rc - 1;
+                ownedFrame->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)ownedFrame);
             }
         }

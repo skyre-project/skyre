@@ -5,12 +5,12 @@ namespace {
 // Struct_14127d2a0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14127d2a0_e {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* end;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* otherBegin;                        // 18  src: GUESS (low)
+    char* otherEnd;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* platforms;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127d2a0_e) == 0x38, "Struct_14127d2a0_e layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14127d2a0_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14127d2a0_rec {
     unsigned char _pad_0[0x68];
-    long long unk68;  // 68
+    long long modifiedTime;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x98];
 };
 static_assert(sizeof(Struct_14127d2a0_rec) == 0x108, "Struct_14127d2a0_rec layout");
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_14127d2a0_rec) == 0x108, "Struct_14127d2a0_rec layou
 namespace {
 // Struct_14127d2a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127d2a0_a1 {
-    char* unk00;                        // 00
-    long long unk08;                    // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127d2a0_a1) == 0x10, "Struct_14127d2a0_a1 layout");
 }
@@ -37,23 +37,23 @@ extern "C" bool BSPlatform_IsForCurrentPlatform(void* p);  // 1412b4de0
 extern "C" void SetContentVersion(void* a, long long q, void* p);  // 140ce7e10
 
 extern "C" void sub_14127d2a0(Struct_14127d2a0_a1* self /* src: GUESS (medium) */, void* versionOut /* src: GUESS (medium) */) {
-    Struct_14127d2a0_e* e = (Struct_14127d2a0_e*)self->unk00;
-    char* end = (char*)e + 0x38 * self->unk08;
+    Struct_14127d2a0_e* e = (Struct_14127d2a0_e*)self->entries;
+    char* end = (char*)e + 0x38 * self->count;
     long long mx = 0;
     if ((char*)e != end) {
         do {
-            if (BSPlatform_IsForCurrentPlatform(e->unk30)) {
+            if (BSPlatform_IsForCurrentPlatform(e->platforms)) {
                 char* begin = *(char**)e;
-                long long n = (e->unk08 - begin) / 0x108;
+                long long n = (e->end - begin) / 0x108;
                 if (n == 0) {
-                    begin = e->unk18;
-                    n = (e->unk20 - begin) / 0x108;
+                    begin = e->otherBegin;
+                    n = (e->otherEnd - begin) / 0x108;
                 }
                 char* stop = begin + 0x108 * n;
                 if (begin != stop) {
                     Struct_14127d2a0_rec* rec = (Struct_14127d2a0_rec*)(begin + 0x50);
                     do {
-                        long long v = rec->unk68;
+                        long long v = rec->modifiedTime;
                         if (mx < v) {
                             mx = v;
                             char* ptr = (char*)rec;

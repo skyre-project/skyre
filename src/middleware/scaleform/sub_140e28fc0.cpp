@@ -6,7 +6,7 @@
 namespace {
 // Struct_140e28fc0_v6_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e28fc0_v6_el {
-    unsigned char unk00;                // 00
+    unsigned char fillType;                // 00  src: GUESS (medium)
     unsigned char _pad_1[0x37];         // 01
 };
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_140e28fc0_rdx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e28fc0_rdx {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int leftStyle;                          // 10  src: GUESS (medium)
+    int rightStyle;                          // 14  src: GUESS (medium)
+    int lineStyle;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e28fc0_rdx) == 0x20, "Struct_140e28fc0_rdx layout");
@@ -52,17 +52,17 @@ extern "C" int sub_140e28fc0(GFxShapeBase* shape /* src: GUESS (medium) */, GCom
         return m1;
     char* pathsPages = (char*)compound->Paths_Pages;
     Struct_140e28fc0_rdx* rdx = (Struct_140e28fc0_rdx*)*(char**)pathsPages;
-    int ebx = rdx->unk10;
-    int r8d = rdx->unk14;
+    int ebx = rdx->leftStyle;
+    int r8d = rdx->rightStyle;
     if ((ebx ^ r8d) >= 0)
         return m1;
-    if (rdx->unk18 >= 0)
+    if (rdx->lineStyle >= 0)
         return m1;
     int styleCount = 0;
     ebx = (ebx < 0) ? r8d : ebx;
     char* fillStyles = (char*)(*(long long (**)(void*, int*))((Struct_140e28fc0_unk00*)p->__vftable)->unk48)(shape, &styleCount);
     if (ebx < styleCount) {
-        unsigned char al = ((Struct_140e28fc0_v6_el*)fillStyles)[ebx].unk00 - 0x41;
+        unsigned char al = ((Struct_140e28fc0_v6_el*)fillStyles)[ebx].fillType - 0x41;
         if (al & 0xFD)
             ebx = m1;
     }

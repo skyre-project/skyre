@@ -6,15 +6,15 @@
 namespace {
 // Struct_141247d00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141247d00_self {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int minX;                 // 00  src: GUESS (medium)
+    unsigned int minY;                 // 04  src: GUESS (medium)
+    unsigned int minZ;                 // 08  src: GUESS (medium)
+    unsigned int maxX;                 // 0C  src: GUESS (medium)
+    unsigned int maxY;                 // 10  src: GUESS (medium)
+    unsigned int maxZ;                 // 14  src: GUESS (medium)
+    unsigned int capacityFlags;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x7C];
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int type;                  // A0  // src: FO4_PDB (confidence: medium) (VelocityObstacle::ObstaclePolygon::eType)
 };
 static_assert(sizeof(Struct_141247d00_self) == 0xA4, "Struct_141247d00_self layout");
@@ -56,16 +56,16 @@ unsigned int* VelocityObstacle__ObstaclePolygon::ObstaclePolygon() {
     SKD_FN(141247d00);
     Struct_141247d00_self* self /* src: GUESS (high) */ = (Struct_141247d00_self*)this;
     // +0x0..+0x14: float bounds, min = +FLT_MAX (0x7F7FFFFF) and max = -FLT_MAX (0xFF7FFFFF)
-    self->unk00 = 0x7F7FFFFF;
-    self->unk04 = 0x7F7FFFFF;
-    self->unk08 = 0x7F7FFFFF;
-    self->unk0C = 0xFF7FFFFF;
-    self->unk10 = 0xFF7FFFFF;
-    self->unk14 = 0xFF7FFFFF;
+    self->minX = 0x7F7FFFFF;
+    self->minY = 0x7F7FFFFF;
+    self->minZ = 0x7F7FFFFF;
+    self->maxX = 0xFF7FFFFF;
+    self->maxY = 0xFF7FFFFF;
+    self->maxZ = 0xFF7FFFFF;
     // +0x18: sentinel word
-    self->unk18 = 0x80000000;
+    self->capacityFlags = 0x80000000;
     // +0x98: embedded sub-object initialised by sub_140ce0970
-    BSTArrayBase_ctor(&self->unk98);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->size);  // src: GUESS (low)
     // +0xA0: init flag
     self->type = 1;
     return (unsigned int*)self;  // src: GUESS (low)

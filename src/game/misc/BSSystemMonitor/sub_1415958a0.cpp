@@ -5,7 +5,7 @@
 namespace {
 // Struct_1415958a0_stats: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415958a0_stats {
-    void* unk00;  // 00
+    void* totals;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415958a0_stats) == 0x8, "Struct_1415958a0_stats layout");
 }
@@ -14,8 +14,8 @@ namespace {
 // Struct_1415958a0_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415958a0_data {
     unsigned char _pad_0[0x158];
-    unsigned short unk158;              // 158
-    unsigned short unk15A;              // 15A
+    unsigned short triangleCount;              // 158  src: GUESS (medium)
+    unsigned short vertexCount;              // 15A  src: GUESS (medium)
     unsigned char _pad_15C[0x4];
 };
 static_assert(sizeof(Struct_1415958a0_data) == 0x160, "Struct_1415958a0_data layout");
@@ -25,9 +25,9 @@ namespace {
 // Struct_1415958a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415958a0_dst {
     unsigned char _pad_0[0x110];
-    unsigned long long unk110;          // 110
-    unsigned long long unk118;          // 118
-    unsigned int unk120;                // 120
+    unsigned long long vertexTotal;          // 110  src: GUESS (medium)
+    unsigned long long triangleTotal;          // 118  src: GUESS (medium)
+    unsigned int geometryCount;                // 120  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1415958a0_dst) == 0x128, "Struct_1415958a0_dst layout");
@@ -56,10 +56,10 @@ extern "C" unsigned int sub_1415958a0(void* root /* src: GUESS (medium) */, Stru
         Struct_1415958a0_data* data = (Struct_1415958a0_data*)(*(char* (**)(void*))(*(char**)geom + 0x48))(geom);  // src: GUESS (medium)
         if (data) {
             // Stats block: +0x110 vertex total, +0x118 triangle total, +0x120 geometry count.
-            Struct_1415958a0_dst* dst = (Struct_1415958a0_dst*)stats->unk00;  // src: GUESS (medium)
-            dst->unk110 += data->unk15A;
-            dst->unk118 += data->unk158;
-            ++dst->unk120;
+            Struct_1415958a0_dst* dst = (Struct_1415958a0_dst*)stats->totals;  // src: GUESS (medium)
+            dst->vertexTotal += data->vertexCount;
+            dst->triangleTotal += data->triangleCount;
+            ++dst->geometryCount;
         }
         return 0;
     }

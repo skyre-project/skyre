@@ -14,7 +14,7 @@
 namespace {
 // Struct_140eb1430_PathFollowerStatePlayIdle_LoadGame_static_BSFixedString: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140eb1430_PathFollowerStatePlayIdle_LoadGame_static_BSFixedString {
-    unsigned int unk00;                 // 00
+    unsigned int refCount;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -22,7 +22,7 @@ struct Struct_140eb1430_PathFollowerStatePlayIdle_LoadGame_static_BSFixedString 
 namespace {
 // Struct_140eb1430_pool: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140eb1430_pool {
-    unsigned char unk00[0x10];  // 00
+    unsigned char refCount[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ struct Opaque_140eb1430_pDVar16_set;
 namespace {
 // Struct_140eb1430_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb1430_cur {
-    long long unk00;                    // 00
+    long long next;                    // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -60,8 +60,8 @@ static_assert(sizeof(Struct_140eb1430_cur) == 0x10, "Struct_140eb1430_cur layout
 namespace {
 // Struct_140eb1430_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb1430_p {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char firstChar;                // 00  src: GUESS (medium)
+    unsigned char nextChar;                // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140eb1430_p) == 0x8, "Struct_140eb1430_p layout");
@@ -103,7 +103,7 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
         *dst = 0;
         goto LAB_18b8;
     }
-    if ((char)str->unk00 == '\0') {
+    if ((char)str->firstChar == '\0') {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);
         if (tls->initThreadEpoch < PathFollowerStatePlayIdle_LoadGame_guard &&
             (_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard), PathFollowerStatePlayIdle_LoadGame_guard == -1)) {
@@ -116,11 +116,11 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
         }
         long long pool = PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
         entry = (Struct_140eb1430_entry*)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString + -0x18);
-        crcCS = *(unsigned*)&((Struct_140eb1430_PathFollowerStatePlayIdle_LoadGame_static_BSFixedString*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString)[-1].unk00;
+        crcCS = *(unsigned*)&((Struct_140eb1430_PathFollowerStatePlayIdle_LoadGame_static_BSFixedString*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString)[-1].refCount;
         do {
             if (0x7ffe < (crcCS & 0x7fff))
                 goto LAB_18a1;
-            exchResult = _InterlockedCompareExchange((long*)&((Struct_140eb1430_pool*)pool)[-1].unk00[0], crcCS + 1, crcCS);
+            exchResult = _InterlockedCompareExchange((long*)&((Struct_140eb1430_pool*)pool)[-1].refCount[0], crcCS + 1, crcCS);
             casRetry = exchResult != crcCS;
             crcCS = exchResult;
         } while (casRetry);
@@ -195,7 +195,7 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
                     } else {
                         if (prevMatch == 0 && _stricmp((char*)entryStr, (char*)str) == 0)
                             prevMatch = cur;
-                        entry = (Struct_140eb1430_entry*)cur->unk00;
+                        entry = (Struct_140eb1430_entry*)cur->next;
                     }
                 } else {
                     entry = (Struct_140eb1430_entry*)*(long long*)entry;
@@ -216,8 +216,8 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
                 } while (casRetry);
             } else {
                 BSStringPool_CreateEntry_b28a0((long long**)&entry, (char*)str, (long long*)(long long)crcCI, (long long*)(long long)strLen, lenPlus1 + 1, 0);  // src: GUESS (low)
-                *(long long*)entry = prevMatch->unk00;
-                prevMatch->unk00 = (long long)entry;
+                *(long long*)entry = prevMatch->next;
+                prevMatch->next = (long long)entry;
                 lockPtr = lockA;
             }
         }

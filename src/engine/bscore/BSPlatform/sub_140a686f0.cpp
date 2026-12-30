@@ -12,7 +12,7 @@ namespace {
 struct Struct_140a686f0_entry {
     void* entryName;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x40];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a686f0_entry) == 0x50, "Struct_140a686f0_entry layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140a686f0_impl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a686f0_impl {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* owner;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a686f0_impl) == 0x10, "Struct_140a686f0_impl layout");
 }
@@ -103,7 +103,7 @@ extern "C" __int64 sub_140a686f0(Struct_140a67fa0* self /* src: GUESS (medium) *
         if (srcRec.s2.data)
             s2Name = srcRec.s2.data;
         BSString_Set_0d710(&copyRec.s2, s2Name, 0);
-        BSPlatform_ContentId_assign(&entry->unk48, &copyRec);
+        BSPlatform_ContentId_assign(&entry->contentId, &copyRec);
         BSPlatform_ContentId_dtor(&copyRec);
         BSPlatform_ContentId_dtor(&srcRec);
     }
@@ -124,7 +124,7 @@ extern "C" __int64 sub_140a686f0(Struct_140a67fa0* self /* src: GUESS (medium) *
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_140a686f0_impl* impl = (Struct_140a686f0_impl*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) _Func_impl allocation
             impl->unk00 = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
-            impl->unk08 = owner;
+            impl->owner = owner;
             BSTHashMap_CopyFrom_84950((char**)impl + 2, &contentCopy);
             task.ptr = impl;
             BSTArray_Destroy_85610(&contentCopy);

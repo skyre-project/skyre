@@ -6,8 +6,8 @@ namespace {
 // Struct_1413c58a0_string: the text object as this function uses it; src: SHAPE (a view, class not known)
 struct Struct_1413c58a0_string {
     char* unk00;                        // 00
-    unsigned long long unk08;           // 08  length, zero means empty
-    char unk10;                         // 10  first character of the buffer
+    unsigned long long length;           // 08  length, zero means empty  src: GUESS (medium)
+    char inlineText;                         // 10  first character of the buffer  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1413c58a0_string) == 0x18, "Struct_1413c58a0_string layout");
@@ -31,10 +31,10 @@ extern "C" void FixedString_Append_28a50(Struct_1413c58a0_string* self, const ch
 
 extern "C" void sub_1413c58a0(Struct_1413c58a0_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
     Struct_1413c58a0_string* str = &self->unk23028->unk2B0;
-    if (str->unk08 != 0)
+    if (str->length != 0)
         return;
     // Retail writes the length again although it is already zero; keep both writes.
-    str->unk08 = 0;
-    str->unk10 = 0;
+    str->length = 0;
+    str->inlineText = 0;
     FixedString_Append_28a50(str, text);
 }

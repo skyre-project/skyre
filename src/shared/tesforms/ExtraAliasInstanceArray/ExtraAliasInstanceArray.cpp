@@ -149,8 +149,8 @@ static_assert(sizeof(Struct_1401879d0_alias) == 0x18, "Struct_1401879d0_alias la
 namespace {
 // Struct_1401884a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401884a0_entry {
-    void* unk00;                        // 00
-    Struct_1401884a0_unk08* unk08;      // 08
+    void* quest;                        // 00  src: GUESS (medium)
+    Struct_1401884a0_unk08* alias;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401884a0_entry) == 0x10, "Struct_1401884a0_entry layout");
 }
@@ -159,8 +159,8 @@ namespace {
 // Struct_1401884a0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401884a0_ref {
     unsigned char _pad_0[0x20];
-    Struct_1401884a0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1401884a0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401884a0_ref) == 0x30, "Struct_1401884a0_ref layout");
 }
@@ -367,7 +367,7 @@ struct Struct_1401880b0_self {
     unsigned char _pad_0[0x10];
     void* aliases;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int aliasCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1401880b0_self) == 0x28, "Struct_1401880b0_self layout");
@@ -383,9 +383,9 @@ static_assert(sizeof(Struct_1401880b0_pkgPrinterVtbl) == 0x38, "Struct_1401880b0
 namespace {
 // Struct_1401880b0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401880b0_result {
-    void* unk00;  // 00
+    void* packages;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int packageCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401880b0_result) == 0x18, "Struct_1401880b0_result layout");
@@ -402,8 +402,8 @@ namespace {
 // Struct_1401880b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401880b0_entry {
     void* quest;                          // 00  src: GUESS (low)
-    Struct_1401880b0_entry_unk08* unk08;  // 08
-    void* unk10;                          // 10
+    Struct_1401880b0_entry_unk08* alias;  // 08  src: GUESS (medium)
+    void* packageArray;                          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401880b0_entry) == 0x18, "Struct_1401880b0_entry layout");
 }
@@ -762,20 +762,20 @@ int ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* replacement /* src: G
         do {
             Struct_1401884a0_entry* entry = (Struct_1401884a0_entry*)this->aliases.items[index];  // src: GUESS (medium)
             char handleBuf[8];  // src: GUESS (low)
-            unsigned* handle = TESQuest_GetAliasedRef((char*)entry->unk00, (unsigned*)handleBuf, entry->unk08->unk18);  // src: GUESS (low)
+            unsigned* handle = TESQuest_GetAliasedRef((char*)entry->quest, (unsigned*)handleBuf, entry->alias->unk18);  // src: GUESS (low)
             char* refOut = 0;  // src: GUESS (low)
             result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &refOut);
             Struct_1401884a0_ref* ref = (Struct_1401884a0_ref*)refOut;  // src: GUESS (medium)
             if (replacement && refOut != (char*)replacement) {
                 char replBuf[8];  // src: GUESS (low)
                 unsigned* newHandle = replacement->GetHandle((unsigned*)replBuf);  // src: GUESS (low)
-                BGSRefAlias_RemoveFromRef((long long)entry->unk08, (int*)newHandle);
+                BGSRefAlias_RemoveFromRef((long long)entry->alias, (int*)newHandle);
                 --index;
             }
             if (ref) {
-                long rc = _InterlockedExchangeAdd((volatile long*)&ref->unk28, -1) - 1;
+                long rc = _InterlockedExchangeAdd((volatile long*)&ref->handleRefCount, -1) - 1;
                 if ((rc & 0x3FF) == 0)
-                    ((NiRefObject*)&ref->unk20)->DeleteThis();
+                    ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
             }
             ++index;
         } while (index < this->aliases.size);
@@ -1033,22 +1033,22 @@ long long ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(long long* printer
     Struct_1401880b0_self* self /* src: GUESS (low) */ = (Struct_1401880b0_self*)this;
     LockGuard_1401880b0 lock((char*)((Struct_1401880b0_self_2*)self)->lock);  // src: GUESS (high) lock at +0x28 per comment
     Struct_1401880b0_result* result = 0;  // src: GUESS (medium) returned package pointer
-    for (unsigned questIdx = 0; questIdx < self->unk20; questIdx++) {  // src: GUESS (high) loop over count at +0x20
+    for (unsigned questIdx = 0; questIdx < self->aliasCount; questIdx++) {  // src: GUESS (high) loop over count at +0x20
         Struct_1401880b0_entry* entry = (Struct_1401880b0_entry*)((void***)self->aliases)[questIdx];  // src: GUESS (medium) entry in array at +0x10
-        char* aliasName = entry->unk08->unk08;  // src: GUESS (medium) alias name string
+        char* aliasName = entry->alias->unk08;  // src: GUESS (medium) alias name string
         char* printerVtbl = (char*)*printer;  // src: GUESS (medium) printer vtable
         char* quest = (char*)entry->quest;  // src: GUESS (medium) quest object
         long long questName = (*(long long (**)(void*))(*(char**)quest + 0x190))(quest);  // src: GUESS (medium) quest name via virtual 0x190
         (*(void (**)(long long*, int, int, const char*, ...))(printerVtbl + 0x30))(printer, 0, 1, "Quest: %s(Alias: %s) Package List ", questName, aliasName);
-        result = (Struct_1401880b0_result*)entry->unk10;
+        result = (Struct_1401880b0_result*)entry->packageArray;
         if (result) {
-            for (unsigned pkgIdx = 0; pkgIdx < result->unk10; pkgIdx++) {  // src: GUESS (high) loop over package count at +0x10
-                void* package = ((void**)result->unk00)[pkgIdx];  // src: GUESS (medium) package entry
+            for (unsigned pkgIdx = 0; pkgIdx < result->packageCount; pkgIdx++) {  // src: GUESS (high) loop over package count at +0x10
+                void* package = ((void**)result->packages)[pkgIdx];  // src: GUESS (medium) package entry
                 if (package) {
                     char* pkgPrinterVtbl = (char*)*printer;  // src: GUESS (medium) printer vtable
                     long long packageName = (*(long long (**)(void*))(*(char**)package + 0x190))(package);  // src: GUESS (medium) package name via virtual 0x190
                     (*(void (**)(long long*, int, int, const char*, ...))(pkgPrinterVtbl + 0x30))(printer, 0, 1, "Pack %s", packageName);
-                    result = (Struct_1401880b0_result*)entry->unk10;
+                    result = (Struct_1401880b0_result*)entry->packageArray;
                 }
             }
         }

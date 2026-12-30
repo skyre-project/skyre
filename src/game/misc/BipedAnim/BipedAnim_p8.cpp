@@ -19,7 +19,7 @@ namespace {
 // Struct_14021ce30_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021ce30_ret {
     unsigned char _pad_0[0xC0];
-    void* unkC0;  // C0
+    void* objectPalette;  // C0  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_14021ce30_ctl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021ce30_ctl {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14021ce30_ctl) == 0x10, "Struct_14021ce30_ctl layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_14021ce30_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021ce30_link {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021ce30_link) == 0xC, "Struct_14021ce30_link layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14021ce30_parentObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021ce30_parentObj {
     void* unk00;                        // 00
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* link;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021ce30_parentObj) == 0x38, "Struct_14021ce30_parentObj layout");
@@ -73,9 +73,9 @@ namespace {
 // Struct_14021ce30_nodeScene: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021ce30_nodeScene {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14021ce30_nodeScene) == 0x128, "Struct_14021ce30_nodeScene layout");
@@ -160,13 +160,13 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
             } else {
                 Struct_14021ce30_parentObj* parentObj = (Struct_14021ce30_parentObj*)(*(char**)&this->root->parent);  // src: GUESS (medium)
                 if (parentObj) {
-                    _InterlockedIncrement((volatile long*)&parentObj->unk08);
+                    _InterlockedIncrement((volatile long*)&parentObj->refCount);
                     attachParent = owned = (char*)parentObj;
                     if (!(long long)((NiObject*)parentObj)->AsFadeNode()) {
                         Struct_14021ce30_link* link = (Struct_14021ce30_link*)parentObj->link;  // src: GUESS (low)
                         if ((char*)parentObj != (char*)link) {
                             if (link)
-                                _InterlockedIncrement((volatile long*)&link->unk08);
+                                _InterlockedIncrement((volatile long*)&link->refCount);
                             owned = (char*)link;
                             releaseRef((char*)parentObj);
                             attachParent = owned;
@@ -176,11 +176,11 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
             }
             if (nodeScene) {
                 unsigned i = 0;  // src: GUESS (high) (child index)
-                if (nodeScene->unk122) {
+                if (nodeScene->childCount) {
                     do {
-                        NiNode* child = (NiNode*)((char**)nodeScene->unk118)[i++];  // src: GUESS (high)
+                        NiNode* child = (NiNode*)((char**)nodeScene->children)[i++];  // src: GUESS (high)
                         clone = (NiAVObject*)BipedAnim_AttachSkinnedObject((char*)this, (char*)child, 0, slotIndex, useFlag, flagByte, extra);
-                    } while (i < nodeScene->unk122);
+                    } while (i < nodeScene->childCount);
                 }
             } else {
                 clone = (NiAVObject*)BipedAnim_AttachSkinnedObject((char*)this, (char*)result, attachParent, slotIdx, useFlag, flagByte, extra);
@@ -190,7 +190,7 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
                     void** links = (void**)NiObjectNET_GetController((char*)result, NiControllerManager_ms_RTTI);  // src: GUESS (medium) (extra-data links)
                     if (links) {
                         clone->PrependController((NiTimeController*)links);
-                        Struct_14021ce30_controller* controller = (Struct_14021ce30_controller*)((Struct_14021ce30_ret*)links)->unkC0;  // src: GUESS (medium)
+                        Struct_14021ce30_controller* controller = (Struct_14021ce30_controller*)((Struct_14021ce30_ret*)links)->objectPalette;  // src: GUESS (medium)
                         if (controller)
                             ((void (*)(void*, void*))(*(const NiDefaultAVObjectPalette_vtbl**)controller)->SetScene)(controller, clone);
                     }
@@ -208,7 +208,7 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
     }
     if (handle) {
         Struct_14021ce30_ctl* ctl = (Struct_14021ce30_ctl*)(handle + 0x20);  // src: GUESS (medium) (handle control block)
-        if (((_InterlockedExchangeAdd((volatile long*)&ctl->unk08, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd((volatile long*)&ctl->refCount, -1) - 1) & 0x3ff) == 0)
             ((NiRefObject*)ctl)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
     }
     return (NiNode*)result;

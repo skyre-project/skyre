@@ -29,7 +29,7 @@ namespace {
 // Struct_1409e8b80_boundKey: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e8b80_boundKey {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e8b80_boundKey) == 0x10, "Struct_1409e8b80_boundKey layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1409e8b80_foundObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e8b80_foundObject {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e8b80_foundObject) == 0x10, "Struct_1409e8b80_foundObject layout");
 }
@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_1409e8b80_foundObject) == 0x10, "Struct_1409e8b80_fo
 namespace {
 // Struct_1409e8b80_foundRefCount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e8b80_foundRefCount {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e8b80_foundRefCount) == 0x10, "Struct_1409e8b80_foundRefCount layout");
 }
@@ -90,7 +90,7 @@ extern "C" u64* sub_1409e8b80(u64* result /* src: GUESS (medium) */, u64 typeInf
     u64 foundObject = 0;  // src: GUESS (medium)
     void* policy = vm->GetObjectHandlePolicy1();  // src: GUESS (medium)
     void* handle = (void*)((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(0x68, (void*)typeInfoRecord);  // src: GUESS (medium)
-    bool lookupFailed = ((char (*)(char*, void*, u64, u64*, int))(*(BSScript__IVirtualMachine_vtbl**)vm)->FindBoundObject)((char*)vm, handle, ((Struct_1409e8b80_boundKey*)boundKey)->unk08, &foundObject, 1) ||  // src: GUESS (low)
+    bool lookupFailed = ((char (*)(char*, void*, u64, u64*, int))(*(BSScript__IVirtualMachine_vtbl**)vm)->FindBoundObject)((char*)vm, handle, ((Struct_1409e8b80_boundKey*)boundKey)->name, &foundObject, 1) ||  // src: GUESS (low)
                         !((char (*)(char*, u64, u64*))(*(BSScript__IVirtualMachine_vtbl**)vm)->CreateObject2)((char*)vm, boundKey + 8, &foundObject);
     u64 found = foundObject;  // src: GUESS (medium)
     if (!lookupFailed) {
@@ -101,13 +101,13 @@ extern "C" u64* sub_1409e8b80(u64* result /* src: GUESS (medium) */, u64 typeInf
         unsigned typeId = 0;  // src: GUESS (low)
         volatile Struct_1409e8b80_foundRefCount* foundRefCount = nullptr;  // src: GUESS (medium)
         BSScript__ObjectTypeInfo* foundObjBase = nullptr;  // src: GUESS (medium)
-        BSScript__ObjectTypeInfo* foundObjRaw = (BSScript__ObjectTypeInfo*)((Struct_1409e8b80_foundObject*)foundObject)->unk08;  // src: GUESS (medium)
+        BSScript__ObjectTypeInfo* foundObjRaw = (BSScript__ObjectTypeInfo*)((Struct_1409e8b80_foundObject*)foundObject)->typeInfo;  // src: GUESS (medium)
         if (foundObjRaw) {
             foundRefCount = (Struct_1409e8b80_foundRefCount*)foundObjRaw;
             _InterlockedIncrement((volatile long*)foundObjRaw);
             foundObjBase = foundObjRaw;
         }
-        if (vm->GetTypeIDForScriptObject((void*)&foundRefCount->unk08, &typeId)) {
+        if (vm->GetTypeIDForScriptObject((void*)&foundRefCount->name, &typeId)) {
             u64 handle2 = (u64)(void*)((BSScript__IObjectHandlePolicy*)policy2)->GetHandleForObject(0x68, (void*)typeInfoRecord);  // src: GUESS (low)
             if (((BSScript__IObjectHandlePolicy*)policy2)->HandleIsType(typeId, handle2) ||
                 handle2 == (u64)(void*)((BSScript__IObjectHandlePolicy*)policy2)->EmptyHandle()) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -115,7 +115,7 @@ extern "C" u64* sub_1409e8b80(u64* result /* src: GUESS (medium) */, u64 typeInf
                 binder->BindObject(&foundObject, (void*)handle2);
             }
         }
-        if (foundRefCount && _InterlockedExchangeAdd(&foundRefCount->unk00, -1) == 1) {
+        if (foundRefCount && _InterlockedExchangeAdd(&foundRefCount->refCount, -1) == 1) {
             foundObjBase->Destruct_141491e00();
             operator_delete_sized(foundObjBase, 0x38);
         }

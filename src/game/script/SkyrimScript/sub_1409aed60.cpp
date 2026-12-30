@@ -11,8 +11,8 @@ namespace {
 // Struct_1409aed60_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409aed60_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* callbackList;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409aed60_cur) == 0x18, "Struct_1409aed60_cur layout");
 }
@@ -21,10 +21,10 @@ namespace {
 // Struct_1409aed60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409aed60_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int formId;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x10];
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int capacity;                 // 2C  src: GUESS (medium)
+    unsigned int freeCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x14];
     void* entries;  // 48  src: GUESS (low)
 };
@@ -35,9 +35,9 @@ extern "C" int BSStream_WriteUInt32(void* self, unsigned int value);  // 1409b0c
 extern "C" bool SkyrimScript_Internal_CallbackList_Load(SkyrimScript__Internal__CallbackList* a, void* b, void* c);  // 1409adfc0
 
 extern "C" bool sub_1409aed60(Struct_1409aed60_self* self /* src: GUESS (medium) */, SkyrimScript__SaveFileHandleReaderWriter* other /* src: GUESS (low) */, SaveStorageWrapper* ctx /* src: GUESS (low) */) {
-    if (!GameScript_WriteFormIDToSave(ctx, self->unk18))
+    if (!GameScript_WriteFormIDToSave(ctx, self->formId))
         return 0;
-    unsigned checkResult = BSStream_WriteUInt32(ctx, self->unk2C - self->unk30);  // src: GUESS (medium)
+    unsigned checkResult = BSStream_WriteUInt32(ctx, self->capacity - self->freeCount);  // src: GUESS (medium)
     if (checkResult)
         return 0;
     char* entries = (char*)self->entries;  // src: GUESS (medium)
@@ -49,26 +49,26 @@ extern "C" bool sub_1409aed60(Struct_1409aed60_self* self /* src: GUESS (medium)
     if (entries) {
         bool found = false;  // src: GUESS (medium)
         cur = (Struct_1409aed60_cur*)entries;
-        limit = entries + 0x18ULL * self->unk2C;
+        limit = entries + 0x18ULL * self->capacity;
         do {
             if ((char*)cur >= limit)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = true;
             else
                 ++cur;
         } while (!found);
-        entriesEnd = entries + 0x18ULL * self->unk2C;
+        entriesEnd = entries + 0x18ULL * self->capacity;
     }
     while ((char*)cur != entriesEnd) {
         if (keepGoing != 1)
             break;
         SkyrimScript__Internal__CallbackList* child;  // src: GUESS (medium)
-        allPassed = allPassed && (child = (SkyrimScript__Internal__CallbackList*)cur->unk08) != 0 && SkyrimScript_Internal_CallbackList_Load(child, other, ctx);  // src: GUESS (low)
+        allPassed = allPassed && (child = (SkyrimScript__Internal__CallbackList*)cur->callbackList) != 0 && SkyrimScript_Internal_CallbackList_Load(child, other, ctx);  // src: GUESS (low)
         keepGoing = allPassed;
         do
             ++cur;
-        while ((char*)cur < limit && !cur->unk10);
+        while ((char*)cur < limit && !cur->next);
     }
     return allPassed;  // src: GUESS (low)
 }

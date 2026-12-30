@@ -30,8 +30,8 @@ namespace {
 // Struct_140818f00_BSTestObjects_pColorA: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140818f00_BSTestObjects_pColorA {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int green;                 // 04  src: GUESS (medium)
+    unsigned int blue;                 // 08  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -287,8 +287,8 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
         if (node != 0) {
             long long paletteOff = (long long)(*(unsigned*)((Struct_140818d00*)this) % 10) * 0x10;  // src: GUESS (medium) -- palette entry
             unsigned tintA = *(unsigned*)(BSTestObjects_pColorA + paletteOff);  // src: GUESS (medium)
-            unsigned tintB = ((Struct_140818f00_BSTestObjects_pColorA*)((char*)BSTestObjects_pColorA + paletteOff))->unk04;  // src: GUESS (medium)
-            unsigned tintC = ((Struct_140818f00_BSTestObjects_pColorA*)((char*)BSTestObjects_pColorA + paletteOff))->unk08;  // src: GUESS (medium)
+            unsigned tintB = ((Struct_140818f00_BSTestObjects_pColorA*)((char*)BSTestObjects_pColorA + paletteOff))->green;  // src: GUESS (medium)
+            unsigned tintC = ((Struct_140818f00_BSTestObjects_pColorA*)((char*)BSTestObjects_pColorA + paletteOff))->blue;  // src: GUESS (medium)
             struct {
                 unsigned a, b, c;
             } tint = {tintA, tintB, tintC};  // src: GUESS (medium)

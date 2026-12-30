@@ -8,7 +8,7 @@ namespace {
 // Struct_14129c020_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129c020_ent {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14129c020_ent) == 0x10, "Struct_14129c020_ent layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_14129c020_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129c020_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14129c020_a1) == 0x30, "Struct_14129c020_a1 layout");
@@ -46,19 +46,19 @@ extern "C" bool sub_14129c020(Struct_14129c020_a1* self /* src: GUESS (medium) *
         unsigned long long position = ~0ull;
         do ++position;
         while (other[position]);
-        if (position && self->unk28 != 0) {
+        if (position && self->count != 0) {
             unsigned index = 0;
             bool found = false;
             do {
-                char** arr = (char**)self->unk18;
+                char** arr = (char**)self->entries;
                 Struct_14129c020_ent* ent = (Struct_14129c020_ent*)arr[index];
-                if (BSFixedString_EqualsNoCase((const char**)&ent->unk08, other)) {
+                if (BSFixedString_EqualsNoCase((const char**)&ent->name, other)) {
                     found = true;
                     break;
                 }
-            } while (++index < self->unk28);
+            } while (++index < self->count);
             if (found)
-                labelPtr = ((char***)self->unk18)[(uintptr_t)index];
+                labelPtr = ((char***)self->entries)[(uintptr_t)index];
         }
     }
     if (labelPtr) {

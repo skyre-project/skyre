@@ -31,7 +31,7 @@ namespace {
 // Struct_141172f90_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141172f90_ret {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* name;  // 20  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_141172f90_rendererHolder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141172f90_rendererHolder {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 }
 
@@ -76,7 +76,7 @@ namespace {
 // Struct_141172f90_importObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141172f90_importObj {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int renderTargetHandle;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141172f90_importObj) == 0xC, "Struct_141172f90_importObj layout");
 }
@@ -85,9 +85,9 @@ namespace {
 // Struct_141172f90_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141172f90_s {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int totalSize;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x3];
 };
 static_assert(sizeof(Struct_141172f90_s) == 0x14, "Struct_141172f90_s layout");
@@ -100,7 +100,7 @@ namespace {
 // Struct_141172f90_f: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141172f90_f {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* niTexture;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141172f90_f) == 0x50, "Struct_141172f90_f layout");
 }
@@ -313,9 +313,9 @@ namespace {
 // Struct_141172d00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141172d00_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int stateType;  // 10  src: GUESS (low) (field of BSScaleformImageLoader)
     unsigned char _pad_14[0x18];
     int unk2C;                          // 2C
     void* unk30;                        // 30
@@ -344,7 +344,7 @@ bool BSScaleformImageLoader::AddTexture(char* importObj /* src: GUESS (high) */)
     bool result = false;
     const char* name;
     if (BSScaleformExternalTexture_QGamebryoTexture(importObj)) {
-        name = ((Struct_141172f90_ret*)(BSScaleformExternalTexture_QGamebryoTexture(importObj)))->unk20;
+        name = ((Struct_141172f90_ret*)(BSScaleformExternalTexture_QGamebryoTexture(importObj)))->name;
     } else {
         name = ImageRequest_GetName(importObj);
     }
@@ -361,7 +361,7 @@ bool BSScaleformImageLoader::AddTexture(char* importObj /* src: GUESS (high) */)
         result = true;
     } else {
         void** rendererHolder = (void**)BSScaleformManager_pInstance->renderer;  // src: GUESS (medium)
-        GRenderer* renderer = (GRenderer*)((Struct_141172f90_rendererHolder*)(*rendererHolder))->unk18;
+        GRenderer* renderer = (GRenderer*)((Struct_141172f90_rendererHolder*)(*rendererHolder))->renderer;
         if (renderer) {
             RefCountImpl_AddRef((char*)renderer);
         }
@@ -373,13 +373,13 @@ bool BSScaleformImageLoader::AddTexture(char* importObj /* src: GUESS (high) */)
             GRefCountBaseNTS* t = ((GRefCountBaseNTS * (*)(char*))(*(const GRenderer_vtbl**)renderer)->CreateTexture)((char*)renderer);  // class: GUESS (confidence: medium) (read, not recorded)
             GPtr tmp;
             tmp.p = t;
-            unsigned long long niTex = sub_1410108d0(BSGraphics_gRenderer, (char*)f->unk48);
+            unsigned long long niTex = sub_1410108d0(BSGraphics_gRenderer, (char*)f->niTexture);
             ((void (*)(GRefCountBaseNTS*, unsigned long long, int))(*(GTextureD3D1x_vtbl**)t)->InitTexture)(t, niTex, 0);  // class: GUESS (confidence: medium) (read, not recorded)
             ((void (*)(char*))(*(const IUnknown_vtbl**)niTex)->Release)((char*)niTex);  // class: GUESS (confidence: medium) (read, not recorded)
             _InterlockedExchangeAdd(&t->refCount, 1);
             texPtr.p = tmp.p;
         } else {
-            unsigned int handle = ((Struct_141172f90_importObj*)importObj)->unk08;
+            unsigned int handle = ((Struct_141172f90_importObj*)importObj)->renderTargetHandle;
             if (handle) {
                 GRefCountBaseNTS* t = ((GRefCountBaseNTS * (*)(char*))(*(const GRenderer_vtbl**)renderer)->CreateTexture)((char*)renderer);
                 GPtr tmp;
@@ -397,7 +397,7 @@ bool BSScaleformImageLoader::AddTexture(char* importObj /* src: GUESS (high) */)
                     Opaque_141172f90_buf* buf = nullptr;
                     unsigned int size = 0;
 
-                    volatile long* lockWord = (volatile long*)&((Struct_141172f90_s*)s)->unk10;
+                    volatile long* lockWord = (volatile long*)&((Struct_141172f90_s*)s)->flags;
                     _m_prefetchw(lockWord);
                     long v;
                     do {
@@ -406,18 +406,18 @@ bool BSScaleformImageLoader::AddTexture(char* importObj /* src: GUESS (high) */)
 
                     if (!((unsigned int (*)(RCObj*))(*(const BSResource__Stream_vtbl**)s)->DoOpen)((RCObj*)s)) {
                         s = (BSResource__Stream*)stream.p;
-                        size = ((Struct_141172f90_s*)s)->unk08;
+                        size = ((Struct_141172f90_s*)s)->totalSize;
                         ScrapHeap* sh = MemoryManager_GetThreadScrapHeap_dd7e0((MemoryManager*)MemoryManager_func_0b9b0(), nullptr);
                         buf = (Opaque_141172f90_buf*)ScrapHeap_Allocate(sh, size, 8);
                         uint64_t readOut = 0;
                         s = (BSResource__Stream*)stream.p;
-                        if ((((Struct_141172f90_s*)s)->unk10 & 1) == 0) {
+                        if ((((Struct_141172f90_s*)s)->flags & 1) == 0) {
                             ((void (*)(RCObj*, unsigned long long*, unsigned int, unsigned long long*))(*(const BSResource__Stream_vtbl**)s)->DoRead)((RCObj*)s, (uint64_t*)buf, size, &readOut);
                         }
                     }
 
                     s = (BSResource__Stream*)stream.p;
-                    lockWord = (volatile long*)&((Struct_141172f90_s*)s)->unk10;
+                    lockWord = (volatile long*)&((Struct_141172f90_s*)s)->flags;
                     _m_prefetchw(lockWord);
                     do {
                         v = *lockWord;
@@ -598,10 +598,10 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
 char* BSScaleformImageLoader::Construct_141172d00() {
     SKD_FN(141172d00);
     Struct_141172d00_self* self /* src: GUESS (high) */ = (Struct_141172d00_self*)this;
-    self->unk10 = 5;
+    self->stateType = 5;
     // first vtable store is the base class vtable, overwritten below by the final one
     self->unk00 = vtbl_1418ef390;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->unk00 = vtbl_141a9af88;
     self->unk30 = g_BSScaleformImageLoader_ctor_data;
     *(unsigned long long*)((Struct_141172d00_self_2*)self)->unk24 = 0;

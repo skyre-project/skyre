@@ -12,8 +12,8 @@ namespace {
 // Struct_1404ddb10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ddb10_entry {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    int unk30;                          // 30
+    unsigned char refObjectBase[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ddb10_entry) == 0x34, "Struct_1404ddb10_entry layout");
 }
@@ -36,10 +36,10 @@ namespace {
 // Struct_1404ddb10_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ddb10_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ddb10_arr) == 0x20, "Struct_1404ddb10_arr layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1404ddb10_arr) == 0x20, "Struct_1404ddb10_arr layout
 namespace {
 // Struct_1404ddb10_outArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ddb10_outArr {
-    Struct_1404ddb10_arr* unk00;  // 00
+    Struct_1404ddb10_arr* infoArray;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ddb10_outArr) == 0x8, "Struct_1404ddb10_outArr layout");
 }
@@ -80,19 +80,19 @@ extern "C" void sub_1404ddb10(clib::BSTArray<void>* container /* src: GUESS (med
         for (; cur != end; ++cur) {
             Struct_1404ddb10_entry* entry = (Struct_1404ddb10_entry*)*cur;  // src: GUESS (medium)
             if ((((TESForm*)entry)->formFlags & 0x20) == 0) {  // skip flag 0x20
-                Struct_1404ddb10_entryData* entryData = (Struct_1404ddb10_entryData*)(entry ? (char*)&entry->unk28 : 0);  // src: GUESS (medium)
+                Struct_1404ddb10_entryData* entryData = (Struct_1404ddb10_entryData*)(entry ? (char*)&entry->refObjectBase : 0);  // src: GUESS (medium)
                 if (entry)
-                    _InterlockedIncrement((volatile long*)&entry->unk30);
+                    _InterlockedIncrement((volatile long*)&entry->refCount);
                 unsigned long long value = BSNavmesh_QNavmeshInfo((char*)entryData);  // src: GUESS (medium)
-                Struct_1404ddb10_arr* arr = outArr->unk00;  // src: GUESS (medium)
+                Struct_1404ddb10_arr* arr = outArr->infoArray;  // src: GUESS (medium)
                 void* f[2];  // src: GUESS (low)
                 f[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 f[1] = arr;
-                unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk18, f,
-                                                             arr->unk10, 8);  // src: GUESS (medium) insert index
+                unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, f,
+                                                             arr->capacity, 8);  // src: GUESS (medium) insert index
                 f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (idx != 0xFFFFFFFFu)
-                    ((unsigned long long*)arr->unk08)[(unsigned long long)idx] = value;
+                    ((unsigned long long*)arr->entries)[(unsigned long long)idx] = value;
                 if (entryData && _InterlockedExchangeAdd((volatile long*)&entryData->_refCount, -1) == 1)  // release temp ref
                     ((PolymorphicObject*)entryData)->DeletingDtor(1);
             }

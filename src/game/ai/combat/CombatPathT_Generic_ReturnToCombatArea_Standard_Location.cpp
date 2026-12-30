@@ -45,12 +45,12 @@ struct Struct_1408c05f0_request {
     unsigned char _pad_12C[0x4];
     unsigned int unk130;  // 130
     unsigned char _pad_134[0x4];
-    unsigned long long unk138;          // 138
+    unsigned long long combatArea;          // 138  src: GUESS (medium)
     unsigned int unk140;                // 140
     unsigned int unk144;                // 144
     unsigned int unk148;                // 148
     unsigned char _pad_14C[0x4];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c05f0_request) == 0x158, "Struct_1408c05f0_request layout");
 }
@@ -233,15 +233,15 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::RefreshPathingRe
         request->unk128 = this->unk50;
         request->unk12C = this->unk54;
         ((Struct_1408c05f0_request*)request)->unk130 = this->unk58;
-        ((Struct_1408c05f0_request*)request)->unk138 = this->combatArea;
+        ((Struct_1408c05f0_request*)request)->combatArea = this->combatArea;
         NiRefObject* shared = (NiRefObject*)*(void**)&this->combatArea;  // src: GUESS (medium)
         if (shared)
             _InterlockedIncrement((volatile long*)&shared->_refCount);
-        *(void**)&((Struct_1408c05f0_request*)request)->unk138 = shared;
+        *(void**)&((Struct_1408c05f0_request*)request)->combatArea = shared;
         ((Struct_1408c05f0_request*)request)->unk140 = this->unk68;
         ((Struct_1408c05f0_request*)request)->unk144 = this->unk6C;
         ((Struct_1408c05f0_request*)request)->unk148 = this->unk70;
-        *(__m128i*)((Struct_1408c05f0_request*)request)->unk150 = *(__m128i*)&this->searchPolicy;
+        *(__m128i*)((Struct_1408c05f0_request*)request)->searchPolicy = *(__m128i*)&this->searchPolicy;
     } else {
         request = 0;
     }

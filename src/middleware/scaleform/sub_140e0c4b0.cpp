@@ -10,7 +10,7 @@ namespace {
 // Struct_140e0c4b0_unk38: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e0c4b0_unk38 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* heap;  // 38  src: GUESS (low)
 };
 }
 
@@ -28,14 +28,14 @@ struct Struct_140e0c4b0_self {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x18];
-    void* unk38;  // 38
+    void* loadData;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned char unk48[0x348];         // 48  src: SHAPE (embedded object: address only)
-    int unk390;                         // 390
+    unsigned char stream[0x348];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int loadKind;                         // 390  src: GUESS (low)
     unsigned char _pad_394[0x4];
-    void* unk398;  // 398
+    void* timelineDef;  // 398  src: GUESS (low)
     unsigned char _pad_3A0[0x48];
-    void* unk3E8;  // 3E8
+    void* altStream;  // 3E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0c4b0_self) == 0x3F0, "Struct_140e0c4b0_self layout");
 }
@@ -46,17 +46,17 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e0c4b0(Struct_140e0c4b0_self* self /* src: GUESS (high) */) {
     void* handleOut[3];  // src: GUESS (medium)
-    GFxValue_ctor_fcc30(handleOut, ((Struct_140e0c4b0_unk38*)self->unk38)->unk38);
-    void* target = self->unk3E8;  // src: GUESS (medium)
+    GFxValue_ctor_fcc30(handleOut, ((Struct_140e0c4b0_unk38*)self->loadData)->heap);
+    void* target = self->altStream;  // src: GUESS (medium)
     if (!target)
-        target = &self->unk48;
+        target = &self->stream;
     GFxStream_ReadString(target, handleOut);
     void* ctx = ((Struct_140e0c4b0_unk18*)self->unk18)->unk18;  // src: GUESS (low)
-    if (self->unk390 == 1) {
-        void* obj = self->unk398;  // src: GUESS (low)
+    if (self->loadKind == 1) {
+        void* obj = self->timelineDef;  // src: GUESS (low)
         (*(void (**)(void*, void*, void*))(*(char**)obj + 0x78))(obj, handleOut, ctx);
     } else {
-        void* obj = (self->unk38);  // src: GUESS (low)
+        void* obj = (self->loadData);  // src: GUESS (low)
         (*(void (**)(void*, void*, void*))(*(char**)obj + 8))(obj, handleOut, ctx);
     }
     // Low bits of the first slot hold a tag; mask it off to get the refcounted object.

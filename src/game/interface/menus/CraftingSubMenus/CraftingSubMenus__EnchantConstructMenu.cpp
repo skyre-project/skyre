@@ -331,7 +331,7 @@ namespace {
 // Struct_140920860_menu: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140920860_menu {
     unsigned char _pad_0[0x1B8];
-    unsigned char unk1B8[0x8];  // 1B8  src: SHAPE (embedded object: address only)
+    unsigned char effects[0x8];  // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140920860_menu) == 0x1C0, "Struct_140920860_menu layout");
 }
@@ -339,7 +339,7 @@ namespace {
 // Struct_140920860_recipeForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140920860_recipeForm {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char keywordForm[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140920860_recipeForm) == 0xF0, "Struct_140920860_recipeForm layout");
 }
@@ -365,7 +365,7 @@ namespace {
 // Struct_140920860_recipeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140920860_recipeData {
     unsigned char _pad_0[0x18];
-    Struct_140920860_unk18* unk18;  // 18
+    Struct_140920860_unk18* inventoryEntry;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140920860_recipeData) == 0x20, "Struct_140920860_recipeData layout");
 }
@@ -377,9 +377,9 @@ namespace {
 // Struct_140920860_gameDefaults: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140920860_gameDefaults {
     unsigned char _pad_0[0x6E8];
-    void* unk6E8;  // 6E8
+    void* defaultKeyword;  // 6E8  src: GUESS (medium)
     unsigned char _pad_6F0[0x5A9];
-    char unkC99;  // C99
+    char hasKeyword;  // C99  src: GUESS (medium)
     unsigned char _pad_C9A[0x6];
 };
 static_assert(sizeof(Struct_140920860_gameDefaults) == 0xCA0, "Struct_140920860_gameDefaults layout");
@@ -472,11 +472,11 @@ namespace {
 // Struct_1409221c0_entryA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409221c0_entryA {
     unsigned char _pad_0[0x10];
-    char unk10;  // 10
+    char isAccepted;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0xF];
-    unsigned int unk20;  // 20
+    unsigned int valueType;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* nameString;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409221c0_entryA) == 0x30, "Struct_1409221c0_entryA layout");
 }
@@ -486,7 +486,7 @@ struct Struct_1409221c0_self {
     unsigned char _pad_0[0x18];
     void* menu;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* args;                        // 28  src: GUESS (medium)
     unsigned int count;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
@@ -903,9 +903,9 @@ void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
         BaseExtraList* ownerRef = (BaseExtraList*)(ownerSlotPtr ? (char*)ownerSlotPtr->object : nullptr);  // src: GUESS (medium)
         int craftType = craftData->craftType;  // src: GUESS (medium)
         if (craftType == 1) {
-            enchObj = (EnchantmentItem*)BGSCreatedObjectManager_AddWeaponEnchantment((__int64)BGSCreatedObjectManager_pInstance, (__int64)&menu->unk1B8);
+            enchObj = (EnchantmentItem*)BGSCreatedObjectManager_AddWeaponEnchantment((__int64)BGSCreatedObjectManager_pInstance, (__int64)&menu->effects);
         } else if (craftType == 4) {
-            enchObj = (EnchantmentItem*)BGSCreatedObjectManager_AddArmorEnchantment(BGSCreatedObjectManager_pInstance, (__int64)&menu->unk1B8);
+            enchObj = (EnchantmentItem*)BGSCreatedObjectManager_AddArmorEnchantment(BGSCreatedObjectManager_pInstance, (__int64)&menu->effects);
         }
 
         short charge = (short)(int)self_->chargeAmount;
@@ -943,13 +943,13 @@ void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
     }
 
     Struct_140920860_recipeData* recipeData = (Struct_140920860_recipeData*)*(char**)&self_->selected.soulGem;  // src: GUESS (low)
-    Struct_140920860_recipeForm* recipeForm = (Struct_140920860_recipeForm*)*(char**)recipeData->unk18;  // src: GUESS (low)
+    Struct_140920860_recipeForm* recipeForm = (Struct_140920860_recipeForm*)*(char**)recipeData->inventoryEntry;  // src: GUESS (low)
     Struct_140920860_gameDefaults* gameDefaults = (Struct_140920860_gameDefaults*)BGSDefaultObjectManager_func();  // src: GUESS (low)
-    Opaque_140920860_defaultObj* defaultObj = (Opaque_140920860_defaultObj*)(gameDefaults->unkC99 ? gameDefaults->unk6E8 : nullptr);  // src: GUESS (low)
+    Opaque_140920860_defaultObj* defaultObj = (Opaque_140920860_defaultObj*)(gameDefaults->hasKeyword ? gameDefaults->defaultKeyword : nullptr);  // src: GUESS (low)
 
-    void* subObj = &recipeForm->unkE8;
+    void* subObj = &recipeForm->keywordForm;
     bool compatible = (*(bool(__fastcall**)(void*, void*))(*(char**)subObj + 0x20))(subObj, defaultObj);  // src: GUESS (low)
-    InventoryEntryData* fallbackSlots = (InventoryEntryData*)*(char***)&recipeData->unk18->unk08;  // src: GUESS (low)
+    InventoryEntryData* fallbackSlots = (InventoryEntryData*)*(char***)&recipeData->inventoryEntry->unk08;  // src: GUESS (low)
     if (!compatible) {
         char* fallbackRef = fallbackSlots ? (char*)fallbackSlots->object : nullptr;  // src: GUESS (low)
         char* player = (char*)g_pPlayer;
@@ -1086,16 +1086,16 @@ void CraftingSubMenus__EnchantConstructMenu::EndItemRename() {
     unsigned count = self->count;  // src: GUESS (medium)
     if (count) {
         CraftingSubMenus__EnchantConstructMenu* menu = (CraftingSubMenus__EnchantConstructMenu*)self->menu;  // src: GUESS (medium)
-        Struct_1409221c0_entryA* entryA = (Struct_1409221c0_entryA*)self->unk28;  // src: GUESS (medium)
-        if (entryA->unk10 && count > 1) {
-            Struct_1409221c0_name* nameA = (Struct_1409221c0_name*)entryA->unk28;  // src: GUESS (medium)
+        Struct_1409221c0_entryA* entryA = (Struct_1409221c0_entryA*)self->args;  // src: GUESS (medium)
+        if (entryA->isAccepted && count > 1) {
+            Struct_1409221c0_name* nameA = (Struct_1409221c0_name*)entryA->nameString;  // src: GUESS (medium)
             // flag 0x40 means the field is an indirection to the string data
-            if (entryA->unk20 & 0x40)
+            if (entryA->valueType & 0x40)
                 nameA = nameA->next;
             if (BSScaleformManager_pInstance->IsValidName((char*)nameA)) {
-                Struct_1409221c0_entryA* entryB = (Struct_1409221c0_entryA*)self->unk28;  // src: GUESS (medium)
-                Struct_1409221c0_name* name = (Struct_1409221c0_name*)entryB->unk28;  // src: GUESS (medium)
-                if (entryB->unk20 & 0x40)
+                Struct_1409221c0_entryA* entryB = (Struct_1409221c0_entryA*)self->args;  // src: GUESS (medium)
+                Struct_1409221c0_name* name = (Struct_1409221c0_name*)entryB->nameString;  // src: GUESS (medium)
+                if (entryB->valueType & 0x40)
                     name = name->next;
                 if (name) {
                     ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&menu->customName, (const char*)name, 0);

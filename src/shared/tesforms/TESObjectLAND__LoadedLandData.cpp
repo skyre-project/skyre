@@ -34,8 +34,8 @@ namespace {
 // Struct_1402b3ce0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b3ce0_e {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    unsigned int unk08;                 // 08
+    float posY;                        // 04  src: GUESS (medium)
+    unsigned int posZ;                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402b3ce0_e) == 0xC, "Struct_1402b3ce0_e layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_1402b3ce0_info2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402b3ce0_info2 {
     unsigned char _pad_0[0x100];
-    void* unk100;  // 100
+    void* defaultObject;  // 100  src: GUESS (low)
     unsigned char _pad_108[0xAD4];
-    unsigned char unkBDC;  // BDC
+    unsigned char hasDefaultObject;  // BDC  src: GUESS (low)
     unsigned char _pad_BDD[0x3];
 };
 static_assert(sizeof(Struct_1402b3ce0_info2) == 0xBE0, "Struct_1402b3ce0_info2 layout");
@@ -127,7 +127,7 @@ static __forceinline void AddToPool(Struct_1402b4ad0* record) {
 namespace {
 // Struct_1402b3ce0_DAT_1431deee0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b3ce0_DAT_1431deee0_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char color[0x10];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b3ce0_DAT_1431deee0_el) == 0x10, "Struct_1402b3ce0_DAT_1431deee0_el layout");
 }
@@ -170,7 +170,7 @@ void TESObjectLAND__LoadedLandData::InitSDM() {
     TESForm* info = BGSDefaultObjectManager_func();  // src: GUESS (medium) game-data form, read for a flag
     if ((info->formFlags >> 3) & 1) {
         Struct_1402b3ce0_info2* info2 = (Struct_1402b3ce0_info2*)BGSDefaultObjectManager_func();  // src: GUESS (low) second game-data form
-        char* texExtra = info2->unkBDC ? (char*)info2->unk100 : 0;  // src: GUESS (low) optional pointer copied into the land texture
+        char* texExtra = info2->hasDefaultObject ? (char*)info2->defaultObject : 0;  // src: GUESS (low) optional pointer copied into the land texture
         ((Struct_1402b3ce0_DAT_1431def00*)pDefText)->unk30 = texExtra;
     }
     NiRefObject* held = 0;  // src: GUESS (medium) refcounted object returned by the vcall
@@ -286,8 +286,8 @@ void TESObjectLAND__LoadedLandData::InitSDM() {
                 Struct_1402b3ce0_e* e = &((Struct_1402b3ce0_e(*)[17])g_TESObjectLAND_LoadedLandData_data[q])[row][col];  // src: GUESS (medium) vertex entry
                 float y = (float)(row << 7) + g_TESObjectLAND_LoadedLandData_InitSDM_vector[q];  // src: GUESS (medium) world Y position
                 *(float*)e = (float)(col << 7) + g_TESObjectLAND_LoadedLandData_vector[q];
-                e->unk04 = y;
-                e->unk08 = 0xc5000000;
+                e->posY = y;
+                e->posZ = 0xc5000000;
             }
         }
     }

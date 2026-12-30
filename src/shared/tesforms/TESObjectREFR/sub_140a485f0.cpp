@@ -34,13 +34,13 @@ namespace {
 struct Struct_140a485f0_actor {
     Struct_140a485f0_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of Actor)
     unsigned char _pad_18[0xB0];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x2C];
     void* actorProc;  // F8  src: GUESS (low)
     unsigned char _pad_100[0x10];
-    unsigned int unk110;  // 110
+    unsigned int voiceTimer;  // 110  src: GUESS (low) (field of Actor)
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_140a485f0_actor) == 0x118, "Struct_140a485f0_actor layout");
@@ -134,7 +134,7 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
         if (actor) {
             if (actor->actorProc &&
                 !((TESObjectREFR*)actor)->IsDead(true)) {
-                actor->unk110 = 0xBF800000u;
+                actor->voiceTimer = 0xBF800000u;
                 AIProcess_ClearLipAnim((char*)actor->actorProc, (char*)actor);
                 AIProcess_ClearDialogTarget((char*)actor->actorProc);
                 if (!Actor_GetCurrentProcessType((char*)actor)) {
@@ -155,7 +155,7 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
                         outParam.f4 = 0;
                         outParam.f8 = 0;
                         Actor_VoiceSoundFunctionEx((char*)actor, &outParam, topicInfo, (char*)actor, dialogueData, false, false, true);
-                        Actor_SayToCallBack(actor->unk14, true);
+                        Actor_SayToCallBack(actor->formID, true);
                         (*(void (**)(char*))(actor->unk00)->unk200)((char*)actor);
                         return;
                     }
@@ -163,7 +163,7 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
 
                 if (PlayerCharacter_IsSleepingorResting(g_pPlayer) ||
                     Actor_GetProcessLevel_af250((char*)actor) ||
-                    (Actor_GetEssential((char*)actor, true) && (actor->unkC8 & 0x1E00000u) == 0xE00000u)) {
+                    (Actor_GetEssential((char*)actor, true) && (actor->stateFlags & 0x1E00000u) == 0xE00000u)) {
                     DialogueItem* dialogueObj = topicInfo->CreateDialogueItem((Actor*)actor, nullptr, nullptr, nullptr, nullptr);  // src: GUESS (low)
                     if (dialogueObj) {
                         DialogueItem_FirstResponse(dialogueObj);

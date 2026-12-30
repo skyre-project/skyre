@@ -29,7 +29,7 @@ namespace {
 // Struct_14086d700_ctxObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d700_ctxObject {
     unsigned char _pad_0[0x14C];
-    int unk14C;  // 14C
+    int state;  // 14C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086d700_ctxObject) == 0x150, "Struct_14086d700_ctxObject layout");
 }
@@ -45,8 +45,8 @@ namespace {
 // Struct_14086d700_nestedObject: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086d700_nestedObject {
     unsigned char _pad_0[0x2C];
-    int unk2C;                          // 2C
-    int unk30;                          // 30
+    int currentTarget;                          // 2C  src: GUESS (low)
+    int previousTarget;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14086d700_nestedObject) == 0x38, "Struct_14086d700_nestedObject layout");
@@ -75,7 +75,7 @@ static_assert(sizeof(Struct_14086d770_unk00) == 0x140, "Struct_14086d770_unk00 l
 namespace {
 // Struct_14086d770_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d770_slot {
-    Struct_14086d770_unk00* unk00;  // 00
+    Struct_14086d770_unk00* thread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086d770_slot) == 0x8, "Struct_14086d770_slot layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_14086d770_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d770_table {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* children;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086d770_table) == 0x20, "Struct_14086d770_table layout");
 }
@@ -92,9 +92,9 @@ namespace {
 struct Struct_14086d770_child {
     unsigned char _pad_0[0x140];
     void* table;                       // 140  src: GUESS (low)
-    int unk148;                         // 148
+    int status;                         // 148  src: GUESS (low)
     unsigned char _pad_14C[0xC];
-    void* unk158;  // 158
+    void* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086d770_child) == 0x160, "Struct_14086d770_child layout");
 }
@@ -171,11 +171,11 @@ bool CombatBehavior::CheckTargetChanged() {
     Struct_14086d700_ctxBlock* threadSlot = &((Struct_14086d700_ctxBlock*)threadBlock)[(unsigned long long)g_tls_index];  // src: GUESS (medium) per-thread slot
     Struct_14086d700_ctxBlock* ctxBlock = (Struct_14086d700_ctxBlock*)&threadSlot->ctxObject->unk6A0;  // src: GUESS (low) context block inside slot
     Struct_14086d700_ctxObject* ctxObject = (Struct_14086d700_ctxObject*)ctxBlock->ctxObject;  // src: GUESS (low) object held by context
-    if (ctxObject->unk14C != 1 || CombatBehaviorThread_GetInitialUpdate((char*)ctxObject))
+    if (ctxObject->state != 1 || CombatBehaviorThread_GetInitialUpdate((char*)ctxObject))
         return false;
     Struct_14086d700_subObject* subObject = (Struct_14086d700_subObject*)ctxBlock->ctxObject->unk158;  // src: GUESS (low) sub-object at +0x158
     Struct_14086d700_nestedObject* nestedObject = (Struct_14086d700_nestedObject*)subObject->nestedObject;  // src: GUESS (low) nested pointer at +0x20
-    return nestedObject->unk2C != nestedObject->unk30;
+    return nestedObject->currentTarget != nestedObject->previousTarget;
 }
 
 // sub_14086d770  name: CombatBehavior::CreateChildThread  // src: COMMONLIB (CommonLibSSE-po3)
@@ -186,14 +186,14 @@ char* CombatBehavior::CreateChildThread(unsigned index /* src: GUESS (high) */, 
     SKD_FN(14086d770);
     CombatChildThreadSlot* owner /* src: GUESS (low) */ = (CombatChildThreadSlot*)this;
     Struct_14086d770_slot* slot = (Struct_14086d770_slot*)&boot_tls6a0;  // src: GUESS (medium) TLS current-record slot
-    char* rec = (char*)slot->unk00;  // src: GUESS (medium) current record
+    char* rec = (char*)slot->thread;  // src: GUESS (medium) current record
     Struct_14086d770_child* child = (Struct_14086d770_child*)new Obj(rec);  // src: GUESS (medium) newly constructed child thread
-    Struct_14086d770_table* table = (slot->unk00)->unk138;  // src: GUESS (medium) record's binding table
-    child->unk148 = 0;
-    CombatBehaviorThread_SetCurrentNode(child, ((char**)table->unk18)[(unsigned long long)index]);  // src: GUESS (low)
+    Struct_14086d770_table* table = (slot->thread)->unk138;  // src: GUESS (medium) record's binding table
+    child->status = 0;
+    CombatBehaviorThread_SetCurrentNode(child, ((char**)table->children)[(unsigned long long)index]);  // src: GUESS (low)
     child->table = table;
     if (registerChild)
-        CombatBehaviorController_AddThread(child->unk158, (CombatBehaviorThread*)child);  // src: GUESS (low)
+        CombatBehaviorController_AddThread(child->controller, (CombatBehaviorThread*)child);  // src: GUESS (low)
     return (char*)child;  // src: GUESS (low)
 }
 

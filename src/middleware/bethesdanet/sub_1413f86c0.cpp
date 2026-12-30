@@ -17,8 +17,8 @@ using Entries = bnet::SmallVector<Struct_1413f86c0_entry, 4>;
 
 // Struct_1413f86c0_item: src: SHAPE
 struct Struct_1413f86c0_item {
-    Struct_1413f86c0_part0 unk0000;     // 0000
-    Struct_1413f86c0_entry unk0ED0;     // 0ED0
+    Struct_1413f86c0_part0 collectionInfo;     // 0000  src: GUESS (medium)
+    Struct_1413f86c0_entry mediaInfo;     // 0ED0  src: GUESS (medium)
     Entries entries;                    // 1478  // src: GUESS (low)
     unsigned long long unk2B38;         // 2B38
 };
@@ -65,8 +65,8 @@ __forceinline void MoveConstruct(Entries* self, Entries* other) {
 extern "C" Struct_1413f86c0_item* sub_1413f86c0(Struct_1413f86c0_item* first /* src: GUESS (high) */, Struct_1413f86c0_item* last /* src: GUESS (high) */,
                                                 Struct_1413f86c0_item* to /* src: GUESS (high) */, void* allocator /* src: GUESS (high) */) {
     for (; first != last; ++first, ++to) {
-        bnet_Mods_CollectionInfo_CollectionInfo_MoveBase(&to->unk0000, &first->unk0000);
-        bnet_Mods_MediaInfo_MediaInfo_Move(&to->unk0ED0, &first->unk0ED0);
+        bnet_Mods_CollectionInfo_CollectionInfo_MoveBase(&to->collectionInfo, &first->collectionInfo);
+        bnet_Mods_MediaInfo_MediaInfo_Move(&to->mediaInfo, &first->mediaInfo);
         MoveConstruct(&to->entries, &first->entries);
         to->unk2B38 = first->unk2B38;
     }

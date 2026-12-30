@@ -52,8 +52,8 @@ namespace {
 // Struct_1404b2320_matEnvmap: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404b2320_matEnvmap {
     unsigned char _pad_0[0xA8];
-    float unkA8;                        // A8
-    float unkAC;                        // AC
+    float parallaxPasses;                        // A8  src: GUESS (medium)
+    float parallaxScale;                        // AC  src: GUESS (medium)
 };
 }
 
@@ -131,8 +131,8 @@ namespace {
 // Struct_1404b2320_shaderProp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b2320_shaderProp {
     unsigned char _pad_0[0xF0];
-    char* unkF0;                        // F0
-    unsigned int unkF8;                 // F8
+    char* tintColor;                        // F0  src: GUESS (medium)
+    unsigned int tintScale;                 // F8  src: GUESS (low)
     unsigned char _pad_FC[0x4];
 };
 static_assert(sizeof(Struct_1404b2320_shaderProp) == 0x100, "Struct_1404b2320_shaderProp layout");
@@ -144,7 +144,7 @@ struct Struct_1404b2320_chosenMat {
     unsigned char _pad_0[0x70];
     unsigned int unk70;  // 70
     unsigned char _pad_74[0x14];
-    unsigned int unk88;  // 88
+    unsigned int shininess;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b2320_chosenMat) == 0x8C, "Struct_1404b2320_chosenMat layout");
 }
@@ -153,8 +153,8 @@ struct ShadowSceneNode;
 namespace {
 // Struct_1404b2320_tintColor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404b2320_tintColor {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long colorRedGreen;           // 00  src: GUESS (low)
+    unsigned int colorBlue;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404b2320_tintColor) == 0x10, "Struct_1404b2320_tintColor layout");
@@ -955,18 +955,18 @@ void BSTempEffectSimpleDecal::Finalize3D(NiAVObject* geomNode /* src: GUESS (med
             if (*(uint8_t*)&this->parallaxOcc) {
                 BSShaderProperty_SetFlags(shaderProp, 0x1C, true);
                 chosenMat = (Struct_1404b2320_chosenMat*)&matEnvmap;
-                ((Struct_1404b2320_matEnvmap*)(&matEnvmap))->unkAC = this->parallaxScale;
-                ((Struct_1404b2320_matEnvmap*)(&matEnvmap))->unkA8 = this->parallaxPasses;
+                ((Struct_1404b2320_matEnvmap*)(&matEnvmap))->parallaxScale = this->parallaxScale;
+                ((Struct_1404b2320_matEnvmap*)(&matEnvmap))->parallaxPasses = this->parallaxPasses;
             } else {
                 BSShaderProperty_SetFlags(shaderProp, 0xB, true);
                 chosenMat = (Struct_1404b2320_chosenMat*)&matFacegen;
             }
         } else if (((char* (*)(char*, uint32_t))(*(BSTextureSet_vtbl**)texSet)->GetTexturePath)((char*)texSet, 2)) {
             BSShaderProperty_SetFlags(shaderProp, 0x26, true);
-            Struct_1404b2320_tintColor* tintColor = (Struct_1404b2320_tintColor*)((Struct_1404b2320_shaderProp*)shaderProp)->unkF0;  // src: GUESS (low)
-            tintColor->unk00 = NiColor_WHITE;
-            tintColor->unk08 = g_Sky_ctor_float;
-            ((Struct_1404b2320_shaderProp*)shaderProp)->unkF8 = 0x3F800000;
+            Struct_1404b2320_tintColor* tintColor = (Struct_1404b2320_tintColor*)((Struct_1404b2320_shaderProp*)shaderProp)->tintColor;  // src: GUESS (low)
+            tintColor->colorRedGreen = NiColor_WHITE;
+            tintColor->colorBlue = g_Sky_ctor_float;
+            ((Struct_1404b2320_shaderProp*)shaderProp)->tintScale = 0x3F800000;
             chosenMat = (Struct_1404b2320_chosenMat*)&matHair;
         } else if (((char* (*)(char*, uint32_t))(*(BSTextureSet_vtbl**)texSet)->GetTexturePath)((char*)texSet, 4)) {
             BSShaderProperty_SetFlags(shaderProp, 7, true);
@@ -980,7 +980,7 @@ void BSTempEffectSimpleDecal::Finalize3D(NiAVObject* geomNode /* src: GUESS (med
 
         if (((*(uint8_t*)&textureSource->flags & 1) == 0) && this->shininess > kFloat_1_copy10) {
             BSShaderProperty_SetFlags(shaderProp, 0, true);
-            chosenMat->unk88 = *(uint32_t*)&this->shininess;
+            chosenMat->shininess = *(uint32_t*)&this->shininess;
         }
 
         BSShaderProperty_SetFlags(shaderProp, 0x1B, true);

@@ -6,9 +6,9 @@ namespace {
 // Struct_141184d80_target: the object at +0x18 of the holder, only the bytes this function touches; src: SHAPE (a view, class not known)
 struct Struct_141184d80_target {
     unsigned char _pad_0[0x1C4];
-    unsigned char unk1C4;  // 1C4  bits 2-3 hold the mode code
+    unsigned char modeFlags;  // 1C4  bits 2-3 hold the mode code  src: GUESS (medium)
     unsigned char _pad_1C5[0x3];
-    unsigned char unk1C8;  // 1C8  bit 0 set by this function
+    unsigned char dirtyFlags;  // 1C8  bit 0 set by this function  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141184d80_target) == 0x1C9, "Struct_141184d80_target layout");
 
@@ -24,8 +24,8 @@ extern "C" Struct_141184d80_target* sub_141184d80(GFxDrawTextImpl* holder /* src
         code = 0x4;
 
     Struct_141184d80_target* target = (Struct_141184d80_target*)holder->unk18;
-    target->unk1C4 = (unsigned char)(target->unk1C4 & 0xF3);
-    target->unk1C4 = (unsigned char)(target->unk1C4 | code);
-    target->unk1C8 = (unsigned char)(target->unk1C8 | 1);
+    target->modeFlags = (unsigned char)(target->modeFlags & 0xF3);
+    target->modeFlags = (unsigned char)(target->modeFlags | code);
+    target->dirtyFlags = (unsigned char)(target->dirtyFlags | 1);
     return target;
 }

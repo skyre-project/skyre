@@ -8,13 +8,13 @@ namespace {
 // Struct_1411582e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411582e0_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* edgeData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x20];
-    unsigned char unk38[0x8];  // 38
+    unsigned char triangleList[0x8];  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x420];
-    unsigned char unk460[0x8];  // 460
+    unsigned char edgePolicy[0x8];  // 460  src: GUESS (low)
     unsigned char _pad_468[0x8];
-    unsigned char unk470[0x8];  // 470
+    unsigned char hintGrid[0x8];  // 470  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411582e0_self) == 0x478, "Struct_1411582e0_self layout");
 }
@@ -23,8 +23,8 @@ namespace {
 // Struct_1411582e0_h1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411582e0_h1 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x40];          // 02  src: SHAPE (embedded object: address only)
-    unsigned char unk42[0x6];           // 42  src: SHAPE (embedded object: address only)
+    unsigned char firstLink[0x40];          // 02  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char flags[0x6];           // 42  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411582e0_h1) == 0x48, "Struct_1411582e0_h1 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1411582e0_h2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411582e0_h2 {
     unsigned char _pad_0[0x42];
-    unsigned char unk42[0x6];  // 42  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x6];  // 42  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411582e0_h2) == 0x48, "Struct_1411582e0_h2 layout");
 }
@@ -106,8 +106,8 @@ static void Hook(char* self, Handle* h, Node* a, Node* b, Node* c) {
 }
 
 extern "C" void sub_1411582e0(char* self, char addNodes /* src: GUESS (medium) */) {
-    (*(void (**)(void*))(((Struct_1411582e0_self*)self)->unk10 + 0x18))((char*)&((Struct_1411582e0_self*)self)->unk10);
-    long long* p = (long long*)&((Struct_1411582e0_self*)self)->unk470[0];
+    (*(void (**)(void*))(((Struct_1411582e0_self*)self)->edgeData + 0x18))((char*)&((Struct_1411582e0_self*)self)->edgeData);
+    long long* p = (long long*)&((Struct_1411582e0_self*)self)->hintGrid[0];
     long long cnt = 0x20;
     do {
         p[0] = 0;
@@ -121,7 +121,7 @@ extern "C" void sub_1411582e0(char* self, char addNodes /* src: GUESS (medium) *
         p[-1] = 0;
         --cnt;
     } while (cnt);
-    hkgpTriangulatorBase_SparseEdgeDataPolicy_reset((char*)&((Struct_1411582e0_self*)self)->unk460[0]);
+    hkgpTriangulatorBase_SparseEdgeDataPolicy_reset((char*)&((Struct_1411582e0_self*)self)->edgePolicy[0]);
     if (!addNodes)
         return;
     Seed seed;  // left uninitialised on purpose: retail copies stack garbage that is overwritten below
@@ -143,18 +143,18 @@ extern "C" void sub_1411582e0(char* self, char addNodes /* src: GUESS (medium) *
 
     Zero64 z;
     z.q[0] = z.q[1] = z.q[2] = z.q[3] = z.q[4] = z.q[5] = z.q[6] = z.q[7] = 0;
-    Handle* h1 = hkgpAbstractMeshDefinitions_List_allocCopy((char*)&((Struct_1411582e0_self*)self)->unk38[0], &z);
+    Handle* h1 = hkgpAbstractMeshDefinitions_List_allocCopy((char*)&((Struct_1411582e0_self*)self)->triangleList[0], &z);
     if (h1) {
         h1->b = n3;
-        *(int*)((Struct_1411582e0_h1*)h1)->unk42 = 0;
+        *(int*)((Struct_1411582e0_h1*)h1)->flags = 0;
         h1->a = n1;
         h1->c = n4;
         Hook(self, h1, n1, h1->b, n4);
     }
     z.q[0] = z.q[1] = z.q[2] = z.q[3] = z.q[4] = z.q[5] = z.q[6] = z.q[7] = 0;
-    Handle* h2 = hkgpAbstractMeshDefinitions_List_allocCopy((char*)&((Struct_1411582e0_self*)self)->unk38[0], &z);
+    Handle* h2 = hkgpAbstractMeshDefinitions_List_allocCopy((char*)&((Struct_1411582e0_self*)self)->triangleList[0], &z);
     if (h2) {
-        *(int*)((Struct_1411582e0_h2*)h2)->unk42 = 0;
+        *(int*)((Struct_1411582e0_h2*)h2)->flags = 0;
         h2->a = n1;
         h2->b = n4;
         h2->c = n2;
@@ -165,5 +165,5 @@ extern "C" void sub_1411582e0(char* self, char addNodes /* src: GUESS (medium) *
     h2->link38 = 0;
     h2->q30 = 0;
     h1->link38 = h2;
-    h2->link28 = ((Struct_1411582e0_h1*)h1)->unk02;
+    h2->link28 = ((Struct_1411582e0_h1*)h1)->firstLink;
 }

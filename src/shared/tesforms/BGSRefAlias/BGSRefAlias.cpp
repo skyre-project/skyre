@@ -55,7 +55,7 @@ namespace {
 // Struct_1403a0490_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0490_obj_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a0490_obj_2) == 0x30, "Struct_1403a0490_obj_2 layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_1403a0490_DAT_1431e0298: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0490_DAT_1431e0298 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* itemExtra;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a0490_DAT_1431e0298) == 0x18, "Struct_1403a0490_DAT_1431e0298 layout");
 }
@@ -111,9 +111,9 @@ namespace {
 // Struct_1403a0490_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0490_obj {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* containerObjects;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a0490_obj) == 0x28, "Struct_1403a0490_obj layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_1403a0490_refList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0490_refList {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int objectCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a0490_refList) == 0x14, "Struct_1403a0490_refList layout");
 }
@@ -131,7 +131,7 @@ namespace {
 // Struct_1403a0490_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0490_d {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int entryIndex;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a0490_d) == 0x8, "Struct_1403a0490_d layout");
 }
@@ -158,8 +158,8 @@ namespace {
 // Struct_14039ef90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14039ef90_self {
     void* unk00;                        // 00
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    long long unk28;                    // 28
+    unsigned char aliasName[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSRefAlias)
+    long long fillData;                    // 28  src: GUESS (low) (field of BGSRefAlias)
     long long unk30;                    // 30
     long long unk38;                    // 38
 };
@@ -942,7 +942,7 @@ BGSRefAlias* BGSRefAlias::Construct_14039ef90(TESQuest* quest /* src: GUESS (low
     try {
         // Primary vtable is installed first; the final store below replaces it.
         self->unk00 = BGSBaseAlias_vftable;
-        char** volatile sp = (char**)&self->unk08;
+        char** volatile sp = (char**)&self->aliasName;
         char** nameStr = sp;  // src: GUESS (medium) (BSFixedString sub-object at +8)
         BSFixedString_ctor_b0f90(nameStr, nullptr);
         void* defaultStr = InputEvent_QUserEvent_7eed0();  // src: GUESS (low) (global BSFixedString fetched for assignment)
@@ -954,7 +954,7 @@ BGSRefAlias* BGSRefAlias::Construct_14039ef90(TESQuest* quest /* src: GUESS (low
         self_->fillType = 0;
         // Final vtable for the fully constructed alias.
         self->unk00 = BGSRefAlias_vftable;
-        self->unk28 = 0;
+        self->fillData = 0;
         self->unk30 = 0;
         self->unk38 = 0;
         self_->conditions = nullptr;
@@ -1071,7 +1071,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
                 if (BGSRefAlias_Load_plastloaded) {
                     char* mem = (char*)MemoryManager_Allocate_0b9f0(0x18);
                     char* obj = mem ? ContainerItemExtra_ctor(mem) : 0;
-                    ((Struct_1403a0490_DAT_1431e0298*)BGSRefAlias_Load_plastloaded)->unk10 = obj;
+                    ((Struct_1403a0490_DAT_1431e0298*)BGSRefAlias_Load_plastloaded)->itemExtra = obj;
                     ContainerItemExtra_Load(obj, mod);
                     BGSRefAlias_Load_plastloaded = 0;
                 }
@@ -1087,14 +1087,14 @@ bool BGSRefAlias::Load(TESFile* mod) {
                 unsigned cnt = ReadU32((char*)mod);
                 if (cnt) {
                     Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)refList;
-                    if (!obj->unk08) {
+                    if (!obj->containerObjects) {
                         unsigned long long sz = 8ULL * cnt;
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         void* p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
-                        *(void**)&obj->unk08 = p;
+                        *(void**)&obj->containerObjects = p;
                         memset(p, 0, 8ULL * cnt);
-                        ((Struct_1403a0490_refList*)refList)->unk10 = cnt;
+                        ((Struct_1403a0490_refList*)refList)->objectCount = cnt;
                     }
                 }
             }
@@ -1155,15 +1155,15 @@ bool BGSRefAlias::Load(TESFile* mod) {
             TESForm* form = TESForm_GetFormByNumericID(formIdRaw);
             Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)(form ? (char*)form->AsReference2() : 0);
             if (obj) {
-                _InterlockedIncrement((volatile long*)((Struct_1403a0490_obj_2*)obj)->unk28);
+                _InterlockedIncrement((volatile long*)((Struct_1403a0490_obj_2*)obj)->handleRefCount);
                 unsigned short t = type;
                 unsigned out;
                 unsigned* r = TESObjectREFR_GetHandle_f60c0((char*)obj, &out);
                 unsigned* dst = (t == 1) ? (unsigned*)&this->fillData : 0;
                 *dst = *r;
             }
-            if (obj && ((unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1403a0490_obj_2*)obj)->unk28, -1) - 1 & 0x3FF) == 0)
-                ((NiRefObject*)&obj->unk20)->DeleteThis();
+            if (obj && ((unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1403a0490_obj_2*)obj)->handleRefCount, -1) - 1 & 0x3FF) == 0)
+                ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
             break;
         }
         case 0x54524C41u: {  // ALRT
@@ -1218,13 +1218,13 @@ bool BGSRefAlias::Load(TESFile* mod) {
             TESFile_ReadUInt32_46260(mod, outp);
             if (this->GetSpecificRefFormID() == 0xFFFFFFFFu) {
                 Struct_1403a0490_d* d = (Struct_1403a0490_d*)((type != 3) ? 0 : dstp);
-                d->unk04 = 0xFFFFFFFFu;
+                d->entryIndex = 0xFFFFFFFFu;
             } else {
                 Struct_1403a0490_d* d = (Struct_1403a0490_d*)((type != 3) ? 0 : dstp);
                 unsigned k = this->GetSpecificRefFormID();
                 unsigned i = ::sub_1403a3000(this);
                 BGSStoryEventManager* p = (BGSStoryEventManager*)BGSStoryEventManager_func();
-                d->unk04 = p->FindEntryIndex(i, k);
+                d->entryIndex = p->FindEntryIndex(i, k);
             }
             break;
         }

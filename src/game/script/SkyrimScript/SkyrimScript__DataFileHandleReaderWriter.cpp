@@ -19,7 +19,7 @@ namespace {
 // Struct_1409baa60_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409baa60_buffer {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409baa60_buffer) == 0x18, "Struct_1409baa60_buffer layout");
 }
@@ -29,10 +29,10 @@ namespace {
 struct Struct_1409baa60_streamBytes {
     Struct_1409baa60_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    char unk0C;  // 0C
+    char swapBytes;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
     Struct_1409baa60_buffer* buffer;     // 10  src: GUESS (low)
-    char unk18;                         // 18
+    char useBuffer;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409baa60_streamBytes) == 0x20, "Struct_1409baa60_streamBytes layout");
@@ -61,16 +61,16 @@ bool SkyrimScript__DataFileHandleReaderWriter::WriteUInt32(void* stream__p, unsi
     // stream fields: +0x0C byte-swap flag, +0x10 buffer, +0x18 buffer-mode flag
     Struct_1409baa60_streamBytes* streamBytes = (Struct_1409baa60_streamBytes*)stream;  // src: GUESS (medium)
     unsigned int outValue = value;  // src: GUESS (medium)
-    if (streamBytes->unk0C != 0)
+    if (streamBytes->swapBytes != 0)
         outValue = _byteswap_ulong(outValue);
-    if (!streamBytes->unk18 || !streamBytes->buffer) {
+    if (!streamBytes->useBuffer || !streamBytes->buffer) {
         return (*(int (**)(void*, unsigned int, unsigned int*))(streamBytes->unk00)->unk28)(stream, 4, &outValue) == 0;
     }
     int result = BSStorage_PrepareStreamBuffer(stream, 4);  // src: GUESS (medium)
     if (result == 0) {
         Struct_1409baa60_buffer* buffer = streamBytes->buffer;  // src: GUESS (medium)
-        *(unsigned int*)buffer->unk10 = outValue;
-        *(char**)&buffer->unk10 += 4;
+        *(unsigned int*)buffer->writeCursor = outValue;
+        *(char**)&buffer->writeCursor += 4;
         return true;
     }
     return result == 0;

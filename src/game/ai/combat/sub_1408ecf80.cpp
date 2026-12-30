@@ -13,9 +13,9 @@ namespace {
 // Struct_1408ecf80_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ecf80_desc {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* targetRef;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int goalType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408ecf80_desc) == 0x20, "Struct_1408ecf80_desc layout");
@@ -28,7 +28,7 @@ struct Struct_1408ecf80_request {
     unsigned char _pad_8[0x30];
     long long unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char destinations[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ecf80_request) == 0x50, "Struct_1408ecf80_request layout");
 }
@@ -78,10 +78,10 @@ struct HolderCleanup {
 
 extern "C" void* sub_1408ecf80(char* owner /* src: GUESS (low) */, char* desc /* src: GUESS (medium) */, int flags /* src: GUESS (low) */) {
     Struct_1408ecf80_request* request;  // src: GUESS (medium)
-    if (((Struct_1408ecf80_desc*)desc)->unk18 == 1) {
+    if (((Struct_1408ecf80_desc*)desc)->goalType == 1) {
         Actor* sharedRef = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(((Struct_1408ecf80_desc*)desc)->unk08, &sharedRef);
-        float radius = *(float*)(((Struct_1408ecf80_desc*)desc)->unk08 + 4);  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(((Struct_1408ecf80_desc*)desc)->targetRef, &sharedRef);
+        float radius = *(float*)(((Struct_1408ecf80_desc*)desc)->targetRef + 4);  // src: GUESS (low)
         Actor* shared = sharedRef;  // src: GUESS (medium)
         request = (Struct_1408ecf80_request*)CombatPathUtilities_CreatePath_ecc80((Actor*)owner, shared, radius, flags);  // src: GUESS (low)
         // release the shared reference when the count drops to zero
@@ -103,7 +103,7 @@ extern "C" void* sub_1408ecf80(char* owner /* src: GUESS (low) */, char* desc /*
             Struct_1408eeeb0* pathInit = (Struct_1408eeeb0*)sub_1408eeeb0(&holderObj, (CombatPathDesc*)desc);  // src: GUESS (medium)
             CombatPath_ctor((CombatPath*)request, (Actor*)owner);  // src: GUESS (low)
             request->unk38 = 0;
-            sub_1408eed80(&request->unk48, pathInit);  // src: GUESS (low)
+            sub_1408eed80(&request->destinations, pathInit);  // src: GUESS (low)
             request->unk00 = CombatPathT_CombatPathRequestMultiGoal_CombatPathDestinationRefs_vftable;
         } else {
             request = 0;

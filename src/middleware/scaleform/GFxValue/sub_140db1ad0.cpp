@@ -12,7 +12,7 @@ namespace {
 // Struct_140db1ad0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db1ad0_v3 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stringNode[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db1ad0_v3) == 0x50, "Struct_140db1ad0_v3 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140db1ad0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db1ad0_o {
     unsigned char _pad_0[0xF0];
-    Struct_140db1ad0_unkF0* unkF0;  // F0
+    Struct_140db1ad0_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db1ad0_o) == 0xF8, "Struct_140db1ad0_o layout");
 }
@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_140db1ad0_o) == 0xF8, "Struct_140db1ad0_o layout");
 namespace {
 // Struct_140db1ad0_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db1ad0_q {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140db1ad0_q) == 0x20, "Struct_140db1ad0_q layout");
@@ -51,9 +51,9 @@ static_assert(sizeof(Struct_140db1ad0_q) == 0x20, "Struct_140db1ad0_q layout");
 namespace {
 // Struct_140db1ad0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db1ad0_v15 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db1ad0_v15) == 0x18, "Struct_140db1ad0_v15 layout");
@@ -85,23 +85,23 @@ extern "C" void sub_140db1ad0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         return;
     }
     Struct_140db1ad0_v3* unk10 = (Struct_140db1ad0_v3*)fnCall->ThisPtr;
-    char* sourceText = unk10 ? (char*)&unk10->unk48 : (char*)0x68;
+    char* sourceText = unk10 ? (char*)&unk10->stringNode : (char*)0x68;
     Struct_140db1ad0_q* q = (Struct_140db1ad0_q*)*(void**)sourceText;
-    GStringBuffer_ctor_fcb40(buffer, q->unk00, q->unk18, GMemory_pGlobalHeap);
+    GStringBuffer_ctor_fcb40(buffer, q->chars, q->length, GMemory_pGlobalHeap);
     for (int i = 0; i < fnCall->NArgs; ++i) {
         char* unk30 = (char*)fnCall->Env;
         char* argStr = (char*)GASFnCall_Arg((char*)fnCall, i);
         GASValue_ToStringImpl(argStr, &argText, (long long)unk30, -1, 0);
         Scaleform_StringBuffer_AppendString(buffer, *(const void**)argText, 0xFFFFFFFFFFFFFFFFull);
         Struct_140db1ad0_v15* argNode = (Struct_140db1ad0_v15*)argText;
-        if (--argNode->unk10 == 0)
+        if (--argNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)argNode);
     }
     char* sourceCopy = str_Empty_19;
     if (buffer[0])
         sourceCopy = (char*)buffer[0];
     Struct_140db1ad0_o* o = (Struct_140db1ad0_o*)fnCall->Env;
-    long long argumentValue = o->unkF0->unk4F8;
+    long long argumentValue = o->globalContext->unk4F8;
     GASStringNode* rb = (GASStringNode*)GASStringManager_CreateStringNode_0a130(argumentValue, sourceCopy, buffer[1]);
     ++rb->RefCount;
     GASStringNode* unk08 = rb;

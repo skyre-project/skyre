@@ -9,10 +9,10 @@ namespace {
 // Struct_14056ffd0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14056ffd0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x90];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char loginCallback[0x90];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk98[0x61];          // 98  src: SHAPE (embedded object: address only)
     unsigned char unkF9[0x67];          // F9  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    unsigned char imageLoader[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14056ffd0_a1) == 0x168, "Struct_14056ffd0_a1 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14056ffd0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14056ffd0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14056ffd0_a2) == 0x40, "Struct_14056ffd0_a2 layout");
 }
@@ -51,7 +51,7 @@ extern "C" char* DAT_1431e0138;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) */, Struct_14056ffd0_a2* handlers /* src: GUESS (low) */) {
-    Struct_14056ffd0_v4* unk08 = (Struct_14056ffd0_v4*)((Struct_14056ffd0_a1*)object)->unk08;
+    Struct_14056ffd0_v4* unk08 = (Struct_14056ffd0_v4*)((Struct_14056ffd0_a1*)object)->loginCallback;
     char buffer[0x40];
     char* clonedFunction = 0;
     alignas(8) unsigned char v17_ff[0x40];  // frame_fix: retail frame object callback (callback,v18), class 25
@@ -71,7 +71,7 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
         clonedFunction = 0;
         newFunction = 0;
         {
-            void** sourceFunction = (void**)handlers->unk38;
+            void** sourceFunction = (void**)handlers->callbackImpl;
             if (sourceFunction) {
                 newFunction = (char*)(*(void* (**)(void*, void*))(*(char**)sourceFunction))(sourceFunction, buffer);
                 clonedFunction = newFunction;
@@ -114,7 +114,7 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
             (*(void (**)(void*, void*, long long, long long, int))((*(char**)obj) + 0x68))(obj, ((Struct_14056ffd0_a1*)object)->unk98, 0, 0, 0);
         }
         object->unk158 = 2;
-        ImageLoader_AllocateSlots((char*)((Struct_14056ffd0_a1*)object)->unk160, 0xFA, ((Struct_14056ffd0_a1*)object)->unk98);
+        ImageLoader_AllocateSlots((char*)((Struct_14056ffd0_a1*)object)->imageLoader, 0xFA, ((Struct_14056ffd0_a1*)object)->unk98);
         *(unsigned short*)((Struct_14056ffd0_a1*)object)->unkF9 = 0x100;
         GFxValue_ObjectInterface_Invoke((void**)object->unk68, (char*)object->unk78, 0, str_HideNewAccountPage, 0, 0,
                                         (object->unk70 & 0x8F) == 8);
@@ -134,10 +134,10 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
             object->unkFA = 0;
             result = ContentMenu_ShowLoginPage(object, 0);
         }
-        ownFunction = (char*)handlers->unk38;
+        ownFunction = (char*)handlers->callbackImpl;
         if (ownFunction) {
             result = (*(long long (**)(void*, char))(*(char**)ownFunction + 0x20))(ownFunction, ownFunction != (char*)handlers);
-            handlers->unk38 = 0;
+            handlers->callbackImpl = 0;
         }
     } catch (...) { throw; }
     return result;

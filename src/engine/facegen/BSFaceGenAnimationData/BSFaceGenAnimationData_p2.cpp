@@ -59,8 +59,8 @@ static_assert(sizeof(Struct_1404251b0_slots) == 0x30, "Struct_1404251b0_slots la
 namespace {
 // Struct_1404256e0_lk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404256e0_lk {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404256e0_lk) == 0x8, "Struct_1404256e0_lk layout");
 }
@@ -775,14 +775,14 @@ bool BSFaceGenAnimationData::UpdateEyeMovement(float dt /* src: GUESS (medium) *
         this->SetEyesLookAt(newHeading, newPitch);
     }
     _mm_lfence();
-    if (lk->unk00 == GetCurrentThreadId()) {
-        if ((long)lk->unk04 == 1) {
-            lk->unk00 = 0;
+    if (lk->owningThread == GetCurrentThreadId()) {
+        if ((long)lk->lockCount == 1) {
+            lk->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lk->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&lk->lockCount, 0, 1);
             return result;
         }
-        _InterlockedDecrement((volatile long*)&lk->unk04);
+        _InterlockedDecrement((volatile long*)&lk->lockCount);
     }
     return result;
 }

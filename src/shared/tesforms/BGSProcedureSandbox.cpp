@@ -35,7 +35,7 @@ namespace {
 // Struct_14047da90_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14047da90_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long execState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_14047da90_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14047da90_ret {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int lifeState;  // C8  src: GUESS (medium)
 };
 }
 
@@ -135,10 +135,10 @@ namespace {
 // Struct_14047da90_tempObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14047da90_tempObj {
     unsigned char _pad_0[0x20];
-    Struct_14047da90_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_14047da90_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    long handleRefCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    Struct_14047da90_tempObj_unk40* unk40;  // 40
+    Struct_14047da90_tempObj_unk40* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047da90_tempObj) == 0x48, "Struct_14047da90_tempObj layout");
 }
@@ -382,10 +382,10 @@ int BGSProcedureSandbox::InitActorAnimPose(char** ctx /* src: GUESS (low) */) {
 // sub_14047da90  name: BGSProcedureSandbox::InitActorLocation  // src: LE_MAP (?InitActorLocation@BGSProcedureSandbox@@UBEXAAVBGSProcessContext@@AAVBGSVisitProceduresInitActorLocation@@@Z, matched by vtable slot 0xa of BGSProcedureSandbox)
 long long BGSProcedureSandbox::InitActorLocation(long long* ctx /* src: GUESS (low) */, BGSVisitProceduresInitActorLocation* outRec /* src: GUESS (medium) */) {
     SKD_FN(14047da90);
-    BGSProcedureSandboxExecState* rec = (BGSProcedureSandboxExecState*)((Struct_14047da90_a1*)ctx)->unk08;  // src: GUESS (low)
+    BGSProcedureSandboxExecState* rec = (BGSProcedureSandboxExecState*)((Struct_14047da90_a1*)ctx)->execState;  // src: GUESS (low)
     long long ret = ctx[0];  // src: GUESS (low)
     // Bail out early when the flag mask at +0xC8 of the object is set.
-    if (((Struct_14047da90_ret*)(*(char**)ret))->unkC8 & 0x3C000)
+    if (((Struct_14047da90_ret*)(*(char**)ret))->lifeState & 0x3C000)
         return ret;  // src: GUESS (low)
     IAIWorldLocation* childNode = rec->location;  // src: GUESS (medium)
     if (!childNode || !((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)childNode)->IsValid)(childNode)) {
@@ -412,7 +412,7 @@ L10:
     if (!tempObj)
         goto L13;
 L11:
-    if (tempObj->unk40->unk1A == 0x2F) {
+    if (tempObj->baseForm->unk1A == 0x2F) {
         unsigned formId = rec->currentTargetObjectHandle;  // src: GUESS (medium)
         ret = BGSVisitProceduresInitActorLocation_SetInitialRef((char*)outRec, &formId);  // src: GUESS (low)
         goto L14;
@@ -424,10 +424,10 @@ L13:
     outRec->preferredTrisOnly = ret;
 L14:
     if (tempObj) {
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd(&tempObj->unk28, -1) - 1;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd(&tempObj->handleRefCount, -1) - 1;  // src: GUESS (medium)
         ret = remaining;
         if ((remaining & 0x3FF) == 0)
-            ((NiRefObject*)&tempObj->unk20)->DeleteThis();
+            ((NiRefObject*)&tempObj->handleRefObject)->DeleteThis();
     }
     return ret;  // src: GUESS (low)
 }

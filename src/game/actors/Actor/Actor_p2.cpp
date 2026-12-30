@@ -227,9 +227,9 @@ namespace {
 // Struct_1406d7850_this: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1406d7850_this {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
     unsigned char _pad_14[0x24C];
-    float unk260;  // 260
+    float lastUpdate;  // 260  src: GUESS (low) (field of Actor)
 };
 }
 
@@ -581,7 +581,7 @@ namespace {
 // Struct_14068e150_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068e150_this {
     unsigned char _pad_0[0xEB];
-    unsigned char unkEB;  // EB
+    unsigned char actorFlags;  // EB  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068e150_this) == 0xEC, "Struct_14068e150_this layout");
 }
@@ -590,7 +590,7 @@ namespace {
 // Struct_14068e150_DAT_14219e5e0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068e150_DAT_14219e5e0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isEnabled;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068e150_DAT_14219e5e0) == 0x9, "Struct_14068e150_DAT_14219e5e0 layout");
 }
@@ -599,7 +599,7 @@ namespace {
 // Struct_14068e150_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068e150_p {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* topicInfo;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068e150_p) == 0x28, "Struct_14068e150_p layout");
 }
@@ -802,11 +802,11 @@ namespace {
 // Struct_1406b3f20_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b3f20_v19 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x25];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xC];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char location[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b3f20_v19) == 0x58, "Struct_1406b3f20_v19 layout");
 }
@@ -906,7 +906,7 @@ namespace {
 // Struct_14068e150_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068e150_v22 {
     unsigned char _pad_0[0xB2];
-    unsigned char unkB2;  // B2
+    unsigned char isPlaying;  // B2  src: GUESS (low)
     unsigned char _pad_B3[0x5];
 };
 static_assert(sizeof(Struct_14068e150_v22) == 0xB8, "Struct_14068e150_v22 layout");
@@ -916,7 +916,7 @@ namespace {
 // Struct_14068e150_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068e150_v3 {
     unsigned char _pad_0[0x3C];
-    unsigned short unk3C;  // 3C
+    unsigned short flags;  // 3C  src: GUESS (medium)
     unsigned char _pad_3E[0x2];
 };
 static_assert(sizeof(Struct_14068e150_v3) == 0x40, "Struct_14068e150_v3 layout");
@@ -3953,7 +3953,7 @@ void Actor::UpdateSoundCallBack() {
                 MenuTopicManager* topicManager = MenuTopicManager_pInstance;
                 if (!topicManager->menuOpen) {
                     Struct_14068e150_v22* sceneRef = (Struct_14068e150_v22*)(char*)this->GetCurrentScene();
-                    if (sceneRef && sceneRef->unkB2) {
+                    if (sceneRef && sceneRef->isPlaying) {
                         ((BGSScene*)((Actor*)sceneRef))->EvaluateOutsideActorAction(this, 2, true);
                         this->currentProcess->ClearQueueofGreetings();
                     }
@@ -4060,7 +4060,7 @@ void Actor::UpdateSoundCallBack() {
                 this->voiceTimer = (float)ms * kFloat_0p001;
             }
             float timeLeft;  // src: GUESS (medium) remaining dialogue timer
-            if ((((Struct_14068e150_this*)this)->unkEB & 1) != 0) {
+            if ((((Struct_14068e150_this*)this)->actorFlags & 1) != 0) {
                 timeLeft = this->voiceTimer;
             } else {
                 timeLeft = fGameplayVoiceFilePadding + this->voiceTimer;
@@ -4106,7 +4106,7 @@ void Actor::UpdateSoundCallBack() {
                 if (faceAnim) {
                     Actor* faceActor = (Actor*)((this->formType == FormType::kActorCharacter) ? ((char*)this) : nullptr);
                     if (faceActor) {
-                        if (((Struct_14068e150_DAT_14219e5e0*)BSFaceGenManager_pInstance)->unk08) {
+                        if (((Struct_14068e150_DAT_14219e5e0*)BSFaceGenManager_pInstance)->isEnabled) {
                             if (emotionType == 0) {
                                 ActorValueOwner* avo = &static_cast<ActorValueOwner&>(*faceActor);
                                 float avLevel = avo->GetActorValue(4);
@@ -4125,8 +4125,8 @@ void Actor::UpdateSoundCallBack() {
                 tmp4.~Ptr48();
                 tmp4.p = nullptr;
 
-                Struct_14068e150_v3* greetingInfo = (Struct_14068e150_v3*)(greetingResponse.p ? ((Struct_14068e150_p*)greetingResponse.p)->unk20 : nullptr);
-                bool isFlagged = greetingInfo && (((greetingInfo->unk3C >> 9) & 1) != 0);
+                Struct_14068e150_v3* greetingInfo = (Struct_14068e150_v3*)(greetingResponse.p ? ((Struct_14068e150_p*)greetingResponse.p)->topicInfo : nullptr);
+                bool isFlagged = greetingInfo && (((greetingInfo->flags >> 9) & 1) != 0);
                 Opaque_1402e0660_soundList* soundList = (Opaque_1402e0660_soundList*)SubtitleManager_pInstance;
                 const DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)AIProcess_GetSubtitleItem(this->currentProcess);
                 SubtitleManager_ShowSubtitle((char*)soundList, this, (const char*)soundNode, isFlagged);
@@ -5806,7 +5806,7 @@ void Actor::ProcessTracking(float dt) {
     Struct_1406b3f20_v19* headTarget = (Struct_1406b3f20_v19*)ref40.p;
     TESObjectREFR* trackedRef = nullptr;
     if (headTarget) {
-        if (headTarget->unk1A == 0x3E) {
+        if (headTarget->formType == 0x3E) {
             trackedRef = (TESObjectREFR*)headTarget;
         }
         if (trackedRef) {
@@ -5880,7 +5880,7 @@ void Actor::ProcessTracking(float dt) {
         }
     }
 
-    const float* srcVec = headTarget ? (const float*)&headTarget->unk54 : ((float*)NiPoint3_ZERO);
+    const float* srcVec = headTarget ? (const float*)&headTarget->location : ((float*)NiPoint3_ZERO);
     Vec3 pos;
     pos.x = srcVec[0];
     pos.y = srcVec[1];
@@ -5895,7 +5895,7 @@ void Actor::ProcessTracking(float dt) {
     if (bDisableHeadTracking_HeadTracking) {
         isDisabled = true;
     }
-    Struct_14068d490_targetRef* targetOwner = (Struct_14068d490_targetRef*)(headTarget ? headTarget->unk40 : nullptr);
+    Struct_14068d490_targetRef* targetOwner = (Struct_14068d490_targetRef*)(headTarget ? headTarget->baseObject : nullptr);
     if (!isDisabled && headTarget && (char*)headTarget != (char*)this && (!targetOwner || targetOwner->formType != 0x1D)) {
         if (trackedRef) {
             char buf53[72];
@@ -6204,23 +6204,23 @@ long long Actor::UpdateAlpha() {
 void Actor::UpdateMagic(float deltaTime /* src: GUESS (medium) */, Opaque_1406d7850_param_3* param_3 /* src: GUESS (low) */, Opaque_1406d7850_param_4* param_4 /* src: GUESS (low) */) {
     SKD_FN(1406d7850);
     // flags bit 0x15 at +0x10 (formFlags) skips the update entirely
-    if ((*(unsigned*)&((Struct_1406d7850_this*)((long long*)this))->unk10 >> 0x15 & 1) != 0) return;
+    if ((*(unsigned*)&((Struct_1406d7850_this*)((long long*)this))->formFlags >> 0x15 & 1) != 0) return;
     TagScope_1406d7850 guard;
 
     float nowTime = ProcessLists_GetSystemTimeClock((long long)ProcessLists_pInstance);  // src: GUESS (medium)
     if (deltaTime == 0.0f) {
-        float lastTime = ((Struct_1406d7850_this*)((long long*)this))->unk260;  // src: GUESS (medium)
+        float lastTime = ((Struct_1406d7850_this*)((long long*)this))->lastUpdate;  // src: GUESS (medium)
         deltaTime = nowTime - lastTime;
         if (((long long*)this) == ((long long*)TESObjectREFR_pPlayerRefr)) {
             lastTime = VATS_GetPlayerUpdateMult(((long long)VATS_pInstance), lastTime, param_3, param_4);
             deltaTime = deltaTime * lastTime;
-            lastTime = ((Struct_1406d7850_this*)((long long*)this))->unk260;
+            lastTime = ((Struct_1406d7850_this*)((long long*)this))->lastUpdate;
         }
         if (nowTime < lastTime || lastTime < 0.0f) {
-            ((Struct_1406d7850_this*)((long long*)this))->unk260 = nowTime;
+            ((Struct_1406d7850_this*)((long long*)this))->lastUpdate = nowTime;
             deltaTime = 0.0f;
             if (0.0f < nowTime && nowTime < 0.3f) {
-                *(unsigned*)&((Struct_1406d7850_this*)((long long*)this))->unk260 = 0;
+                *(unsigned*)&((Struct_1406d7850_this*)((long long*)this))->lastUpdate = 0;
                 deltaTime = nowTime;
             }
         }
@@ -6299,7 +6299,7 @@ void Actor::UpdateMagic(float deltaTime /* src: GUESS (medium) */, Opaque_1406d7
         core1_tlsAllocTag = savedTag;
     }
 
-    ((Struct_1406d7850_this*)((long long*)this))->unk260 = nowTime;
+    ((Struct_1406d7850_this*)((long long*)this))->lastUpdate = nowTime;
     float procSpeed;  // src: GUESS (low)
     if ((long long)this->currentProcess != 0 && (procSpeed = sub_140701420(*(long long*)&this->currentProcess)) > 0.0f) AIProcess_SetDialogueTarget(*(long long*)&this->currentProcess, procSpeed - deltaTime);
     long long tableObj = (long long)this->MakeInventoryChanges();  // src: GUESS (low)

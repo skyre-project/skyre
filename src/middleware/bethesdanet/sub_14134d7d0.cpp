@@ -5,7 +5,7 @@ namespace {
 // Struct_14134d7d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134d7d0_p {
     unsigned char _pad_0[0xED0];
-    unsigned char unkED0;  // ED0
+    unsigned char mediaInfo;  // ED0  src: GUESS (medium)
     unsigned char _pad_ED1[0x5A7];
     unsigned long long unk1478;         // 1478
     unsigned long long unk1480;         // 1480
@@ -25,8 +25,8 @@ extern "C" void* sub_14134d7d0() {
     Struct_14134d7d0_p* p = (Struct_14134d7d0_p*)g_bnet_ModDetails_dtor_pItem(0x2b40);
     crt_memset(p, 0, 0x2b40);
     bnet_Mods_CollectionInfo_ctor(p);
-    crt_memset(&p->unkED0, 0, 0x5a8);
-    bnet_Mods_MediaInfo_ctor(&p->unkED0);
+    crt_memset(&p->mediaInfo, 0, 0x5a8);
+    bnet_Mods_MediaInfo_ctor(&p->mediaInfo);
     p->unk1478 = 0;
     p->unk1480 = 0;
     p->unk1488 = 0;

@@ -13,7 +13,7 @@ namespace {
 // Struct_140e9f0e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e9f0e0_self {
     unsigned char _pad_0[0xB70];
-    unsigned char unkB70[0x8];  // B70  src: SHAPE (embedded object: address only)
+    unsigned char glyphTable[0x8];  // B70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9f0e0_self) == 0xB78, "Struct_140e9f0e0_self layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140e9f0e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e9f0e0_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9f0e0_unk00) == 0x10, "Struct_140e9f0e0_unk00 layout");
 }
@@ -33,18 +33,18 @@ extern "C" GFxGlyphNode* GFxGlyphRasterCache_rasterizeAndPack(Struct_140ea0760* 
 // a2 is a 64-bit passthrough to sub_140ea11b0 (retail mov rbp,rdx ... mov rdx,rbp): typed void*, not int.
 // Looks up a node via sub_140e9efb0 and moves its list entry to the head of the list at self+0xad0.
 extern "C" GFxGlyphNode* sub_140e9f0e0(Struct_140ea0760* self, GRenderer* ren, GFxGlyphParam* glyphParam, bool canUseRaster, GFxShapeBase* shape, int subpixelSize, GFxLog* log) {
-    Struct_140e9ef80* glyphTable = (Struct_140e9ef80*)GFxGlyphRasterCache_GlyphTable_Get(((Struct_140e9f0e0_self*)self)->unkB70, glyphParam);
+    Struct_140e9ef80* glyphTable = (Struct_140e9ef80*)GFxGlyphRasterCache_GlyphTable_Get(((Struct_140e9f0e0_self*)self)->glyphTable, glyphParam);
     if (!glyphTable)
         return GFxGlyphRasterCache_rasterizeAndPack(self, ren, glyphParam, canUseRaster, shape, subpixelSize, log);
     Struct_140e9ef80* result = glyphTable->unk00;
     if (!result)
         return GFxGlyphRasterCache_rasterizeAndPack(self, ren, glyphParam, canUseRaster, shape, subpixelSize, log);
     Struct_140e9f0e0* unk10 = (Struct_140e9f0e0*)result->unk10;
-    ((Struct_140e9f0e0_unk00*)unk10->unk00)->unk08 = unk10->unk08;
+    ((Struct_140e9f0e0_unk00*)unk10->unk00)->prev = unk10->unk08;
     *(void**)unk10->unk08 = unk10->unk00;
     unk10->unk00 = self->unkAD0;
     unk10->unk08 = &self->unkAD0;
-    ((Struct_140e9f0e0_unk00*)self->unkAD0)->unk08 = unk10;
+    ((Struct_140e9f0e0_unk00*)self->unkAD0)->prev = unk10;
     self->unkAD0 = unk10;
     return (GFxGlyphNode*)result;
 }

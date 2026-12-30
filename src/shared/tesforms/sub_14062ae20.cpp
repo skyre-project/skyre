@@ -8,7 +8,7 @@ namespace {
 // Struct_14062ae20_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14062ae20_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_14062ae20_entry) == 0x18, "Struct_14062ae20_entry layout");
@@ -21,9 +21,9 @@ namespace {
 // Struct_14062ae20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14062ae20_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int freeIndex;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -37,35 +37,35 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_14062ae20(Struct_14062ae20_self* self /* src: GUESS (low) */, void (*callback)(void*, void*) /* src: GUESS (medium) */, bool freeEntries /* src: GUESS (medium) */) {
     char* entries = (char*)self->entries;  // src: GUESS (medium) entry array base
     if (entries) {
-        int count = self->unk04;  // src: GUESS (medium) entry count
+        int count = self->capacity;  // src: GUESS (medium) entry count
         if (count) {
             // each entry: 0x18 bytes, payload pointer at +8; run callback then clear and release it
             Struct_14062ae20_entry* entry = (Struct_14062ae20_entry*)(entries + 8);  // src: GUESS (medium) first entry payload
             do {
                 --count;
-                if (entry->unk08) {
+                if (entry->next) {
                     callback(entries, entry);
-                    entry->unk08 = 0;
+                    entry->next = 0;
                     reinterpret_cast<void (*)(void*)>(&BSFixedString_Release)(entry);
                 }
                 entries += 0x18;
                 ++entry;
             } while (count);
-            count = self->unk04;
+            count = self->capacity;
         }
         if (freeEntries) {
             Opaque_14062ae20_entries* oldEntries = (Opaque_14062ae20_entries*)self->entries;  // src: GUESS (medium) array to release
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
-            self->unk04 = 0;
+            self->capacity = 0;
             count = 0;
             self->entries = 0;
         }
-        self->unk08 = count;
-        self->unk0C = count;
+        self->freeCount = count;
+        self->freeIndex = count;
     } else {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->freeIndex = 0;
     }
 }

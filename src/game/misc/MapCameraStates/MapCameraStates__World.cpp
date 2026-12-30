@@ -37,7 +37,7 @@ namespace {
 // Struct_140997a50_mapMgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140997a50_mapMgr {
     unsigned char _pad_0[0x4C];
-    float unk4C;                        // 4C
+    float timeDelta;                        // 4C  src: GUESS (medium)
     void* world;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140997a50_mapMgr) == 0x58, "Struct_140997a50_mapMgr layout");
@@ -47,7 +47,7 @@ namespace {
 // Struct_140997a50_mgr3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140997a50_mgr3 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* worldSpace;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140997a50_mgr3) == 0x58, "Struct_140997a50_mgr3 layout");
 }
@@ -74,9 +74,9 @@ namespace {
 // Struct_140997a50_camNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140997a50_camNode {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    unsigned char rotationMiddle[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int rotationLast;                 // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140997a50_camNode) == 0x6C, "Struct_140997a50_camNode layout");
 }
@@ -100,7 +100,7 @@ struct Struct_140997a50_camOut {
     unsigned char _pad_0[0x6C];
     float finalX;                        // 6C  src: GUESS (low)
     float finalY;                        // 70  src: GUESS (low)
-    float unk74;                        // 74
+    float finalZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140997a50_camOut) == 0x78, "Struct_140997a50_camOut layout");
 }
@@ -481,7 +481,7 @@ check_dx:
 void MapCameraStates__World::Update_140997a50() {
     SKD_FN(140997a50);
     Struct_140997a50_mapMgr* mapMgr = (Struct_140997a50_mapMgr*)*(char**)(((char*)this) + 0x10);  // src: GUESS (medium) camera manager at +0x10
-    float dt = mapMgr->unk4C;  // src: GUESS (low) frame delta, clamped below
+    float dt = mapMgr->timeDelta;  // src: GUESS (low) frame delta, clamped below
     if (dt >= 0.033f) {
         dt = 0.033f;
     }
@@ -527,9 +527,9 @@ void MapCameraStates__World::Update_140997a50() {
         Mat3 rotMat;
         NiMatrix3_FromEulerAnglesZYX(rotMat.m, newYaw, 0.0f, clampedPitch);
         Struct_140997a50_camNode* camNode = (Struct_140997a50_camNode*)camGuard.p;
-        _mm_storeu_si128((__m128i*)&camNode->unk48, _mm_loadu_si128((const __m128i*)&rotMat.m[0]));  // retail +0x1b9 movups
-        _mm_storeu_si128((__m128i*)&camNode->unk58, _mm_loadu_si128((const __m128i*)&rotMat.m[4]));
-        camNode->unk68 = rotMat.m[8];
+        _mm_storeu_si128((__m128i*)&camNode->local, _mm_loadu_si128((const __m128i*)&rotMat.m[0]));  // retail +0x1b9 movups
+        _mm_storeu_si128((__m128i*)&camNode->rotationMiddle, _mm_loadu_si128((const __m128i*)&rotMat.m[4]));
+        camNode->rotationLast = rotMat.m[8];
 
         float panSpeed = ((fMapWorldMaxPanSpeed_MapMenu - fMapWorldMinPanSpeed_MapMenu) * *(float*)(((char*)this) + 0x58)) + fMapWorldMinPanSpeed_MapMenu;
         Struct_140997a50_mgr2* mgr2 = (Struct_140997a50_mgr2*)*(char**)(((char*)this) + 0x10);
@@ -604,7 +604,7 @@ void MapCameraStates__World::Update_140997a50() {
         float groundZ = 0.0f;
         Struct_140997a50_mgr3* mgr3 = (Struct_140997a50_mgr3*)*(char**)(((char*)this) + 0x10);
         MapCameraStates_World_PickLand(
-            mgr3->unk50,
+            mgr3->worldSpace,
             *(float*)(((char*)this) + 0x2C) + *(float*)(((char*)this) + 0x20),
             *(float*)(((char*)this) + 0x30) + *(float*)(((char*)this) + 0x24),
             &groundZ);
@@ -638,7 +638,7 @@ void MapCameraStates__World::Update_140997a50() {
         Struct_140997a50_camOut* camOut = (Struct_140997a50_camOut*)camGuard.p;
         camOut->finalX = finalX;
         camOut->finalY = finalY;
-        camOut->unk74 = finalZ + newZ;
+        camOut->finalZ = finalZ + newZ;
 
         UpdateDataScope updateScope;
         NiAVObject_Update((NiAVObject*)camGuard.p, &updateScope.val);  // NiAVObject::Update

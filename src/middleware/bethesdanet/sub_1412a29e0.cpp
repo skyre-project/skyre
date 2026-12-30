@@ -6,9 +6,9 @@ namespace {
 // Struct_1412a29e0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a29e0_o {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x98];          // 18  src: SHAPE (embedded object: address only)
+    long long callback;                    // 08  src: GUESS (medium)
+    long long callbackDeleter;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x98];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkB0;                // B0
     unsigned char _pad_B1[0x20F];
     unsigned char unk2C0;  // 2C0
@@ -41,7 +41,7 @@ extern "C" long long* sub_1412a29e0(long long* source /* src: GUESS (medium) */,
     obj[0] = (long long)bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Wallet_PurchaseResult_bnet_HttpResponseInfo_vftable;
     Struct_1412a29e0_o* o = (Struct_1412a29e0_o*)obj;
     if (source[1]) {
-        Pair* r = (Pair*)(*(void* (**)(void*, void*, void*, unsigned int, int, unsigned long long))(*(char**)source[1] + 0x10))((void*)source[1], &s2, &o->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
+        Pair* r = (Pair*)(*(void* (**)(void*, void*, void*, unsigned int, int, unsigned long long))(*(char**)source[1] + 0x10))((void*)source[1], &s2, &o->inlineStorage, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
         movedPair = r;
         cleanupFlags = 4;
         savedValue = r->a;
@@ -51,8 +51,8 @@ extern "C" long long* sub_1412a29e0(long long* source /* src: GUESS (medium) */,
         cleanupFlags = 8;
         savedValue = 0;
     }
-    o->unk08 = savedValue;
-    o->unk10 = movedPair->b;
+    o->callback = savedValue;
+    o->callbackDeleter = movedPair->b;
     movedPair->a = 0;
     movedPair->b = 0;
     if (cleanupFlags & 8) {

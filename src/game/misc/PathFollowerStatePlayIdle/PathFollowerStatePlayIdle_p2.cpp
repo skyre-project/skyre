@@ -13,7 +13,7 @@ namespace {
 // Struct_141245800_idle_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141245800_idle_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char position[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141245800_idle_2) == 0x8, "Struct_141245800_idle_2 layout");
 }
@@ -22,9 +22,9 @@ namespace {
 // Struct_141245800_idle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141245800_idle {
     unsigned char _pad_0[0x90];
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
+    float offsetX;                        // 90  src: GUESS (medium)
+    float offsetY;                        // 94  src: GUESS (medium)
+    float offsetZ;                        // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141245800_idle) == 0x9C, "Struct_141245800_idle layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_141245800_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141245800_ctx {
     unsigned char _pad_0[0x18];
-    Struct_141245800_ctx_unk18* unk18;  // 18
+    Struct_141245800_ctx_unk18* movementAgent;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* movementState;                        // 28  src: GUESS (medium)
     void* iface;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141245800_ctx) == 0x38, "Struct_141245800_ctx layout");
@@ -108,16 +108,16 @@ long long PathFollowerStatePlayIdle::Update_141245800(void* ctx__p, void** newId
     char* found;  // src: GUESS (low)
     if (iface && (ret = (long long)iface->GetInterface_3(IMovementSelectIdle_TypeString),
                   (found = (char*)ret) != 0)) {
-        if ((ctx->unk18->unk83 & 3) == 1 && radius > 0.0f) {
+        if ((ctx->movementAgent->unk83 & 3) == 1 && radius > 0.0f) {
             NiTransformBuf t;  // src: GUESS (medium)
             float pos[3];  // src: GUESS (medium)
             *(uint64_t*)&t.tx = 0;  // tx, ty
             t.tz = 0.0f;
-            IMovementState_GetTransform(ctx->unk28, (char*)&t);
+            IMovementState_GetTransform(ctx->movementState, (char*)&t);
             Struct_141245800_idle* idle = (Struct_141245800_idle*)this->idleData;  // src: GUESS (medium)
-            float px = idle->unk90;  // src: GUESS (low)
-            float py = idle->unk94;  // src: GUESS (low)
-            float pz = idle->unk98;  // src: GUESS (low)
+            float px = idle->offsetX;  // src: GUESS (low)
+            float py = idle->offsetY;  // src: GUESS (low)
+            float pz = idle->offsetZ;  // src: GUESS (low)
             float x = (((px * t.rot[0]) + (py * t.rot[1])) + (pz * t.rot[2])) * t.scale + t.tx;  // src: GUESS (low)
             pos[0] = x;
             float dx = x - targetPos[0];  // src: GUESS (low)
@@ -126,7 +126,7 @@ long long PathFollowerStatePlayIdle::Update_141245800(void* ctx__p, void** newId
             float dy = y - targetPos[1];  // src: GUESS (low)
             pos[2] = (((px * t.rot[6]) + (py * t.rot[7])) + (pz * t.rot[8])) * t.scale + t.tz;
             if ((dx * dx) + (dy * dy) < radius * radius)
-                sub_141218e70((char*)((Struct_141245800_idle_2*)idle)->unk04, pos);
+                sub_141218e70((char*)((Struct_141245800_idle_2*)idle)->position, pos);
         }
         char* idle = (char*)this->idleData;  // src: GUESS (medium)
         ret = ((long long (*)(char*, char*, char*, long long))(*(const IMovementSelectIdle_vtbl**)found)->PlayIdle)(found, (char*)&((Struct_141245760*)idle)->unkE8, idle + 4, extra);

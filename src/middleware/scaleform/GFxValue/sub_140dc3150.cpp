@@ -13,14 +13,14 @@ namespace {
 // Struct_140dc3150_result: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc3150_result {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140dc3150_result_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc3150_result_el {
-    unsigned char unk00[0x50];  // 00
+    unsigned char focusGroup[0x50];  // 00  src: GUESS (low)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140dc3150_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc3150_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc3150_v15) == 0x14, "Struct_140dc3150_v15 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140dc3150_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc3150_v13 {
     unsigned char _pad_0[0x18];
-    Struct_140dc3150_v15* unk18;  // 18
+    Struct_140dc3150_v15* targetPath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc3150_v13) == 0x20, "Struct_140dc3150_v13 layout");
 }
@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_140dc3150_v13) == 0x20, "Struct_140dc3150_v13 layout
 namespace {
 // Struct_140dc3150_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc3150_v10 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc3150_v10) == 0x10, "Struct_140dc3150_v10 layout");
 }
@@ -75,10 +75,10 @@ extern "C" char sub_140dc3150(GASFnCall* fnCall) {
             controllerIndex = indexValue;
         }
         result = ((long long (*)(void*))GASEnvironment_GetMovieRoot)((void*)reloadedEnvironment);
-        long long* focusedSlot = (long long*)&((Struct_140dc3150_result_el*)result)[(((Struct_140dc3150_result*)((char*)result + controllerIndex))->unk2B4C + 0x7BLL)];
+        long long* focusedSlot = (long long*)&((Struct_140dc3150_result_el*)result)[(((Struct_140dc3150_result*)((char*)result + controllerIndex))->focusGroupIndexes + 0x7BLL)];
         Struct_140dc3150_v10* focusedProxy = (Struct_140dc3150_v10*)*focusedSlot;
         if (focusedProxy) {
-            GFxASCharacter* unk08 = (GFxASCharacter*)focusedProxy->unk08;
+            GFxASCharacter* unk08 = (GFxASCharacter*)focusedProxy->character;
             if (unk08) {
                 ++unk08->RefCount;
                 ++unk08->RefCount;
@@ -90,12 +90,12 @@ extern "C" char sub_140dc3150(GASFnCall* fnCall) {
                 if (resultValue->T >= 5)
                     ((long long (*)(void*))GASValue_DropRefs)(resultValue);
                 resultValue->T = 5;
-                Struct_140dc3150_v15* unk18 = characterHandle->unk18;
+                Struct_140dc3150_v15* unk18 = characterHandle->targetPath;
                 resultValue->unk08 = unk18;
-                ++unk18->unk10;
+                ++unk18->refCount;
                 return GRefCountNTSImpl_Release(unk08);
             } else {
-                if ((focusedProxy->unk00)-- == 1) {
+                if ((focusedProxy->refCount)-- == 1) {
                     GMemoryHeap* o = GMemory_pGlobalHeap;
                     result = ((long long (*)(GMemoryHeap*, void*))o->vtbl->Free)(o, focusedProxy);
                 }

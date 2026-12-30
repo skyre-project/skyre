@@ -7,9 +7,9 @@ namespace {
 // Struct_1402f8470_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f8470_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
-    int unk24;                          // 24
+    void* entries;                        // 18  src: GUESS (medium)
+    unsigned int entryCount;                 // 20  src: GUESS (medium)
+    int capacityAndFlags;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f8470_a1) == 0x28, "Struct_1402f8470_a1 layout");
 }
@@ -17,14 +17,14 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_1402f8470(Struct_1402f8470_a1* array /* src: GUESS (medium) */) {
     try {
-        array->unk20 = 0;
-        int v = array->unk24;
+        array->entryCount = 0;
+        int v = array->capacityAndFlags;
         if (v >= 0) {
             unsigned int n = (unsigned int)(v & 0x3fffffff) * 8u;
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(array->unk18, n);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(array->entries, n);
         }
-        array->unk18 = 0;
-        array->unk24 = 0x80000000u;
+        array->entries = 0;
+        array->capacityAndFlags = 0x80000000u;
     } catch (...) {
         throw;
     }

@@ -7,15 +7,15 @@ namespace {
 // Struct_14143a220_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143a220_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x68];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x4E8];         // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk558[0x48];         // 558  src: SHAPE (embedded object: address only)
-    unsigned char unk5A0[0x8];          // 5A0  src: SHAPE (embedded object: address only)
-    unsigned char unk5A8[0x48];         // 5A8  src: SHAPE (embedded object: address only)
-    unsigned char unk5F0[0x8];          // 5F0  src: SHAPE (embedded object: address only)
-    unsigned char unk5F8[0x48];         // 5F8  src: SHAPE (embedded object: address only)
-    unsigned char unk640[0x8];          // 640  src: SHAPE (embedded object: address only)
-    unsigned char unk648[0x8];          // 648  src: SHAPE (embedded object: address only)
+    unsigned char publisher[0x68];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entitlement[0x4E8];         // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char buid[0x48];         // 558  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entitlementMappingId[0x8];          // 5A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char creationDateText[0x48];         // 5A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char creationDate[0x8];          // 5F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char modifyDateText[0x48];         // 5F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char modifyDate[0x8];          // 640  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char annotation[0x8];          // 648  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143a220_a2) == 0x650, "Struct_14143a220_a2 layout");
 }
@@ -90,17 +90,17 @@ extern "C" bool sub_14143a220(const char* json /* src: GUESS (low) */, Struct_14
             ((char**)(&ctx3.fn)),
             "publisher",
             reinterpret_cast<void (*)(long long, long long, char*, char*)>(bnet_Entitlements_ConvertPublisherID),
-            reinterpret_cast<long long>((char*)&out->unk08)) ||
+            reinterpret_cast<long long>((char*)&out->publisher)) ||
         !ReadJsonString_0d8e0(
             ((void**)(&ctx1.fn)),
             "creationDate",
-            &out->unk5A8,
+            &out->creationDateText,
             0,
             0) ||
         !ReadJsonDate(
             ((void**)(&ctx2.fn)),
             "creationDate",
-            reinterpret_cast<unsigned long long*>((char*)&out->unk5F0),
+            reinterpret_cast<unsigned long long*>((char*)&out->creationDate),
             false)) {
         return false;
     }
@@ -111,19 +111,19 @@ extern "C" bool sub_14143a220(const char* json /* src: GUESS (low) */, Struct_14
             const_cast<char*>(json),
             "modifyDate",
             reinterpret_cast<unsigned long long*>(&ctx0.fn))) {
-        UnescapeJsonText_0e3e0(&ctx0.fn, &out->unk5F8);
+        UnescapeJsonText_0e3e0(&ctx0.fn, &out->modifyDateText);
     }
 
     ReadJsonDate(
         ((void**)(&ctx2.fn)),
         "modifyDate",
-        reinterpret_cast<unsigned long long*>((char*)&out->unk640),
+        reinterpret_cast<unsigned long long*>((char*)&out->modifyDate),
         true);
 
     if (!(uint8_t)bnet_Json_ReadString_Required(
             reinterpret_cast<unsigned long long*>(&ctx1.fn),
             reinterpret_cast<unsigned long long>("buid"),
-            reinterpret_cast<unsigned long long>((char*)&out->unk558),
+            reinterpret_cast<unsigned long long>((char*)&out->buid),
             0,
             0)) {
         return false;
@@ -137,19 +137,19 @@ extern "C" bool sub_14143a220(const char* json /* src: GUESS (low) */, Struct_14
     if (!bnet_Json_ReadNumberMember(
             ((void**)(&ctx3.fn)),
             "entitlementMappingID",
-            reinterpret_cast<long long*>((char*)&out->unk5A0),
+            reinterpret_cast<long long*>((char*)&out->entitlementMappingId),
             0,
             0)) {
         return false;
     }
 
-    ReadJsonString_38650(&ctx1.fn, "annotation", (char*)&out->unk648, 1, 1);
+    ReadJsonString_38650(&ctx1.fn, "annotation", (char*)&out->annotation, 1, 1);
 
     if (reinterpret_cast<int (*)(char*, char*, char*)>(FindJsonMemberDefault)(
             const_cast<char*>(json),
             "entitlement",
             reinterpret_cast<char*>(&entitlementNode)) == 0) {
-        ConvertEntitlement_3a780(entitlementNode, &out->unk70, error, request);
+        ConvertEntitlement_3a780(entitlementNode, &out->entitlement, error, request);
         *error = 0;
         return true;
     } else {

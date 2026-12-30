@@ -23,14 +23,14 @@ namespace {
 // Struct_1406de920_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406de920_ret {
     unsigned char _pad_0[0x680];
-    char* unk680;  // 680
+    char* equippingSlot;  // 680  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1406de920_equipState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406de920_equipState {
-    void* unk00;  // 00
+    void* extraList;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* equipSlot;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
@@ -93,7 +93,7 @@ extern "C" void sub_1406de920(Struct_1406de5c0* ctx /* src: GUESS (low) */, Acto
             TESBoundObject* leftItem = (TESBoundObject*)AIProcess_GetEquippedLeftHand(lVar5b);
             TESBoundObject* rightItem = (TESBoundObject*)AIProcess_GetEquippedRightHand(lVar5b);
             restoredItem = (long long)equipState->restoredItem;
-            ((Struct_1406de920_ret*)(moduleTls()))->unk680 = (char*)slotToEquip;  // retail: the slot being equipped, read by sub_1406df300
+            ((Struct_1406de920_ret*)(moduleTls()))->equippingSlot = (char*)slotToEquip;  // retail: the slot being equipped, read by sub_1406df300
             ActorEquipManager_UnequipSlot(ctx, actor, slotToEquip, restoredItem);
             AIProcess_SetEquippedItem(lVar5b, item, slotToEquip);
             if ((long long*)actor == (long long*)TESObjectREFR_pPlayerRefr) {
@@ -132,7 +132,7 @@ extern "C" void sub_1406de920(Struct_1406de5c0* ctx /* src: GUESS (low) */, Acto
     }
 LAB_1406deb73:
     if (actor != 0) {
-        if (equipState->unk00 != nullptr && *(long long*)((long long*)equipState->unk00 + 1) == 0) equipState->unk00 = 0;
+        if (equipState->extraList != nullptr && *(long long*)((long long*)equipState->extraList + 1) == 0) equipState->extraList = 0;
         if ((char)(long long*)equipState->restoredItem == 0)
             actor->EquipObject(item, (Struct_1406de920*)equipState);
         else
@@ -155,7 +155,7 @@ LAB_1406deb73:
         SendUIMessage_SendInventoryUpdateMessage(actor, item);
     }
     char cVar2c = ctx->unk01;
-    ((Struct_1406de920_ret*)(moduleTls()))->unk680 = 0;
+    ((Struct_1406de920_ret*)(moduleTls()))->equippingSlot = 0;
     if (cVar2c != 0 && restoredItem != 0 && slotToEquip != 0) {
         BGSEquipSlot* lVar5d = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
         void* otherHandSlot = (slotToEquip == lVar5d) ? BGSEquipSlot_GetRightHandSlot() : BGSEquipSlot_GetLeftHandSlot();

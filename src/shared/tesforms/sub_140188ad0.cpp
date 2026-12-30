@@ -16,7 +16,7 @@ namespace {
 // Struct_140188ad0_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140188ad0_query {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long lookupKey;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140188ad0_query) == 0x10, "Struct_140188ad0_query layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140188ad0_query) == 0x10, "Struct_140188ad0_query la
 namespace {
 // Struct_140188ad0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140188ad0_out {
-    char unk00;  // 00
+    char result;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
     unsigned long long context;  // 08  src: GUESS (low)
 };
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140188ad0_out) == 0x10, "Struct_140188ad0_out layout
 namespace {
 // Struct_140188ad0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140188ad0_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     void* handler;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -46,8 +46,8 @@ extern "C" void* PTR_DAT_14209a480;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* hash_out, unsigned long long key);  // 140ce25f0
 
 extern "C" bool sub_140188ad0(Struct_140188ad0_out* out /* src: GUESS (medium) */, Struct_140188ad0_query* query /* src: GUESS (medium) */) {
-    if (query != nullptr && query->unk08 != 0) {
-        long long key = query->unk08;  // src: GUESS (medium) -- lookup key
+    if (query != nullptr && query->lookupKey != 0) {
+        long long key = query->lookupKey;  // src: GUESS (medium) -- lookup key
         unsigned long long ctx = out->context;  // src: GUESS (medium) -- handler context
         unsigned int hash = 0;  // src: GUESS (medium) -- hash of key
         BSCRC32_CRC_8Bytes(&hash, key);
@@ -58,7 +58,7 @@ extern "C" bool sub_140188ad0(Struct_140188ad0_out* out /* src: GUESS (medium) *
             Struct_140188ad0_node* node = (Struct_140188ad0_node*)(tbl + idx * 0x18);  // src: GUESS (medium) -- current chain node
             if (node->next != nullptr) {
                 do {
-                    if (node->unk00 == key) {
+                    if (node->key == key) {
                         Struct_140188ad0_handler* handler = (Struct_140188ad0_handler*)node->handler;  // src: GUESS (medium) -- node's stored value object
                         if (handler != nullptr) {
                             char (*fp)(char*, unsigned long long) =  // src: GUESS (medium) -- vtable slot +0x20
@@ -74,7 +74,7 @@ extern "C" bool sub_140188ad0(Struct_140188ad0_out* out /* src: GUESS (medium) *
         }
         result = 0;
     store:
-        out->unk00 = result;
+        out->result = result;
     }
-    return out->unk00 == 0;
+    return out->result == 0;
 }

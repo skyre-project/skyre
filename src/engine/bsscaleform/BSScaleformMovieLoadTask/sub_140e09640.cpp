@@ -10,7 +10,7 @@ namespace {
 // Struct_140e09640_line: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e09640_line {
     unsigned char _pad_0[0x14];
-    unsigned short unk14;  // 14
+    unsigned short width;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e09640_line) == 0x16, "Struct_140e09640_line layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_140e09640_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e09640_cur {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned char unk06;                // 06
+    unsigned short advance;               // 02  src: GUESS (medium)
+    unsigned short lengthAndFlags;               // 04  src: GUESS (medium)
+    unsigned char flags;                // 06  src: GUESS (medium)
     unsigned char _pad_7[0x1];
 };
 static_assert(sizeof(Struct_140e09640_cur) == 0x8, "Struct_140e09640_cur layout");
@@ -31,7 +31,7 @@ namespace {
 // Struct_140e09640_blocks: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e09640_blocks {
     unsigned long long basePtr;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e09640_blocks) == 0x10, "Struct_140e09640_blocks layout");
 }
@@ -90,7 +90,7 @@ extern "C" unsigned int sub_140e09640(Struct_140e09640_blocks* blocks /* src: GU
     queryPt.y = queryY;
     float hitY = 0.0f;
 
-    if (blocks->unk08 <= 0)
+    if (blocks->count <= 0)
         return 0xFFFFFFFFu;
 
     uint64_t byteOffset = 0;
@@ -134,7 +134,7 @@ extern "C" unsigned int sub_140e09640(Struct_140e09640_blocks* blocks /* src: GU
         ++idx;
         charOffset += *(uint64_t*)(byteOffset + basePtr + 8);
         byteOffset += 0x10;
-        if (idx >= blocks->unk08)
+        if (idx >= blocks->count)
             break;
     }
 
@@ -161,7 +161,7 @@ extern "C" unsigned int sub_140e09640(Struct_140e09640_blocks* blocks /* src: GU
     if (relX < startX)
         return 0xFFFFFFFFu;
 
-    int widthInt = (*line < 0) ? ((Struct_140e09640_line*)line)->unk14 : line[5];
+    int widthInt = (*line < 0) ? ((Struct_140e09640_line*)line)->width : line[5];
     if ((float)widthInt + startX < relX)
         return 0xFFFFFFFFu;
 
@@ -174,14 +174,14 @@ extern "C" unsigned int sub_140e09640(Struct_140e09640_blocks* blocks /* src: GU
     int accumChars = 0;
 
     while (iter.cur && iter.cur < iter.end) {
-        int step = ((Struct_140e09640_cur*)iter.cur)->unk02;
-        if ((((Struct_140e09640_cur*)iter.cur)->unk06 & 0x40) != 0)
+        int step = ((Struct_140e09640_cur*)iter.cur)->advance;
+        if ((((Struct_140e09640_cur*)iter.cur)->flags & 0x40) != 0)
             step = -step;
         accumWidth += step;
         if ((float)accumWidth > targetX)
             break;
 
-        uint32_t count = ((Struct_140e09640_cur*)iter.cur)->unk04 >> 12;
+        uint32_t count = ((Struct_140e09640_cur*)iter.cur)->lengthAndFlags >> 12;
         uint32_t pend = iter.pending;
         accumChars += count;
         if (!pend)
@@ -189,7 +189,7 @@ extern "C" unsigned int sub_140e09640(Struct_140e09640_blocks* blocks /* src: GU
         iter.pending = pend;
         iter.cur += 8;
 
-        if ((((Struct_140e09640_cur*)iter.cur)->unk04 & 0xF000) != 0 && pend && !GHighlighterPosIterator_IsFinished(iter.sub_18)) {
+        if ((((Struct_140e09640_cur*)iter.cur)->lengthAndFlags & 0xF000) != 0 && pend && !GHighlighterPosIterator_IsFinished(iter.sub_18)) {
             GHighlighterPosIterator_add(iter.sub_18, (char*)(uintptr_t)iter.pending);
             iter.pending = 0;
         }

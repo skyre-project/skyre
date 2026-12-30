@@ -8,11 +8,11 @@
 namespace {
 // Struct_140aa8880_v1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aa8880_v1_2 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long bufferStart;           // 00  src: GUESS (low)
+    unsigned long long current;           // 08  src: GUESS (low)
+    unsigned long long bufferEnd;           // 10  src: GUESS (low)
+    unsigned long long softEnd;           // 18  src: GUESS (low)
+    unsigned long long isOwned;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aa8880_v1_2) == 0x28, "Struct_140aa8880_v1_2 layout");
 }
@@ -40,17 +40,17 @@ extern "C" __int64 sub_140aa8880(void) {
         (void* (*)(void*, unsigned int))(*(void***)obj)[1];
     Struct_140aa8880_v1* monitorStream = (Struct_140aa8880_v1*)alloc(obj, 0x28);
     if (monitorStream) {
-        ((Struct_140aa8880_v1_2*)monitorStream)->unk00 = 0;
-        ((Struct_140aa8880_v1_2*)monitorStream)->unk08 = 0;
-        ((Struct_140aa8880_v1_2*)monitorStream)->unk10 = 0;
-        ((Struct_140aa8880_v1_2*)monitorStream)->unk18 = 0;
-        ((Struct_140aa8880_v1_2*)monitorStream)->unk20 = 0;
+        ((Struct_140aa8880_v1_2*)monitorStream)->bufferStart = 0;
+        ((Struct_140aa8880_v1_2*)monitorStream)->current = 0;
+        ((Struct_140aa8880_v1_2*)monitorStream)->bufferEnd = 0;
+        ((Struct_140aa8880_v1_2*)monitorStream)->softEnd = 0;
+        ((Struct_140aa8880_v1_2*)monitorStream)->isOwned = 0;
     }
     TlsSetValue(hkMonitorStream_m_instance, monitorStream);
     ((char*)monitorStream)[0x20] = 0;
-    ((Struct_140aa8880_v1_2*)monitorStream)->unk00 = 0;
-    ((Struct_140aa8880_v1_2*)monitorStream)->unk10 = 0;
-    ((Struct_140aa8880_v1_2*)monitorStream)->unk08 = 0;
-    ((Struct_140aa8880_v1_2*)monitorStream)->unk18 = 0;
+    ((Struct_140aa8880_v1_2*)monitorStream)->bufferStart = 0;
+    ((Struct_140aa8880_v1_2*)monitorStream)->bufferEnd = 0;
+    ((Struct_140aa8880_v1_2*)monitorStream)->current = 0;
+    ((Struct_140aa8880_v1_2*)monitorStream)->softEnd = 0;
     return 0;
 }

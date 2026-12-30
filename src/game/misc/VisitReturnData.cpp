@@ -14,7 +14,7 @@ namespace {
 // Struct_141227190_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141227190_newPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141227190_newPtr) == 0xC, "Struct_141227190_newPtr layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_141227190_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141227190_oldPtr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141227190_oldPtr) == 0x10, "Struct_141227190_oldPtr layout");
@@ -52,9 +52,9 @@ namespace {
 // Struct_141227190_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141227190_this {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* cursor;                        // 08  src: GUESS (low)
     int unk10;                          // 10
-    int unk14;                          // 14
+    int entryOffset;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141227190_this) == 0x18, "Struct_141227190_this layout");
 }
@@ -131,20 +131,20 @@ VisitReturnData* VisitReturnData::DeletingDtor_NiPoint3(unsigned int flags /* sr
 // Reads the table entry at (a1->off) into a2 (int + refcounted ptr), returns whether the table count is nonzero.
 bool VisitReturnData::GetFirst(Struct_141227190* out /* src: GUESS (medium) */) {
     SKD_FN(141227190);
-    ContainerVisitCursor* table = (ContainerVisitCursor*)((Struct_141227190_this*)this)->unk08;  // src: GUESS (medium)
+    ContainerVisitCursor* table = (ContainerVisitCursor*)((Struct_141227190_this*)this)->cursor;  // src: GUESS (medium)
     int count = table->index;  // src: GUESS (medium)
     if (count) {
         ((Struct_141227190_this*)this)->unk10 = 0;
-        Struct_141227190_entry* entry = (Struct_141227190_entry*)((char*)table->container + ((Struct_141227190_this*)this)->unk14);  // src: GUESS (medium)
+        Struct_141227190_entry* entry = (Struct_141227190_entry*)((char*)table->container + ((Struct_141227190_this*)this)->entryOffset);  // src: GUESS (medium)
         out->unk00 = entry->unk00;
         Struct_141227190_newPtr* newPtr = (Struct_141227190_newPtr*)entry->ref;  // src: GUESS (medium)
         Struct_141227190_oldPtr* oldPtr = (Struct_141227190_oldPtr*)out->unk08;  // src: GUESS (medium)
         // Swap the refcounted pointer: take a ref on the new one, release the old one.
         if ((char*)newPtr != (char*)oldPtr) {
             if (newPtr)
-                _InterlockedIncrement((volatile long*)&newPtr->unk08);
+                _InterlockedIncrement((volatile long*)&newPtr->refCount);
             out->unk08 = newPtr;
-            if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1)
+            if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1)
                 ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
         }
     }
@@ -157,12 +157,12 @@ bool VisitReturnData::GetFirst(Struct_141227190* out /* src: GUESS (medium) */) 
 // virtual: its callers may test eax). The value in al is unchanged.
 unsigned int VisitReturnData::GetFirst_MovementVector(unsigned* out /* src: GUESS (medium) */) {
     SKD_FN(141227200);
-    ContainerVisitCursor* container = (ContainerVisitCursor*)((Struct_141227190_this*)this)->unk08;  // src: GUESS (high)
+    ContainerVisitCursor* container = (ContainerVisitCursor*)((Struct_141227190_this*)this)->cursor;  // src: GUESS (high)
     int count = container->index;  // src: GUESS (high)
     if (count) {
         ((Struct_141227190_this*)this)->unk10 = 0;
         // Element base comes from the container data pointer plus the cursor base offset.
-        unsigned* elem = (unsigned*)((char*)container->container + ((Struct_141227190_this*)this)->unk14);  // src: GUESS (medium)
+        unsigned* elem = (unsigned*)((char*)container->container + ((Struct_141227190_this*)this)->entryOffset);  // src: GUESS (medium)
         out[0] = elem[0];
         out[1] = elem[1];
         out[2] = elem[2];
@@ -178,11 +178,11 @@ unsigned int VisitReturnData::GetFirst_MovementVector(unsigned* out /* src: GUES
 // virtual: its callers may test eax). The value in al is unchanged.
 unsigned int VisitReturnData::GetFirst_NiPoint3(unsigned* out /* src: GUESS (medium) */) {
     SKD_FN(141227240);
-    ContainerVisitCursor* cont = (ContainerVisitCursor*)((Struct_141227190_this*)this)->unk08;  // src: GUESS (medium)
+    ContainerVisitCursor* cont = (ContainerVisitCursor*)((Struct_141227190_this*)this)->cursor;  // src: GUESS (medium)
     int n = cont->index;  // src: GUESS (medium)
     if (n) {
         ((Struct_141227190_this*)this)->unk10 = 0;
-        unsigned* p = (unsigned*)((char*)cont->container + ((Struct_141227190_this*)this)->unk14);  // src: GUESS (medium)
+        unsigned* p = (unsigned*)((char*)cont->container + ((Struct_141227190_this*)this)->entryOffset);  // src: GUESS (medium)
         out[0] = p[0];
         out[1] = p[1];
         out[2] = p[2];

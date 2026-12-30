@@ -19,7 +19,7 @@ namespace {
 // Struct_1403f07c0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f07c0_head {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f07c0_head) == 0x10, "Struct_1403f07c0_head layout");
 }
@@ -28,19 +28,19 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" void* sub_1403f07c0(Struct_1403f07c0_child* list /* src: GUESS (medium) */) {
     Struct_1403f07c0_head* head = (Struct_1403f07c0_head*)list;  // src: GUESS (medium)
-    Struct_1403f07c0_child* node = (Struct_1403f07c0_child*)head->unk08;  // src: GUESS (medium)
+    Struct_1403f07c0_child* node = (Struct_1403f07c0_child*)head->head;  // src: GUESS (medium)
     Opaque_1403f07c0_result* result = 0;  // src: GUESS (medium)
     if (node) {
         do {
             result = (Opaque_1403f07c0_result*)((char*)&node->next);
             node = node->next;
             *(void**)result = 0;
-            Struct_1403f07c0_child* child = (Struct_1403f07c0_child*)head->unk08;  // src: GUESS (medium)
+            Struct_1403f07c0_child* child = (Struct_1403f07c0_child*)head->head;  // src: GUESS (medium)
             if (child) {
-                sub_1403f07c0((Struct_1403f07c0_child*)(head->unk08));
+                sub_1403f07c0((Struct_1403f07c0_child*)(head->head));
                 operator_delete_sized(child, 0x10);
             }
-            head->unk08 = node;
+            head->head = node;
         } while (node);
         head->unk00 = 0;
     } else {

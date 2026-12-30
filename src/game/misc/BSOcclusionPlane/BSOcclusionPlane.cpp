@@ -99,7 +99,7 @@ namespace {
 // Struct_140fe93c0_frustum: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe93c0_frustum {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int activePlanes;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe93c0_frustum) == 0x64, "Struct_140fe93c0_frustum layout");
 }
@@ -531,7 +531,7 @@ bool BSOcclusionPlane::CompletelyWithinFrustum(char* frustum /* src: GUESS (medi
         _mm_storeu_ps(corners + 8, cornerChunk2);
     }
     float* planes = (float*)&((Struct_140fdb980*)frustum)->unk08;  // src: GUESS (medium)
-    unsigned planeMask = ((Struct_140fe93c0_frustum*)frustum)->unk60;  // src: GUESS (high)
+    unsigned planeMask = ((Struct_140fe93c0_frustum*)frustum)->activePlanes;  // src: GUESS (high)
     int planeIdx = 0;  // src: GUESS (medium)
     do {
         if ((planeMask >> (planeIdx & 0x1f)) & 1) {

@@ -15,17 +15,17 @@ namespace {
 
 // Struct_1415d7330_source: stb_image's stbi__context: the picture's size; src: SHAPE (unk<offset>)
 struct Struct_1415d7330_source {
-    unsigned int unk00;                 // 00  width
-    unsigned int unk04;                 // 04  height
+    unsigned int width;                 // 00  width  src: GUESS (medium)
+    unsigned int height;                 // 04  height  src: GUESS (medium)
     int fileChannels;                          // 08  channels in the file  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d7330_source) == 0xC, "Struct_1415d7330_source layout");
 
 // Struct_1415d7330_png: stb_image's stbi__png; src: SHAPE (unk<offset>)
 struct Struct_1415d7330_png {
-    Struct_1415d7330_source* unk00;  // 00
+    Struct_1415d7330_source* header;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned char* unk18;  // 18  the pixels
+    unsigned char* pixels;  // 18  the pixels  src: GUESS (medium)
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_1415d7330_png) == 0x28, "Struct_1415d7330_png layout");
@@ -178,17 +178,17 @@ __forceinline void AddAlpha(unsigned char* line, unsigned int width, int fileCha
 extern "C" int sub_1415d7330(Struct_1415d7330_png* png /* src: GUESS (high) */, const unsigned char* data /* src: GUESS (high) */,
                              unsigned int dataSize /* src: GUESS (high) */, int channels /* src: GUESS (high) */, unsigned int width /* src: GUESS (high) */,
                              unsigned int height /* src: GUESS (high) */, int depth /* src: GUESS (high) */, int color /* src: GUESS (high) */) {
-    const Struct_1415d7330_source* source = png->unk00;
+    const Struct_1415d7330_source* source = png->header;
     const unsigned int stride = width * channels;  // src: GUESS (high)
     const int fileChannels = source->fileChannels;  // src: GUESS (high)
 
-    png->unk18 = (unsigned char*)game::Allocate(width * height * channels);
-    if (!png->unk18)
+    png->pixels = (unsigned char*)game::Allocate(width * height * channels);
+    if (!png->pixels)
         return 0;
 
     const unsigned int lineBytes = (fileChannels * width * depth + 7) >> 3;  // src: GUESS (high)
     const unsigned int neededSize = (lineBytes + 1) * height;  // src: GUESS (high)
-    if (source->unk00 == width && source->unk04 == height) {
+    if (source->width == width && source->height == height) {
         if (dataSize != neededSize)
             return 0;
     } else if (dataSize < neededSize) {  // one pass of an interlaced picture
@@ -196,7 +196,7 @@ extern "C" int sub_1415d7330(Struct_1415d7330_png* png /* src: GUESS (high) */, 
     }
 
     for (unsigned int row = 0; row < height; ++row) {  // src: GUESS (high)
-        unsigned char* line = png->unk18 + stride * row;  // src: GUESS (high)
+        unsigned char* line = png->pixels + stride * row;  // src: GUESS (high)
         const unsigned char* above = line - stride;  // src: GUESS (high)
         int filter = *data++;  // src: GUESS (high)
         int filterBytes = fileChannels;  // src: GUESS (high)
@@ -237,12 +237,12 @@ extern "C" int sub_1415d7330(Struct_1415d7330_png* png /* src: GUESS (high) */, 
 
     if (depth < 8) {
         for (unsigned int row = 0; row < height; ++row) {  // src: GUESS (high)
-            unsigned char* line = png->unk18 + stride * row;  // src: GUESS (high)
-            const unsigned char* packed = png->unk18 + stride * row + width * channels - lineBytes;  // src: GUESS (high)
+            unsigned char* line = png->pixels + stride * row;  // src: GUESS (high)
+            const unsigned char* packed = png->pixels + stride * row + width * channels - lineBytes;  // src: GUESS (high)
             const unsigned char scale = color == 0 ? Table_stbi_parse_png_file[depth] : 1;  // grey is stretched to 0..255
             WidenSamples(line, packed, width * fileChannels, depth, scale);
             if (fileChannels != channels)
-                AddAlpha(png->unk18 + stride * row, width, fileChannels);
+                AddAlpha(png->pixels + stride * row, width, fileChannels);
         }
     }
     return 1;

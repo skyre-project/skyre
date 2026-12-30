@@ -91,8 +91,8 @@ namespace {
 // Struct_140fc8cf0_singletonCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc8cf0_singletonCopy {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int releasedCount;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc8cf0_singletonCopy) == 0x22C, "Struct_140fc8cf0_singletonCopy layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140fc8cf0_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc8cf0_entryPtr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8cf0_entryPtr) == 0x10, "Struct_140fc8cf0_entryPtr layout");
 }
@@ -184,16 +184,16 @@ namespace {
 // Struct_140fc93d0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc93d0_tbl {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int hitCount;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc93d0_tbl) == 0x20, "Struct_140fc93d0_tbl layout");
 }
 namespace {
 // Struct_140fc93d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc93d0_slot {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc93d0_slot) == 0x8, "Struct_140fc93d0_slot layout");
 }
@@ -384,27 +384,27 @@ void BSModelDB::KillSDM() {
         entryPtr = (Struct_140fc8cf0_entryPtr*)((char**)mgr->unk110)[(size_t)index];
         if (entryPtr) {
             if ((char*)entryPtr != g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry) {
-                if (((entryPtr->unk0C) & 0x70000000u) - 0x30000000u == 0 ||
-                    ((((entryPtr->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+                if (((entryPtr->flags) & 0x70000000u) - 0x30000000u == 0 ||
+                    ((((entryPtr->flags) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                     heldEntry = (Struct_140fc8cf0_entryPtr*)((char**)mgr->unk110)[(size_t)index];
-                    _InterlockedIncrement((volatile long*)&heldEntry->unk0C);
+                    _InterlockedIncrement((volatile long*)&heldEntry->flags);
                     if (heldEntry) {
                         singletonCopy = (Struct_140fc8cf0_singletonCopy*)(*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance);
-                        observed = heldEntry->unk0C;
+                        observed = heldEntry->flags;
                         do {
                             for (;;) {
                                 expected = observed;
                                 if (observed == 0x30000001) break;
-                                observed = _InterlockedCompareExchange((volatile long*)&heldEntry->unk0C,
+                                observed = _InterlockedCompareExchange((volatile long*)&heldEntry->flags,
                                                                        observed - 1,
                                                                        observed);
                                 if (observed == expected) goto LABEL_12;
                             }
-                            observed = _InterlockedCompareExchange((volatile long*)&heldEntry->unk0C,
+                            observed = _InterlockedCompareExchange((volatile long*)&heldEntry->flags,
                                                                    0x40000000,
                                                                    0x30000001);
                         } while (observed != 0x30000001);
-                        BSResource_EntryDB_QueueReleasedEntry(&singletonCopy->unk1F8, heldEntry, singletonCopy->unk228 + 1);
+                        BSResource_EntryDB_QueueReleasedEntry(&singletonCopy->releaseQueue, heldEntry, singletonCopy->releasedCount + 1);
                     }
                 }
             }
@@ -500,7 +500,7 @@ bool BSModelDB::GetCached(const char* apNameText /* name src: FO4_PDB */, void* 
     long long path = ((long long (*)(void*, unsigned long long, const char*, const char*))BSResource_PrepareName)(pathBuf, 0x104, apNameText, str_Meshes);
     Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, (const void*)path);  // src: GUESS (medium) (12-byte lookup key)
     Struct_140fc93d0_tbl* tbl = (Struct_140fc93d0_tbl*)((*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance) + 0x110);  // src: GUESS (medium) (resource table)
-    volatile long* lock = (volatile long*)&tbl->unk1C;  // src: GUESS (high) (reader/writer lock word)
+    volatile long* lock = (volatile long*)&tbl->lock;  // src: GUESS (high) (reader/writer lock word)
     unsigned spins = 0;  // src: GUESS (high) (back-off counter)
     unsigned seen = *lock;  // src: GUESS (medium) (last observed lock value)
     for (;;) {
@@ -519,20 +519,20 @@ bool BSModelDB::GetCached(const char* apNameText /* name src: FO4_PDB */, void* 
     void* found = 0;  // src: GUESS (high) (accepted entry or null)
     Struct_140fc93d0_slot* slotEntry = (Struct_140fc93d0_slot*)BSScatterTable_FindKeyOrFreeSlot(tbl, key, g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry);  // src: GUESS (medium) (table probe result)
     if (slotEntry) {
-        unsigned* entry = (unsigned*)slotEntry->unk00;  // src: GUESS (medium) (candidate resource entry)
+        unsigned* entry = (unsigned*)slotEntry->entry;  // src: GUESS (medium) (candidate resource entry)
         if (entry && (char*)entry != g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry && entry[2] == key->unk08 &&
             (((unsigned long long)entry[1] << 32) | entry[0]) == (((unsigned long long)key->unk04 << 32) | key->unk00) &&
             ((((entry[3] & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)) {
             _InterlockedIncrement((volatile long*)&entry[3]);  // take a reference on the accepted entry
-            (tbl->unk14)++;  // table hit counter
+            (tbl->hitCount)++;  // table hit counter
             found = entry;
         }
     }
     _mm_mfence();
     _InterlockedDecrement(lock);
-    Struct_140152b50* old = (Struct_140152b50*)arResult->unk00;  // src: GUESS (high) (previous occupant of *slot)
+    Struct_140152b50* old = (Struct_140152b50*)arResult->entry;  // src: GUESS (high) (previous occupant of *slot)
     if (found != old) {
-        arResult->unk00 = found;
+        arResult->entry = found;
         BSModelDB_ReleaseEntry(old);
     }
     return found != 0;

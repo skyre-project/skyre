@@ -59,8 +59,8 @@ static_assert(sizeof(Struct_14085eb50_srcReq_2) == 0x150, "Struct_14085eb50_srcR
 namespace {
 // Struct_14085ea10_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085ea10_request {
-    void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk118;          // 118
     unsigned short unk120;              // 120
     unsigned char _pad_122[0x6];
@@ -70,7 +70,7 @@ struct Struct_14085ea10_request {
     unsigned char _pad_134[0x4];
     void* ref;                       // 138  src: GUESS (low)
     void* unk140;                       // 140
-    unsigned char unk148[0x8];          // 148  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 148  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085ea10_request) == 0x150, "Struct_14085ea10_request layout");
 }
@@ -317,7 +317,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdatePathingRequest_
     request = (Struct_14085ea10_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, false);  // ((char*)this): GUESS (low)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // CombatPathingRequest ctor
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocat_vftable;  // generic request vtable
+        request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocat_vftable;  // generic request vtable
         request->unk118 = *(unsigned long long*)&this->unk40;
         request->unk120 = this->unk48;
         request->unk128 = this->unk50;
@@ -329,7 +329,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdatePathingRequest_
             _InterlockedIncrement((volatile long*)&ref->_refCount);
         request->ref = ref;
         request->unk140 = (void*)this->unk68;
-        _mm_storeu_si128((__m128i*)&request->unk148, _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
     } else {
         request = 0;
     }
@@ -337,7 +337,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdatePathingRequest_
     if ((char*)request == oldRequest)
         return this->request;
     if (request)
-        _InterlockedIncrement((volatile long*)&request->unk08);
+        _InterlockedIncrement((volatile long*)&request->refCount);
     this->request = request;
     if (!oldRequest)
         return request;  // ((char*)this): GUESS (low)

@@ -11,7 +11,7 @@ namespace {
 // Struct_140e477c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e477c0_unk00 {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
+    unsigned char lineAllocator[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e477c0_unk00) == 0x148, "Struct_140e477c0_unk00 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e477c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e477c0_self {
     unsigned char _pad_0[0x130];
-    unsigned char unk130[0x30];         // 130  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x30];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk160[0x110];        // 160  src: SHAPE (embedded object: address only)
     unsigned char unk270[0x110];        // 270  src: SHAPE (embedded object: address only)
     unsigned char unk380[0x8];          // 380  src: SHAPE (embedded object: address only)
@@ -36,7 +36,7 @@ extern "C" void GFxLineCursor_dtor(char* t);  // 140e47730
 extern "C" void sub_140e477c0(GFxParagraphFormatter* self) {
     // Release the object at +0xb00 (if any) using the owner pointer stored at self[0]
     if (self->unkB00)
-        GFxTextLineBuffer_TextLineAllocator_FreeLine(((Struct_140e477c0_unk00*)self->unk00)->unk140, (unsigned int*)self->unkB00);
+        GFxTextLineBuffer_TextLineAllocator_FreeLine(((Struct_140e477c0_unk00*)self->unk00)->lineAllocator, (unsigned int*)self->unkB00);
     int* subObj6C8 = (int*)self->unk6C8;  // src: GUESS (low)
     if (subObj6C8)
         GFxFontHandle_Release(subObj6C8);
@@ -46,6 +46,6 @@ extern "C" void sub_140e477c0(GFxParagraphFormatter* self) {
     int* subObj158 = (int*)self->unk158;  // src: GUESS (low)
     if (subObj158)
         GFxFontHandle_Release(subObj158);
-    DestroyEntryTable((void**)((Struct_140e477c0_self*)self)->unk130);
+    DestroyEntryTable((void**)((Struct_140e477c0_self*)self)->entryTable);
     GFxLineCursor_dtor((char*)&self->unk20);
 }

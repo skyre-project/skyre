@@ -4,11 +4,11 @@
 namespace {
 // Struct_140805a40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140805a40_self {
-    unsigned long long unk00;           // 00
+    unsigned long long kind;           // 00  src: GUESS (low)
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x2];
     unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int targetID;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x94];
     void* unkA8;                        // A8
     unsigned int unkB0;                 // B0
@@ -22,11 +22,11 @@ extern "C" void* sub_140805a40(Struct_140805a40_self* self /* src: GUESS (medium
     self->unk0C = 0;
     HitData_ctor_ef7d0((void**)self + 3);  // src: GUESS (low)
     // header: kind 0xc in the first qword
-    self->unk00 = 0xc;
+    self->kind = 0xc;
     self->unk08 = 0;
     self->unk0C = 0;
     // no id: 0xffffffff sentinel
-    self->unk10 = 0xffffffffu;
+    self->targetID = 0xffffffffu;
     self->unkA8 = 0;
     self->unkB0 = 0;
     return self;  // src: GUESS (low)

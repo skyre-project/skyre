@@ -10,13 +10,13 @@ namespace {
 // Struct_140e21180_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e21180_a1 {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float left;                        // 08  src: GUESS (medium)
+    float top;                        // 0C  src: GUESS (medium)
+    float right;                        // 10  src: GUESS (medium)
+    float bottom;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x40];
-    unsigned long long unk58;           // 58
-    int unk60;                          // 60
+    unsigned long long paths;           // 58  src: GUESS (medium)
+    int pathCount;                          // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     double unk68;  // 68
 };
@@ -56,10 +56,10 @@ extern "C" bool sub_140e21180(Struct_140e21180_a1* shape /* src: GUESS (medium) 
     }
 
     float bounds[4];
-    float x1 = shape->unk08;
-    float y1 = shape->unk0C;
-    float x2 = shape->unk10;
-    float y2 = shape->unk14;
+    float x1 = shape->left;
+    float y1 = shape->top;
+    float x2 = shape->right;
+    float y2 = shape->bottom;
     bounds[0] = x1;
     bounds[1] = y1;
     bounds[2] = x2;
@@ -98,11 +98,11 @@ extern "C" bool sub_140e21180(Struct_140e21180_a1* shape /* src: GUESS (medium) 
     } else {
         HitTestCtx ctx;
         bool hasFlag2 = (((char*)shape)[0x38] & 2) != 0;
-        uint64_t q58 = shape->unk58;
-        __m128i o58 = _mm_loadu_si128((const __m128i*)&shape->unk58);
+        uint64_t q58 = shape->paths;
+        __m128i o58 = _mm_loadu_si128((const __m128i*)&shape->paths);
         ctx.f08 = q58;
         double d68 = shape->unk68;
-        int i60 = shape->unk60;
+        int i60 = shape->pathCount;
         _mm_storeu_si128(&ctx.f10, o58);
         ctx.f2c = i60;
         ctx.self = shape;

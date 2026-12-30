@@ -11,10 +11,10 @@ namespace {
 // Struct_1409e6f10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e6f10_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* stream;                        // 08  src: GUESS (medium)
+    int baseTime;                          // 10  src: GUESS (low)
     unsigned int waitCapacity;                 // 14  src: GUESS (low)
-    void* unk18;                        // 18
+    void* logger;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e6f10_self) == 0x20, "Struct_1409e6f10_self layout");
 }
@@ -30,7 +30,7 @@ extern "C" bool sub_1409e6f10(bool* flag /* src: GUESS (medium) */, int* args /*
     char Buffer[0x400];  // src: GUESS (low) (warning text buffer passed to the log call)
     bool result = false;  // src: GUESS (medium)
     if (*flag) {
-        int oldValue = self->unk10;  // src: GUESS (low)
+        int oldValue = self->baseTime;  // src: GUESS (low)
         int delta = (unsigned)args[0] - (unsigned)oldValue;  // src: GUESS (low)
         unsigned waitCap = self->waitCapacity;  // src: GUESS (medium)
         int sign = delta >> 31;  // src: GUESS (high)
@@ -38,14 +38,14 @@ extern "C" bool sub_1409e6f10(bool* flag /* src: GUESS (medium) */, int* args /*
         if (waitCap && absDelta > waitCap) {
             crt_sprintf_s_18990(Buffer, 0x400u, str_WaitOffsetForStackIDUIsOverTheMaximumForcing,
                                 args[1], args[0], oldValue, delta);
-            (*(void (**)(void*, char*, int))(*(char**)self->unk18 + 0x18))(self->unk18, Buffer, 1);
+            (*(void (**)(void*, char*, int))(*(char**)self->logger + 0x18))(self->logger, Buffer, 1);
             delta = 0x3E8;
         }
-        int gateResult = sub_1409ebe60(self->unk08, delta);  // src: GUESS (medium)
+        int gateResult = sub_1409ebe60(self->stream, delta);  // src: GUESS (medium)
         *flag = (gateResult == 0);
         result = false;
         if (gateResult == 0) {
-            int checkResult = BSStream_WriteUInt32(self->unk08, args[1]);  // src: GUESS (low)
+            int checkResult = BSStream_WriteUInt32(self->stream, args[1]);  // src: GUESS (low)
             result = !checkResult;
         }
         *flag = result;

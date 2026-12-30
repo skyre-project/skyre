@@ -18,9 +18,9 @@ namespace {
 // Struct_140863620_unk40: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140863620_unk40 {
     unsigned char _pad_0[0x8C];
-    unsigned int unk8C;  // 8C
+    unsigned int coneLength;  // 8C  src: GUESS (medium)
     unsigned char _pad_90[0x58];
-    float unkE8;  // E8
+    float coneAngle;  // E8  src: GUESS (medium)
 };
 }
 
@@ -28,13 +28,13 @@ namespace {
 // Struct_140863620_owner: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140863620_owner {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (low) (field of Projectile)
     unsigned char _pad_1B[0x25];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xE0];
-    unsigned int unk128;  // 128
+    unsigned int shooter;  // 128  src: GUESS (low) (field of Projectile)
     unsigned char _pad_12C[0xB8];
-    unsigned int unk1E4;  // 1E4
+    unsigned int coneAngle;  // 1E4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140863620_owner) == 0x1E8, "Struct_140863620_owner layout");
 }
@@ -198,12 +198,12 @@ void CombatThreat::InitFromReference(Struct_140863620* src, float paramA /* src:
     CombatThreat_UpdateThreatDirection(this, src);
     Struct_140863620_owner* owner = (Struct_140863620_owner*)(char*)((TESObjectREFR*)src)->AsProjectile();  // src: GUESS (medium) owner exposed by src
     if (owner != 0) {
-        this->ownerHandle = *(unsigned*)&owner->unk128;
+        this->ownerHandle = *(unsigned*)&owner->shooter;
         if (((Projectile*)owner)->IsFlameProjectile() != 0) {
-            *(unsigned*)&this->coneLength = ((Struct_140863620_unk40*)(*(char**)&owner->unk40))->unk8C;
-            *(unsigned*)&this->coneAngle = *(unsigned*)&owner->unk1E4;
-        } else if (*(char*)&owner->unk1A == 0x44) {
-            this->coneAngle = ((Struct_140863620_unk40*)(*(char**)&owner->unk40))->unkE8 * 0.017453292f;
+            *(unsigned*)&this->coneLength = ((Struct_140863620_unk40*)(*(char**)&owner->baseForm))->coneLength;
+            *(unsigned*)&this->coneAngle = *(unsigned*)&owner->coneAngle;
+        } else if (*(char*)&owner->formType == 0x44) {
+            this->coneAngle = ((Struct_140863620_unk40*)(*(char**)&owner->baseForm))->coneAngle * 0.017453292f;
         }
     }
 }

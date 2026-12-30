@@ -329,7 +329,7 @@ namespace {
 // Struct_140502030_heightObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140502030_heightObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140502030_heightObj) == 0xC, "Struct_140502030_heightObj layout");
 }
@@ -337,7 +337,7 @@ namespace {
 // Struct_140502030_navObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140502030_navObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140502030_navObj) == 0x10, "Struct_140502030_navObj layout");
@@ -346,9 +346,9 @@ namespace {
 // Struct_140502030_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140502030_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140502030_arr) == 0x18, "Struct_140502030_arr layout");
 }
@@ -768,17 +768,17 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, Str
     hitZ = kFloat_NegMax;
     Struct_140502030_navObj* navObj = (Struct_140502030_navObj*)*(char**)((char* (*)(void* a))BSPathingLocation_GetCell)((char*)*navRef + 0x10);  // src: GUESS (medium)
     if (navObj)
-        _InterlockedIncrement((volatile long*)&navObj->unk08);
+        _InterlockedIncrement((volatile long*)&navObj->refCount);
 
     heightObj = 0;
     ((BSPathingCell*)navObj)->GetSpace(&heightObj);
     ((BSPathingSpace*)heightObj)->GetMaximumHeightAtPosition((NiPoint3*)newPt, clearance, &hitZ);
 
     if (heightObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&heightObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&heightObj->refCount, -1) == 1)
             (*(void (**)(void*, int))(*(char**)heightObj + 0x18))(heightObj, 1);
     }
-    if (_InterlockedExchangeAdd((volatile long*)&navObj->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&navObj->refCount, -1) == 1)
         ((PolymorphicObject*)navObj)->DeletingDtor(1);
 
     // Keep the point at least clearance above the sampled height.
@@ -798,7 +798,7 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, Str
     unsigned allocIdx;  // src: GUESS (medium)
     {
         AllocFunctor_140502030 f(((char*)arr));
-        allocIdx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 0x48);
+        allocIdx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 0x48);
     }
     if (allocIdx != 0xFFFFFFFFu) {
         Rel handleRef;

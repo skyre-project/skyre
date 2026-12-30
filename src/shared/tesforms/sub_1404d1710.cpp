@@ -6,10 +6,10 @@
 namespace {
 // Struct_1404d1710_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d1710_entry {
-    long long unk00;                    // 00
-    short unk08;                        // 08
+    long long primaryKey;                    // 00  src: GUESS (low)
+    short secondaryKey;                        // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    int unk10;  // 10
+    int tertiaryKey;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d1710_entry) == 0x18, "Struct_1404d1710_entry layout");
@@ -24,8 +24,8 @@ extern "C" unsigned sub_1404d1710(clib::BSTArray<void>* array /* src: GUESS (med
         while (index == 0xFFFFFFFFu) {
             unsigned current = pos;  // src: GUESS (medium) (index of entry being compared)
             Struct_1404d1710_entry* entry = &((Struct_1404d1710_entry*)(*(char**)array))[pos];  // src: GUESS (medium) (0x18-byte element)
-            bool matches = entry->unk00 == (long long)key->unk00 && entry->unk08 == (short)key->unk08 &&  // src: GUESS (low)
-                           entry->unk10 == (int)key->unk10;  // src: GUESS (high) (field-wise key compare)
+            bool matches = entry->primaryKey == (long long)key->unk00 && entry->secondaryKey == (short)key->unk08 &&  // src: GUESS (low)
+                           entry->tertiaryKey == (int)key->unk10;  // src: GUESS (high) (field-wise key compare)
             ++pos;
             index = matches ? current : 0xFFFFFFFFu;
             if (pos >= count)

@@ -134,10 +134,10 @@ static_assert(sizeof(Struct_140b01e50_outSync) == 0x50, "Struct_140b01e50_outSyn
 namespace {
 // Struct_140b01990_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01990_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b01990_cur) == 0x18, "Struct_140b01990_cur layout");
 }
@@ -145,10 +145,10 @@ static_assert(sizeof(Struct_140b01990_cur) == 0x18, "Struct_140b01990_cur layout
 namespace {
 // Struct_140b01990_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01990_cur2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b01990_cur2) == 0x18, "Struct_140b01990_cur2 layout");
 }
@@ -160,7 +160,7 @@ struct Struct_140b01990_p {
     float period;                        // 40  src: GUESS (low)
     float time;                        // 44  src: GUESS (low)
     unsigned char _pad_48[0x20];
-    int unk68;  // 68
+    int originalIndex;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01990_p) == 0x6C, "Struct_140b01990_p layout");
 }
@@ -382,9 +382,9 @@ unsigned long long hkbBlenderGenerator::update(char** context /* src: GUESS (med
     TraceBuf* tb = (TraceBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b01990_cur* cur = (Struct_140b01990_cur*)tb->cur;
     if ((char*)cur < tb->end) {
-        *(const char**)&cur->unk00 = str_TthkbBlenderGeneratorUpdate;
-        cur->unk08 = (unsigned)__rdtsc();
-        tb->cur = (char*)&cur->unk10;
+        *(const char**)&cur->timerName = str_TthkbBlenderGeneratorUpdate;
+        cur->timestamp = (unsigned)__rdtsc();
+        tb->cur = (char*)&cur->nextRecord;
     }
     hkbBehaviorGraph* v8 = (hkbBehaviorGraph*)*(char**)&((hkbCharacter*)(*context))->behaviorGraph;
     char* nodeRef = (char*)this;
@@ -394,7 +394,7 @@ unsigned long long hkbBlenderGenerator::update(char** context /* src: GUESS (med
     char* base = *(char**)(v8->activeNodes);
     Struct_140b01990_p* p = (Struct_140b01990_p*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, base, idx);
     if (((char*)p)[0x89])
-        p = (Struct_140b01990_p*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, base, p->unk68);
+        p = (Struct_140b01990_p*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, base, p->originalIndex);
     float newTime = deltaTime + p->time;
     float period = p->period;
     p->time = newTime;
@@ -410,10 +410,10 @@ unsigned long long hkbBlenderGenerator::update(char** context /* src: GUESS (med
     Struct_140b01990_cur2* cur2 = (Struct_140b01990_cur2*)tb2->cur;
     unsigned long long r = 0;
     if ((char*)cur2 < tb2->end) {
-        cur2->unk00 = str_Et;
+        cur2->timerName = str_Et;
         r = __rdtsc();
-        cur2->unk08 = (unsigned)r;
-        tb2->cur = (char*)&cur2->unk10;
+        cur2->timestamp = (unsigned)r;
+        tb2->cur = (char*)&cur2->nextRecord;
     }
     return r;
 }

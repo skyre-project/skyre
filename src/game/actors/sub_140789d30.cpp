@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140789d30_item_unk00) == 0x10, "Struct_140789d30_ite
 namespace {
 // Struct_140789d30_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140789d30_item {
-    Struct_140789d30_item_unk00* unk00;  // 00
+    Struct_140789d30_item_unk00* element;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140789d30_item) == 0x8, "Struct_140789d30_item layout");
 }
@@ -45,7 +45,7 @@ extern "C" unsigned sub_140789d30(clib::BSTArray<void>* self, Struct_140789d30_i
         do {
             if (found_index != 0xFFFFFFFF) break;
             found_index = i;
-            if (data[i] != item->unk00) found_index = 0xFFFFFFFF;
+            if (data[i] != item->element) found_index = 0xFFFFFFFF;
             i++;
         } while (i < count);
     }
@@ -57,10 +57,10 @@ extern "C" unsigned sub_140789d30(clib::BSTArray<void>* self, Struct_140789d30_i
         }
         if (found_index != 0xFFFFFFFF) {
             void** data = (void**)self->data;  // src: GUESS (medium) item array backing store
-            data[found_index] = item->unk00;
+            data[found_index] = item->element;
             // AddRef the appended item (refcount at +8)
-            if (item->unk00)
-                _InterlockedIncrement((volatile long*)&item->unk00->unk08);
+            if (item->element)
+                _InterlockedIncrement((volatile long*)&item->element->unk08);
         }
     }
     return found_index;  // src: GUESS (low)

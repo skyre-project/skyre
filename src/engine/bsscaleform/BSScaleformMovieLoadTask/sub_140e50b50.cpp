@@ -12,9 +12,9 @@ namespace {
 struct Struct_140e50b50_self_2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    long long unk48;  // 48
+    long long entryArray;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x80];
-    unsigned int unkD0;  // D0
+    unsigned int highlighterIds;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_140e50b50_self_2) == 0xD8, "Struct_140e50b50_self_2 layout");
@@ -53,7 +53,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUESS (high) */, int deleteFlags /* src: GUESS (medium) */) {
     (((Struct_140e50b50_self_2*)self)->unk00) = GFxTextEditorKit_vftable;
     BSScaleformLoadedMovieRecord* loadedObj = (BSScaleformLoadedMovieRecord*)Scaleform_Render_Text_DocView_CreateHighlighterManager(*(void**)((char*)(self->unk18) + 0x10));  // src: GUESS (medium)
-    unsigned int* cursor = &((Struct_140e50b50_self_2*)self)->unkD0;  // src: GUESS (medium)
+    unsigned int* cursor = &((Struct_140e50b50_self_2*)self)->highlighterIds;  // src: GUESS (medium)
     int remaining = 10;  // src: GUESS (medium)
     do {
         GFxTextHighlighter_FreeHighlighter(loadedObj, *cursor);
@@ -61,7 +61,7 @@ extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUES
         --remaining;
     } while (remaining);
     GFxTextParagraph_TextBuffer_Free(&self->unk28, (self->unk20));
-    DestroyEntryArray(&((Struct_140e50b50_self_2*)self)->unk48);
+    DestroyEntryArray(&((Struct_140e50b50_self_2*)self)->entryArray);
     GFxTextParagraphFormat* childObj = (GFxTextParagraphFormat*)self->unk40;  // src: GUESS (medium)
     if (childObj) {
         if (--*(int*)&childObj->RefCount == 0) {

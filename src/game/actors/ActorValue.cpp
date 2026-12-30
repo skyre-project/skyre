@@ -13,7 +13,7 @@ namespace {
 // Struct_140445550_slotTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140445550_slotTable_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char actorValues[0x8];  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -24,9 +24,9 @@ extern "C" char DAT_1431e7760;
 namespace {
 // Struct_140445550_defaults: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140445550_defaults {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    long long useMult;                    // 00  src: GUESS (low)
+    int improveMult;                          // 08  src: GUESS (low)
+    int improveOffset;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140445550_defaults) == 0x10, "Struct_140445550_defaults layout");
 }
@@ -62,7 +62,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
     char* slotTable /* src: GUESS (medium) */ = (char*)this;
     long long slotIdx = slot;  // src: GUESS (medium)
     // Slot already populated: nothing to create.
-    if (((long long*)((Struct_140445550_slotTable_h*)slotTable)->unk08)[slotIdx])
+    if (((long long*)((Struct_140445550_slotTable_h*)slotTable)->actorValues)[slotIdx])
         return nullptr;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -99,9 +99,9 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
         // Three floats: 1.0, 1.0, 20.0 as default values.
         Struct_140445550_defaults* defaults = (Struct_140445550_defaults*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
         if (defaults) {
-            defaults->unk00 = 0x3F800000;
-            defaults->unk08 = 0x3F800000;
-            defaults->unk0C = 0x41A00000;
+            defaults->useMult = 0x3F800000;
+            defaults->improveMult = 0x3F800000;
+            defaults->improveOffset = 0x41A00000;
         }
         rec->skill = defaults;
     }
@@ -109,6 +109,6 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
         rec->isNthAICachedCurrentValue = ActorValue_iFullCacheIndexCounter++;
     if ((flags & 0x80000) != 0)
         rec->isNthAICachedMaxValue = ActorValue_iPermanentCacheIndexCounter++;
-    ((char**)((Struct_140445550_slotTable_h*)slotTable)->unk08)[slotIdx] = (char*)rec;
+    ((char**)((Struct_140445550_slotTable_h*)slotTable)->actorValues)[slotIdx] = (char*)rec;
     return rec;
 }

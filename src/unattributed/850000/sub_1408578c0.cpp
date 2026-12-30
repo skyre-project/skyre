@@ -13,7 +13,7 @@ namespace {
 // Struct_1408578c0_srcIt: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408578c0_srcIt {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_1408578c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408578c0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408578c0_obj) == 0x10, "Struct_1408578c0_obj layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1408578c0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408578c0_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -59,7 +59,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
     if (dst->size >= count) {
         unsigned long long index = 0;  // src: GUESS (medium) destination index
         if (count) {
-            char** srcIt = (char**)src->unk08;  // src: GUESS (medium) source iterator
+            char** srcIt = (char**)src->entries;  // src: GUESS (medium) source iterator
             char** srcEnd = srcIt + count;  // src: GUESS (medium) source end
             if (srcIt != srcEnd) {
                 do {
@@ -69,7 +69,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
                     char* newObj = *srcIt;  // src: GUESS (medium) incoming element
                     if (oldObj != newObj) {
                         if (newObj)
-                            _InterlockedIncrement((long volatile*)&((Struct_1408578c0_srcIt*)newObj)->unk08[0]);
+                            _InterlockedIncrement((long volatile*)&((Struct_1408578c0_srcIt*)newObj)->refCount[0]);
                         *dstSlot = newObj;
                         if (oldObj) {
                             if (!_InterlockedDecrement((long volatile*)&((NiRefObject*)oldObj)->_refCount))
@@ -101,7 +101,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
         unsigned long long dstIdx = 0;  // src: GUESS (medium) destination index
         unsigned srcCount = src->count;  // src: GUESS (medium) source element count
         if (srcCount) {
-            char** srcIt = (char**)src->unk08;  // src: GUESS (medium) source iterator
+            char** srcIt = (char**)src->entries;  // src: GUESS (medium) source iterator
             char** srcEnd = srcIt + srcCount;  // src: GUESS (medium) source end
             for (; srcIt != srcEnd; ++srcIt) {
                 if ((unsigned)dstIdx >= dstSize) {
@@ -114,7 +114,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
                         *dstSlot = *srcIt;
                         Struct_1408578c0_obj* obj = (Struct_1408578c0_obj*)*srcIt;  // src: GUESS (medium) incoming element
                         if (obj)
-                            _InterlockedIncrement((long volatile*)&obj->unk08);
+                            _InterlockedIncrement((long volatile*)&obj->refCount);
                         *dstSlot = (char*)obj;
                     }
                 } else {
@@ -124,7 +124,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
                     char* newObj = *srcIt;  // src: GUESS (medium) incoming element
                     if (oldObj != newObj) {
                         if (newObj)
-                            _InterlockedIncrement((long volatile*)&((Struct_1408578c0_srcIt*)newObj)->unk08[0]);
+                            _InterlockedIncrement((long volatile*)&((Struct_1408578c0_srcIt*)newObj)->refCount[0]);
                         *dstSlot = newObj;
                         if (oldObj && !_InterlockedDecrement((long volatile*)&((NiRefObject*)oldObj)->_refCount))
                             ((NiRefObject*)oldObj)->DeleteThis();

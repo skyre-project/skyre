@@ -19,7 +19,7 @@ namespace {
 // Struct_14036c9d0_params: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036c9d0_params {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float mass;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14036c9d0_params) == 0x18, "Struct_14036c9d0_params layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_14036c9d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036c9d0_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* linkedBody;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14036c9d0_self) == 0x28, "Struct_14036c9d0_self layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_14036c9d0_target {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* referencedObject;  // 10  src: GUESS (low) (field of bhkRigidBody)
 };
 static_assert(sizeof(Struct_14036c9d0_target) == 0x18, "Struct_14036c9d0_target layout");
 }
@@ -48,7 +48,7 @@ extern "C" void hkpRigidBody_setMass(void* a, float b);  // 140b4cdd0
 extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(const void* a);  // 140b4d460
 
 extern "C" void sub_14036c9d0(Struct_14036c9d0_self* self /* src: GUESS (medium) */, Struct_14036c9d0_params* params /* src: GUESS (low) */) {
-    char* head = (char*)self->unk20;  // src: GUESS (medium)
+    char* head = (char*)self->linkedBody;  // src: GUESS (medium)
     if (head) {
         Struct_14036c9d0_found* found = (Struct_14036c9d0_found*)(*(char* (**)(char*))(*(char**)head + 0x10))(head);  // src: GUESS (medium)
         char flag;  // src: GUESS (medium)
@@ -67,13 +67,13 @@ extern "C" void sub_14036c9d0(Struct_14036c9d0_self* self /* src: GUESS (medium)
         if (flag)
             target = (Struct_14036c9d0_target*)head;
         if (target) {
-            if (target->unk10) {
-                hkpRigidBody_setMass(target->unk10, params->unk10);
-                Opaque_14036c9d0_node* node = (Opaque_14036c9d0_node*)target->unk10;  // src: GUESS (medium)
+            if (target->referencedObject) {
+                hkpRigidBody_setMass(target->referencedObject, params->mass);
+                Opaque_14036c9d0_node* node = (Opaque_14036c9d0_node*)target->referencedObject;  // src: GUESS (medium)
                 if (node) {
                     hkpMotion* handle = hkpRigidBody_getStoredDynamicMotion(node);  // src: GUESS (low)
                     if (handle)
-                        handle->setMass(params->unk10);
+                        handle->setMass(params->mass);
                 }
             }
         }

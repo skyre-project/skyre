@@ -9,8 +9,8 @@ namespace {
 // Struct_1403c9f60_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c9f60_child {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0xA8];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk118[0x8];          // 118  src: SHAPE (embedded object: address only)
+    unsigned char extraParts[0xA8];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char name[0x8];          // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c9f60_child) == 0x120, "Struct_1403c9f60_child layout");
 }
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1403c9f60_child) == 0x120, "Struct_1403c9f60_child l
 namespace {
 // Struct_1403c9f60_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c9f60_ctx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* rootNode;                        // 00  src: GUESS (medium)
+    void* race;                        // 08  src: GUESS (medium)
+    unsigned char hideFlag;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1403c9f60_ctx) == 0x18, "Struct_1403c9f60_ctx layout");
@@ -61,13 +61,13 @@ extern "C" long long sub_1403c9f60(Struct_1403c9f60_node* node /* src: GUESS (lo
         Struct_1403c9f60_child* child = (Struct_1403c9f60_child*)*children;  // src: GUESS (medium)
         if (child) {
             bool fallback = true;  // src: GUESS (medium) lookup fallback flag
-            NiNode* resolved = BSUtilities_GetObjectByName(ctx->unk00, &child->unk118, fallback);  // src: GUESS (medium)
-            HideHeadPartGeometry_cc770(resolved, (TESRace*)ctx->unk08, ctx->unk10);
+            NiNode* resolved = BSUtilities_GetObjectByName(ctx->rootNode, &child->name, fallback);  // src: GUESS (medium)
+            HideHeadPartGeometry_cc770(resolved, (TESRace*)ctx->race, ctx->hideFlag);
             CtxCopy childCtx;  // src: GUESS (medium) copied context for recursion
-            childCtx.p = ctx->unk00;
-            childCtx.q = ctx->unk08;
-            childCtx.f = ctx->unk10;
-            sub_1403c9f60((Struct_1403c9f60_node*)&child->unk70, (Struct_1403c9f60_ctx*)(&childCtx));
+            childCtx.p = ctx->rootNode;
+            childCtx.q = ctx->race;
+            childCtx.f = ctx->hideFlag;
+            sub_1403c9f60((Struct_1403c9f60_node*)&child->extraParts, (Struct_1403c9f60_ctx*)(&childCtx));
         }
         ++children;
     } while (children != childrenEnd);

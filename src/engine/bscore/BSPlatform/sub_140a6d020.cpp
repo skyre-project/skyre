@@ -7,7 +7,7 @@
 namespace {
 // Struct_140a6d020_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6d020_entry {
-    unsigned int unk00;  // 00
+    unsigned int contentId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* entryName;  // 08  src: GUESS (low)
 };
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140a6d020_recordList) == 0x130, "Struct_140a6d020_re
 namespace {
 // Struct_140a6d020_keyRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6d020_keyRecord {
-    unsigned int unk00;                 // 00
+    unsigned int contentId;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
     void* keyNameSrc;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
@@ -63,7 +63,7 @@ extern "C" void sub_140a6d020(Struct_140a6eb30* recordList /* src: GUESS (low) *
                 BSStr s2;
             } rec;
             unsigned(&ids)[2] = rec.v14;  // src: GUESS (medium)
-            ids[0] = keyRecord->unk00;
+            ids[0] = keyRecord->contentId;
             ids[1] = keyRecord->unk04;
             BSStr& keyName = rec.s1;  // src: GUESS (low)
             keyName.data = nullptr;
@@ -86,7 +86,7 @@ extern "C" void sub_140a6d020(Struct_140a6eb30* recordList /* src: GUESS (low) *
                 namesMatch = _stricmp(keyStr, entryName) == 0;
             else
                 namesMatch = keyName.data == nullptr;
-            bool isMatch = namesMatch && ids[0] == entry->unk00;  // src: GUESS (medium)
+            bool isMatch = namesMatch && ids[0] == entry->contentId;  // src: GUESS (medium)
             BSPlatform_ContentId_dtor(&rec);
             if (isMatch) {
                 BSTArray_RemoveRange_74b70(&recordList->unk118, recordIdx, 1);

@@ -15,7 +15,7 @@ namespace {
 // Struct_140e13130_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e13130_cursor {
     unsigned char _pad_0[0x14];
-    signed char unk14;  // 14
+    signed char isPressed;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13130_cursor) == 0x15, "Struct_140e13130_cursor layout");
 }
@@ -49,15 +49,15 @@ namespace {
 // Struct_140e13130_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e13130_this {
     unsigned char _pad_0[0x84];
-    unsigned int unk84;  // 84
+    unsigned int prevMouseDeltaY;  // 84  src: GUESS (medium)
     unsigned char _pad_88[0x4];
-    unsigned char unk8C[0x4];           // 8C  src: SHAPE (embedded object: address only)
-    unsigned int unk90;                 // 90
+    unsigned char prevButtons[0x4];           // 8C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int prevButtonsHigh;                 // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];
-    unsigned int unk98;                 // 98
-    int unk9C;                          // 9C
+    unsigned int mouseDeltaY;                 // 98  src: GUESS (medium)
+    int wheelDelta;                          // 9C  src: GUESS (medium)
     unsigned char _pad_A0[0x4];
-    unsigned int unkA4;  // A4
+    unsigned int buttonsHigh;  // A4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13130_this) == 0xA8, "Struct_140e13130_this layout");
 }
@@ -196,18 +196,18 @@ void BSWin32MouseDevice::Poll(float timeDelta /* src: GUESS (high) */) {
         return;
     // save the previous frame's state before reading the new one
     _mm_storeu_si128((__m128i*)this->dInputPrevState, _mm_loadu_si128((const __m128i*)this->dInputNextState));
-    ((Struct_140e13130_this*)this)->unk90 = ((Struct_140e13130_this*)this)->unkA4;
+    ((Struct_140e13130_this*)this)->prevButtonsHigh = ((Struct_140e13130_this*)this)->buttonsHigh;
     g_pBSDirectInputManager->GetDeviceState(this->dInputDevice, 0x14, this->dInputNextState);
     unsigned buttonBits /* src: GUESS (low) */ = *(unsigned*)this->dInputNextState;
-    if (buttonBits || ((Struct_140e13130_this*)this)->unk98 || *(unsigned*)this->dInputPrevState || ((Struct_140e13130_this*)this)->unk84)
-        BSInputEventQueue_EnqueueMouseMoveEvent(BSInputEventQueue_pInstance, buttonBits, ((Struct_140e13130_this*)this)->unk98);
+    if (buttonBits || ((Struct_140e13130_this*)this)->mouseDeltaY || *(unsigned*)this->dInputPrevState || ((Struct_140e13130_this*)this)->prevMouseDeltaY)
+        BSInputEventQueue_EnqueueMouseMoveEvent(BSInputEventQueue_pInstance, buttonBits, ((Struct_140e13130_this*)this)->mouseDeltaY);
     int slotBase /* src: GUESS (low) */ = 0;
-    char* cursor /* src: GUESS (low) */ = (char*)((Struct_140e13130_this*)this)->unk8C;
+    char* cursor /* src: GUESS (low) */ = (char*)((Struct_140e13130_this*)this)->prevButtons;
     for (int i = 0; i < 8; ++i) {
-        BSInputDevice_SetButtonState(this, i, timeDelta, *cursor != 0, ((Struct_140e13130_cursor*)cursor)->unk14 != 0);
+        BSInputDevice_SetButtonState(this, i, timeDelta, *cursor != 0, ((Struct_140e13130_cursor*)cursor)->isPressed != 0);
         ++cursor;
     }
-    int wheelDelta /* src: GUESS (low) */ = ((Struct_140e13130_this*)this)->unk9C;
+    int wheelDelta /* src: GUESS (low) */ = ((Struct_140e13130_this*)this)->wheelDelta;
     if (wheelDelta) {
         slotBase = (wheelDelta <= 0);
         BSInputDevice_SetButtonState(this, slotBase + 8, timeDelta, false, true);

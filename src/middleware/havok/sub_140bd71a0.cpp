@@ -7,11 +7,11 @@ namespace {
 // Struct_140bd71a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd71a0_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* sentinel;                        // 18  src: GUESS (medium)
+    void* scrapHeap;                        // 20  src: GUESS (medium)
     void* table;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd71a0_self) == 0x30, "Struct_140bd71a0_self layout");
@@ -35,17 +35,17 @@ extern "C" char* sub_140bd71a0(Struct_140bd71a0_self* self, unsigned n) {
             } while (cap < n);
         }
     }
-    self->unk0C = cap;
-    self->unk18 = g_ReadClipGeneratorData_data;
+    self->capacity = cap;
+    self->sentinel = g_ReadClipGeneratorData_data;
     self->unk10 = cap;
     self->unk14 = cap;
     if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    self->unk20 = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
+    self->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
     unsigned long long* tbl = 0;
-    if (n != 0) tbl = (unsigned long long*)ScrapHeap_Allocate(self->unk20, (unsigned long long)self->unk0C * 0x18, 8);
+    if (n != 0) tbl = (unsigned long long*)ScrapHeap_Allocate(self->scrapHeap, (unsigned long long)self->capacity * 0x18, 8);
     self->table = tbl;
     if (n != 0 && tbl) {
-        int c = self->unk0C;
+        int c = self->capacity;
         if (c != 0) {
             unsigned long long* p = tbl + 2;
             do {

@@ -28,7 +28,7 @@ namespace {
 // Struct_140d135f0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d135f0_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d135f0_v18) == 0x14, "Struct_140d135f0_v18 layout");
 }
@@ -37,9 +37,9 @@ namespace {
 // Struct_140d135f0_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d135f0_v20 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8C];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d135f0_v20) == 0xA0, "Struct_140d135f0_v20 layout");
 }
@@ -60,8 +60,8 @@ static_assert(sizeof(Struct_140d135f0_a1) == 0x60, "Struct_140d135f0_a1 layout")
 namespace {
 // Struct_140d135f0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d135f0_v13 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long callback;                    // 00  src: GUESS (medium)
+    long long localFrame;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d135f0_v13) == 0x10, "Struct_140d135f0_v13 layout");
 }
@@ -130,7 +130,7 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
         Struct_140d135f0_v18* nameNode = (Struct_140d135f0_v18*)*prop;
         nameRecord[0] = 5;
         propertyNode = (long long)nameNode;
-        ++nameNode->unk10;
+        ++nameNode->refCount;
         *stackPtr += 0x20;
         unsigned long long newValueSlot = *stackPtr;
         if ((unsigned long long)environment->Stack >= environment->Stack_pPageEnd) {
@@ -142,11 +142,11 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
         Struct_140d135f0_v20* targetCharacter = (Struct_140d135f0_v20*)(*(void* (**)(void*))(self->__vftable)->unk38)(self);
         long long heldCharacter = (long long)targetCharacter;
         if (targetCharacter) {
-            unk20 = (long long*)&targetCharacter->unk98;
-            ++targetCharacter->unk08;
+            unk20 = (long long*)&targetCharacter->objectInterface;
+            ++targetCharacter->refCount;
         }
         int remaining = 4;
-        long long unk08 = caseCheck->unk08;
+        long long unk08 = caseCheck->localFrame;
         int firstArgument = (((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + 0x20 * environment->Stack_Pages_Size - 0x20;
         _mm_storeu_si128((__m128i*)&c.z0, _mm_setzero_si128());
         c.vt = GASFnCall_vftable;
@@ -156,7 +156,7 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
         c.p = environment;
         c.n = 4;
         c.off = firstArgument;
-        long long unk00 = caseCheck->unk00;
+        long long unk00 = caseCheck->callback;
         (*(void (**)(void*, void*, void*, void*))(*(char**)unk00 + 0x50))((void*)unk00, &c, (void*)unk08, 0);
         GASFnCall_dtor(&c);
         do {

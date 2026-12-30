@@ -5,7 +5,7 @@
 namespace {
 // Struct_140bdc730_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bdc730_self_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char entry[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -13,8 +13,8 @@ namespace {
 // Struct_140bdc730_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdc730_self {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int writeIndex;                          // 10  src: GUESS (medium)
+    int count;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdc730_self) == 0x18, "Struct_140bdc730_self layout");
 }
@@ -28,7 +28,7 @@ struct Elem {
 
 extern "C" void sub_140bdc730(Struct_140bdc730_self* self, Elem* item) {
     int cap = ((long long*)self)[1];
-    if (cap <= self->unk14) {
+    if (cap <= self->count) {
         if (cap == 0)
             cap = 8;
         else
@@ -38,9 +38,9 @@ extern "C" void sub_140bdc730(Struct_140bdc730_self* self, Elem* item) {
     int idx = ((long long*)self)[2];
     if (idx == (int)((long long*)self)[1]) {
         idx = 0;
-        self->unk10 = 0;
+        self->writeIndex = 0;
     }
-    *(Elem*)&((Struct_140bdc730_self_el*)(*(long long*)self))[(long long)idx].unk00[0] = *item;
-    self->unk10 = (int)((long long*)self)[2] + 1;
-    self->unk14 = self->unk14 + 1;
+    *(Elem*)&((Struct_140bdc730_self_el*)(*(long long*)self))[(long long)idx].entry[0] = *item;
+    self->writeIndex = (int)((long long*)self)[2] + 1;
+    self->count = self->count + 1;
 }

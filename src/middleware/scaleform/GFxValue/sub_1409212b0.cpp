@@ -17,11 +17,11 @@ struct Struct_1409212b0_v17 {
     unsigned char _pad_0[0x1A];
     unsigned char formType;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x125];
-    unsigned char unk140[0x5D];         // 140  src: SHAPE (embedded object: address only)
-    unsigned char unk19D;               // 19D
-    unsigned char unk19E;               // 19E
+    unsigned char weaponKeywords[0x5D];         // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char weaponType;               // 19D  src: GUESS (medium)
+    unsigned char weaponFlags;               // 19E  src: GUESS (medium)
     unsigned char _pad_19F[0x39];
-    unsigned char unk1D8[0x8];  // 1D8  src: SHAPE (embedded object: address only)
+    unsigned char armorKeywords[0x8];  // 1D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409212b0_v17) == 0x1E0, "Struct_1409212b0_v17 layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_1409212b0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409212b0_v11 {
     unsigned char _pad_0[0x698];
-    void* unk698;  // 698
+    void* excludedKeyword;  // 698  src: GUESS (low)
     unsigned char _pad_6A0[0x5EF];
-    char unkC8F;  // C8F
+    char hasExcludedKeyword;  // C8F  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409212b0_v11) == 0xC90, "Struct_1409212b0_v11 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1409212b0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409212b0_v4 {
     void* arrData;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -195,7 +195,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
 
     int count = TESObjectREFR_GetInventoryItemCount(g_pPlayer, 0, 1);
     Struct_1409212b0_v11* defaultObjects = (Struct_1409212b0_v11*)BGSDefaultObjectManager_func();
-    void* keyword = defaultObjects->unkC8F ? defaultObjects->unk698 : nullptr;
+    void* keyword = defaultObjects->hasExcludedKeyword ? defaultObjects->excludedKeyword : nullptr;
 
     int i = 0;
     if (count > 0) {
@@ -217,14 +217,14 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
                 unsigned char formType = object->formType;
                 int entryKind;
                 if (formType == 0x1A) {
-                    if (keyword && ((BGSKeywordForm*)&object->unk1D8)->HasKeyword((BGSKeyword*)keyword))
+                    if (keyword && ((BGSKeywordForm*)&object->armorKeywords)->HasKeyword((BGSKeyword*)keyword))
                         goto free_entry;
                     entryKind = 4;
                 } else if (formType == 0x29) {
-                    if (object->unk19D == 8 ||
-                        (keyword && ((BGSKeywordForm*)&object->unk140)->HasKeyword((BGSKeyword*)keyword)) ||
+                    if (object->weaponType == 8 ||
+                        (keyword && ((BGSKeywordForm*)&object->weaponKeywords)->HasKeyword((BGSKeyword*)keyword)) ||
                         (void*)object == pUnarmed ||
-                        ((unsigned char)(~(object->unk19E >> 7)) & 1) == 0) {
+                        ((unsigned char)(~(object->weaponFlags >> 7)) & 1) == 0) {
                         goto free_entry;
                     }
                     entryKind = 1;
@@ -260,7 +260,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
                 unsigned int idx;
                 {
                     AllocFunctor func(((char*)listEntries));
-                    idx = BSTArrayBase_AddUninitialized(&listEntries->entryCount, &func, listEntries->unk08, 8);
+                    idx = BSTArrayBase_AddUninitialized(&listEntries->entryCount, &func, listEntries->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFF) {
                     ItemChangeEntry** arrData = (ItemChangeEntry**)listEntries->arrData;

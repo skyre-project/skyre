@@ -12,7 +12,7 @@ namespace {
 struct Struct_1410ebfc0_next {
     unsigned char _pad_0[0xE08];
     Struct_1410ebfc0_prev* prev;      // E08  src: GUESS (medium)
-    Struct_1410ebfc0_next* unkE10;      // E10
+    Struct_1410ebfc0_next* next;      // E10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ebfc0_next) == 0xE18, "Struct_1410ebfc0_next layout");
 }
@@ -31,7 +31,7 @@ namespace {
 struct Struct_1410ebfc0_node {
     unsigned char _pad_0[0xE08];
     void* prev;                       // E08  src: GUESS (low)
-    void* unkE10;                       // E10
+    void* next;                       // E10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ebfc0_node) == 0xE18, "Struct_1410ebfc0_node layout");
 }
@@ -52,13 +52,13 @@ extern "C" long long sub_1410ebfc0(Struct_1410ebfc0_list* list /* src: GUESS (me
         do {
             Struct_1410ebfc0_node* node = (Struct_1410ebfc0_node*)list->next;  // src: GUESS (medium)
             Struct_1410ebfc0_prev* prev = (Struct_1410ebfc0_prev*)node->prev;  // src: GUESS (medium)
-            long long next = (long long)node->unkE10;  // src: GUESS (medium)
+            long long next = (long long)node->next;  // src: GUESS (medium)
             // unlink node from the list: fix predecessor or list head
             if (prev)
                 prev->next = next;
             else
                 list->next = next;
-            Struct_1410ebfc0_next* nextNode = (Struct_1410ebfc0_next*)node->unkE10;  // src: GUESS (medium)
+            Struct_1410ebfc0_next* nextNode = (Struct_1410ebfc0_next*)node->next;  // src: GUESS (medium)
             if (nextNode)
                 *(long long*)&nextNode->prev = (long long)node->prev;
             // free the node through the allocator's vtable slot 2 (size 0xE20)

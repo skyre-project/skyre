@@ -10,8 +10,8 @@ struct TESForm;
 namespace {
 // Struct_14063f130_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063f130_lockOwner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063f130_lockOwner) == 0x8, "Struct_14063f130_lockOwner layout");
 }
@@ -30,14 +30,14 @@ extern "C" EnchantmentItem* /* src: FO4_PDB */ sub_14063f130(Struct_14063e910* s
     if (lockOwner) {
         _mm_lfence();
         // owner thread id at +0, recursion count at +4
-        if (*(volatile unsigned long*)&lockOwner->unk00 == GetCurrentThreadId()) {
-            if (*(volatile long*)&lockOwner->unk04 == 1) {
-                lockOwner->unk00 = 0;
+        if (*(volatile unsigned long*)&lockOwner->owningThread == GetCurrentThreadId()) {
+            if (*(volatile long*)&lockOwner->lockCount == 1) {
+                lockOwner->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                 return (EnchantmentItem*)savedResult;  // src: GUESS (low)
             }
-            _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+            _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
         }
         return (EnchantmentItem*)savedResult;  // src: GUESS (low)
     }

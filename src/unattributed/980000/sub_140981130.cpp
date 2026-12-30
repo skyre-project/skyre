@@ -10,13 +10,13 @@ namespace {
 // Struct_140981130_visited: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140981130_visited {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    int unk0C;                          // 0C
+    unsigned char visitedSet[0x4];           // 08  src: GUESS (medium)
+    int capacity;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* endSentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;                        // 28  src: GUESS (low)
-    unsigned int unk30;                 // 30
+    unsigned int availableRankCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140981130_visited) == 0x38, "Struct_140981130_visited layout");
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140981130_visited) == 0x38, "Struct_140981130_visite
 namespace {
 // Struct_140981130_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140981130_entry {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long next;  // 10  src: GUESS (medium)
 };
@@ -43,13 +43,13 @@ extern "C" unsigned int sub_140981130(BGSSkillPerkTreeNode* node /* src: GUESS (
     char* buckets = (char*)visited->buckets;  // src: GUESS (medium)
     if (buckets) {
         // Hash-set lookup: node already visited means nothing more to add.
-        Struct_140981130_entry* entry = (Struct_140981130_entry*)(buckets + 0x18ULL * (nodeHash & (unsigned)(visited->unk0C - 1)));  // src: GUESS (medium)
+        Struct_140981130_entry* entry = (Struct_140981130_entry*)(buckets + 0x18ULL * (nodeHash & (unsigned)(visited->capacity - 1)));  // src: GUESS (medium)
         if (entry->next) {
             for (;;) {
-                if (entry->unk00 == (unsigned long long)node)
+                if (entry->key == (unsigned long long)node)
                     return 1;
                 entry = (Struct_140981130_entry*)entry->next;
-                if ((unsigned long long*)entry == (unsigned long long*)visited->unk18)
+                if ((unsigned long long*)entry == (unsigned long long*)visited->endSentinel)
                     break;
             }
         }
@@ -74,14 +74,14 @@ extern "C" unsigned int sub_140981130(BGSSkillPerkTreeNode* node /* src: GUESS (
             } while (rank);
             // Add the unowned ranks when the next rank is takeable by the player.
             if (lastRank && lastRank->IsPerkAttainable((TESObjectREFR*)g_pPlayer) && ownedRanks < rankCount)
-                visited->unk30 += rankCount - ownedRanks;
+                visited->availableRankCount += rankCount - ownedRanks;
         }
     }
     unsigned flag = 1;  // src: GUESS (low)
     BGSSkillPerkTreeNode* key = node;  // src: GUESS (medium)
     u64 out;  // src: GUESS (low)
     *(unsigned char*)&flag = 1;
-    BSScatterTable_Insert_46780(&visited->unk08, &key, &flag, &out);
+    BSScatterTable_Insert_46780(&visited->visitedSet, &key, &flag, &out);
     for (unsigned i = 0; i < node->children.size; ++i) {  // src: GUESS (medium)
         result = sub_140981130((BGSSkillPerkTreeNode*)((((char**)node->children.data))[i]), visited);
         if (result != 1)

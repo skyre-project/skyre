@@ -8,7 +8,7 @@
 namespace {
 // Struct_140e3e690_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3e690_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140e3e690_data_el) == 0x18, "Struct_140e3e690_data_el layout");
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140e3e690_data_el) == 0x18, "Struct_140e3e690_data_e
 namespace {
 // Struct_140e3e690_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3e690_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long start;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3e690_entry) == 0x10, "Struct_140e3e690_entry layout");
 }
@@ -34,12 +34,12 @@ extern "C" void sub_140e3e690(IntervalRangeArray* self, long long pos, long long
             if ((unsigned long long)found >= (unsigned long long)count) index = count - 1;
         }
         Struct_140e3e690_entry* entry = 0;  // src: GUESS (medium) entry containing or nearest pos
-        if (index < count) entry = (Struct_140e3e690_entry*)((Struct_140e3e690_data_el*)self->data)[index].unk00;
+        if (index < count) entry = (Struct_140e3e690_entry*)((Struct_140e3e690_data_el*)self->data)[index].entries;
         if (entry) {
-            long long start = entry->unk00;
+            long long start = entry->start;
             long long len;  // src: GUESS (low) entry length scratch, not otherwise used
-            if ((pos >= start && pos <= start - 1 + entry->unk08) || (entry->unk08 + start == pos)) {
-                entry->unk08 += delta;
+            if ((pos >= start && pos <= start - 1 + entry->length) || (entry->length + start == pos)) {
+                entry->length += delta;
                 count = self->count;
             }
         }

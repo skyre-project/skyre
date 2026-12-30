@@ -9,7 +9,7 @@ namespace {
 // Struct_140d90520_objectPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90520_objectPtr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char getObjectType[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d90520_objectPtr) == 0x18, "Struct_140d90520_objectPtr layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d90520_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90520_unk118 {
     unsigned char _pad_0[0x180];
-    char* unk180;  // 180
+    char* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d90520_unk118) == 0x188, "Struct_140d90520_unk118 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d90520_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d90520_handle {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d90520_handle) == 0x10, "Struct_140d90520_handle layout");
@@ -40,9 +40,9 @@ namespace {
 // Struct_140d90520_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d90520_owner {
     unsigned char _pad_0[0x180];
-    void* unk180;  // 180
+    void* editorKit;  // 180  src: GUESS (medium)
     unsigned char _pad_188[0x2458];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d90520_owner) == 0x25E8, "Struct_140d90520_owner layout");
@@ -59,27 +59,27 @@ extern "C" char DAT_141a273a8[];
 
 extern "C" char* sub_140d90520(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
     Struct_140d90520_owner* owner = (Struct_140d90520_owner*)self->unk118;  // src: GUESS (low) (object at +0x118 of self)
-    if (owner->unk180) {
-        Struct_140d90520_handle* handle = (Struct_140d90520_handle*)GFxTextEditorKit_CreateCompositionString((char*)owner->unk180);  // src: GUESS (medium) (refcounted handle built from owner+0x180)
+    if (owner->editorKit) {
+        Struct_140d90520_handle* handle = (Struct_140d90520_handle*)GFxTextEditorKit_CreateCompositionString((char*)owner->editorKit);  // src: GUESS (medium) (refcounted handle built from owner+0x180)
         if (handle)
-            ++handle->unk08;
+            ++handle->refCount;
         GASTextFieldObject* linked = self->unk1A8;  // src: GUESS (low) (optional linked object at +0x1a8)
         if (linked) {
             char* name = (char*)linked->pIMECompositionStringStyles;  // src: GUESS (low) (cached name at +0x70)
             if (!name) {
                 GFxValueStorage* parent = (GFxValueStorage*)linked->pProto;  // src: GUESS (low) (parent at +0x30)
-                if (parent && (*(unsigned int (**)(char*))((Struct_140d90520_objectPtr*)parent->objectPtr)->unk10)((char*)&parent->objectPtr) == 0xd)
+                if (parent && (*(unsigned int (**)(char*))((Struct_140d90520_objectPtr*)parent->objectPtr)->getObjectType)((char*)&parent->objectPtr) == 0xd)
                     name = GASTextFieldObject_GetIMECompositionStringStyles((char*)parent);
             }
             if (name)
                 CopyMaskedEntries((char*)handle, name);
         }
         Initialize_53920((char*)handle, str_Empty_15, 0xFFFFFFFFFFFFFFFFull);
-        Opaque_140d90520_id* id = (Opaque_140d90520_id*)GFxTextEditorKit_GetCursorPos(((Struct_140d90520_unk118*)self->unk118)->unk180);  // src: GUESS (low) (key derived from owner+0x180)
+        Opaque_140d90520_id* id = (Opaque_140d90520_id*)GFxTextEditorKit_GetCursorPos(((Struct_140d90520_unk118*)self->unk118)->editorKit);  // src: GUESS (low) (key derived from owner+0x180)
         sub_140e538a0((char*)handle, (char*)id);
         owner = (Struct_140d90520_owner*)((char* (*)(char*))(*(const GFxEditTextCharacter_vtbl**)((char*)self))->GetMovieRoot)((char*)self);  // vtable slot +0xa8 on self; class: GUESS (confidence: medium) (read, not recorded)
         if (owner)
-            owner->unk25E0 |= 0x400u;
+            owner->flags |= 0x400u;
         if (handle)
             return GRefCountNTSImpl_Release((char*)handle);
     }

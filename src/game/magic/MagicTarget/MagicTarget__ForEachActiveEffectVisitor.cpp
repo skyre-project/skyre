@@ -37,9 +37,9 @@ namespace {
 // Struct_1405d4030_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d4030_this {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1405d4030_this) == 0x20, "Struct_1405d4030_this layout");
@@ -122,13 +122,13 @@ char* MagicTarget__ForEachActiveEffectVisitor::Destruct_1405be3a0() {
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4030() {
     SKD_FN(1405d4030);
     try {
-        if (((Struct_1405d4030_this*)this)->unk08) {
+        if (((Struct_1405d4030_this*)this)->entries) {
             // release the buffer at +8 and reset its count at +0x18
-            BSTArrayHeapAllocator_Deallocate(&((Struct_1405d4030_this*)this)->unk08);
-            ((Struct_1405d4030_this*)this)->unk18 = 0;
+            BSTArrayHeapAllocator_Deallocate(&((Struct_1405d4030_this*)this)->entries);
+            ((Struct_1405d4030_this*)this)->count = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&((Struct_1405d4030_this*)this)->unk18);
-        BSTArrayHeapAllocator_dtor(&((Struct_1405d4030_this*)this)->unk08);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&((Struct_1405d4030_this*)this)->count);
+        BSTArrayHeapAllocator_dtor(&((Struct_1405d4030_this*)this)->entries);
         // reset the vtable pointer to the visitor's own vtable as the base teardown runs
         *(void**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
         return (void**)MagicTarget_ForEachActiveEffectVisitor_vftable;
@@ -142,15 +142,15 @@ void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4030() {
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4120() {
     SKD_FN(1405d4120);
     try {
-        char* slot = (char*)&((Struct_1405d4030_this*)this)->unk18;  // src: GUESS (low) (field at +0x18 used as cleanup target)
-        if (((Struct_1405d4030_this*)this)->unk08) {
+        char* slot = (char*)&((Struct_1405d4030_this*)this)->count;  // src: GUESS (low) (field at +0x18 used as cleanup target)
+        if (((Struct_1405d4030_this*)this)->entries) {
             // release the holder at +0x8 and clear its counter-like field at +0x18
-            BSTArrayHeapAllocator_Deallocate(&((Struct_1405d4030_this*)this)->unk08);
-            slot = (char*)&((Struct_1405d4030_this*)this)->unk18;
-            ((Struct_1405d4030_this*)this)->unk18 = 0;
+            BSTArrayHeapAllocator_Deallocate(&((Struct_1405d4030_this*)this)->entries);
+            slot = (char*)&((Struct_1405d4030_this*)this)->count;
+            ((Struct_1405d4030_this*)this)->count = 0;
         }
         ((void (*)(char*))BSTArrayBase_dtor_e0ca0)(slot);
-        BSTArrayHeapAllocator_dtor(&((Struct_1405d4030_this*)this)->unk08);
+        BSTArrayHeapAllocator_dtor(&((Struct_1405d4030_this*)this)->entries);
         // reset the vtable pointer to this class's vtbl
         *(void**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
         return (void**)MagicTarget_ForEachActiveEffectVisitor_vftable;

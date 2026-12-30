@@ -15,7 +15,7 @@
 namespace {
 // Struct_140c45af0_weights_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c45af0_weights_el {
-    float unk00;                        // 00
+    float weight;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x2C];         // 04
 };
 }
@@ -23,7 +23,7 @@ struct Struct_140c45af0_weights_el {
 namespace {
 // Struct_140c45af0_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c45af0_a1_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char localTransform[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -31,8 +31,8 @@ namespace {
 // Struct_140c45af0_bone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c45af0_bone {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x40];         // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk1E0[0x8];          // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x40];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotation[0x8];          // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c45af0_bone) == 0x1E8, "Struct_140c45af0_bone layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140c45af0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c45af0_self {
     unsigned char _pad_0[0x1F0];
-    unsigned char unk1F0[0x8];  // 1F0  src: SHAPE (embedded object: address only)
+    unsigned char centerOfMass[0x8];  // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c45af0_self) == 0x1F8, "Struct_140c45af0_self layout");
 }
@@ -102,7 +102,7 @@ static __forceinline __m128 quatMul(__m128 a, __m128 b) {
 
 extern "C" void sub_140c45af0(char* local /* src: GUESS (low) */, Bones* b, char* weights, QsT* root, Rec* out) {
     for (int i = 0; i < b->count; ++i) {
-        const QsT& L = *(const QsT*)&((Struct_140c45af0_a1_el*)local)[i].unk00[0];
+        const QsT& L = *(const QsT*)&((Struct_140c45af0_a1_el*)local)[i].localTransform[0];
         const int parent = b->parents[i];
         const QsT* P = parent >= 0 ? &out[parent].model : root;
         Rec& R = out[i];
@@ -120,14 +120,14 @@ extern "C" void sub_140c45af0(char* local /* src: GUESS (low) */, Bones* b, char
             if (idx == -1)
                 continue;
         }
-        float w = ((Struct_140c45af0_weights_el*)weights)[idx].unk00;
+        float w = ((Struct_140c45af0_weights_el*)weights)[idx].weight;
         if (b->weightScale)
             w *= b->weightScale[i];
         if (w > 0.0f && parent >= 0) {
             const Struct_140c45af0_bone* bone = (Struct_140c45af0_bone*)b->bones[parent];
-            const __m128 bq = *(const __m128*)&bone->unk1E0[0];
+            const __m128 bq = *(const __m128*)&bone->rotation[0];
             QsT B;
-            B.t = rotateAdd(bq, L.t, *(const __m128*)&bone->unk1A0[0]);
+            B.t = rotateAdd(bq, L.t, *(const __m128*)&bone->translation[0]);
             B.q = quatMul(bq, L.q);
             B.s = _mm_mul_ps(L.s, _mm_set1_ps(1.0f));
             hkQuaternion_setSlerp(&rot, &rot, &B.q, w);
@@ -137,7 +137,7 @@ extern "C" void sub_140c45af0(char* local /* src: GUESS (low) */, Bones* b, char
         }
         const Struct_140c45af0_self* self = (Struct_140c45af0_self*)b->bones[i];
         R.rot = q;
-        R.pivot = rotateAdd(q, *(const __m128*)&self->unk1F0[0], trans);
+        R.pivot = rotateAdd(q, *(const __m128*)&self->centerOfMass[0], trans);
         R.zero = _mm_setzero_ps();
     }
 }

@@ -19,7 +19,7 @@ namespace {
 // Struct_14019dfa0_nextNode: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14019dfa0_nextNode {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -35,9 +35,9 @@ static_assert(sizeof(Struct_14019dfa0_prevNode) == 0x18, "Struct_14019dfa0_prevN
 namespace {
 // Struct_14019dfa0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019dfa0_node {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* storedRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019dfa0_node) == 0x10, "Struct_14019dfa0_node layout");
 }
@@ -63,8 +63,8 @@ extern "C" bool sub_14019dfa0(clib::BSTScatterTable* self, int* key /* src: GUES
         Struct_14019dfa0_prevNode* prevNode = 0;  // src: GUESS (medium) previous node in chain
         Struct_14019dfa0_node* node = (Struct_14019dfa0_node*)&((Struct_Holder_cap_el*)buckets)[bucketIdx];  // src: GUESS (medium) current node
         long long* nextLink;  // src: GUESS (medium) link slot to next node
-        while (nextLink = (long long*)((int*)node + 4), node->unk00 != *key) {
-            prevNode = (Struct_14019dfa0_prevNode*)&node->unk00;
+        while (nextLink = (long long*)((int*)node + 4), node->key != *key) {
+            prevNode = (Struct_14019dfa0_prevNode*)&node->key;
             node = (Struct_14019dfa0_node*)*nextLink;
             if ((int*)*nextLink == (int*)self->sentinel) return false;
         }
@@ -72,15 +72,15 @@ extern "C" bool sub_14019dfa0(clib::BSTScatterTable* self, int* key /* src: GUES
         removed = true;
         if (nextNode == (long long*)self->sentinel) {
             if (prevNode != 0) prevNode->sentinel = self->sentinel;
-            Ref* released = (Ref*)node->unk08;  // src: GUESS (medium) stored reference
+            Ref* released = (Ref*)node->storedRef;  // src: GUESS (medium) stored reference
             *nextLink = 0;
             Release(released);
         } else {
-            Ref* released = (Ref*)node->unk08;  // src: GUESS (medium) stored reference
+            Ref* released = (Ref*)node->storedRef;  // src: GUESS (medium) stored reference
             *nextLink = 0;
             Release(released);
             memcpy_s(node, 24, nextNode, 24);
-            ((Struct_14019dfa0_nextNode*)nextNode)->unk10 = 0;
+            ((Struct_14019dfa0_nextNode*)nextNode)->next = 0;
         }
         self->free = self->free + 1;
     }

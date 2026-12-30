@@ -42,9 +42,9 @@ namespace {
 // Struct_1403b5b70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b5b70_obj {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // +1A
+    signed char formType;  // +1A  src: GUESS (low) (field of TESForm)
     unsigned char _pad_1B[0x15];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char reactionForm[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b5b70_obj) == 0x38, "Struct_1403b5b70_obj layout");
 }
@@ -157,9 +157,9 @@ extern "C" void sub_1403b6330(SimpleListNode* node, void** pp, void*, unsigned l
 namespace {
 // Struct_1403b5b70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b5b70_entry {
-    void* unk00;  // 00
+    void* form;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int combatReaction;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b5b70_entry) == 0x10, "Struct_1403b5b70_entry layout");
 }
@@ -616,11 +616,11 @@ int TESFaction::ProcessReactions() {
     do {
         Struct_1403b5b70_entry* entry = (Struct_1403b5b70_entry*)node->unk00;  // src: GUESS (medium) list entry
         if (entry) {
-            Struct_1403b5b70_obj* obj = (Struct_1403b5b70_obj*)entry->unk00;  // src: GUESS (medium) object held by entry
+            Struct_1403b5b70_obj* obj = (Struct_1403b5b70_obj*)entry->form;  // src: GUESS (medium) object held by entry
             if (obj) {
                 // form type 0x0B is the only one handled here
-                if (obj->unk1A == 0xb && (unsigned)(entry->unk0C - 2) <= 1 && (unsigned)TESReactionForm_GetFactionCombatRelation((char*)&obj->unk30, this) - 2 > 1) {
-                    TESReactionForm_SetFightReaction((char*)&obj->unk30, this, 3);
+                if (obj->formType == 0xb && (unsigned)(entry->combatReaction - 2) <= 1 && (unsigned)TESReactionForm_GetFactionCombatRelation((char*)&obj->reactionForm, this) - 2 > 1) {
+                    TESReactionForm_SetFightReaction((char*)&obj->reactionForm, this, 3);
                     ((TESForm*)obj)->AddChange(4);
                 }
             }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140429670_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140429670_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140429670_entry) == 0x10, "Struct_140429670_entry layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_140429670_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140429670_mgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int releasedCount;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140429670_mgr) == 0x22C, "Struct_140429670_mgr layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140429670_mgr) == 0x22C, "Struct_140429670_mgr layou
 namespace {
 // Struct_140429670_info: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSFaceGenDB::TRI::TriData, field names from there)
 struct Struct_140429670_info {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* fileName;  // 08
 };
@@ -39,10 +39,10 @@ static_assert(sizeof(Struct_140429670_info) == 0x10, "Struct_140429670_info layo
 namespace {
 // Struct_140429670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140429670_self {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
-    unsigned int unk1C;  // 1C
+    unsigned int lock;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140429670_self) == 0x20, "Struct_140429670_self layout");
 }
@@ -78,28 +78,28 @@ struct LockGuard {
 }
 
 extern "C" long long sub_140429670(Struct_140429670_self* self /* src: GUESS (medium) */, s64* outBuf /* src: GUESS (low) */) {
-    unsigned rc = self->unk1C;  // refcount/lock word at +0x1c (src: GUESS (low))
+    unsigned rc = self->lock;  // refcount/lock word at +0x1c (src: GUESS (low))
     unsigned masked, prev;  // src: GUESS (high) CAS loop temporaries
     for (;;) {
         masked = rc & 0x7FFFFFFFu;
-        prev = _InterlockedCompareExchange((volatile long*)&self->unk1C, masked + 1, masked);
+        prev = _InterlockedCompareExchange((volatile long*)&self->lock, masked + 1, masked);
         if (prev == masked) break;
         rc = prev;
     }
     LockGuard guard(((char*)self));  // src: GUESS (high) RAII lock release at scope exit
     s64 ret = 0;  // src: GUESS (medium) return value, always 0
     unsigned idx = 0;  // src: GUESS (high) loop index
-    for (; idx < self->unk08; idx++) {
-        Struct_140429670_entry* entry = (Struct_140429670_entry*)((char**)self->unk00)[(unsigned long long)idx];  // src: GUESS (medium) table slot
+    for (; idx < self->capacity; idx++) {
+        Struct_140429670_entry* entry = (Struct_140429670_entry*)((char**)self->entries)[(unsigned long long)idx];  // src: GUESS (medium) table slot
         if (entry && (char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2bbb0_pEntry) {
-            if (((entry->unk0C & 0x70000000u) - 0x30000000u & 0xEFFFFFFFu) == 0) {
-                Struct_140429670_obj* obj = (Struct_140429670_obj*)((char**)self->unk00)[(unsigned long long)idx];  // src: GUESS (medium) entry object
+            if (((entry->flags & 0x70000000u) - 0x30000000u & 0xEFFFFFFFu) == 0) {
+                Struct_140429670_obj* obj = (Struct_140429670_obj*)((char**)self->entries)[(unsigned long long)idx];  // src: GUESS (medium) entry object
                 _InterlockedIncrement((volatile long*)&obj->refc);
                 Struct_1404294b0* buf = (Struct_1404294b0*)(*outBuf);  // src: GUESS (medium) output text buffer
                 Struct_140429670_info* info = (Struct_140429670_info*)obj->info;  // src: GUESS (medium) attached info record
                 if (info)
                     _InterlockedIncrement((volatile long*)info);
-                crt_sprintf_s_18990((char*)buf, 0x208u, "\t%3d\t%s\r\n", info->unk00 - 1, (const char*)info->fileName);
+                crt_sprintf_s_18990((char*)buf, 0x208u, "\t%3d\t%s\r\n", info->refCount - 1, (const char*)info->fileName);
                 NiBinaryStream_PutS(buf->unk208, buf);
                 BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)info);
                 if (obj) {
@@ -115,7 +115,7 @@ extern "C" long long sub_140429670(Struct_140429670_self* self /* src: GUESS (me
                         }
                         refc = _InterlockedCompareExchange((volatile long*)&obj->refc, 0x40000000L, 0x30000001L);
                     } while (refc != 0x30000001u);
-                    BSResource_EntryQueue_Push_2ee60(&mgr->unk1F8, obj, mgr->unk228 + 1);
+                    BSResource_EntryQueue_Push_2ee60(&mgr->releaseQueue, obj, mgr->releasedCount + 1);
                 }
             }
         }

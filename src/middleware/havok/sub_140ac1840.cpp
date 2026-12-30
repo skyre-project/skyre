@@ -10,7 +10,7 @@ namespace {
 // Struct_140ac1840_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac1840_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMod;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac1840_a2) == 0x10, "Struct_140ac1840_a2 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_140ac1840_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac1840_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac1840_a3) == 0x10, "Struct_140ac1840_a3 layout");
 }
@@ -37,11 +37,11 @@ extern "C" void sub_140ac1840(hkTrackerScanSnapshot* scanSnapshot, Struct_140ac1
         long long off = 0;
         do {
             unsigned long long* block = *(unsigned long long**)((char*)scanSnapshot->blocks.data + off);
-            if (*block && hkMapBase_findKey(typeIndexMap, (void*)*block) <= typeIndexMap->unk0C) {
-                if (blocksOut->unk08 == (blocksOut->unk0C & 0x3FFFFFFF))
+            if (*block && hkMapBase_findKey(typeIndexMap, (void*)*block) <= typeIndexMap->hashMod) {
+                if (blocksOut->count == (blocksOut->capacityAndFlags & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)blocksOut, 8);
-                ((unsigned long long**)(*(char**)blocksOut))[blocksOut->unk08] = block;
-                ++blocksOut->unk08;
+                ((unsigned long long**)(*(char**)blocksOut))[blocksOut->count] = block;
+                ++blocksOut->count;
             }
             ++i;
             off += 8;

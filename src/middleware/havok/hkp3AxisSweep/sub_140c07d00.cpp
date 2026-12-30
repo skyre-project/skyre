@@ -13,8 +13,8 @@ namespace {
 // Struct_140c07d00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c07d00_p {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c07d00_p) == 0x10, "Struct_140c07d00_p layout");
 }
@@ -23,8 +23,8 @@ namespace {
 // Struct_140c07d00_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c07d00_e {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* overlapNodes;                        // 08  src: GUESS (low)
+    int overlapCount;                          // 10  src: GUESS (medium)
     int capacity;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c07d00_e) == 0x18, "Struct_140c07d00_e layout");
@@ -52,11 +52,11 @@ extern "C" void* sub_140c07d00(hkReferencedObject* sweep /* src: GUESS (high) */
         do {
             Struct_140c07d00_e* e = (Struct_140c07d00_e*)((char*)self_->markers + off);
             int cap = e->capacity;
-            e->unk10 = 0;
+            e->overlapCount = 0;
             if (cap >= 0)
-                heap_free(e->unk08, 2 * ((unsigned int)cap & 0x3FFFFFFFu));
+                heap_free(e->overlapNodes, 2 * ((unsigned int)cap & 0x3FFFFFFFu));
             ++i;
-            e->unk08 = 0;
+            e->overlapNodes = 0;
             off += 0x18;
             e->capacity = 0x80000000;
         } while (i < self_->numMarkers);
@@ -70,11 +70,11 @@ extern "C" void* sub_140c07d00(hkReferencedObject* sweep /* src: GUESS (high) */
         int cap = *(int*)((char*)p - 4);
         --p;
         --k;
-        p->unk08 = 0;
+        p->count = 0;
         if (cap >= 0)
             heap_free(*(void**)p, 4 * (unsigned int)cap);
         *(void**)p = 0;
-        p->unk0C = 0x80000000;
+        p->capacityAndFlags = 0x80000000;
     } while (k);
     int cap2 = self_->nodes.capacityAndFlags;
     self_->nodes.size = 0;

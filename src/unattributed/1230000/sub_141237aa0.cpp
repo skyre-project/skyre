@@ -5,7 +5,7 @@ namespace {
 // Struct_141237aa0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141237aa0_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char floatArray[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     float unk30;                        // 30
     float unk34;                        // 34
     float unk38;                        // 38
@@ -19,7 +19,7 @@ extern "C" long long sub_141237aa0(Struct_141237aa0_data* data /* src: GUESS (lo
     int outer;  // src: GUESS (high) 5 iterations
     int inner;  // src: GUESS (high) 2 floats per iteration
     (*(void (**)(void*, char*))((char*)*sink + 0))(sink, (char*)data);
-    cursor = (char*)&data->unk08;
+    cursor = (char*)&data->floatArray;
     outer = 5;
     do {
         inner = 2;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140c7a4f0_v19_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c7a4f0_v19_h {
     unsigned char _pad_0[0xAB0];
-    unsigned char unkAB0[0x8];  // AB0
+    unsigned char agentFunctions[0x8];  // AB0  src: GUESS (medium)
 };
 }
 
@@ -18,14 +18,14 @@ namespace {
 // Struct_140c7a4f0_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c7a4f0_a3 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c7a4f0_v19_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c7a4f0_v19_el {
-    unsigned long long unk00;           // 00
+    unsigned long long createFunction;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];         // 08
 };
 }
@@ -34,8 +34,8 @@ namespace {
 // Struct_140c7a4f0_v12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7a4f0_v12 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char boundingShape[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char childShape[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7a4f0_v12) == 0x38, "Struct_140c7a4f0_v12 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140c7a4f0_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7a4f0_a4 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int isPredictive;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7a4f0_a4) == 0x2C, "Struct_140c7a4f0_a4 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140c7a4f0_v18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7a4f0_v18 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7a4f0_v18) == 0x1C, "Struct_140c7a4f0_v18 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140c7a4f0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7a4f0_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     char* unk10;  // 10
 };
@@ -91,7 +91,7 @@ __forceinline void Prof2(QWORD* v, const char* a, const char* b) {
     if (cur < v[3]) {
         *(const char**)cur = a;
         *(const char**)&((Struct_140c7a4f0_cur*)cur)->unk10 = b;
-        ((Struct_140c7a4f0_cur*)cur)->unk08 = (unsigned)__rdtsc();
+        ((Struct_140c7a4f0_cur*)cur)->timestamp = (unsigned)__rdtsc();
         v[1] = cur + 0x18;
     }
 }
@@ -100,7 +100,7 @@ __forceinline void Prof1(QWORD* v, const char* a) {
     QWORD cur = v[1];
     if (cur < v[3]) {
         *(const char**)cur = a;
-        ((Struct_140c7a4f0_cur*)cur)->unk08 = (unsigned)__rdtsc();
+        ((Struct_140c7a4f0_cur*)cur)->timestamp = (unsigned)__rdtsc();
         v[1] = cur + 0x10;
     }
 }
@@ -116,7 +116,7 @@ extern "C" QWORD* sub_140c7a4f0(QWORD* agent /* src: GUESS (medium) */, QWORD* b
     Coll co;
     c.v29 = bodyPair[2];
     c.v30 = (QWORD)bodyPair;
-    c.v27 = *(QWORD*)((Struct_140c7a4f0_v12*)bodyRoot)->unk20;
+    c.v27 = *(QWORD*)((Struct_140c7a4f0_v12*)bodyRoot)->boundingShape;
     co.vt = vtbl_141a19bb0;
     c.v28 = 0xFFFFFFFF;
     co.done = 0;
@@ -128,18 +128,18 @@ extern "C" QWORD* sub_140c7a4f0(QWORD* agent /* src: GUESS (medium) */, QWORD* b
         QWORD* childStream = (QWORD*)TlsGetValue(hkMonitorStream_m_instance);
         Prof1(childStream, "Stchild");
         bool zf = agent[4] == 0;
-        QWORD childShape = *(QWORD*)((Struct_140c7a4f0_v12*)bodyRoot)->unk30;
+        QWORD childShape = *(QWORD*)((Struct_140c7a4f0_v12*)bodyRoot)->childShape;
         c.v27 = childShape;
         c.v28 = 0;
         if (zf) {
             QWORD dispatcher = *input;
             QWORD typeTable = dispatcher + 0x6B0;
-            if (!((Struct_140c7a4f0_a4*)input)->unk28)
+            if (!((Struct_140c7a4f0_a4*)input)->isPredictive)
                 typeTable = dispatcher + 0x2B0;
-            int ix = ((Struct_140c7a4f0_v18*)childShape)->unk18;
-            int iy = ((Struct_140c7a4f0_a3*)(*(QWORD*)bodyB))->unk18;
+            int ix = ((Struct_140c7a4f0_v18*)childShape)->shapeType;
+            int iy = ((Struct_140c7a4f0_a3*)(*(QWORD*)bodyB))->shapeType;
             unsigned char idx = *(unsigned char*)(iy + typeTable + 0x20 * ix);
-            QWORD fn = *(QWORD*)&((Struct_140c7a4f0_v19_el*)((Struct_140c7a4f0_v19_h*)dispatcher)->unkAB0)[idx].unk00;
+            QWORD fn = *(QWORD*)&((Struct_140c7a4f0_v19_el*)((Struct_140c7a4f0_v19_h*)dispatcher)->agentFunctions)[idx].createFunction;
             agent[4] = ((QWORD(*)(void*, void*, void*, QWORD))fn)(&c, bodyB, input, agent[2]);
         }
         hkpCollisionAgent* o4 = (hkpCollisionAgent*)agent[4];
@@ -158,7 +158,7 @@ extern "C" QWORD* sub_140c7a4f0(QWORD* agent /* src: GUESS (medium) */, QWORD* b
     if (cur < streamPtr[3]) {
         *(const char**)cur = "lt";
         result = (QWORD*)__rdtsc();
-        ((Struct_140c7a4f0_cur*)cur)->unk08 = (unsigned)(QWORD)result;
+        ((Struct_140c7a4f0_cur*)cur)->timestamp = (unsigned)(QWORD)result;
         streamPtr[1] = cur + 0x10;
     }
     return result;

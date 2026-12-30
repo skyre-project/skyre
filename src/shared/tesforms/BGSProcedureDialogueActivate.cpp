@@ -24,7 +24,7 @@ namespace {
 // Struct_140462800_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140462800_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleIndexBits;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462800_unk08) == 0xC, "Struct_140462800_unk08 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140462800_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140462800_slot {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* handleObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462800_slot) == 0x10, "Struct_140462800_slot layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140462800_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140462800_baseForm {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462800_baseForm) == 0x100, "Struct_140462800_baseForm layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140462800_flagsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140462800_flagsObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140462800_flagsObj) == 0x10, "Struct_140462800_flagsObj layout");
@@ -169,14 +169,14 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
     guard.v[0] = 0;
     guard.v[1] = 0xFFFFFFFFFFFFFFFEull;
     Struct_140462800_baseForm* baseForm = (Struct_140462800_baseForm*)**ctx;  // src: GUESS (low)
-    if (baseForm->unkF8) {
+    if (baseForm->currentProcess) {
         Struct_140462800* cacheEntry = (Struct_140462800*)ctx[1];  // src: GUESS (medium)
         unsigned entryWord = cacheEntry->unk20;  // src: GUESS (low)
         unsigned slotIndex = entryWord & 0xFFFFF;  // src: GUESS (medium)
         Struct_140462800_slot* slot = (Struct_140462800_slot*)(BSPointerHandleManager_5_HandleEntries + (size_t)slotIndex * 16);  // src: GUESS (medium)
         if (!(((unsigned*)slot)[0] & 0x4000000) ||
             (((unsigned*)slot)[0] & 0x3F00000) != (entryWord & 0x3F00000) ||
-            (((Struct_140462800_unk08*)slot->unk08)->unk08 >> 11) != slotIndex) {
+            (((Struct_140462800_unk08*)slot->handleObject)->handleIndexBits >> 11) != slotIndex) {
             char* owner = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (*ctx)[2]);  // src: GUESS (low)
             Character* resolved = 0;  // src: GUESS (low)
             char* ownerBase = owner - 8;  // src: GUESS (low)
@@ -213,7 +213,7 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
                     }
                 }
                 Struct_140462800_flagsObj* flagsObj = (Struct_140462800_flagsObj*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (*ctx)[2]);  // src: GUESS (low)
-                bool hasFlag = flagsObj ? ((flagsObj->unk08 & 2) != 0) : true;  // src: GUESS (low)
+                bool hasFlag = flagsObj ? ((flagsObj->flags & 2) != 0) : true;  // src: GUESS (low)
                 cacheEntry->unk40 = hasFlag;
             }
         }

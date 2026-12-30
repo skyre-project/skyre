@@ -14,7 +14,7 @@ namespace {
 // Struct_14089b8f0_slot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089b8f0_slot_2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b8f0_slot_2) == 0x10, "Struct_14089b8f0_slot_2 layout");
 }
@@ -28,11 +28,11 @@ namespace {
 // Struct_14089b8f0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089b8f0_src {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int capacity;                          // 0C  src: GUESS (medium)
+    int freeCount;                          // 10  src: GUESS (medium)
+    int lastFreeIndex;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    Struct_14089b8f0_slot* unk28;  // 28
+    Struct_14089b8f0_slot* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b8f0_src) == 0x30, "Struct_14089b8f0_src layout");
 }
@@ -41,11 +41,11 @@ namespace {
 // Struct_14089b8f0_srcObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089b8f0_srcObj {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int capacity;                          // 0C  src: GUESS (medium)
+    int freeCount;                          // 10  src: GUESS (medium)
+    int lastFreeIndex;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b8f0_srcObj) == 0x30, "Struct_14089b8f0_srcObj layout");
 }
@@ -56,27 +56,27 @@ extern "C" __int64 sub_14089b8f0(__int64 dst /* src: GUESS (medium) */, __int64 
     s64 result;
     if (dst != src) {
         Struct_14089b8f0_srcObj* srcObj = (Struct_14089b8f0_srcObj*)src;  // src: GUESS (medium)
-        Struct_14089b8f0_slot_2* slot = (Struct_14089b8f0_slot_2*)srcObj->unk28;  // src: GUESS (high)
+        Struct_14089b8f0_slot_2* slot = (Struct_14089b8f0_slot_2*)srcObj->entries;  // src: GUESS (high)
         int remaining;  // src: GUESS (high)
         if (slot) {
-            remaining = srcObj->unk0C;
+            remaining = srcObj->capacity;
             if (remaining) {
                 do {
                     --remaining;
-                    if (slot->unk08) {
+                    if (slot->next) {
                         EmptyFunction_9e360(slot, ((Struct_14089b8f0_slot_3*)slot)->unk04);
-                        slot->unk08 = 0;
+                        slot->next = 0;
                     }
                     ++slot;
                 } while (remaining);
-                remaining = srcObj->unk0C;
+                remaining = srcObj->capacity;
             }
         } else {
-            srcObj->unk0C = 0;
+            srcObj->capacity = 0;
             remaining = 0;
         }
-        srcObj->unk10 = remaining;
-        srcObj->unk14 = remaining;
+        srcObj->freeCount = remaining;
+        srcObj->lastFreeIndex = remaining;
         Struct_14089b8f0_src* srcArg = (Struct_14089b8f0_src*)src;  // src: GUESS (medium)
         return BSTHashMapBase_ForEach((void*)dst, &srcArg);
     }

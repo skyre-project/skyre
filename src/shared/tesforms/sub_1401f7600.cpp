@@ -21,7 +21,7 @@ namespace {
 struct Struct_1401f7600_form {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7600_form) == 0x18, "Struct_1401f7600_form layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1401f7600_childList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f7600_childList {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -42,9 +42,9 @@ namespace {
 // Struct_1401f7600_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f7600_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401f7600_list) == 0x20, "Struct_1401f7600_list layout");
@@ -65,7 +65,7 @@ extern "C" unsigned long long sub_1401f7600(Struct_1401f7600_form* form /* src: 
             if (tableIndex != 0xffffffffu) break;
             nextIdx = (unsigned int)idx + 1;
             tableIndex = idx;
-            if (((long long*)BSTArray_BSFixedString_BSTArrayHeapAllocator_BGSParticleArrayAttach_ExcludeListA)[idx] != (long long)form->unk10) tableIndex = 0xffffffffu;
+            if (((long long*)BSTArray_BSFixedString_BSTArrayHeapAllocator_BGSParticleArrayAttach_ExcludeListA)[idx] != (long long)form->name) tableIndex = 0xffffffffu;
             idx = nextIdx;
         } while (nextIdx < g_BGSParticleArrayAttach_Init_BSTArrayBase);
     }
@@ -73,14 +73,14 @@ extern "C" unsigned long long sub_1401f7600(Struct_1401f7600_form* form /* src: 
     if (g_BGSParticleArrayAttach_Init_BSTArrayBase <= tableIndex) {
         Struct_1401f7600_list* list = (Struct_1401f7600_list*)owner->list;  // src: GUESS (medium)
         idx = 0;
-        if (list->unk18 != 0) {
+        if (list->count != 0) {
             unsigned int nextElem;  // src: GUESS (low)
             do {
-                BSPSysArrayEmitter_Add(((void**)list->unk08)[idx], form);
+                BSPSysArrayEmitter_Add(((void**)list->entries)[idx], form);
                 list = (Struct_1401f7600_list*)owner->list;
                 nextElem = (unsigned int)idx + 1;
                 idx = nextElem;
-            } while (nextElem < list->unk18);
+            } while (nextElem < list->count);
         }
     }
     // recurse over child forms (vtbl slot 3 returns the child container)
@@ -94,7 +94,7 @@ extern "C" unsigned long long sub_1401f7600(Struct_1401f7600_form* form /* src: 
         if (childCount != 0) {
             do {
                 if ((int)idx == 1) return idx;
-                Opaque_1401f7600_child* child = (Opaque_1401f7600_child*)*(void***)((char*)childList->unk118 + childOff);  // src: GUESS (medium)
+                Opaque_1401f7600_child* child = (Opaque_1401f7600_child*)*(void***)((char*)childList->children + childOff);  // src: GUESS (medium)
                 result = sub_1401f7600((Struct_1401f7600_form*)child, owner);
                 unsigned int nextChildI = childI + 1;  // src: GUESS (low)
                 idx = result & 0xffffffffu;

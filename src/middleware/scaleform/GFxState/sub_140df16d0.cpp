@@ -10,7 +10,7 @@ struct Struct_140df16d0_self {
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* meshCache;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df16d0_self) == 0x38, "Struct_140df16d0_self layout");
 }
@@ -25,10 +25,10 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_140df16d0(Struct_140df16d0_self* manager /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     Struct_140df16d0_self* self = manager;
     self->unk00 = GFxMeshCacheManager_vftable;
-    void* p = self->unk30;
+    void* p = self->meshCache;
     if (p) {
         ListNode_Remove(p);
-        void** q = (void**)self->unk30;
+        void** q = (void**)self->meshCache;
         if (q)
             (*(void (**)(void*, int))(*(char**)q))(q, 1);
     }

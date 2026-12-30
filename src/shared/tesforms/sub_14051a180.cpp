@@ -12,8 +12,8 @@ namespace {
 // Struct_14051a180_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a180_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int releaseDelay;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051a180_manager) == 0x22C, "Struct_14051a180_manager layout");
 }
@@ -25,7 +25,7 @@ struct Struct_14051a180_obj;
 namespace {
 // Struct_14051a180_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a180_dst {
-    Struct_14051a180_obj* unk00;  // 00
+    Struct_14051a180_obj* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051a180_dst) == 0x8, "Struct_14051a180_dst layout");
 }
@@ -45,12 +45,12 @@ extern "C" char* DAT_1431eeb80;
 
 extern "C" void sub_14051a180(Struct_14051a180_dst* dstSlot /* src: GUESS (medium) */, Struct_14051a180_dst* srcSlot /* src: GUESS (medium) */) {
     Struct_14051a180_dst* dst = dstSlot;  // src: GUESS (medium) (destination smart pointer slot)
-    Struct_14051a180_obj* obj = srcSlot->unk00;  // src: GUESS (medium) (object being assigned, refcount at +0xc)
+    Struct_14051a180_obj* obj = srcSlot->entry;  // src: GUESS (medium) (object being assigned, refcount at +0xc)
     if (obj)
         _InterlockedIncrement((volatile long*)&obj->count);
-    Struct_14051a180_obj* oldObj = dst->unk00;  // src: GUESS (medium) (previous pointer held by the destination)
+    Struct_14051a180_obj* oldObj = dst->entry;  // src: GUESS (medium) (previous pointer held by the destination)
     if (obj != oldObj) {
-        dst->unk00 = obj;
+        dst->entry = obj;
         BSResource_ReleaseEntry_09980(oldObj);
         return;
     }
@@ -70,5 +70,5 @@ extern "C" void sub_14051a180(Struct_14051a180_dst* dstSlot /* src: GUESS (mediu
         }
         count = _InterlockedCompareExchange((volatile long*)&obj->count, 0x40000000, 0x30000001);
     } while (count != 0x30000001);
-    BSResource_EntryQueue_Push(&manager->unk1F8, obj, manager->unk228 + 1);
+    BSResource_EntryQueue_Push(&manager->releaseQueue, obj, manager->releaseDelay + 1);
 }

@@ -16,7 +16,7 @@ namespace {
 struct Struct_140ff33c0_cur {
     Struct_140ff33c0_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    Struct_140ff33c0_cur* unk30;  // 30
+    Struct_140ff33c0_cur* parent;  // 30  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140ff33c0_cur) == 0x38, "Struct_140ff33c0_cur layout");
 }
@@ -29,7 +29,7 @@ extern "C" BSMultiBoundNode* /* src: FO4_PDB */ sub_140ff33c0(Struct_140ff33c0_c
     if (!cur)
         return nullptr;
     while ((char*)(*(void* (**)(void*))(cur->unk00)->unk10)(cur) != BSMultiBoundNode_ms_RTTI) {
-        cur = cur->unk30;
+        cur = cur->parent;
         if (!cur)
             return nullptr;
     }

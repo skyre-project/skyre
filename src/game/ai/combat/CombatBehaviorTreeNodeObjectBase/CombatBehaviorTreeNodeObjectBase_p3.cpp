@@ -21,7 +21,7 @@ struct Struct_140872ae0_unk160 {
 namespace {
 // Struct_1408708a0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408708a0_tlsSlot {
-    void* unk00;  // 00
+    void* currentThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408708a0_tlsSlot) == 0x8, "Struct_1408708a0_tlsSlot layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1408708a0_slotTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408708a0_slotTable {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int childCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1408708a0_slotTable) == 0x28, "Struct_1408708a0_slotTable layout");
@@ -46,9 +46,9 @@ struct Struct_1408708a0_obj {
     unsigned char _pad_0[0x138];
     void* slotTable;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x10];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (medium)
     unsigned char _pad_154[0x4];
-    void* unk158;  // 158
+    void* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408708a0_obj) == 0x160, "Struct_1408708a0_obj layout");
 }
@@ -124,12 +124,12 @@ int* CombatBehaviorTreeNodeObjectBase::Save_1408706b0(BGSSaveGameBuffer* buf /* 
 long long CombatBehaviorTreeNodeObjectBase::CreateChildThreads() {
     SKD_FN(1408708a0);
     Struct_1408708a0_tlsSlot* tlsSlot = (Struct_1408708a0_tlsSlot*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x6A0);  // src: GUESS (medium)
-    Struct_1408708a0_obj* obj = (Struct_1408708a0_obj*)tlsSlot->unk00;  // src: GUESS (medium)
+    Struct_1408708a0_obj* obj = (Struct_1408708a0_obj*)tlsSlot->currentThread;  // src: GUESS (medium)
     Struct_1408708a0_slotTable* slotTable = (Struct_1408708a0_slotTable*)obj->slotTable;  // src: GUESS (medium)
     unsigned passIndex = 0;  // src: GUESS (medium)
     if (this->childCount) {
         do {
-            for (unsigned slotIndex = 0; slotIndex < slotTable->unk20; ++slotIndex) {  // src: GUESS (medium)
+            for (unsigned slotIndex = 0; slotIndex < slotTable->childCount; ++slotIndex) {  // src: GUESS (medium)
                 void* child = CombatBehavior_CreateChildThread((char*)this, slotIndex, 0);  // src: GUESS (medium)
                 unsigned allocIndex;  // src: GUESS (medium)
                 {
@@ -142,9 +142,9 @@ long long CombatBehaviorTreeNodeObjectBase::CreateChildThreads() {
             ++passIndex;
         } while (passIndex < this->childCount);
     }
-    obj = (Struct_1408708a0_obj*)tlsSlot->unk00;
-    long long ret = CombatBehaviorController_AddThreads(obj->unk158, (char*)this);  // src: GUESS (medium)
-    obj->unk150 |= 1u;
+    obj = (Struct_1408708a0_obj*)tlsSlot->currentThread;
+    long long ret = CombatBehaviorController_AddThreads(obj->controller, (char*)this);  // src: GUESS (medium)
+    obj->flags |= 1u;
     return ret;  // src: GUESS (low)
 }
 

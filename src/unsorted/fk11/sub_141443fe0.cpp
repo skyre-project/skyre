@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_141443fe0_a1) == 0x23030, "Struct_141443fe0_a1 layou
 namespace {
 // Struct_141443fe0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141443fe0_s {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141443fe0_s) == 0x10, "Struct_141443fe0_s layout");
 }
@@ -87,8 +87,8 @@ extern "C" __int64 sub_141443fe0(Struct_141443fe0_a1* client /* src: GUESS (medi
     Struct_141443fe0_s* s = (Struct_141443fe0_s*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedStr tmp;
-    const char* cur = (const char*)s->unk00;
-    const char* end = cur + s->unk08;
+    const char* cur = (const char*)s->text;
+    const char* end = cur + s->length;
     bool esc = false;
 
     while (cur != end) {

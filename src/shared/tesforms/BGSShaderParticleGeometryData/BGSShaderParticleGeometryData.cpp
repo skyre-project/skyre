@@ -28,7 +28,7 @@ namespace {
 // Struct_14029f130_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029f130_threadBlock {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029f130_threadBlock) == 0x76C, "Struct_14029f130_threadBlock layout");
 }
@@ -339,7 +339,7 @@ unsigned int BGSShaderParticleGeometryData::Load_14029f130(TESFile* mod) {
                 break;
             case 0x44494445: {
                 Struct_14029f130_threadBlock* threadBlock = (Struct_14029f130_threadBlock*)tls[tlsIndex];  // src: GUESS (medium) (per-thread block from TLS)
-                unsigned* tlsSlot = &threadBlock->unk768;  // src: GUESS (low) (flag slot saved and restored around the read)
+                unsigned* tlsSlot = &threadBlock->allocTag;  // src: GUESS (low) (flag slot saved and restored around the read)
                 unsigned oldValue = *tlsSlot;  // src: GUESS (medium) (value to restore after the read)
                 *tlsSlot = 0x65;
                 char* editorIdBuf;  // src: GUESS (medium) (heap buffer for the editor ID string)

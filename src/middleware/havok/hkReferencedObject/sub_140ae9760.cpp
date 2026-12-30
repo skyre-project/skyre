@@ -11,9 +11,9 @@ namespace {
 struct Struct_140ae9760_e {
     float time;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int eventId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* payload;                        // 10  src: GUESS (medium)
     unsigned char unk18;                // 18
     unsigned char unk19;                // 19
     unsigned char unk1A;                // 1A
@@ -57,12 +57,12 @@ extern "C" void sub_140ae9760(hkbClipGenerator* self, float time, EvPtr* ev, boo
     Struct_140ae9760_e* e = &((Struct_140ae9760_e*)arr->triggers.data)[(long long)arr->triggers.size];
     if (e) {
         e->time = time;
-        e->unk08 = id;
-        e->unk10 = 0;
+        e->eventId = id;
+        e->payload = 0;
         if (ref) hkReferencedObject_AddReference(ref);
-        void* prev = e->unk10;
+        void* prev = e->payload;
         if (prev) hkReferencedObject_RemoveReference(prev);
-        e->unk10 = ref;
+        e->payload = ref;
         e->unk19 = a5;
         e->unk1A = a6;
         e->unk18 = a4;

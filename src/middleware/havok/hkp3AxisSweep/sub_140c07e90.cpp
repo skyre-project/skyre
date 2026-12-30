@@ -16,7 +16,7 @@ namespace {
 // Struct_140c07e90_lst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c07e90_lst {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char overlaps[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c07e90_lst) == 0x10, "Struct_140c07e90_lst layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_140c07e90_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c07e90_e {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int maxBounds;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int handle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c07e90_e) == 0x14, "Struct_140c07e90_e layout");
 }
@@ -35,10 +35,10 @@ static_assert(sizeof(Struct_140c07e90_e) == 0x14, "Struct_140c07e90_e layout");
 namespace {
 // Struct_140c07e90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c07e90_node {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned char unk08[0x2];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0A[0x6];           // 0A  src: SHAPE (embedded object: address only)
+    unsigned int minBounds;                 // 00  src: GUESS (low)
+    unsigned int maxBounds;                 // 04  src: GUESS (low)
+    unsigned char minIndex[0x2];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char maxIndex[0x6];           // 0A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* outHandle;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c07e90_node) == 0x18, "Struct_140c07e90_node layout");
@@ -83,10 +83,10 @@ extern "C" __int64 sub_140c07e90(hkp3AxisSweep* sweep /* src: GUESS (medium) */,
     nodes->size = (int)idx + 1;
     uint8_t* base = (uint8_t*)nodes->data;
 
-    hkp3AxisSweep_hkpBpAxis_insert((ArrData*)&sweep->axis[0], base, id, (uint16_t)lo0, (uint16_t)m0, (uint16_t*)&node->unk08,
-                                   (uint16_t*)&node->unk0A);
+    hkp3AxisSweep_hkpBpAxis_insert((ArrData*)&sweep->axis[0], base, id, (uint16_t)lo0, (uint16_t)m0, (uint16_t*)&node->minIndex,
+                                   (uint16_t*)&node->maxIndex);
     hkp3AxisSweep_hkpBpAxis_insert((ArrData*)((char*)&sweep->axis[1].endPoints.data), base, id, (uint16_t)lo1, (uint16_t)m1, (uint16_t*)node,
-                                   (uint16_t*)&node->unk04);
+                                   (uint16_t*)&node->maxBounds);
     hkp3AxisSweep_hkpBpAxis_insert((ArrData*)((char*)&sweep->axis[2].endPoints.data), base, id, (uint16_t)lo2, (uint16_t)m2, (uint16_t*)((uint8_t*)node + 2),
                                    (uint16_t*)((uint8_t*)node + 6));
     hkp3AxisSweep_updateNodesAfterInsert((char*)sweep, base, (int)id, (const uint16_t*)node);
@@ -118,13 +118,13 @@ extern "C" __int64 sub_140c07e90(hkp3AxisSweep* sweep /* src: GUESS (medium) */,
                 do {
                     if ((uint8_t)bits) {
                         if ((bits & 1) &&
-                            ((((e->unk04 - node->unk00) |
-                               (node->unk04 - *(unsigned int*)e)) &
+                            ((((e->maxBounds - node->minBounds) |
+                               (node->maxBounds - *(unsigned int*)e)) &
                               0x80008000u) == 0)) {
-                            long long h = (long long)e->unk10;
+                            long long h = (long long)e->handle;
                             if (h & 1) {
                                 Struct_140c07e90_lst* lst = (Struct_140c07e90_lst*)((h & ~1LL) + *(long long*)&sweep->markers);
-                                ArrData* list = (ArrData*)&lst->unk08;
+                                ArrData* list = (ArrData*)&lst->overlaps;
                                 if (list->size == (list->capacityAndFlags & 0x3fffffff))
                                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, list, 2);
                                 ((uint16_t*)list->data)[list->size] = (uint16_t)id;
@@ -132,7 +132,7 @@ extern "C" __int64 sub_140c07e90(hkp3AxisSweep* sweep /* src: GUESS (medium) */,
                             } else {
                                 unsigned long long pair[2];
                                 pair[0] = (unsigned long long)outHandle;
-                                pair[1] = *(unsigned long long*)&e->unk10;
+                                pair[1] = *(unsigned long long*)&e->handle;
                                 if (newPairs->size == (newPairs->capacityAndFlags & 0x3fffffff))
                                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, newPairs, 0x10);
                                 unsigned long long* dst = (unsigned long long*)&((Struct_140c07e90_data_el*)newPairs->data)[(long long)newPairs->size];

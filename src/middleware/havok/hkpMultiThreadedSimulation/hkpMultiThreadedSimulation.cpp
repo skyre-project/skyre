@@ -47,7 +47,7 @@ namespace {
 // Struct_1410dcd10_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410dcd10_a2 {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char ownerOffset;  // 05  src: GUESS (medium)
 };
 }
 
@@ -55,7 +55,7 @@ namespace {
 // Struct_1410dcd10_a2_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410dcd10_a2_b {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char ownerOffset;  // 05  src: GUESS (medium)
 };
 }
 
@@ -86,7 +86,7 @@ namespace {
 // Struct_1410dcd10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dcd10_p {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcd10_p) == 0x21, "Struct_1410dcd10_p layout");
 }
@@ -155,7 +155,7 @@ namespace {
 // Struct_1410dcd90_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcd90_b {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char ownerOffset;  // 05  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcd90_b) == 0x6, "Struct_1410dcd90_b layout");
 }
@@ -164,7 +164,7 @@ namespace {
 // Struct_1410dcd90_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcd90_d {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char ownerOffset;  // 05  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcd90_d) == 0x6, "Struct_1410dcd90_d layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_1410dcd90_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcd90_q {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcd90_q) == 0x21, "Struct_1410dcd90_q layout");
 }
@@ -182,7 +182,7 @@ namespace {
 // Struct_1410dcd90_q2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcd90_q2 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcd90_q2) == 0x21, "Struct_1410dcd90_q2 layout");
 }
@@ -267,8 +267,8 @@ namespace {
 // Struct_1410dcd10_x: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dcd10_x {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;                // 04
-    signed char unk05;                  // 05
+    unsigned char handleType;                // 04  src: GUESS (medium)
+    signed char ownerOffset;                  // 05  src: GUESS (medium)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_1410dcd10_x) == 0x8, "Struct_1410dcd10_x layout");
@@ -278,8 +278,8 @@ namespace {
 // Struct_1410dcd90_c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dcd90_c {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;                // 04
-    signed char unk05;                  // 05
+    unsigned char handleType;                // 04  src: GUESS (medium)
+    signed char ownerOffset;                  // 05  src: GUESS (medium)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_1410dcd90_c) == 0x8, "Struct_1410dcd90_c layout");
@@ -289,8 +289,8 @@ namespace {
 // Struct_1410dce10_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dce10_p {
     unsigned char _pad_0[0x4];
-    char unk04;                         // 04
-    char unk05;                         // 05
+    char handleType;                         // 04  src: GUESS (medium)
+    char ownerOffset;                         // 05  src: GUESS (medium)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_1410dce10_p) == 0x8, "Struct_1410dce10_p layout");
@@ -300,8 +300,8 @@ namespace {
 // Struct_1410dcea0_A: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dcea0_A {
     unsigned char _pad_0[0x4];
-    char unk04;                         // 04
-    char unk05;                         // 05
+    char handleType;                         // 04  src: GUESS (medium)
+    char ownerOffset;                         // 05  src: GUESS (medium)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_1410dcea0_A) == 0x8, "Struct_1410dcea0_A layout");
@@ -1072,17 +1072,17 @@ long long hkpMultiThreadedSimulation::addCollisionPair_1410dcd10(long long* pair
     hkpMultiThreadedSimulation* a1 = this;
     long long result = 0;
     Struct_1410dcd10_x* x = (Struct_1410dcd10_x*)pairIn[0];
-    if (x->unk04 == 2) {
-        Struct_1410dcd10_p* p = (Struct_1410dcd10_p*)((char*)x + x->unk05);
-        char* q = (char*)p + p->unk20;
-        char* r = (char*)pairIn[1] + ((Struct_1410dcd10_a2*)pairIn[1])->unk05;
+    if (x->handleType == 2) {
+        Struct_1410dcd10_p* p = (Struct_1410dcd10_p*)((char*)x + x->ownerOffset);
+        char* q = (char*)p + p->ownerOffset;
+        char* r = (char*)pairIn[1] + ((Struct_1410dcd10_a2*)pairIn[1])->ownerOffset;
         result = (*(long long (**)(void*, void*))(*(char**)q + 0x40))(q, r);
     }
     Struct_1410dcd10_x* y = (Struct_1410dcd10_x*)pairIn[1];
-    if (y->unk04 == 2) {
-        Struct_1410dcd10_p* p = (Struct_1410dcd10_p*)((char*)y + y->unk05);
-        char* q = (char*)p + p->unk20;
-        char* r = (char*)pairIn[0] + ((Struct_1410dcd10_a2_b*)pairIn[0])->unk05;
+    if (y->handleType == 2) {
+        Struct_1410dcd10_p* p = (Struct_1410dcd10_p*)((char*)y + y->ownerOffset);
+        char* q = (char*)p + p->ownerOffset;
+        char* r = (char*)pairIn[0] + ((Struct_1410dcd10_a2_b*)pairIn[0])->ownerOffset;
         return (*(long long (**)(void*, void*))(*(char**)q + 0x40))(q, r);
     }
     return result;
@@ -1095,19 +1095,19 @@ long long hkpMultiThreadedSimulation::removeCollisionPair_1410dcd90(void** pairI
     hkpMultiThreadedSimulation* a1 = this;
     long long result = 0;
     Struct_1410dcd90_c* p = (Struct_1410dcd90_c*)*pairIn;
-    if (p->unk04 == 2) {
-        Struct_1410dcd90_q* q = (Struct_1410dcd90_q*)((char*)p + p->unk05);
-        char* obj = (char*)q + q->unk20;
+    if (p->handleType == 2) {
+        Struct_1410dcd90_q* q = (Struct_1410dcd90_q*)((char*)p + p->ownerOffset);
+        char* obj = (char*)q + q->ownerOffset;
         Struct_1410dcd90_b* b = (Struct_1410dcd90_b*)pairIn[1];
-        void* arg = (char*)b + b->unk05;
+        void* arg = (char*)b + b->ownerOffset;
         result = (*(VF50*)(*(char**)obj + 0x50))(obj, arg);
     }
     Struct_1410dcd90_c* c = (Struct_1410dcd90_c*)pairIn[1];
-    if (c->unk04 == 2) {
-        Struct_1410dcd90_q2* q2 = (Struct_1410dcd90_q2*)((char*)c + c->unk05);
-        char* obj2 = (char*)q2 + q2->unk20;
+    if (c->handleType == 2) {
+        Struct_1410dcd90_q2* q2 = (Struct_1410dcd90_q2*)((char*)c + c->ownerOffset);
+        char* obj2 = (char*)q2 + q2->ownerOffset;
         Struct_1410dcd90_d* d = (Struct_1410dcd90_d*)*pairIn;
-        void* arg2 = (char*)d + d->unk05;
+        void* arg2 = (char*)d + d->ownerOffset;
         return (*(VF50*)(*(char**)obj2 + 0x50))(obj2, arg2);
     }
     return result;
@@ -1120,19 +1120,19 @@ __int64 hkpMultiThreadedSimulation::addCollisionPair_1410dce10(__int64* pairIn /
     SKD_FN(1410dce10);
     Struct_1410dce10_p* headA = (Struct_1410dce10_p*)pairIn[0];
     __int64 result;
-    if (headA->unk04 == 3) {
+    if (headA->handleType == 3) {
         Struct_1410dce10_p* p = (Struct_1410dce10_p*)pairIn[1];
         result = (__int64)p;
-        if (p->unk04 == 3)
+        if (p->handleType == 3)
             return result;
-        char* midA = (char*)headA + (signed char)headA->unk05;
+        char* midA = (char*)headA + (signed char)headA->ownerOffset;
         char* obj = midA + (signed char)midA[0x20];
-        char* arg = (char*)p + (signed char)p->unk05;
+        char* arg = (char*)p + (signed char)p->ownerOffset;
         result = (*(__int64 (**)(void*, void*))(*(char**)obj + 0x40))(obj, arg);
     }
     Struct_1410dce10_p* q = (Struct_1410dce10_p*)pairIn[1];
-    if (q->unk04 == 3) {
-        char* midB = (char*)q + (signed char)q->unk05;
+    if (q->handleType == 3) {
+        char* midB = (char*)q + (signed char)q->ownerOffset;
         char* obj2 = midB + (signed char)midB[0x20];
         char* arg2 = (char*)pairIn[0];
         arg2 = arg2 + (signed char)arg2[5];
@@ -1147,18 +1147,18 @@ void* hkpMultiThreadedSimulation::removeCollisionPair_1410dcea0(void** pairIn /*
     SKD_FN(1410dcea0);
     void* result;
     Struct_1410dcea0_A* A = (Struct_1410dcea0_A*)pairIn[0];
-    if (A->unk04 == 3) {
+    if (A->handleType == 3) {
         Struct_1410dcea0_A* B = (Struct_1410dcea0_A*)pairIn[1];
-        if (B->unk04 == 3)
+        if (B->handleType == 3)
             return B;
-        char* p = (char*)A + (signed char)A->unk05;
+        char* p = (char*)A + (signed char)A->ownerOffset;
         char* obj = p + (signed char)p[0x20];
         result = (*(void* (**)(void*, void*))(*(char**)obj + 0x50))(
             obj, (char*)pairIn[1] + (signed char)((char*)pairIn[1])[5]);
     }
     Struct_1410dcea0_A* B2 = (Struct_1410dcea0_A*)pairIn[1];
-    if (B2->unk04 == 3) {
-        char* p = (char*)B2 + (signed char)B2->unk05;
+    if (B2->handleType == 3) {
+        char* p = (char*)B2 + (signed char)B2->ownerOffset;
         char* obj = p + (signed char)p[0x20];
         return (*(void* (**)(void*, void*))(*(char**)obj + 0x50))(
             obj, (char*)pairIn[0] + (signed char)((char*)pairIn[0])[5]);

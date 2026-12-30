@@ -37,9 +37,9 @@ namespace {
 // Struct_140f7e850_light: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7e850_light {
     unsigned char _pad_0[0x110];
-    unsigned long long unk110;          // 110
+    unsigned long long ambient;          // 110  src: GUESS (low) (field of NiLight)
     unsigned int unk118;                // 118
-    unsigned char unk11C[0x8];          // 11C
+    unsigned char diffuse[0x8];          // 11C  src: GUESS (low) (field of NiLight)
     unsigned int unk124;                // 124
 };
 static_assert(sizeof(Struct_140f7e850_light) == 0x128, "Struct_140f7e850_light layout");
@@ -279,14 +279,14 @@ do_interp:
                 Struct_140f7e850_light* light = (Struct_140f7e850_light*)(isLight ? ((char*)target) : nullptr);  // src: GUESS (medium)
                 NiColor& c = *(NiColor*)&kColor;  // src: GUESS (medium)
                 if (this->targetColorFlags & 1) {
-                    light->unk110 = c.rg;
+                    light->ambient = c.rg;
                     light->unk118 = c.b;
-                    (*(uint64_t*)&light->unk11C) = NiColor_BLACK;
+                    (*(uint64_t*)&light->diffuse) = NiColor_BLACK;
                     light->unk124 = g_TESObjectLIGH_GenDynamic_float;
                 } else {
-                    light->unk110 = NiColor_BLACK;
+                    light->ambient = NiColor_BLACK;
                     light->unk118 = g_TESObjectLIGH_GenDynamic_float;
-                    (*(uint64_t*)&light->unk11C) = c.rg;
+                    (*(uint64_t*)&light->diffuse) = c.rg;
                     light->unk124 = c.b;
                 }
             }

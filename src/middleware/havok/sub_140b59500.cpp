@@ -9,9 +9,9 @@
 namespace {
 // Struct_140b59500_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b59500_arr {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b59500_arr) == 0x10, "Struct_140b59500_arr layout");
 }
@@ -19,11 +19,11 @@ extern "C" void hkArrayUtil_reserveMore(void*, void*, int);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 extern "C" void sub_140b59500(ahkpWorld* self, hkpWorldDeletionListener* v) {
     Struct_140b59500_arr* arr = (Struct_140b59500_arr*)&self->worldDeletionListeners;
-    if (arr->unk08 == (int)(arr->unk0C & 0x3fffffff)) {
+    if (arr->count == (int)(arr->capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);
     } else {
         _ReadWriteBarrier();
     }
-    ((void**)arr->unk00)[arr->unk08] = v;
-    arr->unk08 = arr->unk08 + 1;
+    ((void**)arr->entries)[arr->count] = v;
+    arr->count = arr->count + 1;
 }

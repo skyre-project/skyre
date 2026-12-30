@@ -11,7 +11,7 @@ namespace {
 // Struct_14120c1d0_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14120c1d0_tris_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_14120c1d0_nextTriPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120c1d0_nextTriPtr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120c1d0_nextTriPtr) == 0x10, "Struct_14120c1d0_nextTriPtr layout");
 }
@@ -196,7 +196,7 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
             char* tris = (char*)m->triangles.data;
             long flags = *(long*)&((Struct_BSNavmesh_triangles_data_el_2*)tris)[(size_t)t].unk0C;
             if (_bittest(&flags, (unsigned int)edge)) {
-                unsigned int pIdx = ((unsigned short*)((Struct_14120c1d0_tris_h*)tris)->unk06)[((ptrdiff_t)edge + 8 * (ptrdiff_t)t)];
+                unsigned int pIdx = ((unsigned short*)((Struct_14120c1d0_tris_h*)tris)->edgeLinks)[((ptrdiff_t)edge + 8 * (ptrdiff_t)t)];
                 if (pIdx < m->extraEdgeInfo.size) {
                     portal = (int*)((Struct_14120c1d0_data_el*)m->extraEdgeInfo.data)[(size_t)pIdx].unk00;
                 }
@@ -214,9 +214,9 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
         bool canEnter = false;
         if (nextTriPtr != nullptr && (!portal || *portal != 1)) {
             Struct_14120c1d0_flg* flg = filter->flags;
-            if (!flg->unk00 || ((nextTriPtr->unk0C >> 4) & 1) == 0) {
-                if (flg->unk01 || ((nextTriPtr->unk0C >> 9) & 1) == 0) {
-                    if (flg->unk02 || ((nextTriPtr->unk0C >> 9) & 1) != 0) {
+            if (!flg->unk00 || ((nextTriPtr->flags >> 4) & 1) == 0) {
+                if (flg->unk01 || ((nextTriPtr->flags >> 9) & 1) == 0) {
+                    if (flg->unk02 || ((nextTriPtr->flags >> 9) & 1) != 0) {
                         canEnter = true;
                     }
                 }

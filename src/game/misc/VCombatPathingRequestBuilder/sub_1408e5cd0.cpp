@@ -13,7 +13,7 @@ namespace {
 // Struct_1408e5cd0_heldRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408e5cd0_heldRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_1408e5cd0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e5cd0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* solution;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e5cd0_entry) == 0x18, "Struct_1408e5cd0_entry layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1408e5cd0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e5cd0_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e5cd0_ref) == 0xC, "Struct_1408e5cd0_ref layout");
 }
@@ -64,28 +64,28 @@ extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, 
         // Take a reference to the key so it stays alive across the cache lookup.
         ref = (Struct_1408e5cd0_ref*)key->ref;
         if (ref)
-            _InterlockedIncrement((volatile long*)&ref->unk08);
+            _InterlockedIncrement((volatile long*)&ref->refCount);
         Struct_1411f2e50* cacheMgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) cache manager singleton
         Struct_1408e5cd0_entry* entry = (Struct_1408e5cd0_entry*)sub_1411f3ed0(cacheMgr, &ref);  // src: GUESS (medium) cache lookup result
         void** refToRelease = (void**)ref;  // src: GUESS (medium) same object, released below
         // Drop the temporary reference; destroy the object if it was the last one.
-        if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+        if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
             ((PolymorphicObject*)refToRelease)->DeletingDtor(1);
         if (!entry) {
             // Cache miss: build the entry via the key's vtable and insert it into the cache.
             entry = (Struct_1408e5cd0_entry*)((void* (*)(void*, void*))(*(const CombatPathingRequest_vtbl**)key->ref)->CreateBuilder)(key->ref, outValue);
             heldRef[0] = key->ref;
             if (heldRef[0])
-                _InterlockedIncrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->unk08[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->refCount[0]);
             Struct_1411f2e50* cacheMgr2 = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) cache manager singleton
             sub_1411f3dd0(cacheMgr2, heldRef, entry);
             void** refToRelease2 = (void**)heldRef[0];  // src: GUESS (medium) same object, released below
-            if (heldRef[0] && !_InterlockedDecrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->unk08[0]))
+            if (heldRef[0] && !_InterlockedDecrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->refCount[0]))
                 ((PolymorphicObject*)refToRelease2)->DeletingDtor(1);
         }
         unsigned char found = ((unsigned char (*)(void*))(*(const IPathBuilder_vtbl**)entry)->BuildPath)(entry);  // src: GUESS (medium) bool result from entry
         if (found) {
-            Opaque_1408e5cd0_cachedValue* cachedValue = (Opaque_1408e5cd0_cachedValue*)entry->unk10;  // src: GUESS (medium) value stored in entry
+            Opaque_1408e5cd0_cachedValue* cachedValue = (Opaque_1408e5cd0_cachedValue*)entry->solution;  // src: GUESS (medium) value stored in entry
             if (outValue->ref != cachedValue)
                 BSPathingSolution_CopyTo(cachedValue, outValue->ref);
         }

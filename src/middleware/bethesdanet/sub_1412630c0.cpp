@@ -6,11 +6,11 @@
 namespace {
 // Struct_1412630c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412630c0_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20;                // 20
+    long long begin;                    // 00  src: GUESS (low)
+    long long end;                    // 08  src: GUESS (low)
+    long long capacityEnd;                    // 10  src: GUESS (low)
+    long long length;                    // 18  src: GUESS (low)
+    unsigned char inlineText;                // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1412630c0_a1) == 0x28, "Struct_1412630c0_a1 layout");
@@ -22,13 +22,13 @@ extern "C" void FixedString_Append_70c10(void* self, __int64 v);  // 141270c10
 extern "C" void* sub_1412630c0(Struct_1412630c0_a1* self, __int64* textPtr /* src: GUESS (medium) */) {
     __int64 text = *textPtr;
     try {
-        self->unk00 = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
+        self->begin = 0;
+        self->end = 0;
+        self->capacityEnd = 0;
+        self->length = 0;
+        self->inlineText = 0;
         _ReadWriteBarrier();
-        self->unk08 = self->unk00;
+        self->end = self->begin;
         FixedString_Append_70c10(self, text);
     } catch (...) {
         throw;

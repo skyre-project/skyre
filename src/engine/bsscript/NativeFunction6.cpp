@@ -12,7 +12,7 @@ namespace {
 // Struct_140a40db0_arStackFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a40db0_arStackFrame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argumentCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a40db0_arStackFrame) == 0x3C, "Struct_140a40db0_arStackFrame layout");
 }
@@ -81,33 +81,33 @@ NativeFunction6* NativeFunction6::DeletingDtor(unsigned int flags /* src: GUESS 
 bool NativeFunction6::MarshallAndDispatch(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a40db0);
     unsigned baseOffset = BSScript_Stack_GetPageForFrame(*arStackFrame, arStackFrame);  // src: GUESS (medium)
-    unsigned count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;  // src: GUESS (medium)
+    unsigned count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->argumentCount;  // src: GUESS (medium)
 
     // Each argument is read only when the frame holds that many arguments.
     unsigned firstUint = 0;  // src: GUESS (medium)
     if (count != 0) {
         firstUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, nullptr, baseOffset));
-        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
+        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->argumentCount;
     }
     unsigned secondUint = 0;  // src: GUESS (medium)
     if (count > 1) {
         secondUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)1, baseOffset));
-        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
+        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->argumentCount;
     }
     unsigned thirdUint = 0;  // src: GUESS (medium)
     if (count > 2) {
         thirdUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)2, baseOffset));
-        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
+        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->argumentCount;
     }
     unsigned fourthUint = 0;  // src: GUESS (medium)
     if (count > 3) {
         fourthUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)3, baseOffset));
-        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
+        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->argumentCount;
     }
     unsigned fifthUint = 0;  // src: GUESS (medium)
     if (count > 4) {
         fifthUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)4, baseOffset));
-        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
+        count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->argumentCount;
     }
     unsigned sixthUint = 0;  // src: GUESS (medium)
     if (count > 5)

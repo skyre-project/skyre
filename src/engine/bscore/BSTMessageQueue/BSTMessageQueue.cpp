@@ -19,13 +19,13 @@ namespace {
 // Struct_1411f5490_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f5490_this {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x40];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char messages[0x40];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk50;                        // 50
     unsigned char _pad_58[0x818];
     void* unk870;  // 870
     unsigned char _pad_878[0x828];
-    unsigned char unk10A0[0x28];        // 10A0  src: SHAPE (embedded object: address only)
-    unsigned char unk10C8[0x8];         // 10C8  src: SHAPE (embedded object: address only)
+    unsigned char refEntries[0x28];        // 10A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refCountedEntries[0x8];         // 10C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f5490_this) == 0x10D0, "Struct_1411f5490_this layout");
 }
@@ -110,11 +110,11 @@ BSTMessageQueue* BSTMessageQueue::DeletingDtor_UIMessage(unsigned int flags /* s
 // sub_1411f5490: init BSTMessageQueue members at +0x10c8/+0x10a0, set vtables at +0x870/+0x50, tail-call sub_1411f7630(this+0x10)
 void BSTMessageQueue::Construct_1411f5490() {
     SKD_FN(1411f5490);
-    ReleaseRefCountedArrayEntries_f7590(((Struct_1411f5490_this*)this)->unk10C8);
-    ClearRefEntryArray(((Struct_1411f5490_this*)this)->unk10A0);
+    ReleaseRefCountedArrayEntries_f7590(((Struct_1411f5490_this*)this)->refCountedEntries);
+    ClearRefEntryArray(((Struct_1411f5490_this*)this)->refEntries);
     ((Struct_1411f5490_this*)this)->unk870 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
     ((Struct_1411f5490_this*)this)->unk50 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
-    BSTArray_dtor_f7630(((Struct_1411f5490_this*)this)->unk10);
+    BSTArray_dtor_f7630(((Struct_1411f5490_this*)this)->messages);
 }
 
 // sub_1411f7920  name: BSTMessageQueue<NiPointer<NiAVObject> >::`scalar deleting destructor'  // src: FO4_PDB (BSTMessageQueue<NiPointer<NiAVObject> >::`scalar deleting destructor', vtable sim 0.73)

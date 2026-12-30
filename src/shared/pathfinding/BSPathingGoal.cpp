@@ -12,8 +12,8 @@
 namespace {
 // Struct_1411cb230_outAngles: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cb230_outAngles {
-    unsigned long long unk00;           // 00
-    float unk08;                        // 08
+    unsigned long long pitchAndRoll;           // 00  src: GUESS (low)
+    float heading;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411cb230_outAngles) == 0x10, "Struct_1411cb230_outAngles layout");
@@ -90,13 +90,13 @@ void BSPathingGoal::ComputeTargetAngle(float* origin /* src: GUESS (medium) */, 
     Struct_1411cb230_fallback* fallback /* src: GUESS (low) */ = (Struct_1411cb230_fallback*)fallback__p;
     Struct_1411cb230_outAngles* outAngles /* src: GUESS (medium) */ = (Struct_1411cb230_outAngles*)outAngles__p;
     float defaultZ = fallback->defaultZ;  // src: GUESS (low)
-    outAngles->unk00 = 0;
-    outAngles->unk08 = defaultZ;
+    outAngles->pitchAndRoll = 0;
+    outAngles->heading = defaultZ;
 
     // Mode bits in ref+0x3B: 4 = copy raw value, 8/0 = compute angles
     uint8_t flagBits = ref->location.clientData & 0xC;  // src: GUESS (medium)
     if (flagBits == 4) {
-        *(uint32_t*)&outAngles->unk08 = *(uint32_t*)ref;
+        *(uint32_t*)&outAngles->heading = *(uint32_t*)ref;
         return;
     }
     if (((flagBits - 8) & 0xFB) == 0) {
@@ -111,15 +111,15 @@ void BSPathingGoal::ComputeTargetAngle(float* origin /* src: GUESS (medium) */, 
         float heading = NiPoint3_GetZAngleFromVector(delta);  // src: GUESS (medium)
         float pi = kFloat_3p141593;
         float negPi = kFloat_Neg3p141593;  // src: GUESS (medium)
-        outAngles->unk08 = heading;
+        outAngles->heading = heading;
 
         // Wrap heading into [negPi, pi] range
         if (heading > pi) {
             heading = crt_fmodf(heading - negPi, kFloat_6p283185) - pi;
-            outAngles->unk08 = heading;
+            outAngles->heading = heading;
         } else if (heading < negPi) {
             heading = crt_fmodf(heading - negPi, kFloat_6p283185) + pi;
-            outAngles->unk08 = heading;
+            outAngles->heading = heading;
         }
 
         if ((ref->location.clientData & 0xC) == 8) {

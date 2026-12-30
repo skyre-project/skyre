@@ -12,7 +12,7 @@ namespace {
 // Struct_1408ba5d0_threadState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ba5d0_threadState {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ba5d0_threadState) == 0x130, "Struct_1408ba5d0_threadState layout");
 }
@@ -30,8 +30,8 @@ namespace {
 // Struct_1408ba5d0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ba5d0_ctx {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x10];         // 128  src: SHAPE (embedded object: address only)
-    char* unk138;                       // 138
+    unsigned char contextStack[0x10];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* currentNode;                       // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ba5d0_ctx) == 0x140, "Struct_1408ba5d0_ctx layout");
 }
@@ -42,7 +42,7 @@ struct Opaque_1408ba5d0_restored;
 namespace {
 // Struct_1408ba5d0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ba5d0_handle {
-    void* unk00;  // 00
+    void* inventoryItem;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ba5d0_handle) == 0x8, "Struct_1408ba5d0_handle layout");
 }
@@ -85,15 +85,15 @@ long long CombatBehaviorTreeCreateContextNode2::Enter_ba5d0(char* ctx /* src: GU
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tebTls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_1408ba5d0_threadState* threadState = (Struct_1408ba5d0_threadState*)*(char**)&tebTls[tlsIndex]->unk6A0;  // src: GUESS (medium)
-    slot = *(P16*)threadState->unk128;
+    slot = *(P16*)threadState->contextStack;
     char* arg;  // src: GUESS (medium)
     if (slot.p)
         arg = *(char**)slot.p + slot.off;
     else
         arg = 0;
     Struct_1408ba5d0_handle* handle = (Struct_1408ba5d0_handle*)(*(void** (**)(char*))((Struct_1408ba5d0_this*)this)->data1)(arg);  // src: GUESS (low)
-    CombatBehaviorContextMelee_ctor(dst, handle->unk00, this->data2);
-    slot = *(P16*)((Struct_1408ba5d0_ctx*)ctx)->unk128;
+    CombatBehaviorContextMelee_ctor(dst, handle->inventoryItem, this->data2);
+    slot = *(P16*)((Struct_1408ba5d0_ctx*)ctx)->contextStack;
     Struct_14055f110* entry = (Struct_14055f110*)ByteBuffer_ReserveAdvance(ctx, &newSlot, 0x10);  // src: GUESS (low)
     char* dstSlot;  // src: GUESS (low)
     if (*(char**)entry)
@@ -101,12 +101,12 @@ long long CombatBehaviorTreeCreateContextNode2::Enter_ba5d0(char* ctx /* src: GU
     else
         dstSlot = 0;
     *(P16*)dstSlot = slot;
-    char* oldTail = ((Struct_1408ba5d0_ctx*)ctx)->unk138;  // src: GUESS (low)
-    *(P16*)((Struct_1408ba5d0_ctx*)ctx)->unk128 = saved;
+    char* oldTail = ((Struct_1408ba5d0_ctx*)ctx)->currentNode;  // src: GUESS (low)
+    *(P16*)((Struct_1408ba5d0_ctx*)ctx)->contextStack = saved;
     if (saved.p)
         restored = (Opaque_1408ba5d0_restored*)(*(char**)saved.p + savedOff);
     long long result = CombatBehaviorContextMelee_GatherAttackData((char*)restored);  // src: GUESS (medium) (return value of sub_1408b8e30, passed back to caller)
-    if (oldTail == ((Struct_1408ba5d0_ctx*)ctx)->unk138)
+    if (oldTail == ((Struct_1408ba5d0_ctx*)ctx)->currentNode)
         CombatBehaviorThread_Descend(ctx, 0);
     return result;
 }

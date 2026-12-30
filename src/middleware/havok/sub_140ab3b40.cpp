@@ -10,7 +10,7 @@ namespace {
 // Struct_140ab3b40_listTail: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ab3b40_listTail {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -64,7 +64,7 @@ extern "C" void sub_140ab3b40() {
         a.data[reloadedCount] = unk10;
         ++a.count;
         unk10 = (Struct_140ab3b40*)unk10->unk10;
-        ((Struct_140ab3b40_listTail*)(*listTail))->unk10 = 0;
+        ((Struct_140ab3b40_listTail*)(*listTail))->next = 0;
         *listTail = unk10;
         count = a.count;
     } while (unk10);

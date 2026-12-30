@@ -14,9 +14,9 @@ extern "C" void std_Xbad_function_call();  // 1415a6bb3
 namespace {
 // Struct_141337a90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141337a90_a1 {
-    char* unk00;  // 00
+    char* provider;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* callback;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141337a90_a1) == 0x48, "Struct_141337a90_a1 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141337a90_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141337a90_a4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int itemCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141337a90_a4) == 0x14, "Struct_141337a90_a4 layout");
 }
@@ -44,8 +44,8 @@ static_assert(offsetof(HoldGuard, size) == 0x10, "BSTArray size at +0x10");
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141337a90(Struct_141337a90_a1* self /* src: GUESS (medium) */, int forceFlag /* src: GUESS (medium) */, char* argRef /* src: GUESS (medium) */, Struct_141337a90_a4* query /* src: GUESS (medium) */) {
-    if (forceFlag || !query->unk10) {
-        if (self->unk40) {
+    if (forceFlag || !query->itemCount) {
+        if (self->callback) {
             HoldGuard g;
             unsigned int& size = g.size;
             char* savedResults;
@@ -54,7 +54,7 @@ extern "C" void sub_141337a90(Struct_141337a90_a1* self /* src: GUESS (medium) *
             BSTArrayBase_ctor((char*)&size);
             savedResults = argRef;
             saved = forceFlag;
-            void* unk40 = self->unk40;
+            void* unk40 = self->callback;
             if (!unk40) {
                 std_Xbad_function_call();
                 return;
@@ -86,7 +86,7 @@ extern "C" void sub_141337a90(Struct_141337a90_a1* self /* src: GUESS (medium) *
         slf_v17_t1& resultRef = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x38);
         static_assert(sizeof(slf_v17_t1) <= 0x10, "splitlocal_fix: resultRef overruns its retail slot");
         resultRef = nullptr;
-        char* unk40 = (char*)self->unk40;
+        char* unk40 = (char*)self->callback;
         if (unk40)
             resultRef = (*(char* (**)(void*, char*))(*(char**)unk40))(unk40, buffer);
         std_Func_impl_no_alloc_New_346c0(buffer);
@@ -95,6 +95,6 @@ extern "C" void sub_141337a90(Struct_141337a90_a1* self /* src: GUESS (medium) *
             (*(void (**)(void*, bool))(*(char**)resultRef + 0x20))(resultRef, b);
             resultRef = nullptr;
         }
-        (*(void (**)(void*, void*, void*))(*(char**)(self->unk00) + 0x78))(self->unk00, query, copy);
+        (*(void (**)(void*, void*, void*))(*(char**)(self->provider) + 0x78))(self->provider, query, copy);
     }
 }

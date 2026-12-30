@@ -7,7 +7,7 @@ namespace {
 // Struct_14064aef0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14064aef0_unk08 {
     unsigned char _pad_0[0xD4];
-    int unkD4;  // D4
+    int expectedCount;  // D4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064aef0_unk08) == 0xD8, "Struct_14064aef0_unk08 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14064aef0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064aef0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* request;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14064aef0_a1) == 0x10, "Struct_14064aef0_a1 layout");
 }
@@ -37,11 +37,11 @@ extern "C" void __fastcall sub_14064aef0(Struct_14064aef0_a1* self /* src: GUESS
     Scratch s;
     if (*flagArg == 0) {
         void* content = BSPlatform_BSUserContent_ctor_84ba0(s.v, other);
-        BSPlatform_AddUserContentEntry(self->unk08 + 0xD8, content);
+        BSPlatform_AddUserContentEntry(self->request + 0xD8, content);
     } else {
-        --((Struct_14064aef0_unk08*)self->unk08)->unkD4;
+        --((Struct_14064aef0_unk08*)self->request)->expectedCount;
     }
-    Struct_140648d70* unk08 = (Struct_140648d70*)self->unk08;
+    Struct_140648d70* unk08 = (Struct_140648d70*)self->request;
     if ((int)unk08->unkE8 == (int)unk08->unkD4)
         BSPlatform_InvokeCompletionCallback(unk08, 0);
 }

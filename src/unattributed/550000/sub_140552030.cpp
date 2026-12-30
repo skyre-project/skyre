@@ -4,7 +4,7 @@
 namespace {
 // Struct_140552030_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140552030_outSlot {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140552030_outSlot) == 0x8, "Struct_140552030_outSlot layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_140552030_array {
     void* elements;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140552030_array) == 0x18, "Struct_140552030_array layout");
@@ -32,14 +32,14 @@ extern "C" void** sub_140552030(Struct_140552030_array* array /* src: GUESS (med
     unsigned int index = (*endPtr - (long long)array->elements) >> 3;  // src: GUESS (medium)
     unsigned int removedIndex = index;  // src: GUESS (medium)
     int hasResult;  // src: GUESS (low)
-    if (array->unk10 == 1) {
+    if (array->count == 1) {
         // Single-element case: release the only element and clear the array.
         hasResult = 1;
         if (elements) {
             if (*elements)
                 hkReferencedObject_RemoveReference((RefObj*)*elements);
             *elements = 0;
-            array->unk10 = 0;
+            array->count = 0;
             hasResult = 0;
         }
     } else {
@@ -48,12 +48,12 @@ extern "C" void** sub_140552030(Struct_140552030_array* array /* src: GUESS (med
         if (elem)
             hkReferencedObject_RemoveReference((RefObj*)elem);
         elements[index] = 0;
-        BSTArrayBase_MoveItems(&array->unk10, array->elements, index, (int)index + 1, array->unk10 - (int)index - 1, 8);
-        hasResult = --array->unk10;
+        BSTArrayBase_MoveItems(&array->count, array->elements, index, (int)index + 1, array->count - (int)index - 1, 8);
+        hasResult = --array->count;
     }
     if (hasResult)
-        outSlot->unk00 = &((unsigned long long*)array->elements)[(unsigned long long)removedIndex];
+        outSlot->position = &((unsigned long long*)array->elements)[(unsigned long long)removedIndex];
     else
-        outSlot->unk00 = 0;
+        outSlot->position = 0;
     return (void**)outSlot;  // src: GUESS (low)
 }

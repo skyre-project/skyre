@@ -7,9 +7,9 @@ namespace {
 // Struct_14117dec0_self_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14117dec0_self_3 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x10];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char childSentinel[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char childList[0x10];          // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117dec0_self_3) == 0xA0, "Struct_14117dec0_self_3 layout");
 }
@@ -47,13 +47,13 @@ static_assert(sizeof(Struct_14117dec0_self) == 0xD0, "Struct_14117dec0_self layo
 }
 extern "C" void EmptyFunction_91110();  // 141191110
 extern "C" void sub_14117dec0(GMemoryHeapPT* self) {
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)((Struct_14117dec0_self_3*)self)->unk98;
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)((Struct_14117dec0_self_3*)self)->lock;
     EnterCriticalSection(cs);
     Struct_14117dec0_c8* c8 = (Struct_14117dec0_c8*)self->pEngine;
     ((void (*)(void*, void*))EmptyFunction_91110)(&c8->unk38, c8->unk28);
     Struct_14117dec0_v3* unk90 = (Struct_14117dec0_v3*)self->unk90;
-    char* unk88 = (char*)((Struct_14117dec0_self_3*)self)->unk88;
-    char* unk80 = (char*)((Struct_14117dec0_self_3*)self)->unk80;
+    char* unk88 = (char*)((Struct_14117dec0_self_3*)self)->childList;
+    char* unk80 = (char*)((Struct_14117dec0_self_3*)self)->childSentinel;
     if (!unk88)
         unk80 = 0;
     while ((char*)unk90 != unk80) {

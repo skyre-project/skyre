@@ -136,9 +136,9 @@ namespace {
 // Struct_1404342a0_part: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404342a0_part {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0xE0];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk118[0x8];          // 118  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char modelPath[0xE0];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char name[0x8];          // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404342a0_part) == 0x120, "Struct_1404342a0_part layout");
 }
@@ -231,7 +231,7 @@ namespace {
 // Struct_1404342a0_addRefObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404342a0_addRefObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404342a0_addRefObj) == 0xC, "Struct_1404342a0_addRefObj layout");
 }
@@ -925,7 +925,7 @@ namespace {
 // Struct_1403ca030_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ca030_ctx {
     long long list;                    // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* visitedMask;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ca030_ctx) == 0x10, "Struct_1403ca030_ctx layout");
 }
@@ -933,8 +933,8 @@ namespace {
 // Struct_1403ca030_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ca030_list {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int listCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -2212,16 +2212,16 @@ long long TESNPC::UpdateHeadParts(NiAVObject* ctx__p) {
                 Struct_140ef51b0* ctxArg2 = (Struct_140ef51b0*)ctx->name.data;  // src: GUESS (low)
                 NiAVObject* owner = (NiAVObject*)(*(long long*)ctx);  // src: GUESS (low)
                 BSFaceGenManager* manager = (BSFaceGenManager*)BSFaceGenManager_pInstance;  // src: GUESS (low)
-                ret = ((long long (*)(char* const* self))BSFixedString_length)((char* const*)&part->unk38);  // src: GUESS (low)
+                ret = ((long long (*)(char* const* self))BSFixedString_length)((char* const*)&part->modelPath);  // src: GUESS (low)
                 if ((unsigned)ret) {
                     if (owner) {
-                        NiObject* obj = owner->GetObjectByName(&part->unk118);  // src: GUESS (medium)
+                        NiObject* obj = owner->GetObjectByName(&part->name);  // src: GUESS (medium)
                         if (obj) {
                             Struct_1404342a0_addRefObj* addRefObj = (Struct_1404342a0_addRefObj*)obj->AsTriShape();  // src: GUESS (medium)
                             if (addRefObj)
-                                _InterlockedIncrement((volatile long*)&addRefObj->unk08);
+                                _InterlockedIncrement((volatile long*)&addRefObj->refCount);
                             RefObj* ref = 0;  // src: GUESS (medium)
-                            void* key = (void*)((TESModel*)&part->unk30)->GetModel();  // src: GUESS (medium)
+                            void* key = (void*)((TESModel*)&part->model)->GetModel();  // src: GUESS (medium)
                             BSFaceGenManager_GetFaceGenModel(manager, key, 0, &ref, true, false);
                             if (ref) {
                                 long long fieldAddr = (long long)part + 0xE0;  // src: GUESS (low)
@@ -2725,7 +2725,7 @@ int TESNPC::VisitNodeTree(void* ctx__p) {
             Struct_1403ca030_node* node = (Struct_1403ca030_node*)*entry;  // src: GUESS (medium)
             if (!node) continue;
             unsigned nodeBit = node->nodeBit;  // src: GUESS (medium)
-            int maskWord = *(int*)ctx->unk08;  // src: GUESS (medium)
+            int maskWord = *(int*)ctx->visitedMask;  // src: GUESS (medium)
             bool notLoaded = !((bool (*)(unsigned long long v))BGSHeadPart_GetMustHeadPartBeUnique)(nodeBit);  // src: GUESS (low)
             // node is processed when its visited bit is clear, or the helper reports it as not loaded
             if (!_bittest((long*)&maskWord, nodeBit) || notLoaded) {
@@ -2737,7 +2737,7 @@ int TESNPC::VisitNodeTree(void* ctx__p) {
                 if (listCount) {
                     while (listIndex == 0xFFFFFFFFu) {
                         listIndex = scan;
-                        if (((char**)list->unk08)[scan] != (char*)node) listIndex = 0xFFFFFFFFu;
+                        if (((char**)list->entries)[scan] != (char*)node) listIndex = 0xFFFFFFFFu;
                         scan = scan + 1;
                         if (scan >= listCount) break;
                     }
@@ -2747,14 +2747,14 @@ int TESNPC::VisitNodeTree(void* ctx__p) {
                     void* allocFunctor[2];  // src: GUESS (medium)
                     allocFunctor[0] = vtbl_1417efb40;
                     allocFunctor[1] = list;
-                    unsigned newIndex = BSTArrayBase_AddUninitialized(&list->listCount, (IAllocatorFunctor*)allocFunctor, list->unk10, 8);  // src: GUESS (medium)
+                    unsigned newIndex = BSTArrayBase_AddUninitialized(&list->listCount, (IAllocatorFunctor*)allocFunctor, list->capacity, 8);  // src: GUESS (medium)
                     allocFunctor[0] = vtbl_1417e1408;
-                    if (newIndex != 0xFFFFFFFFu) ((char**)list->unk08)[newIndex] = (char*)node;
+                    if (newIndex != 0xFFFFFFFFu) ((char**)list->entries)[newIndex] = (char*)node;
                 }
-                *(unsigned int*)ctx->unk08 |= 1u << node->nodeBit;
+                *(unsigned int*)ctx->visitedMask |= 1u << node->nodeBit;
                 void* childCtx[3];  // src: GUESS (medium)
                 childCtx[0] = (void*)ctx->list;
-                childCtx[1] = ctx->unk08;
+                childCtx[1] = ctx->visitedMask;
                 unsigned childCount = node->childCount;  // src: GUESS (medium)
                 if (childCount) {
                     char** children = (char**)node->children;  // src: GUESS (medium)

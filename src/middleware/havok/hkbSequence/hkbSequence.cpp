@@ -11,9 +11,9 @@ namespace {
 // Struct_140b1a2c0_a2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b1a2c0_a2 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* behaviorGraph;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x20];
-    char* unk80;  // 80
+    char* eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 struct Struct_140b1a2c0_v6 {
     unsigned char _pad_0[0x18];
     void* eventIdMap;                        // 18  src: GUESS (low)
-    char unk20;                         // 20
+    char isMapped;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140b1a2c0_v6) == 0x28, "Struct_140b1a2c0_v6 layout");
@@ -235,7 +235,7 @@ void* hkbSequence::Update_1a2c0(void** contextPtr /* src: GUESS (medium) */, flo
     void* result = 0;
     if ((unsigned char)this->isEnabled) {
         Struct_140b1a2c0_v6* eventQueue = (Struct_140b1a2c0_v6*)contextPtr[3];
-        if (!eventQueue) eventQueue = (Struct_140b1a2c0_v6*)((Struct_140b1a2c0_a2*)(*(char**)contextPtr))->unk80;
+        if (!eventQueue) eventQueue = (Struct_140b1a2c0_v6*)((Struct_140b1a2c0_a2*)(*(char**)contextPtr))->eventQueue;
         void* eventIdMap = this->eventIdMap;
         int index = 0;
         bool unk20 = false;
@@ -243,9 +243,9 @@ void* hkbSequence::Update_1a2c0(void** contextPtr /* src: GUESS (medium) */, flo
         this->time = value + this->time;
         if (eventIdMap) {
             unk18 = eventQueue->eventIdMap;
-            unk20 = eventQueue->unk20 != 0;
+            unk20 = eventQueue->isMapped != 0;
             eventQueue->eventIdMap = eventIdMap;
-            eventQueue->unk20 = 1;
+            eventQueue->isMapped = 1;
         }
         int innerIndex = 0;
         if (this->eventSequencedData.size > 0) {
@@ -294,10 +294,10 @@ void* hkbSequence::Update_1a2c0(void** contextPtr /* src: GUESS (medium) */, flo
                 intIndex += 8;
             } while (index < this->intVariableSequencedData.size);
         }
-        result = hkbBehaviorGraph_copyVariablesToMembersRoot(((Struct_140b1a2c0_a2*)(*(char**)contextPtr))->unk58, (void*)contextPtr, 0);
+        result = hkbBehaviorGraph_copyVariablesToMembersRoot(((Struct_140b1a2c0_a2*)(*(char**)contextPtr))->behaviorGraph, (void*)contextPtr, 0);
         if (this->eventIdMap) {
             eventQueue->eventIdMap = unk18;
-            eventQueue->unk20 = (char)unk20;
+            eventQueue->isMapped = (char)unk20;
         }
     }
     return result;

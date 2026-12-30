@@ -7,10 +7,10 @@ namespace {
 // Struct_1407721d0_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407721d0_map {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long buckets;                    // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1407721d0_map) == 0x20, "Struct_1407721d0_map layout");
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1407721d0_map) == 0x20, "Struct_1407721d0_map layout
 namespace {
 // Struct_1407721d0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407721d0_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407721d0_node) == 0x8, "Struct_1407721d0_node layout");
 }
@@ -31,22 +31,22 @@ long long NiTMapBase::RemoveAll() {
     Struct_1407721d0_map* map = (Struct_1407721d0_map*)this;  // src: GUESS (medium)
     unsigned int bucketIndex = 0;  // src: GUESS (medium)
     long long result;  // src: GUESS (low)
-    if (map->unk08) {
+    if (map->bucketCount) {
         do {
             for (result = map->buckets;
                  ((long long*)result)[(unsigned long long)bucketIndex] != 0;
                  result = map->buckets) {
                 char* buckets = (char*)map->buckets;  // src: GUESS (medium)
                 Struct_1407721d0_node* node = (Struct_1407721d0_node*)((void**)buckets)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
-                ((void**)buckets)[(unsigned long long)bucketIndex] = node->unk00;
+                ((void**)buckets)[(unsigned long long)bucketIndex] = node->next;
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)map)->ClearValue)(map, node);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)map)->DeleteItem)(map, node);  // class: GUESS (confidence: medium) (read, not recorded)
             }
             bucketIndex = bucketIndex + 1;
-        } while (bucketIndex < map->unk08);
-        map->unk18 = 0;
+        } while (bucketIndex < map->bucketCount);
+        map->count = 0;
     } else {
-        map->unk18 = 0;
+        map->count = 0;
     }
     return result;
 }

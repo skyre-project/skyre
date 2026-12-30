@@ -7,7 +7,7 @@
 namespace {
 // Struct_140bfc830_unk28_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bfc830_unk28_el {
-    unsigned long long unk00;           // 00
+    unsigned long long name;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_140bfc830_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bfc830_a3 {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    int unk30;                          // 30
+    char* bones;                        // 28  src: GUESS (medium)
+    int boneCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140bfc830_a3) == 0x38, "Struct_140bfc830_a3 layout");
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140bfc830_a3) == 0x38, "Struct_140bfc830_a3 layout")
 namespace {
 // Struct_140bfc830_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bfc830_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* sideTags;                        // 00  src: GUESS (low)
+    int tagCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bfc830_a1) == 0x10, "Struct_140bfc830_a1 layout");
@@ -51,7 +51,7 @@ extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medi
     Loc loc;
     unsigned short separator;
     char* copy = remapBuf;
-    int unk30 = object->unk30;
+    int unk30 = object->boneCount;
     long long result = 0;
     unsigned short index = 0;
     if (unk30 > 0) {
@@ -59,22 +59,22 @@ extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medi
         do {
             unsigned short curIndex = index;
             int innerIndex = 0;
-            if (self->unk08 > 0) {
+            if (self->tagCount > 0) {
                 long long tagOffset = 0;
                 long long boneOffset = 0x10LL * (short)index;
                 for (;;) {
-                    hkStringBuf_ctor_ad370((char*)&loc, (const char*)(*(unsigned long long*)(boneOffset + object->unk28) & ~1ULL));
-                    char* unk00 = (char*)self->unk00;
+                    hkStringBuf_ctor_ad370((char*)&loc, (const char*)(*(unsigned long long*)(boneOffset + object->bones) & ~1ULL));
+                    char* unk00 = (char*)self->sideTags;
                     separator = 0xFF;
                     hkStringBuf_replace_ae870((char*)&loc, (const char*)(*(unsigned long long*)(tagOffset + unk00) & ~1ULL), (char*)&separator, 1);
                     hkStringBuf_replace_ae870((char*)&loc, (const char*)(*(unsigned long long*)(tagOffset + *tagList) & ~1ULL),
-                                              (char*)(*(unsigned long long*)(tagOffset + (char*)self->unk00) & ~1ULL), 1);
+                                              (char*)(*(unsigned long long*)(tagOffset + (char*)self->sideTags) & ~1ULL), 1);
                     hkStringBuf_replace_ae870((char*)&loc, (const char*)&separator,
                                               (char*)(*(unsigned long long*)(tagOffset + *tagList) & ~1ULL), 1);
                     unsigned short pairedBone = 0;
                     while (pairedBone == index ||
                            ((int (*)(char*, const char*))sub_140aad980)((char*)&loc,
-                                                                        (const char*)(((Struct_140bfc830_unk28_el*)object->unk28)[(short)pairedBone].unk00 & ~1ULL))) {
+                                                                        (const char*)(((Struct_140bfc830_unk28_el*)object->bones)[(short)pairedBone].name & ~1ULL))) {
                         if (++pairedBone >= unk30) goto LABEL_11;
                     }
                     curIndex = pairedBone;
@@ -88,7 +88,7 @@ extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medi
                     ++innerIndex;
                     tagList = tagList;
                     tagOffset += 8;
-                    if (innerIndex >= self->unk08)
+                    if (innerIndex >= self->tagCount)
                         goto LABEL_18;
                 }
                 if (loc.b >= 0)

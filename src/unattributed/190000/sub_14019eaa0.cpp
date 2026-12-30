@@ -9,8 +9,8 @@ namespace {
 // Struct_14019eaa0_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14019eaa0_self_b {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned* unk28;                    // 28
+    void* hazardSlots;                        // 20  src: GUESS (medium)
+    unsigned* threadCount;                    // 28  src: GUESS (low)
 };
 }
 
@@ -18,9 +18,9 @@ namespace {
 // Struct_14019eaa0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019eaa0_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int retiredCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    long long unk20;  // 20
+    long long retiredHead;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019eaa0_self) == 0x28, "Struct_14019eaa0_self layout");
 }
@@ -46,16 +46,16 @@ struct Scrap {
 }
 extern "C" void sub_14019eaa0(long long* self) {
     TagScope t(4);  // src: GUESS (low) allocation tag for the scrap array
-    unsigned tableLen = (*((Struct_14019eaa0_self_b*)(*self))->unk28) * 2;  // src: GUESS (medium) entries in snapshot (count doubled)
+    unsigned tableLen = (*((Struct_14019eaa0_self_b*)(*self))->threadCount) * 2;  // src: GUESS (medium) entries in snapshot (count doubled)
     unsigned long long scrapBytes = (unsigned long long)tableLen << 3;  // src: GUESS (medium) byte size of snapshot
     Scrap scrap(scrapBytes, 8);  // src: GUESS (low)
     unsigned long long* table = (unsigned long long*)scrap.p;  // src: GUESS (medium) snapshot of owner's pointer table
-    crt_memcpy(scrap.p, ((Struct_14019eaa0_self_b*)(*self))->unk20, scrapBytes);  // src: GUESS (low)
+    crt_memcpy(scrap.p, ((Struct_14019eaa0_self_b*)(*self))->hazardSlots, scrapBytes);  // src: GUESS (low)
     unsigned long long relinked = 0;  // src: GUESS (medium) rebuilt list head (reversed survivors)
     unsigned keptCount = 0;  // src: GUESS (medium) number of surviving nodes
-    Struct_14019eaa0_node* node = (Struct_14019eaa0_node*)((Struct_14019eaa0_self*)self)->unk20;  // src: GUESS (medium) current pending node
+    Struct_14019eaa0_node* node = (Struct_14019eaa0_node*)((Struct_14019eaa0_self*)self)->retiredHead;  // src: GUESS (medium) current pending node
     while (node != 0) {
-        ((Struct_14019eaa0_self*)self)->unk20 = node->relinked;
+        ((Struct_14019eaa0_self*)self)->retiredHead = node->relinked;
         unsigned long long* slot = table;  // src: GUESS (low) snapshot cursor
         bool inSnapshot = false;  // src: GUESS (medium) node still present in snapshot
         for (unsigned i = 0; i < tableLen; i++, slot++) {  // src: GUESS (medium) snapshot scan index
@@ -72,8 +72,8 @@ extern "C" void sub_14019eaa0(long long* self) {
             node->relinked = 0;
             operator_delete_sized(node, 0x10);
         }
-        node = (Struct_14019eaa0_node*)((Struct_14019eaa0_self*)self)->unk20;
+        node = (Struct_14019eaa0_node*)((Struct_14019eaa0_self*)self)->retiredHead;
     }
-    ((Struct_14019eaa0_self*)self)->unk20 = relinked;
-    ((Struct_14019eaa0_self*)self)->unk18 = keptCount;
+    ((Struct_14019eaa0_self*)self)->retiredHead = relinked;
+    ((Struct_14019eaa0_self*)self)->retiredCount = keptCount;
 }

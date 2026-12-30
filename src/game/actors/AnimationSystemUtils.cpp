@@ -41,9 +41,9 @@ namespace {
 // Struct_140547cf0_entries: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140547cf0_entries {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    float unk10;                        // 10
-    float unk14;                        // 14
+    long long animationData;                    // 08  src: GUESS (medium)
+    float playbackSpeed;                        // 10  src: GUESS (low)
+    float weight;                        // 14  src: GUESS (medium)
 };
 }
 
@@ -51,10 +51,10 @@ namespace {
 // Struct_140547cf0_poseData: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140547cf0_poseData {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    float unk10;                        // 10
-    float unk14;                        // 14
-    signed char unk18;                  // 18
+    long long animationData;                    // 08  src: GUESS (medium)
+    float playbackSpeed;                        // 10  src: GUESS (low)
+    float weight;                        // 14  src: GUESS (medium)
+    signed char isMirrored;                  // 18  src: GUESS (low)
 };
 }
 struct BShkbHkxDB__QueuedHandles;
@@ -404,7 +404,7 @@ namespace {
 struct Struct_140549460_obj {
     Struct_140549460_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCountFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140549460_obj) == 0x18, "Struct_140549460_obj layout");
@@ -833,22 +833,22 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
         do {
             long long entries = (long long)accum->poseData;  // src: GUESS (medium)
             long long entryOff = (unsigned long long)i * 0x20;  // src: GUESS (medium)
-            if (0.0f < ((Struct_140547cf0_entries*)((char*)entries + entryOff))->unk14) {
-                long long target = ((Struct_140547cf0_entries*)((char*)entries + entryOff))->unk08;  // src: GUESS (medium)
+            if (0.0f < ((Struct_140547cf0_entries*)((char*)entries + entryOff))->weight) {
+                long long target = ((Struct_140547cf0_entries*)((char*)entries + entryOff))->animationData;  // src: GUESS (medium)
                 if (target != 0) {
-                    ((unsigned long long (*)(void*, float, void*))BoundAnimationData_GetTranslationAtTime)((void*)target, dt * ((Struct_140547cf0_entries*)((char*)entries + entryOff))->unk10, trans);
-                    scaleC = ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk14;
+                    ((unsigned long long (*)(void*, float, void*))BoundAnimationData_GetTranslationAtTime)((void*)target, dt * ((Struct_140547cf0_entries*)((char*)entries + entryOff))->playbackSpeed, trans);
+                    scaleC = ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->weight;
                     scaleB = trans[1] * scaleC;
                     trans[0] = scaleC * trans[0];
                     trans[2] = trans[2] * scaleC;
-                    if (((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk18 != 0) trans[0] = -trans[0];
+                    if (((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->isMirrored != 0) trans[0] = -trans[0];
                     trans[1] = scaleB;
                     hasTrans = true;
                     pos[0] = trans[0] + pos[0];
                     pos[1] = scaleB + pos[1];
                     pos[2] = trans[2] + pos[2];
                     float quat[4];  // src: GUESS (medium)
-                    ((long long (*)(void*, float, void*))BoundAnimationData_GetRotationAtTime)((void*)((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk08, dt * ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk10, quat);
+                    ((long long (*)(void*, float, void*))BoundAnimationData_GetRotationAtTime)((void*)((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->animationData, dt * ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->playbackSpeed, quat);
                     float euler[3];  // src: GUESS (medium)
                     euler[0] = 0.0f;
                     euler[1] = 0.0f;
@@ -869,12 +869,12 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
                     mat[8] = 1.0f - (quat[2] * scaleC + scaleA);
                     ((bool (*)(void*, void*, void*, void*))NiMatrix3_ToEulerAnglesZXY)(mat, &euler[2], &euler[0], &euler[1]);
                     scaleC = euler[1];
-                    if (((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk18 != 0) {
+                    if (((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->isMirrored != 0) {
                         euler[2] = -euler[2];
                         scaleC = -euler[1];
                         euler[1] = 0.0f;
                     }
-                    scaleB = ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk14;
+                    scaleB = ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->weight;
                     euler[2] = euler[2] * scaleB;
                     euler[0] = euler[0] * scaleB;
                     euler[1] = scaleC * scaleB;
@@ -988,10 +988,10 @@ unsigned long long AnimationSystemUtils::BuildFileArrayFromDirectoryFile(void* h
         }
         // Clear the low flag bits of the object's refcount word before dropping it.
         obj = refObj;
-        _m_prefetchw(&obj->unk10);
+        _m_prefetchw(&obj->refCountFlags);
         do {
-            bits = obj->unk10;
-        } while (bits != _InterlockedCompareExchange((volatile long*)&obj->unk10, bits & 0xFFFFFFF1, bits));
+            bits = obj->refCountFlags;
+        } while (bits != _InterlockedCompareExchange((volatile long*)&obj->refCountFlags, bits & 0xFFFFFFF1, bits));
         (*(void (**)(char*))(obj->unk00)->unk10)((char*)obj);
         BSResourceNiBinaryStream_dtor_014c0(stream);
         status = status;
@@ -999,11 +999,11 @@ unsigned long long AnimationSystemUtils::BuildFileArrayFromDirectoryFile(void* h
     // Drop one reference (0x1000 per count); destroy the object when the count reaches zero.
     releaseObj = refObj;
     if (releaseObj) {
-        status = (unsigned int)releaseObj->unk10;
+        status = (unsigned int)releaseObj->refCountFlags;
         do {
             prevCount = status;
             newCount = (unsigned)status - 0x1000;
-            status = (unsigned)_InterlockedCompareExchange((volatile long*)&releaseObj->unk10, (unsigned)status - 0x1000, (long)(unsigned)status);
+            status = (unsigned)_InterlockedCompareExchange((volatile long*)&releaseObj->refCountFlags, (unsigned)status - 0x1000, (long)(unsigned)status);
         } while ((unsigned)status != prevCount);
         if ((newCount & 0xFFFFF000) == 0)
             return (*(unsigned long long (**)(char*, int))(releaseObj->unk00))((char*)releaseObj, 1);

@@ -188,7 +188,7 @@ namespace {
 // Struct_140463800_c38: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140463800_c38 {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float topicData;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140463800_c38) == 0x1C, "Struct_140463800_c38 layout");
 }
@@ -197,7 +197,7 @@ namespace {
 struct Struct_140463800_dialogueExecState {
     unsigned char _pad_0[0xC];
     unsigned int initiatingActorHandle;  // 0C  // src: FO4_PDB (confidence: medium) (BGSProcedureDialogueExecState::hInitiatingActor)
-    unsigned int unk10;                  // 10
+    unsigned int targetActorHandle;                  // 10  src: GUESS (low) (field of BGSProcedureDialogueExecState)
 };
 static_assert(sizeof(Struct_140463800_dialogueExecState) == 0x14, "Struct_140463800_dialogueExecState layout");
 }
@@ -205,7 +205,7 @@ namespace {
 // Struct_140463800_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140463800_req {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140463800_req) == 0x10, "Struct_140463800_req layout");
 }
@@ -217,9 +217,9 @@ namespace {
 // Struct_140463800_pkg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140463800_pkg {
     unsigned char _pad_0[0xB2];
-    unsigned char unkB2;  // B2
+    unsigned char isPaused;  // B2  src: GUESS (low)
     unsigned char _pad_B3[0x2];
-    unsigned char unkB5;  // B5
+    unsigned char isPlaying;  // B5  src: GUESS (low)
     unsigned char _pad_B6[0x2];
 };
 static_assert(sizeof(Struct_140463800_pkg) == 0xB8, "Struct_140463800_pkg layout");
@@ -743,9 +743,9 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                             unsigned tmpHandle;
                             unsigned* hRes = ((Actor*)actor)->GetActorHandle(&tmpHandle);
                             ((Struct_140463800_dialogueExecState*)this->dialogueExecState)->initiatingActorHandle = *hRes;
-                            ((Struct_140463800_dialogueExecState*)this->dialogueExecState)->unk10 = *targetHandle;
+                            ((Struct_140463800_dialogueExecState*)this->dialogueExecState)->targetActorHandle = *targetHandle;
                             Struct_140463800_c38* dialogueView = (Struct_140463800_c38*)this->dialogueExecState;
-                            _mm_storeu_ps(&dialogueView->unk18, _mm_loadu_ps((const float*)&this->topicSelection[0]));
+                            _mm_storeu_ps(&dialogueView->topicData, _mm_loadu_ps((const float*)&this->topicSelection[0]));
                         }
                     }
                 }
@@ -765,7 +765,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                 ReqRef newRequest;
                 newRequest.p = (char*)req;
                 if (req) {
-                    _InterlockedIncrement((volatile long*)((Struct_140463800_req*)req)->unk08);
+                    _InterlockedIncrement((volatile long*)((Struct_140463800_req*)req)->refCount);
                 }
                 Pathing* pathing = Pathing_pInstance;
                 char* waitSpot = (char*)this->waitLocation;
@@ -791,12 +791,12 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
     if (pkg) {
         if (this->scenePlaying)
             return;
-        if (!pkg->unkB5 || !target->currentProcess) {
+        if (!pkg->isPlaying || !target->currentProcess) {
             BGSProcessContext_SetNodeFailed((char*)ctx);
             return;
         }
         this->sceneRequested = 1;
-        pkg->unkB2 = 1;
+        pkg->isPaused = 1;
         float dialogueDistance = fAIDialogueDistance;
         bool tooFar;
         if (Actor_IsPathingComplete(actor) || Actor_DidPathingFail(actor)) {
@@ -849,7 +849,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
             Vec3 targetLoc = {target->data.location.x, target->data.location.y, target->data.location.z};
             Actor_RequestRotate_a5bf0(actor, &targetLoc.x, t);
         }
-        pkg->unkB2 = 0;
+        pkg->isPaused = 0;
         this->scenePlaying = 1;
     } else {
         if (this->sceneRequested) {

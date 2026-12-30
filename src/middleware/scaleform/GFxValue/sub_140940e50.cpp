@@ -9,7 +9,7 @@ namespace {
 // Struct_140940e50_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140940e50_result {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140940e50_result) == 0x1B, "Struct_140940e50_result layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_140940e50_result) == 0x1B, "Struct_140940e50_result 
 namespace {
 // Struct_140940e50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140940e50_a2 {
-    void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned char type;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    char* unk10;  // 10
+    char* objectHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140940e50_a2) == 0x18, "Struct_140940e50_a2 layout");
 }
@@ -41,7 +41,7 @@ struct Slot {
 
 extern "C" long long sub_140940e50(Struct_140228b40* entry /* src: GUESS (medium) */, Struct_140940e50_a2* movieObject /* src: GUESS (medium) */) {
     Struct_140940e50_result* result = (Struct_140940e50_result*)entry->unk00;
-    if (result->unk1A == 0x34) {
+    if (result->formType == 0x34) {
         result = (Struct_140940e50_result*)(int)ItemChange_GetSoulLevel(entry);
         if ((int)(long long)result > 0) {
             Slot s;
@@ -54,8 +54,8 @@ extern "C" long long sub_140940e50(Struct_140228b40* entry /* src: GUESS (medium
             s.v6 = 0;
             s.v7 = 4;
             s.v8 = t;
-            GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, str_soulLVL, &s,
-                                               (movieObject->unk08 & 0x8f) == 8);
+            GFxValue_ObjectInterface_SetMember((void**)movieObject->objectInterface, movieObject->objectHandle, str_soulLVL, &s,
+                                               (movieObject->type & 0x8f) == 8);
             result = (Struct_140940e50_result*)(s.v7 >> 6);
             if (s.v7 & 0x40)
                 GFxValue_ObjectInterface_ObjectRelease((void*)s.v6, (char*)&s.v6, (int*)s.v8);

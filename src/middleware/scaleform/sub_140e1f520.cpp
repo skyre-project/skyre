@@ -11,11 +11,11 @@ struct Struct_140e1f520_elem {
     unsigned char _pad_0[0x10];
     int type;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    float unk20;                        // 20
+    void* image;                        // 18  src: GUESS (low)
+    float uvBounds;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float originX;                        // 30  src: GUESS (low)
+    float originY;                        // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e1f520_elem) == 0x38, "Struct_140e1f520_elem layout");
 }
@@ -57,17 +57,17 @@ extern "C" void sub_140e1f520(GFxTextureGlyphData* self) {
                 GFxResource_AddRef_077d0(curPtr);
             Struct_140e1f520_elem* elem = (Struct_140e1f520_elem*)(base + offset);
             if (elem->type == 0) {
-                void** oldPtr = (void**)elem->unk18;
+                void** oldPtr = (void**)elem->image;
                 if (oldPtr != nullptr)
                     GFxResource_Release_07fb0(oldPtr);
             }
             elem->type = tmp.type;
-            elem->unk18 = tmp.ptr;
-            _mm_storeu_ps(&elem->unk20, tmp.f20);
+            elem->image = tmp.ptr;
+            _mm_storeu_ps(&elem->uvBounds, tmp.f20);
             float f34 = tmp.f34;
             float f30 = tmp.f30;
-            elem->unk30 = f30;
-            elem->unk34 = f34;
+            elem->originX = f30;
+            elem->originY = f34;
             offset += 0x38;
             curPtr = tmp.ptr;
             --count;

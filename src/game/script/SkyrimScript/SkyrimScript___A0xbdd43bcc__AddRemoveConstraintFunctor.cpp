@@ -25,8 +25,8 @@ namespace {
 // Struct_140a23420_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a23420_stream {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    char unk18;                         // 18
+    void* streamBuffer;                        // 10  src: GUESS (low) (field of BSStorage)
+    char useStreamBuffer;                         // 18  src: GUESS (low) (field of BSStorage)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140a23420_stream) == 0x20, "Struct_140a23420_stream layout");
@@ -53,9 +53,9 @@ char SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::WriteFlagIfMatching
     if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && SkyrimScript_SaveObjectReferenceHandle(stream, (char*)&this->refAHandle[0]) && SkyrimScript_SaveObjectReferenceHandle(stream, (char*)&this->refBHandle[0]) && !Stream_WriteStringWithLength(stream, *(void**)&this->refANode, 0) && !Stream_WriteStringWithLength(stream, *(void**)&this->refBNode, 0) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.x) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.y) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.z) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.x) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.y) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.z)) {
         flag = this->isAdding != 0;
         // Buffered path when the stream has a write buffer; otherwise delegate via vtable.
-        if (((Struct_140a23420_stream*)stream)->unk18 && ((Struct_140a23420_stream*)stream)->unk10) {
+        if (((Struct_140a23420_stream*)stream)->useStreamBuffer && ((Struct_140a23420_stream*)stream)->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1ull)) {
-                Struct_140a23420* buffer = (Struct_140a23420*)*(char**)&((Struct_140a23420_stream*)stream)->unk10;  // src: GUESS (medium) (context field at +0x10 holds the write buffer)
+                Struct_140a23420* buffer = (Struct_140a23420*)*(char**)&((Struct_140a23420_stream*)stream)->streamBuffer;  // src: GUESS (medium) (context field at +0x10 holds the write buffer)
                 Struct_140a43b40* dst = buffer->unk10;  // src: GUESS (medium) (write cursor inside the buffer)
                 dst->unk00 = flag;
                 (*(char**)&buffer->unk10)++;

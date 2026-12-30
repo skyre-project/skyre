@@ -225,9 +225,9 @@ namespace {
 // Struct_140762c30_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140762c30_d {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int pickType;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* hits;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140762c30_d) == 0x30, "Struct_140762c30_d layout");
 }
@@ -235,9 +235,9 @@ namespace {
 // Struct_140762c30_hitRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140762c30_hitRef {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float x;                        // 08  src: GUESS (medium)
+    float y;                        // 0C  src: GUESS (medium)
+    float z;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140762c30_hitRef) == 0x18, "Struct_140762c30_hitRef layout");
@@ -1054,7 +1054,7 @@ void Actor::CancelDragonLanding() {
                 *(unsigned*)query.d = 1;
                 query.d[0x11] = 1;
                 query.setRef(filterRef);
-                ((Struct_140762c30_d*)query.d)->unk0C = 1;
+                ((Struct_140762c30_d*)query.d)->pickType = 1;
                 struct {
                     long long a;
                     float b;
@@ -1062,10 +1062,10 @@ void Actor::CancelDragonLanding() {
                 hitResult.a = 0;
                 hitResult.b = -1.0f;
                 if (NiPick_PickObjects(query.d, position, &hitResult, 0, 0)) {
-                    Struct_140762c30_hitRef* hitRef = (Struct_140762c30_hitRef*)*(char**)((Struct_140762c30_d*)query.d)->unk28;  // src: GUESS (low)
-                    position[0] = hitRef->unk08;
-                    position[1] = hitRef->unk0C;
-                    position[2] = hitRef->unk10;
+                    Struct_140762c30_hitRef* hitRef = (Struct_140762c30_hitRef*)*(char**)((Struct_140762c30_d*)query.d)->hits;  // src: GUESS (low)
+                    position[0] = hitRef->x;
+                    position[1] = hitRef->y;
+                    position[2] = hitRef->z;
                     hit = true;
                 }
             }

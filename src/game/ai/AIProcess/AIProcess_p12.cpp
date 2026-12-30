@@ -93,10 +93,10 @@ namespace {
 // Struct_1406f6bd0_owner: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1406f6bd0_owner {
     unsigned char _pad_0[0x2FC];
-    unsigned int unk2FC;                // 2FC
-    unsigned char unk300;               // 300
+    unsigned int soundId;                // 2FC  src: GUESS (medium)
+    unsigned char assumeSuccess;               // 300  src: GUESS (low)
     unsigned char _pad_301[0x3];
-    unsigned int unk304;                // 304
+    unsigned int soundState;                // 304  src: GUESS (low)
 };
 }
 
@@ -187,7 +187,7 @@ namespace {
 // Struct_1406ea070_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ea070_listHead {
     void* firstNode;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ea070_listHead) == 0x10, "Struct_1406ea070_listHead layout");
 }
@@ -534,10 +534,10 @@ extern "C" int DAT_1420cc2f0;
 namespace {
 // Struct_1406f6bd0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f6bd0_record {
-    unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
+    unsigned int soundId;                 // 00  src: GUESS (medium)
+    unsigned char assumeSuccess;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
-    unsigned int unk08;                 // 08
+    unsigned int state;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406f6bd0_record) == 0x10, "Struct_1406f6bd0_record layout");
@@ -1014,7 +1014,7 @@ namespace {
 // Struct_140703070_unk1B0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140703070_unk1B0 {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* infoMap;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140703070_unk1B0) == 0x30, "Struct_140703070_unk1B0 layout");
 }
@@ -1027,15 +1027,15 @@ namespace {
 // Struct_140703070_linked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140703070_linked {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* infoMap;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140703070_linked) == 0x30, "Struct_140703070_linked layout");
 }
 namespace {
 // Struct_140703070_guardRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140703070_guardRec {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140703070_guardRec) == 0x8, "Struct_140703070_guardRec layout");
 }
@@ -1052,8 +1052,8 @@ struct Opaque_140703260_srcData;
 namespace {
 // Struct_140703260_lockRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140703260_lockRec {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140703260_lockRec) == 0x8, "Struct_140703260_lockRec layout");
 }
@@ -1196,13 +1196,13 @@ void AIProcess::ClearAcquireList() {
   // list head is embedded at +0x60 of the this; head[0] = first, head[1] = second link
   Struct_1406ea070_listHead* listHead = (Struct_1406ea070_listHead*)&this->objects;  // src: GUESS (medium)
   for (;;) {
-    if (listHead->unk08 == 0 && listHead->firstNode == 0) return;
+    if (listHead->next == 0 && listHead->firstNode == 0) return;
     Opaque_1406ea070_curFirst* firstNode = (Opaque_1406ea070_curFirst*)listHead->firstNode;  // src: GUESS (medium)
     if (firstNode == 0) continue;
     operator_delete_sized(firstNode, 0x28);
     Opaque_1406ea070_curFirst* curFirst = (Opaque_1406ea070_curFirst*)listHead->firstNode;  // src: GUESS (low)
     if (firstNode == 0) continue;
-    Struct_1406ea070_listHead* nextNode = (Struct_1406ea070_listHead*)listHead->unk08;  // src: GUESS (medium)
+    Struct_1406ea070_listHead* nextNode = (Struct_1406ea070_listHead*)listHead->next;  // src: GUESS (medium)
     if (nextNode == 0 && curFirst == 0) continue;
     Struct_1406ea070_listHead* prevNode = listHead;  // src: GUESS (medium)
     Struct_1406ea070_listHead* node = listHead;  // src: GUESS (medium)
@@ -1213,22 +1213,22 @@ void AIProcess::ClearAcquireList() {
           if (nextNode == 0) {
             listHead->firstNode = 0;
           } else {
-            listHead->unk08 = nextNode->unk08;
+            listHead->next = nextNode->next;
             listHead->firstNode = nextNode->firstNode;
-            nextNode->unk08 = 0;
+            nextNode->next = 0;
             EHCALL(ClearIntrusiveListNodes(nextNode, 0, 0));
             operator_delete_sized(nextNode, 0x10);
           }
         } else {
-          prevNode->unk08 = node->unk08;
-          node->unk08 = 0;
+          prevNode->next = node->next;
+          node->next = 0;
           EHCALL(ClearIntrusiveListNodes(node, 0, 0));
           operator_delete_sized(node, 0x10);
         }
         break;
       }
       prevNode = node;
-      node = (Struct_1406ea070_listHead*)node->unk08;
+      node = (Struct_1406ea070_listHead*)node->next;
       if (node == 0) break;
     }
   }
@@ -2209,9 +2209,9 @@ void AIProcess::SetSoundHandle(int idx /* src: GUESS (high) */, void* record__p)
     char* owner = (char*)this->high;  // src: GUESS (high)
     if (owner) {
         s64 slot = 3LL * idx;  // src: GUESS (low)
-        ((Struct_1406f6bd0_owner*)(&((unsigned int*)owner)[slot]))->unk2FC = record->unk00;
-        ((Struct_1406f6bd0_owner*)(&((unsigned int*)owner)[slot]))->unk300 = record->unk04;
-        ((Struct_1406f6bd0_owner*)(&((unsigned int*)owner)[slot]))->unk304 = record->unk08;
+        ((Struct_1406f6bd0_owner*)(&((unsigned int*)owner)[slot]))->soundId = record->soundId;
+        ((Struct_1406f6bd0_owner*)(&((unsigned int*)owner)[slot]))->assumeSuccess = record->assumeSuccess;
+        ((Struct_1406f6bd0_owner*)(&((unsigned int*)owner)[slot]))->soundState = record->state;
     }
 }
 
@@ -3098,7 +3098,7 @@ char AIProcess::GetCachedPathingLocation(TESObjectREFR* refr /* src: GUESS (high
     || refr->data.location.y != cache->cachedPathingLocationLocationY
     || fabsf(cache->cachedPathingLocationLocationZ - refr->data.location.z) > 8.0f
     || (char*)cache->cachedPathingLocationNavMesh == 0
-    || ((Struct_140703070_unk1B0*)cache->cachedPathingLocationNavMesh)->unk28 != (void*)cache->cachedPathingLocationNavmesh) {
+    || ((Struct_140703070_unk1B0*)cache->cachedPathingLocationNavMesh)->infoMap != (void*)cache->cachedPathingLocationNavmesh) {
     Struct_1411b6ab0* src;  // src: GUESS (low) selected source Rec_140703070
     if (BSPathingLocation_HasNavMeshData(&cache->cachedPathingLocation)) {
       Rec_140703070* tmpRec = (Rec_140703070*)BSPathingLocation_ctor_b6950(recTmpA, &refr->data.location.x,  // src: GUESS (low)
@@ -3123,7 +3123,7 @@ char AIProcess::GetCachedPathingLocation(TESObjectREFR* refr /* src: GUESS (high
     Struct_140703070_linked* linked = (Struct_140703070_linked*)cacheAgain->cachedPathingLocationNavMesh;  // src: GUESS (low) linked object
     Opaque_140703070_cachedValue* cachedValue;  // src: GUESS (low) linked object's +0x28 field
     if (linked)
-      cachedValue = (Opaque_140703070_cachedValue*)linked->unk28;
+      cachedValue = (Opaque_140703070_cachedValue*)linked->infoMap;
     else
       cachedValue = 0;
     *(void**)&cacheAgain->cachedPathingLocationNavmesh = cachedValue;
@@ -3134,15 +3134,15 @@ char AIProcess::GetCachedPathingLocation(TESObjectREFR* refr /* src: GUESS (high
   if (!guardLock)
     return 1;
   _mm_lfence();
-  if (guardRec->unk00 != GetCurrentThreadId())
+  if (guardRec->owningThread != GetCurrentThreadId())
     return 1;
-  if ((long)guardRec->unk04 == 1) {
-    guardRec->unk00 = 0;
+  if ((long)guardRec->lockCount == 1) {
+    guardRec->owningThread = 0;
     _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)&guardRec->unk04, 0, 1);
+    _InterlockedCompareExchange((volatile long*)&guardRec->lockCount, 0, 1);
     return 1;
   }
-  _InterlockedDecrement((volatile long*)&guardRec->unk04);
+  _InterlockedDecrement((volatile long*)&guardRec->lockCount);
   return 1;
 }
 
@@ -3165,13 +3165,13 @@ void AIProcess::ClearCachedPathingLocation() {
         if (lockRec) {
             _mm_lfence();
             unsigned int threadId = GetCurrentThreadId();  // src: GUESS (high)
-            if (lockRec->unk00 == threadId) {
-                if (lockRec->unk04 == 1) {
-                    lockRec->unk00 = 0;
+            if (lockRec->owningThread == threadId) {
+                if (lockRec->lockCount == 1) {
+                    lockRec->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockRec->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockRec->unk04);
+                    _InterlockedDecrement((volatile long*)&lockRec->lockCount);
                 }
             }
         }

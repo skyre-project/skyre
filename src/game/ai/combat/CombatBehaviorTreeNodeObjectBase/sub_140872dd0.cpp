@@ -9,7 +9,7 @@ namespace {
 // Struct_140872dd0_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140872dd0_unk18_el {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int stackPos;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140872dd0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140872dd0_head {
     unsigned char _pad_0[0x10];
-    Struct_140872dd0_head* unk10;  // 10
+    Struct_140872dd0_head* parentNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140872dd0_head) == 0x18, "Struct_140872dd0_head layout");
 }
@@ -33,7 +33,7 @@ struct Struct_140872dd0_owner {
     unsigned char _pad_0[0x150];
     unsigned int flags;  // 150  src: GUESS (low)
     unsigned char _pad_154[0x4];
-    void* unk158;  // 158
+    void* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140872dd0_owner) == 0x160, "Struct_140872dd0_owner layout");
 }
@@ -54,7 +54,7 @@ extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
         if (self->unk148 == 2) {
             Struct_140872dd0_head* head = (Struct_140872dd0_head*)self->unk138;  // src: GUESS (medium)
             if (head) {
-                self->unk138 = head->unk10;
+                self->unk138 = head->parentNode;
                 self->unk14C = 0;
             }
             popped = true;
@@ -78,7 +78,7 @@ extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
         if (depth) {
             char* entries = (char*)&self->unk18;  // src: GUESS (low)
             if (self->unk10 >= 0) entries = (char*)self->unk18;
-            pendingState = ((Struct_140872dd0_unk18_el*)entries)[(size_t)(unsigned)(depth - 1)].unk08;
+            pendingState = ((Struct_140872dd0_unk18_el*)entries)[(size_t)(unsigned)(depth - 1)].stackPos;
         } else
             pendingState = 0;
         self->unk120 = pendingState;
@@ -90,7 +90,7 @@ extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
         if (owner) {
             unsigned flags = owner->flags & 0xfffffffe;  // src: GUESS (medium)
             owner->flags = flags;
-            if ((flags & 2) == 0) CombatBehaviorController_QueueThread(owner->unk158, owner);
+            if ((flags & 2) == 0) CombatBehaviorController_QueueThread(owner->controller, owner);
         }
     }
     CombatBehaviorTreeNodeObjectBase* cur = (CombatBehaviorTreeNodeObjectBase*)self->unk138;  // src: GUESS (medium)

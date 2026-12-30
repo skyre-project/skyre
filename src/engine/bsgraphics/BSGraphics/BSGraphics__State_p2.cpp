@@ -37,10 +37,10 @@ namespace {
 // Struct_14101e4e0_a1: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14101e4e0_a1 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x40];          // 80
-    unsigned char unkC0[0x80];          // C0
-    unsigned char unk140[0x80];         // 140
-    unsigned char unk1C0[0x8];          // 1C0
+    unsigned char projMatrix[0x40];          // 80  src: GUESS (medium)
+    unsigned char viewProjMatrix[0x80];          // C0  src: GUESS (medium)
+    unsigned char viewProjUnjittered[0x80];         // 140  src: GUESS (medium)
+    unsigned char projUnjittered[0x8];          // 1C0  src: GUESS (medium)
 };
 }
 
@@ -48,11 +48,11 @@ namespace {
 // Struct_14101e4e0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14101e4e0_rec {
     unsigned char _pad_0[0x260];
-    unsigned int unk260;                // 260
-    unsigned int unk264;                // 264
-    unsigned int unk268;                // 268
+    unsigned int posX;                // 260  src: GUESS (low)
+    unsigned int posY;                // 264  src: GUESS (low)
+    unsigned int posZ;                // 268  src: GUESS (low)
     unsigned char _pad_26C[0x18];
-    unsigned char unk284;  // 284
+    unsigned char isJittered;  // 284  src: GUESS (medium)
     unsigned char _pad_285[0x3];
 };
 static_assert(sizeof(Struct_14101e4e0_rec) == 0x288, "Struct_14101e4e0_rec layout");
@@ -235,8 +235,8 @@ unsigned BSGraphics__State::FillCameraTransformRecord(char* rec /* src: GUESS (m
     BSGraphics_State_CalculateCameraViewProj(this, (char*)&((NiCamera*)rec)->collisionObject, (char*)&((NiCamera*)rec)->world.rotate.entry[0][1], (char*)&((NiCamera*)rec)->previousWorld.rotate.entry[1][1], axis0, axis1, axis2,
                   &src->viewFrustum);
 
-    memcpy((char*)&((Struct_14101e4e0_a1*)rec)->unk140[0], (char*)&((Struct_14101e4e0_a1*)rec)->unkC0[0], 0x40);
-    memcpy((char*)&((Struct_14101e4e0_a1*)rec)->unk1C0[0], (char*)&((Struct_14101e4e0_a1*)rec)->unk80[0], 0x40);
+    memcpy((char*)&((Struct_14101e4e0_a1*)rec)->viewProjUnjittered[0], (char*)&((Struct_14101e4e0_a1*)rec)->viewProjMatrix[0], 0x40);
+    memcpy((char*)&((Struct_14101e4e0_a1*)rec)->projUnjittered[0], (char*)&((Struct_14101e4e0_a1*)rec)->projMatrix[0], 0x40);
 
     Struct_14151ef40* cfg = (Struct_14151ef40*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA);  // src: GUESS (medium) global config block
     if (cfg->unk18 && enable) {
@@ -259,12 +259,12 @@ unsigned BSGraphics__State::FillCameraTransformRecord(char* rec /* src: GUESS (m
         StoreMat((char*)&((NiCamera*)rec)->previousWorld.rotate.entry[1][1], product);
     }
 
-    ((Struct_14101e4e0_rec*)rec)->unk260 = *(const unsigned int*)&s->world.translate.x;
-    ((Struct_14101e4e0_rec*)rec)->unk264 = *(const unsigned int*)&s->world.translate.y;
+    ((Struct_14101e4e0_rec*)rec)->posX = *(const unsigned int*)&s->world.translate.x;
+    ((Struct_14101e4e0_rec*)rec)->posY = *(const unsigned int*)&s->world.translate.y;
     unsigned lastDword = *(const unsigned int*)&s->world.translate.z;  // src: GUESS (low) tail dword, also the return value
-    ((Struct_14101e4e0_rec*)rec)->unk268 = lastDword;
+    ((Struct_14101e4e0_rec*)rec)->posZ = lastDword;
     *(char**)rec = (char*)src;
-    ((Struct_14101e4e0_rec*)rec)->unk284 = enable;
+    ((Struct_14101e4e0_rec*)rec)->isJittered = enable;
     return lastDword;  // src: GUESS (low)
 }
 

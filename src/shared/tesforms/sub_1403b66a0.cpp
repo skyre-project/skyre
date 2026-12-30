@@ -20,7 +20,7 @@ namespace {
 // Struct_1403b66a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b66a0_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b66a0_list) == 0x10, "Struct_1403b66a0_list layout");
 }
@@ -31,22 +31,22 @@ extern "C" void sub_1403b66a0(Struct_1403b66a0_list* list /* src: GUESS (medium)
 
 extern "C" void sub_1403b66a0(Struct_1403b66a0_list* list /* src: GUESS (medium) */, void* (*callback /* src: GUESS (low) */)(void*, long long), s64 callbackArg /* src: GUESS (low) */) throw(...) {
     Opaque_1403b66a0_ret* ret = 0;  // src: GUESS (medium)
-    Struct_1403b66a0_head* node = (Struct_1403b66a0_head*)list->unk08;  // src: GUESS (medium) first link of list
+    Struct_1403b66a0_head* node = (Struct_1403b66a0_head*)list->next;  // src: GUESS (medium) first link of list
     if (node) {
         do {
             ret = (Opaque_1403b66a0_ret*)(&node->next);
             node = node->next;
             *(void**)ret = 0;  // unlink the current node before handling it
             if (callback) {
-                ret = (Opaque_1403b66a0_ret*)(callback(list->unk08, callbackArg));
+                ret = (Opaque_1403b66a0_ret*)(callback(list->next, callbackArg));
             } else {
-                Struct_1403b66a0_head* head = (Struct_1403b66a0_head*)list->unk08;  // src: GUESS (medium)
+                Struct_1403b66a0_head* head = (Struct_1403b66a0_head*)list->next;  // src: GUESS (medium)
                 if (head) {
                     CallNoexcept(sub_1403b66a0, (Struct_1403b66a0_list*)head, nullptr, 0);
                     operator_delete_sized(head, 0x10);
                 }
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
         list->unk00 = 0;
     } else {

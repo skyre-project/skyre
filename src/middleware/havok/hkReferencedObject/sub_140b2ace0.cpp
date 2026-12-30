@@ -9,7 +9,7 @@ namespace {
 // Struct_140b2ace0_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b2ace0_data {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* node;  // 50  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140b2ace0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b2ace0_base {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* node;  // 50  src: GUESS (medium)
 };
 }
 
@@ -128,13 +128,13 @@ extern "C" void sub_140b2ace0(ArrData* behaviorsToBeLinked /* name src: FO4_PDB 
                 do {
                     void* mgr = hkSingleton_hkBuiltinTypeRegistry_s_instance;
                     void* obj = (*(void*(__fastcall**)(void*))(*(uintptr_t*)mgr + 0x28))(mgr);
-                    char* childPtr = ((Struct_140b2ace0_data*)((char*)children.data + offset))->unk50;
+                    char* childPtr = ((Struct_140b2ace0_data*)((char*)children.data + offset))->node;
                     char* res = (*(char*(__fastcall**)(void*, char*))(*(uintptr_t*)obj + 0x20))(obj, childPtr);
 
                     char flag1;
                     char flag2;
                     if (*hkClass_isSuperClass(hkbBehaviorGraphClass, &flag1, res)) {
-                        char* target = ((Struct_140b2ace0_data*)((char*)children.data + offset))->unk50;
+                        char* target = ((Struct_140b2ace0_data*)((char*)children.data + offset))->node;
                         if (target) {
                             int found = hkMapBase_findKey(&map, (unsigned long long)target);
                             if (found > map.hashMod) {
@@ -149,7 +149,7 @@ extern "C" void sub_140b2ace0(ArrData* behaviorsToBeLinked /* name src: FO4_PDB 
                             hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &deferred, 8);
                             curSize = deferred.size;
                         }
-                        ((void**)deferred.data)[curSize] = ((Struct_140b2ace0_base*)((char*)base + offset))->unk50;
+                        ((void**)deferred.data)[curSize] = ((Struct_140b2ace0_base*)((char*)base + offset))->node;
                         ++deferred.size;
                     }
                     ++j;

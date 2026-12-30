@@ -9,7 +9,7 @@ namespace {
 // Struct_1402a5f00_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a5f00_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a5f00_list) == 0x10, "Struct_1402a5f00_list layout");
 }
@@ -37,18 +37,18 @@ struct Node {
 
 // list[1] is the head pointer; list[0] is cleared once the walk finishes.
 extern "C" void sub_1402a5f00(Struct_1402a5f00_list* list /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_1402a5f00_context* context /* src: GUESS (low) */) throw(...) {
-    Node* cur = (Node*)list->unk08;  // src: GUESS (medium)
+    Node* cur = (Node*)list->next;  // src: GUESS (medium)
     if (cur) {
         do {
             Node** link = &cur->next;  // src: GUESS (medium)
             cur = *link;
             *link = 0;
             if (callback) {
-                callback(list->unk08, context);
+                callback(list->next, context);
             } else {
-                delete (Node*)list->unk08;
+                delete (Node*)list->next;
             }
-            list->unk08 = cur;
+            list->next = cur;
         } while (cur);
         list->unk00 = 0;
     } else {

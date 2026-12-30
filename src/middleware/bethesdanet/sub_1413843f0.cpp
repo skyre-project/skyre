@@ -6,10 +6,10 @@ namespace {
 // Struct_1413843f0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413843f0_b {
     unsigned char _pad_0[0x200];
-    char* unk200;  // 200
+    char* otherText;  // 200  src: GUESS (medium)
     unsigned char _pad_208[0x8];
-    long long unk210;                   // 210
-    unsigned long long unk218;          // 218
+    long long otherTextEnd;                   // 210  src: GUESS (low)
+    unsigned long long otherLength;          // 218  src: GUESS (medium)
     unsigned char _pad_220[0x200];
     unsigned short unk420;              // 420
     unsigned char unk422;               // 422
@@ -38,10 +38,10 @@ extern "C" void* sub_1413843f0(void* dest /* src: GUESS (medium) */, void* sourc
         *(unsigned short*)(d + (long long)b + 0x220) = 0;
         unsigned long long* addressText = (unsigned long long*)(d + (long long)b + 0x200);
         *(unsigned long long*)(d + (long long)b + 0x208) = *addressText;
-        char* unk200 = b->unk200;
-        if (!((b->unk210 - (long long)unk200) >> 1))
+        char* unk200 = b->otherText;
+        if (!((b->otherTextEnd - (long long)unk200) >> 1))
             unk200 = (char*)((long long)b + 0x220);
-        FixedString_Append_84710(addressText, unk200, b->unk218);
+        FixedString_Append_84710(addressText, unk200, b->otherLength);
         *(unsigned short*)(d + (long long)b + 0x420) = b->unk420;
         *(unsigned char*)(d + (long long)b + 0x422) = b->unk422;
         *(unsigned int*)(d + (long long)b + 0x424) = b->unk424;

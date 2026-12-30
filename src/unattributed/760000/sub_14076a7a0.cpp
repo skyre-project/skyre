@@ -23,7 +23,7 @@ namespace {
 // Struct_14076a7a0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14076a7a0_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14076a7a0_entry) == 0xC, "Struct_14076a7a0_entry layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14076a7a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14076a7a0_p {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14076a7a0_p) == 0x48, "Struct_14076a7a0_p layout");
 }
@@ -41,8 +41,8 @@ namespace {
 // Struct_14076a7a0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14076a7a0_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20;                // 20
+    unsigned char label[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flags;                // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14076a7a0_item) == 0x21, "Struct_14076a7a0_item layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_14076a7a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14076a7a0_node {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int handleVal;                          // 10  src: GUESS (low)
     unsigned int entryCount;                 // 14  src: GUESS (low)
@@ -137,8 +137,8 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
             unsigned long long offset = 0;  // src: GUESS (medium) byte offset into the list
             do {
                 Struct_14076a7a0_item* item = (Struct_14076a7a0_item*)*(char**)((char*)0 + (offset + g_ActivateChoiceMenuCallbackFunctor_Run_data));
-                if (!(item->unk20 & 1)) {
-                    char* name = SkipIDTagPrefix((char**)&item->unk08);  // src: GUESS (medium) item name
+                if (!(item->flags & 1)) {
+                    char* name = SkipIDTagPrefix((char**)&item->label);  // src: GUESS (medium) item name
                     void* idArgs[2];  // src: GUESS (low) allocator args for the id lookup
                     idArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     idArgs[1] = &entries;
@@ -147,7 +147,7 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                     if (index != 0xFFFFFFFF) {
                         Struct_14076a7a0_entry* entry = (Struct_14076a7a0_entry*)&entries[2 * index];  // src: GUESS (medium) table slot
                         *(long long*)entry = 0;
-                        entry->unk08 = 0;
+                        entry->length = 0;
                         BSString_Set_0d710((BSStr*)entry, name, 0);
                     }
                 }
@@ -163,7 +163,7 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                 char*& nameStr = nameStr_s.a;  // src: GUESS (medium) menu label text
                 int& nameLen = nameStr_s.b;  // src: GUESS (low) label length, unused here
                 BSString_Set_0d710((BSStr*)&nameStr_s, sActivate, 0);
-                char* owner = ((Struct_14076a7a0_p*)guard.p)->unk40;  // src: GUESS (medium) menu owner
+                char* owner = ((Struct_14076a7a0_p*)guard.p)->baseObject;  // src: GUESS (medium) menu owner
                 ((void (*)(void*, void*, void*, bool))(*(const TESBoundObject_vtbl**)owner)->GetActivateText)(owner, guard.p, &nameStr, true);  // class: GUESS (confidence: medium) (read, not recorded)
                 void* arrArgs[2];  // src: GUESS (low) allocator args for the append
                 arrArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -173,7 +173,7 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                 if (newIndex != 0xFFFFFFFF) {
                     Struct_14076a7a0_entry* entry = (Struct_14076a7a0_entry*)&entries[2 * newIndex];
                     *(long long*)entry = 0;
-                    entry->unk08 = 0;
+                    entry->length = 0;
                     const char* src = nameStr ? nameStr : str_Empty_19;
                     BSString_Set_0d710((BSStr*)entry, src, 0);
                 }
@@ -198,7 +198,7 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                 Struct_14076a7a0_node* node = (Struct_14076a7a0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) new menu callback object
                 if (node) {
                     int handleVal = *handle;  // src: GUESS (medium) handle value stored in the callback
-                    node->unk08 = 0;
+                    node->refCount = 0;
                     node->unk00 = ActivateChoiceMenuCallbackFunctor_vftable;
                     node->handleVal = handleVal;
                     node->entryCount = entryCount;
@@ -207,10 +207,10 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                 }
                 Struct_14076a7a0_node* holder = node;  // src: GUESS (medium) refcounted callback holder
                 if (holder)
-                    _InterlockedIncrement((volatile long*)&holder->unk08);
+                    _InterlockedIncrement((volatile long*)&holder->refCount);
                 MessageBoxMenu_Create_62940(&label, &holder, 0, 0x19, 4, &entries);
                 if (holder) {
-                    if (_InterlockedExchangeAdd((volatile long*)&holder->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
                         ((PolymorphicObject*)holder)->DeletingDtor(1);
                 }
                 result = true;

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1409ecbc0_record_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409ecbc0_record_b {
-    int unk00;                          // 00
+    int type;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -15,8 +15,8 @@ namespace {
 // Struct_1409ecbc0_record: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1409ecbc0_record {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* boundScript;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
 };
 static_assert(sizeof(Struct_1409ecbc0_record) == 0x30, "Struct_1409ecbc0_record layout");
@@ -28,7 +28,7 @@ struct Struct_1409ecbc0_self {
     unsigned char _pad_0[0x4];
     int remainingCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int lastFreeIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* elementBase;  // 20  src: GUESS (low)
 };
@@ -48,11 +48,11 @@ extern "C" void sub_1409ecbc0(Struct_1409ecbc0_self* self /* src: GUESS (high) *
             Struct_1409ecbc0_record* record = (Struct_1409ecbc0_record*)(elementBase + 0x18);  // src: GUESS (medium) (per-element record, 0x30 stride)
             do {
                 --remainingCount;
-                if (record->unk10) {
+                if (record->next) {
                     EmptyFunction_f1910(elementBase, (char*)record - 0x10);
-                    record->unk10 = 0;
-                    if (((Struct_1409ecbc0_record_b*)record)[-1].unk00 == 1) {
-                        BSScript_BoundScript_DecRef(record->unk08);
+                    record->next = 0;
+                    if (((Struct_1409ecbc0_record_b*)record)[-1].type == 1) {
+                        BSScript_BoundScript_DecRef(record->boundScript);
                         BSScript_BoundScript_DecRef(*(void**)record);
                         BSScript_Object_ReleaseHeld((char*)record - 8);
                     }
@@ -68,9 +68,9 @@ extern "C" void sub_1409ecbc0(Struct_1409ecbc0_self* self /* src: GUESS (high) *
         MemoryManager_Instance_cbuffer.Deallocate(elementBase, false);
         *(unsigned long long*)&self->remainingCount = 0;
         self->elementBase = 0;
-        self->unk0C = 0;
+        self->lastFreeIndex = 0;
     } else {
         *(unsigned long long*)&self->remainingCount = 0;
-        self->unk0C = 0;
+        self->lastFreeIndex = 0;
     }
 }

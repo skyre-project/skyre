@@ -50,7 +50,7 @@ namespace {
 // Struct_140434c70_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140434c70_mgr {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char loadQueue[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140434c70_mgr) == 0xD8, "Struct_140434c70_mgr layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_140546d20_heap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140546d20_heap {
     unsigned char _pad_0[0x228];
-    int unk228;  // 228
+    int releaseGeneration;  // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140546d20_heap) == 0x22C, "Struct_140546d20_heap layout");
 }
@@ -129,9 +129,9 @@ namespace {
 struct Struct_14025d870_recordBlock {
     int storageFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    __int64 unk08;  // 08
+    __int64 storage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14025d870_recordBlock) == 0x20, "Struct_14025d870_recordBlock layout");
@@ -140,7 +140,7 @@ static_assert(sizeof(Struct_14025d870_recordBlock) == 0x20, "Struct_14025d870_re
 namespace {
 // Struct_140434c70_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140434c70_slot {
-    Struct_14025d8f0_entryObj* unk00;  // 00
+    Struct_14025d8f0_entryObj* handle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140434c70_slot) == 0x8, "Struct_140434c70_slot layout");
 }
@@ -159,7 +159,7 @@ namespace {
 // Struct_140546d20_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140546d20_list {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long storage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -170,9 +170,9 @@ static_assert(sizeof(Struct_140546d20_list) == 0x30, "Struct_140546d20_list layo
 namespace {
 // Struct_140546d20_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140546d20_slot {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* tail;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140546d20_slot) == 0x18, "Struct_140546d20_slot layout");
 }
@@ -402,15 +402,15 @@ __int64 BSQueuedResourceCollection::ClearRecords() {
     SKD_FN(14025d870);
     Struct_14025d870_recordBlock* recordBlock = (Struct_14025d870_recordBlock*)&this->entryCapacity;  // src: GUESS (medium)
     int storageFlags = recordBlock->storageFlags;  // src: GUESS (low) sign bit selects inline vs heap storage
-    __int64* elements = &recordBlock->unk08;  // src: GUESS (medium)
-    __int64 elemHead = (__int64)(&recordBlock->unk08);  // src: GUESS (medium)
+    __int64* elements = &recordBlock->storage;  // src: GUESS (medium)
+    __int64 elemHead = (__int64)(&recordBlock->storage);  // src: GUESS (medium)
     if (storageFlags >= 0)
         elemHead = *elements;
     if (elemHead) {
         if (storageFlags >= 0)
             elements = (__int64*)*elements;
-        if (recordBlock->unk18) {
-            unsigned long long remaining = recordBlock->unk18;  // src: GUESS (medium)
+        if (recordBlock->count) {
+            unsigned long long remaining = recordBlock->count;  // src: GUESS (medium)
             do {
                 BSFixedString_Release((clib::BSFixedString*)(elements + 1));
                 NiPointer_Release_9adc0(elements);
@@ -419,7 +419,7 @@ __int64 BSQueuedResourceCollection::ClearRecords() {
             } while (remaining);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)recordBlock);
-        recordBlock->unk18 = 0;
+        recordBlock->count = 0;
     }
     return elemHead;  // src: GUESS (low)
 }
@@ -531,11 +531,11 @@ long long BSQueuedResourceCollection::FlushEntries() {
                 base = (char*)this->entryData;
             Struct_140434c70_mgr* mgr = (Struct_140434c70_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (low) global manager object
             Struct_140434c70_slot* slot = (Struct_140434c70_slot*)(base + offset);  // src: GUESS (medium) current entry slot
-            ret = (unsigned long long)slot->unk00;
+            ret = (unsigned long long)slot->handle;
             if (ret) {
                 int retriesLeft = 8;  // src: GUESS (low) retry budget for the flush call
-                volatile unsigned int flags = slot->unk00->unk0C & 0x70000000;  // src: GUESS (medium) entry flag bits
-                for (;; flags = slot->unk00->unk0C & 0x70000000) {
+                volatile unsigned int flags = slot->handle->unk0C & 0x70000000;  // src: GUESS (medium) entry flag bits
+                for (;; flags = slot->handle->unk0C & 0x70000000) {
                     ret = flags;
                     if (!flags || flags == 0x30000000 || flags == 0x40000000 || flags == 0x50000000)
                         break;
@@ -543,7 +543,7 @@ long long BSQueuedResourceCollection::FlushEntries() {
                         ((int (*)(long long* param_1, long long param_2, long long param_3, long long param_4))BSQueuedResourceCollection_ProcessDeferredJobs)((long long*)mgr, 0, 0, 0);
                         --retriesLeft;
                     } else {
-                        sub_14042d8f0((char*)&mgr->unkD0, (char*)slot->unk00);
+                        sub_14042d8f0((char*)&mgr->loadQueue, (char*)slot->handle);
                     }
                 }
             }
@@ -563,8 +563,8 @@ long long BSQueuedResourceCollection::ReleaseEntries() {
     SKD_FN(140546d20);
     Struct_140546d20_list* list = (Struct_140546d20_list*)&this->entryCapacity;  // src: GUESS (medium)  // lock/container block at +0x58
     int state = this->entryCapacity;  // src: GUESS (medium)  // sign bit selects the active head
-    long long* entry = &list->unk08;  // src: GUESS (medium)  // first record slot
-    long long ret = (long long)(&list->unk08);  // src: GUESS (low)
+    long long* entry = &list->storage;  // src: GUESS (medium)  // first record slot
+    long long ret = (long long)(&list->storage);  // src: GUESS (low)
     if (state >= 0)
         ret = *entry;
     if (ret) {
@@ -590,13 +590,13 @@ long long BSQueuedResourceCollection::ReleaseEntries() {
                         }
                         refc = _InterlockedCompareExchange((volatile long*)&rec->refc, 0x40000000, 0x30000001);
                     } while (refc != 0x30000001);
-                    Struct_140546d20_slot* slot = ARRAY_ELEMENT(Struct_140546d20_slot, heap, (((heap->unk228 + 1) & 1) + 0x15));  // src: GUESS (low)  // free-list lock slot
+                    Struct_140546d20_slot* slot = ARRAY_ELEMENT(Struct_140546d20_slot, heap, (((heap->releaseGeneration + 1) & 1) + 0x15));  // src: GUESS (low)  // free-list lock slot
                     while (_InterlockedCompareExchange((volatile long*)slot, 1, 0))  // spin on slot lock
                         Sleep(0);
                     _mm_mfence();
-                    *(char**)slot->unk10 = (char*)rec;  // push record onto list
-                    slot->unk10 = (char*)((long long)rec + 0x18);
-                    slot->unk00 = 0;  // release slot lock
+                    *(char**)slot->tail = (char*)rec;  // push record onto list
+                    slot->tail = (char*)((long long)rec + 0x18);
+                    slot->lock = 0;  // release slot lock
                     _mm_mfence();
                 }
             LABEL_15:
@@ -634,12 +634,12 @@ long long BSQueuedResourceCollection::Run_140547590() {
                 base = (char*)this->entryData;
             Struct_140547590_manager* manager = (Struct_140547590_manager*)(*(void**)&BSResource_EntryDB_BShkbHkxDB_pInstance);  // src: GUESS (medium)
             Struct_140434c70_slot* entryPtr = (Struct_140434c70_slot*)(base + offset);  // src: GUESS (medium)
-            lastFlags = (unsigned long long)entryPtr->unk00;
+            lastFlags = (unsigned long long)entryPtr->handle;
             if (lastFlags) {
                 // retry the deferred-job pump a few times before forcing the finish
                 int retriesLeft = 8;  // src: GUESS (low)
-                volatile unsigned int flag = entryPtr->unk00->unk0C & 0x70000000;  // src: GUESS (medium)
-                for (;; flag = entryPtr->unk00->unk0C & 0x70000000) {
+                volatile unsigned int flag = entryPtr->handle->unk0C & 0x70000000;  // src: GUESS (medium)
+                for (;; flag = entryPtr->handle->unk0C & 0x70000000) {
                     lastFlags = flag;
                     if (!flag || flag == 0x30000000 || flag == 0x40000000 || flag == 0x50000000)
                         break;
@@ -647,7 +647,7 @@ long long BSQueuedResourceCollection::Run_140547590() {
                         ((int (*)(long long* param_1, long long param_2, long long param_3, long long param_4))BSQueuedResourceCollection_ProcessDeferredJobs)((long long*)manager, 0, 0, 0);
                         --retriesLeft;
                     } else {
-                        BSQueuedResourceCollection_FinishJob((char*)&manager->unkD0, (char*)entryPtr->unk00);
+                        BSQueuedResourceCollection_FinishJob((char*)&manager->unkD0, (char*)entryPtr->handle);
                     }
                 }
             }

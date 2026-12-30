@@ -24,9 +24,9 @@ namespace {
 // Struct_141052750_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141052750_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141052750_node) == 0x128, "Struct_141052750_node layout");
@@ -60,12 +60,12 @@ extern "C" __int64 sub_141052750(unsigned char enable /* src: GUESS (medium) */,
     Struct_141052750_node* node = (Struct_141052750_node*)result;  // src: GUESS (medium)
     if (result) {
         unsigned childIdx = 0;  // src: GUESS (high)
-        if (node->unk122) {
+        if (node->childCount) {
             // recurse into each non-null child pointer in the array at +0x118
             do {
-                if (*(__int64*)((char*)node->unk118 + 8 * childIdx))
-                    sub_141052750(enable, (Struct_141052750_obj*)(*(void**)((char*)node->unk118 + 8 * childIdx)));
-                result = node->unk122;
+                if (*(__int64*)((char*)node->children + 8 * childIdx))
+                    sub_141052750(enable, (Struct_141052750_obj*)(*(void**)((char*)node->children + 8 * childIdx)));
+                result = node->childCount;
                 childIdx = childIdx + 1;
             } while (childIdx < (unsigned)result);
         }

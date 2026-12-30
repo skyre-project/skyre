@@ -12,25 +12,25 @@ namespace {
 // Struct_140e2b620_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e2b620_a1 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int startX;                          // 0C  src: GUESS (low)
+    int startY;                          // 10  src: GUESS (low)
+    int currentX;                          // 14  src: GUESS (low)
+    int currentY;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x28];
-    unsigned char unk44;                // 44
+    unsigned char bitCount;                // 44  src: GUESS (medium)
     unsigned char _pad_45[0x3];
 };
 static_assert(sizeof(Struct_140e2b620_a1) == 0x48, "Struct_140e2b620_a1 layout");
 }
 
 extern "C" void sub_140e2b620(char* path /* src: GUESS (medium) */, int deltaX /* src: GUESS (medium) */, int deltaY /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
-  unsigned cur = ((Struct_140e2b620_a1*)path)->unk44;
-  ((Struct_140e2b620_a1*)path)->unk14 = deltaX;
-  ((Struct_140e2b620_a1*)path)->unk0C = deltaX;
-  ((Struct_140e2b620_a1*)path)->unk18 = deltaY;
-  ((Struct_140e2b620_a1*)path)->unk10 = deltaY;
+  unsigned cur = ((Struct_140e2b620_a1*)path)->bitCount;
+  ((Struct_140e2b620_a1*)path)->currentX = deltaX;
+  ((Struct_140e2b620_a1*)path)->startX = deltaX;
+  ((Struct_140e2b620_a1*)path)->currentY = deltaY;
+  ((Struct_140e2b620_a1*)path)->startY = deltaY;
   if (flags > cur) {
-    ((Struct_140e2b620_a1*)path)->unk44 = flags;
+    ((Struct_140e2b620_a1*)path)->bitCount = flags;
     return;
   }
   if (flags)
@@ -40,7 +40,7 @@ extern "C" void sub_140e2b620(char* path /* src: GUESS (medium) */, int deltaX /
   unsigned y = 0;
   if (deltaY) y = (unsigned)abs(deltaY) * 2;
   unsigned v = x | y;
-#define PUT(e) do { unsigned char t_ = (unsigned char)(e); ((Struct_140e2b620_a1*)path)->unk44 = (unsigned char)(cur < t_ ? t_ : cur); return; } while (0)
+#define PUT(e) do { unsigned char t_ = (unsigned char)(e); ((Struct_140e2b620_a1*)path)->bitCount = (unsigned char)(cur < t_ ? t_ : cur); return; } while (0)
 #define LEAF(base, thr) PUT((base) - (v < (thr)))
   if (v >= 0x8000) {
     if (v >= 0x800000) {

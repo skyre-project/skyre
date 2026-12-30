@@ -9,7 +9,7 @@ namespace {
 // Struct_140ab2150_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ab2150_r {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short alignment;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ab2150_r) == 0x12, "Struct_140ab2150_r layout");
 }
@@ -17,13 +17,13 @@ static_assert(sizeof(Struct_140ab2150_r) == 0x12, "Struct_140ab2150_r layout");
 namespace {
 // Struct_140ab2150_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab2150_e {
-    unsigned long long unk00;           // 00
+    unsigned long long name;           // 00  src: GUESS (medium)
     unsigned long long subClass;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
-    char unk18;                         // 18
-    char unk19;                         // 19
-    unsigned short unk1A;               // 1A
-    unsigned short unk1C;               // 1C
+    unsigned long long enumClass;           // 10  src: GUESS (medium)
+    char type;                         // 18  src: GUESS (medium)
+    char subType;                         // 19  src: GUESS (medium)
+    unsigned short arraySize;               // 1A  src: GUESS (low)
+    unsigned short flags;               // 1C  src: GUESS (medium)
     unsigned char _pad_1E[0x2];
 };
 static_assert(sizeof(Struct_140ab2150_e) == 0x20, "Struct_140ab2150_e layout");
@@ -57,13 +57,13 @@ extern "C" unsigned long long sub_140ab2150(hkClass* klass /* src: GUESS (medium
         do {
             char* base = (char*)klass->declaredMembers.data;
             Struct_140ab2150_e* e = (Struct_140ab2150_e*)(base + off);
-            unsigned long long p0 = e->unk00;
+            unsigned long long p0 = e->name;
             unsigned long long subClass = e->subClass;
-            unsigned long long q0 = e->unk10;
-            unsigned char t8 = e->unk18;
-            unsigned char t9 = e->unk19;
-            unsigned short w5 = e->unk1A;
-            unsigned short w6 = e->unk1C;
+            unsigned long long q0 = e->enumClass;
+            unsigned char t8 = e->type;
+            unsigned char t9 = e->subType;
+            unsigned short w5 = e->arraySize;
+            unsigned short w6 = e->flags;
             unsigned char memberType = t8;
             unsigned char writtenType = t8;
             unsigned short attrs;
@@ -73,7 +73,7 @@ extern "C" unsigned long long sub_140ab2150(hkClass* klass /* src: GUESS (medium
             char* childClass;
             if (t8 == 0x18 || t8 == 0x1f) {
                 Struct_140ab2150_r* r = (Struct_140ab2150_r*)hkClassMember_getClassMemberTypeProperties((char*)(unsigned long long)t9);
-                attrs = (8 * r->unk10) ^ w6;
+                attrs = (8 * r->alignment) ^ w6;
                 memberType = t8;
                 subType = 0;
             } else {
@@ -90,7 +90,7 @@ extern "C" unsigned long long sub_140ab2150(hkClass* klass /* src: GUESS (medium
                 writtenType = 0x13;
             }
             if (subClass) {
-                if (e->unk18 != 0x14 && e->unk19 != 0x14) {
+                if (e->type != 0x14 && e->subType != 0x14) {
                     childClass = (char*)hkClassMember_getClass((char*)e);
                     if (childClass) {
                         do {

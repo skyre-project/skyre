@@ -29,11 +29,11 @@ namespace {
 // Struct_141466f10_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141466f10_v1 {
     unsigned char _pad_0[0x1D8];
-    unsigned long long unk1D8;          // 1D8
-    unsigned long long unk1E0;          // 1E0
+    unsigned long long first;          // 1D8  src: GUESS (medium)
+    unsigned long long last;          // 1E0  src: GUESS (medium)
     unsigned char _pad_1E8[0x8];
-    unsigned long long unk1F0;          // 1F0
-    unsigned char unk1F8[0x8];          // 1F8  src: SHAPE (embedded object: address only)
+    unsigned long long count;          // 1F0  src: GUESS (medium)
+    unsigned char inlineStorage[0x8];          // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141466f10_v1) == 0x200, "Struct_141466f10_v1 layout");
 }
@@ -49,10 +49,10 @@ struct Pair16 {
 
 extern "C" bool sub_141466f10(Struct_141466f10_a1* self /* src: GUESS (medium) */) {
     Struct_141466f10_v1* unk150 = (self->unk08)->unk150;
-    unsigned long long rax = unk150->unk1D8;
-    unsigned long long rdx = unk150->unk1F0;
-    if (rax == unk150->unk1E0)
-        rax = (unsigned long long)&unk150->unk1F8;
+    unsigned long long rax = unk150->first;
+    unsigned long long rdx = unk150->count;
+    if (rax == unk150->last)
+        rax = (unsigned long long)&unk150->inlineStorage;
     Pair16 pair;
     pair.lo = rax;
     pair.hi = rdx;

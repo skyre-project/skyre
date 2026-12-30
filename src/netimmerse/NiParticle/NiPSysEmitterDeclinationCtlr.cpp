@@ -17,7 +17,7 @@ namespace {
 // Struct_140fade20_nodeOwner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fade20_nodeOwner {
     unsigned char _pad_0[0x168];
-    Struct_140fade20_entry* unk168;  // 168
+    Struct_140fade20_entry* modifierList;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fade20_nodeOwner) == 0x170, "Struct_140fade20_nodeOwner layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_140fade20_entry {
     Struct_140fade20_entry* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fade20_item* unk10;  // 10
+    Struct_140fade20_item* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fade20_entry) == 0x18, "Struct_140fade20_entry layout");
 }
@@ -62,7 +62,7 @@ namespace {
 struct Struct_140fade20_item {
     Struct_140fade20_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fade20_item) == 0x18, "Struct_140fade20_item layout");
 }
@@ -145,15 +145,15 @@ bool NiPSysEmitterDeclinationCtlr::InterpTargetIsCorrectType(NiObjectNET* nodeOw
     Struct_140fade20_result* result;  // src: GUESS (low)  object returned by slot 2
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)nodeOwner))
         goto fail;
-    entry = ((Struct_140fade20_nodeOwner*)nodeOwner)->unk168;
+    entry = ((Struct_140fade20_nodeOwner*)nodeOwner)->modifierList;
     if (!entry)
         goto fail;
     for (;;) {
-        item = entry->unk10;
+        item = entry->modifier;
         entry = entry->next;
         if (item) {
             // match the entry whose key equals this controller's unk50
-            if ((char*)item->unk10 == (char*)(*(void**)&this->modifierName))
+            if ((char*)item->name == (char*)(*(void**)&this->modifierName))
                 break;
         }
         if (!entry)

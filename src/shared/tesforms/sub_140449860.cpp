@@ -10,9 +10,9 @@ namespace {
 struct Struct_140449860_DAT_1431e77a0 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x4];  // +08
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     unsigned long long unk1A0;  // 1A0
 };
@@ -35,9 +35,9 @@ extern "C" void* sub_140449860(void) {
         _Init_thread_header(&AIProcess_ProcessLand_High_guard);
         if (AIProcess_ProcessLand_High_guard == -1) {
             memset((char*)&((Struct_140449860_DAT_1431e77a0*)g_BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IAIWorldLocatio_data)->unk08[0], 0, 0x1a0);
-            *(unsigned long long*)((Struct_140449860_DAT_1431e77a0*)g_BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IAIWorldLocatio_data)->unk0C = 0;
+            *(unsigned long long*)((Struct_140449860_DAT_1431e77a0*)g_BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IAIWorldLocatio_data)->capacity = 0;
             ((Struct_140449860_DAT_1431e77a0*)g_BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IAIWorldLocatio_data)->unk14 = 0;
-            ((Struct_140449860_DAT_1431e77a0*)g_BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IAIWorldLocatio_data)->unk18 = AIProcess_ProcessLand_High_static_data;
+            ((Struct_140449860_DAT_1431e77a0*)g_BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IAIWorldLocatio_data)->sentinel = AIProcess_ProcessLand_High_static_data;
             ((Struct_140449860_DAT_1431e77a0*)g_BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IAIWorldLocatio_data)->unk1A0 = 0;
             atexit(dtor_14178af70);
             _Init_thread_footer(&AIProcess_ProcessLand_High_guard);

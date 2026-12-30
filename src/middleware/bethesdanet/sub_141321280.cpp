@@ -11,7 +11,7 @@ namespace {
 // Struct_141321280_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141321280_v20 {
     unsigned char _pad_0[0x19E8];
-    unsigned long long unk19E8;  // 19E8
+    unsigned long long userKey;  // 19E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141321280_v20) == 0x19F0, "Struct_141321280_v20 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_141321280_hi: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141321280_hi {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141321280_hi) == 0x10, "Struct_141321280_hi layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_141321280_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141321280_v16 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* taskQueue;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141321280_v16) == 0x18, "Struct_141321280_v16 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_141321280_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141321280_v25 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141321280_v25) == 0x128, "Struct_141321280_v25 layout");
 }
@@ -102,7 +102,7 @@ extern "C" void** sub_141321280(void** object /* src: GUESS (low) */, unsigned l
         s.v21 = 0;
         s.v20 = 0;
         (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &s.v20);
-        ((Struct_141321280_v20*)s.v20)->unk19E8 = key;
+        ((Struct_141321280_v20*)s.v20)->userKey = key;
         bnet_UserRegistry_Find((Out*)&s.v22, key);
         if (g_bnet_Account_NoSession == s.v22.lo) {
             bnet_MakeOperation_AndQueueCallback_1f0b0((Proxy*)object, 0x3000000000000LL, &s.v20);
@@ -115,16 +115,16 @@ extern "C" void** sub_141321280(void** object /* src: GUESS (low) */, unsigned l
             sessionCopy.lo = 0;
             sessionCopy.hi = 0;
             if (s.v22.hi)
-                _InterlockedIncrement((volatile long*)((Struct_141321280_hi*)s.v22.hi)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_141321280_hi*)s.v22.hi)->refCount);
             sessionCopy = s.v22;
             Struct_141321280_v25* sessionLoginTask = (Struct_141321280_v25*)bnet_SessionLoginTask_ctor(alloc, &sessionCopy, tokenRef, r9, &taskList, &s.v20);
             Struct_141321280_v16* networkObject = (Struct_141321280_v16*)*(long long*)((char*)bnet_GetGlobalContext() + 0x1a70);
-            void* loginTask = sessionLoginTask ? (void*)&sessionLoginTask->unk120 : 0;
+            void* loginTask = sessionLoginTask ? (void*)&sessionLoginTask->operation : 0;
             bnet_AsyncOperationProxy_ctor_ed4b0(object, (Op*)loginTask);
             long long taskHolder[2];
             taskHolder[0] = (long long)sessionLoginTask;
             taskHolder[1] = (long long)bnet_DeleteObject_1d4f0;
-            (*(void (**)(void*, void*))(networkObject->unk10))(&networkObject->unk10, taskHolder);
+            (*(void (**)(void*, void*))(networkObject->taskQueue))(&networkObject->taskQueue, taskHolder);
         }
     }
     return object;

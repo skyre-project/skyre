@@ -6,11 +6,11 @@ namespace {
 // Struct_1404f3790_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404f3790_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int count;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x308];
-    void* unk318;  // 318
+    void* entries;  // 318  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f3790_self) == 0x320, "Struct_1404f3790_self layout");
 }
@@ -33,17 +33,17 @@ __forceinline void ClearEntry(Entry* e) noexcept {
 }
 
 extern "C" void sub_1404f3790(Struct_1404f3790_self* self) {
-    Entry* p = (Entry*)self->unk318;
+    Entry* p = (Entry*)self->entries;
     if (p) {
-        for (uint32_t n = self->unk04; n; ++p) {
+        for (uint32_t n = self->capacity; n; ++p) {
             --n;
             ClearEntry(p);
         }
-        *(uint64_t*)&self->unk04 = 0;
-        self->unk318 = 0;
-        self->unk0C = 0;
+        *(uint64_t*)&self->capacity = 0;
+        self->entries = 0;
+        self->count = 0;
     } else {
-        *(uint64_t*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(uint64_t*)&self->capacity = 0;
+        self->count = 0;
     }
 }

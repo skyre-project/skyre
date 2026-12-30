@@ -12,9 +12,9 @@ namespace {
 // Struct_1410ed6c0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ed6c0_dst {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    int unk30;                          // 30
-    int unk34;                          // 34
+    unsigned long long items;           // 28  src: GUESS (medium)
+    int count;                          // 30  src: GUESS (medium)
+    int capacityAndFlags;                          // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ed6c0_dst) == 0x38, "Struct_1410ed6c0_dst layout");
 }
@@ -23,8 +23,8 @@ namespace {
 // Struct_1410ed6c0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ed6c0_src {
     unsigned char _pad_0[0x70];
-    long long unk70;                    // 70
-    int unk78;                          // 78
+    long long items;                    // 70  src: GUESS (medium)
+    int count;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_1410ed6c0_src) == 0x80, "Struct_1410ed6c0_src layout");
@@ -38,25 +38,25 @@ extern "C" void sub_1410ed6c0(bhkRefObject* self, hkBallSocketChainCinfo* dst /*
     bhkConstraint_GetCinfo(self, dst);
     hkReferencedObject* src = self->referencedObject;  // src: GUESS (medium) -- source element array owner
     if (src) {
-        int dstCount = (((Struct_1410ed6c0_dst*)dst)->unk34) & 0x3FFFFFFF;  // src: GUESS (medium) -- count masked to 30 bits
-        int srcCount = ((Struct_1410ed6c0_src*)src)->unk78;  // src: GUESS (medium) -- element count of source
+        int dstCount = (((Struct_1410ed6c0_dst*)dst)->capacityAndFlags) & 0x3FFFFFFF;  // src: GUESS (medium) -- count masked to 30 bits
+        int srcCount = ((Struct_1410ed6c0_src*)src)->count;  // src: GUESS (medium) -- element count of source
         if (dstCount < srcCount) {
             int grown = 2 * dstCount;  // src: GUESS (medium) -- doubled capacity
-            int newCapacity = ((Struct_1410ed6c0_src*)src)->unk78;  // src: GUESS (medium) -- requested capacity
+            int newCapacity = ((Struct_1410ed6c0_src*)src)->count;  // src: GUESS (medium) -- requested capacity
             if (srcCount < grown)
                 newCapacity = grown;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &(((Struct_1410ed6c0_dst*)dst)->unk28), newCapacity, 8);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &(((Struct_1410ed6c0_dst*)dst)->items), newCapacity, 8);
         }
-        ((Struct_1410ed6c0_dst*)dst)->unk30 = srcCount;
+        ((Struct_1410ed6c0_dst*)dst)->count = srcCount;
         int index = 0;  // src: GUESS (medium) -- element loop index
-        if (((Struct_1410ed6c0_src*)src)->unk78 > 0) {
+        if (((Struct_1410ed6c0_src*)src)->count > 0) {
             int byteOffset = 0;  // src: GUESS (medium) -- running byte offset, 8 bytes per element
             do {
                 byteOffset += 8;
                 ++index;
-                *(int64_t*)(byteOffset + (int64_t)(((Struct_1410ed6c0_dst*)dst)->unk28) - 8) =
-                    *(int64_t*)(byteOffset + ((Struct_1410ed6c0_src*)src)->unk70 - 8);
-            } while (index < ((Struct_1410ed6c0_src*)src)->unk78);
+                *(int64_t*)(byteOffset + (int64_t)(((Struct_1410ed6c0_dst*)dst)->items) - 8) =
+                    *(int64_t*)(byteOffset + ((Struct_1410ed6c0_src*)src)->items - 8);
+            } while (index < ((Struct_1410ed6c0_src*)src)->count);
         }
     }
 }

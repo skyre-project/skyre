@@ -126,13 +126,13 @@ namespace {
 // Struct_1410983e0_ctorInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410983e0_ctorInfo {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int filterInfo;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;  // 20
+    unsigned long long world;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0xE0];
-    unsigned long long unk108;  // 108
+    unsigned long long shapePhantom;  // 108  src: GUESS (medium)
     unsigned char _pad_110[0x30];
-    unsigned char unk140[0x8];  // 140
+    unsigned char proxyCinfo[0x8];  // 140  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410983e0_ctorInfo) == 0x148, "Struct_1410983e0_ctorInfo layout");
 }
@@ -159,7 +159,7 @@ namespace {
 // Struct_1410983e0_bodyRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410983e0_bodyRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* shape;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410983e0_bodyRef) == 0x18, "Struct_1410983e0_bodyRef layout");
@@ -605,7 +605,7 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
     if (idx < 2) {
         bodyRef = (Struct_1410983e0_bodyRef*)((char**)this->shapes)[(long long)idx];
         if (bodyRef)
-            _InterlockedIncrement((volatile long*)&bodyRef->unk08);
+            _InterlockedIncrement((volatile long*)&bodyRef->refCount);
         // temporary smart pointer released again right away
         releaseRef((char*)bodyRef);
     }
@@ -621,7 +621,7 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
     info.xf[0] = 1.0f;
     info.xf[5] = 1.0f;
     info.xf[10] = 1.0f;
-    info.filterInfo = ((Struct_1410983e0_ctorInfo*)ctorInfo)->unk18;
+    info.filterInfo = ((Struct_1410983e0_ctorInfo*)ctorInfo)->filterInfo;
     info.shape = bodyRef->shape;
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -648,15 +648,15 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
         releaseRef((char*)old);
     }
 
-    unsigned long long ctorInfoField20 = ((Struct_1410983e0_ctorInfo*)ctorInfo)->unk20;
+    unsigned long long ctorInfoField20 = ((Struct_1410983e0_ctorInfo*)ctorInfo)->world;
     if (ctorInfoField20) {
         bhkCachingShapePhantom* cur = this->cachingShapePhantom;
         cur->MoveToWorld((bhkWorld*)ctorInfoField20);
     }
-    ((Struct_1410983e0_ctorInfo*)ctorInfo)->unk108 = (unsigned long long)this->cachingShapePhantom->referencedObject;
+    ((Struct_1410983e0_ctorInfo*)ctorInfo)->shapePhantom = (unsigned long long)this->cachingShapePhantom->referencedObject;
 
     char* sub = (char*)&this->proxy;
-    ((bhkCharacterProxy*)sub)->Init((char*)&((Struct_1410983e0_ctorInfo*)ctorInfo)->unk140[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((bhkCharacterProxy*)sub)->Init((char*)&((Struct_1410983e0_ctorInfo*)ctorInfo)->proxyCinfo[0]);  // class: GUESS (confidence: medium) (read, not recorded)
 
     ahkpCharacterProxy* ownerRef = (ahkpCharacterProxy*)this->proxy.unk10;  // src: GUESS (low)
     if (ownerRef) {

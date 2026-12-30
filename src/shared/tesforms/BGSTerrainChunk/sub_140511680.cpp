@@ -11,7 +11,7 @@ struct Struct_140511680_firstOwner;
 namespace {
 // Struct_140511680_firstOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511680_firstOwner {
-    void* unk00;  // 00
+    void* owner;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511680_firstOwner) == 0x8, "Struct_140511680_firstOwner layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140511680_claimed: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140511680_claimed {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCountAndState;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     void* ownerRef;  // 28  src: GUESS (low)
 };
@@ -55,30 +55,30 @@ extern "C" unsigned int sub_140511680(Opaque_140511680_a1* owner /* src: GUESS (
     for (unsigned int idx = 0; idx < mgr->resourceEntryCount; ++idx) {  // src: GUESS (medium) (entry index)
         Struct_140511680_claimed* entry = ((Struct_140511680_claimed**)mgr->resourceEntries)[idx];  // src: GUESS (medium) (entry array element)
         if (entry && entry != (Struct_140511680_claimed*)g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry &&
-            ((((unsigned int)entry->unk0C) & 0x70000000u) - 0x30000000u & 0xEFFFFFFFu) == 0) {
+            ((((unsigned int)entry->refCountAndState) & 0x70000000u) - 0x30000000u & 0xEFFFFFFFu) == 0) {
             Struct_140511680_claimed* claimed = ((Struct_140511680_claimed**)mgr->resourceEntries)[idx];  // src: GUESS (medium) (same entry, re-read)
-            _InterlockedIncrement((volatile long*)&claimed->unk0C);
+            _InterlockedIncrement((volatile long*)&claimed->refCountAndState);
             Struct_140511680_ownerRef* ownerRef = (Struct_140511680_ownerRef*)claimed->ownerRef;  // src: GUESS (low) (owner pointer block)
             if (ownerRef) {
                 Struct_140511680_firstOwner* firstOwner = ownerRef->firstOwner;  // src: GUESS (low)
                 if (firstOwner) {
-                    if ((Opaque_140511680_a1*)firstOwner->unk00 == owner)
+                    if ((Opaque_140511680_a1*)firstOwner->owner == owner)
                         ++matchCount;
                 }
             }
             BGSTerrainQueueManager* mgrReload = (BGSTerrainQueueManager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium) (manager reloaded after the calls)
-            long rc = claimed->unk0C;  // src: GUESS (medium) (entry refcount)
+            long rc = claimed->refCountAndState;  // src: GUESS (medium) (entry refcount)
             long prevRc;  // src: GUESS (medium) (value seen before each CAS step)
             do {
                 while (1) {
                     prevRc = rc;
                     if (rc == 0x30000001)
                         break;
-                    rc = _InterlockedCompareExchange((volatile long*)&claimed->unk0C, rc - 1, rc);
+                    rc = _InterlockedCompareExchange((volatile long*)&claimed->refCountAndState, rc - 1, rc);
                     if (rc == prevRc)
                         goto LABEL_15;
                 }
-                rc = _InterlockedCompareExchange((volatile long*)&claimed->unk0C, 0x40000000, 0x30000001);
+                rc = _InterlockedCompareExchange((volatile long*)&claimed->refCountAndState, 0x40000000, 0x30000001);
             } while (rc != 0x30000001);
             BSResource_EntryQueue_Push_14ca0(mgrReload->releasedEntryQueue, claimed, mgrReload->activeQueueIndex + 1);
         }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140314430_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140314430_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140314430_entries_2) == 0x10, "Struct_140314430_entries_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140314430_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140314430_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140314430_entries) == 0x18, "Struct_140314430_entries layout");
 }
@@ -49,10 +49,10 @@ extern "C" void sub_140314430(Struct_140314430_self* self /* src: GUESS (high) *
             if (count) {
                 do {
                     --count;
-                    if (entries->unk10) {
+                    if (entries->next) {
                         // release the per-entry resource before clearing its slot
-                        EmptyFunction_14a40(entries, ((Struct_140314430_entries_2*)entries)->unk08);
-                        entries->unk10 = zero;
+                        EmptyFunction_14a40(entries, ((Struct_140314430_entries_2*)entries)->entryValue);
+                        entries->next = zero;
                     }
                     ++entries;
                 } while (count);

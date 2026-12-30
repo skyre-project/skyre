@@ -37,7 +37,7 @@ struct Struct_140218560_chainRoot {
     unsigned char _pad_0[0x68];
     void* next;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x30];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char decalDataName[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140218560_chainRoot) == 0xA8, "Struct_140218560_chainRoot layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_140218560_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140218560_owner {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140218560_owner) == 0x128, "Struct_140218560_owner layout");
@@ -58,7 +58,7 @@ namespace {
 struct Struct_140218560_cur {
     long long next;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long triShape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140218560_cur) == 0x18, "Struct_140218560_cur layout");
 }
@@ -110,11 +110,11 @@ void BipedAnim::RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(long 
         owner = (Struct_140218560_owner*)((long long (*)(void*))(*(const NiObject_vtbl**)obj)->AsNode)(obj);  // class: RECORDED (memory, call not seen)
         if (owner != 0) {
             unsigned long long childIdx = 0;  // src: GUESS (medium)
-            if (owner->unk122 != 0) {
+            if (owner->childCount != 0) {
                 do {
-                    ::BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(this, ((long long**)owner->unk118)[childIdx]);
+                    ::BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(this, ((long long**)owner->children)[childIdx]);
                     childIdx = (unsigned int)(childIdx + 1);
-                } while (childIdx < owner->unk122);
+                } while (childIdx < owner->childCount);
             }
         }
     } else if (*(long long*)&((Struct_140218560_obj*)obj)->unk130 != 0) {
@@ -126,10 +126,10 @@ void BipedAnim::RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(long 
             if (cur == 0)
                 return;
             next = (long long*)cur->next;
-        } while (obj != (long long*)cur->unk10);
+        } while (obj != (long long*)cur->triShape);
         if (cur != 0) {
             chainRoot = (Struct_140218560_chainRoot*)FixedStrings_GetSingleton();
-            NiObjectNET_RemoveExtraData((long long)owner, (long long)&chainRoot->unkA0);
+            NiObjectNET_RemoveExtraData((long long)owner, (long long)&chainRoot->decalDataName);
         }
     }
 }

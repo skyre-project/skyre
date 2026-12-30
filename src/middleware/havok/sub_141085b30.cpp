@@ -15,9 +15,9 @@ namespace {
 // Struct_141085b30_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141085b30_o {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char writeFunction[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141085b30_o) == 0x20, "Struct_141085b30_o layout");
 }
@@ -43,22 +43,22 @@ extern "C" int sub_141085b30(hkPackedNiTriStripsData* triData /* src: GUESS (low
     o = (Struct_141085b30_o*)Obj(outStream);
     elemSize = 4;
     r = Write((char*)o, &triData->unk10, 4, &elemSize, 1);
-    o->unk08 += r;
+    o->position += r;
 
     o = (Struct_141085b30_o*)Obj(outStream);
     r = Write((char*)o, triData->unk20, 20 * triData->unk10, DAT_1420d2218, 7);
     elemSize = 4;
-    o->unk08 += r;
+    o->position += r;
 
     o = (Struct_141085b30_o*)Obj(outStream);
     r = Write((char*)o, &triData->unk14, 4, &elemSize, 1);
     elemSize = 1;
-    o->unk08 += r;
+    o->position += r;
 
     o = (Struct_141085b30_o*)Obj(outStream);
     hasWide = triData->unk30 != nullptr;
     r = Write((char*)o, &hasWide, 1, &elemSize, 1);
-    o->unk08 += r;
+    o->position += r;
 
     o = (Struct_141085b30_o*)Obj(outStream);
     unsigned int n = 3 * triData->unk14;
@@ -76,14 +76,14 @@ extern "C" int sub_141085b30(hkPackedNiTriStripsData* triData /* src: GUESS (low
     }
     r = Write((char*)o, p, n, aux, 1);
     elemSize = 2;
-    o->unk08 += r;
+    o->position += r;
 
     o = (Struct_141085b30_o*)Obj(outStream);
     r = Write((char*)o, &triData->unk18, 2, &elemSize, 1);
-    o->unk08 += r;
+    o->position += r;
 
     o = (Struct_141085b30_o*)Obj(outStream);
     r = Write((char*)o, triData->unk38, 12 * (unsigned int)triData->unk18, DAT_1420d2234, 1);
-    o->unk08 += r;
+    o->position += r;
     return r;
 }

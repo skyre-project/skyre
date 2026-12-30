@@ -5,7 +5,7 @@
 namespace {
 // Struct_140e35800_recordBase_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e35800_recordBase_el {
-    int unk00;                          // 00
+    int kind;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];         // 04
 };
 }
@@ -14,8 +14,8 @@ namespace {
 // Struct_140e35800_recordBase: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e35800_recordBase {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long chars;           // 08  src: GUESS (medium)
+    unsigned long long length;           // 10  src: GUESS (medium)
 };
 }
 
@@ -55,12 +55,12 @@ extern "C" void sub_140e35800(long long ctx /* src: GUESS (low) */, unsigned lon
 LABEL_2:
     if (strBuf[1]) GStringBuffer_AppendChar((char*)strBuf, 0x2Cu);  // append ',' separator when buffer is non-empty
     recordBase = records->recordBase;
-    if (((Struct_140e35800_recordBase_el*)recordBase)[recordIndex].unk00 != 2 || (++recordIndex, recordCount >= recordIndex + 1)) {
-        recordKind = ((Struct_140e35800_recordBase_el*)recordBase)[recordIndex].unk00;
+    if (((Struct_140e35800_recordBase_el*)recordBase)[recordIndex].kind != 2 || (++recordIndex, recordCount >= recordIndex + 1)) {
+        recordKind = ((Struct_140e35800_recordBase_el*)recordBase)[recordIndex].kind;
         recordOffset = 0x18 * recordIndex;
-        if (!recordKind || (recordKind == 1 && ((Struct_140e35800_recordBase*)((char*)recordBase + recordOffset))->unk10 > 2u)) {
-            segLen = ((Struct_140e35800_recordBase*)((char*)recordBase + recordOffset))->unk10;
-            segStart = ((Struct_140e35800_recordBase*)((char*)recordBase + recordOffset))->unk08;
+        if (!recordKind || (recordKind == 1 && ((Struct_140e35800_recordBase*)((char*)recordBase + recordOffset))->length > 2u)) {
+            segLen = ((Struct_140e35800_recordBase*)((char*)recordBase + recordOffset))->length;
+            segStart = ((Struct_140e35800_recordBase*)((char*)recordBase + recordOffset))->chars;
             segCount = segLen - 2;
             segPtr = segStart + 2;
             if (recordKind != 1) {

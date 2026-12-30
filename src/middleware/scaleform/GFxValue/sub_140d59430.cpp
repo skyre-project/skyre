@@ -25,9 +25,9 @@ namespace {
 // Struct_140d59430_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d59430_v3 {
     unsigned char _pad_0[0x118];
-    Struct_140d59430_unk118* unk118;  // 118
+    Struct_140d59430_unk118* pRoot;  // 118  src: GUESS (low) (field of GFxSprite)
     unsigned char _pad_120[0x200];
-    char* unk320;  // 320
+    char* pDrawingAPI;  // 320  src: GUESS (low) (field of GFxSprite)
 };
 static_assert(sizeof(Struct_140d59430_v3) == 0x328, "Struct_140d59430_v3 layout");
 }
@@ -50,18 +50,18 @@ extern "C" long long sub_140d59430(Struct_140d59430_a1* fnCall /* src: GUESS (me
         float r8 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)fnCall, 2), fnCall->Env);
         double d9 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)fnCall, 3), fnCall->Env);
         float r9 = d9;
-        char* drawingContext = ownSprite->unk320;
+        char* drawingContext = ownSprite->pDrawingAPI;
         if (!drawingContext) {
-            char* obj = ownSprite->unk118->unk38;
+            char* obj = ownSprite->pRoot->unk38;
             char* contextMemory = (char*)(*(void* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0xC0, 0);
             if (contextMemory)
                 drawingContext = GFxDrawingContext_ctor(contextMemory);
             else
                 drawingContext = 0;
-            char* previousContext = ownSprite->unk320;
+            char* previousContext = ownSprite->pDrawingAPI;
             if (previousContext)
                 GRefCountNTSImpl_Release(previousContext);
-            ownSprite->unk320 = drawingContext;
+            ownSprite->pDrawingAPI = drawingContext;
         }
         const float k = 20.0f;
         GFxDrawingContext_CurveTo(drawingContext, r6 * k, r7 * k, r8 * k, r9 * k);

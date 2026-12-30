@@ -21,7 +21,7 @@ namespace {
 // Struct_1402170e0_tex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402170e0_tex {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* fileName;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402170e0_tex) == 0x28, "Struct_1402170e0_tex layout");
 }
@@ -40,11 +40,11 @@ namespace {
 // Struct_1402170e0_val: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402170e0_val {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int byteCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* users;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int userCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1402170e0_val) == 0x28, "Struct_1402170e0_val layout");
@@ -161,17 +161,17 @@ bool TexUseMap::BGSTextureUseMap_WriteToFile(const char* name /* src: GUESS (hig
                         FormatString_27190(
                             &str,
                             "%s\t%d bytes\t%i users\r\n",
-                            (const char*)tex->unk20,
-                            val->unk08,
-                            val->unk20);
+                            (const char*)tex->fileName,
+                            val->byteCount,
+                            val->userCount);
                         BSFile_Write_bf6a0(&file, &str.data, 1);
 
                         char** it = nullptr;  // src: GUESS (medium)
-                        if (val->unk20)
-                            it = (char**)val->unk10;
+                        if (val->userCount)
+                            it = (char**)val->users;
                         while (true) {
-                            uint32_t n = val->unk20;  // src: GUESS (medium)
-                            char** end = n ? ((char**)val->unk10 + n) : nullptr;  // src: GUESS (medium)
+                            uint32_t n = val->userCount;  // src: GUESS (medium)
+                            char** end = n ? ((char**)val->users + n) : nullptr;  // src: GUESS (medium)
                             if (it == end)
                                 break;
                             TESForm* user = (TESForm*)*it++;  // src: GUESS (medium)

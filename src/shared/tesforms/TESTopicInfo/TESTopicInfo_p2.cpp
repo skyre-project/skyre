@@ -21,7 +21,7 @@ namespace {
 struct Struct_1403f3300_curNode {
     unsigned char _pad_0[0x30];
     char* idleResult;                        // 30  src: GUESS (low)
-    char* unk38;                        // 38
+    char* otherIdle;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f3300_curNode) == 0x40, "Struct_1403f3300_curNode layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1403f3300_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f3300_newNode {
     unsigned char _pad_0[0x40];
-    Struct_1403f3300_newNode* unk40;  // 40
+    Struct_1403f3300_newNode* next;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f3300_newNode) == 0x48, "Struct_1403f3300_newNode layout");
 }
@@ -180,7 +180,7 @@ char** TESTopicInfo::GetResponseList(char** apList /* name src: FO4_PDB */) {
                     char* newNode = (char*)(new ResponseNodeInlined());  // src: GUESS (medium)
                     TESTopicInfo_ResponseData_assign(newNode, (char*)respIter);
                     if (prevNode) {
-                        *(char**)&prevNode->unk40 = newNode;
+                        *(char**)&prevNode->next = newNode;
                     } else {
                         Struct_1403f3300* tail = (Struct_1403f3300*)*apList;  // src: GUESS (medium) list tail
                         if (tail) {
@@ -262,7 +262,7 @@ char** TESTopicInfo::GetResponseList(char** apList /* name src: FO4_PDB */) {
                                 TESForm* idleForm2 = TESForm_GetFormByNumericID(idleFormId2);  // src: GUESS (medium)
                                 if (idleForm2 && idleForm2->formType == FormType::kIdle)
                                     idleResult2 = (char*)idleForm2;
-                                curNode->unk38 = idleResult2;
+                                curNode->otherIdle = idleResult2;
                             }
                             break;
                         default:

@@ -10,12 +10,12 @@ namespace {
 struct Struct_14014fff0_a1 {
     char* unk00;                        // 00
     unsigned char _pad_8[0x28];
-    char* unk30;                        // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    char* fullName;                        // 30  src: GUESS (medium)
+    unsigned char fullNameText[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* keywordForm;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x10];
     unsigned char effects[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char effectCount[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014fff0_a1) == 0x70, "Struct_14014fff0_a1 layout");
 }
@@ -34,14 +34,14 @@ extern "C" char* sub_14014fff0(Struct_14014fff0_a1* self /* src: GUESS (medium) 
 {
     MagicItem* const self_ = (MagicItem*)self;
     self_->TESBoundObject::Construct();
-    self->unk30 = TESFullName_vftable;
-    BGSLocalizedString_ctor((char*)&self->unk38);
-    BGSKeywordForm_ctor((char*)&self->unk40);
+    self->fullName = TESFullName_vftable;
+    BGSLocalizedString_ctor((char*)&self->fullNameText);
+    BGSKeywordForm_ctor((char*)&self->keywordForm);
     self->unk00 = MagicItem_vftable;
-    self->unk30 = MagicItem_vftable_TESFullName;
-    self->unk40 = MagicItem_vftable_BGSKeywordForm;
+    self->fullName = MagicItem_vftable_TESFullName;
+    self->keywordForm = MagicItem_vftable_BGSKeywordForm;
     BSTArrayHeapAllocator_ctor((char*)&self->effects);
-    BSTArrayBase_ctor((char*)&self->unk68);
+    BSTArrayBase_ctor((char*)&self->effectCount);
     self_->hostileCount = 0;
     *(long long*)&self_->avEffectSetting = 0;
     *(int*)&self_->preloadCount = 0;

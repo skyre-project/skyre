@@ -25,7 +25,7 @@ namespace {
 // Struct_14049a7e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049a7e0_this {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0x4];  // E4  src: SHAPE (embedded object: address only)
+    unsigned char targetHandle[0x4];  // E4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049a7e0_this) == 0xE8, "Struct_14049a7e0_this layout");
 }
@@ -100,9 +100,9 @@ namespace {
 // Struct_14049a7e0_blk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049a7e0_blk {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* location;                        // 08  src: GUESS (medium)
+    void* otherLocation;                        // 10  src: GUESS (low)
+    void* dialogueLocation;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049a7e0_blk) == 0x20, "Struct_14049a7e0_blk layout");
 }
@@ -177,19 +177,19 @@ long long TESPackage::GetSecondLocationWorld(Actor* actor /* src: GUESS (medium)
         unsigned char packType = this->packData.packType;  // src: GUESS (high) record type byte
         PackageLocation* desc;  // src: GUESS (medium) descriptor selected by type
         if (packType == 0xF || packType == 0x1C)
-            desc = (PackageLocation*)blk->unk18;
+            desc = (PackageLocation*)blk->dialogueLocation;
         else if (packType == 3)
-            desc = (PackageLocation*)blk->unk08;
+            desc = (PackageLocation*)blk->location;
         else if (packType == 2)
-            desc = (PackageLocation*)blk->unk08;
+            desc = (PackageLocation*)blk->location;
         else if (packType == 9)
-            desc = (PackageLocation*)blk->unk08;
+            desc = (PackageLocation*)blk->location;
         else if (packType == 8)
-            desc = (PackageLocation*)blk->unk08;
+            desc = (PackageLocation*)blk->location;
         else if (packType == 1)
-            desc = (PackageLocation*)blk->unk08;
+            desc = (PackageLocation*)blk->location;
         else if (packType == 0x10)
-            desc = (PackageLocation*)blk->unk10;
+            desc = (PackageLocation*)blk->otherLocation;
         else
             goto fallback;
 
@@ -229,7 +229,7 @@ long long TESPackage::GetSecondLocationWorld(Actor* actor /* src: GUESS (medium)
                 if (((char*)actor) != g_pPlayer || this->packData.packType != 0x1C)
                     return out;
                 Ref ref;  // src: GUESS (medium) ref-counted temp for handle lookup
-                BSPointerHandleManagerInterface_GetSmartPointer(((Struct_14049a7e0_this*)this)->unkE4, &ref);
+                BSPointerHandleManagerInterface_GetSmartPointer(((Struct_14049a7e0_this*)this)->targetHandle, &ref);
                 if (ref.p)
                     out = TESObjectREFR_GetWorldSpace(ref.p);
                 return out;

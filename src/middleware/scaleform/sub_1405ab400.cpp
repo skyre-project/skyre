@@ -8,7 +8,7 @@
 namespace {
 // Struct_1405ab400_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ab400_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_1405ab400_data_el) == 0x28, "Struct_1405ab400_data_el layout");
@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_1405ab400_data_el) == 0x28, "Struct_1405ab400_data_e
 namespace {
 // Struct_1405ab400_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ab400_v8 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int contentIdLow;                 // 00  src: GUESS (low)
+    unsigned int contentIdHigh;                 // 04  src: GUESS (low)
+    void* entryName;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* entryTitle;  // 18  src: GUESS (low)
 };
@@ -47,7 +47,7 @@ extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) 
         if (namedEntry->vf5()) {
             bpl = true;
             for (unsigned i = 0; i < namedEntry->unkE0.size; ++i) {
-                Struct_1405ab400_v8* unk00 = (Struct_1405ab400_v8*)((Struct_1405ab400_data_el*)namedEntry->unkE0.data)[(size_t)i].unk00;
+                Struct_1405ab400_v8* unk00 = (Struct_1405ab400_v8*)((Struct_1405ab400_data_el*)namedEntry->unkE0.data)[(size_t)i].entries;
                 // retail: ONE record at rsp+0x28 {u32 a, u32 b, BSString +8, BSString +0x18}; sub_1405891d0 / sub_14125ad10 read it through v14
                 struct {
                     unsigned v14[2];
@@ -56,13 +56,13 @@ extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) 
                 } rec14 = {};
                 static_assert(sizeof(rec14) == 0x28, "rec14");
                 unsigned* contentId = rec14.v14;
-                contentId[0] = unk00->unk00;
-                contentId[1] = unk00->unk04;
+                contentId[0] = unk00->contentIdLow;
+                contentId[1] = unk00->contentIdHigh;
                 BSStr& text = rec14.v15;
                 text.p = 0;
                 text.n = 0;
                 const char* unk08 = str_Empty_19;
-                if (unk00->unk08) unk08 = (const char*)unk00->unk08;
+                if (unk00->entryName) unk08 = (const char*)unk00->entryName;
                 BSString_Set_0d710(&text, unk08, 0);
                 BSStr& nameText = rec14.v17;
                 nameText.p = 0;

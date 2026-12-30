@@ -71,8 +71,8 @@ static_assert(sizeof(Struct_140184890_list) == 0x18, "Struct_140184890_list layo
 namespace {
 // Struct_140184890_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140184890_newNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long reference;           // 00  src: GUESS (medium)
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140184890_newNode) == 0x10, "Struct_140184890_newNode layout");
 }
@@ -201,22 +201,22 @@ unsigned long long* ExtraLitWaterRefs::AddReference(u64 key /* src: GUESS (mediu
     return cur;  // src: GUESS (low)
 LABEL_4:
     if (key) {
-        if (head->unk00) {
+        if (head->reference) {
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             unsigned long long* node = (unsigned long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
             Struct_140184890_newNode* newNode = (Struct_140184890_newNode*)node;  // src: GUESS (medium)
             if (node) {
-                *node = head->unk00;
+                *node = head->reference;
                 node[1] = 0;
             } else {
                 newNode = nullptr;
             }
-            cur = (unsigned long long*)head->unk08;
-            newNode->unk08 = (unsigned long long)cur;
-            head->unk08 = (unsigned long long)newNode;
+            cur = (unsigned long long*)head->next;
+            newNode->next = (unsigned long long)cur;
+            head->next = (unsigned long long)newNode;
         }
-        head->unk00 = key;
+        head->reference = key;
     }
     return cur;  // src: GUESS (low)
 }

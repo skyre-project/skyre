@@ -6,7 +6,7 @@ namespace {
 // Struct_1414952c0_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414952c0_lhs {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int packedBits;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414952c0_lhs) == 0x10, "Struct_1414952c0_lhs layout");
@@ -28,11 +28,11 @@ struct TmpGuard {
 extern "C" void sub_1414952c0(Struct_1414952c0_lhs* lhs /* src: GUESS (low) */, Struct_1414952c0_lhs* rhs /* src: GUESS (low) */) {
     TmpGuard g;  // src: GUESS (medium) scratch copy of rhs
     BSFixedString_ctor_b1040(&g.saved, rhs);
-    g.bits = rhs->unk08;
+    g.bits = rhs->packedBits;
     BSFixedString_assign_b11e0(rhs, lhs);
     // swap the low 9 bits of the +8 field between rhs and lhs
-    rhs->unk08 ^= (rhs->unk08 ^ lhs->unk08) & 0x1FF;
-    rhs->unk08 = lhs->unk08 ^ ((rhs->unk08 ^ lhs->unk08) & 0x1FF);
+    rhs->packedBits ^= (rhs->packedBits ^ lhs->packedBits) & 0x1FF;
+    rhs->packedBits = lhs->packedBits ^ ((rhs->packedBits ^ lhs->packedBits) & 0x1FF);
     BSFixedString_assign_b11e0(lhs, &g);
-    lhs->unk08 = g.bits;
+    lhs->packedBits = g.bits;
 }

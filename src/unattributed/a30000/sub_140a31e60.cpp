@@ -14,12 +14,12 @@ namespace {
 // Struct_140a31e60_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a31e60_functor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int castId;                 // 0C  src: GUESS (low)
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    void* scroll;                        // 10  src: GUESS (medium)
+    unsigned int casterHandle;                 // 18  src: GUESS (low)
+    unsigned int targetHandle;                 // 1C  src: GUESS (low)
+    void* virtualMachine;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a31e60_functor) == 0x28, "Struct_140a31e60_functor layout");
 }
@@ -57,13 +57,13 @@ extern "C" unsigned int sub_140a31e60(BSScript__Internal__VirtualMachine* self /
     if (functor) {
         unsigned* outA = srcA->GetHandle(&tmpA);  // src: GUESS (low)
         unsigned* outB = srcB->GetHandle(&tmpB);  // src: GUESS (low)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->castId = castId;
         functor->unk00 = SkyrimScript_ScrollCastFunctor_vftable;
-        functor->unk10 = target;
-        functor->unk18 = *outB;
-        functor->unk1C = *outA;
-        functor->unk20 = self;
+        functor->scroll = target;
+        functor->casterHandle = *outB;
+        functor->targetHandle = *outA;
+        functor->virtualMachine = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);
     } else {
@@ -71,7 +71,7 @@ extern "C" unsigned int sub_140a31e60(BSScript__Internal__VirtualMachine* self /
     }
     slots[0] = functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     bool dispatched = SkyrimVM_QueueRenderSafeCall(GameVM_pInstance, slots);  // src: GUESS (low)
     return (unsigned int)(bool)(dispatched);
 }

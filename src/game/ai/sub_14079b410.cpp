@@ -5,10 +5,10 @@ namespace {
 // Struct_14079b410_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079b410_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* entries;                        // 08  src: GUESS (medium)
     unsigned int allocCapacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14079b410_self) == 0x20, "Struct_14079b410_self layout");
@@ -25,9 +25,9 @@ extern "C" bool sub_14079b410(Struct_14079b410_self* self, unsigned int newCount
     unsigned int curCount;  // src: GUESS (medium)
     if (newCount == 0) {
         // Clearing: destruct every element before resetting the count.
-        char* elem = self->unk08;  // src: GUESS (medium)
+        char* elem = self->entries;  // src: GUESS (medium)
         if (elem) {
-            unsigned int capacity = self->unk18;  // src: GUESS (medium)
+            unsigned int capacity = self->count;  // src: GUESS (medium)
             if (capacity) {
                 unsigned int remaining = capacity;  // src: GUESS (medium)
                 do {
@@ -39,7 +39,7 @@ extern "C" bool sub_14079b410(Struct_14079b410_self* self, unsigned int newCount
         }
         goto done;
     }
-    curCount = self->unk18;
+    curCount = self->count;
     if (newCount == curCount)
         goto done;
     {
@@ -59,11 +59,11 @@ extern "C" bool sub_14079b410(Struct_14079b410_self* self, unsigned int newCount
             ok = BSScrapArrayAllocator_Allocate(self, newCount, 0x40);  // src: GUESS (low)
         if (!ok)
             return false;
-        curCount = self->unk18;
+        curCount = self->count;
     }
 grow:
     BSTArray_ConstructDefaultItems_9aa40(self, curCount, newCount - curCount);
 done:
-    self->unk18 = newCount;
+    self->count = newCount;
     return ok;  // src: GUESS (low)
 }

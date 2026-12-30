@@ -8,7 +8,7 @@ namespace {
 // Struct_1404ddd90_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ddd90_handle {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404ddd90_handle) == 0x10, "Struct_1404ddd90_handle layout");
@@ -18,10 +18,10 @@ namespace {
 // Struct_1404ddd90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ddd90_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char refObjectBase[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refCount[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ddd90_entry) == 0x38, "Struct_1404ddd90_entry layout");
 }
@@ -34,10 +34,10 @@ namespace {
 // Struct_1404ddd90_scrap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ddd90_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ddd90_scrap) == 0x20, "Struct_1404ddd90_scrap layout");
 }
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_1404ddd90_target) == 0x8, "Struct_1404ddd90_target l
 namespace {
 // Struct_1404ddd90_srcList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ddd90_srcList {
-    void* unk00;  // 00
+    void* navMeshes;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -82,29 +82,29 @@ extern "C" void sub_1404ddd90(Struct_1404ddd90_srcList* srcList /* src: GUESS (l
     LockGuard g;
     unsigned entryCount = srcList->entryCount;  // src: GUESS (medium)
     if (entryCount) {
-        char** iter = (char**)srcList->unk00;  // src: GUESS (medium)
+        char** iter = (char**)srcList->navMeshes;  // src: GUESS (medium)
         char** last = iter + entryCount;  // src: GUESS (medium)
         for (; iter != last; ++iter) {
             Struct_1404ddd90_entry* entry = (Struct_1404ddd90_entry*)*iter;  // src: GUESS (medium)
             // Skip entries carrying flag bit 5.
-            if (!(((entry->unk10) >> 5) & 1)) {
-                Struct_1404ddd90_handle* handle = (Struct_1404ddd90_handle*)(entry ? (char*)&entry->unk28 : 0);  // src: GUESS (low)
+            if (!(((entry->formFlags) >> 5) & 1)) {
+                Struct_1404ddd90_handle* handle = (Struct_1404ddd90_handle*)(entry ? (char*)&entry->refObjectBase : 0);  // src: GUESS (low)
                 if (entry)
-                    _InterlockedIncrement((volatile long*)&entry->unk30);
+                    _InterlockedIncrement((volatile long*)&entry->refCount);
                 Struct_1404ddd90_scrap* scrap = target->scrap;  // src: GUESS (medium)
                 void* allocArgs[2];  // src: GUESS (low)
                 allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 allocArgs[1] = scrap;
-                unsigned slot = BSTArrayBase_AddUninitialized(&scrap->unk18, allocArgs,  // src: GUESS (low)
-                                                              scrap->unk10, 8);  // src: GUESS (low)
+                unsigned slot = BSTArrayBase_AddUninitialized(&scrap->count, allocArgs,  // src: GUESS (low)
+                                                              scrap->capacity, 8);  // src: GUESS (low)
                 allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (slot != 0xFFFFFFFF) {
-                    ((void**)scrap->unk08)[(size_t)slot] = handle;
+                    ((void**)scrap->entries)[(size_t)slot] = handle;
                     if (handle)
-                        _InterlockedIncrement((volatile long*)&handle->unk08);
+                        _InterlockedIncrement((volatile long*)&handle->refCount);
                 }
                 // Drop the temporary reference taken above; destroy when it was the last one.
-                if (handle && _InterlockedExchangeAdd((volatile long*)&handle->unk08, -1) == 1)
+                if (handle && _InterlockedExchangeAdd((volatile long*)&handle->refCount, -1) == 1)
                     ((PolymorphicObject*)handle)->DeletingDtor(1);
             }
         }

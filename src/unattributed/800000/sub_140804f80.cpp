@@ -19,7 +19,7 @@ namespace {
 // Struct_140804f80_refPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140804f80_refPtr {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 // Opaque_140ebb070_first: an object the code only passes on; src: SHAPE (class not known)
@@ -28,9 +28,9 @@ struct Opaque_140ebb070_first;
 namespace {
 // Struct_140804f80_newSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140804f80_newSlot {
-    float unk00;  // 00
+    float damage;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long target;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140804f80_newSlot) == 0x10, "Struct_140804f80_newSlot layout");
 }
@@ -74,12 +74,12 @@ extern "C" void sub_140804f80(float value /* src: GUESS (medium) */, s64* refPtr
             slotPtr->unk08 = 0;
         }
         Struct_140804f80_newSlot* newSlot = (Struct_140804f80_newSlot*)ARRAY_ELEMENT(Struct_140804f80_DAT_1432529b0_el, g_HealthDamageFunctor_QueueDamageEntry_data, slotIndex);  // src: GUESS (low)
-        newSlot->unk00 = value;
-        newSlot->unk08 = savedPtr;
+        newSlot->damage = value;
+        newSlot->target = savedPtr;
         ((void (*)(char**, void*, void*, void*))BSJobs_JobList_AddJob)((char**)g_Projectile_Manager_ctor_ptr, (void*)Projectile_ProcessUpdateJob, (void*)slotIndex, nullptr);
         if (*refPtr) {
             char* refObj = (char*)(*refPtr) + 0x20;  // src: GUESS (low)
-            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&((Struct_140804f80_refPtr*)(*refPtr))->unk28[0], -1);  // src: GUESS (low)  // drop the ref taken earlier
+            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&((Struct_140804f80_refPtr*)(*refPtr))->refCount[0], -1);  // src: GUESS (low)  // drop the ref taken earlier
             if (((unsigned)(oldRefCount - 1) & 0x3FF) == 0)
                 ((NiRefObject*)refObj)->DeleteThis();  // last release: destroy via vtable slot 1
         }

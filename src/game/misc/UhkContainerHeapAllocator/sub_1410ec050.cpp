@@ -12,7 +12,7 @@ namespace {
 struct Struct_1410ec050_next {
     unsigned char _pad_0[0x608];
     Struct_1410ec050_prev* prev;      // 608  src: GUESS (medium)
-    Struct_1410ec050_next* unk610;      // 610
+    Struct_1410ec050_next* next;      // 610  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ec050_next) == 0x618, "Struct_1410ec050_next layout");
 }
@@ -31,7 +31,7 @@ namespace {
 struct Struct_1410ec050_node {
     unsigned char _pad_0[0x608];
     void* prev;                       // 608  src: GUESS (low)
-    void* unk610;                       // 610
+    void* next;                       // 610  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ec050_node) == 0x618, "Struct_1410ec050_node layout");
 }
@@ -54,13 +54,13 @@ extern "C" long long sub_1410ec050(Struct_1410ec050_container* self /* src: GUES
         do {
             Struct_1410ec050_node* node = (Struct_1410ec050_node*)container->next;  // src: GUESS (medium)
             Struct_1410ec050_prev* prev = (Struct_1410ec050_prev*)node->prev;  // src: GUESS (medium)
-            char* next = (char*)node->unk610;  // src: GUESS (medium)
+            char* next = (char*)node->next;  // src: GUESS (medium)
             // unlink node from the list: fix predecessor, or the head if it was first
             if (prev)
                 *(char**)&prev->next = next;
             else
                 container->next = next;
-            Struct_1410ec050_next* nextLink = (Struct_1410ec050_next*)node->unk610;  // src: GUESS (low)
+            Struct_1410ec050_next* nextLink = (Struct_1410ec050_next*)node->next;  // src: GUESS (low)
             if (nextLink)
                 *(char**)&nextLink->prev = (char*)node->prev;
             // release the node back to the heap allocator (vtable slot 2)

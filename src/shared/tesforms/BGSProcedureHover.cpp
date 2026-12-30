@@ -50,7 +50,7 @@ namespace {
 // Struct_1404748b0_argRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404748b0_argRef {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long parameterContext;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404748b0_argRef) == 0x18, "Struct_1404748b0_argRef layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_1404748b0_offsetObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404748b0_offsetObj {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float heightOffset;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404748b0_offsetObj) == 0x18, "Struct_1404748b0_offsetObj layout");
@@ -78,8 +78,8 @@ namespace {
 // Struct_1404748b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404748b0_node {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long location;                    // 08  src: GUESS (medium)
+    long long pathRequest;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404748b0_node) == 0x18, "Struct_1404748b0_node layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_140474d60_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140474d60_unk00 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long parameterContext;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140474d60_unk00) == 0x18, "Struct_140474d60_unk00 layout");
 }
@@ -370,12 +370,12 @@ void BGSProcedureHover::InitActorLocation(Struct_1404748b0* arContext /* name sr
         return;
     }
     Struct_1404748b0_node* node = (Struct_1404748b0_node*)arContext->execState;  // src: GUESS (medium)
-    long long nodeChild = node->unk08;  // src: GUESS (medium)
+    long long nodeChild = node->location;  // src: GUESS (medium)
     if (!nodeChild || !(*(unsigned char (**)(long long))(*(long long*)nodeChild + 0x90))(nodeChild))
         ((void (*)(long long, long long**))(*(const BGSProcedureHover_vtbl**)this)->InitExecState)((long long)this, (long long**)arContext);
-    long long readyChild = node->unk08;  // src: GUESS (medium)
+    long long readyChild = node->location;  // src: GUESS (medium)
     if (readyChild && (*(unsigned char (**)(long long))(*(long long*)readyChild + 0x90))(readyChild)) {
-        long long target = node->unk08;  // src: GUESS (medium)
+        long long target = node->location;  // src: GUESS (medium)
         Actor* owner = (Actor*)(*(long long*)arContext->params);  // src: GUESS (medium)
         Struct_1404748b0_node* ownerPair = (Struct_1404748b0_node*)arContext->execState;  // src: GUESS (low)
         float* targetPos = (float*)(*(long long (**)(long long))(*(long long*)target + 0x38))(target);  // src: GUESS (low)
@@ -386,8 +386,8 @@ void BGSProcedureHover::InitActorLocation(Struct_1404748b0* arContext /* name sr
         float posZ = targetPos[2];  // src: GUESS (low)
         Struct_1404748b0_argRef* argRef = (Struct_1404748b0_argRef*)arContext->params;  // src: GUESS (low)
         pos[2] = posZ;
-        Struct_1404748b0_offsetObj* offsetObj = (Struct_1404748b0_offsetObj*)BGSProcedureBase_ParameterArray_GetParam((long long)this + 8, 1u, argRef->unk10);  // src: GUESS (low)
-        float offsetZ = offsetObj ? offsetObj->unk10 : 0.0f;  // src: GUESS (low)
+        Struct_1404748b0_offsetObj* offsetObj = (Struct_1404748b0_offsetObj*)BGSProcedureBase_ParameterArray_GetParam((long long)this + 8, 1u, argRef->parameterContext);  // src: GUESS (low)
+        float offsetZ = offsetObj ? offsetObj->heightOffset : 0.0f;  // src: GUESS (low)
         pos[2] = pos[2] + offsetZ;
         TESObjectREFR_SetLocationOnReference((Obj*)owner, pos);
         long long navA = (*(long long (**)(long long))(*(long long*)target + 0x40))(target);  // src: GUESS (low)
@@ -406,9 +406,9 @@ void BGSProcedureHover::InitActorLocation(Struct_1404748b0* arContext /* name sr
         owner->StartFlight(3);
         owner->MoveRefToNewSpace((long long*)navA, (long long*)navB);
         // Release the refcounted child held in ownerPair[2].
-        long long held = ownerPair->unk10;  // src: GUESS (medium)
+        long long held = ownerPair->pathRequest;  // src: GUESS (medium)
         if (held) {
-            ownerPair->unk10 = 0;
+            ownerPair->pathRequest = 0;
             if (_InterlockedExchangeAdd((volatile long*)(held + 8), -1) == 1)
                 ((PolymorphicObject*)held)->DeletingDtor(1);
         }
@@ -556,7 +556,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
     pos.y = posPtr[1];
     pos.z = posPtr[2];
 
-    Struct_140474d60_v9* offsetInput = (Struct_140474d60_v9*)((long long (*)(char* a1, unsigned hoverContext, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1u, ((Struct_140474d60_unk00*)hoverContext->unk00)->unk10);
+    Struct_140474d60_v9* offsetInput = (Struct_140474d60_v9*)((long long (*)(char* a1, unsigned hoverContext, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1u, ((Struct_140474d60_unk00*)hoverContext->unk00)->parameterContext);
     float offsetZ = 0.0f;
     if (offsetInput)
         offsetZ = offsetInput->offsetZ;

@@ -31,7 +31,7 @@ namespace {
 // Struct_1414bc550_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bc550_refBlock {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414bc550_refBlock) == 0x10, "Struct_1414bc550_refBlock layout");
 }
@@ -116,7 +116,7 @@ extern "C" char sub_1414bc550(Struct_1414bc550_self* self /* src: GUESS (medium)
     slot2 = nullptr;
     int initOut = 0;  // src: GUESS (low) (out-param of 141488850)
     char* const objBuf = obj;  // src: GUESS (medium) (request object base)
-    BSScript_ObjectBindPolicy_GetInitialPropertyValues(self->objectBindPolicy, handle, &refBlock->unk08, objBuf, &initOut);
+    BSScript_ObjectBindPolicy_GetInitialPropertyValues(self->objectBindPolicy, handle, &refBlock->name, objBuf, &initOut);
     BSScript_Object_Reset(target->ptr, (int)spanPair - (int)(spanPair >> 32));
     (*(void (**)(void*, void*, void*, int))(self->unk10)->unk50)(&self->unk10, target, objBuf, 0);
     {

@@ -11,8 +11,8 @@ struct Opaque_1406629f0_ctx;
 namespace {
 // Struct_1406629f0_guardObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406629f0_guardObj {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406629f0_guardObj) == 0x8, "Struct_1406629f0_guardObj layout");
 }
@@ -146,13 +146,13 @@ extern "C" int sub_1406629f0(BSTEventSource* self, Opaque_1406629f0_ctx* ctx /* 
         if (guardObj) {
             _mm_lfence();
             result = GetCurrentThreadId();
-            if (guardObj->unk00 == result) {
-                if (guardObj->unk04 == 1) {
-                    guardObj->unk00 = 0;
+            if (guardObj->ownerThread == result) {
+                if (guardObj->lockCount == 1) {
+                    guardObj->ownerThread = 0;
                     _mm_mfence();
-                    result = _InterlockedCompareExchange((volatile long*)&guardObj->unk04, 0, 1);
+                    result = _InterlockedCompareExchange((volatile long*)&guardObj->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&guardObj->unk04);
+                    _InterlockedDecrement((volatile long*)&guardObj->lockCount);
                 }
             }
         }

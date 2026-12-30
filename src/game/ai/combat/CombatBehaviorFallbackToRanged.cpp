@@ -21,7 +21,7 @@ namespace {
 // Struct_140884330_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140884330_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140884330_unk158) == 0x28, "Struct_140884330_unk158 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140884330_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140884330_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140884330_ptr_tls6a0) == 0x160, "Struct_140884330_ptr_tls6a0 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140884660_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140884660_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140884660_unk158) == 0x28, "Struct_140884660_unk158 layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140884660_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140884660_p2 {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float position;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140884660_p2) == 0x58, "Struct_140884660_p2 layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_140884660_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140884660_ctx {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140884660_ctx) == 0x160, "Struct_140884660_ctx layout");
 }
@@ -108,7 +108,7 @@ struct Struct_140884660_mgr {
     unsigned char _pad_0[0x28];
     unsigned int firstId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* firstActor;  // D0  src: GUESS (low)
 };
@@ -187,7 +187,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
     SKD_FN(140884330);
     clib::BSTArray<void>* result /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     Struct_140882580* tlsBase = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium) thread-local base
-    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140884330_unk158*)tlsBase->unk158)->unk20;  // src: GUESS (medium) combat context
+    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140884330_unk158*)tlsBase->unk158)->context;  // src: GUESS (medium) combat context
 
     HandlePair pair1;  // src: GUESS (low)
     Actor* subject;  // src: GUESS (medium) first ref, the actor fleeing
@@ -210,7 +210,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
     }
     guard1.ptr = (char*)subject;
 
-    CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140884330_unk158*)tlsBase->unk158)->unk20;  // src: GUESS (medium)
+    CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140884330_unk158*)tlsBase->unk158)->context;  // src: GUESS (medium)
     HandlePair pair2;  // src: GUESS (low)
     TESObjectREFR* target;  // src: GUESS (medium) second ref, the threat to flee from
     unsigned handle2;  // src: GUESS (medium)
@@ -266,7 +266,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
                 pos[2] = subjectZ + nz * rem;
 
                 float rad = CombatPath_CalculateSpeed_d9bb0((char*)subject, 1, 1);  // src: GUESS (low) search radius
-                CombatController* pathCtx = (CombatController*)(*(char**)(((Struct_140884330_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20));  // src: GUESS (medium)
+                CombatController* pathCtx = (CombatController*)(*(char**)(((Struct_140884330_ptr_tls6a0*)ptr_tls6a0)->controller + 0x20));  // src: GUESS (medium)
                 if (CombatController_CheckStraightPath(pathCtx, pos, rad, kFloat_Neg1)) {
                     CombatPathT* req = (CombatPathT*)CombatPathUtilities_CreateStraightPath(subject, (int*)pos, kFloat_Neg1_copy2, 1);  // src: GUESS (medium) path request
                     BSTSmartPointer_CombatPath_Set((volatile long**)result, (volatile long*)req);
@@ -309,12 +309,12 @@ void CombatBehaviorFallbackToRanged::Update() {
         Temp27 anchor;  // src: GUESS (low)
         if ((unsigned char)CombatPath_GetPathDestination(*(void**)timer, &anchor)) {
             Struct_140884660_ctx* ctx = (Struct_140884660_ctx*)tls_6a0;  // src: GUESS (medium)
-            Struct_140884660_mgr* mgr = (Struct_140884660_mgr*)((Struct_140884660_unk158*)ctx->unk158)->unk20;  // src: GUESS (medium)
+            Struct_140884660_mgr* mgr = (Struct_140884660_mgr*)((Struct_140884660_unk158*)ctx->controller)->context;  // src: GUESS (medium)
 
             HandlePair_140884660 firstPair;  // src: GUESS (low)
             char* firstActor;  // src: GUESS (medium)
             unsigned firstId;  // src: GUESS (medium)
-            if (mgr->unkC8) {
+            if (mgr->useActorPointers) {
                 firstActor = (char*)mgr->firstActor;
                 firstId = 0;
             } else {
@@ -342,7 +342,7 @@ void CombatBehaviorFallbackToRanged::Update() {
             // distance check: only proceed when the target has moved beyond the scaled bound radius
             float r = Actor_GetBoundRadius(firstCoords) * kFloat_1p5;  // src: GUESS (medium) bound radius scaled
             if ((dx * dx + dy * dy + dz * dz) > (r * r)) {
-                Struct_140877130* mgr2 = (Struct_140877130*)*(char**)(((Struct_140884660_ctx*)tls_6a0)->unk158 + 0x20);  // src: GUESS (medium)
+                Struct_140877130* mgr2 = (Struct_140877130*)*(char**)(((Struct_140884660_ctx*)tls_6a0)->controller + 0x20);  // src: GUESS (medium)
                 HandlePair_140884660 secondPair;  // src: GUESS (low)
                 Struct_140884660_p2* secondActor;  // src: GUESS (medium)
                 unsigned secondId;  // src: GUESS (medium)
@@ -367,7 +367,7 @@ void CombatBehaviorFallbackToRanged::Update() {
                 }
                 (void)raw2;
 
-                float* pos2 = &secondActor->unk54;  // src: GUESS (medium) target position
+                float* pos2 = &secondActor->position;  // src: GUESS (medium) target position
                 // line-of-sight and vertex-angle checks; failing either resets the path via Ascend
                 if (CombatUtilities_IsActorMovingToward(firstCoords, pos2) ||
                     !CombatUtilities_CheckMovementAngle(firstCoords + 0x15, anchor.data, pos2, fCombatFallbackMaxAngle * kFloat_0p01745329)) {

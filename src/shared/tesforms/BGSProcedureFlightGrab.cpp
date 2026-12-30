@@ -34,10 +34,10 @@ namespace {
 // Struct_14046da20_procObj: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14046da20_procObj {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;  // 100
+    unsigned int actorHandle;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x24];
-    unsigned int unk128;                // 128
-    unsigned int unk12C;                // 12C
+    unsigned int flyState;                // 128  src: GUESS (low)
+    unsigned int targetHandle;                // 12C  src: GUESS (medium)
     unsigned char _pad_130[0x28];
     unsigned char unk158;  // 158
 };
@@ -115,7 +115,7 @@ namespace {
 // Struct_14046d870_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046d870_owner {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int lifeState;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046d870_owner) == 0xCC, "Struct_14046d870_owner layout");
 }
@@ -136,10 +136,10 @@ namespace {
 struct Struct_14046d870_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_14046d870_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_14046d870_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    long handleRefCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14046d870_entry) == 0x30, "Struct_14046d870_entry layout");
@@ -171,7 +171,7 @@ namespace {
 // Struct_14046da20_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046da20_v23 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14046da20_v23) == 0x10, "Struct_14046da20_v23 layout");
@@ -494,19 +494,19 @@ long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src:
     BSPointerHandleManagerInterface_GetSmartPointer(&rec->targetHandle, (char**)&entryOut);
     Struct_14046d870_entry* entry = entryOut;  // src: GUESS (medium) (refcounted entry)
     long long retVal = 0;  // src: GUESS (medium) (return value)
-    if (!entry || ((entry->unk10 >> 11) & 1) ||
+    if (!entry || ((entry->formFlags >> 11) & 1) ||
         (retVal = (unsigned char)(unsigned char)((TESObjectREFR*)entry)->IsDead(0),
          (unsigned char)retVal)) {
         Struct_14046d870_owner* owner = (Struct_14046d870_owner*)args->params->processingActor;  // src: GUESS (medium) (owning object)
-        retVal = owner->unkC8 & 0x1c0000;
+        retVal = owner->lifeState & 0x1c0000;
         if (retVal != 0x180000)
             BGSProcessContext_SetNodeFailed((char*)args);
     }
     if (entry) {
-        long prevCount = _InterlockedExchangeAdd(&entry->unk28, -1);  // src: GUESS (medium) (refcount before decrement)
+        long prevCount = _InterlockedExchangeAdd(&entry->handleRefCount, -1);  // src: GUESS (medium) (refcount before decrement)
         retVal = (unsigned)(prevCount - 1);
         if ((retVal & 0x3ff) == 0)
-            ((NiRefObject*)&entry->unk20)->DeleteThis();
+            ((NiRefObject*)&entry->handleRefObject)->DeleteThis();
     }
     return retVal;  // src: GUESS (low)
 }
@@ -645,16 +645,16 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
                     ReleaseRef((RefObj*)requestHolder);
 
                     unsigned actorHandle;
-                    ((Struct_14046da20_procObj*)procObj)->unk100 = *actor->GetHandle(&actorHandle);
-                    ((Struct_14046da20_procObj*)procObj)->unk128 = 0x46;
+                    ((Struct_14046da20_procObj*)procObj)->actorHandle = *actor->GetHandle(&actorHandle);
+                    ((Struct_14046da20_procObj*)procObj)->flyState = 0x46;
 
                     unsigned targetRefHandle;
-                    ((Struct_14046da20_procObj*)procObj)->unk12C = *((TESObjectREFR*)handleGuard.p)->GetHandle(&targetRefHandle);  // src: GUESS (low)
+                    ((Struct_14046da20_procObj*)procObj)->targetHandle = *((TESObjectREFR*)handleGuard.p)->GetHandle(&targetRefHandle);  // src: GUESS (low)
 
                     Struct_14046da20_v23* indexedEntryResolved = (Struct_14046da20_v23*)((char* (*)(char* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1, *(void**)&args->params->unk10);
                     uint8_t flag = 0;
                     if (indexedEntryResolved) {
-                        flag = (indexedEntryResolved->unk08 >> 1) & 1;
+                        flag = (indexedEntryResolved->flags >> 1) & 1;
                     }
                     ((Struct_14046da20_procObj*)procObj)->unk158 = flag;
 

@@ -8,7 +8,7 @@ namespace {
 // Struct_140dfec40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfec40_self {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;           // 48
+    unsigned long long nameString;           // 48  src: GUESS (low)
     unsigned long long unk50;           // 50
     int unk58;                          // 58
     int unk5C;                          // 5C
@@ -37,7 +37,7 @@ extern "C" uint64_t sub_140dfec40(const Struct_140dfec40_self* self) {
     }
 
     // pointer at +0x48 is tagged in its low 2 bits; mask them off before hashing
-    uintptr_t ptrA = (const uintptr_t)self->unk48 & ~(uintptr_t)3;  // src: GUESS (medium)
+    uintptr_t ptrA = (const uintptr_t)self->nameString & ~(uintptr_t)3;  // src: GUESS (medium)
     uint64_t hashA = GString_BernsteinHashFunctionCIS((const void*)(ptrA + 0xC), *(const uint64_t*)ptrA & 0x7FFFFFFFFFFFFFFFULL, 0x1505);  // src: GUESS (medium)
     hash ^= hashA;
 

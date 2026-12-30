@@ -7,7 +7,7 @@ namespace {
 // Struct_1413e3580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e3580_self {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char heap[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e3580_self) == 0x10, "Struct_1413e3580_self layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_1413e3580_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e3580_p {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* begin;                        // 08  src: GUESS (medium)
+    void* capacity;                        // 10  src: GUESS (medium)
+    void* cursor;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413e3580_p) == 0x20, "Struct_1413e3580_p layout");
 }
@@ -28,12 +28,12 @@ extern "C" char DAT_141b0d0c8[];
 
 extern "C" char* sub_1413e3580(Struct_1413e3580_self* self, unsigned long long size /* src: GUESS (low) */) {
     self->unk00 = DAT_141b0d0e0;
-    Struct_1413e3580_p* p = (Struct_1413e3580_p*)&self->unk08;
+    Struct_1413e3580_p* p = (Struct_1413e3580_p*)&self->heap;
     p->unk00 = bnet_FreeLessHeap_vftable;
     void* v = g_bnet_ModDetails_dtor_pItem(size);
-    p->unk08 = v;
-    p->unk10 = (void*)size;
-    p->unk18 = v;
+    p->begin = v;
+    p->capacity = (void*)size;
+    p->cursor = v;
     ((char*)self)[0x28] = 0;
     return (char*)self;
 }

@@ -33,7 +33,7 @@ namespace {
 // Struct_141062510_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141062510_state {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int memSizeAndRefCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141062510_state) == 0xC, "Struct_141062510_state layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_141062510_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141062510_obj {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141062510_obj) == 0xA, "Struct_141062510_obj layout");
 }
@@ -282,41 +282,41 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
         char* stateMachine = *(char**)bhkCharacterControllerCinfo_pDefaultManager;  // src: GUESS (medium)
         if (!stateMachine) {
             Struct_141062510_obj* obj = (Struct_141062510_obj*)tlsAlloc(0x68);  // src: GUESS (low)
-            obj->unk08 = 0x68;
+            obj->memSizeAndFlags = 0x68;
             *(long long*)bhkCharacterControllerCinfo_pDefaultManager = hkpCharacterStateManager_ctor((hkpCharacterStateManager*)obj);
 
             obj = (Struct_141062510_obj*)tlsAlloc(0x18);
-            obj->unk08 = 0x18;
+            obj->memSizeAndFlags = 0x18;
             char* state = bhkCharacterStateOnGround_ctor((char*)obj);  // src: GUESS (low)
             hkpCharacterStateManager_registerState(*(char**)bhkCharacterControllerCinfo_pDefaultManager, state, 0);
             hkReferencedObject_RemoveReference((hkReferencedObject*)state);
 
             obj = (Struct_141062510_obj*)tlsAlloc(0x10);
-            obj->unk08 = 0x10;
+            obj->memSizeAndFlags = 0x10;
             state = bhkCharacterStateSwimming_ctor((char*)obj);
             hkpCharacterStateManager_registerState(*(char**)bhkCharacterControllerCinfo_pDefaultManager, state, 5);
             hkReferencedObject_RemoveReference((hkReferencedObject*)state);
 
             obj = (Struct_141062510_obj*)tlsAlloc(0x10);
-            obj->unk08 = 0x10;
+            obj->memSizeAndFlags = 0x10;
             state = bhkCharacterStateJumping_ctor((char*)obj);
             hkpCharacterStateManager_registerState(*(char**)bhkCharacterControllerCinfo_pDefaultManager, state, 1);
             hkReferencedObject_RemoveReference((hkReferencedObject*)state);
 
             obj = (Struct_141062510_obj*)tlsAlloc(0x18);
-            obj->unk08 = 0x18;
+            obj->memSizeAndFlags = 0x18;
             state = bhkCharacterStateInAir_ctor((char*)obj);
             hkpCharacterStateManager_registerState(*(char**)bhkCharacterControllerCinfo_pDefaultManager, state, 2);
             hkReferencedObject_RemoveReference((hkReferencedObject*)state);
 
             state = tlsAlloc(0x10);
-            ((Struct_141062510_state*)state)->unk08 = 0x1ffff;
+            ((Struct_141062510_state*)state)->memSizeAndRefCount = 0x1ffff;
             *(void**)state = vtbl_141a7f8a8;
             hkpCharacterStateManager_registerState(*(char**)bhkCharacterControllerCinfo_pDefaultManager, state, 3);
             hkReferencedObject_RemoveReference((hkReferencedObject*)state);
 
             state = tlsAlloc(0x10);
-            ((Struct_141062510_state*)state)->unk08 = 0x1ffff;
+            ((Struct_141062510_state*)state)->memSizeAndRefCount = 0x1ffff;
             *(void**)state = vtbl_141a7f8f8;
             hkpCharacterStateManager_registerState(*(char**)bhkCharacterControllerCinfo_pDefaultManager, state, 4);
             hkReferencedObject_RemoveReference((hkReferencedObject*)state);

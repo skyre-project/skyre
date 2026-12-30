@@ -9,7 +9,7 @@ namespace {
 struct Struct_1403d8ee0_it {
     unsigned char _pad_0[0x8];
     unsigned long long callback;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d8ee0_it) == 0x18, "Struct_1403d8ee0_it layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_1403d8ee0_slotRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d8ee0_slotRec {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned long long unk20;  // 20
+    unsigned long long entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d8ee0_slotRec) == 0x28, "Struct_1403d8ee0_slotRec layout");
 }
@@ -71,20 +71,20 @@ extern "C" long long sub_1403d8ee0(long long self /* src: GUESS (medium) */, int
         unsigned long long limit = 0;  // src: GUESS (medium)
         Struct_1403d8ee0_slotRec* slotRec = (Struct_1403d8ee0_slotRec*)(self + 0x30LL * (f.slotIdx + 6));  // src: GUESS (medium)
         Struct_1403d8ee0_it* it = 0;  // src: GUESS (medium)
-        unsigned long long begin = slotRec->unk20;  // src: GUESS (medium)
+        unsigned long long begin = slotRec->entries;  // src: GUESS (medium)
         if (begin) {
             char found = 0;  // src: GUESS (low)
             it = (Struct_1403d8ee0_it*)begin;
-            limit = begin + 0x18ULL * slotRec->unk04;
+            limit = begin + 0x18ULL * slotRec->capacity;
             do {
                 if ((unsigned long long)it >= limit)
                     break;
-                if (it->unk10)
+                if (it->next)
                     found = 1;
                 else
                     ++it;
             } while (!found);
-            end = begin + 0x18ULL * slotRec->unk04;
+            end = begin + 0x18ULL * slotRec->capacity;
         }
         // Run each non-empty entry's cleanup callback.
         while ((unsigned long long)it != end) {
@@ -93,7 +93,7 @@ extern "C" long long sub_1403d8ee0(long long self /* src: GUESS (medium) */, int
                 BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach((char*)cb, &f.callbackArg);
             do
                 ++it;
-            while ((unsigned long long)it < limit && !it->unk10);
+            while ((unsigned long long)it < limit && !it->next);
         }
     }
     return f.bytes[1];

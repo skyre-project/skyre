@@ -10,9 +10,9 @@ namespace {
 // Struct_14094c260_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14094c260_array {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14094c260_array) == 0x20, "Struct_14094c260_array layout");
@@ -26,7 +26,7 @@ extern "C" void sub_14094c260(Struct_14094c260_array* array /* src: GUESS (low) 
         unsigned hiLocal = hi;  // src: GUESS (medium) working upper bound
         Opaque_14094c260_ctx* ctxLocal = ctx;  // src: GUESS (low) copy of pass-through argument
         do {
-            char* ptrs = (char*)array->unk08;  // src: GUESS (medium) pointer array base
+            char* ptrs = (char*)array->entries;  // src: GUESS (medium) pointer array base
             unsigned i = lo;  // src: GUESS (medium) left scan index
             unsigned long long iIdx = lo;  // src: GUESS (medium) left scan index, 64-bit copy
             unsigned j = hiLocal;  // src: GUESS (medium) right scan index
@@ -35,14 +35,14 @@ extern "C" void sub_14094c260(Struct_14094c260_array* array /* src: GUESS (low) 
             if (lo < hiLocal) {
                 do {
                     for (;;) {
-                        u64* pivotSlot = &((unsigned long long*)array->unk08)[j];  // src: GUESS (medium) right-side element slot
+                        u64* pivotSlot = &((unsigned long long*)array->entries)[j];  // src: GUESS (medium) right-side element slot
                         if (TESLoadScreen_IsDefaultLoadScreen((char*)(*pivotSlot)) && !TESLoadScreen_IsDefaultLoadScreen(*(char**)(offLo + ptrs)))
                             break;
                         if (!TESLoadScreen_IsDefaultLoadScreen((char*)(*pivotSlot)))
                             TESLoadScreen_IsDefaultLoadScreen(*(char**)(offLo + ptrs));
                         unsigned long long offScan = 8ULL * iIdx;  // src: GUESS (medium) byte offset of scan slot
                         for (;;) {
-                            char* scanBase = (char*)array->unk08;  // src: GUESS (medium) reloaded array base
+                            char* scanBase = (char*)array->entries;  // src: GUESS (medium) reloaded array base
                             if (TESLoadScreen_IsDefaultLoadScreen(*(char**)(scanBase + offScan)) && !TESLoadScreen_IsDefaultLoadScreen(*(char**)(offLoSaved + ptrs)))
                                 break;
                             bool advanceLeft = TESLoadScreen_IsDefaultLoadScreen(*(char**)(scanBase + offScan));  // src: GUESS (low) predicate result
@@ -54,7 +54,7 @@ extern "C" void sub_14094c260(Struct_14094c260_array* array /* src: GUESS (low) 
                             if (i >= j)
                                 goto LABEL_7;
                         }
-                        unsigned long long arrBase = (unsigned long long)array->unk08;  // src: GUESS (medium) array base for swap
+                        unsigned long long arrBase = (unsigned long long)array->entries;  // src: GUESS (medium) array base for swap
                         offLo = offLoSaved;
                         iIdx = i;
                         unsigned long long swapTmp = ((unsigned long long*)arrBase)[i];  // src: GUESS (medium) swap temporary
@@ -64,7 +64,7 @@ extern "C" void sub_14094c260(Struct_14094c260_array* array /* src: GUESS (low) 
                     --j;
                 } while (i < j);
             LABEL_7:
-                ptrs = (char*)array->unk08;
+                ptrs = (char*)array->entries;
                 lo = loSaved;
                 hiLocal = hi;
                 ctxLocal = ctx;
@@ -75,7 +75,7 @@ extern "C" void sub_14094c260(Struct_14094c260_array* array /* src: GUESS (low) 
             *pivotDst = pivotVal;
             if (j)
                 sub_14094c260(array, ctxLocal, lo, j - 1);  // src: GUESS (low)
-            if (j >= array->unk18 - 1)
+            if (j >= array->count - 1)
                 break;
             ctxLocal = ctx;
             lo = j + 1;

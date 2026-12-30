@@ -20,7 +20,7 @@ namespace {
 struct Struct_14134cec0_a3 {
     unsigned char _pad_0[0xC];
     unsigned char status[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x1E20];        // 10  src: SHAPE (embedded object: address only)
+    unsigned char errorCode[0x1E20];        // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char context[0x8];         // 1E30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14134cec0_a3) == 0x1E38, "Struct_14134cec0_a3 layout");
@@ -30,9 +30,9 @@ namespace {
 // Struct_14134cec0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134cec0_target {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x5A8];         // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk628[0x480];        // 628  src: SHAPE (embedded object: address only)
-    unsigned char unkAA8[0x8];          // AA8  src: SHAPE (embedded object: address only)
+    unsigned char uploadStatus[0x5A8];         // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char detailText[0x480];        // 628  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasUploadStatus[0x8];          // AA8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134cec0_target) == 0xAB0, "Struct_14134cec0_target layout");
 }
@@ -103,7 +103,7 @@ extern "C" void** sub_14134cec0(Struct_14134cec0_a1* self /* src: GUESS (medium)
     bnet_Request_KeepResponse_4d290(self, response);
     long long errStatus = bnet_Mods_MapError(
         *(int*)&response->status,
-        *(int*)&response->unk10,
+        *(int*)&response->errorCode,
         *(void**)&response->context);
 
     if (bnet_HttpResponse_HasError((char*)response)) {
@@ -151,9 +151,9 @@ extern "C" void** sub_14134cec0(Struct_14134cec0_a1* self /* src: GUESS (medium)
                     (char*)self, out, parseErr);
             } else {
                 Struct_14134cec0_target* target = (Struct_14134cec0_target*)*(char**)&self->unk23028;
-                sub_14134b7b0((char*)&target->unk80, reinterpret_cast<char*>(payload));
-                bnet_FixedString_assign_4b6e0((char*)&target->unk628, reinterpret_cast<char*>(&payload->str));
-                *(uint8_t*)&target->unkAA8 = 1;
+                sub_14134b7b0((char*)&target->uploadStatus, reinterpret_cast<char*>(payload));
+                bnet_FixedString_assign_4b6e0((char*)&target->detailText, reinterpret_cast<char*>(&payload->str));
+                *(uint8_t*)&target->hasUploadStatus = 1;
                 *reinterpret_cast<uint64_t*>(*(char**)&self->unk23028 + 0x670) = 0;
                 void* res = *(void**)&self->unk23028;
                 *(void**)&self->unk23028 = nullptr;

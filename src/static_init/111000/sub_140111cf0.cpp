@@ -11,7 +11,7 @@ namespace {
 // Struct_140111cf0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140111cf0_v13 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140111cf0_v13) == 0x28, "Struct_140111cf0_v13 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140111cf0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140111cf0_a2 {
     char* lowerNode;                        // 00  src: GUESS (low)
-    char unk08;                         // 08
+    char inserted;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140111cf0_a2) == 0x10, "Struct_140111cf0_a2 layout");
@@ -30,10 +30,10 @@ namespace {
 // Struct_140111cf0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140111cf0_v7 {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* key;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char keyLength[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char keyCapacity[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140111cf0_v7) == 0x40, "Struct_140111cf0_v7 layout");
 }
@@ -48,30 +48,30 @@ extern "C" char* sub_140111cf0(char* object /* src: GUESS (low) */, Struct_14011
     std_map_lower_bound(object, (void**)&object, key);
     Struct_140111cf0_v7* lowerNode = (Struct_140111cf0_v7*)object;
     if ((char*)lowerNode != *(char**)g_pNode_2) {
-        const char* unk20 = (char*)&lowerNode->unk20;
-        if (*(size_t*)&lowerNode->unk38 >= 0x10) unk20 = *(const char**)&lowerNode->unk20;
+        const char* unk20 = (char*)&lowerNode->key;
+        if (*(size_t*)&lowerNode->keyCapacity >= 0x10) unk20 = *(const char**)&lowerNode->key;
         const char* keyChars = (char*)key;
         if (*(size_t*)&key->unk18 >= 0x10) keyChars = *(const char**)key;
-        size_t whereLength = *(size_t*)&lowerNode->unk30;
+        size_t whereLength = *(size_t*)&lowerNode->keyLength;
         size_t size = *(size_t*)&key->unk10;
         if (whereLength < size) size = whereLength;
         int order = memcmp(keyChars, unk20, size);
         if (order) {
             if (order >= 0) {
                 out->lowerNode = (char*)lowerNode;
-                out->unk08 = 0;
+                out->inserted = 0;
                 return (char*)out;
             }
         } else if (*(size_t*)&key->unk10 >= whereLength) {
             out->lowerNode = (char*)lowerNode;
-            out->unk08 = 0;
+            out->inserted = 0;
             return (char*)out;
         }
     }
     object = (char*)key;
     Struct_140111cf0_v13* entry = (Struct_140111cf0_v13*)std_Tree_Buynode_12970(0, 0, (void**)&object);
-    std_Tree_Insert_hint_129d0(0, (void**)&object, lowerNode, (char*)&entry->unk20, entry);
+    std_Tree_Insert_hint_129d0(0, (void**)&object, lowerNode, (char*)&entry->key, entry);
     out->lowerNode = object;
-    out->unk08 = 1;
+    out->inserted = 1;
     return (char*)out;
 }

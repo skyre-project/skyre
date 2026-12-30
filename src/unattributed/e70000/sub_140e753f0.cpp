@@ -9,9 +9,9 @@
 namespace {
 // Struct_140e753f0_bgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e753f0_bgr {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char blue;                // 00  src: GUESS (low)
+    unsigned char green;                // 01  src: GUESS (low)
+    unsigned char red;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140e753f0_bgr) == 0x8, "Struct_140e753f0_bgr layout");
@@ -27,10 +27,10 @@ extern "C" double qword_141A3FEA0;
 extern "C" void sub_140e753f0(const Struct_140e753f0_bgr* bgr /* src: GUESS (high) */, float* h /* src: GUESS (high) */, float* s /* src: GUESS (high) */, float* i /* src: GUESS (high) */) {
     float scale = kFloat_255;  // src: GUESS (medium)
     float bf = 0.0f;  // src: GUESS (medium)
-    float rf = (const uint8_t)bgr->unk02 ? ((float)(const uint8_t)bgr->unk02 / scale) : 0.0f;  // src: GUESS (medium)
-    float gf = (const uint8_t)bgr->unk01 ? ((float)(const uint8_t)bgr->unk01 / scale) : 0.0f;  // src: GUESS (medium)
-    if ((const uint8_t)bgr->unk00)
-        bf = (float)(const uint8_t)bgr->unk00 / scale;
+    float rf = (const uint8_t)bgr->red ? ((float)(const uint8_t)bgr->red / scale) : 0.0f;  // src: GUESS (medium)
+    float gf = (const uint8_t)bgr->green ? ((float)(const uint8_t)bgr->green / scale) : 0.0f;  // src: GUESS (medium)
+    if ((const uint8_t)bgr->blue)
+        bf = (float)(const uint8_t)bgr->blue / scale;
 
     double r = (double)rf;  // src: GUESS (medium)
     double g = (double)gf;  // src: GUESS (medium)

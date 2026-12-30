@@ -13,7 +13,7 @@
 namespace {
 // Struct_141589eb0_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141589eb0_entry {
-    void* unk00;  // 00
+    void* shader;  // 00  src: GUESS (medium)
 };
 }
 struct BSComputeShader;
@@ -76,7 +76,7 @@ namespace {
 // Struct_141589eb0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141589eb0_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char computeShader[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141589eb0_entries) == 0x18, "Struct_141589eb0_entries layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_141589eb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141589eb0_self {
     unsigned char _pad_0[0x2C];
-    int unk2C;  // 2C
+    int shaderCount;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141589eb0_self) == 0x30, "Struct_141589eb0_self layout");
 }
@@ -208,23 +208,23 @@ void BSComputeShader::FreeComputeShaders() {
     BSShader* self /* src: GUESS (high) */ = (BSShader*)this;
     Struct_141589eb0_entries* entries = (Struct_141589eb0_entries*)*(char**)&self->vertexShaders.allocPad;  // src: GUESS (medium) entry table base
     if (entries) {
-        int count = ((Struct_141589eb0_self*)self)->unk2C;  // src: GUESS (medium) entry count
+        int count = ((Struct_141589eb0_self*)self)->shaderCount;  // src: GUESS (medium) entry count
         if (count) {
-            char* entry = (char*)&entries->unk10;  // src: GUESS (medium) current entry cursor
+            char* entry = (char*)&entries->computeShader;  // src: GUESS (medium) current entry cursor
             do {
                 --count;
                 if (*(void**)entry) {
-                    sub_141010470(BSGraphics_gRenderer, ((Struct_141589eb0_entry*)entry)[-1].unk00);
+                    sub_141010470(BSGraphics_gRenderer, ((Struct_141589eb0_entry*)entry)[-1].shader);
                     *(void**)entry = 0;
                 }
                 entry += 0x18;
             } while (count);
-            count = ((Struct_141589eb0_self*)self)->unk2C;
+            count = ((Struct_141589eb0_self*)self)->shaderCount;
         }
         self->vertexShaders.pad08 = count;
         self->vertexShaders.capacity = count;
     } else {
-        *(long long*)&((Struct_141589eb0_self*)self)->unk2C = 0;
+        *(long long*)&((Struct_141589eb0_self*)self)->shaderCount = 0;
         self->vertexShaders.capacity = 0;
     }
 }

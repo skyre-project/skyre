@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_14149c290_block_2) == 0x18, "Struct_14149c290_block_
 namespace {
 // Struct_14149c290_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149c290_block {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long elementType;           // 08  src: GUESS (medium)
     int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -29,15 +29,15 @@ namespace {
 // Struct_14149c290_block_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14149c290_block_a {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08[1];  // 08
+    unsigned long long elementPayloads[1];  // 08  src: GUESS (low)
 };
 }
 
 extern "C" void* sub_14149c290(void* blockp /* src: GUESS (medium) */, u64* typeIn /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
     Struct_14149c290_block* block = (Struct_14149c290_block*)blockp;  // src: GUESS (medium) byte view of the block
-    block->unk00 = 0;
+    block->refCount = 0;
     unsigned long long typeWord = *typeIn;  // src: GUESS (medium) raw type word
-    block->unk08 = typeWord;
+    block->elementType = typeWord;
     unsigned typeId;  // src: GUESS (medium) low 32 bits of type word
     if ((unsigned)(typeWord - 0xB) > 4) {
         if ((unsigned)typeWord < 0x10)
@@ -52,9 +52,9 @@ extern "C" void* sub_14149c290(void* blockp /* src: GUESS (medium) */, u64* type
         int normType = (int)typeWord - 0xA;  // src: GUESS (low)
         if ((unsigned)(typeWord - 0xB) > 4)
             normType = typeWord;
-        *(int*)&block->unk08 = normType;
+        *(int*)&block->elementType = normType;
     } else {
-        block->unk08 = typeWord & 0xFFFFFFFFFFFFFFFEULL;
+        block->elementType = typeWord & 0xFFFFFFFFFFFFFFFEULL;
     }
 L10:
     block->count = count;
@@ -64,7 +64,7 @@ L10:
         unsigned long long idx = i++;  // src: GUESS (medium) entry index
         unsigned long long slot = 2 * (idx + 2);  // src: GUESS (medium) 8-byte slot, entries start at +0x20
         ((unsigned long long*)block)[slot] = *typeIn;
-        ((Struct_14149c290_block_a*)block)->unk08[slot] = 0;
+        ((Struct_14149c290_block_a*)block)->elementPayloads[slot] = 0;
     }
     return blockp;  // src: GUESS (low)
 }

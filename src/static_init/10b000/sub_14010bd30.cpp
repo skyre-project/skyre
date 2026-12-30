@@ -6,9 +6,9 @@ namespace {
 // Struct_14010bd30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010bd30_p {
     char* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    unsigned char storedObject[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14010bd30_p) == 0x18, "Struct_14010bd30_p layout");
 }
@@ -22,15 +22,15 @@ extern "C" void sub_1415e45a0(Obj* self);
 
 extern "C" void sub_14010bd30(void* refObject /* src: GUESS (low) */) {
   Struct_14010bd30_p* p = (Struct_14010bd30_p*)refObject;
-  if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1) {
+  if (_InterlockedExchangeAdd((volatile long*)&p->useCount, -1) == 1) {
     char* vt = p->unk00;
     void (*destroy)(void*) = *(void (**)(void*))vt;
     if (vt == vtbl_141b59768) {
-      sub_1415e45a0((Obj*)&p->unk10);
+      sub_1415e45a0((Obj*)&p->storedObject);
     } else {
       destroy(p);
     }
-    if (_InterlockedExchangeAdd((volatile long*)&p->unk0C, -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&p->weakCount, -1) == 1) {
       char* vt2 = p->unk00;
       void (*delete_this)(void*) = *(void (**)(void*))(vt2 + 8);
       if (vt2 == vtbl_141b59768) {

@@ -21,7 +21,7 @@ namespace {
 // Struct_140ac96d0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ac96d0_a2 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (low)
 };
 }
 
@@ -29,10 +29,10 @@ namespace {
 // Struct_140ac96d0_p3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac96d0_p3 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x2A];
     short partialLength;                        // 32  src: GUESS (low)
-    short unk34;                        // 34
+    short poseOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140ac96d0_p3) == 0x38, "Struct_140ac96d0_p3 layout");
@@ -42,7 +42,7 @@ namespace {
 // Struct_140ac96d0_p3_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac96d0_p3_2 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac96d0_p3_2) == 0x16, "Struct_140ac96d0_p3_2 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140ac96d0_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac96d0_v35 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac96d0_v35) == 0x24, "Struct_140ac96d0_v35 layout");
 }
@@ -62,7 +62,7 @@ struct Struct_140ac96d0_v77 {
     unsigned char _pad_0[0x20];
     void* partialSkel;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* skeletonMapper;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac96d0_v77) == 0x38, "Struct_140ac96d0_v77 layout");
 }
@@ -159,7 +159,7 @@ __forceinline void copy3Transforms(uint32_t* dst, const uint32_t* src) {
 extern "C" void sub_140ac96d0(hkbRagdollDriver* driver /* src: GUESS (medium) */, char** context /* src: GUESS (medium) */, void** output /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */) {
     hkaRagdollInstance* v4 = driver->ragdoll;
     hkaSkeleton* skel = v4->skeleton;
-    Struct_140ac96d0_v77* retargetInfo = (Struct_140ac96d0_v77*)((Struct_140ac96d0_a2*)(*context))->unk50;
+    Struct_140ac96d0_v77* retargetInfo = (Struct_140ac96d0_v77*)((Struct_140ac96d0_a2*)(*context))->setup;
     int count = skel->bones.size;
     hkaSkeleton* partialSkel = (hkaSkeleton*)retargetInfo->partialSkel;
 
@@ -183,7 +183,7 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* driver /* src: GUESS (medium) */
         poseSource = hkbCharacter_accessPoseLocal((char*)driver->character);
     } else {
         Struct_140ac96d0_p3* p3 = (Struct_140ac96d0_p3*)*output;
-        poseSource = (char*)p3 + p3->unk34;
+        poseSource = (char*)p3 + p3->poseOffset;
     }
 
     int partialLen;
@@ -191,7 +191,7 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* driver /* src: GUESS (medium) */
         partialLen = partialCount;
     } else {
         Struct_140ac96d0_p3* p3 = (Struct_140ac96d0_p3*)*output;
-        if (p3->unk04 <= 2) {
+        if (p3->trackCount <= 2) {
             partialLen = 0;
         } else {
             partialLen = p3->partialLength;
@@ -199,15 +199,15 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* driver /* src: GUESS (medium) */
     }
 
     hkbLodUtils_computeFullPoseModelFromPartialPoseLocal(poseSource, partialLen, partialSkel, nullptr, buf29);
-    hkaSkeletonMapper_mapPose_ecaa0(retargetInfo->unk30, buf29, skel->referencePose.data, buf14, 2);
+    hkaSkeletonMapper_mapPose_ecaa0(retargetInfo->skeletonMapper, buf29, skel->referencePose.data, buf14, 2);
 
     Struct_140ac96d0_v35* scaleInfo = (Struct_140ac96d0_v35*)*(char**)&driver->character->worldFromModel;
-    float f36 = scaleInfo->unk20;
+    float f36 = scaleInfo->scale;
     hkbRagdollDriver_scalePose(1, count, buf14, buf18, f36);
 
     Struct_140ac96d0_p3_2* p3_2 = (Struct_140ac96d0_p3_2*)*output;
     QsTransform trans78;
-    hkbRagdollDriver_scaleTransf(1, (char*)p3_2 + (int16_t)p3_2->unk14, &trans78);
+    hkbRagdollDriver_scaleTransf(1, (char*)p3_2 + (int16_t)p3_2->worldFromModelOffset, &trans78);
     __m128 scaleVec = kVec4_1;
     trans78.scale = scaleVec;
 
@@ -223,7 +223,7 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* driver /* src: GUESS (medium) */
         void* buf51 = lifoAlloc(partialSkel->bones.size, sz52);
 
         hkbLodUtils_computeFullPoseModelFromPartialPoseLocal((void*)driver->lastPoseLocal, *(int*)&driver->unkB0, partialSkel, nullptr, buf51);
-        hkaSkeletonMapper_mapPose_ecaa0(retargetInfo->unk30, buf51, skel->referencePose.data, buf41, 2);
+        hkaSkeletonMapper_mapPose_ecaa0(retargetInfo->skeletonMapper, buf51, skel->referencePose.data, buf41, 2);
 
         lifoFree(buf51, sz52);
 

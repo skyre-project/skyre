@@ -172,7 +172,7 @@ namespace {
 // Struct_1408aa3c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa3c0_ctx {
     unsigned char _pad_0[0x158];
-    Struct_1408aa3c0_ctx_unk158* unk158;  // 158
+    Struct_1408aa3c0_ctx_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa3c0_ctx) == 0x160, "Struct_1408aa3c0_ctx layout");
 }
@@ -188,11 +188,11 @@ namespace {
 // Struct_1408aa3c0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa3c0_obj {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int actorHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actorPointer;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa3c0_obj) == 0xD8, "Struct_1408aa3c0_obj layout");
 }
@@ -429,16 +429,16 @@ void CombatBehaviorHover::Exit() {
     if (self->hoverTimer.targetTime != 0.0f) {
         Struct_1408aa3c0_threadData* threadData = (Struct_1408aa3c0_threadData*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) TLS slot for this thread
         Struct_1408aa3c0_ctx* ctx = threadData->context;  // src: GUESS (medium) per-thread context
-        Struct_1408aa3c0_obj* obj = (Struct_1408aa3c0_obj*)ctx->unk158->unk20;  // src: GUESS (medium) actor-related object
+        Struct_1408aa3c0_obj* obj = (Struct_1408aa3c0_obj*)ctx->controller->unk20;  // src: GUESS (medium) actor-related object
 
         char* target;  // src: GUESS (medium) pointer to resolved reference
         unsigned int handle;  // src: GUESS (medium) actor handle
-        if (obj->unkC8 != 0) {
+        if (obj->useActorPointers != 0) {
             // Object already holds a direct pointer; no handle lookup needed.
-            target = (char*)obj->unkD0;
+            target = (char*)obj->actorPointer;
             handle = 0;
         } else {
-            handle = obj->unk28;
+            handle = obj->actorHandle;
             target = nullptr;
         }
 

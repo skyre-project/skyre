@@ -106,10 +106,10 @@ namespace {
 // Struct_14018ce80_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018ce80_resolved {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* handleRefBase;                        // 20  src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xC];
-    void* unk38;  // 38
+    void* animGraphHolder;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018ce80_resolved) == 0x40, "Struct_14018ce80_resolved layout");
 }
@@ -117,10 +117,10 @@ namespace {
 // Struct_14018ce80_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018ce80_item {
     unsigned char _pad_0[0x20];
-    Struct_14018ce80_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_14018ce80_unk20* handleRefBase;      // 20  src: GUESS (medium)
+    long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xC];
-    Struct_14018ce80_unk38* unk38;  // 38
+    Struct_14018ce80_unk38* animGraphHolder;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018ce80_item) == 0x40, "Struct_14018ce80_item layout");
 }
@@ -139,7 +139,7 @@ namespace {
 // Struct_14018cf90_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018cf90_owner {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* animGraphHolder;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018cf90_owner) == 0x40, "Struct_14018cf90_owner layout");
 }
@@ -174,10 +174,10 @@ namespace {
 // Struct_14018cf90_itemHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018cf90_itemHolder {
     unsigned char _pad_0[0x20];
-    Struct_14018cf90_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_14018cf90_unk20* handleRefBase;      // 20  src: GUESS (medium)
+    long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xC];
-    Struct_14018cf90_unk38* unk38;  // 38
+    Struct_14018cf90_unk38* animGraphHolder;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018cf90_itemHolder) == 0x40, "Struct_14018cf90_itemHolder layout");
 }
@@ -297,14 +297,14 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR* owner /* src: GUESS (low
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(((char**)this->dependentManagers.data) + index), (char**)&resolved);
             Struct_14018ce80_item* item = (Struct_14018ce80_item*)resolved;  // src: GUESS (medium)
             if (item) {
-                if ((*(bool (**)(void*, char**))(item->unk38)->unk10)(&item->unk38, &second.p))
+                if ((*(bool (**)(void*, char**))(item->animGraphHolder)->unk10)(&item->animGraphHolder, &second.p))
                     BSAnimationGraphManager_RemoveDependentManager_c0fb0(first.p, second.p);
             }
             if (item) {
                 // drop one reference; release the object when the low bits of the count hit zero
-                unsigned remaining = (unsigned)_InterlockedExchangeAdd(&item->unk28, -1) - 1;  // src: GUESS (medium)
+                unsigned remaining = (unsigned)_InterlockedExchangeAdd(&item->refCount, -1) - 1;  // src: GUESS (medium)
                 if ((remaining & 0x3ff) == 0)
-                    ((NiRefObject*)&item->unk20)->DeleteThis();
+                    ((NiRefObject*)&item->handleRefBase)->DeleteThis();
             }
         }
     }
@@ -317,7 +317,7 @@ char ExtraScriptedAnimDependence::FinishLoadGame(void* owner__p) {
     Struct_14018cf90_owner* owner /* src: GUESS (low) */ = (Struct_14018cf90_owner*)owner__p;
     Ref_14018cf90 ownerRef;  // src: GUESS (medium)
     Ref_14018cf90 itemRef;  // src: GUESS (medium)
-    char status = (*(bool (**)(char*, char**))(owner->unk38 + 0x10))((char*)&owner->unk38, &ownerRef.p);  // src: GUESS (low)
+    char status = (*(bool (**)(char*, char**))(owner->animGraphHolder + 0x10))((char*)&owner->animGraphHolder, &ownerRef.p);  // src: GUESS (low)
     if (status) {
         for (unsigned i = 0; i < this->dependentManagers.size; ++i) {
             char* handleArray = (char*)this->dependentManagers.data;  // src: GUESS (medium)
@@ -325,15 +325,15 @@ char ExtraScriptedAnimDependence::FinishLoadGame(void* owner__p) {
             status = ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(handleArray + 8 * i, &itemObj);  // src: GUESS (low)
             Struct_14018cf90_itemHolder* itemHolder = itemObj;  // src: GUESS (low)
             if (itemObj) {
-                status = (*(bool (**)(char*, char**))(itemObj->unk38)->unk10)((char*)&itemObj->unk38, &itemRef.p);
+                status = (*(bool (**)(char*, char**))(itemObj->animGraphHolder)->unk10)((char*)&itemObj->animGraphHolder, &itemRef.p);
                 if (status)
                     BSAnimationGraphManager_AddDependentManager_c0e60(ownerRef.p, &itemRef, (char*)1);
             }
             if (itemHolder) {
                 // Release the entry's refcount; on last release, call its vfunc 1 (free).
-                long old = _InterlockedExchangeAdd(&itemHolder->unk28, -1);
+                long old = _InterlockedExchangeAdd(&itemHolder->refCount, -1);
                 if (((unsigned)(old - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&itemHolder->unk20)->DeleteThis();
+                    ((NiRefObject*)&itemHolder->handleRefBase)->DeleteThis();
             }
         }
     }

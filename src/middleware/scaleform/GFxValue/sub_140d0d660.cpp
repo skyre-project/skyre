@@ -8,7 +8,7 @@ namespace {
 // Struct_140d0d660_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0d660_v5 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0d660_v5) == 0x14, "Struct_140d0d660_v5 layout");
 }
@@ -37,8 +37,8 @@ extern "C" char sub_140d0d660(GASValue* self, GASFunctionRefBase* func) {
         Struct_140d0d660_v5* functionObject = (Struct_140d0d660_v5*)(long long)func->Function;
         self->unk08 = functionObject;
         if (functionObject) {
-            unsigned int e = (functionObject->unk10 + 1) & 0x8fffffffu;
-            functionObject->unk10 = e;
+            unsigned int e = (functionObject->refCount + 1) & 0x8fffffffu;
+            functionObject->refCount = e;
             unk00 = e;
         }
         self->unk10 = 0;

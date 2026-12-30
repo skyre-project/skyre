@@ -7,8 +7,8 @@
 namespace {
 // Struct_140584080_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140584080_slot {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* chars;                        // 00  src: GUESS (medium)
+    int length;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140584080_slot) == 0x10, "Struct_140584080_slot layout");
@@ -18,9 +18,9 @@ namespace {
 // Struct_140584080_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140584080_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* begin;                        // 10  src: GUESS (medium)
+    void* end;                        // 18  src: GUESS (medium)
+    void* capacityEnd;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140584080_self) == 0x28, "Struct_140584080_self layout");
 }
@@ -43,10 +43,10 @@ extern "C" char sub_140584080(Struct_140584080_self* self /* src: GUESS (medium)
     char result;  // src: GUESS (medium)
     char* newStr;  // src: GUESS (medium)
     TmpStr tmp;
-    entry = (char**)self->unk10;
+    entry = (char**)self->begin;
     emptyStr = str_Empty_19;
     result = 0;
-    if (entry != (char**)self->unk18) {
+    if (entry != (char**)self->end) {
         for (;;) {
             const char* entryStr = *(const char**)entry;  // src: GUESS (medium)
             const char* cmpStr = str_Empty_19;  // src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" char sub_140584080(Struct_140584080_self* self /* src: GUESS (medium)
                 if (entryStr == nullptr) goto ret;
             }
             entry += 2;
-            if (entry == (char**)self->unk18) break;
+            if (entry == (char**)self->end) break;
         }
     }
     // Not found: build the new key, then append or insert it.
@@ -70,17 +70,17 @@ extern "C" char sub_140584080(Struct_140584080_self* self /* src: GUESS (medium)
     tmp.n = 0;
     BSString_Set_0d710(&tmp, name, 0);
     {
-        Struct_140584080_slot* slot = (Struct_140584080_slot*)self->unk18;  // src: GUESS (medium)
-        if ((char*)self->unk20 == (char*)slot) {
-            result = std_vector_BSString_EmplaceReallocate(&self->unk10, slot, &tmp.p);
+        Struct_140584080_slot* slot = (Struct_140584080_slot*)self->end;  // src: GUESS (medium)
+        if ((char*)self->capacityEnd == (char*)slot) {
+            result = std_vector_BSString_EmplaceReallocate(&self->begin, slot, &tmp.p);
             newStr = tmp.p;
         } else {
-            slot->unk00 = nullptr;
-            slot->unk08 = 0;
+            slot->chars = nullptr;
+            slot->length = 0;
             newStr = tmp.p;
             if (newStr) emptyStr = newStr;
             result = BSString_Set_0d710(slot, emptyStr, 0);
-            *(char**)&self->unk18 += 0x10;
+            *(char**)&self->end += 0x10;
         }
     }
     // Release the temporary key buffer if one was allocated.

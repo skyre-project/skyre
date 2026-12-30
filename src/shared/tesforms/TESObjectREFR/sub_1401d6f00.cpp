@@ -6,7 +6,7 @@
 namespace {
 // Struct_1401d6f00_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401d6f00_unk10_el {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (medium)
 };
 }
 
@@ -14,10 +14,10 @@ namespace {
 // Struct_1401d6f00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d6f00_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // +10
-    unsigned int unk18;  // 18
+    void* buckets;  // +10  src: GUESS (medium)
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d6f00_self) == 0x20, "Struct_1401d6f00_self layout");
 }
@@ -29,7 +29,7 @@ struct Struct_1401d6f00_bucketHead;
 namespace {
 // Struct_1401d6f00_bucketHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d6f00_bucketHead {
-    Struct_1401d6f00_bucketHead* unk00;  // 00
+    Struct_1401d6f00_bucketHead* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d6f00_bucketHead) == 0x8, "Struct_1401d6f00_bucketHead layout");
 }
@@ -37,17 +37,17 @@ static_assert(sizeof(Struct_1401d6f00_bucketHead) == 0x8, "Struct_1401d6f00_buck
 extern "C" void sub_1401d6f00(Struct_1401d6f00_self* self) {
     typedef void (*fn_t)(void*, void*);
     unsigned int bucket = 0;  // src: GUESS (medium) (bucket index into the table at self[2])
-    if (self->unk08 > 0) {
+    if (self->bucketCount > 0) {
         do {
-            while (((Struct_1401d6f00_unk10_el*)self->unk10)[(unsigned long long)bucket].unk00 != 0) {
-                Struct_1401d6f00_bucketHead* bucketHead = (Struct_1401d6f00_bucketHead*)&((Struct_1401d6f00_unk10_el*)self->unk10)[(unsigned long long)bucket];  // src: GUESS (medium) (slot holding the bucket's list head)
-                Struct_1401d6f00_bucketHead* node = bucketHead->unk00;  // src: GUESS (medium) (popped list node)
-                bucketHead->unk00 = node->unk00;
+            while (((Struct_1401d6f00_unk10_el*)self->buckets)[(unsigned long long)bucket].head != 0) {
+                Struct_1401d6f00_bucketHead* bucketHead = (Struct_1401d6f00_bucketHead*)&((Struct_1401d6f00_unk10_el*)self->buckets)[(unsigned long long)bucket];  // src: GUESS (medium) (slot holding the bucket's list head)
+                Struct_1401d6f00_bucketHead* node = bucketHead->next;  // src: GUESS (medium) (popped list node)
+                bucketHead->next = node->next;
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->DeleteItem)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
             }
             bucket++;
-        } while (bucket < self->unk08);
+        } while (bucket < self->bucketCount);
     }
-    self->unk18 = 0;
+    self->count = 0;
 }

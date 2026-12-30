@@ -5,7 +5,7 @@ namespace {
 // Struct_1403f0880_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f0880_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f0880_node) == 0x10, "Struct_1403f0880_node layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1403f0880_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f0880_head {
     void* unk00;                        // 00
-    Struct_1403f0880_head* unk08;       // 08
+    Struct_1403f0880_head* next;       // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f0880_head) == 0x10, "Struct_1403f0880_head layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1403f0880_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f0880_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f0880_self) == 0x10, "Struct_1403f0880_self layout");
 }
@@ -35,15 +35,15 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" char* sub_1403f0880(Struct_1403f0880_self* self /* src: GUESS (high) */, char freeAfter /* src: GUESS (medium) */) {
     try {
-        Struct_1403f0880_node* node = (Struct_1403f0880_node*)self->unk08;  // src: GUESS (medium)
+        Struct_1403f0880_node* node = (Struct_1403f0880_node*)self->head;  // src: GUESS (medium)
         while (node) {
-            char** nextSlot = (char**)&node->unk08;  // src: GUESS (medium)
+            char** nextSlot = (char**)&node->next;  // src: GUESS (medium)
             node = (Struct_1403f0880_node*)*nextSlot;
             *nextSlot = 0;
-            Struct_1403f0880_head* head = (Struct_1403f0880_head*)self->unk08;  // src: GUESS (medium)
+            Struct_1403f0880_head* head = (Struct_1403f0880_head*)self->head;  // src: GUESS (medium)
             if (head)
                 sub_1403f0880((Struct_1403f0880_self*)head, 1);
-            self->unk08 = node;
+            self->head = node;
         }
         self->unk00 = 0;
         if (freeAfter & 1)

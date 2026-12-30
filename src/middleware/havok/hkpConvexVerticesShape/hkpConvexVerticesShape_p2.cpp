@@ -12,11 +12,11 @@ namespace {
 // Struct_140c3bd50_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c3bd50_tls {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    char* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    char* unk28;                        // 28
+    char* current;                        // 18  src: GUESS (medium)
+    unsigned char slabEnd[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* firstNonLifoEnd;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3bd50_tls) == 0x30, "Struct_140c3bd50_tls layout");
 }
@@ -107,13 +107,13 @@ void hkpConvexVerticesShape::sortPlanes() {
     __m128* lifoMem;
     if (numVerts) {
         Struct_140c3bd50_tls* tls = (Struct_140c3bd50_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* cur = tls->unk18;
+        char* cur = tls->current;
         int allocBytes = ((numVerts << 4) + 0x7F) & ~0x7F;
         char* next = cur + allocBytes;
-        if (allocBytes > tls->unk10 || (uintptr_t)next > *(uintptr_t*)tls->unk20) {
+        if (allocBytes > tls->slabSize || (uintptr_t)next > *(uintptr_t*)tls->slabEnd) {
             lifoMem = (__m128*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, allocBytes);
         } else {
-            tls->unk18 = next;
+            tls->current = next;
             lifoMem = (__m128*)cur;
         }
     } else {
@@ -242,12 +242,12 @@ void hkpConvexVerticesShape::sortPlanes() {
     int releaseBytes = ((verts.initialCapacity << 4) + 0x7F) & ~0x7F;
     Struct_140c3bd50_tls* tls = (Struct_140c3bd50_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedBytes = (releaseBytes + 0xF) & ~0xF;
-    if (releaseBytes > tls->unk10 ||
-        localMem + alignedBytes != tls->unk18 ||
-        tls->unk28 == localMem) {
+    if (releaseBytes > tls->slabSize ||
+        localMem + alignedBytes != tls->current ||
+        tls->firstNonLifoEnd == localMem) {
         hkLifoAllocator_slowBlockFree((Arena*)tls, localMem, alignedBytes);
     } else {
-        tls->unk18 = localMem;
+        tls->current = localMem;
     }
 
     verts.size = 0;

@@ -13,17 +13,17 @@ namespace {
 // Struct_140bc7e30_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bc7e30_self_h {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char lanes[0x8];  // 128  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140bc7e30_self_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140bc7e30_self_el {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
+    unsigned char head[0x8];           // 08  src: GUESS (medium)
+    unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
 struct BSResourceCacheEntry;
@@ -50,11 +50,11 @@ extern "C" char sub_140bc7e30(char* self) {
     } while (stripe != (unsigned)_InterlockedCompareExchange((volatile long*)stripeIdxPtr, (stripe - 1) & 1, stripe));
 
     BSResourceCacheEntry* node = 0;  // src: GUESS (medium) (node popped from the stripe list)
-    s64* stripeHead = (s64*)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->unk128)[stripe].unk08[0];  // src: GUESS (medium) (head link of this stripe)
+    s64* stripeHead = (s64*)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->lanes)[stripe].head[0];  // src: GUESS (medium) (head link of this stripe)
     char hadNode;  // src: GUESS (medium) (whether a node was popped this pass)
     for (;;) {
         // Spin on the stripe lock word until we own it.
-        while (_InterlockedCompareExchange((volatile long*)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->unk128)[stripe], 1, 0))
+        while (_InterlockedCompareExchange((volatile long*)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->lanes)[stripe], 1, 0))
             Sleep(0);
         _mm_mfence();
         Struct_140bc7e30_head* head = (Struct_140bc7e30_head*)(*stripeHead);  // src: GUESS (medium) (current list head)
@@ -65,12 +65,12 @@ extern "C" char sub_140bc7e30(char* self) {
             head->stripeHead = 0;
             // List emptied: point the tail pointer back at the head link.
             if (!*stripeHead)
-                *(long long**)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->unk128)[stripe].unk10[0] = stripeHead;
+                *(long long**)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->lanes)[stripe].tail[0] = stripeHead;
         } else {
             hadNode = 0;
         }
         // Release the stripe lock.
-        *(volatile long*)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->unk128)[stripe].unk00 = 0;
+        *(volatile long*)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->lanes)[stripe].lock = 0;
         _mm_mfence();
         if (!hadNode)
             break;

@@ -19,7 +19,7 @@ namespace {
 // Struct_1403c2ec0_nodeOut: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1403c2ec0_nodeOut {
     unsigned char _pad_0[0x160];
-    unsigned short unk160;  // 160
+    unsigned short nodeFlags;  // 160  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_1403c2ec0_rootNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c2ec0_rootNode_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c2ec0_rootNode_2) == 0x10, "Struct_1403c2ec0_rootNode_2 layout");
 }
@@ -57,9 +57,9 @@ namespace {
 // Struct_1403c2ec0_lastChild: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c2ec0_lastChild {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_1403c2ec0_lastChild) == 0x128, "Struct_1403c2ec0_lastChild layout");
@@ -191,7 +191,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
 
             rootNode = (Struct_1403c2ec0_rootNode*)streamEntry->unk28;
             if (rootNode) {
-                _InterlockedIncrement((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->refCount);
             }
 
             uint16_t childCount = rootNode->childCount;
@@ -219,7 +219,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                         char* extraMem = (char*)MemoryManager_Allocate_0b9f0(0x230);
                         void* extraObj = extraMem ? BSFaceGenAnimationData_ctor(extraMem) : nullptr;
                         BSFaceGenNiNode_SetAnimationData(*nodeOut, extraObj);
-                        ((Struct_1403c2ec0_nodeOut*)(*nodeOut))->unk160 |= 4u;
+                        ((Struct_1403c2ec0_nodeOut*)(*nodeOut))->nodeFlags |= 4u;
                     }
                 } else {
                     if (!*nodeOut) {
@@ -232,16 +232,16 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                         reinterpret_cast<void (*)(char*, char**)>(NiObjectNET_SetName)((char*)*nodeOut, strRef);
                         reinterpret_cast<void (*)(char**)>(BSFixedString_Release)(&strObj);
 
-                        ((Struct_1403c2ec0_nodeOut*)(*nodeOut))->unk160 |= 0x10u;
+                        ((Struct_1403c2ec0_nodeOut*)(*nodeOut))->nodeFlags |= 0x10u;
                         childCount = rootNode->childCount;
                     }
 
                     char** children = (char**)rootNode->children;
                     Struct_1403c2ec0_lastChild* lastChild = (Struct_1403c2ec0_lastChild*)children[(unsigned int)childCount - 1];
-                    int64_t subIdx = (int64_t)lastChild->unk124 - 1;
+                    int64_t subIdx = (int64_t)lastChild->childCount - 1;
                     if (subIdx >= 0) {
                         do {
-                            NiAVObject* subChild = (NiAVObject*)(((char**)lastChild->unk118)[subIdx]);
+                            NiAVObject* subChild = (NiAVObject*)(((char**)lastChild->children)[subIdx]);
                             NiAVObject* clonedSub = nullptr;
                             BSTriShape* controller = subChild->AsTriShape();
                             NiSkinInstance* interp = (NiSkinInstance*)(controller ? (char*)controller->skinInstance : nullptr);
@@ -276,7 +276,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                         char* extraMem = (char*)MemoryManager_Allocate_0b9f0(0x230);
                         void* extraObj = extraMem ? BSFaceGenAnimationData_ctor(extraMem) : nullptr;
                         BSFaceGenNiNode_SetAnimationData(*nodeOut, extraObj);
-                        ((Struct_1403c2ec0_nodeOut*)(*nodeOut))->unk160 |= 4u;
+                        ((Struct_1403c2ec0_nodeOut*)(*nodeOut))->nodeFlags |= 4u;
                     }
 
                     if (bUseRaceMorph_FaceGen || bUseCustomizationMorphs_FaceGen) {
@@ -347,7 +347,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
         BSModelDB_ReleaseEntry((char*)streamEntry);
     }
 
-    if (rootNode && _InterlockedExchangeAdd((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->unk08, -1) == 1) {
+    if (rootNode && _InterlockedExchangeAdd((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->refCount, -1) == 1) {
         ((NiRefObject*)rootNode)->DeleteThis();
     }
     return result;

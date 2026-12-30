@@ -7,12 +7,12 @@ namespace {
 // Struct_140a83e70_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a83e70_obj {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* streamBuffer;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x60];
     unsigned long long unk70;           // 70
     int unk78;                          // 78
     unsigned char _pad_7C[0xC];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char ios[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a83e70_obj) == 0x90, "Struct_140a83e70_obj layout");
 }
@@ -47,15 +47,15 @@ extern "C" unsigned int* sub_140a83e70(void* Src, unsigned int Size) {
     size = Size;
     if (Size > 0x7FFFFFFAu) {
         obj->unk00 = std_basic_ostringstream_char_vbtable;
-        ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk88);
-        ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(obj, &obj->unk08, 0, 0);
+        ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->ios);
+        ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(obj, &obj->streamBuffer, 0, 0);
         {
             int* vb = (int*)obj->unk00;
             *(void**)((char*)obj + vb[1]) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;
             *(int*)((char*)savedFrame + vb[1]) = vb[1] - 0x88;
         }
-        ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk08);
-        obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
+        ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->streamBuffer);
+        obj->streamBuffer = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
         obj->unk70 = 0;
         obj->unk78 = 4;
         std_write_82b80((long long*)obj, "in Json::Value::duplicateAndPrefixStringValue(): length too big for prefixing");

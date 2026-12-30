@@ -6,7 +6,7 @@ namespace {
 // Struct_140d2d4c0_tableData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d2d4c0_tableData_el {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char functionRef[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140d2d4c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2d4c0_a1 {
     unsigned char _pad_0[0x508];
-    long long unk508;  // 508
+    long long registeredClasses;  // 508  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2d4c0_a1) == 0x510, "Struct_140d2d4c0_a1 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d2d4c0_v10_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d2d4c0_v10_2 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2d4c0_v10_2) == 0x18, "Struct_140d2d4c0_v10_2 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d2d4c0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2d4c0_v8 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2d4c0_v8) == 0x10, "Struct_140d2d4c0_v8 layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_140d2d4c0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2d4c0_v10 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long lowercaseNode;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2d4c0_v10) == 0x18, "Struct_140d2d4c0_v10 layout");
 }
@@ -64,7 +64,7 @@ struct P2 {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d2d4c0(Struct_140d2d4c0_a1* self /* src: GUESS (medium) */, char* keyVal /* src: GUESS (medium) */, long long* nameRef /* src: GUESS (medium) */, long long orig) {
-    long long* unk508 = &self->unk508;
+    long long* unk508 = &self->registeredClasses;
     P2 registration;
     registration.a = (long long)nameRef;
     registration.b = orig;
@@ -72,7 +72,7 @@ extern "C" char sub_140d2d4c0(Struct_140d2d4c0_a1* self /* src: GUESS (medium) *
     if ((unsigned char)keyVal[8] <= 6) {
         Struct_140d2d4c0_v10* nameNode = (Struct_140d2d4c0_v10*)*nameRef;
         long long* nameSlot = nameRef;
-        if (!nameNode->unk08)
+        if (!nameNode->lowercaseNode)
             GASString_ResolveLowercase_Impl((u64*)nameNode);
         entryIndex = GHashSet_FindIndexByResolvedKey(unk508, &nameSlot);
     } else {
@@ -87,13 +87,13 @@ extern "C" char sub_140d2d4c0(Struct_140d2d4c0_a1* self /* src: GUESS (medium) *
         found.b = entryIndex;
     }
     Struct_140d2d4c0_v8* tableData;
-    if (found.a && (tableData = (Struct_140d2d4c0_v8*)*(long long*)found.a) != 0 && found.b <= tableData->unk08) {
-        GASFunctionRefBase_Assign((long long*)&((Struct_140d2d4c0_tableData_el*)tableData)[found.b].unk20[0], (long long*)orig);
+    if (found.a && (tableData = (Struct_140d2d4c0_v8*)*(long long*)found.a) != 0 && found.b <= tableData->sizeMask) {
+        GASFunctionRefBase_Assign((long long*)&((Struct_140d2d4c0_tableData_el*)tableData)[found.b].functionRef[0], (long long*)orig);
         return 1;
     } else {
         Struct_140d2d4c0_v10_2* storedNode = (Struct_140d2d4c0_v10_2*)*nameRef;
         found = registration;
-        GHashSetBase_GHashNode_GASString_GASFunctionRef_Add(unk508, unk508, &found, storedNode->unk14);
+        GHashSetBase_GHashNode_GASString_GASFunctionRef_Add(unk508, unk508, &found, storedNode->hashValue);
         return 1;
     }
 }

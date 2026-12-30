@@ -14,8 +14,8 @@ namespace {
 // Struct_1415eddb0_DAT_14369acb8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415eddb0_DAT_14369acb8 {
     unsigned char _pad_0[0x98];
-    char* unk98;                        // 98
-    char* unkA0;                        // A0
+    char* dialogsEnd;                        // 98  src: GUESS (medium)
+    char* dialogsCapacityEnd;                        // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eddb0_DAT_14369acb8) == 0xA8, "Struct_1415eddb0_DAT_14369acb8 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1415eddb0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415eddb0_list {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long last;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eddb0_list) == 0x10, "Struct_1415eddb0_list layout");
 }
@@ -83,12 +83,12 @@ extern "C" long long* sub_1415eddb0(Opaque_1415eddb0_ctx* ctx /* src: GUESS (med
             listEntry = g_UI_DialogDownloadCC_pUI_DialogDownloadCC;
             // Register the singleton in the list at DAT_14369acb8+0x90; grow it if the end pointer is full.
             Struct_1415eddb0_list* list = (Struct_1415eddb0_list*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
-            char* listEnd = ((Struct_1415eddb0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->unk98;  // src: GUESS (medium)
-            if (((Struct_1415eddb0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->unkA0 == listEnd) {
+            char* listEnd = ((Struct_1415eddb0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->dialogsEnd;  // src: GUESS (medium)
+            if (((Struct_1415eddb0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->dialogsCapacityEnd == listEnd) {
                 return (long long*)std_vector_EmplaceReallocate_2f9c0(list, listEnd, &listEntry);
             } else {
                 *(long long*)listEnd = g_UI_DialogDownloadCC_pUI_DialogDownloadCC;
-                list->unk08 += 8;
+                list->last += 8;
             }
         }
         return ret;  // src: GUESS (low)

@@ -240,7 +240,7 @@ namespace {
 // Struct_1408e6c60_source: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e6c60_source {
     unsigned char _pad_0[0x104];
-    unsigned char unk104;  // 104
+    unsigned char flags;  // 104  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
 };
 static_assert(sizeof(Struct_1408e6c60_source) == 0x105, "Struct_1408e6c60_source layout");
 }
@@ -248,7 +248,7 @@ namespace {
 // Struct_1408e6c60_refC: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e6c60_refC {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e6c60_refC) == 0x10, "Struct_1408e6c60_refC layout");
 }
@@ -258,7 +258,7 @@ namespace {
 // Struct_1408e6c60_releaseTmp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e6c60_releaseTmp {
     void* unk00;                        // 00
-    long unk08;                         // 08
+    long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0xF8];
     unsigned char unk104;  // 104
     unsigned char _pad_105[0x3];
@@ -678,7 +678,7 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
     Struct_1408e6c60_releaseTmp* releaseTmp;  // src: GUESS (low)
     Struct_1408e6c60_releaseTmp* releaseTmp2;  // src: GUESS (low)
 
-    if (((((Struct_1408e6c60_source*)source)->unk104) & 1) != 0) {
+    if (((((Struct_1408e6c60_source*)source)->flags) & 1) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, 0);  // src: GUESS (low)
@@ -697,12 +697,12 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
             pendingReleases &= ~2;
             releaseTmp = (Struct_1408e6c60_releaseTmp*)refC;
             if (refC) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refC)->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refC)->refCount, -1) == 1)
                     ((PolymorphicObject*)releaseTmp)->DeletingDtor(1);
             }
         }
         if ((pendingReleases & 1) != 0 && refD &&
-            _InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refD)->unk08, -1) == 1) {
+            _InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refD)->refCount, -1) == 1) {
             releaseTmp2 = (Struct_1408e6c60_releaseTmp*)refD;
             ((PolymorphicObject*)releaseTmp2)->DeletingDtor(1);
         }
@@ -725,12 +725,12 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
             pendingReleases &= ~8;
             releaseTmp = (Struct_1408e6c60_releaseTmp*)refA;
             if (refA) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refA)->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refA)->refCount, -1) == 1)
                     ((PolymorphicObject*)releaseTmp)->DeletingDtor(1);
             }
         }
         if ((pendingReleases & 4) != 0 && refB &&
-            _InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refB)->unk08, -1) == 1) {
+            _InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refB)->refCount, -1) == 1) {
             releaseTmp2 = (Struct_1408e6c60_releaseTmp*)refB;
             ((PolymorphicObject*)releaseTmp2)->DeletingDtor(1);
         }

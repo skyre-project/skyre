@@ -4,8 +4,8 @@
 namespace {
 // Struct_14020ed40_leftBase_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020ed40_leftBase_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int keyHigh;                 // 00  src: GUESS (medium)
+    unsigned int keyLow;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14020ed40_leftBase_el) == 0x10, "Struct_14020ed40_leftBase_el layout");
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14020ed40_leftBase_el) == 0x10, "Struct_14020ed40_le
 namespace {
 // Struct_14020ed40_left_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020ed40_left_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14020ed40_left_el) == 0x10, "Struct_14020ed40_left_el layout");
@@ -24,7 +24,7 @@ namespace {
 // Struct_14020ed40_leftBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020ed40_leftBase {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int countAndFlags;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020ed40_leftBase) == 0x400, "Struct_14020ed40_leftBase layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_14020ed40_left: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020ed40_left {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int countAndFlags;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020ed40_left) == 0x400, "Struct_14020ed40_left layout");
 }
@@ -57,7 +57,7 @@ extern "C" char sub_14020ed40(Struct_14020ed40_left* left /* src: GUESS (medium)
     unsigned leftCount;  // src: GUESS (medium)
     unsigned rightCount;  // src: GUESS (medium)
     if (left)
-        leftCount = left->unk3FC & 0x7fffffffu;
+        leftCount = left->countAndFlags & 0x7fffffffu;
     else
         leftCount = 0x3e;  // src: GUESS (low)
     if (right)
@@ -112,17 +112,17 @@ extern "C" char sub_14020ed40(Struct_14020ed40_left* left /* src: GUESS (medium)
             unsigned leftFill = 0x3e - leftHalf;  // src: GUESS (low)
             unsigned newCount;  // src: GUESS (low)
             if (0x3e - leftHalf > pos) {
-                if (pos) crt_memcpy_s_0c240(((Struct_14020ed40_left_el*)left)[leftCount].unk00, 0x10 * pos, leaf, 0x10 * pos);  // src: GUESS (low)
-                unsigned* dstEntry = &((Struct_14020ed40_leftBase_el*)leftBase)[leftCount + pos].unk00;  // src: GUESS (low)
+                if (pos) crt_memcpy_s_0c240(((Struct_14020ed40_left_el*)left)[leftCount].key, 0x10 * pos, leaf, 0x10 * pos);  // src: GUESS (low)
+                unsigned* dstEntry = &((Struct_14020ed40_leftBase_el*)leftBase)[leftCount + pos].keyHigh;  // src: GUESS (low)
                 *dstEntry = *entry;
                 dstEntry[1] = entry[1];
                 BSFixedString_ctor_b1040(dstEntry + 2, entry + 2);
                 if (leftFill - pos != 1)
-                    crt_memcpy_s_0c240(&((Struct_14020ed40_leftBase_el*)leftBase)[leftCount + pos + 1].unk00, 0x10 * (leftFill - pos - 1), &leaf[4 * pos], 0x10 * (leftFill - pos - 1));  // src: GUESS (low)
+                    crt_memcpy_s_0c240(&((Struct_14020ed40_leftBase_el*)leftBase)[leftCount + pos + 1].keyHigh, 0x10 * (leftFill - pos - 1), &leaf[4 * pos], 0x10 * (leftFill - pos - 1));  // src: GUESS (low)
                 newCount = leftHalf + 1;
                 if (leftFill != 1) crt_memmove_s_0c1d0(leaf, 0x10 * (leftHalf + 1), &leaf[4 * leftFill - 4], 0x10 * (leftHalf + 1));
             } else {
-                if (leftFill) crt_memcpy_s_0c240(((Struct_14020ed40_left_el*)left)[leftCount].unk00, 0x10 * leftFill, leaf, 0x10 * leftFill);  // src: GUESS (low)
+                if (leftFill) crt_memcpy_s_0c240(((Struct_14020ed40_left_el*)left)[leftCount].key, 0x10 * leftFill, leaf, 0x10 * leftFill);  // src: GUESS (low)
                 unsigned rest = pos - leftFill;  // src: GUESS (low)
                 if (leftFill && rest) crt_memmove_s_0c1d0(leaf, 0x10 * rest, &leaf[4 * leftFill], 0x10 * rest);
                 u64 idx = 4 * (pos - (unsigned long long)leftFill);  // src: GUESS (low)
@@ -136,9 +136,9 @@ extern "C" char sub_14020ed40(Struct_14020ed40_left* left /* src: GUESS (medium)
                 newCount = leftHalf + 1;
             }
             leaf[0xff] = newCount | 0x80000000u;
-            leftBase->unk3FC = (leftFill + leftCount) | 0x80000000u;
+            leftBase->countAndFlags = (leftFill + leftCount) | 0x80000000u;
             ((unsigned long long*)parentKeys)[(parentSlot - 1)] =
-                ((unsigned long long)((Struct_14020ed40_leftBase_el*)leftBase)[leftFill + leftCount - 1].unk00 << 0x20) | ((Struct_14020ed40_leftBase_el*)leftBase)[leftFill + leftCount - 1].unk04;
+                ((unsigned long long)((Struct_14020ed40_leftBase_el*)leftBase)[leftFill + leftCount - 1].keyHigh << 0x20) | ((Struct_14020ed40_leftBase_el*)leftBase)[leftFill + leftCount - 1].keyLow;
             *outSide = 1;
             return 1;
         }

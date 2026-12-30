@@ -16,7 +16,7 @@ namespace {
 // Struct_1406b7c40_holderPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b7c40_holderPtr {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406b7c40_holderPtr) == 0x10, "Struct_1406b7c40_holderPtr layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_1406b7f70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b7f70_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406b7f70_refObj) == 0x10, "Struct_1406b7f70_refObj layout");
@@ -46,12 +46,12 @@ namespace {
 // Struct_1406b7b30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b7b30_obj {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    char* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    char* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char updateLock[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
 };
 static_assert(sizeof(Struct_1406b7b30_obj) == 0xA8, "Struct_1406b7b30_obj layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1406b7b30_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b7b30_ownerRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406b7b30_ownerRef) == 0x10, "Struct_1406b7b30_ownerRef layout");
@@ -69,8 +69,8 @@ static_assert(sizeof(Struct_1406b7b30_ownerRef) == 0x10, "Struct_1406b7b30_owner
 namespace {
 // Struct_1406b7f70_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b7f70_lockOwner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b7f70_lockOwner) == 0x8, "Struct_1406b7f70_lockOwner layout");
 }
@@ -79,13 +79,13 @@ namespace {
 // Struct_1406b7c40_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b7c40_container {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned long long unk48;           // 48
-    unsigned int unk50;                 // 50
+    unsigned long long graphs;           // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned char unkA0[0x1];  // A0 only its address is used: extent unknown
+    unsigned char updateLock[0x1];  // A0 only its address is used: extent unknown  src: GUESS (low) (field of BSAnimationGraphManager)
 };
 static_assert(sizeof(Struct_1406b7c40_container) == 0xA8, "Struct_1406b7c40_container layout");
 }
@@ -95,13 +95,13 @@ namespace {
 struct Struct_1406b7f70_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
     void* childArray;                        // 48  src: GUESS (low)
-    unsigned int unk50;                 // 50
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned long unkA0;  // A0
+    unsigned long updateLock;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b7f70_node) == 0xA8, "Struct_1406b7f70_node layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_1406b8190_holderObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8190_holderObj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406b8190_holderObj) == 0x10, "Struct_1406b8190_holderObj layout");
@@ -153,13 +153,13 @@ namespace {
 // Struct_1406b8190_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b8190_container {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned long long unk48;           // 48
-    unsigned int unk50;                 // 50
+    unsigned long long graphs;           // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned char unkA0[0x1];  // A0 only its address is used: extent unknown
+    unsigned char updateLock[0x1];  // A0 only its address is used: extent unknown  src: GUESS (low) (field of BSAnimationGraphManager)
 };
 static_assert(sizeof(Struct_1406b8190_container) == 0xA8, "Struct_1406b8190_container layout");
 }
@@ -179,11 +179,11 @@ __int64 IAnimationGraphManagerHolder::ChangeRagdollMotion(unsigned int* target /
         unsigned int savedTlsValue = *tlsFlag;  // src: GUESS (medium)
         *tlsFlag = 0x3A;
         {
-            LockGuard_1406b7b30 g((volatile unsigned long*)&obj->unkA0);
+            LockGuard_1406b7b30 g((volatile unsigned long*)&obj->updateLock);
             int keepGoing = 1;  // src: GUESS (medium) stops the walk when the callee returns 0
-            for (unsigned int idx = 0; idx < obj->unk50; idx++) {  // src: GUESS (medium)
+            for (unsigned int idx = 0; idx < obj->graphCount; idx++) {  // src: GUESS (medium)
                 if (keepGoing != 1) break;
-                char* elem = (obj->unk40 >= 0) ? obj->unk48 : (char*)&obj->unk48;  // src: GUESS (low)
+                char* elem = (obj->graphCapacity >= 0) ? obj->graphs : (char*)&obj->graphs;  // src: GUESS (low)
                 keepGoing = RagdollSystemUtils_ChangeMotionOnAttachments_operator(target, elem + 8 * idx);
             }
         }
@@ -192,7 +192,7 @@ __int64 IAnimationGraphManagerHolder::ChangeRagdollMotion(unsigned int* target /
     }
     // Drop the owner reference taken by the query; last release runs its slot-0 destructor.
     if (ownerRef) {
-        queryResult = _InterlockedExchangeAdd((volatile long*)&ownerRef->unk08, -1);
+        queryResult = _InterlockedExchangeAdd((volatile long*)&ownerRef->refCount, -1);
         if ((int)queryResult == 1)
             return (long long)((PolymorphicObject*)ownerRef)->DeletingDtor(1);
     }
@@ -213,22 +213,22 @@ void IAnimationGraphManagerHolder::HasRagdoll(void* arg) {
     if (acquired) {
         Struct_1406b7c40_container* container = (Struct_1406b7c40_container*)holder.p;  // src: GUESS (medium)
         TagScope tag(0x3a);
-        LockGuard g((char*)&container->unkA0);
+        LockGuard g((char*)&container->updateLock);
         unsigned idx = 0;  // src: GUESS (medium)
         int callResult = 1;  // src: GUESS (medium)
-        if (idx < container->unk50) {
+        if (idx < container->graphCount) {
             do {
                 if (callResult != 1) break;
-                char* base = (char*)&container->unk48;
-                if (container->unk40 >= 0) base = (char* volatile)container->unk48;
+                char* base = (char*)&container->graphs;
+                if (container->graphCapacity >= 0) base = (char* volatile)container->graphs;
                 callResult = RagdollSystemUtils_HasRagdollFunctor_call(arg, (char*)&((Struct_1406b7c40_a1_el*)base)[(unsigned long long)idx]);
                 idx = idx + 1;
-            } while (idx < container->unk50);
+            } while (idx < container->graphCount);
         }
     }
     Struct_1406b7c40_holderPtr* holderPtr = (Struct_1406b7c40_holderPtr*)holder.p;  // src: GUESS (medium)
     if (holderPtr) {
-        if (_InterlockedExchangeAdd((volatile long*)&holderPtr->unk08, -1) == 1) ((PolymorphicObject*)holderPtr)->DeletingDtor(1);
+        if (_InterlockedExchangeAdd((volatile long*)&holderPtr->refCount, -1) == 1) ((PolymorphicObject*)holderPtr)->DeletingDtor(1);
     }
 }
 
@@ -243,27 +243,27 @@ __int64 IAnimationGraphManagerHolder::VisitChildRefs(void* ctx /* src: GUESS (lo
         unsigned int* tlsSlot = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
         TagScope_1406b7f70 tg(tlsSlot);
         Struct_1406b7f70_lockOwner* guardObj = 0;  // src: GUESS (medium)
-        BSAutoLock_BSSpinLock_ctor(&guardObj, &node->unkA0);
+        BSAutoLock_BSSpinLock_ctor(&guardObj, &node->updateLock);
         int visitResult = 1;  // src: GUESS (medium)
         char* childArray = 0;  // src: GUESS (medium)
         unsigned int idx = 0;  // src: GUESS (medium)
-        for (idx = 0; idx < node->unk50; visitResult = sub_1405560e0((char*)ctx, ARRAY_ELEMENT(void*, childArray, idx++))) {
+        for (idx = 0; idx < node->graphCount; visitResult = sub_1405560e0((char*)ctx, ARRAY_ELEMENT(void*, childArray, idx++))) {
             if (visitResult != 1)
                 break;
             childArray = (char*)&node->childArray;
-            if (node->unk40 >= 0)
+            if (node->graphCapacity >= 0)
                 childArray = (char*)node->childArray;
         }
         Struct_1406b7f70_lockOwner* lockOwner = guardObj;  // src: GUESS (medium)
         if (lockOwner) {
             _mm_lfence();
-            if (lockOwner->unk00 == GetCurrentThreadId()) {
-                if (lockOwner->unk04 == 1) {
-                    lockOwner->unk00 = 0;
+            if (lockOwner->owningThread == GetCurrentThreadId()) {
+                if (lockOwner->lockCount == 1) {
+                    lockOwner->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                    _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
                 }
             }
         }
@@ -271,7 +271,7 @@ __int64 IAnimationGraphManagerHolder::VisitChildRefs(void* ctx /* src: GUESS (lo
     }
     Struct_1406b7f70_refObj* refObj = (Struct_1406b7f70_refObj*)childOut;  // src: GUESS (medium)
     if (refObj) {
-        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);
+        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
         if ((unsigned int)ret == 1)
             return (long long)((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
@@ -293,18 +293,18 @@ void IAnimationGraphManagerHolder::ForEachContainerElement(Struct_1405561a0* cal
     if (acquired) {
         Struct_1406b7c40_container* container = (Struct_1406b7c40_container*)holder.ptr;  // src: GUESS (medium)
         TagScope tag(0x3a);
-        LockGuard lock((char*)&container->unkA0);  // src: GUESS (medium)
+        LockGuard lock((char*)&container->updateLock);  // src: GUESS (medium)
         unsigned idx = 0;  // src: GUESS (medium)
         int status = 1;  // src: GUESS (low)
-        if (idx < container->unk50) {
+        if (idx < container->graphCount) {
             do {
                 if (status != 1) break;
                 // +0x40 >= 0 means the elements live behind a heap pointer, otherwise they are inline at +0x48
-                char* elems = (char*)&container->unk48;  // src: GUESS (medium)
-                if (container->unk40 >= 0) elems = (char* volatile)container->unk48;
+                char* elems = (char*)&container->graphs;  // src: GUESS (medium)
+                if (container->graphCapacity >= 0) elems = (char* volatile)container->graphs;
                 status = RagdollSystemUtils_SetRagdollGraphSyncFunctor_call(callbackArg, elems + (unsigned long long)idx * 8);
                 idx = idx + 1;
-            } while (idx < container->unk50);
+            } while (idx < container->graphCount);
         }
     }
     Struct_1406b8080_holderObj* holderObj = (Struct_1406b8080_holderObj*)holder.ptr;  // src: GUESS (medium)
@@ -328,22 +328,22 @@ void IAnimationGraphManagerHolder::InitRagdoll(void* context /* src: GUESS (low)
     if (hasRef) {
         Struct_1406b8190_container* container = (Struct_1406b8190_container*)holder.p;  // src: GUESS (medium)
         TagScope scope(0x3a);  // src: GUESS (medium) alloc tag
-        LockGuard lock((char*)&container->unkA0);  // src: GUESS (medium) recursive lock
+        LockGuard lock((char*)&container->updateLock);  // src: GUESS (medium) recursive lock
         unsigned index = 0;  // src: GUESS (high)
         int result = 1;  // src: GUESS (high) callback status
-        if (index < container->unk50) {
+        if (index < container->graphCount) {
             do {
                 if (result != 1) break;
-                char* elems = (char*)&container->unk48;  // src: GUESS (medium) inline storage
-                if (container->unk40 >= 0) elems = (char* volatile)container->unk48;  // heap pointer when +0x40 >= 0
+                char* elems = (char*)&container->graphs;  // src: GUESS (medium) inline storage
+                if (container->graphCapacity >= 0) elems = (char* volatile)container->graphs;  // heap pointer when +0x40 >= 0
                 result = RagdollSystemUtils_InitRagdollFunctor_call(context, elems + (unsigned long long)index * 8);
                 index = index + 1;
-            } while (index < container->unk50);
+            } while (index < container->graphCount);
         }
     }
     Struct_1406b8190_holderObj* holderObj = (Struct_1406b8190_holderObj*)holder.p;  // src: GUESS (medium)
     if (holderObj) {
         // refcount release; last reference destroys via vfn[0]
-        if (_InterlockedExchangeAdd((volatile long*)&holderObj->unk08, -1) == 1) ((PolymorphicObject*)holderObj)->DeletingDtor(1);
+        if (_InterlockedExchangeAdd((volatile long*)&holderObj->refCount, -1) == 1) ((PolymorphicObject*)holderObj)->DeletingDtor(1);
     }
 }

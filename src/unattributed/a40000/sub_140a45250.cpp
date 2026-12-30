@@ -20,11 +20,11 @@ namespace {
 // Struct_140a45250_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a45250_functor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     int damage;                          // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int refHandle;                 // 10  src: GUESS (medium)
     float multiplier;                        // 14  src: GUESS (low)
-    void* unk18;                        // 18
+    void* virtualMachine;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a45250_functor) == 0x20, "Struct_140a45250_functor layout");
 }
@@ -60,12 +60,12 @@ extern "C" bool sub_140a45250(BSScript__Internal__VirtualMachine* self /* src: G
     if (functor) {
         unsigned value;  // src: GUESS (high)
         unsigned* valuePtr = source->GetHandle(&value);  // src: GUESS (high)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->damage = damage;
         functor->unk00 = SkyrimScript_DamageObjectFunctor_vftable;
-        functor->unk10 = *valuePtr;
+        functor->refHandle = *valuePtr;
         functor->multiplier = multiplier;
-        functor->unk18 = self;
+        functor->virtualMachine = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);
     } else {
@@ -73,7 +73,7 @@ extern "C" bool sub_140a45250(BSScript__Internal__VirtualMachine* self /* src: G
     }
     guard.p = (char*)functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     bool result = GameVM_pInstance->QueuePostRenderCall((void**)&guard.p);  // src: GUESS (medium) queue result, SkyrimVM::QueuePostRenderCall
     return result;
 }

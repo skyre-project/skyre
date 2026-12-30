@@ -4,7 +4,7 @@
 namespace {
 // Struct_140ac5990_unk00_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ac5990_unk00_el_b {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_140ac5990_unk00_el) == 0x10, "Struct_140ac5990_unk00
 namespace {
 // Struct_140ac5990_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac5990_self {
-    Struct_140ac5990_unk00_el* unk00;  // 00
+    Struct_140ac5990_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int hashMod;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac5990_self) == 0x10, "Struct_140ac5990_self layout");
 }
@@ -32,20 +32,20 @@ extern "C" void hkMapBase_void_const_remove_Slot(void* self, unsigned long long 
 // Hash-table probe-and-erase: removes every entry whose key == a2, returns count removed.
 extern "C" unsigned int sub_140ac5990(Struct_140ac5990_self* map /* src: GUESS (medium) */, unsigned long long key) {
     Struct_140ac5990_self* self = map;
-    char* unk00 = (char*)self->unk00;
+    char* unk00 = (char*)self->entries;
     unsigned int result = 0;
-    unsigned int homeSlot = self->unk0C & (0x9E3779B1u * (unsigned int)(key >> 4));
+    unsigned int homeSlot = self->hashMod & (0x9E3779B1u * (unsigned int)(key >> 4));
     unsigned int slotIndex = homeSlot;
     unsigned long long i = homeSlot;
-    while (self->unk00[(unsigned long long)slotIndex].unk00 != -1LL) {
-        if (((Struct_140ac5990_unk00_el_b*)unk00)[i].unk00 == key) {
+    while (self->entries[(unsigned long long)slotIndex].unk00 != -1LL) {
+        if (((Struct_140ac5990_unk00_el_b*)unk00)[i].key == key) {
             hkMapBase_void_const_remove_Slot(map, i);
             ++result;
             slotIndex = homeSlot;
         } else {
-            slotIndex = self->unk0C & (slotIndex + 1);
+            slotIndex = self->hashMod & (slotIndex + 1);
         }
-        unk00 = (char*)self->unk00;
+        unk00 = (char*)self->entries;
         i = slotIndex;
     }
     return result;

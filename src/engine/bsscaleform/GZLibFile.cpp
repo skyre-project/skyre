@@ -52,7 +52,7 @@ namespace {
 // Struct_1411960a0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411960a0_unk10 {
     unsigned char _pad_0[0x70];
-    unsigned int unk70;  // 70
+    unsigned int position;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411960a0_unk10) == 0x74, "Struct_1411960a0_unk10 layout");
 }
@@ -147,15 +147,15 @@ unsigned int GZLibFile::Seek(unsigned int value /* src: GUESS (medium) */, int m
         int selector = mode - 1;  // src: GUESS (low)
         if (selector) {
             if (selector != 1)
-                return ((Struct_1411960a0_unk10*)this->pImpl)->unk70;
+                return ((Struct_1411960a0_unk10*)this->pImpl)->position;
             // Callee clamps the record to INT_MAX before the adjustment.
             BSZlibStream_Seek(record, 0x7FFFFFFFu);
             if (!value)
-                return ((Struct_1411960a0_unk10*)this->pImpl)->unk70;
+                return ((Struct_1411960a0_unk10*)this->pImpl)->position;
             record = (Struct_141196120*)this->pImpl;
         }
         value += (unsigned int)record->unk70;
     }
     BSZlibStream_Seek(record, value);
-    return ((Struct_1411960a0_unk10*)this->pImpl)->unk70;
+    return ((Struct_1411960a0_unk10*)this->pImpl)->position;
 }

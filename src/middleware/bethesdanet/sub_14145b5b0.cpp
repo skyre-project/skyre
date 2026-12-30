@@ -10,7 +10,7 @@ struct Struct_14145b5b0_req {
     unsigned char _pad_0[0x78];
     unsigned long long unk78;  // 78
     unsigned char _pad_80[0x8];
-    unsigned long long unk88;  // 88
+    unsigned long long resultCode;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14145b5b0_req) == 0x90, "Struct_14145b5b0_req layout");
 }
@@ -19,12 +19,12 @@ namespace {
 // Struct_14145b5b0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14145b5b0_v3 {
     unsigned char _pad_0[0x2220];
-    bool unk2220;  // 2220
+    bool isSuccess;  // 2220  src: GUESS (medium)
     unsigned char _pad_2221[0x37];
-    unsigned char unk2258[0x8];         // 2258  src: SHAPE (embedded object: address only)
+    unsigned char jobQueues[0x8];         // 2258  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* req;                      // 2260  src: GUESS (low)
-    long long unk2268;                  // 2268
-    long long unk2270;                  // 2270
+    long long requestDeleter;                  // 2268  src: GUESS (medium)
+    long long successTime;                  // 2270  src: GUESS (low)
     long long unk2278;                  // 2278
 };
 static_assert(sizeof(Struct_14145b5b0_v3) == 0x2280, "Struct_14145b5b0_v3 layout");
@@ -50,11 +50,11 @@ struct UniquePtrPair {
 extern "C" void sub_14145b5b0(char** queue /* src: GUESS (medium) */, uint64_t* record /* src: GUESS (medium) */) {
     Struct_14145b5b0_v3* task = (Struct_14145b5b0_v3*)*queue;
     uint64_t stage = record[2];
-    task->unk2220 = (stage == 0);
+    task->isSuccess = (stage == 0);
     if (stage == 0) {
         __int64 freq1 = crt_Query_perf_frequency();
         __int64 cnt1 = crt_Query_perf_counter();
-        task->unk2270 = (cnt1 / freq1) * 1000000000LL + ((cnt1 % freq1) * 1000000000LL) / freq1;
+        task->successTime = (cnt1 / freq1) * 1000000000LL + ((cnt1 % freq1) * 1000000000LL) / freq1;
 
         __int64 freq2 = crt_Query_perf_frequency();
         __int64 cnt2 = crt_Query_perf_counter();
@@ -66,7 +66,7 @@ extern "C" void sub_14145b5b0(char** queue /* src: GUESS (medium) */, uint64_t* 
     Struct_14145b5b0_req* req = (Struct_14145b5b0_req*)task->req;
     req->unk78 = record[0];
     req = (Struct_14145b5b0_req*)task->req;
-    req->unk88 = record[2];
+    req->resultCode = record[2];
 
     long long src = record[3];
     if (record[5] == (uint64_t)src) {
@@ -83,11 +83,11 @@ extern "C" void sub_14145b5b0(char** queue /* src: GUESS (medium) */, uint64_t* 
 
     UniquePtrPair pair;
     pair.ptr = (long long)task->req;
-    pair.deleter = (void (*)(long long))task->unk2268;
+    pair.deleter = (void (*)(long long))task->requestDeleter;
     task->req = 0;
-    task->unk2268 = 0;
+    task->requestDeleter = 0;
 
-    bnet_JobQueueSet_Push_dd9e0((char**)&task->unk2258, (long long*)&pair);
+    bnet_JobQueueSet_Push_dd9e0((char**)&task->jobQueues, (long long*)&pair);
 
     if (pair.deleter) {
         pair.deleter(pair.ptr);

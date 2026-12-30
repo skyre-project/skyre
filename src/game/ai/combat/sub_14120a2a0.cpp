@@ -33,9 +33,9 @@ struct Opaque_14120a2a0_h2;
 namespace {
 // Struct_14120a2a0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120a2a0_arr {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120a2a0_arr) == 0x10, "Struct_14120a2a0_arr layout");
 }
@@ -62,13 +62,13 @@ extern "C" unsigned sub_14120a2a0(Struct_141204a20* self /* src: GUESS (medium) 
     float x = pos[0], y = pos[1], z = pos[2];  // src: GUESS (medium)
     Struct_14120a2a0_arr* arr = (Struct_14120a2a0_arr*)&self->unk08;  // src: GUESS (medium)
     AllocF f = {vtbl_1418defb8, (char*)arr};  // src: GUESS (medium)
-    unsigned idx = BSTArrayBase_AddUninitialized(&self->unk80, &f, arr->unk00 & 0x7fffffffu, 0x38);  // src: GUESS (medium)
+    unsigned idx = BSTArrayBase_AddUninitialized(&self->unk80, &f, arr->capacity & 0x7fffffffu, 0x38);  // src: GUESS (medium)
     f.vt = vtbl_1417e1408;
     if (idx != 0xffffffffu) {
         Opaque_14120a2a0_h2* holdCopy = hold;  // src: GUESS (medium)
         if (holdCopy) _InterlockedIncrement((volatile long*)&((BSPathingDoor*)holdCopy)->_refCount);
         float v[3] = {x, y, z};  // src: GUESS (medium)
-        char* base = ((int)arr->unk00 >= 0) ? (char*)arr->unk08 : (char*)&arr->unk08;  // src: GUESS (medium)
+        char* base = ((int)arr->capacity >= 0) ? (char*)arr->entries : (char*)&arr->entries;  // src: GUESS (medium)
         BSVirtualPathingNode_ctor_03890((char*)&((Struct_1404fae40_a0_el*)base)[idx], ctorArg, (const NiPoint3*)v, &holdCopy);
         relRef((NiRefObject*)holdCopy);
     }

@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_1405aa160_holder_unk00) == 0x40, "Struct_1405aa160_h
 namespace {
 // Struct_1405aa160_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405aa160_holder {
-    Struct_1405aa160_holder_unk00* unk00;  // 00
-    void* unk08;                           // 08
+    Struct_1405aa160_holder_unk00* result;  // 00  src: GUESS (low)
+    void* refBlock;                           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405aa160_holder) == 0x10, "Struct_1405aa160_holder layout");
 }
@@ -49,14 +49,14 @@ struct ReleaseGuard {
 
 // holder: pointer to the object whose first field is the inner object; slot [1] holds the refcounted ptr
 extern "C" char sub_1405aa160(Struct_1405aa160_holder* holder /* src: GUESS (medium) */) {
-    if (BSPlatform_IsErrorResult(holder->unk00->unk18)) {
+    if (BSPlatform_IsErrorResult(holder->result->unk18)) {
         ReleaseGuard g;  // src: GUESS (high)
-        g.p = (RC*)holder->unk08;
+        g.p = (RC*)holder->refBlock;
         return 0;
     }
-    if (holder->unk00->unk18 == 0)
-        MarketplaceContentCollection_UpdateAndNotify(&holder->unk00->unk38);
+    if (holder->result->unk18 == 0)
+        MarketplaceContentCollection_UpdateAndNotify(&holder->result->unk38);
     ReleaseGuard g;  // src: GUESS (high)
-    g.p = (RC*)holder->unk08;
+    g.p = (RC*)holder->refBlock;
     return 1;
 }

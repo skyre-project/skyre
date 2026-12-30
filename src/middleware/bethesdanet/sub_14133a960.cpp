@@ -16,7 +16,7 @@ namespace {
 // Struct_14133a960_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133a960_rec {
     unsigned char _pad_0[0x8];
-    Struct_14133a960_unk08* unk08;  // 08
+    Struct_14133a960_unk08* owner;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133a960_rec) == 0x10, "Struct_14133a960_rec layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_14133a960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133a960_self {
     unsigned char _pad_0[0x8];
-    Struct_14133a960_rec* unk08;        // 08
-    void* unk10;                        // 10
+    Struct_14133a960_rec* context;        // 08  src: GUESS (low)
+    void* nameText;                        // 10  src: GUESS (medium)
     unsigned short length;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
@@ -47,7 +47,7 @@ extern "C" __declspec(safebuffers) void* sub_14133a960(Struct_14133a960_self* se
         len = 0xFFFFFFFFFFFFFFFFull;
         do {
             ++len;
-        } while (((char*)self->unk10)[len]);
+        } while (((char*)self->nameText)[len]);
     } else {
         len = self->length;
     }
@@ -55,11 +55,11 @@ extern "C" __declspec(safebuffers) void* sub_14133a960(Struct_14133a960_self* se
     if (len == 0) {
         str = str_SearchContentAsync;
     } else {
-        char* p = (char*)self->unk10;
+        char* p = (char*)self->nameText;
         str = p ? p : str_Empty_19;
     }
-    Struct_14133a960_rec* rec = self->unk08;
-    unsigned char kind = rec->unk08->unk0B;
+    Struct_14133a960_rec* rec = self->context;
+    unsigned char kind = rec->owner->unk0B;
     BSPlatform_OnUserContentListed_Filtered(kind, 0, v3[0], v3[1], v3[3], v3 + 4, str);
     void* result = v3[2];
     if (result)

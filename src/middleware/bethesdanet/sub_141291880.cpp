@@ -8,11 +8,11 @@ namespace {
 // Struct_141291880_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141291880_s {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    unsigned short unk30;               // 30
-    unsigned short unk32;               // 32
+    char* buffer;                        // 28  src: GUESS (medium)
+    unsigned short length;               // 30  src: GUESS (medium)
+    unsigned short capacity;               // 32  src: GUESS (medium)
     unsigned char _pad_34[0xC];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141291880_s) == 0x48, "Struct_141291880_s layout");
 }
@@ -33,7 +33,7 @@ struct CsLock {
 
 extern "C" void sub_141291880(void* self) {
     Struct_141291880_s* s = (Struct_141291880_s*)self;
-    CRITICAL_SECTION* unk40 = (CRITICAL_SECTION*)&s->unk40;
+    CRITICAL_SECTION* unk40 = (CRITICAL_SECTION*)&s->lock;
     CsLock g1(unk40);
     CsLock g2(unk40);
     if (((char*)s)[0x38]) {
@@ -41,22 +41,22 @@ extern "C" void sub_141291880(void* self) {
         ((char*)s)[0x38] = 0;
         unsigned short unk32;
         char* unk28;
-        if (s->unk32) {
-            unk32 = s->unk32;
-            unk28 = s->unk28;
+        if (s->capacity) {
+            unk32 = s->capacity;
+            unk28 = s->buffer;
         } else {
-            *(void**)&s->unk28 = self;
+            *(void**)&s->buffer = self;
             unk32 = 0x28;
-            s->unk32 = 0x28;
+            s->capacity = 0x28;
             unk28 = (char*)self;
         }
         if (unk28) {
             if (unk28 != str_Empty_19) {
                 crt_memcpy_s_0c240(unk28, unk32, str_Empty_19, 0);
-                unk28 = s->unk28;
+                unk28 = s->buffer;
             }
             *unk28 = 0;
-            s->unk30 = 0;
+            s->length = 0;
         }
         if (unk40)
             LeaveCriticalSection(unk40);

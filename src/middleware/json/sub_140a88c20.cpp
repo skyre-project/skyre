@@ -6,9 +6,9 @@
 namespace {
 // Struct_140a88c20_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a88c20_v4 {
-    char* unk00;  // 00
+    char* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a88c20_v4) == 0x20, "Struct_140a88c20_v4 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_140a88c20_a1 {
     unsigned char _pad_0[0x50];
     unsigned char document[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned long long unk60;           // 60
+    unsigned long long documentLength;           // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a88c20_a1) == 0x68, "Struct_140a88c20_a1 layout");
 }
@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_140a88c20_a1) == 0x68, "Struct_140a88c20_a1 layout")
 namespace {
 // Struct_140a88c20_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a88c20_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a88c20_a2) == 0x20, "Struct_140a88c20_a2 layout");
 }
@@ -40,12 +40,12 @@ extern "C" long long sub_140a88c20(Struct_140a88c20_a1* self /* src: GUESS (medi
     Struct_140a88c20_v4* unk50 = (Struct_140a88c20_v4*)&self->document;
     if ((char*)object != (char*)unk50) {
         const void* unk00 = object;
-        if (object->unk18 >= 0x10)
-            unk00 = (const void*)object->unk00;
-        std_string_assign_0d1b0((long long*)&self->document, unk00, object->unk10);
+        if (object->capacity >= 0x10)
+            unk00 = (const void*)object->chars;
+        std_string_assign_0d1b0((long long*)&self->document, unk00, object->length);
     }
     char* p = (char*)unk50;
-    if (unk50->unk18 >= 0x10)
-        p = unk50->unk00;
-    return Json_Reader_parse_88ca0(self, p, p + self->unk60, root, collectComments);
+    if (unk50->capacity >= 0x10)
+        p = unk50->chars;
+    return Json_Reader_parse_88ca0(self, p, p + self->documentLength, root, collectComments);
 }

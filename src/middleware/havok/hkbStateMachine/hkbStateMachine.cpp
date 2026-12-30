@@ -20,7 +20,7 @@ namespace {
 // Struct_140af8b20_x58_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8b20_x58_b {
     unsigned char _pad_0[0xD8];
-    long long unkD8;  // D8
+    long long variableValueSet;  // D8  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_140af8b20_p_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140af8b20_p_b {
     unsigned char _pad_0[0x58];
-    long long unk58;  // 58
+    long long behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140af8b20_xd8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8b20_xd8 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long wordValues;  // 10  src: GUESS (medium)
 };
 }
 
@@ -75,7 +75,7 @@ namespace {
 // Struct_140af8b20_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8b20_p {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* variableIdMap;  // C8  src: GUESS (low)
 };
 }
 
@@ -83,7 +83,7 @@ namespace {
 // Struct_140af8b20_x58: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140af8b20_x58 {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* symbolIdMap;  // C8  src: GUESS (low)
     unsigned char _pad_D0[0x8];
     long long unkD8;  // D8
 };
@@ -109,7 +109,7 @@ static_assert(sizeof(Struct_140af51f0_unkA0) == 0x18, "Struct_140af51f0_unkA0 la
 namespace {
 // Struct_140af51f0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af51f0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char transitionInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140af51f0_data_el) == 0x28, "Struct_140af51f0_data_el layout");
@@ -128,7 +128,7 @@ namespace {
 // Struct_140af51f0_rdx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af51f0_rdx {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* nodeTemplateData;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af51f0_rdx) == 0xB8, "Struct_140af51f0_rdx layout");
 }
@@ -137,9 +137,9 @@ namespace {
 // Struct_140af51f0_rax: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af51f0_rax {
     unsigned char _pad_0[0x42];
-    short unk42;  // 42
+    short flags;  // 42  src: GUESS (medium)
     unsigned char _pad_44[0x5C];
-    char* unkA0;  // A0
+    char* transitionArray;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af51f0_rax) == 0xA8, "Struct_140af51f0_rax layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_140af51f0_rc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af51f0_rc {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* transitionArray;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af51f0_rc) == 0x58, "Struct_140af51f0_rc layout");
 }
@@ -376,14 +376,14 @@ namespace {
 // Struct_140af5390_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af5390_idx {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* transitionArray;  // 50  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140af5390_stateObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af5390_stateObj {
     unsigned char _pad_0[0x70];
-    unsigned char unk70;  // 70
+    unsigned char isEnabled;  // 70  src: GUESS (medium)
     unsigned char _pad_71[0x7];
 };
 static_assert(sizeof(Struct_140af5390_stateObj) == 0x78, "Struct_140af5390_stateObj layout");
@@ -393,9 +393,9 @@ namespace {
 struct Struct_140af5390_entry {
     unsigned char _pad_0[0x28];
     void* cond;                        // 28  src: GUESS (low)
-    int unk30;                          // 30
-    int unk34;                          // 34
-    int unk38;                          // 38
+    int eventId;                          // 30  src: GUESS (medium)
+    int toStateId;                          // 34  src: GUESS (medium)
+    int fromNestedStateId;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x6];
     unsigned short flags;  // 42  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -723,7 +723,7 @@ bool hkbStateMachine::canTransition(char* rdx) {
     int eax = this->activeTransitions.size;
     unsigned char sil = 1;
     if (eax > 0) {
-        short* rdi = (short*)((Struct_140af51f0_data_el*)this->activeTransitions.data)[(long long)(eax - 1)].unk00;
+        short* rdi = (short*)((Struct_140af51f0_data_el*)this->activeTransitions.data)[(long long)(eax - 1)].transitionInfo;
         if (rdi) {
             short ax = rdi[8];
             Struct_140af51f0_rax* rax;
@@ -732,13 +732,13 @@ bool hkbStateMachine::canTransition(char* rdx) {
                 if (ax2 == -1)
                     rax = (Struct_140af51f0_rax*)this;
                 else
-                    rax = (Struct_140af51f0_rax*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af51f0_rdx*)rdx)->unkB0 + 0x50, ax2, 0);
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->unkA0)->transitions))[(long long)rdi[9]];
+                    rax = (Struct_140af51f0_rax*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af51f0_rdx*)rdx)->nodeTemplateData + 0x50, ax2, 0);
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->transitionArray)->transitions))[(long long)rdi[9]];
             } else {
                 Struct_140af51f0_rc* rc = (Struct_140af51f0_rc*)((char**)this->states.data)[(long long)ax];
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->unk50)->transitions))[(long long)rdi[9]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->transitionArray)->transitions))[(long long)rdi[9]];
             }
-            if (*(char*)&rax->unk42 & 4)
+            if (*(char*)&rax->flags & 4)
                 sil = 0;
         }
     }
@@ -753,13 +753,13 @@ bool hkbStateMachine::canTransition(char* rdx) {
                 if (ax == -1)
                     rax = (Struct_140af51f0_rax*)this;
                 else
-                    rax = (Struct_140af51f0_rax*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af51f0_rdx*)rdx)->unkB0 + 0x50, ax, 0);
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->unkA0)->transitions))[(long long)rdi[1]];
+                    rax = (Struct_140af51f0_rax*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af51f0_rdx*)rdx)->nodeTemplateData + 0x50, ax, 0);
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->transitionArray)->transitions))[(long long)rdi[1]];
             } else {
                 Struct_140af51f0_rc* rc = (Struct_140af51f0_rc*)((char**)this->states.data)[(long long)*rdi];
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->unk50)->transitions))[(long long)rdi[1]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->transitionArray)->transitions))[(long long)rdi[1]];
             }
-            int ecx = rax->unk42;
+            int ecx = rax->flags;
             ++ebp;
             r14 += 0x18;
             sil &= (unsigned char)(((ecx >> 3) & 1) ^ 1);
@@ -822,8 +822,8 @@ void hkbStateMachine::setSyncVariable(long long* p, unsigned v) {
     SKD_FN(140af8b20);
     int idx = this->syncVariableIndex;
     if (idx != -1) {
-        int i = hkbSymbolIdMap_translateId(((Struct_140af8b20_p*)p[1])->unkC8, ((Struct_140af8b20_x58*)(((Struct_140af8b20_p_b*)(*p))->unk58))->unkC8, idx);
-        ((unsigned*)(((Struct_140af8b20_xd8*)(((Struct_140af8b20_x58_b*)(*(long long*)(*p + 0x58)))->unkD8))->unk10))[(long long)i] = v;
+        int i = hkbSymbolIdMap_translateId(((Struct_140af8b20_p*)p[1])->variableIdMap, ((Struct_140af8b20_x58*)(((Struct_140af8b20_p_b*)(*p))->behaviorGraph))->symbolIdMap, idx);
+        ((unsigned*)(((Struct_140af8b20_xd8*)(((Struct_140af8b20_x58_b*)(*(long long*)(*p + 0x58)))->variableValueSet))->wordValues))[(long long)i] = v;
     }
 }
 
@@ -1224,7 +1224,7 @@ void hkbStateMachine::findValidTransitions(hkbStateMachine* owner /* src: GUESS 
         int64_t idx = (int16_t)stateKey;
         maskPtr = (uint8_t**)&this->transitionFlags;
         char** states = (char**)this->states.data;
-        list = (hkbStateMachine__TransitionInfoArray*)((Struct_140af5390_idx*)states[idx])->unk50;
+        list = (hkbStateMachine__TransitionInfoArray*)((Struct_140af5390_idx*)states[idx])->transitionArray;
     }
 
     if (!list)
@@ -1235,19 +1235,19 @@ void hkbStateMachine::findValidTransitions(hkbStateMachine* owner /* src: GUESS 
         Struct_140af5390_entry* entry = &((Struct_140af5390_entry*)list->transitions.data)[(int64_t)i];
         bool bit = ((*maskPtr)[i] & 1) != 0;
 
-        if (!skipState && entry->unk34 != targetStateId)
+        if (!skipState && entry->toStateId != targetStateId)
             continue;
 
-        int64_t stateIdx = (int32_t)((unsigned long long (*)(hkbStateMachine* a1, int owner, unsigned long long stateKey))hkbStateMachine_getStateIndex)(this, entry->unk34, (uint64_t)maskPtr);
+        int64_t stateIdx = (int32_t)((unsigned long long (*)(hkbStateMachine* a1, int owner, unsigned long long stateKey))hkbStateMachine_getStateIndex)(this, entry->toStateId, (uint64_t)maskPtr);
         Struct_140af5390_stateObj* stateObj = (Struct_140af5390_stateObj*)((char**)this->states.data)[stateIdx];
-        if (!stateObj->unk70)
+        if (!stateObj->isEnabled)
             continue;
 
         if (strictMode) {
             uint16_t flags1 = entry->flags;
             if ((flags1 & 0x800) == 0)
                 continue;
-            if (this->currentStateID == entry->unk34 && (flags1 & 0x200) == 0)
+            if (this->currentStateID == entry->toStateId && (flags1 & 0x200) == 0)
                 continue;
         }
 
@@ -1257,11 +1257,11 @@ void hkbStateMachine::findValidTransitions(hkbStateMachine* owner /* src: GUESS 
         if ((flags & 0x20) != 0)
             continue;
 
-        if (!skipEvent && entry->unk30 != eventKey) {
+        if (!skipEvent && entry->eventId != eventKey) {
             if (eventKey == -1)
                 continue;
             if (eventKey != this->returnToPreviousStateEventID ||
-                entry->unk34 != this->previousStateID ||
+                entry->toStateId != this->previousStateID ||
                 this->previousStateID == this->currentStateID ||
                 (flags & 0x40) != 0) {
                 if (eventKey != this->randomTransitionEventID || (int8_t)flags < 0)
@@ -1270,7 +1270,7 @@ void hkbStateMachine::findValidTransitions(hkbStateMachine* owner /* src: GUESS 
         }
 
         if ((flags & 0x1000) != 0) {
-            if (!owner || entry->unk38 != owner->currentStateID)
+            if (!owner || entry->fromNestedStateId != owner->currentStateID)
                 continue;
         }
 

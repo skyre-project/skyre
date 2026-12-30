@@ -6,10 +6,10 @@ namespace {
 // Struct_140446c20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140446c20_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
+    unsigned char entryArray[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* items;                        // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int itemCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140446c20_self) == 0x48, "Struct_140446c20_self layout");
@@ -23,14 +23,14 @@ extern "C" long long ActorValueInfo_FreeEntryArray(void* p);  // 140446b20
 extern "C" long long sub_140446c20(Struct_140446c20_self* self /* src: GUESS (medium) */) {
     try {
         // Release the holder at +0x30 only if it is currently set.
-        if (self->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk30);
-            self->unk40 = 0;
+        if (self->items) {
+            BSTArrayHeapAllocator_Deallocate(&self->items);
+            self->itemCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk40);
-        BSTArrayHeapAllocator_dtor(&self->unk30);
+        BSTArrayBase_dtor_e0ca0(&self->itemCount);
+        BSTArrayHeapAllocator_dtor(&self->items);
     } catch (...) {
         throw;
     }
-    return ActorValueInfo_FreeEntryArray(&self->unk08);
+    return ActorValueInfo_FreeEntryArray(&self->entryArray);
 }

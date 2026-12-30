@@ -4,10 +4,10 @@
 namespace {
 // Struct_14071c1d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14071c1d0_rec {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14071c1d0_rec) == 0x18, "Struct_14071c1d0_rec layout");
@@ -18,14 +18,14 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" void sub_14071c1d0(Struct_14071c1d0_rec* rec /* src: GUESS (medium) */) {
     try {
         // target is the inline slot at +8 unless the flag at +0 is non-negative, then the pointer stored there
-        char* target = (char*)&rec->unk08;  // src: GUESS (low)
-        if (rec->unk00 >= 0)
-            target = (char*)rec->unk08;
+        char* target = (char*)&rec->entries;  // src: GUESS (low)
+        if (rec->capacity >= 0)
+            target = (char*)rec->entries;
         if (target) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
-            rec->unk10 = 0;
+            rec->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&rec->unk10);
+        BSTArrayBase_dtor_e0ca0(&rec->count);
     } catch (...) {
         throw;
     }

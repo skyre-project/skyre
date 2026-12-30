@@ -7,7 +7,7 @@ namespace {
 // Struct_14112db10_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14112db10_unk20 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int size;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112db10_unk20) == 0x18, "Struct_14112db10_unk20 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14112db10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14112db10_a1 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char nodeSettings[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112db10_a1) == 0x58, "Struct_14112db10_a1 layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_14112db10_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14112db10_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isLeaf;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x33];
-    unsigned char unk3C;  // 3C
+    unsigned char isDone;  // 3C  src: GUESS (medium)
     unsigned char _pad_3D[0x43];
     void* childLeft;                        // 80  src: GUESS (low)
     void* childRight;                        // 88  src: GUESS (low)
@@ -58,34 +58,34 @@ struct TempInfo {
 }  // namespace
 
 extern "C" int sub_14112db10(hkpMoppDefaultAssembler* assembler /* src: GUESS (low) */, Struct_14112db10_a2* node /* src: GUESS (medium) */, void* parent /* src: GUESS (low) */, StateBlock* state /* src: GUESS (low) */) {
-    if (node->unk3C)
+    if (node->isDone)
         return 3;
 
     if (state->val0 <= assembler->unk30 && (state->val0 % assembler->unk90) == 0 && !state->flag4) {
         state->flag4 = 1;
         int res = -1;
         int saved30 = assembler->unk30;
-        if (!node->unk3C) {
+        if (!node->isDone) {
             do {
                 StateBlock subState = *state;
-                int saved14 = ((Struct_14112db10_unk20*)assembler->unk20)->unk14;
+                int saved14 = ((Struct_14112db10_unk20*)assembler->unk20)->size;
                 res = sub_14112db10(assembler, node, parent, &subState);
                 if (assembler->unk40 > assembler->unk3C)
                     break;
-                if (saved14 == ((Struct_14112db10_unk20*)assembler->unk20)->unk14) {
+                if (saved14 == ((Struct_14112db10_unk20*)assembler->unk20)->size) {
                     int cur30 = assembler->unk30;
                     if (cur30 < 0)
                         break;
                     assembler->unk30 = cur30 - assembler->unk90;
                 }
-            } while (!node->unk3C);
+            } while (!node->isDone);
         }
         assembler->unk30 = saved30;
         state->flag4 = 0;
         return res;
     }
 
-    if (node->unk08) {
+    if (node->isLeaf) {
         hkpMoppDefaultAssembler_fixScale(assembler, node);
         void* dummy;
         if (*sub_14112dae0(assembler, &dummy, node, state))
@@ -102,7 +102,7 @@ extern "C" int sub_14112db10(hkpMoppDefaultAssembler* assembler /* src: GUESS (l
     char* childRight = (char*)node->childRight;
     StateBlock childState;
     if (childRight) {
-        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childRight, (__int64)((Struct_14112db10_a1*)assembler)->unk50);
+        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childRight, (__int64)((Struct_14112db10_a1*)assembler)->nodeSettings);
         resRight = sub_14112db10(assembler, (Struct_14112db10_a2*)childRight, state, &childState);
         if (resRight >= 0)
             hkpMoppDefaultAssembler_releaseNode(assembler, childRight);
@@ -110,7 +110,7 @@ extern "C" int sub_14112db10(hkpMoppDefaultAssembler* assembler /* src: GUESS (l
 
     char* childLeft = (char*)node->childLeft;
     if (childLeft) {
-        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childLeft, (__int64)((Struct_14112db10_a1*)assembler)->unk50);
+        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childLeft, (__int64)((Struct_14112db10_a1*)assembler)->nodeSettings);
         int resLeft = sub_14112db10(assembler, (Struct_14112db10_a2*)childLeft, state, &childState);
         if (resLeft >= 0) {
             hkpMoppDefaultAssembler_releaseNode(assembler, childLeft);

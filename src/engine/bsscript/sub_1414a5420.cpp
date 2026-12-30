@@ -44,8 +44,8 @@ namespace {
 // Struct_1414a5420_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a5420_out {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x28];         // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk1C8[0x8];          // 1C8  src: SHAPE (embedded object: address only)
+    unsigned char initialValues[0x28];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char autoState[0x8];          // 1C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a5420_out) == 0x1D0, "Struct_1414a5420_out layout");
 }
@@ -57,7 +57,7 @@ struct Struct_1414a5420_e;
 namespace {
 // Struct_1414a5420_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a5420_e {
-    void* unk00;  // 00
+    void* stateName;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_1414a5420_e* next;  // 10  src: GUESS (medium)
 };
@@ -68,12 +68,12 @@ namespace {
 // Struct_1414a5420_st: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414a5420_st {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    unsigned char table[0x4];           // 08  src: GUESS (medium)
+    unsigned char capacity[0x8];           // 0C  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
+    void* heap;                        // 20  src: GUESS (medium)
+    void* entries;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a5420_st) == 0x30, "Struct_1414a5420_st layout");
 }
@@ -354,7 +354,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
             }
             out->userFlags = raw;
             if (s->swap) out->userFlags = _byteswap_ulong(out->userFlags);
-            if (!BSScript_Internal_ReadableStringTable_ReadString(self->readableStringTable, self->scriptStore, ((Struct_1414a5420_out*)out)->unk1C8)) {
+            if (!BSScript_Internal_ReadableStringTable_ReadString(self->readableStringTable, self->scriptStore, ((Struct_1414a5420_out*)out)->autoState)) {
                 m = str_ErrorReadingObjectAutostateFromStore;
                 goto LOGHDR;
             }
@@ -405,7 +405,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                                     crt_sprintf_s_18990(bufNonConst, 0x400, str_VariableSInObjectSCannotHaveANonConstant, vname.h, (const char*)out->name);
                                     Log((char*)self, bufNonConst, 2);
                                 } else {
-                                    BSTScatterTable_InsertOrAssign_a7e20(((Struct_1414a5420_out*)out)->unk1A0, &vname, &val, &d2);
+                                    BSTScatterTable_InsertOrAssign_a7e20(((Struct_1414a5420_out*)out)->initialValues, &vname, &val, &d2);
                                 }
                             }
                         }
@@ -490,7 +490,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                         if (states.t.entries) {
                             Struct_1414a5420_e* e = &((Struct_1414a5420_e*)states.t.entries)[(unsigned long long)((states.t.cap - 1) & h)];
                             for (bool k = e->next == nullptr; !k; k = ((char*)e == (char*)states.t.sentinel)) {
-                                if ((const char*)e->unk00 == sname.h) {
+                                if ((const char*)e->stateName == sname.h) {
                                     found = 1;
                                     break;
                                 }
@@ -510,17 +510,17 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                             }
                             void* stSlot = st;
                             if (st) {
-                                (*(unsigned long long*)&st->unk0C) = 0;
-                                st->unk14 = 0;
-                                st->unk18 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_22;
-                                st->unk20 = GetMM();
-                                st->unk28 = 0;
+                                (*(unsigned long long*)&st->capacity) = 0;
+                                st->lastFreeIndex = 0;
+                                st->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_22;
+                                st->heap = GetMM();
+                                st->entries = 0;
                             } else {
                                 st = 0;
                             }
                             stSlot = st;
                             out->functionCount += inst.t.cap - inst.t.freeCnt;
-                            SwapTab(&inst.t, (clib::BSTScatterTableBody*)&st->unk08);
+                            SwapTab(&inst.t, (clib::BSTScatterTableBody*)&st->table);
                             BSTScatterTable_Insert_a7900(&states, &sname, &stSlot, &stateSlot);
                         }
                     }

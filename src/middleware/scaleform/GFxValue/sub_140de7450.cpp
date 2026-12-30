@@ -10,9 +10,9 @@ namespace {
 // Struct_140de7450_entries: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140de7450_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    long long unk28;  // 28
+    long long name;  // 28  src: GUESS (low)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140de7450_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de7450_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de7450_p) == 0xC, "Struct_140de7450_p layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140de7450_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de7450_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de7450_result) == 0x10, "Struct_140de7450_result layout");
 }
@@ -40,14 +40,14 @@ extern "C" __int64 sub_140de7450(long long* tbl /* src: GUESS (low) */) {
     Struct_140de7450_result* result = (Struct_140de7450_result*)(*tbl);
     if (result) {
         __int64 offset = 0;
-        __int64 remaining = result->unk08 + 1;
+        __int64 remaining = result->sizeMask + 1;
         do {
             char* entries = (char*)(*tbl);
-            if (*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->unk10 != (__int64)0xFFFFFFFFFFFFFFFEull) {
-                Struct_140de7450_p* p = (Struct_140de7450_p*)(*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->unk28 & (__int64)0xFFFFFFFFFFFFFFFCull);
-                if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
+            if (*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->nextIndex != (__int64)0xFFFFFFFFFFFFFFFEull) {
+                Struct_140de7450_p* p = (Struct_140de7450_p*)(*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->name & (__int64)0xFFFFFFFFFFFFFFFCull);
+                if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
-                *(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->unk10 = 0xFFFFFFFFFFFFFFFEull;
+                *(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->nextIndex = 0xFFFFFFFFFFFFFFFEull;
             }
             offset += 0x20;
             --remaining;

@@ -11,8 +11,8 @@ struct Opaque_140646e80_arg;
 namespace {
 // Struct_140646e80_g: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140646e80_g {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140646e80_g) == 0x8, "Struct_140646e80_g layout");
 }
@@ -124,13 +124,13 @@ extern "C" int sub_140646e80(BSTEventSource* owner /* src: GUESS (low) */, Opaqu
     if (g) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (g->unk00 == (unsigned)result) {
-            if (g->unk04 == 1) {
-                g->unk00 = 0;
+        if (g->ownerThread == (unsigned)result) {
+            if (g->lockCount == 1) {
+                g->ownerThread = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)&g->unk04, 0, 1);
+                result = _InterlockedCompareExchange((volatile long*)&g->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&g->unk04);
+                _InterlockedDecrement((volatile long*)&g->lockCount);
             }
         }
     }

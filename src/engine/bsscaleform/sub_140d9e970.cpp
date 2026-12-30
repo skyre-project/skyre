@@ -17,7 +17,7 @@ namespace {
 // Struct_140d9e970_bucketArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9e970_bucketArr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9e970_bucketArr) == 0x10, "Struct_140d9e970_bucketArr layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_140d9e970_key {
     Struct_140d9e970_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* owner;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d9e970_key) == 0x20, "Struct_140d9e970_key layout");
 }
@@ -48,8 +48,8 @@ namespace {
 // Struct_140d9e970_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9e970_entry {
     long long index;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long homeSlot;                    // 08  src: GUESS (medium)
+    long long key;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9e970_entry) == 0x18, "Struct_140d9e970_entry layout");
 }
@@ -86,7 +86,7 @@ extern "C" long long sub_140d9e970(Struct_140d9e970_table* table /* src: GUESS (
 
     {
         // Name text comes from a vfunc on the owner object, then wrapped in a temp GString.
-        void* owner = key->unk18;  // src: GUESS (medium)
+        void* owner = key->owner;  // src: GUESS (medium)
         char* nameStr = (char*)(*(void* (**)(void*))(*(char**)owner + 0x78))(owner);  // src: GUESS (medium)
         GString_ctor_fc860(&keyStr, nameStr);
     }
@@ -101,17 +101,17 @@ extern "C" long long sub_140d9e970(Struct_140d9e970_table* table /* src: GUESS (
     bucketArr = (Struct_140d9e970_bucketArr*)*buckets;
     if (!bucketArr)
         goto LABEL_14;
-    index = hash & bucketArr->unk08;
+    index = hash & bucketArr->sizeMask;
     idx = index;
     entry = (Struct_140d9e970_entry*)((long long)bucketArr + 0x10 + (idx << 5));
-    if (entry->index == -2LL || entry->unk08 != (long long)index)
+    if (entry->index == -2LL || entry->homeSlot != (long long)index)
         goto LABEL_14;
     while (1) {
         // Walk the collision chain, comparing stored strings byte by byte.
-        if ((unsigned long long)entry->unk08 == index) {
-            cur = (unsigned char*)((entry->unk10 & ~3LL) + 0xC);
+        if ((unsigned long long)entry->homeSlot == index) {
+            cur = (unsigned char*)((entry->key & ~3LL) + 0xC);
             do {
-                ch = cur[(keyStr & ~3ULL) - (entry->unk10 & ~3LL)];
+                ch = cur[(keyStr & ~3ULL) - (entry->key & ~3LL)];
                 diff = *cur - ch;
                 if (diff)
                     break;

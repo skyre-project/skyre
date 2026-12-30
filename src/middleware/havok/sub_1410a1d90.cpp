@@ -11,12 +11,12 @@ namespace {
 // Struct_1410a1d90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a1d90_a1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int threadCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    unsigned int unk20;  // 20
+    unsigned int threadId;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* jobQueue;                        // 28  src: GUESS (medium)
+    void* threadPool;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a1d90_a1) == 0x38, "Struct_1410a1d90_a1 layout");
 }
@@ -61,14 +61,14 @@ static_assert(offsetof(Scratch, arr) == 0x28 && offsetof(Scratch, count) == 0x44
 extern "C" __int64 sub_1410a1d90(Struct_1410a1d90_a1* jobSetup /* src: GUESS (low) */, unsigned int* threadIdIn /* src: GUESS (low) */) {
     TagScope tag(0x2f);
     Scratch s;
-    jobSetup->unk20 = *threadIdIn;
+    jobSetup->threadId = *threadIdIn;
     HavokWorkerThreadInfo_ctor(s.arr);
-    s.arr[0] = jobSetup->unk10;
+    s.arr[0] = jobSetup->threadCount;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkCpuJobThreadPool* m = (hkCpuJobThreadPool*)obj->blockAlloc(0x340);
     m->memSizeAndFlags = 0x340;
-    jobSetup->unk30 = m->ctor((char*)s.arr);
+    jobSetup->threadPool = m->ctor((char*)s.arr);
     hkJobQueueHwSetup_ctor(&s.a);
     s.c = 0x14;
     s.a = 1;
@@ -78,9 +78,9 @@ extern "C" __int64 sub_1410a1d90(Struct_1410a1d90_a1* jobSetup /* src: GUESS (lo
     void* n = obj->blockAlloc(0x420);
     if (n)
         n = hkJobQueue_ctor(n, &s.a);
-    jobSetup->unk28 = n;
+    jobSetup->jobQueue = n;
     RegisterPhysicsJobs(n);
-    hkbBehaviorJobQueueUtils_registerWithJobQueue(jobSetup->unk28);
+    hkbBehaviorJobQueueUtils_registerWithJobQueue(jobSetup->jobQueue);
     __int64 result = hkJobQueueHwSetup_dtor(&s.a);
     s.zero = 0;
     if (s.count >= 0) {

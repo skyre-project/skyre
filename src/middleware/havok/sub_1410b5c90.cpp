@@ -7,8 +7,8 @@ namespace {
 // Struct_1410b5c90_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b5c90_v4 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char pivotA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b5c90_v4) == 0x48, "Struct_1410b5c90_v4 layout");
 }
@@ -26,9 +26,9 @@ namespace {
 // Struct_1410b5c90_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b5c90_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunction;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b5c90_v5) == 0x20, "Struct_1410b5c90_v5 layout");
 }
@@ -39,11 +39,11 @@ extern "C" int sub_1410b5c90(hkBallAndSocketConstraintCinfo* self /* src: GUESS 
     Struct_1410b5c90_v4* unk08 = (Struct_1410b5c90_v4*)self->unk08;
     Struct_1410b5c90_v5* unk2A0 = (Struct_1410b5c90_v5*)stream->secondStream;
     int componentSize = 0x10;
-    int bytesWritten = (((int (*)(void*, void*, int, int*, int))unk2A0->unk18))(unk2A0, (char*)&unk08->unk30, 0x10, &componentSize, 1);
+    int bytesWritten = (((int (*)(void*, void*, int, int*, int))unk2A0->writeFunction))(unk2A0, (char*)&unk08->pivotA, 0x10, &componentSize, 1);
     componentSize = 0x10;
-    unk2A0->unk08 += bytesWritten;
+    unk2A0->position += bytesWritten;
     Struct_1410b5c90_v5* secondStream = (Struct_1410b5c90_v5*)stream->secondStream;
-    int result = (((int (*)(void*, void*, int, int*, int))secondStream->unk18))(secondStream, (char*)&unk08->unk40, 0x10, &componentSize, 1);
-    secondStream->unk08 += result;
+    int result = (((int (*)(void*, void*, int, int*, int))secondStream->writeFunction))(secondStream, (char*)&unk08->pivotB, 0x10, &componentSize, 1);
+    secondStream->position += result;
     return result;
 }

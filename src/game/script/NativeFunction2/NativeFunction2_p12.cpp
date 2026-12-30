@@ -12,9 +12,9 @@ struct Opaque_140a37160_defaultVar;
 namespace {
 // Struct_140a37160_firstSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a37160_firstSlot {
-    int unk00;  // 00
+    int typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a37160_firstSlot) == 0x10, "Struct_140a37160_firstSlot layout");
 }
@@ -63,30 +63,30 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESFaction(int* arSelf /* name
     bool hasSecondObj = false;  // src: GUESS (medium)
     if (argCount) {
         Struct_140a37160_firstSlot* firstSlot = (Struct_140a37160_firstSlot*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, 0, firstIdx);  // src: GUESS (medium)
-        int firstTag = firstSlot->unk00;  // src: GUESS (medium)
+        int firstTag = firstSlot->typeTag;  // src: GUESS (medium)
         // tags >= 0x10 are folded into a small set of type codes before the object check
-        if ((unsigned int)firstSlot->unk00 >= 0x10u) {
+        if ((unsigned int)firstSlot->typeTag >= 0x10u) {
             bool isTagSpecial = (unsigned)(firstTag - 0xB) <= 4 || (firstTag & 1) != 0;  // src: GUESS (low)
             firstTag = 1;
             if (isTagSpecial)
                 firstTag = 0xB;
         }
-        hasFirstObj = firstTag == 5 && firstSlot->unk08 != 0;
+        hasFirstObj = firstTag == 5 && firstSlot->boolValue != 0;
         argCount = arStackFrame->size;
     } else {
         hasFirstObj = false;
     }
     if (argCount > 1) {
         Struct_140a37160_firstSlot* secondSlot = (Struct_140a37160_firstSlot*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, (void*)1, secondIdx);  // src: GUESS (medium)
-        int secondTag = secondSlot->unk00;  // src: GUESS (medium)
-        if ((unsigned int)secondSlot->unk00 >= 0x10u) {
+        int secondTag = secondSlot->typeTag;  // src: GUESS (medium)
+        if ((unsigned int)secondSlot->typeTag >= 0x10u) {
             bool isTagSpecial2 = (unsigned)(secondTag - 0xB) <= 4 || (secondTag & 1) != 0;  // src: GUESS (low)
             secondTag = 1;
             if (isTagSpecial2)
                 secondTag = 0xB;
         }
         if (secondTag == 5)
-            hasSecondObj = secondSlot->unk08 != 0;
+            hasSecondObj = secondSlot->boolValue != 0;
     }
     void (*dispatch)(void*, unsigned, void*, unsigned int, bool) =  // src: GUESS (medium)
         *(void (**)(void*, unsigned, void*, unsigned int, bool))(&this->stub);

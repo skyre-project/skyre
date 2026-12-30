@@ -8,7 +8,7 @@ namespace {
 // Struct_14100fc10_stream: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100fc10_stream {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char isValid;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100fc10_stream) == 0x11, "Struct_14100fc10_stream layout");
 }
@@ -54,7 +54,7 @@ extern "C" void* DAT_143330190;
 
 extern "C" unsigned int* sub_14100fc10(Opaque_14100fc10_ctx* ctx /* src: GUESS (low) */, BSIStream* stream /* src: GUESS (medium) */) {
     Opaque_14100fc10_slot7* slot7 = 0;  // src: GUESS (medium)
-    if (!((Struct_14100fc10_stream*)stream)->unk10)
+    if (!((Struct_14100fc10_stream*)stream)->isValid)
         return 0;
     char* payload = (char*)&stream->resourceStream;  // src: GUESS (medium)
     int header[4];  // src: GUESS (high)

@@ -64,7 +64,7 @@ namespace {
 // Struct_140ed9300_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed9300_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed9300_obj) == 0xC, "Struct_140ed9300_obj layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140ed9300_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed9300_unk00 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* name;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x20];
     int priority;  // 40  // src: FO4_PDB (confidence: medium) (BSResource::CacheDrive::Op::uiPriority)
     unsigned char _pad_44[0x4];
@@ -82,10 +82,10 @@ static_assert(sizeof(Struct_140ed9300_unk00) == 0x48, "Struct_140ed9300_unk00 la
 namespace {
 // Struct_140ed9300_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed9300_entries {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed9300_entries) == 0x18, "Struct_140ed9300_entries layout");
 }
@@ -235,12 +235,12 @@ namespace {
 struct Struct_140eda0f0_a2 {
     unsigned long long context;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long buffer;           // 10  src: GUESS (medium)
     unsigned int chunkSize;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x1C];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long resumeEvent;           // 38  src: GUESS (medium)
+    unsigned long long mutex;           // 40  src: GUESS (medium)
+    unsigned long long pauseFlags;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eda0f0_a2) == 0x50, "Struct_140eda0f0_a2 layout");
 }
@@ -339,16 +339,16 @@ void BSResource__CacheDrive__Task::AddOp(void* entry__p, int index /* src: GUESS
     BSResource__CacheDrive__Task* self /* src: GUESS (high) */ = this;
     Struct_140ed9300_entry* entry /* src: GUESS (high) */ = (Struct_140ed9300_entry*)entry__p;
     ((Struct_140ed9300_unk00*)entry->ptr)->priority = index;
-    BSResource_CacheDrive_VMessage(str_AddOpS, ((Struct_140ed9300_unk00*)entry->ptr)->unk18);
+    BSResource_CacheDrive_VMessage(str_AddOpS, ((Struct_140ed9300_unk00*)entry->ptr)->name);
     Struct_140ed9300_entries* entries = (Struct_140ed9300_entries*)&self->ops;  // src: GUESS (medium) BSTArray header at self+0x10
     AllocFunctor f(((char*)entries));
-    unsigned slotIndex = BSTArrayBase_AddUninitialized(&entries->unk10, &f, entries->unk08, 8u);  // src: GUESS (medium)
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&entries->count, &f, entries->capacity, 8u);  // src: GUESS (medium)
     if (slotIndex != 0xFFFFFFFFu) {
-        Struct_140ed9300_entry* slot = (Struct_140ed9300_entry*)((char**)(entries->unk00) + slotIndex);  // src: GUESS (medium)
+        Struct_140ed9300_entry* slot = (Struct_140ed9300_entry*)((char**)(entries->entries) + slotIndex);  // src: GUESS (medium)
         slot->ptr = entry->ptr;
         Struct_140ed9300_obj* obj = (Struct_140ed9300_obj*)entry->ptr;  // src: GUESS (medium) refcounted object
         if (obj)
-            _InterlockedIncrement((volatile long*)&obj->unk08);  // AddRef on insert
+            _InterlockedIncrement((volatile long*)&obj->refCount);  // AddRef on insert
     }
 }
 
@@ -490,7 +490,7 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
                 bytesRead = 0;
             } else {
                 int r = (*(int(__fastcall**)(volatile long*, uint64_t, uint64_t, volatile long*))(*(uint64_t*)s + 0x30))(
-                    s, request->unk10, chunkSize, srcStream[2]);
+                    s, request->buffer, chunkSize, srcStream[2]);
                 s = *srcStream;
                 bytesRead = 0;
                 if (r == 0) {
@@ -503,7 +503,7 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
                         volatile long* d = *destStream;
                         if ((d[4] & 1) != 0 &&
                             (*(int(__fastcall**)(volatile long*, uint64_t, uint64_t, uint64_t*))(*(uint64_t*)d + 0x38))(
-                                d, request->unk10, n, &bytesWritten) == 0 &&
+                                d, request->buffer, n, &bytesWritten) == 0 &&
                             bytesWritten == bytesRead) {
                             (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x18))(*listener, request->context);
                             remaining -= bytesRead;
@@ -524,21 +524,21 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
             }
 
         check_pause:
-            if ((*(volatile long*)request->unk48 & 1) != 0) {
-                volatile long* flag = (volatile long*)request->unk48;
+            if ((*(volatile long*)request->pauseFlags & 1) != 0) {
+                volatile long* flag = (volatile long*)request->pauseFlags;
                 _m_prefetchw(flag);
                 long f;
                 do {
                     f = *flag;
                 } while (f != _InterlockedCompareExchange(flag, f | 2, f));
 
-                ReleaseMutex((HANDLE)request->unk40);
+                ReleaseMutex((HANDLE)request->mutex);
                 do {
-                    WaitForSingleObject((HANDLE)request->unk38, 0xFFFFFFFF);
-                } while ((*(volatile long*)request->unk48 & 1) != 0);
-                WaitForSingleObject((HANDLE)request->unk40, 0xFFFFFFFF);
+                    WaitForSingleObject((HANDLE)request->resumeEvent, 0xFFFFFFFF);
+                } while ((*(volatile long*)request->pauseFlags & 1) != 0);
+                WaitForSingleObject((HANDLE)request->mutex, 0xFFFFFFFF);
 
-                volatile long* flag2 = (volatile long*)request->unk48;
+                volatile long* flag2 = (volatile long*)request->pauseFlags;
                 _m_prefetchw(flag2);
                 long resumeFlag;
                 do {

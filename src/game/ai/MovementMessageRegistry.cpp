@@ -11,20 +11,20 @@
 namespace {
 // Struct_14079de50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079de50_self {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x104];
-    unsigned char unk108[0x8];          // 108  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x410];        // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk520[0x8];          // 520  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char agentEntries[0x410];        // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char streamBuffer[0x8];          // 520  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14079de50_self) == 0x528, "Struct_14079de50_self layout");
 }
 namespace {
 // Struct_14079de50_subArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079de50_subArr {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x404];
-    unsigned char unk408[0x8];  // 408  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 408  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14079de50_subArr) == 0x410, "Struct_14079de50_subArr layout");
 }
@@ -130,14 +130,14 @@ unsigned* MovementMessageRegistry::Construct_14079de50() {
     SKD_FN(14079de50);
     unsigned* table /* src: GUESS (low) */ = (unsigned*)this;
     Struct_14079de50_self* self = (Struct_14079de50_self*)table;  // src: GUESS (low)
-    self->unk00 = 0x80000000u;
-    BSTArrayBase_ctor((char*)&self->unk108);
+    self->capacityFlags = 0x80000000u;
+    BSTArrayBase_ctor((char*)&self->size);
 
-    Struct_14079de50_subArr* subArr = (Struct_14079de50_subArr*)&self->unk110;
-    subArr->unk00 = 0x80000000u;
-    BSTArrayBase_ctor((char*)&subArr->unk408);
+    Struct_14079de50_subArr* subArr = (Struct_14079de50_subArr*)&self->agentEntries;
+    subArr->capacityFlags = 0x80000000u;
+    BSTArrayBase_ctor((char*)&subArr->size);
 
-    char* buf = (char*)&self->unk520;
+    char* buf = (char*)&self->streamBuffer;
     if (buf)
         g_Main_Shutdown_ptr_9 = buf - 0x520;
     else
@@ -199,7 +199,7 @@ unsigned* MovementMessageRegistry::Construct_14079de50() {
     }
     {
         Entry* e = new (&tmp.entry) Entry((void* const*)MovementHandlerAgentDirectControl_GetAgentType_a2b00(), &MovementManager_CurrentMovementStateInterfaceName, str_Empty_6, 4);
-        BSTArray_Add_a20d0(&subArr->unk00, (void* const*)e);
+        BSTArray_Add_a20d0(&subArr->capacityFlags, (void* const*)e);
         e->~Entry();
     }
 

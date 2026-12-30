@@ -10,11 +10,11 @@ namespace {
 // Struct_140c7fc60_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7fc60_a1 {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
+    void* entries;                        // 18  src: GUESS (medium)
+    int entryCount;                          // 20  src: GUESS (medium)
+    int capacityAndFlags;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7fc60_a1) == 0x28, "Struct_140c7fc60_a1 layout");
 }
@@ -25,13 +25,13 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140c7fc60(Struct_140c7fc60_a1* self, char flags) {
-    int unk24 = self->unk24;
-    self->unk20 = 0;
+    int unk24 = self->capacityAndFlags;
+    self->entryCount = 0;
     if (unk24 >= 0) {
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk18, 0x10 * (unsigned int)(unk24 & 0x3fffffff));
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->entries, 0x10 * (unsigned int)(unk24 & 0x3fffffff));
     }
-    self->unk18 = 0;
-    self->unk24 = -0x7FFFFFFF - 1;
+    self->entries = 0;
+    self->capacityAndFlags = -0x7FFFFFFF - 1;
     self->unk00 = hkBaseObject_vftable;
     if ((flags & 1) == 0)
         return self;
@@ -39,7 +39,7 @@ extern "C" void* sub_140c7fc60(Struct_140c7fc60_a1* self, char flags) {
         ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0x68);
         return self;
     }
-    unsigned short unk08 = self->unk08;
+    unsigned short unk08 = self->memSize;
     unsigned int blockSize;
     if (unk08 == 0xFFFF)
         blockSize = 0x68;

@@ -10,7 +10,7 @@ namespace {
 // Struct_1405b5a10_pObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b5a10_pObj_2 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char contentEntry[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405b5a10_pObj_2) == 0x40, "Struct_1405b5a10_pObj_2 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_1405b5a10_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b5a10_ptr {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int errorCode;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
-    char* unk28;  // 28
+    char* versionString;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b5a10_ptr) == 0x30, "Struct_1405b5a10_ptr layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1405b5a10_pSub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b5a10_pSub {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* description;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b5a10_pSub) == 0x20, "Struct_1405b5a10_pSub layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1405b5a10_pObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b5a10_pObj {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int errorCode;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b5a10_pObj) == 0x1C, "Struct_1405b5a10_pObj layout");
 }
@@ -218,8 +218,8 @@ extern "C" void sub_1405b5a10(SharedArg sharedHandle /* src: GUESS (low) */, boo
             GFxValue_ObjectInterface_SetMember(root.p, (char*)root.vobj, "loaded", &vLoaded, rt == 8);
         }
         Struct_1405b5a10_pObj* pObj = (Struct_1405b5a10_pObj*)sharedHandle.ptr;
-        if (pObj->unk18 == 0) {
-            Struct_1405b1bf0* pSub = (Struct_1405b1bf0*)((Struct_1405b5a10_pObj_2*)pObj)->unk38;  // src: GUESS (confidence: low) (read off the code: pSub -> Struct_1405b1bf0*)
+        if (pObj->errorCode == 0) {
+            Struct_1405b1bf0* pSub = (Struct_1405b1bf0*)((Struct_1405b5a10_pObj_2*)pObj)->contentEntry;  // src: GUESS (confidence: low) (read off the code: pSub -> Struct_1405b1bf0*)
             ModManagerMenu_FillEntry(pSub);
 
             GFxVal vEntry;
@@ -229,7 +229,7 @@ extern "C" void sub_1405b5a10(SharedArg sharedHandle /* src: GUESS (low) */, boo
             bool notFound = !ContentMenu_GetMovieMember(g_ContentMenu, nameStr, (char*)&vEntry);
 
             ScopedRec rec1;
-            const char* verStr = ((Struct_1405b5a10_ptr*)sharedHandle.ptr)->unk28;
+            const char* verStr = ((Struct_1405b5a10_ptr*)sharedHandle.ptr)->versionString;
             if (!verStr) verStr = defStr;
             ParseIntStringConfigValue(rec1.r.data, verStr, nullptr, nullptr);
 
@@ -266,8 +266,8 @@ extern "C" void sub_1405b5a10(SharedArg sharedHandle /* src: GUESS (low) */, boo
 
             if (vEntry.isObj()) {
                 GFxVal vDesc;
-                if (((Struct_1405b5a10_pSub*)pSub)->unk18) {
-                    defStr = ((Struct_1405b5a10_pSub*)pSub)->unk18;
+                if (((Struct_1405b5a10_pSub*)pSub)->description) {
+                    defStr = ((Struct_1405b5a10_pSub*)pSub)->description;
                 }
                 ScopedStdStr descFirst(defStr);
                 ScopedStdStr descSecond;
@@ -282,7 +282,7 @@ extern "C" void sub_1405b5a10(SharedArg sharedHandle /* src: GUESS (low) */, boo
             }
         }
     }
-    if (!BSPlatform_IsErrorResult(((Struct_1405b5a10_ptr*)sharedHandle.ptr)->unk18)) {
+    if (!BSPlatform_IsErrorResult(((Struct_1405b5a10_ptr*)sharedHandle.ptr)->errorCode)) {
         *doneOut = false;
     }
 }

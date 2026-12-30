@@ -162,23 +162,23 @@ namespace {
 // Struct_1408732f0_job: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408732f0_job {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x138];         // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk150[0x4];          // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk154[0x4];          // 154  src: SHAPE (embedded object: address only)
+    unsigned char stackFrames[0x138];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flags[0x4];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char threadID[0x4];          // 154  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 }
 namespace {
 // Struct_1408732f0_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408732f0_unk138 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1408732f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408732f0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 }
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
@@ -233,7 +233,7 @@ namespace {
 // Struct_1408735a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408735a0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408735a0_entry) == 0x10, "Struct_1408735a0_entry layout");
 }
@@ -241,18 +241,18 @@ namespace {
 // Struct_1408735a0_savedSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408735a0_savedSlot {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacityFlags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x104];
-    unsigned int unk118;  // 118
+    unsigned int stackSize;  // 118  src: GUESS (low)
     unsigned char _pad_11C[0x4];
-    unsigned int unk120;  // 120
+    unsigned int stackPos;  // 120  src: GUESS (low)
     unsigned char _pad_124[0x14];
-    void* unk138;  // 138
+    void* currentNode;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x8];
-    unsigned int unk148;                // 148
-    unsigned int unk14C;                // 14C
-    unsigned int unk150;                // 150
-    unsigned char unk154;               // 154
+    unsigned int status;                // 148  src: GUESS (low)
+    unsigned int state;                // 14C  src: GUESS (low)
+    unsigned int flags;                // 150  src: GUESS (low)
+    unsigned char threadID;               // 154  src: GUESS (low)
     unsigned char _pad_155[0x3];
 };
 static_assert(sizeof(Struct_1408735a0_savedSlot) == 0x158, "Struct_1408735a0_savedSlot layout");
@@ -262,10 +262,10 @@ namespace {
 // field names: those of CombatBehaviorThread at the same offsets
 struct Struct_1408735a0_self {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacityFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x100];         // 18
-    unsigned int unk118;                // 118
+    unsigned char stackFrames[0x100];         // 18  src: GUESS (medium)
+    unsigned int stackSize;                // 118  src: GUESS (medium)
     unsigned char _pad_11C[0x4];
     unsigned int stackPos;  // 120
     unsigned char _pad_124[0x14];
@@ -274,7 +274,7 @@ struct Struct_1408735a0_self {
     unsigned char status[0x4];          // 148
     unsigned int state;                // 14C
     unsigned char flags[0x4];          // 150
-    unsigned char unk154[0x1];          // 154 only its address is used: extent unknown
+    unsigned char threadID[0x1];          // 154 only its address is used: extent unknown  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408735a0_self) == 0x158, "Struct_1408735a0_self layout");
 }
@@ -372,10 +372,10 @@ void CombatBehaviorThread::Save(BGSSaveGameBuffer* self, Struct_1408732f0* job /
     int startPos = self->bufferPosition;  // src: GUESS (medium) buffer position at entry
     unsigned idx = 0;  // src: GUESS (medium) loop index over entries
     unsigned savedMarker = savedFlags;  // src: GUESS (low)
-    ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, ((Struct_1408732f0_job*)job)->unk154, 4, 4, 0);
+    ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, ((Struct_1408732f0_job*)job)->threadID, 4, 4, 0);
     ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, &job->unk148, 4, 4, 0);
     ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, &job->unk14C, 4, 4, 0);
-    ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, ((Struct_1408732f0_job*)job)->unk150, 4, 4, 0);
+    ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, ((Struct_1408732f0_job*)job)->flags, 4, 4, 0);
     // TLS slot holds the current job; swap it in and restore after the loop
     s64* tlsCurrent = (s64*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6A0);
     long long prevTls = *tlsCurrent;  // src: GUESS (medium)
@@ -386,13 +386,13 @@ void CombatBehaviorThread::Save(BGSSaveGameBuffer* self, Struct_1408732f0* job /
     BGSSaveGameBuffer_SaveVariableSizedValue(self, job->unk118);
     if (job->unk118) {
         do {
-            char* entryTable = (char*)((Struct_1408732f0_job*)job)->unk18;  // src: GUESS (medium)
+            char* entryTable = (char*)((Struct_1408732f0_job*)job)->stackFrames;  // src: GUESS (medium)
             if (job->unk10 >= 0)
                 entryTable = *(char**)entryTable;
             Struct_1408732f0_entry* entry = (Struct_1408732f0_entry*)((long long*)entryTable)[2 * idx];  // src: GUESS (medium)
             job->unk138 = entry;
-            BGSSaveGameBuffer_SaveString(self, entry->unk08, 0);
-            char* entryTable2 = (char*)((Struct_1408732f0_job*)job)->unk18;  // src: GUESS (medium)
+            BGSSaveGameBuffer_SaveString(self, entry->name, 0);
+            char* entryTable2 = (char*)((Struct_1408732f0_job*)job)->stackFrames;  // src: GUESS (medium)
             if (job->unk10 >= 0)
                 entryTable2 = *(char**)entryTable2;
             char* curEntry = (char*)job->unk138;  // src: GUESS (medium)
@@ -405,7 +405,7 @@ void CombatBehaviorThread::Save(BGSSaveGameBuffer* self, Struct_1408732f0* job /
     job->unk120 = savedDword;
     *tlsCurrent = savedQword;
     if (job->unk14C == 2)
-        BGSSaveGameBuffer_SaveString(self, ((Struct_1408732f0_unk138*)job->unk138)->unk08, 0);
+        BGSSaveGameBuffer_SaveString(self, ((Struct_1408732f0_unk138*)job->unk138)->name, 0);
     self->WriteVariableSizedInt(self->bufferPosition - (unsigned)startPos, savedMarker);
 }
 
@@ -564,7 +564,7 @@ unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GU
     SKD_FN(1408735a0);
     Struct_1408735a0_self* self /* src: GUESS (medium) */ = (Struct_1408735a0_self*)this;
     unsigned index = 0;  // src: GUESS (medium)
-    buf->SaveDataEndian(&self->unk154, 4);
+    buf->SaveDataEndian(&self->threadID, 4);
     buf->SaveDataEndian(&self->status, 4);
     buf->SaveDataEndian(&self->state, 4);
     buf->SaveDataEndian(&self->flags, 4);
@@ -575,24 +575,24 @@ unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GU
     *tlsSlot = self;
     unsigned savedFlags = self->stackPos;  // src: GUESS (low)
     unsigned short* savedList = (unsigned short*)self->currentNode;  // src: GUESS (low)
-    BGSSaveGameBuffer_SaveVariableSizedValue(buf, self->unk118);
-    if (self->unk118) {
+    BGSSaveGameBuffer_SaveVariableSizedValue(buf, self->stackSize);
+    if (self->stackSize) {
         do {
             // Entry table is inline at +0x18, or indirected through a pointer when the high bit of +0x10 is clear.
-            char* entries = (char*)&self->unk18;  // src: GUESS (medium)
-            if (self->unk10 >= 0)
+            char* entries = (char*)&self->stackFrames;  // src: GUESS (medium)
+            if (self->capacityFlags >= 0)
                 entries = *(char**)entries;
             Struct_1408735a0_entry* entry = (Struct_1408735a0_entry*)*(char**)(entries + 16 * index);  // src: GUESS (medium)
             self->currentNode = entry;
-            buf->SaveString(entry->unk08);
-            char* entriesAgain = (char*)&self->unk18;  // src: GUESS (medium)
-            if (self->unk10 >= 0)
+            buf->SaveString(entry->name);
+            char* entriesAgain = (char*)&self->stackFrames;  // src: GUESS (medium)
+            if (self->capacityFlags >= 0)
                 entriesAgain = *(char**)entriesAgain;
             char* child = (char*)self->currentNode;  // src: GUESS (medium)
             self->stackPos = *(unsigned*)(entriesAgain + 16 * index + 8);
             (*(void (**)(char*, char*, char*))(*(char**)child + 0x30))(child, (char*)self, (char*)buf);
             ++index;
-        } while (index < self->unk118);
+        } while (index < self->stackSize);
     }
     // Restore the state saved before the loop.
     self->stackPos = savedFlags;

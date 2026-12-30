@@ -13,7 +13,7 @@ namespace {
 // Struct_1405e80d0_formA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e80d0_formA {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e80d0_formA) == 0x38, "Struct_1405e80d0_formA layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1405e80d0_formB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e80d0_formB {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e80d0_formB) == 0x38, "Struct_1405e80d0_formB layout");
 }
@@ -30,8 +30,8 @@ struct Opaque_1405e80d0_cacheSlotCopy;
 namespace {
 // Struct_1405e80d0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e80d0_ctx {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* menuName;                        // 00  src: GUESS (medium)
+    char isOpening;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1405e80d0_ctx) == 0x10, "Struct_1405e80d0_ctx layout");
@@ -76,11 +76,11 @@ BSEventNotifyControl MenuModeChangeListener::ProcessEvent(void* ctx__p) {
     Struct_1405e80d0_formA* formA;  // src: GUESS (medium)
     Struct_1405e80d0_formB* formB;  // src: GUESS (medium)
     // Gate: skip unless the global gate passes and ctx's form is not one of the excluded singletons.
-    if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->dialogueMenu) || (formPtr = (char*)ctx->unk00,
+    if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->dialogueMenu) || (formPtr = (char*)ctx->menuName,
                                                                                     formPtr != g_pInterfaceStrings->barterMenu.data && formPtr != g_pInterfaceStrings->containerMenu.data && formPtr != g_pInterfaceStrings->giftMenu.data && formPtr != g_pInterfaceStrings->trainingMenu.data)) {
         formA = (Struct_1405e80d0_formA*)BGSDefaultObjectManager_GetDefaultObject(0x8b);
         formB = (Struct_1405e80d0_formB*)BGSDefaultObjectManager_GetDefaultObject(0x8c);
-        if (ctx->unk08) {
+        if (ctx->isOpening) {
             // Activate branch: create the cache object on first use, then push values to both forms.
             if (!slotOwner->menuModeScope) {
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -93,11 +93,11 @@ BSEventNotifyControl MenuModeChangeListener::ProcessEvent(void* ctx__p) {
             }
             onValue = BSAudioUtil_ClampFadeTimeSeconds(fMenuModeFadeOutTime_Audio);
             if (formA) {
-                InitPointerHolder(&cacheSlotCopy, &formA->unk30);
+                InitPointerHolder(&cacheSlotCopy, &formA->soundCategory);
                 BSSoundCategoryHandle_Pause(&cacheSlotCopy, onValue);
             }
             if (formB) {
-                InitPointerHolder(onBufA, &formB->unk30);
+                InitPointerHolder(onBufA, &formB->soundCategory);
                 BSSoundCategoryHandle_Pause(onBufA, 0);
             }
             flagWord = uAudioThreadSleepTimeMenuMode_Audio;
@@ -105,11 +105,11 @@ BSEventNotifyControl MenuModeChangeListener::ProcessEvent(void* ctx__p) {
             // Deactivate branch: push the off values and release the cache object if present.
             offValue = BSAudioUtil_ClampFadeTimeSeconds(fMenuModeFadeInTime_Audio);
             if (formA) {
-                InitPointerHolder(offBufA, &formA->unk30);
+                InitPointerHolder(offBufA, &formA->soundCategory);
                 BSSoundCategoryHandle_UnPause(offBufA, offValue);
             }
             if (formB) {
-                InitPointerHolder(offBufB, &formB->unk30);
+                InitPointerHolder(offBufB, &formB->soundCategory);
                 BSSoundCategoryHandle_UnPause(offBufB, 0);
             }
             oldObj = (Opaque_1405e80d0_cacheSlotCopy*)*(char**)&slotOwner->menuModeScope;

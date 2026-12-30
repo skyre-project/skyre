@@ -6,9 +6,9 @@
 namespace {
 // Struct_140f6a330_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6a330_out {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long mappedItem;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f6a330_out) == 0x10, "Struct_140f6a330_out layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140f6a330_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f6a330_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x2];
     unsigned short count;  // 12  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -37,10 +37,10 @@ extern "C" char sub_140f6a330(Struct_140f6a330_self* self /* src: GUESS (medium)
     unsigned int found = 0xFFFFFFFF;  // src: GUESS (high) 0xFFFFFFFF = not found sentinel
     unsigned int n = self->count;  // src: GUESS (medium) entry count
     if (n) {
-        char** cur = (char**)self->unk08;  // src: GUESS (medium) entry pointer array
+        char** cur = (char**)self->entries;  // src: GUESS (medium) entry pointer array
         do {
             Struct_140f6a330_out* entry = (Struct_140f6a330_out*)*cur;  // src: GUESS (medium)
-            if (entry->unk00 == key && entry->unk08 == value)
+            if (entry->key == key && entry->mappedItem == value)
                 found = i;
             ++i;
             ++cur;
@@ -53,8 +53,8 @@ extern "C" char sub_140f6a330(Struct_140f6a330_self* self /* src: GUESS (medium)
         Struct_140f6a330_out* record = (Struct_140f6a330_out*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) 16-byte entry
         Struct_140f6a330_out* out = record;  // src: GUESS (medium) out slot for registration
         if (record) {
-            record->unk00 = key;
-            record->unk08 = value;
+            record->key = key;
+            record->mappedItem = value;
         }
         unsigned int cnt = self->count;  // src: GUESS (medium) current count
         out = record;

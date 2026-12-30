@@ -7,7 +7,7 @@ namespace {
 // Struct_1411297d0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411297d0_v3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char bounds[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411297d0_v3) == 0x18, "Struct_1411297d0_v3 layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_1411297d0_v3) == 0x18, "Struct_1411297d0_v3 layout")
 namespace {
 // Struct_1411297d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411297d0_a3 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* primitives;                        // 00  src: GUESS (medium)
+    unsigned int primitiveCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411297d0_a3) == 0x10, "Struct_1411297d0_a3 layout");
@@ -36,10 +36,10 @@ extern "C" Struct_1411297d0* sub_1411297d0(hkpMoppDefaultSplitter* self /* src: 
     unk30->unk60 = -1;
     unk30->unk08 = 1;
     unk30->unk00 = parentNode;
-    unk30->unk68 = extents->unk00;
+    unk30->unk68 = extents->primitives;
     hkpMoppDefaultSplitter_calculateMaxMinId(self, extents, unk30);
     int i = 0;
-    char* p = (char*)((Struct_1411297d0_v3*)unk30)->unk10;
+    char* p = (char*)((Struct_1411297d0_v3*)unk30)->bounds;
     long long off = 0;
     do {
         void* obj = self->unk50;
@@ -47,8 +47,8 @@ extern "C" Struct_1411297d0* sub_1411297d0(hkpMoppDefaultSplitter* self /* src: 
             obj,
             off + (char*)self->unk68,
             i,
-            extents->unk00,
-            extents->unk08,
+            extents->primitives,
+            extents->primitiveCount,
             p,
             p + 4);
         i++;

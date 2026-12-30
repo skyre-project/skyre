@@ -8,8 +8,8 @@ namespace {
 // Struct_141138d40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141138d40_a1 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* hits;                        // 08  src: GUESS (medium)
+    unsigned int hitCount;                 // 10  src: GUESS (medium)
     int capacity;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141138d40_a1) == 0x18, "Struct_141138d40_a1 layout");
@@ -21,13 +21,13 @@ extern "C" char DAT_141a98e30[];
 extern "C" void** sub_141138d40(Struct_141138d40_a1* collector /* src: GUESS (medium) */) {
     collector->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_AllHitsCollector_vftable;
     int cap = collector->capacity;
-    collector->unk10 = 0;
+    collector->hitCount = 0;
     if (cap >= 0) {
         unsigned n = (unsigned)cap & 0x3fffffffu;
         n <<= 3;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(collector->unk08, n);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(collector->hits, n);
     }
-    collector->unk08 = 0;
+    collector->hits = 0;
     collector->capacity = 0x80000000u;
     collector->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_Collector_vftable;
     return (void**)hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_Collector_vftable;

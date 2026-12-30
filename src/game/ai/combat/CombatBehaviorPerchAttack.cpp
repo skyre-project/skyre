@@ -147,7 +147,7 @@ namespace {
 // Struct_1408ac450_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac450_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac450_unk158) == 0x28, "Struct_1408ac450_unk158 layout");
 }
@@ -163,9 +163,9 @@ namespace {
 // Struct_1408ac450_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ac450_self {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float perchTargetTime;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x4];
-    float unk1C;  // 1C
+    float furnitureTargetTime;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ac450_self) == 0x20, "Struct_1408ac450_self layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_1408ac450_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ac450_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408ac450_unk6A0* unk6A0;  // 6A0
+    Struct_1408ac450_unk6A0* combatThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac450_tlsBlock) == 0x6A8, "Struct_1408ac450_tlsBlock layout");
 }
@@ -183,9 +183,9 @@ struct Struct_1408ac450_subsys {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actorPointer;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac450_subsys) == 0xD8, "Struct_1408ac450_subsys layout");
 }
@@ -393,16 +393,16 @@ void CombatBehaviorPerchAttack::Exit() {
     using slf_v7_t1 = char*;  // src: GUESS (low)
     slf_v7_t1& handleObj = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x8 + 0x8);  // src: GUESS (medium)
     static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: handleObj overruns its retail slot");
-    if (self->unk14 == 0.0f && self->unk1C != 0.0f) {
+    if (self->perchTargetTime == 0.0f && self->furnitureTargetTime != 0.0f) {
         Rel rel;  // src: GUESS (medium)
         rel.p = 0;
         char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408ac450_tlsBlock* tlsBlock = (Struct_1408ac450_tlsBlock*)*(char**)(tlsBase + (uint64_t)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_1408ac450_subsys* subsys = (Struct_1408ac450_subsys*)((Struct_1408ac450_unk158*)tlsBlock->unk6A0->unk158)->unk20;  // src: GUESS (low)
+        Struct_1408ac450_subsys* subsys = (Struct_1408ac450_subsys*)((Struct_1408ac450_unk158*)tlsBlock->combatThread->unk158)->context;  // src: GUESS (low)
         char* held;  // src: GUESS (low)
         unsigned handleId;  // src: GUESS (low)
-        if (subsys->unkC8) {
-            held = (char*)subsys->unkD0;
+        if (subsys->useActorPointers) {
+            held = (char*)subsys->actorPointer;
             handleId = 0;
         } else {
             handleId = subsys->handleId;

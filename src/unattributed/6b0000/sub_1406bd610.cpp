@@ -11,7 +11,7 @@ namespace {
 // Struct_1406bd610_manager: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406bd610_manager {
     unsigned char _pad_0[0x228];
-    int unk228;  // 228
+    int queueIndex;  // 228  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bd610_manager) == 0x22C, "Struct_1406bd610_manager layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_1406bd610_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bd610_obj {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refState;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char nextInQueue[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bd610_obj) == 0x20, "Struct_1406bd610_obj layout");
 }
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_1406bd610_obj) == 0x20, "Struct_1406bd610_obj layout
 namespace {
 // Struct_1406bd610_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bd610_queue {
-    long unk00;  // 00
+    long lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* tailLink;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bd610_queue) == 0x18, "Struct_1406bd610_queue layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_1406bd610(clib::BSTArray<void>* self, char flag /* src: GUES
                 Struct_1406bd610_manager* manager = (Struct_1406bd610_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (high) (manager global)
                 Struct_1406bd610_obj* obj = (Struct_1406bd610_obj*)*objects;  // src: GUESS (high) (current pooled object)
                 if (obj != 0) {
-                    volatile long* state = (volatile long*)&obj->unk0C;  // src: GUESS (high) (state word at +0xc)
+                    volatile long* state = (volatile long*)&obj->refState;  // src: GUESS (high) (state word at +0xc)
                     long cur = *state;  // src: GUESS (high) (last observed state)
                     for (;;) {
                         if (cur != 0x30000001) {
@@ -64,16 +64,16 @@ extern "C" void sub_1406bd610(clib::BSTArray<void>* self, char flag /* src: GUES
                         if (casOk) break;
                     }
                     {
-                        volatile Struct_1406bd610_queue* queue = &((Struct_1406bd610_queue*)manager)[((unsigned long long)((manager->unk228 + 1U) & 1) + 0x15)];  // src: GUESS (medium) (one of two free queues)
-                        if (_InterlockedCompareExchange(&queue->unk00, 1, 0) != 0) {  // spin lock acquire
+                        volatile Struct_1406bd610_queue* queue = &((Struct_1406bd610_queue*)manager)[((unsigned long long)((manager->queueIndex + 1U) & 1) + 0x15)];  // src: GUESS (medium) (one of two free queues)
+                        if (_InterlockedCompareExchange(&queue->lock, 1, 0) != 0) {  // spin lock acquire
                             do {
                                 Sleep(0);
-                            } while (_InterlockedCompareExchange(&queue->unk00, 1, 0) != 0);
+                            } while (_InterlockedCompareExchange(&queue->lock, 1, 0) != 0);
                         }
                         _mm_mfence();
-                        *(char**)queue->unk10 = (char*)obj;  // link object at the current tail
-                        queue->unk10 = &obj->unk18;  // advance tail
-                        queue->unk00 = 0;  // release lock
+                        *(char**)queue->tailLink = (char*)obj;  // link object at the current tail
+                        queue->tailLink = &obj->nextInQueue;  // advance tail
+                        queue->lock = 0;  // release lock
                         _mm_mfence();
                     }
                 }

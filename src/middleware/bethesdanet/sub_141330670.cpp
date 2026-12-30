@@ -8,7 +8,7 @@
 namespace {
 // Struct_141330670_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141330670_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char userContent[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x2A0];
 };
 static_assert(sizeof(Struct_141330670_data_el) == 0x2A8, "Struct_141330670_data_el layout");
@@ -18,8 +18,8 @@ namespace {
 // Struct_141330670_listObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141330670_listObj {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    char* unk30;                        // 30
+    char* begin;                        // 28  src: GUESS (medium)
+    char* end;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141330670_listObj) == 0x38, "Struct_141330670_listObj layout");
 }
@@ -149,8 +149,8 @@ extern "C" bool sub_141330670(void* a1, unsigned long long* record /* src: GUESS
         UserContentArray arr;
         Struct_141330670_listObj* listObj = (Struct_141330670_listObj*)record[1];
         if (!status && listObj) {
-            char* cur = listObj->unk28;
-            char* end = cur + 0x5768 * ((listObj->unk30 - cur) / 0x5768);
+            char* cur = listObj->begin;
+            char* end = cur + 0x5768 * ((listObj->end - cur) / 0x5768);
             if (cur != end) {
                 uint64_t* field = (uint64_t*)(cur + 0xD60);
                 do {
@@ -169,11 +169,11 @@ extern "C" bool sub_141330670(void* a1, unsigned long long* record /* src: GUESS
                             HeapAllocFunctor fn(&arr.data);
                             idx = BSTArrayBase_AddUninitialized(&arr.size, &fn, arr.cap, 0x2A8u);
                         }
-                        BSPlatform_BSUserContent_ctor_84ba0(((Struct_141330670_data_el*)arr.data)[(uintptr_t)idx].unk00, &tmp);
+                        BSPlatform_BSUserContent_ctor_84ba0(((Struct_141330670_data_el*)arr.data)[(uintptr_t)idx].userContent, &tmp);
                     }
                     cur += 0x5768;
                     field += 0x5768 / 8;
-                } while (cur != listObj->unk28 + 0x5768 * ((listObj->unk30 - listObj->unk28) / 0x5768));
+                } while (cur != listObj->begin + 0x5768 * ((listObj->end - listObj->begin) / 0x5768));
             }
         }
 

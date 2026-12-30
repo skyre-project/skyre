@@ -7,9 +7,9 @@
 namespace {
 // Struct_141578890_current: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141578890_current {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* refObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141578890_current) == 0x18, "Struct_141578890_current layout");
 }
@@ -22,11 +22,11 @@ extern "C" long long sub_141578890(Struct_1415787b0* list /* src: GUESS (medium)
     if (node) {
         do {
             Struct_141578890_current* current = node;  // src: GUESS (medium) node being freed
-            node = (Struct_141578890_current*)current->unk00;
-            NiRefObject* refObj = (NiRefObject*)current->unk10;  // src: GUESS (medium) refcounted payload
+            node = (Struct_141578890_current*)current->next;
+            NiRefObject* refObj = (NiRefObject*)current->refObject;  // src: GUESS (medium) refcounted payload
             if (refObj) {
                 // Detach the payload first, then drop our reference.
-                current->unk10 = 0;
+                current->refObject = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                     refObj->DeleteThis();
             }

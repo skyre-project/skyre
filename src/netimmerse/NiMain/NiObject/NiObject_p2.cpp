@@ -9,17 +9,17 @@ namespace {
 // Struct_140edc850_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140edc850_b {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
+    unsigned char cloneMapCapacity[0x8];           // 0C  src: GUESS (medium)
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* cloneMapSentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long cloneMapEntries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0xC];
-    unsigned char unk3C[0x8];           // 3C
+    unsigned char processMapCapacity[0x8];           // 3C  src: GUESS (low)
     unsigned int unk44;                 // 44
-    void* unk48;                        // 48
+    void* processMapSentinel;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    unsigned long long unk58;  // 58
+    unsigned long long processMapEntries;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140edc850_b) == 0x60, "Struct_140edc850_b layout");
 }
@@ -56,14 +56,14 @@ NiObject* NiObject::Clone() {
     SKD_FN(140edc850);
     Ctx c;
     Struct_140edc850_b* b = (Struct_140edc850_b*)&c;  // src: GUESS (low) -- byte-level view of the context for field writes
-    (*(unsigned long long*)&b->unk0C) = 0;
+    (*(unsigned long long*)&b->cloneMapCapacity) = 0;
     b->unk14 = 0;
-    b->unk18 = g_TESBoundObject_Clone3D_77e20_data_2;
-    b->unk28 = 0;
-    (*(unsigned long long*)&b->unk3C) = 0;
+    b->cloneMapSentinel = g_TESBoundObject_Clone3D_77e20_data_2;
+    b->cloneMapEntries = 0;
+    (*(unsigned long long*)&b->processMapCapacity) = 0;
     b->unk44 = 0;
-    b->unk48 = g_TESBoundObject_Clone3D_77e20_data;
-    b->unk58 = 0;
+    b->processMapSentinel = g_TESBoundObject_Clone3D_77e20_data;
+    b->processMapEntries = 0;
     c.u80 = g_TES_ctor_int_3;
     c.b84 = g_TESBoundObject_Clone3D_77e20_flag;
     c.f90 = 1.0f;

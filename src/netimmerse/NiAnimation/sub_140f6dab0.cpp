@@ -6,8 +6,8 @@ namespace {
 // Struct_140f6dab0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6dab0_self {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x1C];          // 14  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
+    unsigned char keyCounts[0x1C];          // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long keyArrays;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6dab0_self) == 0x38, "Struct_140f6dab0_self layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_140f6dab0_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6dab0_s2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int currentPos;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6dab0_s2) == 0x18, "Struct_140f6dab0_s2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140f6dab0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6dab0_ctx {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* inputStream;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6dab0_ctx) == 0x2A0, "Struct_140f6dab0_ctx layout");
 }
@@ -43,20 +43,20 @@ extern "C" long long sub_140f6dab0(Struct_140f6dab0_self* self /* src: GUESS (me
     Struct_140f6dab0_ctx* ctx = ctxPtr;
     long long result;
     s64 idx = 0;
-    unsigned* slotField = (unsigned*)&self->unk14;  // src: GUESS (medium) per-slot dword at +0x14 stride 0x10
-    long long* slotResult = &self->unk30;  // src: GUESS (medium) per-slot qword result at +0x30
-    char* slotPtr = (char*)&self->unk14;  // src: GUESS (medium) stream destination, advances by 4
+    unsigned* slotField = (unsigned*)&self->keyCounts;  // src: GUESS (medium) per-slot dword at +0x14 stride 0x10
+    long long* slotResult = &self->keyArrays;  // src: GUESS (medium) per-slot qword result at +0x30
+    char* slotPtr = (char*)&self->keyCounts;  // src: GUESS (medium) stream destination, advances by 4
     s64 remaining = 3;  // src: GUESS (high) loop counter
     do {
-        Struct_140f6dab0_s2* stream = (Struct_140f6dab0_s2*)ctx->unk298;
+        Struct_140f6dab0_s2* stream = (Struct_140f6dab0_s2*)ctx->inputStream;
         int readSize = 4;  // src: GUESS (medium) byte count passed to stream read
-        result = (((long long (*)(char*, char*, unsigned int, int*, int))stream->unk10))((char*)stream, slotPtr, 4, &readSize, 1);
-        stream->unk08 += (int)result;
+        result = (((long long (*)(char*, char*, unsigned int, int*, int))stream->readFn))((char*)stream, slotPtr, 4, &readSize, 1);
+        stream->currentPos += (int)result;
         if (*slotField) {
-            Struct_140f6dab0_s2* slotStream = (Struct_140f6dab0_s2*)ctx->unk298;
+            Struct_140f6dab0_s2* slotStream = (Struct_140f6dab0_s2*)ctx->inputStream;
             int slotValue;  // src: GUESS (medium) value read from stream
             readSize = 4;
-            slotStream->unk08 += (int)(((long long (*)(char*, int*, unsigned int, int*, int))slotStream->unk10))((char*)slotStream, &slotValue, 4, &readSize, 1);
+            slotStream->currentPos += (int)(((long long (*)(char*, int*, unsigned int, int*, int))slotStream->readFn))((char*)slotStream, &slotValue, 4, &readSize, 1);
             long long slotIndex = slotValue;  // src: GUESS (medium) index into the two tables below
             slotField[3] = slotValue;
             ((char*)self)[idx + 0x2c] = NiAnimationKey_ms_keysizes[slotIndex];

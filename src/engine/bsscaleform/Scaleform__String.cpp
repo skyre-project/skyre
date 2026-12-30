@@ -43,9 +43,9 @@ extern "C" char DAT_141b58020[];
 namespace {
 // Struct_140cfebf0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfebf0_node {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned long long lengthAndFlags;           // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfebf0_node) == 0x10, "Struct_140cfebf0_node layout");
 }
@@ -127,7 +127,7 @@ long long* Scaleform__String::Insert(const char* substr /* name src: FO4_PDB */,
     size_t srcLen = strSize;  // src: GUESS (medium)
     size_t copyLen = posAt;  // src: GUESS (medium)
     // Top bit of the node's length word flags a heap-owned (non-static) node.
-    unsigned long long nodeLen = node->unk00 & 0x7FFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
+    unsigned long long nodeLen = node->lengthAndFlags & 0x7FFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
     // A negative length argument means src is NUL-terminated; measure it.
     if (strSize < 0) {
         srcLen = -1;
@@ -135,8 +135,8 @@ long long* Scaleform__String::Insert(const char* substr /* name src: FO4_PDB */,
             ++srcLen;
         } while (substr[srcLen]);
     }
-    if ((long long)node->unk00 >= 0) {
-        copyLen = UTF8Util_GetByteIndex(posAt, (const char*)&node->unk0C, -1);
+    if ((long long)node->lengthAndFlags >= 0) {
+        copyLen = UTF8Util_GetByteIndex(posAt, (const char*)&node->chars, -1);
     }
     // Tag selects which allocator source to use for the new node.
     unsigned int tag = *(unsigned int*)handle & 3;  // src: GUESS (low)
@@ -149,11 +149,11 @@ long long* Scaleform__String::Insert(const char* substr /* name src: FO4_PDB */,
     } else if (tag == 2) {
         allocator = handle[1];
     }
-    char* newNode = ((char* (*)(void* unused, void* alloc, unsigned long long len, unsigned long long flags, const char* p5, unsigned long long n5, const char* p7, unsigned long long n7))GString_AllocDataCopy2)(handle, (void**)allocator, (unsigned long long)srcLen + nodeLen, 0, (const char*)&node->unk0C, copyLen, substr, srcLen);  // src: GUESS (medium)
-    crt_memcpy(newNode + 0xC + copyLen + srcLen, (unsigned char*)&node->unk0C + copyLen, nodeLen - copyLen);
+    char* newNode = ((char* (*)(void* unused, void* alloc, unsigned long long len, unsigned long long flags, const char* p5, unsigned long long n5, const char* p7, unsigned long long n7))GString_AllocDataCopy2)(handle, (void**)allocator, (unsigned long long)srcLen + nodeLen, 0, (const char*)&node->chars, copyLen, substr, srcLen);  // src: GUESS (medium)
+    crt_memcpy(newNode + 0xC + copyLen + srcLen, (unsigned char*)&node->chars + copyLen, nodeLen - copyLen);
     *handle = (unsigned long long)newNode | (*(unsigned int*)handle & 3);
     // Drop the old node's refcount; free it through the allocator vtable when it hits zero.
-    if (_InterlockedExchangeAdd((volatile long*)&node->unk08, -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&node->refCount, -1) == 1) {
         void* obj = (*(GMemoryHeap**)&GMemory_pGlobalHeap);  // src: GUESS (low)
         ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, node);
     }

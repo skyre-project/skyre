@@ -5,9 +5,9 @@
 namespace {
 // Struct_140b710c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b710c0_a1 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    long long entries;                    // 00  src: GUESS (medium)
+    int elementCount;                          // 08  src: GUESS (medium)
+    int hashMod;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b710c0_a1) == 0x10, "Struct_140b710c0_a1 layout");
 }
@@ -15,11 +15,11 @@ extern "C" void BSTHashMap_Clear_71080(void*);  // 140b71080
 
 extern "C" long long sub_140b710c0(Struct_140b710c0_a1* table /* src: GUESS (medium) */, hkMemoryAllocator* alloc /* src: GUESS (medium) */) {
     BSTHashMap_Clear_71080(table);
-    if (table->unk08 >= 0) {
-        alloc->blockFree((void*)table->unk00, (unsigned int)(0x18 * (table->unk0C + 1)));
+    if (table->elementCount >= 0) {
+        alloc->blockFree((void*)table->entries, (unsigned int)(0x18 * (table->hashMod + 1)));
     }
-    table->unk0C = -1;
-    table->unk00 = 0;
-    table->unk08 = 0;
+    table->hashMod = -1;
+    table->entries = 0;
+    table->elementCount = 0;
     return 0;
 }

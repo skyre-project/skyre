@@ -27,7 +27,7 @@ namespace {
 // Struct_1408ace00_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ace00_ctx {
     unsigned char _pad_0[0x158];
-    Struct_1408ace00_unk158* unk158;  // 158
+    Struct_1408ace00_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ace00_ctx) == 0x160, "Struct_1408ace00_ctx layout");
 }
@@ -48,7 +48,7 @@ struct Struct_1408ace00_mgr2 {
     unsigned char _pad_30[0x68];
     void* provider;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x28];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* targetRef;                        // D0  src: GUESS (low)
     void* refNode;                        // D8  src: GUESS (low)
@@ -115,12 +115,12 @@ void CombatBehaviorOrbitDistant::Enter() {
     s64* out /* src: GUESS (medium) */ = (s64*)this;
     Struct_1408ace00_tls* tls = (Struct_1408ace00_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_1408ace00_ctx* ctx = tls->context;  // src: GUESS (medium)
-    Struct_1408ace00_mgr2* mgr = (ctx->unk158)->unk20;  // src: GUESS (medium)
+    Struct_1408ace00_mgr2* mgr = (ctx->controller)->unk20;  // src: GUESS (medium)
 
     // Pick the target: either a cached pointer or a handle to resolve.
     Actor* targetRef;  // src: GUESS (medium) [retyped targetRef -> Actor: GUESS (confidence: medium), read off the code]
     unsigned targetHandle;  // src: GUESS (medium)
-    if (mgr->unkC8 != 0) {
+    if (mgr->useActorPointers != 0) {
         targetRef = (Actor*)mgr->targetRef;
         targetHandle = 0;
     } else {
@@ -140,7 +140,7 @@ void CombatBehaviorOrbitDistant::Enter() {
     }
     targetGuard.ptr = (char*)targetRef;
 
-    Struct_1408ace00_mgr2* mgr2 = (ctx->unk158)->unk20;  // src: GUESS (medium)
+    Struct_1408ace00_mgr2* mgr2 = (ctx->controller)->unk20;  // src: GUESS (medium)
     char* provider = (char*)mgr2->provider;  // src: GUESS (medium)
     if (provider) {
         float radius = (*(float (**)(char*))(*(char**)provider + 0x48))(provider);  // src: GUESS (medium)
@@ -152,7 +152,7 @@ void CombatBehaviorOrbitDistant::Enter() {
         // No provider: fall back to a reference resolved from the second handle.
         TESObjectREFR* refNode;  // src: GUESS (medium)
         unsigned refHandle;  // src: GUESS (medium)
-        if (mgr2->unkC8 != 0) {
+        if (mgr2->useActorPointers != 0) {
             refNode = (TESObjectREFR*)mgr2->refNode;
             refHandle = 0;
         } else {

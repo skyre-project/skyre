@@ -23,7 +23,7 @@ namespace {
 // Struct_140a63920_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a63920_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a63920_p) == 0x10, "Struct_140a63920_p layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140a63920_innerObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a63920_innerObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a63920_innerObj) == 0x10, "Struct_140a63920_innerObj layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140a63920_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a63920_handle {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a63920_handle) == 0x10, "Struct_140a63920_handle layout");
 }
@@ -149,8 +149,8 @@ extern "C" unsigned long long* sub_140a63920(unsigned long long* out /* src: GUE
     RecGuard rec;
     BSScript__IObjectHandlePolicy* owner1 = (BSScript__IObjectHandlePolicy*)ctx->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* token1 = (void*)owner1->GetHandleForObject(0x4D, key);  // src: GUESS (low)
-    if (!ctx->FindBoundObject((uint64_t)token1, (const char*)(handle->unk08), &rec.p)) {
-        if (ctx->CreateObject2(&handle->unk08, &rec.p)) {
+    if (!ctx->FindBoundObject((uint64_t)token1, (const char*)(handle->name), &rec.p)) {
+        if (ctx->CreateObject2(&handle->name, &rec.p)) {
             if (!rec.p)
                 return out;  // src: GUESS (low)
 
@@ -159,13 +159,13 @@ extern "C" unsigned long long* sub_140a63920(unsigned long long* out /* src: GUE
             {
                 RefPtr innerHolder;
                 RefObj* innerObj = nullptr;  // src: GUESS (low)
-                RefObj* innerRef = (RefObj*)((Struct_140a63920_p*)rec.p)->unk08;  // src: GUESS (low)
+                RefObj* innerRef = (RefObj*)((Struct_140a63920_p*)rec.p)->typeInfo;  // src: GUESS (low)
                 if (innerRef) {
                     innerObj = innerRef;
                     _InterlockedIncrement(&innerRef->refCount);
                     innerHolder.p = innerRef;
                 }
-                if (ctx->GetTypeIDForScriptObject(((Struct_140a63920_innerObj*)innerObj)->unk08, &outIndex)) {
+                if (ctx->GetTypeIDForScriptObject(((Struct_140a63920_innerObj*)innerObj)->name, &outIndex)) {
                     void* token2 = (void*)owner2->GetHandleForObject(0x4D, key);  // src: GUESS (low)
                     if (owner2->HandleIsType(outIndex, (uint64_t)token2) ||
                         token2 == (void*)owner2->EmptyHandle()) {

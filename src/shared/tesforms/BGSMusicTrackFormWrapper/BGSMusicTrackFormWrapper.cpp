@@ -53,9 +53,9 @@ namespace {
 // Struct_1403276e0_DAT_1431df630: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403276e0_DAT_1431df630 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char mapCapacityAndFree[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int lastFree;                 // 14  src: GUESS (low)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC0];
     unsigned long long unkE0;  // E0
 };
@@ -65,7 +65,7 @@ namespace {
 // Struct_1403276e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403276e0_tls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1403276e0_tls) == 0x2A10, "Struct_1403276e0_tls layout");
@@ -255,15 +255,15 @@ BGSMusicTrackFormWrapper* BGSMusicTrackFormWrapper::DeletingDtor(unsigned int de
 BGSMusicTrackManager* BGSMusicTrackFormWrapper::GetSingleton() {
     SKD_FN(1403276e0);
     Struct_1403276e0_tls* tls = (Struct_1403276e0_tls*)*(char**)((char*)__readgsqword(0x58) + (g_tls_index) * 8);  // src: GUESS (low) per-thread data block
-    if (BGSMusicTrackFormWrapper_GetSingleton_guard <= tls->unk2A08)
+    if (BGSMusicTrackFormWrapper_GetSingleton_guard <= tls->initEpoch)
         return (BGSMusicTrackManager*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager;
     crt_Init_thread_header(&BGSMusicTrackFormWrapper_GetSingleton_guard);
     if (BGSMusicTrackFormWrapper_GetSingleton_guard != -1)
         return (BGSMusicTrackManager*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager;
     crt_memset(BGSMusicTrackFormWrapper_GetSingleton_static_data_2, 0, 0xe0);
-    *(unsigned long long*)((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->unk0C = 0;
-    ((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->unk14 = 0;
-    ((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->unk18 = BGSMusicTrackFormWrapper_GetSingleton_static_data;
+    *(unsigned long long*)((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->mapCapacityAndFree = 0;
+    ((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->lastFree = 0;
+    ((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->sentinel = BGSMusicTrackFormWrapper_GetSingleton_static_data;
     ((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->unkE0 = 0;
     crt_atexit(BGSMusicPaletteTrack_ClearEntryArray_On);
     crt_Init_thread_footer(&BGSMusicTrackFormWrapper_GetSingleton_guard);

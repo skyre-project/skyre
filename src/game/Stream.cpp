@@ -27,9 +27,9 @@ namespace {
 // Struct_1409bb300_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409bb300_self {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char swapBytes[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* streamBuffer;                        // 10  src: GUESS (medium)
+    unsigned char useStreamBuffer[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bb300_self) == 0x20, "Struct_1409bb300_self layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1409bb300_writer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bb300_writer {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writePos;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bb300_writer) == 0x18, "Struct_1409bb300_writer layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1409ebe00_sink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ebe00_sink {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writePos;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ebe00_sink) == 0x18, "Struct_1409ebe00_sink layout");
 }
@@ -63,7 +63,7 @@ struct Struct_1409ebe00_base {
     Struct_1409ebe00_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
     Struct_1409ebe00_sink* sink;       // 10  src: GUESS (low)
-    char unk18;                         // 18
+    char useStreamBuffer;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409ebe00_base) == 0x20, "Struct_1409ebe00_base layout");
@@ -165,17 +165,17 @@ int Stream::WriteStringWithLength(const char* str /* src: GUESS (high) */, bool 
 int Stream::WriteU16(unsigned short value /* src: GUESS (medium) */) {
     SKD_FN(1409bb300);
     unsigned short out = value;  // src: GUESS (medium)
-    if (*((char*)((Struct_1409bb300_self*)this)->unk0C))
+    if (*((char*)((Struct_1409bb300_self*)this)->swapBytes))
         out = _byteswap_ushort(out);
     // Unbuffered path: hand the value to the stream's virtual write.
-    if (!*((char*)((Struct_1409bb300_self*)this)->unk18) || !((Struct_1409bb300_self*)this)->unk10)
+    if (!*((char*)((Struct_1409bb300_self*)this)->useStreamBuffer) || !((Struct_1409bb300_self*)this)->streamBuffer)
         return (*(int (**)(void*, unsigned long long, unsigned short*))(*(char**)this + 0x28))(this, 2, &out);
     int status = BSStorage_PrepareStreamBuffer(this, 2);  // src: GUESS (medium)
     if (!status) {
         // Buffered path: store at the write cursor and advance it by 2 bytes.
-        Struct_1409bb300_writer* writer = (Struct_1409bb300_writer*)*(char**)&((Struct_1409bb300_self*)this)->unk10;  // src: GUESS (low)
-        *(unsigned short*)writer->unk10 = out;
-        *(unsigned long long*)&writer->unk10 += 2;
+        Struct_1409bb300_writer* writer = (Struct_1409bb300_writer*)*(char**)&((Struct_1409bb300_self*)this)->streamBuffer;  // src: GUESS (low)
+        *(unsigned short*)writer->writePos = out;
+        *(unsigned long long*)&writer->writePos += 2;
     }
     return status;  // src: GUESS (low)
 }
@@ -186,16 +186,16 @@ unsigned long long Stream::WriteByte(char ch /* src: GUESS (medium) */) {
     char byte = ch;  // src: GUESS (medium)
     Struct_1409ebe00_base* base = (Struct_1409ebe00_base*)this;  // src: GUESS (medium)
     // Unbuffered path: no sink, or the sink flag is clear, so call the virtual write.
-    if (!base->unk18 || !base->sink) {
+    if (!base->useStreamBuffer || !base->sink) {
         return (*(unsigned long long (**)(void*, long long, char*))(base->unk00)->unk28)(base, 1, &byte);
     }
     // Buffered path: reserve one byte of space first, then store it directly.
     unsigned int result = BSStorage_PrepareStreamBuffer(this, 1);  // src: GUESS (medium)
     if (result == 0) {
         Struct_1409ebe00_sink* sink = base->sink;  // src: GUESS (low)
-        char* dst = (char*)sink->unk10;  // src: GUESS (low)
+        char* dst = (char*)sink->writePos;  // src: GUESS (low)
         *dst = byte;
-        (*(char**)&sink->unk10)++;
+        (*(char**)&sink->writePos)++;
     }
     return result;
 }

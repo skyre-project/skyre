@@ -5,9 +5,9 @@
 namespace {
 // Struct_1412a1ba0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a1ba0_self {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* begin;                        // 00  src: GUESS (medium)
+    char* end;                        // 08  src: GUESS (medium)
+    char* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a1ba0_self) == 0x18, "Struct_1412a1ba0_self layout");
 }
@@ -18,9 +18,9 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412a1ba0(Struct_1412a1ba0_self* self) {
-    char* cursor = self->unk00;
+    char* cursor = self->begin;
     if (cursor) {
-        char* end = self->unk08;
+        char* end = self->end;
         if (cursor != end) {
             do {
                 FreeBlockAndNull((void**)(cursor + 0x50));
@@ -28,9 +28,9 @@ extern "C" void sub_1412a1ba0(Struct_1412a1ba0_self* self) {
                 FreeBlockAndNull((void**)(cursor + 0x8));
                 cursor += 0x60;
             } while (cursor != end);
-            cursor = self->unk00;
+            cursor = self->begin;
         }
-        ptrdiff_t diff = self->unk10 - cursor;
+        ptrdiff_t diff = self->capacityEnd - cursor;
         unsigned long long sz = 0x60 * (diff / 0x60);
         if (sz >= 0x1000) {
             if ((unsigned long long)cursor - *(unsigned long long*)(cursor - 8) - 8 > 0x1f)
@@ -38,8 +38,8 @@ extern "C" void sub_1412a1ba0(Struct_1412a1ba0_self* self) {
             cursor = *(char**)(cursor - 8);
         }
         ((void (*)(void*))operator_delete_sized)(cursor);
-        self->unk00 = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
+        self->begin = 0;
+        self->end = 0;
+        self->capacityEnd = 0;
     }
 }

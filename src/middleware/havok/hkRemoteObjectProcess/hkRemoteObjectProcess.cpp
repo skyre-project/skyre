@@ -10,14 +10,14 @@ namespace {
 // Struct_141124000_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141124000_p {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x27];
-    void* unk40;                        // 40
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
+    void* entries;                        // 40  src: GUESS (low)
+    unsigned int entryCount;                 // 48  src: GUESS (low)
+    unsigned int capacityAndFlags;                 // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141124000_p) == 0x50, "Struct_141124000_p layout");
 }
@@ -40,13 +40,13 @@ void* hkRemoteObjectProcess::Construct_141124000() {
     SKD_FN(141124000);
     Struct_141124000_p* self = (Struct_141124000_p*)this;
     Struct_141124000_p* p = self;
-    p->unk08 = 0x1FFFF;
+    p->memSizeAndFlags = 0x1FFFF;
     p->unk18 = 1;
     p->unk00 = vtbl_141a98580;
     p->unk10 = vtbl_141a985a0;
-    p->unk40 = 0;
-    p->unk48 = 0;
-    p->unk4C = 0x80000000u;
+    p->entries = 0;
+    p->entryCount = 0;
+    p->capacityAndFlags = 0x80000000u;
     return self;
 }
 

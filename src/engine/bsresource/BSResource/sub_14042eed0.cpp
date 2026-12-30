@@ -9,7 +9,7 @@ namespace {
 // Struct_14042eed0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042eed0_owner {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042eed0_owner) == 0x118, "Struct_14042eed0_owner layout");
 }
@@ -18,11 +18,11 @@ namespace {
 // Struct_14042eed0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042eed0_table {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 08  src: GUESS (medium)
+    unsigned int tombstoneCount;                 // 0C  src: GUESS (medium)
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x8];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042eed0_table) == 0x20, "Struct_14042eed0_table layout");
 }
@@ -47,7 +47,7 @@ void Acquire_14042eed0(Struct_14042eed0_table* table) {
     unsigned int spinCount = 0;  // src: GUESS (medium) spin iterations before sleeping longer
     bool acquired = false;
     while (!acquired) {
-        if (_InterlockedCompareExchange((volatile long*)&table->unk1C, 0x80000000, 0) == 0) {
+        if (_InterlockedCompareExchange((volatile long*)&table->lock, 0x80000000, 0) == 0) {
             acquired = true;
         } else if (spinCount < 0x2710) {
             ++spinCount;
@@ -63,17 +63,17 @@ void Acquire_14042eed0(Struct_14042eed0_table* table) {
 extern "C" __int64 sub_14042eed0(Struct_14042eed0_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** value /* src: GUESS (low) */) throw(...) {
     Scratch_14042eed0 s;  // src: GUESS (medium) RAII scratch buffer, destroyed on return
     BSResource_Table_FindOrCreateRecord(s.buf, key, value);
-    Struct_14042eed0_table* table = (Struct_14042eed0_table*)&owner->unk110;  // src: GUESS (medium) embedded table at +0x110
+    Struct_14042eed0_table* table = (Struct_14042eed0_table*)&owner->entryTable;  // src: GUESS (medium) embedded table at +0x110
     Acquire_14042eed0(table);
     void** slot = BSResource_FindEntrySlot((char*)table, key, g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode);  // src: GUESS (medium) find-or-insert slot
     if (slot && (void*)g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode != *slot) {
         *slot = g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode;
-        ++table->unk0C;  // src: GUESS (medium) element count
-        --table->unk10;
-        if (table->unk08 > 0x20 && table->unk0C > (table->unk08 >> 1))  // grow/rehash past half load
+        ++table->tombstoneCount;  // src: GUESS (medium) element count
+        --table->count;
+        if (table->capacity > 0x20 && table->tombstoneCount > (table->capacity >> 1))  // grow/rehash past half load
             BSScatterTable_Compact_2f3a0(table);
         _mm_mfence();
     }
-    *(volatile unsigned int*)&table->unk1C = 0;  // release spin-lock
+    *(volatile unsigned int*)&table->lock = 0;  // release spin-lock
     return 0;
 }

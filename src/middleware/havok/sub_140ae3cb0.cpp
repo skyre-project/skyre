@@ -9,12 +9,12 @@ namespace {
 // Struct_140ae3cb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae3cb0_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x2E];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    void* unk50;                        // 50
-    int unk58;                          // 58
-    int unk5C;                          // 5C
+    unsigned char name[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* entries;                        // 50  src: GUESS (medium)
+    int entryCount;                          // 58  src: GUESS (medium)
+    int capacityAndFlags;                          // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae3cb0_self) == 0x60, "Struct_140ae3cb0_self layout");
 }
@@ -30,15 +30,15 @@ extern "C" void crt_global_delete(Obj*);  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Obj* sub_140ae3cb0(Obj* self, unsigned char flags) {
-    int capacity = ((Struct_140ae3cb0_self*)self)->unk5C;
-    ((Struct_140ae3cb0_self*)self)->unk58 = 0;
+    int capacity = ((Struct_140ae3cb0_self*)self)->capacityAndFlags;
+    ((Struct_140ae3cb0_self*)self)->entryCount = 0;
     if (capacity >= 0) {
         unsigned v = (unsigned)capacity & 0x3fffffffu;
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, ((Struct_140ae3cb0_self*)self)->unk50, 0x70 * v);
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, ((Struct_140ae3cb0_self*)self)->entries, 0x70 * v);
     }
-    ((Struct_140ae3cb0_self*)self)->unk50 = 0;
-    ((Struct_140ae3cb0_self*)self)->unk5C = 0x80000000u;
-    hkStringPtr_dtor(((Struct_140ae3cb0_self*)self)->unk38);
+    ((Struct_140ae3cb0_self*)self)->entries = 0;
+    ((Struct_140ae3cb0_self*)self)->capacityAndFlags = 0x80000000u;
+    hkStringPtr_dtor(((Struct_140ae3cb0_self*)self)->name);
     hkbNode_dtor_d1a70(self);
     if ((flags & 1) == 0)
         return self;
@@ -46,7 +46,7 @@ extern "C" Obj* sub_140ae3cb0(Obj* self, unsigned char flags) {
         crt_global_delete(self);
         return self;
     }
-    unsigned short w = ((Struct_140ae3cb0_self*)self)->unk08;
+    unsigned short w = ((Struct_140ae3cb0_self*)self)->memSize;
     unsigned allocSize;
     if (w == 0xFFFF)
         allocSize = 0x60;

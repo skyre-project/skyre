@@ -9,7 +9,7 @@ namespace {
 // Struct_14042dd50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042dd50_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042dd50_self) == 0x48, "Struct_14042dd50_self layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14042dd50_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042dd50_entry {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long stream;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042dd50_entry) == 0x28, "Struct_14042dd50_entry layout");
 }
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_14042dd50_entry) == 0x28, "Struct_14042dd50_entry la
 namespace {
 // Struct_14042dd50_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042dd50_node {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long fileKey;                    // 00  src: GUESS (medium)
+    unsigned int directoryHash;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14042dd50_node) == 0x10, "Struct_14042dd50_node layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_14042dd50_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042dd50_tbl {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int hitCount;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
     int expected;  // 1C  src: GUESS (low)
 };
@@ -73,9 +73,9 @@ extern "C" bool sub_14042dd50(Struct_14042dd50_self* self /* src: GUESS (high) *
                               bool useTableOnly /* src: GUESS (low) */) {
     Entry* entry;  // src: GUESS (medium)
     if (useTableOnly) {
-        entry = (Entry*)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&self->unk40, key);
+        entry = (Entry*)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&self->entryTable, key);
     } else {
-        Struct_14042dd50_tbl* tbl = (Struct_14042dd50_tbl*)&self->unk40;  // src: GUESS (medium)
+        Struct_14042dd50_tbl* tbl = (Struct_14042dd50_tbl*)&self->entryTable;  // src: GUESS (medium)
         unsigned spins = 0;  // src: GUESS (medium)
         entry = nullptr;
         long expected = tbl->expected;  // src: GUESS (medium)
@@ -97,11 +97,11 @@ extern "C" bool sub_14042dd50(Struct_14042dd50_self* self /* src: GUESS (high) *
         if (slot) {
             Struct_14042dd50_node* node = (Struct_14042dd50_node*)*slot;  // src: GUESS (medium)
             if (node) {
-                if ((char*)node != g_BSResource_EntryDB_GetOrCreateEntry_2bbb0_pEntry && node->unk08 == key[2] &&
-                    node->unk00 == *(long long*)key) {
+                if ((char*)node != g_BSResource_EntryDB_GetOrCreateEntry_2bbb0_pEntry && node->directoryHash == key[2] &&
+                    node->fileKey == *(long long*)key) {
                     _InterlockedIncrement((volatile long*)((long long)node + 0xc));
                     entry = (Entry*)node;
-                    ++tbl->unk14;
+                    ++tbl->hitCount;
                 }
             }
         }
@@ -113,8 +113,8 @@ extern "C" bool sub_14042dd50(Struct_14042dd50_self* self /* src: GUESS (high) *
             int status = 0;  // src: GUESS (medium)
             if (BSResource_BPlusTree_Cursor_RefreshEntry((BPlusTreeCursorState*)(g.d + 8), key, &resolved)) {
                 entry = (Entry*)BSResource_EntryDB_GetOrCreateEntry_2bbb0(tbl, key);
-                if (!((Struct_14042dd50_entry*)entry)->unk20)
-                    BSResource_CreateEntryStream((BPlusTreeCursorState*)(g.d + 8), (char*)resolved, &((Struct_14042dd50_entry*)entry)->unk20, &status);
+                if (!((Struct_14042dd50_entry*)entry)->stream)
+                    BSResource_CreateEntryStream((BPlusTreeCursorState*)(g.d + 8), (char*)resolved, &((Struct_14042dd50_entry*)entry)->stream, &status);
             }
         }
     }

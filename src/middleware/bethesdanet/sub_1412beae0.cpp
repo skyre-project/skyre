@@ -5,10 +5,10 @@
 namespace {
 // Struct_1412beae0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412beae0_a1 {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* platform;                        // 00  src: GUESS (medium)
+    char* entries;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412beae0_a1) == 0x20, "Struct_1412beae0_a1 layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_1412beae0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412beae0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412beae0_a2) == 0x40, "Struct_1412beae0_a2 layout");
 }
@@ -31,13 +31,13 @@ extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* owner /* src: GUESS (mediu
     v8_ff_t& buffer = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);
     typedef volatile __int64 v9_ff_t;
     v9_ff_t& copy = *reinterpret_cast<v9_ff_t*>(v8_ff + 0x38);
-    if (owner->unk00) {
-        if ((owner->unk00)[0xA]) {
-            if (owner->unk18 != 0) {
-                char* target = *(char**)owner->unk08;
+    if (owner->platform) {
+        if ((owner->platform)[0xA]) {
+            if (owner->count != 0) {
+                char* target = *(char**)owner->entries;
                 if (target) {
                     copy = 0;
-                    void* obj = buf->unk38;
+                    void* obj = buf->callback;
                     if (obj)
                         copy = (*(__int64 (**)(void*, char*))(*(char**)obj + 0))(obj, buffer);
                     result = (*(__int64 (**)(void*, char*))(*(char**)target + 0x68))(target, buffer);
@@ -45,11 +45,11 @@ extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* owner /* src: GUESS (mediu
             }
         }
     }
-    void* obj2 = buf->unk38;
+    void* obj2 = buf->callback;
     if (obj2) {
         bool notSelf = (obj2 != (void*)buf);
         (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, notSelf);
-        buf->unk38 = 0;
+        buf->callback = 0;
     }
     return result;
 }

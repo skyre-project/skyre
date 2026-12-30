@@ -9,7 +9,7 @@ namespace {
 // Struct_1412ec9a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ec9a0_v4 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ec9a0_v4) == 0x18, "Struct_1412ec9a0_v4 layout");
 }
@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_1412ec9a0_v4) == 0x18, "Struct_1412ec9a0_v4 layout")
 namespace {
 // Struct_1412ec9a0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ec9a0_v7 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int keyLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned long long text;           // 10  src: GUESS (medium)
+    unsigned int textLength;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412ec9a0_v7) == 0x20, "Struct_1412ec9a0_v7 layout");
@@ -46,18 +46,18 @@ extern "C" void* DAT_143356568;
 extern "C" char sub_1412ec9a0(char* a1, char* src /* src: GUESS (medium) */) {
     Struct_1412ec9a0_v4* translation = (Struct_1412ec9a0_v4*)FindByName_ed340(a1);
     if (translation) {
-        return BSString_Set_0d710((BSStr*)&translation->unk10, src, 0);
+        return BSString_Set_0d710((BSStr*)&translation->text, src, 0);
     }
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1412ec9a0_v7* newEntry = (Struct_1412ec9a0_v7*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
     if (newEntry) {
-        newEntry->unk00 = 0;
-        newEntry->unk08 = 0;
+        newEntry->key = 0;
+        newEntry->keyLength = 0;
         BSString_Set_0d710((BSStr*)newEntry, a1, 0);
-        newEntry->unk10 = 0;
-        newEntry->unk18 = 0;
-        BSString_Set_0d710((BSStr*)&newEntry->unk10, src, 0);
+        newEntry->text = 0;
+        newEntry->textLength = 0;
+        BSString_Set_0d710((BSStr*)&newEntry->text, src, 0);
     } else {
         newEntry = 0;
     }

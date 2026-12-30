@@ -7,12 +7,12 @@ namespace {
 // Struct_141483f10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141483f10_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long resultCode;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18;  // 18
+    unsigned char isFinished;  // 18  src: GUESS (medium)
     unsigned char _pad_19[0xF];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long operation;           // 28  src: GUESS (medium)
+    unsigned long long operationDeleter;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141483f10_a1) == 0x38, "Struct_141483f10_a1 layout");
 }
@@ -45,18 +45,18 @@ struct HolderGuard {
 }
 
 extern "C" void sub_141483f10(char* self /* src: GUESS (medium) */) {
-    if ((*(bool (**)(char*))(*(uint64_t*)self + 0x38))(self) && !((Struct_141483f10_a1*)self)->unk18) {
+    if ((*(bool (**)(char*))(*(uint64_t*)self + 0x38))(self) && !((Struct_141483f10_a1*)self)->isFinished) {
         LockGuard lg(self + 0x38);
-        if (((Struct_141483f10_a1*)self)->unk28) {
-            if (((Struct_141483f10_a1*)self)->unk08) {
-                uint64_t obj = ((Struct_141483f10_a1*)self)->unk28;
+        if (((Struct_141483f10_a1*)self)->operation) {
+            if (((Struct_141483f10_a1*)self)->resultCode) {
+                uint64_t obj = ((Struct_141483f10_a1*)self)->operation;
                 if (!(*(uint64_t (**)(uint64_t))(*(uint64_t*)obj + 0x10))(obj)) {
-                    *(uint64_t*)(((Struct_141483f10_a1*)self)->unk28 + 0x88) = ((Struct_141483f10_a1*)self)->unk08;
+                    *(uint64_t*)(((Struct_141483f10_a1*)self)->operation + 0x88) = ((Struct_141483f10_a1*)self)->resultCode;
                 }
             }
-            HolderGuard hg{*(long long*)&((Struct_141483f10_a1*)self)->unk28, *(void (**)(long long))(self + 0x30)};
-            ((Struct_141483f10_a1*)self)->unk28 = 0;
-            ((Struct_141483f10_a1*)self)->unk30 = 0;
+            HolderGuard hg{*(long long*)&((Struct_141483f10_a1*)self)->operation, *(void (**)(long long))(self + 0x30)};
+            ((Struct_141483f10_a1*)self)->operation = 0;
+            ((Struct_141483f10_a1*)self)->operationDeleter = 0;
             bnet_JobQueueSet_Push_dd9e0((char**)(self + 0x20), &hg.p);
         }
         _InterlockedExchange8(self + 0x18, 1);

@@ -32,9 +32,9 @@ namespace {
 // Struct_1415f3440_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f3440_slot {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned int red;                 // A0  src: GUESS (medium)
+    unsigned int green;                 // A4  src: GUESS (medium)
+    unsigned int blue;                 // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f3440_slot) == 0xAC, "Struct_1415f3440_slot layout");
 }
@@ -44,10 +44,10 @@ namespace {
 struct Struct_1415f2ee0_rectA {
     Struct_1415f2ee0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int left;                 // 0C  src: GUESS (low) (field of UI_image3)
+    unsigned int top;                 // 10  src: GUESS (low) (field of UI_image3)
     float barWidth;                        // 14  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int bottom;                 // 18  src: GUESS (low) (field of UI_image3)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415f2ee0_rectA) == 0x20, "Struct_1415f2ee0_rectA layout");
@@ -195,9 +195,9 @@ long long StorageSpaceBar::Update(float dt) {
     ev.d = kFloat_140;
     if (rectA->unk00 == (void*)UI_image3_vftable) {
         rectA->barWidth = barWidth;
-        rectA->unk0C = 0u;
-        rectA->unk10 = 0x42a00000u;
-        rectA->unk18 = 0x430c0000u;
+        rectA->left = 0u;
+        rectA->top = 0x42a00000u;
+        rectA->bottom = 0x430c0000u;
     } else {
         (*(void (**)(void*, void*))(rectA->unk00)->unk40)(rectA, &ev);
     }
@@ -290,19 +290,19 @@ void** StorageSpaceBar::UpdateLayout() {
     int fillBottomRaw = *(int*)&blk60Again->bottom;  // src: GUESS (low)
     if (this->unk98) {
         Struct_1415f3440_slot* slot = (Struct_1415f3440_slot*)this->unk68;  // src: GUESS (low)
-        slot->unkA0 = 0x3e570a3d;
+        slot->red = 0x3e570a3d;
         slot = (Struct_1415f3440_slot*)this->unk68;
-        slot->unkA4 = 0x3e570a3d;
+        slot->green = 0x3e570a3d;
         slot = (Struct_1415f3440_slot*)this->unk68;
-        slot->unkA8 = 0x3e570a3d;
+        slot->blue = 0x3e570a3d;
     } else {
         double scale2 = this->unkB0;  // src: GUESS (low)
         Struct_1415f3440_slot* slot = (Struct_1415f3440_slot*)this->unk68;  // src: GUESS (low)
-        slot->unkA0 = 0x3f0f5c29;
+        slot->red = 0x3f0f5c29;
         slot = (Struct_1415f3440_slot*)this->unk68;
-        slot->unkA4 = 0x3d75c28f;
+        slot->green = 0x3d75c28f;
         slot = (Struct_1415f3440_slot*)this->unk68;
-        slot->unkA8 = 0x3d75c28f;
+        slot->blue = 0x3d75c28f;
         spanA = scale2 - (double)(float)(yNew - barStart) - kDouble_10;
     }
     UI_image* blk68 = this->unk68;  // src: GUESS (medium)

@@ -20,7 +20,7 @@ namespace {
 // Struct_141184bd0_LL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141184bd0_LL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ struct Struct_141184bd0_o70 {
     long long unk18;  // 18
     unsigned char _pad_20[0x8];
     long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long fontHandle;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141184bd0_o70) == 0x38, "Struct_141184bd0_o70 layout");
 }
@@ -94,7 +94,7 @@ extern "C" long long sub_141184bd0(GFxDrawTextImpl* self, unsigned char mode /* 
     long long tmpNodeA = ((Struct_141184bd0_o70*)b.o70)->unk08;  // src: GUESS (low)
     long long tmpRefB = ((Struct_141184bd0_o70*)b.o70)->unk18;  // src: GUESS (low)
     char* tmpPtrC = (char*)((Struct_141184bd0_o70*)b.o70)->unk28;  // src: GUESS (low)
-    Struct_140d4fb80* tmpPtrD = (Struct_140d4fb80*)((Struct_141184bd0_o70*)b.o70)->unk30;  // src: GUESS (low)
+    Struct_140d4fb80* tmpPtrD = (Struct_140d4fb80*)((Struct_141184bd0_o70*)b.o70)->fontHandle;  // src: GUESS (low)
     if (tmpPtrD)
         GFxFontHandle_Release((int*)tmpPtrD);
     if (tmpPtrC)
@@ -107,7 +107,7 @@ extern "C" long long sub_141184bd0(GFxDrawTextImpl* self, unsigned char mode /* 
         GFxFontHandle_Release((int*)b.v12);
     if (b.v11)
         GRefCountNTSImpl_Release((void*)b.v11);
-    long long ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_141184bd0_LL*)(b.v10 & -4LL))->unk08[0], -1);  // src: GUESS (low)
+    long long ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_141184bd0_LL*)(b.v10 & -4LL))->refCount[0], -1);  // src: GUESS (low)
     if ((int)ret == 1)
         ret = rel_tail(b.v10);
     if (dec_ref(b.v9) == 1)

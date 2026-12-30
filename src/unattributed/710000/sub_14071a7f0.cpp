@@ -8,9 +8,9 @@
 namespace {
 // Struct_14071a7f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14071a7f0_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int sourceX;                 // 00  src: GUESS (low)
+    unsigned int sourceY;                 // 04  src: GUESS (low)
+    unsigned int sourceZ;                 // 08  src: GUESS (low)
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
     float posX;                        // 18  src: GUESS (low)
@@ -40,9 +40,9 @@ extern "C" unsigned sub_14071a7f0(clib::BSTArray<void>* self, unsigned* rec, flo
             char* data = (char*)self->data;
             // 36-byte records: index * 9 dwords
             Struct_14071a7f0_entry* entry = (Struct_14071a7f0_entry*)(data + ((size_t)index * 9) * 4);  // src: GUESS (medium) (record base address)
-            entry->unk00 = rec[0];
-            entry->unk04 = rec[1];
-            entry->unk08 = rec[2];
+            entry->sourceX = rec[0];
+            entry->sourceY = rec[1];
+            entry->sourceZ = rec[2];
             (*(unsigned long long*)&entry->unk0C) = 0;
             entry->unk14 = 0;
             entry->posX = posX;

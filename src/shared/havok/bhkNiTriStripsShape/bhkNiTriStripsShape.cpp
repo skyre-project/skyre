@@ -76,12 +76,12 @@ namespace {
 // Struct_14108a470_itemArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108a470_itemArray {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    unsigned char unk08[0x10];          // 08
-    unsigned int unk18;                 // 18
+    float radius;                        // 04  src: GUESS (low)
+    unsigned char items[0x10];          // 08  src: GUESS (medium)
+    unsigned int itemCapacity;                 // 18  src: GUESS (medium)
     unsigned int size;                 // 1C  src: GUESS (low)
     unsigned char _pad_20[0x4];
-    unsigned int unk24;  // 24
+    unsigned int growBy;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108a470_itemArray) == 0x28, "Struct_14108a470_itemArray layout");
 }
@@ -335,7 +335,7 @@ void bhkNiTriStripsShape::LoadBinary(NiStream* niStream /* src: GUESS (high) */)
 
     // Byte-swap the leading word when the stream is not in native order.
     if (niStream->sourceIsLittleEndian != 1) {
-        *(unsigned int*)&itemArray->unk04 = _byteswap_ulong((*(unsigned int*)&itemArray->unk04));
+        *(unsigned int*)&itemArray->radius = _byteswap_ulong((*(unsigned int*)&itemArray->radius));
     }
 
     unsigned int i = 0;
@@ -349,17 +349,17 @@ void bhkNiTriStripsShape::LoadBinary(NiStream* niStream /* src: GUESS (high) */)
             s->_absoluteCurrentPos += rb;
 
             unsigned int curSize = itemArray->size;  // src: GUESS (low)
-            if (curSize >= itemArray->unk18) {
-                NiTLargeObjectArray_SetSize((char*)&itemArray->unk08, curSize + itemArray->unk24);
+            if (curSize >= itemArray->itemCapacity) {
+                NiTLargeObjectArray_SetSize((char*)&itemArray->items, curSize + itemArray->growBy);
             }
-            NiTLargeObjectArray_SetAt((char*)&itemArray->unk08, curSize, (__int64*)&item);
+            NiTLargeObjectArray_SetAt((char*)&itemArray->items, curSize, (__int64*)&item);
             ++i;
         } while (i < itemCount);
     }
 
     // Older stream versions (below 0x31) get a default float field.
     if (niStream->header.version < 0x31u) {
-        itemArray->unk04 = kFloat_0p005;
+        itemArray->radius = kFloat_0p005;
     }
 }
 

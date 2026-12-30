@@ -7,9 +7,9 @@ namespace {
 // Struct_1405f36e0_collection: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f36e0_collection {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f36e0_collection) == 0x18, "Struct_1405f36e0_collection layout");
 }
@@ -77,11 +77,11 @@ char* CollectionListRequestResponse::Construct_1405f36e0(int requestType /* src:
 
     Struct_1405f36e0_collection* collection = (Struct_1405f36e0_collection*)&self->collections;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(collection);
-    BSTArrayBase_ctor(&collection->unk10);
+    BSTArrayBase_ctor(&collection->entryCount);
 
     {
         FunctorGuard guard(((char*)collection));  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&collection->unk10, &guard.f, source->size, 0x198);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&collection->entryCount, &guard.f, source->size, 0x198);  // src: GUESS (low)
     }
 
     uint32_t arrCount = source->size;  // src: GUESS (medium)
@@ -93,8 +93,8 @@ char* CollectionListRequestResponse::Construct_1405f36e0(int requestType /* src:
                 unsigned index;  // src: GUESS (medium)
                 {
                     FunctorGuard idGuard(((char*)collection));  // src: GUESS (low)
-                    index = BSTArrayBase_AddUninitialized(&collection->unk10, &idGuard.f,  // src: GUESS (low)
-                                                          collection->unk08, 0x198);
+                    index = BSTArrayBase_AddUninitialized(&collection->entryCount, &idGuard.f,  // src: GUESS (low)
+                                                          collection->capacity, 0x198);
                 }
                 // 0xFFFFFFFF means no slot was found
                 if (index != 0xFFFFFFFFu) {

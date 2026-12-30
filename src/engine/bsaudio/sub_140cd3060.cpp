@@ -7,7 +7,7 @@
 namespace {
 // Struct_140cd3060_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd3060_listHead {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd3060_listHead) == 0x8, "Struct_140cd3060_listHead layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140cd3060_listHead) == 0x8, "Struct_140cd3060_listHe
 namespace {
 // Struct_140cd3060_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd3060_head {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd3060_head) == 0x10, "Struct_140cd3060_head layout");
 }
@@ -28,9 +28,9 @@ extern "C" void* sub_140cd3060(Struct_140cd3060_listHead* listHead /* src: GUESS
     Struct_140cd3060_head* head;  // src: GUESS (medium) (current list head node)
     void** node;  // src: GUESS (medium) (node being released)
     void** nextNode;  // src: GUESS (medium) (saved successor before the node is freed)
-    head = (Struct_140cd3060_head*)listHead->unk00;
+    head = (Struct_140cd3060_head*)listHead->head;
     if (head) {
-        node = (void**)head->unk00;
+        node = (void**)head->next;
         if (node != (void**)head) {
             do {
                 nextNode = (void**)*node;
@@ -38,14 +38,14 @@ extern "C" void* sub_140cd3060(Struct_140cd3060_listHead* listHead /* src: GUESS
                 if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 // MemoryManager::Deallocate(node)
                 MemoryManager_Instance_cbuffer.Deallocate(node, false);
-                head = (Struct_140cd3060_head*)listHead->unk00;
+                head = (Struct_140cd3060_head*)listHead->head;
                 node = nextNode;
-            } while (nextNode != listHead->unk00);
+            } while (nextNode != listHead->head);
         }
         // reset the head to an empty self-linked list
-        head->unk08 = head;
-        head = (Struct_140cd3060_head*)listHead->unk00;
-        *(void**)listHead->unk00 = listHead->unk00;
+        head->prev = head;
+        head = (Struct_140cd3060_head*)listHead->head;
+        *(void**)listHead->head = listHead->head;
     }
     return head;  // src: GUESS (low)
 }

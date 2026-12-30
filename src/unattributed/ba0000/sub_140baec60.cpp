@@ -5,8 +5,8 @@ namespace {
 // Struct_140baec60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140baec60_node {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int sectionIndex;                          // 20  src: GUESS (medium)
+    int dataOffset;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baec60_node) == 0x28, "Struct_140baec60_node layout");
 }
@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_140baec60_node) == 0x28, "Struct_140baec60_node layo
 namespace {
 // Struct_140baec60_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140baec60_list {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* sections;                        // 00  src: GUESS (medium)
+    int sectionCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* nodes;                        // 10  src: GUESS (medium)
+    int nodeCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140baec60_list) == 0x20, "Struct_140baec60_list layout");
@@ -31,14 +31,14 @@ extern "C" unsigned __int64 sub_140baec60(void** ctx /* src: GUESS (low) */, Str
     int nodeIdx;  // src: GUESS (medium)
     Struct_140baec60_node* node;  // src: GUESS (medium)
     // Start at the first node when the list has a head, otherwise no node.
-    if (list->unk18) {
+    if (list->nodeCount) {
         nodeIdx = 0;
-        node = (Struct_140baec60_node*)*(char**)(list->unk10);
+        node = (Struct_140baec60_node*)*(char**)(list->nodes);
     } else {
         nodeIdx = -1;
         node = 0;
     }
-    bool noRecords = list->unk08 <= 0;  // src: GUESS (medium)
+    bool noRecords = list->sectionCount <= 0;  // src: GUESS (medium)
     int outerIdx = 0;  // src: GUESS (medium)
     char flagVal = 0;  // src: GUESS (low)
     unsigned __int64 result = 0;
@@ -47,7 +47,7 @@ extern "C" unsigned __int64 sub_140baec60(void** ctx /* src: GUESS (low) */, Str
         long long nodeSlot = nodeIdx;  // src: GUESS (medium)
         s64 savedSlotOff = 0;  // src: GUESS (medium)
         do {
-            unsigned char* rec = *(unsigned char**)(slotOff + (char*)list->unk00);  // src: GUESS (medium)
+            unsigned char* rec = *(unsigned char**)(slotOff + (char*)list->sections);  // src: GUESS (medium)
             unsigned char* recStart = rec;  // src: GUESS (medium)
             unsigned char* payload = rec + 0x10;  // src: GUESS (medium)
             result = (unsigned __int64)(rec + *(unsigned int*)rec + 0x10);
@@ -57,15 +57,15 @@ extern "C" unsigned __int64 sub_140baec60(void** ctx /* src: GUESS (low) */, Str
                 do {
                     int consumed = 0;  // src: GUESS (medium)
                     // Advance to the next node when the current one does not match this record.
-                    if (node && (node->unk20 != outerIdx || node->unk24 < (int)(payload - rec - 0x10))) {
+                    if (node && (node->sectionIndex != outerIdx || node->dataOffset < (int)(payload - rec - 0x10))) {
                         flagVal = 0;
-                        if (depth >= list->unk18) {
+                        if (depth >= list->nodeCount) {
                             node = 0;
                         } else {
                             ++nodeIdx;
                             ++depth;
                             ++nodeSlot;
-                            node = (Struct_140baec60_node*)((char**)list->unk10)[nodeSlot];
+                            node = (Struct_140baec60_node*)((char**)list->nodes)[nodeSlot];
                         }
                     }
                     sub_140baeaa0(cursor, payload, (char*)node, 0, &consumed, &flagVal);
@@ -79,7 +79,7 @@ extern "C" unsigned __int64 sub_140baec60(void** ctx /* src: GUESS (low) */, Str
             slotOff += 8;
             ++outerIdx;
             savedSlotOff = slotOff;
-        } while (outerIdx < list->unk08);
+        } while (outerIdx < list->sectionCount);
     }
     return result;
 }

@@ -7,8 +7,8 @@ namespace {
 // Struct_1410f8e20_pArr_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1410f8e20_pArr_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x20];          // 20
+    unsigned char element[0x10];          // 10  src: GUESS (low)
+    unsigned char sortKey[0x20];          // 20  src: GUESS (medium)
 };
 }
 
@@ -31,15 +31,15 @@ extern "C" int sub_1410f8e20(char* pArr /* name src: FO4_PDB */, unsigned d /* n
         int j = h;
         int mid = (int)(lo + (unsigned)h) >> 1;
         char pivot[0x28];
-        memcpy(pivot, (char*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)mid].unk10[0], 0x28);
+        memcpy(pivot, (char*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)mid].element[0], 0x28);
         const int* pk = (const int*)(pivot + 0x10);
         do {
-            while (keyLess((const int*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)i].unk20[0], pk)) ++i;
-            while (keyLess(pk, (const int*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)j].unk20[0])) --j;
+            while (keyLess((const int*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)i].sortKey[0], pk)) ++i;
+            while (keyLess(pk, (const int*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)j].sortKey[0])) --j;
             if (j < i) break;
             if (j != i) {
-                char* pj = (char*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)j].unk10[0];
-                char* pi = (char*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)i].unk10[0];
+                char* pj = (char*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)j].element[0];
+                char* pi = (char*)&((Struct_1410f8e20_pArr_el*)pArr)[(long long)i].element[0];
                 char tmp[0x28];
                 memcpy(tmp, pj, 0x28);
                 memcpy(pj, pi, 0x28);

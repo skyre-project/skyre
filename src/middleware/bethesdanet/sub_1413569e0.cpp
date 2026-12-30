@@ -8,7 +8,7 @@ namespace {
 // Struct_1413569e0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413569e0_r {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413569e0_r) == 0x18, "Struct_1413569e0_r layout");
 }
@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_1413569e0_r) == 0x18, "Struct_1413569e0_r layout");
 namespace {
 // Struct_1413569e0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413569e0_v6 {
-    void* unk00;  // 00
+    void* heapText;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* heapTextEnd;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413569e0_v6) == 0x28, "Struct_1413569e0_v6 layout");
 }
@@ -70,11 +70,11 @@ extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacy
         V11Guard g{urlStorage};
         url = (Struct_1413569e0_v6*)bnet_Url_ctor((char*)urlStorage, str_ugcmodsV1Content);
         Struct_1413569e0_r* r = (Struct_1413569e0_r*)FixedString_ctor_55310(numberStorage, "%llu", legacyId);
-        bnet_Url_AppendPath((char*)urlStorage, (char*)&r->unk10);
+        bnet_Url_AppendPath((char*)urlStorage, (char*)&r->text);
         bnet_Url_AppendPath((char*)urlStorage, str_lookup);
-        void* unk00 = url->unk00;
-        if (url->unk10 == url->unk00)
-            unk00 = &url->unk20;
+        void* unk00 = url->heapText;
+        if (url->heapTextEnd == url->heapText)
+            unk00 = &url->inlineText;
         bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
         self->unk00 = bnet_Mods_LookupContentRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);

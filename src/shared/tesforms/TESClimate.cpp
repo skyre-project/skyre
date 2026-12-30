@@ -38,8 +38,8 @@ struct Opaque_1402a59f0_p;
 namespace {
 // Struct_1402a5c30_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a5c30_alloc {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long weather;           // 00  src: GUESS (medium)
+    unsigned int chance;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
 };
@@ -238,16 +238,16 @@ TESWeather* TESClimate::MakeDefault() {
     Struct_1402a5c30_alloc* alloc = (Struct_1402a5c30_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
     Struct_1402a5c30_alloc* block = alloc;  // src: GUESS (medium)
     if (alloc) {
-        alloc->unk00 = 0;
-        alloc->unk08 = 0;
+        alloc->weather = 0;
+        alloc->chance = 0;
         alloc->unk10 = 0;
     } else {
         block = 0;
     }
     TESForm* obj = TESForm_GetFormByNumericID(0x15E);  // src: GUESS (low)
     long long result = (long long)RTDynamicCast_a97da(obj, 0, desc_1420db9f8, desc_1420e4a30, 0);
-    block->unk00 = result;
-    block->unk08 = 0x64;
+    block->weather = result;
+    block->chance = 0x64;
     if (!result)
         return (TESWeather*)(((long long (*)(void*, unsigned))operator_delete_sized)(block, 0x18));
     if (this->weatherList.item) {

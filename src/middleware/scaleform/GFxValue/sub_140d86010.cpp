@@ -16,7 +16,7 @@ namespace {
 // Struct_140d86010_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d86010_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d86010_v14: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d86010_v14 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d86010_v14) == 0xC, "Struct_140d86010_v14 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d86010_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d86010_v12 {
     int bytesLoaded;                          // 00  src: GUESS (low)
-    int unk04;                          // 04
+    int bytesTotal;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d86010_v12) == 0x8, "Struct_140d86010_v12 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140d86010_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d86010_v26 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d86010_v26) == 0x14, "Struct_140d86010_v26 layout");
 }
@@ -113,7 +113,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
             entry = 0;
         if (entry) {
             entry->bytesLoaded = bytesLoaded;
-            entry->unk04 = unk04;
+            entry->bytesTotal = unk04;
         } else {
             pmemAddr[0] = (unsigned long long)&ppath;
             copy = bytesLoaded;
@@ -124,7 +124,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
                                                    0x1505);
             GHashSetBase_Add_84fb0(&self->unk68, &self->unk68, pmemAddr, key);
         }
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d86010_xFFFFFFFFFFFFFFFCull*)(ppath & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d86010_xFFFFFFFFFFFFFFFCull*)(ppath & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCull));
     }
 
@@ -135,7 +135,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
         stack = (unsigned long long)environment->Stack;
     }
     *(unsigned char*)stack = 4;
-    ((Struct_140d86010_v14*)stack)->unk08 = unk04;
+    ((Struct_140d86010_v14*)stack)->payload = unk04;
 
     *(long long*)&environment->Stack += 0x20;
     reloadedStack = (unsigned long long)environment->Stack;
@@ -144,7 +144,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
         reloadedStack = (unsigned long long)environment->Stack;
     }
     *(unsigned char*)reloadedStack = 4;
-    ((Struct_140d86010_v14*)reloadedStack)->unk08 = bytesLoaded;
+    ((Struct_140d86010_v14*)reloadedStack)->payload = bytesLoaded;
 
     *(long long*)&environment->Stack += 0x20;
     characterSlot = (unsigned long long)environment->Stack;
@@ -159,11 +159,11 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
         (char*)environment->StringContext_pContext->StringManager,
         str_onLoadProgress, 0xE, 0);
     pthis = (char*)&self->objectInterfaceVtable;
-    ++constStringNode->unk10;
+    ++constStringNode->refCount;
     if (!self)
         pthis = 0;
     GASAsBroadcaster_BroadcastMessage(environment, pthis, &constStringNode, 3, firstArgBottomIndex);
-    if (--constStringNode->unk10 == 0)
+    if (--constStringNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     return GASPagedStack_GASValue_32_Pop3((long long*)&environment->Stack);
 }

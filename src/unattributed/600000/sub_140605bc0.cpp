@@ -12,7 +12,7 @@ namespace {
 // Struct_140605bc0_slotListA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140605bc0_slotListA {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* funcImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140605bc0_slotListA) == 0x40, "Struct_140605bc0_slotListA layout");
 }
@@ -47,17 +47,17 @@ extern "C" long long sub_140605bc0(Struct_140605670* self /* src: GUESS (medium)
     held = nullptr;
     cloned = nullptr;
     {
-        char* srcSlotA = (char*)srcA->unk38;  // src: GUESS (medium)
+        char* srcSlotA = (char*)srcA->funcImpl;  // src: GUESS (medium)
         if (srcSlotA) {
             cloned = clone_slot(srcSlotA, tmpBuf);
             held = cloned;
         }
     }
     if (cloned != tmpBuf) {
-        prev = (char*)slotListA->unk38;
+        prev = (char*)slotListA->funcImpl;
         if (prev != (char*)slotListA) {
-            held = (char*)slotListA->unk38;
-            slotListA->unk38 = cloned;
+            held = (char*)slotListA->funcImpl;
+            slotListA->funcImpl = cloned;
             goto LABEL_15;
         }
     }
@@ -87,7 +87,7 @@ LABEL_15:
     held = nullptr;
     clonedB = nullptr;
     {
-        char* srcSlotB = (char*)srcB->unk38;  // src: GUESS (medium)
+        char* srcSlotB = (char*)srcB->funcImpl;  // src: GUESS (medium)
         if (srcSlotB) {
             clonedB = clone_slot(srcSlotB, tmpBuf);
             held = clonedB;
@@ -129,17 +129,17 @@ LABEL_31:
     self->unk98 = 0;
     self->unkC0 = 0;
     ret = sub_140606460(self);  // src: GUESS (low)
-    ptrA = (long long)srcA->unk38;
+    ptrA = (long long)srcA->funcImpl;
     if (ptrA) {
         destroy_slot((char*)ptrA, (char*)srcA);
         ret = 0;
-        srcA->unk38 = 0;
+        srcA->funcImpl = 0;
     }
-    ptrB = (long long)srcB->unk38;
+    ptrB = (long long)srcB->funcImpl;
     if (ptrB) {
         destroy_slot((char*)ptrB, (char*)srcB);
         ret = 0;
-        srcB->unk38 = 0;
+        srcB->funcImpl = 0;
     }
     return ret;  // src: GUESS (low)
 }

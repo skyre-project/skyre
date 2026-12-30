@@ -7,21 +7,21 @@
 namespace {
 // Struct_140540360_ull_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140540360_ull_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char rotation[0x10];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140540360_ret_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140540360_ret_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char rotation[0x10];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140540360_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140540360_table {
-    unsigned long long unk00;           // 00
+    unsigned long long keys;           // 00  src: GUESS (medium)
     unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -53,8 +53,8 @@ extern "C" __int64 sub_140540360(Struct_140540360_table* table /* src: GUESS (me
     unsigned int count = table->count;  // src: GUESS (medium)
     __int64 ret = (*(unsigned char*)table & 1) == 0;  // src: GUESS (medium)
     if (count > (unsigned int)ret) {
-        unsigned short* keys = (unsigned short*)&((Struct_140540360_ull_el*)(table->unk00 & ~1ull))[count];  // src: GUESS (medium)
-        unsigned char isInline = table->unk00 & 1;  // src: GUESS (medium)
+        unsigned short* keys = (unsigned short*)&((Struct_140540360_ull_el*)(table->keys & ~1ull))[count];  // src: GUESS (medium)
+        unsigned char isInline = table->keys & 1;  // src: GUESS (medium)
         float firstKey;  // src: GUESS (medium)
         if (isInline || !count) {
             firstKey = 0.0f;
@@ -84,8 +84,8 @@ extern "C" __int64 sub_140540360(Struct_140540360_table* table /* src: GUESS (me
         if (!found) {
             ret = (*(unsigned char*)table & 1) == 0;
             if (n > (unsigned int)ret) {
-                ret = table->unk00 & ~1ull;
-                *(V16*)out = *(V16*)&((Struct_140540360_ret_el*)ret)[(n - 1)].unk00[0];
+                ret = table->keys & ~1ull;
+                *(V16*)out = *(V16*)&((Struct_140540360_ret_el*)ret)[(n - 1)].rotation[0];
                 return ret;  // src: GUESS (low)
             }
             *(V16*)out = *(V16*)NiQuaternion_IDENTITY;
@@ -96,7 +96,7 @@ extern "C" __int64 sub_140540360(Struct_140540360_table* table /* src: GUESS (me
         if (seg == 0 && !isInline) {
             ret = (*(unsigned char*)table & 1) == 0;
             if (table->count > (unsigned int)ret) {
-                *(V16*)out = *(V16*)(table->unk00 & ~1ull);
+                *(V16*)out = *(V16*)(table->keys & ~1ull);
                 return ret;  // src: GUESS (low)
             }
             *(V16*)out = *(V16*)NiQuaternion_IDENTITY;
@@ -107,7 +107,7 @@ extern "C" __int64 sub_140540360(Struct_140540360_table* table /* src: GUESS (me
         float t = *(float*)kFloat_1_copy10;  // src: GUESS (medium)
         float span = lastKey - loKey;  // src: GUESS (medium)
         if (span > *(float*)kFloat_1p192093em7) t = (target - loKey) / span;
-        const char* base = (const char*)(table->unk00 & ~1ull);  // src: GUESS (medium)
+        const char* base = (const char*)(table->keys & ~1ull);  // src: GUESS (medium)
         const Opaque_140540360_lo* lo = (Opaque_140540360_lo*)(seg ? (const void*)&((NiQuaternion*)base)[(seg - 1)] : (const void*)NiQuaternion_IDENTITY);  // src: GUESS (medium)
         const Opaque_140540360_hi* hi = (Opaque_140540360_hi*)&((NiQuaternion*)base)[seg];  // src: GUESS (medium)
         return NiQuaternion_Slerp(out, t, lo, hi);

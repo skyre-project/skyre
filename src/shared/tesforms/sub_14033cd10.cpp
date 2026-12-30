@@ -14,12 +14,12 @@ namespace {
 // Struct_14033cd10_tlsContext: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14033cd10_tlsContext {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char logResults;  // 600  src: GUESS (medium)
     unsigned char _pad_601[0x1F];
     void* unk620;  // 620
     unsigned char _pad_628[0x18];
-    void* unk640;                       // 640
-    void* unk648;                       // 648
+    void* dataList;                       // 640  src: GUESS (medium)
+    void* package;                       // 648  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14033cd10_tlsContext) == 0x650, "Struct_14033cd10_tlsContext layout");
 }
@@ -35,11 +35,11 @@ extern "C" char sub_14033cd10(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     Struct_14033cd10_tlsContext* tlsContext = (Struct_14033cd10_tlsContext*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot block)
     char tempBuffer[24];  // src: GUESS (low) (scratch passed to sub_14044d790)
     *((unsigned long long*)outValue) = 0;
-    if (tlsContext->unk648) {
-        if (tlsContext->unk640) {
-            char* packageData = (char*)BGSPackageDataList_GetByUID(tlsContext->unk640, (char)packageUid);  // src: GUESS (medium) (retail passes it (Hex-Rays dropped the argument, 2026-11-11))
+    if (tlsContext->package) {
+        if (tlsContext->dataList) {
+            char* packageData = (char*)BGSPackageDataList_GetByUID(tlsContext->dataList, (char)packageUid);  // src: GUESS (medium) (retail passes it (Hex-Rays dropped the argument, 2026-11-11))
             if (packageData) {
-                sub_14044d790(tempBuffer, tlsContext->unk648, tlsContext->unk620);
+                sub_14044d790(tempBuffer, tlsContext->package, tlsContext->unk620);
                 // a zero result from the vtable check means the package is null, so outValue becomes 1.0
                 if (!(*(unsigned char (**)(void*, void*))(*(char**)packageData + 0x28))(packageData, tempBuffer))
                     *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;
@@ -47,7 +47,7 @@ extern "C" char sub_14033cd10(TESObjectREFR* self /* src: GUESS (low) */, Opaque
         }
     }
     // debug flag at tls+0x600 enables logging of the result
-    if (tlsContext->unk600)
+    if (tlsContext->logResults)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsNullPackageDataF, *(double*)outValue);
     return 1;
 }

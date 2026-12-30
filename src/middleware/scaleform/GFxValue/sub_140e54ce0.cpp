@@ -10,7 +10,7 @@ namespace {
 struct Struct_140e54ce0_v15 {
     char* purl;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140e54ce0_v15) == 0x18, "Struct_140e54ce0_v15 layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_140e54ce0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e54ce0_v8 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -69,7 +69,7 @@ extern "C" char sub_140e54ce0(GASFnCall* object /* src: GUESS (low) */) {
             loader->unk10 = 0;
             loader->unk00 = GRefCountImplCore_vftable;
             loader->unk00 = GFxCSSFileLoaderAndParserImpl_vftable;
-            loader->unk08 = 1;
+            loader->refCount = 1;
             loader->unk18 = 0;
             loader->unk20 = 0;
         } else {
@@ -84,7 +84,7 @@ extern "C" char sub_140e54ce0(GASFnCall* object /* src: GUESS (low) */) {
         unk08[8] = 1;
         if (loader)
             RefCountImpl_Release(loader);
-        int* rc = &urlNode->unk10;
+        int* rc = &urlNode->refCount;
         if (--(*rc) == 0)
             GASStringNode_ReleaseNode((Obj*)urlNode);
     } else {

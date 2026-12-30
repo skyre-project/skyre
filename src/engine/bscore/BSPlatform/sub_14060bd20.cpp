@@ -12,10 +12,10 @@
 namespace {
 // Struct_14060bd20_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060bd20_arr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060bd20_arr) == 0x18, "Struct_14060bd20_arr layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_14060bd20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060bd20_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long contentNumber;           // 08  src: GUESS (medium)
+    unsigned char version[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060bd20_node) == 0x18, "Struct_14060bd20_node layout");
 }
@@ -125,15 +125,15 @@ extern "C" void sub_14060bd20(Struct_14060c100* owner /* src: GUESS (medium) */,
                     Opaque_14060bd20_d* d = (Opaque_14060bd20_d*)BSPlatform_ContentId_ContentId_Copy(copyBuf, &keyCopy);
                     unsigned long long h = BSPlatform_ContentId_ToNumber_AndRelease(d);
                     BSFixedString_ctor_b0f90(node, name);
-                    node->unk08 = h;
-                    Rec_ctor_e7ac0(&node->unk10, rec3);
+                    node->contentNumber = h;
+                    Rec_ctor_e7ac0(&node->version, rec3);
                     FreeBlockAndNull_Member08(rec3);
                 }
                 {
                     Struct_14060bd20_arr* arr = (Struct_14060bd20_arr*)&owner->unk08;  // BSTArray at owner+8
                     HeapFunctor f(((char*)arr));
-                    unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
-                    if (idx != 0xFFFFFFFFu) ((char**)arr->unk00)[idx] = (char*)node;
+                    unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);
+                    if (idx != 0xFFFFFFFFu) ((char**)arr->entries)[idx] = (char*)node;
                 }
                 // keyCopy (K) and rec2 (Rec) are destroyed here
                 FreeBlockAndNull_Member08(rec2);

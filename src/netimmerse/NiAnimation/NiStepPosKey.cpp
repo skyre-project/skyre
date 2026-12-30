@@ -36,17 +36,17 @@ namespace {
 // Struct_140f932b0_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f932b0_raw {
     unsigned long long countQ;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f932b0_raw) == 0x10, "Struct_140f932b0_raw layout");
 }
 namespace {
 // Struct_140f932b0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f932b0_slot {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float time;                        // 00  src: GUESS (medium)
+    float x;                        // 04  src: GUESS (medium)
+    float y;                        // 08  src: GUESS (medium)
+    float z;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f932b0_slot) == 0x10, "Struct_140f932b0_slot layout");
 }
@@ -103,7 +103,7 @@ char NiStepPosKey::Insert(float head /* src: GUESS (medium) */, s64* arrayRef /*
     char* newData;  // src: GUESS (medium)
     if (raw) {
         raw->countQ = newCountQ;
-        newData = (char*)&raw->unk08;
+        newData = (char*)&raw->items;
         EHVectorConstructorIterator(newData, 0x10, newCountQ, sub_140f93560, EmptyFunction_93570);
     } else {
         newData = nullptr;
@@ -114,10 +114,10 @@ char NiStepPosKey::Insert(float head /* src: GUESS (medium) */, s64* arrayRef /*
     }
     NiPosKey_GenInterpDefault(tail, head, data, 5, *count, 0x10);
     Struct_140f932b0_slot* slot = (Struct_140f932b0_slot*)(newData + ((unsigned long long)keptCount << 4));  // src: GUESS (medium)
-    slot->unk00 = head;
-    slot->unk04 = tail[0];
-    slot->unk08 = tail[1];
-    slot->unk0C = tail[2];
+    slot->time = head;
+    slot->x = tail[0];
+    slot->y = tail[1];
+    slot->z = tail[2];
     ++*count;
     if (data) {
         CRT_EHVectorDestructorIterator(data, 0x10, *(unsigned long long*)(data - 8), EmptyFunction_93570);

@@ -10,8 +10,8 @@ namespace {
 // Struct_141105bd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141105bd0_a1 {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* listeners;                        // 30  src: GUESS (medium)
+    int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141105bd0_a1) == 0x40, "Struct_141105bd0_a1 layout");
@@ -55,23 +55,23 @@ extern "C" void sub_141105bd0(Struct_141105bd0_a1* self /* src: GUESS (medium) *
         element->unk48 = 0;
         element->unk68 = 0;
         element->unk38 = 0;
-        if (self->unk38 > 0) {
+        if (self->listenerCount > 0) {
             long long offset = 0;
             do {
-                char* obj = *(char**)(offset + self->unk30);
+                char* obj = *(char**)(offset + self->listeners);
                 (*(void (**)(void*, void*, void*, unsigned long long, void*))(*(char**)obj + 0x30))(
                     obj, self, command->unk10,
                     element->unk78 & 0xFFFFFFFFFFFFFFFEull, command);
-                obj = *(char**)(offset + self->unk30);
+                obj = *(char**)(offset + self->listeners);
                 (*(void (**)(void*, void*, void*, unsigned long long))(*(char**)obj + 0x48))(
                     obj, self, command->unk10,
                     element->unk78 & 0xFFFFFFFFFFFFFFFEull);
-                obj = *(char**)(offset + self->unk30);
+                obj = *(char**)(offset + self->listeners);
                 (*(void (**)(void*, void*, void*))(*(char**)obj + 0x60))(
                     obj, self, command->unk10);
                 ++index;
                 offset += 8;
-            } while (index < self->unk38);
+            } while (index < self->listenerCount);
         }
     } else {
         void* skinTransforms[4];

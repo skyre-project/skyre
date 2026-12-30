@@ -8,11 +8,11 @@ namespace {
 // Struct_1414786a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414786a0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x240];         // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk278[0x8];          // 278  src: SHAPE (embedded object: address only)
-    unsigned char unk280[0x8];          // 280  src: SHAPE (embedded object: address only)
-    unsigned char unk288[0x8];          // 288  src: SHAPE (embedded object: address only)
+    unsigned char deliverableId[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char details[0x240];         // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char quantity[0x8];          // 278  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isRepeatable[0x8];          // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char displayPriority[0x8];          // 288  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414786a0_a2) == 0x290, "Struct_1414786a0_a2 layout");
 }
@@ -87,12 +87,12 @@ extern "C" void sub_1414786a0(void* context /* src: GUESS (low) */, Struct_14147
     ctx12[3] = extra;
 
     if (ReadJsonUInt64(ctx12, "fulfillment_id", reinterpret_cast<unsigned long long*>(item), 0, 0) &&
-        ReadJsonString_4ea40(ctx11, "deliverable_id", reinterpret_cast<unsigned long long*>((char*)&item->unk08), 0, 0) &&
-        ReadJsonFlag(ctx13, "repeatable", reinterpret_cast<bool*>((char*)&item->unk280), 0) &&
-        bnet_Json_ReadNumberMember(ctx14, "quantity", reinterpret_cast<long long*>((char*)&item->unk278), 0, 0)) {
+        ReadJsonString_4ea40(ctx11, "deliverable_id", reinterpret_cast<unsigned long long*>((char*)&item->deliverableId), 0, 0) &&
+        ReadJsonFlag(ctx13, "repeatable", reinterpret_cast<bool*>((char*)&item->isRepeatable), 0) &&
+        bnet_Json_ReadNumberMember(ctx14, "quantity", reinterpret_cast<long long*>((char*)&item->quantity), 0, 0)) {
         if (ReadJsonUInt64(ctx15, "display_priority", &disp_prio, 1, 1)) {
             bool z = (((char*)item)[0x290] == 0);
-            *(unsigned long long*)&item->unk288 = disp_prio;
+            *(unsigned long long*)&item->displayPriority = disp_prio;
             if (z) {
                 ((char*)item)[0x290] = 1;
             }
@@ -112,6 +112,6 @@ extern "C" void sub_1414786a0(void* context /* src: GUESS (low) */, Struct_14147
             }
         }
 
-        ConvertDetails_FromJson(context, (char*)&item->unk38, result, extra);
+        ConvertDetails_FromJson(context, (char*)&item->details, result, extra);
     }
 }

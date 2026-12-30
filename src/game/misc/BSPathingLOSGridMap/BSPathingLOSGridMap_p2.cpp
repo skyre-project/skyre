@@ -63,7 +63,7 @@ namespace {
 // Struct_141200650_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141200650_obj {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* navMeshInfo;                        // 20  src: GUESS (low) (field of BSPathingLOSGrid)
 };
 static_assert(sizeof(Struct_141200650_obj) == 0x28, "Struct_141200650_obj layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_141200650_got: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141200650_got {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141200650_got) == 0x10, "Struct_141200650_got layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_141200650_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141200650_o {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141200650_o) == 0xC, "Struct_141200650_o layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_141200650_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141200650_ref {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141200650_ref) == 0xC, "Struct_141200650_ref layout");
 }
@@ -344,8 +344,8 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
             obj = (Struct_141200650_obj*)it->unk08;
         Struct_141200650_ref* ref = 0;  // src: GUESS (medium) ref to release after the step
         Struct_141200650_got* got = 0;  // src: GUESS (medium) acquired ref
-        if (obj->unk20) {
-            if (BSNavmeshInfo_GetNavMesh((char*)obj->unk20, (void**)&got)) {
+        if (obj->navMeshInfo) {
+            if (BSNavmeshInfo_GetNavMesh((char*)obj->navMeshInfo, (void**)&got)) {
                 Functor g;  // src: GUESS (medium) functor for the index lookup
                 g.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 g.p = &blk;
@@ -355,7 +355,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
                 if (idx != 0xFFFFFFFFu) {
                     ((void**)blk.p1)[idx] = got;
                     if (got)
-                        _InterlockedIncrement((volatile long*)got->unk08);
+                        _InterlockedIncrement((volatile long*)got->refCount);
                 }
             }
             ref = (Struct_141200650_ref*)got;
@@ -364,7 +364,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
             ++it;
         while ((char*)it < end && !it->unk10);
         if (ref) {
-            if (_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                 EH(((void (*)(void*, int))(*(const PolymorphicObject_vtbl**)ref)->DeletingDtor)(ref, 1));
         }
     }
@@ -392,13 +392,13 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
         if (it)
             obj = (Struct_141200650_obj*)it->unk08;
         Struct_141200650_got* got = 0;  // src: GUESS (medium) acquired ref
-        Opaque_141200650_inner* inner = (Opaque_141200650_inner*)obj->unk20;  // src: GUESS (medium) inner ref of the entry
+        Opaque_141200650_inner* inner = (Opaque_141200650_inner*)obj->navMeshInfo;  // src: GUESS (medium) inner ref of the entry
         if (inner && BSNavmeshInfo_GetNavMesh((char*)inner, (void**)&got))
             EH(BSPathingLOSGrid_SetLOSMapFromSeenTriangles(obj, out));
         do
             ++it;
         while ((char*)it < end && !it->unk10);
-        if (got && _InterlockedExchangeAdd((volatile long*)got->unk08, -1) == 1)
+        if (got && _InterlockedExchangeAdd((volatile long*)got->refCount, -1) == 1)
             EH(((void (*)(void*, int))(*(const PolymorphicObject_vtbl**)got)->DeletingDtor)(got, 1));
     }
     EH(BSReadWriteLock_UnlockForRead((char*)&this->lock));
@@ -408,7 +408,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
             unsigned n = arr[0];  // src: GUESS (medium) remaining element count
             do {
                 Struct_141200650_o* o = (Struct_141200650_o*)q[0];  // src: GUESS (medium) element being released
-                if (o && _InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
+                if (o && _InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
                     EH(((void (*)(void*, int))(*(const PolymorphicObject_vtbl**)o)->DeletingDtor)(o, 1));
                 ++q;
                 --n;

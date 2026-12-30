@@ -7,10 +7,10 @@
 namespace {
 // Struct_140cc33b0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc33b0_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* createAgentFunc;                        // 00  src: GUESS (medium)
+    void* penetrationsFunc;                        // 08  src: GUESS (medium)
+    void* closestPointsFunc;                        // 10  src: GUESS (medium)
+    void* linearCastFunc;                        // 18  src: GUESS (medium)
     unsigned short unk20;               // 20
     unsigned char _pad_22[0x6];
 };
@@ -24,9 +24,9 @@ extern "C" void hkpIterativeLinearCastAgent_staticLinearCast();  // 140cc2120
 
 extern "C" void sub_140cc33b0(Struct_140cc33b0_p* agentTable /* src: GUESS (medium) */) {
     Struct_140cc33b0_p* p = agentTable;
-    p->unk00 = (void*)&hkpGskfAgent_createGskfAgent;
-    p->unk08 = (void*)&hkpGskBaseAgent_staticGetPenetrations;
-    p->unk10 = (void*)&hkpGskBaseAgent_staticGetClosestPoints;
-    p->unk18 = (void*)&hkpIterativeLinearCastAgent_staticLinearCast;
+    p->createAgentFunc = (void*)&hkpGskfAgent_createGskfAgent;
+    p->penetrationsFunc = (void*)&hkpGskBaseAgent_staticGetPenetrations;
+    p->closestPointsFunc = (void*)&hkpGskBaseAgent_staticGetClosestPoints;
+    p->linearCastFunc = (void*)&hkpIterativeLinearCastAgent_staticLinearCast;
     agentTable->unk20 = 0;
 }

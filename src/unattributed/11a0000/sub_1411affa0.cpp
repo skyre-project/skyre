@@ -5,15 +5,15 @@ namespace {
 // Struct_1411affa0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411affa0_obj {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0x1];           // 09  src: SHAPE (embedded object: address only)
-    unsigned char unk0A[0x1];           // 0A  src: SHAPE (embedded object: address only)
-    unsigned char unk0B[0x5];           // 0B  src: SHAPE (embedded object: address only)
+    unsigned char bitDepth[0x1];           // 09  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char channels[0x1];           // 0A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pixelDepth[0x5];           // 0B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411affa0_obj) == 0x10, "Struct_1411affa0_obj layout");
 }
 extern "C" void sub_1411affa0(Struct_1411affa0_obj* obj /* src: GUESS (medium) */, unsigned char* src /* src: GUESS (medium) */, int bitsPerValue /* src: GUESS (medium) */) {
     char bitWidth = bitsPerValue;  // src: GUESS (medium)
-    if (*((unsigned char*)obj->unk09) == 8 && *((unsigned char*)obj->unk0A) == 1) {
+    if (*((unsigned char*)obj->bitDepth) == 8 && *((unsigned char*)obj->channels) == 1) {
         switch (bitsPerValue) {
         case 1: {
             unsigned int remaining = ((unsigned int*)obj)[0];  // src: GUESS (medium)
@@ -91,9 +91,9 @@ extern "C" void sub_1411affa0(Struct_1411affa0_obj* obj /* src: GUESS (medium) *
             break;
         }
         }
-        unsigned char newBitSize = *((unsigned char*)obj->unk0A) * bitWidth;  // src: GUESS (medium)
-        *((unsigned char*)obj->unk09) = bitWidth;
-        *((unsigned char*)obj->unk0B) = newBitSize;
+        unsigned char newBitSize = *((unsigned char*)obj->channels) * bitWidth;  // src: GUESS (medium)
+        *((unsigned char*)obj->bitDepth) = bitWidth;
+        *((unsigned char*)obj->pixelDepth) = newBitSize;
         if (newBitSize < 8u)
             ((unsigned int*)obj)[1] = (((unsigned int*)obj)[0] * newBitSize + 7) >> 3;
         else

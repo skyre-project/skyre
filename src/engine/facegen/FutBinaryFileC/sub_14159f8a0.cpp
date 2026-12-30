@@ -7,9 +7,9 @@
 namespace {
 // Struct_14159f8a0_out_str: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14159f8a0_out_str {
-    long long unk00;  // 00
+    long long heapChars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
+    long long length;                    // 10  src: GUESS (medium)
     long long capacity;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14159f8a0_out_str) == 0x20, "Struct_14159f8a0_out_str layout");
@@ -98,12 +98,12 @@ extern "C" bool sub_14159f8a0(Struct_14159f8a0_out_str* txt /* name src: FO4_PDB
 
     if (check_len != 0) {
         size_t cap = txt->capacity;  // src: GUESS (medium) (string capacity field)
-        size_t cur = txt->unk10;  // src: GUESS (medium) (string size field)
+        size_t cur = txt->length;  // src: GUESS (medium) (string size field)
         if (cap - cur >= 3) {
-            txt->unk10 = cur + 3;
+            txt->length = cur + 3;
             char* base = (char*)txt;  // src: GUESS (medium) (SSO buffer or heap pointer)
             if (cap >= 16)
-                base = (char*)txt->unk00;
+                base = (char*)txt->heapChars;
             char* dst = base + cur;  // src: GUESS (medium) (append position)
             crt_memmove(dst, " : ", 3);
             dst[3] = 0;
@@ -116,12 +116,12 @@ extern "C" bool sub_14159f8a0(Struct_14159f8a0_out_str* txt /* name src: FO4_PDB
         } while (extra[extra_len] != 0);
 
         size_t cap2 = txt->capacity;  // src: GUESS (medium) (string capacity field)
-        size_t cur2 = txt->unk10;  // src: GUESS (medium) (string size field)
+        size_t cur2 = txt->length;  // src: GUESS (medium) (string size field)
         if (extra_len <= cap2 - cur2) {
-            txt->unk10 = cur2 + extra_len;
+            txt->length = cur2 + extra_len;
             char* base2 = (char*)txt;  // src: GUESS (medium) (SSO buffer or heap pointer)
             if (cap2 >= 16)
-                base2 = (char*)txt->unk00;
+                base2 = (char*)txt->heapChars;
             char* dst2 = base2 + cur2;  // src: GUESS (medium) (append position)
             crt_memmove(dst2, extra, extra_len);
             dst2[extra_len] = 0;

@@ -15,14 +15,14 @@ namespace {
 // Struct_140bb6830_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bb6830_x50 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long animationSkeleton;  // 20  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140bb6830_traceCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6830_traceCursor {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140bb6830_traceCursor) == 0x18, "Struct_140bb6830_tr
 namespace {
 // Struct_140bb6830_traceCursor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6830_traceCursor2 {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tscEnd;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -77,7 +77,7 @@ struct Struct_140bb6830_result {
     unsigned char _pad_0[0x8];
     unsigned long long traceCursor;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long cursorEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb6830_result) == 0x20, "Struct_140bb6830_result layout");
 }
@@ -283,20 +283,20 @@ void* BSDirectAtModifier::modify(__int64* ctx /* src: GUESS (low) */, __int64 ex
     SKD_FN(140bb6830);
     Struct_140bb6830_result* tlsData = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
     Struct_140bb6830_traceCursor* traceCursor = (Struct_140bb6830_traceCursor*)tlsData->traceCursor;  // src: GUESS (medium)
-    if ((unsigned __int64)traceCursor < tlsData->unk18) {
-        traceCursor->unk00 = str_TtBSDirectAtModifier;
+    if ((unsigned __int64)traceCursor < tlsData->cursorEnd) {
+        traceCursor->timerName = str_TtBSDirectAtModifier;
         unsigned __int64 tsc = __rdtsc();  // src: GUESS (medium)
         traceCursor->tsc = tsc;
         tlsData->traceCursor = (unsigned long long)&traceCursor->unk10;
     }
     __int64 worldTransform = *(__int64*)&((hkbCharacter*)(*ctx))->worldFromModel;  // src: GUESS (low)
-    __int64 field50Ptr = ((Struct_140bb6830_x50*)(*(__int64*)&((hkbCharacter*)(*ctx))->setup))->unk20;  // src: GUESS (low)
+    __int64 field50Ptr = ((Struct_140bb6830_x50*)(*(__int64*)&((hkbCharacter*)(*ctx))->setup))->animationSkeleton;  // src: GUESS (low)
     __int64 ctxResult = hkbContext_getWorldUpWS(ctx);  // src: GUESS (low)
     BSDirectAtModifierUtils_modifyInternal((long long)this, field50Ptr, worldTransform, ctxResult, extra);
     Struct_140bb6830_result* result = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bb6830_traceCursor2* traceCursor2 = (Struct_140bb6830_traceCursor2*)result->traceCursor;  // src: GUESS (medium)
-    if ((unsigned __int64)traceCursor2 < result->unk18) {
-        traceCursor2->unk00 = str_Et;
+    if ((unsigned __int64)traceCursor2 < result->cursorEnd) {
+        traceCursor2->timerName = str_Et;
         unsigned __int64 tscEnd = __rdtsc();  // src: GUESS (medium)
         traceCursor2->tscEnd = tscEnd;
         result->traceCursor = (unsigned long long)&traceCursor2->unk10;

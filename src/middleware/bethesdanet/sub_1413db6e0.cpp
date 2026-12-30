@@ -6,11 +6,11 @@
 namespace {
 // Struct_1413db6e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413db6e0_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long begin;           // 00  src: GUESS (low)
+    unsigned long long end;           // 08  src: GUESS (low)
+    unsigned long long capacityEnd;           // 10  src: GUESS (low)
+    unsigned long long length;           // 18  src: GUESS (low)
+    unsigned char inlineText;                // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1413db6e0_p) == 0x28, "Struct_1413db6e0_p layout");
@@ -22,12 +22,12 @@ extern "C" void FixedString_FixedString_Format_db880(void* self, const char* fmt
 extern "C" void* sub_1413db6e0(void* self) {
     GUID guid;
     Struct_1413db6e0_p* p = (Struct_1413db6e0_p*)self;
-    p->unk00 = 0;
-    p->unk08 = 0;
-    p->unk10 = 0;
-    p->unk18 = 0;
-    p->unk20 = 0;
-    p->unk08 = p->unk00;
+    p->begin = 0;
+    p->end = 0;
+    p->capacityEnd = 0;
+    p->length = 0;
+    p->inlineText = 0;
+    p->end = p->begin;
     CoCreateGuid(&guid);
     FixedString_FixedString_Format_db880(self,
                                          "%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x",

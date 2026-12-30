@@ -42,9 +42,9 @@ namespace {
 // Struct_1414a4620_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a4620_out {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];  // 10
-    unsigned char unk18[0x8];  // 18
+    unsigned long long compilationTime;           // 08  src: GUESS (low) (field of BSScript__UnlinkedTypes__Object)
+    unsigned char userName[0x8];  // 10  src: GUESS (low) (field of BSScript__UnlinkedTypes__Object)
+    unsigned char computerName[0x8];  // 18  src: GUESS (low) (field of BSScript__UnlinkedTypes__Object)
 };
 static_assert(sizeof(Struct_1414a4620_out) == 0x20, "Struct_1414a4620_out layout");
 }
@@ -194,15 +194,15 @@ L17:
       }
       store2 = (char*)this->scriptStore;
       if (((int (*)(char *, unsigned int, void *))(*(const BSStorage_vtbl**)store2)->Read)(store2, 8, &compileTimeRaw)) goto L31;
-      ((Struct_1414a4620_out*)out)->unk08 = compileTimeRaw;
-      if (((SkyrimScript__Store*)store2)->swapBytes) ((Struct_1414a4620_out*)out)->unk08 = _byteswap_uint64(((Struct_1414a4620_out*)out)->unk08);
+      ((Struct_1414a4620_out*)out)->compilationTime = compileTimeRaw;
+      if (((SkyrimScript__Store*)store2)->swapBytes) ((Struct_1414a4620_out*)out)->compilationTime = _byteswap_uint64(((Struct_1414a4620_out*)out)->compilationTime);
       rc = BSScript_ReadLengthPrefixedString(this->scriptStore, out, true);
       store3 = (char*)this->scriptStore;
       if (rc) goto L32;
-      rc = BSScript_ReadLengthPrefixedString(store3, (char*)&((Struct_1414a4620_out*)out)->unk10[0], true);
+      rc = BSScript_ReadLengthPrefixedString(store3, (char*)&((Struct_1414a4620_out*)out)->userName[0], true);
       store3 = (char*)this->scriptStore;
       if (rc) goto L32;
-      if (BSScript_ReadLengthPrefixedString(store3, (char*)&((Struct_1414a4620_out*)out)->unk18[0], true)) {
+      if (BSScript_ReadLengthPrefixedString(store3, (char*)&((Struct_1414a4620_out*)out)->computerName[0], true)) {
       L31:
         store3 = (char*)this->scriptStore;
       L32:

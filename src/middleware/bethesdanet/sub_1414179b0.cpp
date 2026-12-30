@@ -10,9 +10,9 @@ namespace {
 // Struct_1414179b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414179b0_v10 {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    unsigned char subscription[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414179b0_v10) == 0x18, "Struct_1414179b0_v10 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1414179b0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414179b0_v12 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414179b0_v12) == 0xC, "Struct_1414179b0_v12 layout");
 }
@@ -34,17 +34,17 @@ extern "C" long long Subscription_ctor(long long self, long long* session, long 
 extern "C" long long* sub_1414179b0(long long* out /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, long long* a3, long long counter /* src: GUESS (medium) */, unsigned short* system /* src: GUESS (medium) */, short* message /* src: GUESS (medium) */, short* version /* src: GUESS (medium) */) {
     try {
         Struct_1414179b0_v10* newBlock = (Struct_1414179b0_v10*)g_bnet_ModDetails_dtor_pItem(0x30);
-        newBlock->unk08 = 1;
-        newBlock->unk0C = 1;
+        newBlock->useCount = 1;
+        newBlock->weakCount = 1;
         newBlock->unk00 = DAT_141b11ed8;
-        char* unk10 = (char*)&newBlock->unk10;
+        char* unk10 = (char*)&newBlock->subscription;
         ((void**)unk10)[0] = 0;
         ((void**)unk10)[1] = 0;
         ((void**)unk10)[2] = 0;
         ((void**)unk10)[3] = 0;
         Struct_1414179b0_v12* controlBlock = (Struct_1414179b0_v12*)a3[1];
         if (controlBlock) {
-            _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+            _InterlockedIncrement((volatile long*)&controlBlock->useCount);
             controlBlock = (Struct_1414179b0_v12*)a3[1];
         }
         long long session[2];

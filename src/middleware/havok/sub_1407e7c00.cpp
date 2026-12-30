@@ -19,7 +19,7 @@ namespace {
 // Struct_1407e7c00_zero_b0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407e7c00_zero_b0 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* collector;  // 08  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_1407e7c00_hits: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407e7c00_hits {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float hitFraction;  // 10  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_1407e7c00_sub40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e7c00_sub40 {
     unsigned char _pad_0[0xDC];
-    unsigned int unkDC;  // DC
+    unsigned int flags;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e7c00_sub40) == 0xE0, "Struct_1407e7c00_sub40 layout");
 }
@@ -52,10 +52,10 @@ namespace {
 // Struct_1407e7c00_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e7c00_v7 {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    unsigned int unkF0;                 // F0
+    float centerX;                        // E4  src: GUESS (medium)
+    float centerY;                        // E8  src: GUESS (medium)
+    float centerZ;                        // EC  src: GUESS (medium)
+    unsigned int radius;                 // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e7c00_v7) == 0xF4, "Struct_1407e7c00_v7 layout");
 }
@@ -160,7 +160,7 @@ struct RefPtr {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium) */, float* pos /* src: GUESS (low) */, Actor* target /* src: GUESS (low) */) {
     Struct_1407e7c00_sub40* sub40 = (Struct_1407e7c00_sub40*)explosion->data.objectReference;
-    if ((sub40->unkDC >> 4) & 1) {
+    if ((sub40->flags >> 4) & 1) {
         return true;
     }
 
@@ -172,7 +172,7 @@ extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium
         char* g = g_pPlayer;
         targetNode = (Struct_1407e7c00_v7*)(*(char*(__fastcall**)(char*, uint32_t))(*(char**)g + 0x378))(g, 0);
     }
-    if (!targetNode || targetNode->unkF0 == 0) {
+    if (!targetNode || targetNode->radius == 0) {
         return false;
     }
 
@@ -187,9 +187,9 @@ extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium
 
     bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2B, 0x26206);
 
-    float target_x = targetNode->unkE4;
-    float target_y = targetNode->unkE8;
-    float target_z = targetNode->unkEC;
+    float target_x = targetNode->centerX;
+    float target_y = targetNode->centerY;
+    float target_z = targetNode->centerZ;
 
     alignas(16) RayCastInfo rayInfo;
     rayInfo.enable_flag = 0;
@@ -260,7 +260,7 @@ extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium
     rayInfo.end = end_vec;
 
     TempCollector collector;
-    ((Struct_1407e7c00_zero_b0*)(&rayInfo.zero_b0))->unk08 = &collector;
+    ((Struct_1407e7c00_zero_b0*)(&rayInfo.zero_b0))->collector = &collector;
     *(uint64_t*)&rayInfo.zero_b0 = 0;
     *(uint64_t*)&((Struct_1407e7c00_zero_a0*)(&rayInfo.zero_a0))->unk08 = 0;
 
@@ -273,7 +273,7 @@ extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium
     double thresh_dir = DAT_14193f280;
 
     while (i < collector.size) {
-        float frac = ((Struct_1407e7c00_hits*)((char*)hits + offset))->unk10;
+        float frac = ((Struct_1407e7c00_hits*)((char*)hits + offset))->hitFraction;
         float diff_z = (target_z - pos[2]) * frac;
         float diff_y = (target_y - pos[1]) * frac;
         float diff_x = (target_x - pos[0]) * frac;

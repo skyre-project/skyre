@@ -49,7 +49,7 @@ namespace {
 // Struct_140183280_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140183280_src {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int itemCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140183280_src) == 0x24, "Struct_140183280_src layout");
 }
@@ -57,8 +57,8 @@ namespace {
 // Struct_140183280_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140183280_dst {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long capacity;                    // 18  src: GUESS (medium)
+    long long itemCount;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140183280_dst) == 0x28, "Struct_140183280_dst layout");
 }
@@ -141,16 +141,16 @@ void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
             h5_tlsAllocTag = 0x61;
             if (*data != 0) {
                 BSTArrayHeapAllocator_Deallocate(data);
-                *(int*)&dst->unk20 = 0;
+                *(int*)&dst->itemCount = 0;
             }
             h5_tlsAllocTag = saved;
         }
-        unsigned total = (int)src[4] + (int)dst->unk20;  // src: GUESS (medium)
-        if (total < *(unsigned int*)&dst->unk18) total = *(unsigned int*)&dst->unk18;
+        unsigned total = (int)src[4] + (int)dst->itemCount;  // src: GUESS (medium)
+        if (total < *(unsigned int*)&dst->capacity) total = *(unsigned int*)&dst->capacity;
         AllocFunctorH fn;
         fn.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         fn.arr = data;
-        BSTArrayBase_SetAllocSize(&dst->unk20, &fn, (int)dst->unk18, total, 4);
+        BSTArrayBase_SetAllocSize(&dst->itemCount, &fn, (int)dst->capacity, total, 4);
         if ((int)src[4] != 0) {
             u64 i = 0;  // src: GUESS (medium)
             do {
@@ -158,12 +158,12 @@ void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
                 AllocFunctorH addFunctor;
                 addFunctor.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 addFunctor.arr = data;
-                unsigned slot = BSTArrayBase_AddUninitialized(&dst->unk20, &addFunctor, (int)dst->unk18, 4);  // src: GUESS (low)
+                unsigned slot = BSTArrayBase_AddUninitialized(&dst->itemCount, &addFunctor, (int)dst->capacity, 4);  // src: GUESS (low)
                 if (slot != 0xffffffff)
                     *(unsigned*)(*data + (unsigned long long)slot * 4) = srcItems[i];
                 unsigned nextI = (unsigned)i + 1;  // src: GUESS (low)
                 i = nextI;
-            } while ((unsigned)i < ((Struct_140183280_src*)src)->unk20);
+            } while ((unsigned)i < ((Struct_140183280_src*)src)->itemCount);
         }
     }
 }

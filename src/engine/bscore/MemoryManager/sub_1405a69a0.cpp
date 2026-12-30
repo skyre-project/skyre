@@ -9,7 +9,7 @@ namespace {
 // Struct_1405a69a0_huff_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405a69a0_huff_base_2 {
     unsigned char _pad_0[0x1F48];
-    unsigned char unk1F48[0x8];  // 1F48  src: SHAPE (embedded object: address only)
+    unsigned char acCodeLengths[0x8];  // 1F48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a69a0_huff_base_2) == 0x1F50, "Struct_1405a69a0_huff_base_2 layout");
 }
@@ -18,10 +18,10 @@ namespace {
 // Struct_1405a69a0_huff_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405a69a0_huff_base {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x400];         // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk408[0x1640];       // 408  src: SHAPE (embedded object: address only)
-    unsigned char unk1A48[0x400];       // 1A48  src: SHAPE (embedded object: address only)
-    unsigned char unk1E48[0x8];         // 1E48  src: SHAPE (embedded object: address only)
+    unsigned char dcTable[0x400];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char dcSymbols[0x1640];       // 408  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char acTable[0x400];       // 1A48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char acSymbols[0x8];         // 1E48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a69a0_huff_base) == 0x1E50, "Struct_1405a69a0_huff_base layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1405a69a0_huff_base) == 0x1E50, "Struct_1405a69a0_hu
 namespace {
 // Struct_1405a69a0_state_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405a69a0_state_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char huffmanTable[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x688];
 };
 static_assert(sizeof(Struct_1405a69a0_state_el) == 0x690, "Struct_1405a69a0_state_el layout");
@@ -111,28 +111,28 @@ extern "C" int sub_1405a69a0(JPEGDecoder* state /* src: GUESS (medium) */, int m
                 numSymbols += codeLengths[i];
             }
             remaining -= 17;
-            Struct_1405a69a0_huff_base* huff_base = (Struct_1405a69a0_huff_base*)((Struct_1405a69a0_state_el*)state)[(size_t)(unsigned int)tableId].unk00;
+            Struct_1405a69a0_huff_base* huff_base = (Struct_1405a69a0_huff_base*)((Struct_1405a69a0_state_el*)state)[(size_t)(unsigned int)tableId].huffmanTable;
             if (tableClass == 0) {
-                if (!BuildHuffmanTable(&huff_base->unk08, codeLengths))
+                if (!BuildHuffmanTable(&huff_base->dcTable, codeLengths))
                     return 0;
-                huffValues = (unsigned char*)&huff_base->unk408;
+                huffValues = (unsigned char*)&huff_base->dcSymbols;
             } else {
-                if (!BuildHuffmanTable(&huff_base->unk1A48, codeLengths))
+                if (!BuildHuffmanTable(&huff_base->acTable, codeLengths))
                     return 0;
-                huffValues = (unsigned char*)&huff_base->unk1E48;
+                huffValues = (unsigned char*)&huff_base->acSymbols;
             }
             for (int i = 0; i < numSymbols; ++i)
                 huffValues[i] = get8((char*)state->context);
             if (tableClass != 0) {
                 // Build the fast AC lookup table for this table id
                 int16_t* fast_ac = (int16_t*)((char*)&state->fastAcTables + ((size_t)(unsigned int)tableId << 10));
-                unsigned char* fast = (unsigned char*)&huff_base->unk1A48;
+                unsigned char* fast = (unsigned char*)&huff_base->acTable;
                 for (int i = 0; i < 512; ++i) {
                     unsigned char f = fast[i];
                     fast_ac[i] = 0;
                     if (f < 255) {
-                        int rs = *(unsigned char*)((char*)&huff_base->unk1E48 + f);
-                        int len = *(unsigned char*)((char*)((Struct_1405a69a0_huff_base_2*)huff_base)->unk1F48 + f);
+                        int rs = *(unsigned char*)((char*)&huff_base->acSymbols + f);
+                        int len = *(unsigned char*)((char*)((Struct_1405a69a0_huff_base_2*)huff_base)->acCodeLengths + f);
                         int run = rs >> 4;
                         int magbits = rs & 15;
                         if (magbits && (unsigned int)(len + magbits) <= 9) {

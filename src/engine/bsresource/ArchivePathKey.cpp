@@ -6,9 +6,9 @@
 namespace {
 // Struct_140ed3eb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed3eb0_a1 {
-    unsigned int unk00;  // +00
-    int unk04;  // +04
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned int fileHash;  // +00  src: GUESS (medium)
+    int extension;  // +04  src: GUESS (medium)
+    unsigned char directoryHash[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed3eb0_a1) == 0x10, "Struct_140ed3eb0_a1 layout");
 }
@@ -25,8 +25,8 @@ extern "C" void sub_140ce2220(void*);
 char* ArchivePathKey::Construct_140ed3eb0(const char* dirPath /* src: GUESS (high) */, const char* fileName /* src: GUESS (high) */) {
     SKD_FN(140ed3eb0);
     Struct_140ed3eb0_a1* resultKey = (Struct_140ed3eb0_a1*)this;
-    *(unsigned long long*)&resultKey->unk00 = 0;
-    *(int*)&resultKey->unk08 = 0;
+    *(unsigned long long*)&resultKey->fileHash = 0;
+    *(int*)&resultKey->directoryHash = 0;
     if (dirPath) {
         const char* current = dirPath;  // src: GUESS (low)
         int last = 0;  // src: GUESS (low)
@@ -40,7 +40,7 @@ char* ArchivePathKey::Construct_140ed3eb0(const char* dirPath /* src: GUESS (hig
         } else {
             dirEnd = current;
         }
-        BSResource_ComputeMappedCRC32(&resultKey->unk08, dirPath, dirEnd - dirPath, BSResource_EntryDB_GetSingleton());
+        BSResource_ComputeMappedCRC32(&resultKey->directoryHash, dirPath, dirEnd - dirPath, BSResource_EntryDB_GetSingleton());
     }
     if (fileName) {
         const char* const lowerTbl = BSResource_EntryDB_GetSingleton();  // src: GUESS (medium) lower-case table
@@ -75,8 +75,8 @@ char* ArchivePathKey::Construct_140ed3eb0(const char* dirPath /* src: GUESS (hig
                 }
             }
         }
-        resultKey->unk00 = crc;
-        resultKey->unk04 = extWord;
+        resultKey->fileHash = crc;
+        resultKey->extension = extWord;
     }
     return (char*)resultKey;
 }

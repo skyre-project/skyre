@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1414c8240_arrayRef) == 0x8, "Struct_1414c8240_arrayR
 namespace {
 // Struct_1414c8240_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c8240_writer {
-    void* unk00;                        // 00
+    void* storage;                        // 00  src: GUESS (medium)
     void* iface;                        // 08  src: GUESS (low)
     void* logSink;                        // 10  src: GUESS (low)
     unsigned char writeOk;                // 18  src: GUESS (low)
@@ -138,10 +138,10 @@ extern "C" unsigned sub_1414c8240(Struct_1414c8240_writer* writer /* src: GUESS 
         entryCount = arrayRef->arrayObj->unk10;
     }
 
-    bool writeOk = writer->writeOk && (BSStorage_Write_unsigned_int64(writer->unk00, arrayId) == 0);  // src: GUESS (medium)
+    bool writeOk = writer->writeOk && (BSStorage_Write_unsigned_int64(writer->storage, arrayId) == 0);  // src: GUESS (medium)
     writer->writeOk = writeOk;
 
-    writeOk = writeOk && WriteByte(writer->unk00, arrType);
+    writeOk = writeOk && WriteByte(writer->storage, arrType);
     writer->writeOk = writeOk;
 
     if (arrType == 1) {
@@ -149,7 +149,7 @@ extern "C" unsigned sub_1414c8240(Struct_1414c8240_writer* writer /* src: GUESS 
             void* iface = writer->iface;  // src: GUESS (low)
             void* (**ifaceVtbl)(void*) = *(void* (***)(void*))iface;
             void* strTable = ifaceVtbl[16](iface);  // src: GUESS (low)
-            if (BSScript_Internal_WritableStringTable_WriteStringCI(strTable, writer->unk00, &strGuard.p)) {
+            if (BSScript_Internal_WritableStringTable_WriteStringCI(strTable, writer->storage, &strGuard.p)) {
                 writeOk = (unsigned char)arrType;
             } else {
                 writeOk = false;
@@ -160,7 +160,7 @@ extern "C" unsigned sub_1414c8240(Struct_1414c8240_writer* writer /* src: GUESS 
         writer->writeOk = writeOk;
     }
 
-    writeOk = writeOk && (BSStream_WriteUInt32(writer->unk00, entryCount) == 0);
+    writeOk = writeOk && (BSStream_WriteUInt32(writer->storage, entryCount) == 0);
     writer->writeOk = writeOk;
 
     if (!writeOk) {

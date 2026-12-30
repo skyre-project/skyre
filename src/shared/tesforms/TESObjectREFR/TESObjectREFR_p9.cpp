@@ -245,9 +245,9 @@ namespace {
 // Struct_1401d4fe0_outArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4fe0_outArray {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d4fe0_outArray) == 0x18, "Struct_1401d4fe0_outArray layout");
 }
@@ -255,11 +255,11 @@ namespace {
 // Struct_1401d4fe0_refNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d4fe0_refNode {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x100];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401d4fe0_refNode) == 0x128, "Struct_1401d4fe0_refNode layout");
@@ -394,9 +394,9 @@ namespace {
 // Struct_1401d5de0_cont: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d5de0_cont {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char stageCount;  // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* stages;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d5de0_cont) == 0x10, "Struct_1401d5de0_cont layout");
 }
@@ -412,9 +412,9 @@ namespace {
 // Struct_1401d5de0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d5de0_e {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
+    unsigned char healthPercent;  // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    Struct_1401d5de0_e_unk08* unk08;  // 08
+    Struct_1401d5de0_e_unk08* explosion;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d5de0_e) == 0x10, "Struct_1401d5de0_e layout");
 }
@@ -866,7 +866,7 @@ namespace {
 // Struct_1407e8440_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e8440_slotObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8440_slotObj) == 0x28, "Struct_1407e8440_slotObj layout");
 }
@@ -1137,7 +1137,7 @@ void TESObjectREFR::CollectMatchingNodes(BSFadeNode* node /* src: GUESS (medium)
     if (!node) return;
     Struct_1401d4fe0_refNode* refNode = (Struct_1401d4fe0_refNode*)(char*)node->AsNode();  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (!refNode) return;
-    if (refNode->unk10) {
+    if (refNode->name) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + _tls_index * 8);  // src: GUESS (low)
         if (StatsMenu_InitSkills_guard > tls->initThreadEpoch) {
             crt_Init_thread_header(&StatsMenu_InitSkills_guard);
@@ -1147,14 +1147,14 @@ void TESObjectREFR::CollectMatchingNodes(BSFadeNode* node /* src: GUESS (medium)
                 crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
             }
         }
-        if ((char*)refNode->unk10 == g_BGSDestructibleObjectForm_FindModelSwapNodes_ptr) {
+        if ((char*)refNode->name == g_BGSDestructibleObjectForm_FindModelSwapNodes_ptr) {
             Functor fn(((char*)outArray));
-            unsigned insertIdx = BSTArrayBase_AddUninitialized(&outArray->unk10, &fn, outArray->unk08, 8);  // src: GUESS (low)
+            unsigned insertIdx = BSTArrayBase_AddUninitialized(&outArray->count, &fn, outArray->capacity, 8);  // src: GUESS (low)
             if (insertIdx != 0xffffffffu) ((char**)(*(char**)outArray))[insertIdx] = (char*)refNode;
         }
     }
-    for (unsigned long long childIdx = 0; (unsigned)childIdx < refNode->unk122; childIdx = (unsigned)(childIdx + 1))  // src: GUESS (low)
-        BGSDestructibleObjectForm_FindModelSwapNodes(self, (BSFadeNode*)(((char**)refNode->unk118)[childIdx]), outArray);
+    for (unsigned long long childIdx = 0; (unsigned)childIdx < refNode->childCount; childIdx = (unsigned)(childIdx + 1))  // src: GUESS (low)
+        BGSDestructibleObjectForm_FindModelSwapNodes(self, (BSFadeNode*)(((char**)refNode->children)[childIdx]), outArray);
 }
 
 // sub_1401d5c60  name: BGSDestructibleObjectForm::UnloadReplacementModels  // src: FO4_PDB (?UnloadReplacementModels@BGSDestructibleObjectForm@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 2.2 above the next one)
@@ -1219,12 +1219,12 @@ float TESObjectREFR::FindDestructionStage(unsigned char lvl /* src: GUESS (mediu
     SKD_FN(1401d5de0);
     TESForm* self /* src: GUESS (high) */ = this;
     Struct_1401d5de0_cont* cont = (Struct_1401d5de0_cont*)self->sourceFiles.array;  // src: GUESS (medium) child table container
-    for (unsigned i = 0; i < cont->unk04;) {  // src: GUESS (high) loop index
-        Struct_1401d5de0_e* e = (Struct_1401d5de0_e*)(((char**)cont->unk08))[i];  // src: GUESS (medium) child entry
-        if (e->unk01 < lvl && e->unk08 != nullptr && BGSExplosion_GetOuterRadius(e->unk08) >= a &&
-            b <= e->unk08->unkCC) {
-            Opaque_1401d5de0_pl* pl = (Opaque_1401d5de0_pl*)e->unk08;  // src: GUESS (medium) payload pointer
-            float r = (float)(int)e->unk01 * 0.01f * (float)(unsigned long long)*(unsigned*)self->sourceFiles.array;  // src: GUESS (low) scaled result
+    for (unsigned i = 0; i < cont->stageCount;) {  // src: GUESS (high) loop index
+        Struct_1401d5de0_e* e = (Struct_1401d5de0_e*)(((char**)cont->stages))[i];  // src: GUESS (medium) child entry
+        if (e->healthPercent < lvl && e->explosion != nullptr && BGSExplosion_GetOuterRadius(e->explosion) >= a &&
+            b <= e->explosion->unkCC) {
+            Opaque_1401d5de0_pl* pl = (Opaque_1401d5de0_pl*)e->explosion;  // src: GUESS (medium) payload pointer
+            float r = (float)(int)e->healthPercent * 0.01f * (float)(unsigned long long)*(unsigned*)self->sourceFiles.array;  // src: GUESS (low) scaled result
             if (out != 0) (*out) = (long long)pl;
             return r;
         }
@@ -2209,7 +2209,7 @@ void TESObjectREFR::RefreshSounds() {
             if (slotObj) {
                 char* handle = handleSlots[slot];  // src: GUESS (medium)
                 BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-                audioMgr->GetSoundHandle((int*)handle, &slotObj->unk20, 0x10);
+                audioMgr->GetSoundHandle((int*)handle, &slotObj->soundDescriptor, 0x10);
                 NiNode* followNode = TESObjectREFR_Get3D2(self);  // src: GUESS (medium)
                 if (followNode) {
                     BSSoundHandle_SetPosition_c99c0(handle, self->data.location.x, self->data.location.y, self->data.location.z);

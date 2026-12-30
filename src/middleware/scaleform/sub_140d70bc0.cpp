@@ -8,7 +8,7 @@ namespace {
 // Struct_140d70bc0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d70bc0_a1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d70bc0_a1) == 0x50, "Struct_140d70bc0_a1 layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_140d70bc0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d70bc0_v8 {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int positiveSign;                          // 20  src: GUESS (medium)
+    int negativeSign;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d70bc0_v8) == 0x28, "Struct_140d70bc0_v8 layout");
 }
@@ -32,9 +32,9 @@ extern "C" void* sub_140d70bc0(GDoubleFormatter* self, char negative, bool show_
     if (parentFmt && (unk20 = (char*)parentFmt->unk20) != 0) {
         Struct_140d70bc0_v8* localeData = (Struct_140d70bc0_v8*)(*(char* (**)(void*))(*(char**)unk20 + 0x10))(unk20);
         if (negative) {
-            self->ValueStr = AppendCharLeft(((Struct_140d70bc0_a1*)self)->unk48, self->ValueStr, localeData->unk24);
+            self->ValueStr = AppendCharLeft(((Struct_140d70bc0_a1*)self)->buffer, self->ValueStr, localeData->negativeSign);
         } else if (show_sign) {
-            self->ValueStr = AppendCharLeft(((Struct_140d70bc0_a1*)self)->unk48, self->ValueStr, localeData->unk20);
+            self->ValueStr = AppendCharLeft(((Struct_140d70bc0_a1*)self)->buffer, self->ValueStr, localeData->positiveSign);
         }
     } else if (negative) {
         --*(char**)&self->ValueStr;

@@ -10,10 +10,10 @@ namespace {
 // Struct_1411ab3f0_png: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ab3f0_png {
     unsigned char _pad_0[0x178];
-    void* unk178;  // 178
+    void* errorMessage;  // 178  src: GUESS (medium)
     unsigned char _pad_180[0x58];
-    int unk1D8;                         // 1D8
-    unsigned int unk1DC;                // 1DC
+    int height;                         // 1D8  src: GUESS (medium)
+    unsigned int rowCount;                // 1DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ab3f0_png) == 0x1E0, "Struct_1411ab3f0_png layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_1411ab3f0(Struct_141198920* png /* src: GUESS (high) (libpng
     u64 k;  // src: GUESS (medium) (pass index widened for table lookup)
     unsigned w;  // src: GUESS (medium) (row/column count for the current pass)
     png->unk1F0 = (int)png->unk1F0 + 1;
-    if ((unsigned int)(int)png->unk1F0 >= (((Struct_1411ab3f0_png*)png)->unk1DC)) {
+    if ((unsigned int)(int)png->unk1F0 >= (((Struct_1411ab3f0_png*)png)->rowCount)) {
         if (png->unk253 != 0) {
             png->unk1F0 = 0;
             png_memset(png, png->unk1F8, 0, png->unk1E4 + 1);
@@ -61,8 +61,8 @@ extern "C" void sub_1411ab3f0(Struct_141198920* png /* src: GUESS (high) (libpng
                 }
                 png->unk1E8 = w + 1;
             } while (((*(unsigned char*)&png->unk154 & 2) == 0) &&
-                     ((((Struct_1411ab3f0_png*)png)->unk1DC) =
-                          (unsigned)((((Struct_1411ab3f0_png*)png)->unk1D8) + -1 + ((int)kInt32_8_copy2[k] - *(int*)(kInt32_0_copy3 + k * 4))) /
+                     ((((Struct_1411ab3f0_png*)png)->rowCount) =
+                          (unsigned)((((Struct_1411ab3f0_png*)png)->height) + -1 + ((int)kInt32_8_copy2[k] - *(int*)(kInt32_0_copy3 + k * 4))) /
                           kInt32_8_copy2[k],
                       (int)(unsigned int)png->unk1EC == 0));
             if (pass < 7) return;
@@ -104,7 +104,7 @@ extern "C" void sub_1411ab3f0(Struct_141198920* png /* src: GUESS (high) (libpng
                     msg = "Extra compressed data";
                     goto LAB_6dc;
                 }
-                if (r != 0) png_error((PngReadContext*)png, ((Struct_1411ab3f0_png*)png)->unk178 ? (char*)(((Struct_1411ab3f0_png*)png)->unk178) : "Decompression Error");  // retail: zstream msg or 0x141aba868
+                if (r != 0) png_error((PngReadContext*)png, ((Struct_1411ab3f0_png*)png)->errorMessage ? (char*)(((Struct_1411ab3f0_png*)png)->errorMessage) : "Decompression Error");  // retail: zstream msg or 0x141aba868
             } while (png->unk170 != 0);
             msg = "Extra compressed data.";
         LAB_6dc:

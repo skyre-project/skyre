@@ -56,7 +56,7 @@ namespace {
 // Struct_141056e80_cloneRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141056e80_cloneRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141056e80_cloneRef) == 0x28, "Struct_141056e80_cloneRef layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_141056e80_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141056e80_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141056e80_refObj) == 0x28, "Struct_141056e80_refObj layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_141057090_refObjThird: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141057090_refObjThird {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141057090_refObjThird) == 0x28, "Struct_141057090_refObjThird layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_141056e80_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141056e80_referencedObject {
     unsigned char _pad_0[0x2B0];
-    void* unk2B0;  // 2B0
+    void* localFrame;  // 2B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141056e80_referencedObject) == 0x2B8, "Struct_141056e80_referencedObject layout");
 }
@@ -137,8 +137,8 @@ namespace {
 // Struct_141057090_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141057090_state {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x60];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x30];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char rigidBodyCinfo[0x60];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inertiaTensor[0x30];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141057090_state) == 0xC8, "Struct_141057090_state layout");
@@ -195,7 +195,7 @@ struct Struct_141056e80_clone {
     unsigned char _pad_0[0x10];
     Struct_141056e80_cloneRef* cloneRef;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned short unk20;  // 20
+    unsigned short world;  // 20  src: GUESS (low) (field of bhkRigidBody)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_141056e80_clone) == 0x28, "Struct_141056e80_clone layout");
@@ -254,7 +254,7 @@ namespace {
 // Struct_141056e80_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141056e80_data {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* localFrame;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xB4];
     char unkFC;  // FC
     unsigned char _pad_FD[0x3];
@@ -427,20 +427,20 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
     float unitScale = kFloat_1_copy10;  // src: GUESS (medium) (compared against ctx scale, default 1.0)
     if (ctx->scale.x != unitScale)
         bhkRigidBody_ApplyScale((char*)data, ctx->scale.x);
-    data->unk40 = ((Struct_141056e80_referencedObject*)this->referencedObject)->unk2B0;
+    data->localFrame = ((Struct_141056e80_referencedObject*)this->referencedObject)->localFrame;
     bhkWorldObject_CopyMembers(this, (char*)clone, (char*)ctx);
-    clone->unk20 =
-        (*(unsigned short*)&this->world | clone->unk20) & 0xfc07;
+    clone->world =
+        (*(unsigned short*)&this->world | clone->world) & 0xfc07;
 
     Struct_141056e80_refObj* refObj = (Struct_141056e80_refObj*)this->referencedObject;  // src: GUESS (high) (source referenced object)
-    Struct_141056e80_refExtra* refExtra = (Struct_141056e80_refExtra*)(refObj ? (char*)&refObj->unk20 : 0);  // src: GUESS (medium) (extra data block of refObj)
+    Struct_141056e80_refExtra* refExtra = (Struct_141056e80_refExtra*)(refObj ? (char*)&refObj->collidable : 0);  // src: GUESS (medium) (extra data block of refObj)
     unsigned refFlags = 0;  // src: GUESS (medium) (flags read from refExtra)
     if (refObj && refExtra)
         refFlags = refExtra->refFlags;
     // Re-flag the clone's node when the source has bit 13 or the scale differs
     if (bit(refFlags, 13) || unitScale != ctx->scale.x) {
         Struct_141056e80_cloneRef* cloneRef = clone->cloneRef;  // src: GUESS (medium) (referenced object of clone)
-        Struct_141056e80_cloneExtra* cloneExtra = (Struct_141056e80_cloneExtra*)(cloneRef ? (char*)&cloneRef->unk20 : 0);  // src: GUESS (medium) (extra data block of cloneRef)
+        Struct_141056e80_cloneExtra* cloneExtra = (Struct_141056e80_cloneExtra*)(cloneRef ? (char*)&cloneRef->collidable : 0);  // src: GUESS (medium) (extra data block of cloneRef)
         unsigned cloneFlags = 0;  // src: GUESS (medium) (flags read from cloneExtra)
         if (cloneRef && cloneExtra)
             cloneFlags = cloneExtra->cloneFlags;
@@ -479,7 +479,7 @@ long long bhkRigidBody::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
             bhkWorldObject_GetCollisionFilterInfo(this, (char*)state);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
             if (refObj) {
-                hkpRigidBody_getCinfo((char*)refObj, (char*)((Struct_141057090_state*)state)->unk30);
+                hkpRigidBody_getCinfo((char*)refObj, (char*)((Struct_141057090_state*)state)->rigidBodyCinfo);
                 hkReferencedObject* refObjAgain = this->referencedObject;  // src: GUESS (medium)
                 if (refObjAgain) {
                     Struct_141057090_collision* collision = (Struct_141057090_collision*)hkpRigidBody_getStoredDynamicMotion(refObjAgain);  // src: GUESS (low)
@@ -490,12 +490,12 @@ long long bhkRigidBody::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
                         *(int32_t*)&state->pos.y = packedA;
                         int32_t packedB = (int32_t)((int16_t)collision->unkC6) << 16;  // src: GUESS (low)
                         *(int32_t*)&state->pos.z = packedB;
-                        ((hkpMotion*)collision)->getInertiaLocal(((Struct_141057090_state*)state)->unk90);
+                        ((hkpMotion*)collision)->getInertiaLocal(((Struct_141057090_state*)state)->inertiaTensor);
                         *(__m128*)((Struct_141057090_state*)state)->unkC0 = *(__m128*)&collision->unkA0;
                     }
                 }
                 Struct_141057090_refObjThird* refObjThird = (Struct_141057090_refObjThird*)this->referencedObject;  // src: GUESS (medium)
-                char* refBase = refObjThird ? (char*)&refObjThird->unk20 : nullptr;  // src: GUESS (low)
+                char* refBase = refObjThird ? (char*)&refObjThird->collidable : nullptr;  // src: GUESS (low)
                 if (refBase) {
                     state->scaleX = bhkRigidBody_GethkMaxLinearVelocity(this);
                     state->scaleY = bhkRigidBody_GetMaxAngularVelocity(this);

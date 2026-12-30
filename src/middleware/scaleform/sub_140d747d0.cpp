@@ -11,10 +11,10 @@ struct Struct_140d747d0_p {
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
     int maxValue;                          // 20  src: GUESS (low)
-    int unk24;                          // 24
-    long long unk28;                    // 28
+    int currentValue;                          // 24  src: GUESS (medium)
+    long long valueMutex;                    // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    long long unk50;  // 50
+    long long valueCondition;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d747d0_p) == 0x58, "Struct_140d747d0_p layout");
 }
@@ -29,9 +29,9 @@ extern "C" void* sub_140d747d0(GSemaphore* self, int maxValue, unsigned char mul
     GWaitable_ctor((void**)self, multiWait);
     p->unk00 = GSemaphore_vftable;
     p->unk18 = GSemaphore_vftable_GAcquireInterface;
-    GMutex_ctor(&p->unk28, 1, 0);
-    GWaitCondition_ctor(&p->unk50);
+    GMutex_ctor(&p->valueMutex, 1, 0);
+    GWaitCondition_ctor(&p->valueCondition);
     p->maxValue = maxValue;
-    p->unk24 = 0;
+    p->currentValue = 0;
     return p;
 }

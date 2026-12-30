@@ -4,8 +4,8 @@ namespace {
 // Struct_14010c9e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14010c9e0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long end;           // 08  src: GUESS (medium)
+    unsigned long long capacityEnd;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14010c9e0_a1) == 0x18, "Struct_14010c9e0_a1 layout");
 }
@@ -16,9 +16,9 @@ extern "C" char* std_vector_std_string_Emplace_reallocate_0e7e0(Vec* v, char* wh
 
 // Vec: +0x08 = cur, +0x10 = end; append-or-advance helper
 extern "C" void* sub_14010c9e0(Vec* object /* src: GUESS (low) */, u64* source /* src: GUESS (medium) */) {
-  if (*(u64*)&((Struct_14010c9e0_a1*)object)->unk10 == *(u64*)&((Struct_14010c9e0_a1*)object)->unk08)
-    return std_vector_std_string_Emplace_reallocate_0e7e0(object, *(char**)&((Struct_14010c9e0_a1*)object)->unk08, source);
-  void* r = std_string_ctor_0cbc0(*(u64**)&((Struct_14010c9e0_a1*)object)->unk08, source);
-  *(u64*)&((Struct_14010c9e0_a1*)object)->unk08 += 0x20;
+  if (*(u64*)&((Struct_14010c9e0_a1*)object)->capacityEnd == *(u64*)&((Struct_14010c9e0_a1*)object)->end)
+    return std_vector_std_string_Emplace_reallocate_0e7e0(object, *(char**)&((Struct_14010c9e0_a1*)object)->end, source);
+  void* r = std_string_ctor_0cbc0(*(u64**)&((Struct_14010c9e0_a1*)object)->end, source);
+  *(u64*)&((Struct_14010c9e0_a1*)object)->end += 0x20;
   return r;
 }

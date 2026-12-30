@@ -24,7 +24,7 @@ namespace {
 // Struct_140a1d6d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a1d6d0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1d6d0_p) == 0x10, "Struct_140a1d6d0_p layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140a1d6d0_objHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a1d6d0_objHandle {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1d6d0_objHandle) == 0x10, "Struct_140a1d6d0_objHandle layout");
 }
@@ -137,15 +137,15 @@ extern "C" unsigned long long* sub_140a1d6d0(unsigned long long* result /* src: 
     BSScript__IObjectHandlePolicy* ctx = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (low) (context from vm getter)
     void* typeObj = (void*)ctx->GetHandleForObject(0x4D, form);  // src: GUESS (low) (type lookup result)
     // an object that is already bound (+0xE0 succeeds) goes straight to the variant (retail +0x11a jne +0x20f)
-    if (!vm->FindBoundObject((uint64_t)typeObj, (const char*)(*(uintptr_t*)&objHandle->unk08), &boundObject.p) &&
-        vm->CreateObject2(&objHandle->unk08, &boundObject.p)) {
+    if (!vm->FindBoundObject((uint64_t)typeObj, (const char*)(*(uintptr_t*)&objHandle->name), &boundObject.p) &&
+        vm->CreateObject2(&objHandle->name, &boundObject.p)) {
         if (boundObject.p) {
             BSScript__IObjectHandlePolicy* ctxB = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (low) (second context from vm getter)
             unsigned int typeFlags = 0;
             {
                 PtrGuard objectHolder;
                 RefObj* objectRef = nullptr;
-                RefObj* rawObject = (RefObj*)((Struct_140a1d6d0_p*)boundObject.p)->unk08;
+                RefObj* rawObject = (RefObj*)((Struct_140a1d6d0_p*)boundObject.p)->typeInfo;
                 if (rawObject) {
                     objectRef = rawObject;
                     _InterlockedIncrement(&rawObject->rc);

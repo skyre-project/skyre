@@ -8,7 +8,7 @@
 namespace {
 // Struct_140beba00_elems_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140beba00_elems_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char entry[0x10];  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140beba00_elems_el) == 0x10, "Struct_140beba00_elems_el layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140beba00_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140beba00_unk00_el {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* request;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140beba00_unk00_el) == 0x10, "Struct_140beba00_unk00_el layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140beba00_elems: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140beba00_elems {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* request;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140beba00_elems) == 0x10, "Struct_140beba00_elems layout");
 }
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140beba00_elems) == 0x10, "Struct_140beba00_elems la
 namespace {
 // Struct_140beba00_outElem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140beba00_outElem {
-    int unk00;  // 00
+    int priority;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* shared;  // 08  src: GUESS (medium)
 };
@@ -50,7 +50,7 @@ extern "C" char sub_140beba00(Struct_140beb790* container /* src: GUESS (low) */
     if (container->unk10 == 0)
         return 0;
     Struct_140beba00_outElem* elemData = (Struct_140beba00_outElem*)container->unk00;  // src: GUESS (medium)
-    outElem->unk00 = elemData->unk00;
+    outElem->priority = elemData->priority;
     // Ref-counted pointer at +8: take a new ref on the source, release the old one in out.
     volatile long* newShared = (volatile long*)elemData->shared;  // src: GUESS (medium)
     volatile long* oldShared = (volatile long*)outElem->shared;  // src: GUESS (medium)
@@ -66,14 +66,14 @@ extern "C" char sub_140beba00(Struct_140beb790* container /* src: GUESS (low) */
     Struct_140beba00_elems* elems = (Struct_140beba00_elems*)container->unk00;  // src: GUESS (medium)
     if (count == 1) {
         // Last element: release its ref and drop it from the array.
-        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(elems->unk08);
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(elems->request);
         BSTArrayBase_MoveItems(&container->unk10, container->unk00, 0, container->unk10, 0, 0x10);
         --container->unk10;
     } else {
         // Swap the front and last 16-byte entries, then release and shrink.
         char elemCopy[32];  // src: GUESS (low)
         MemSwapViaTemp(elems, ARRAY_ELEMENT(Struct_140beba00_elems_el, elems, (unsigned)(count - 1)), elemCopy, 0x10u);
-        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(ARRAY_ELEMENT(Struct_140beba00_unk00_el, container->unk00, (unsigned)(container->unk10 - 1))->unk08);
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(ARRAY_ELEMENT(Struct_140beba00_unk00_el, container->unk00, (unsigned)(container->unk10 - 1))->request);
         --container->unk10;
         SiftDownHeapElement(container, 0);
     }

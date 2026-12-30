@@ -12,11 +12,11 @@ struct Struct_14112d690_assembler {
     float origin[3];                    // 50  // src: GUESS (confidence: medium) (subtracted from float bounds before quantising)
     float scale;                        // 5C  // src: GUESS (confidence: medium) (multiplies the offset into integer space)
     unsigned char _pad_60[0x14];
-    float unk74;  // 74
+    float tolerance;  // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112d690_assembler) == 0x78, "Struct_14112d690_assembler layout");
 static_assert(offsetof(Struct_14112d690_assembler, origin) == 0x50, "origin");
-static_assert(offsetof(Struct_14112d690_assembler, unk74) == 0x74, "unk74");
+static_assert(offsetof(Struct_14112d690_assembler, tolerance) == 0x74, "unk74");
 
 // a node of the split tree; src: SHAPE (unk<offset>)
 struct Struct_14112d690_node {
@@ -24,13 +24,13 @@ struct Struct_14112d690_node {
     char isLeaf;  // 08  // src: GUESS (confidence: medium) (leaf nodes go to sub_14112d530)
     unsigned char _pad_9[0x7];
     float bounds[3][2];                 // 10  // src: GUESS (confidence: medium) (min/max per axis, quantised for the child state)
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int firstIndex;                          // 28  src: GUESS (low)
+    int lastIndex;                          // 2C  src: GUESS (low)
     int splitCount;                     // 30  // src: GUESS (confidence: low) (number of entries copied from unk34)
     int splits[2];                       // 34  (read past its end like retail)  src: GUESS (low)
     char done;                          // 3C  // src: GUESS (confidence: low) (node is skipped when set)
     char unk3D;                         // 3D
-    char unk3E;                         // 3E
+    char needsRescale;                         // 3E  src: GUESS (medium)
     signed char axisMark[3];            // 3F  // src: GUESS (confidence: low) (1/2 per axis, cleared once covered)
     unsigned char _pad_42[0x6];
     int limitMin[3];                    // 48
@@ -38,8 +38,8 @@ struct Struct_14112d690_node {
     unsigned char _pad_60[0x8];
     const float* direction;  // 68  // src: GUESS (confidence: medium) (classified by sub_14112df90)
     unsigned char _pad_70[0x10];
-    Struct_14112d690_node* unk80;       // 80
-    Struct_14112d690_node* unk88;       // 88
+    Struct_14112d690_node* minChild;       // 80  src: GUESS (medium)
+    Struct_14112d690_node* maxChild;       // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112d690_node) == 0x90, "Struct_14112d690_node layout");
 static_assert(offsetof(Struct_14112d690_node, bounds) == 0x10, "bounds");
@@ -48,18 +48,18 @@ static_assert(offsetof(Struct_14112d690_node, done) == 0x3C, "done");
 static_assert(offsetof(Struct_14112d690_node, axisMark) == 0x3F, "axisMark");
 static_assert(offsetof(Struct_14112d690_node, limitMin) == 0x48, "limitMin");
 static_assert(offsetof(Struct_14112d690_node, direction) == 0x68, "direction");
-static_assert(offsetof(Struct_14112d690_node, unk80) == 0x80, "unk80");
+static_assert(offsetof(Struct_14112d690_node, minChild) == 0x80, "unk80");
 
 // the per-level state passed down the recursion; src: SHAPE (unk<offset>)
 struct Struct_14112d690_state {
     int depth;                          // 00  // src: GUESS (confidence: medium) (parent + 1)
-    char unk04;                         // 04
+    char isInChunk;                         // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     int precision;                      // 08  // src: GUESS (confidence: low) (bit count of the box extent, at most 24)
     int range[3][2];                    // 0C  // src: GUESS (confidence: medium) (integer min/max per axis)
     int shift;                          // 24  // src: GUESS (confidence: medium) (aligned bounds are rounded to 1 << shift)
     unsigned char _pad_28[0x10];
-    int unk38;                          // 38
+    int primitiveCount;                          // 38  src: GUESS (low)
     int splitCount;                          // 3C  src: GUESS (medium)
     int list[2];                       // 40  (written past its end like retail)  src: GUESS (low)
     int alignedMin[3];                  // 48
@@ -68,7 +68,7 @@ struct Struct_14112d690_state {
 static_assert(sizeof(Struct_14112d690_state) == 0x60, "Struct_14112d690_state layout");
 static_assert(offsetof(Struct_14112d690_state, range) == 0x0C, "range");
 static_assert(offsetof(Struct_14112d690_state, shift) == 0x24, "shift");
-static_assert(offsetof(Struct_14112d690_state, unk38) == 0x38, "unk38");
+static_assert(offsetof(Struct_14112d690_state, primitiveCount) == 0x38, "unk38");
 static_assert(offsetof(Struct_14112d690_state, alignedMin) == 0x48, "alignedMin");
 static_assert(offsetof(Struct_14112d690_state, alignedMax) == 0x54, "alignedMax");
 }
@@ -109,7 +109,7 @@ extern "C" void sub_14112d690(Struct_14112d690_assembler* self /* src: GUESS (hi
     }
 
     char flag = 0;
-    if (node->unk3E == 1)
+    if (node->needsRescale == 1)
         hkpMoppDefaultAssembler_recalcRescale(self, parent, state, &flag);
     AlignBounds(state);
 
@@ -118,9 +118,9 @@ extern "C" void sub_14112d690(Struct_14112d690_assembler* self /* src: GUESS (hi
     int leftMax;
     sub_14112ce60(self, node, state, &rightMin, &leftMax);
 
-    Struct_14112d690_node* children[2] = {node->unk88, node->unk80};
+    Struct_14112d690_node* children[2] = {node->maxChild, node->minChild};
     for (int axis = 0; axis < 3; ++axis) {
-        hkMath_hkFloatToInt(self->unk74 * self->scale);
+        hkMath_hkFloatToInt(self->tolerance * self->scale);
         node->limitMin[axis] = 0;
         node->limitMax[axis] = 0x7FFFFFFF;
     }
@@ -132,7 +132,7 @@ extern "C" void sub_14112d690(Struct_14112d690_assembler* self /* src: GUESS (hi
 
         Struct_14112d690_state local;
         memcpy(&local, state, 0x48);
-        local.unk38 = child->unk2C - child->unk28;
+        local.primitiveCount = child->lastIndex - child->firstIndex;
         local.splitCount = child->splitCount;
         int* list = local.list;
         const int* splits = child->splits;
@@ -147,7 +147,7 @@ extern "C" void sub_14112d690(Struct_14112d690_assembler* self /* src: GUESS (hi
         }
 
         local.depth = state->depth + 1;
-        local.unk04 = 0;
+        local.isInChunk = 0;
         int extentY = local.range[1][1] - local.range[1][0];
         int extentX = local.range[0][1] - local.range[0][0];
         int extent = extentX > extentY ? extentX : extentY;

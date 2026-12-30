@@ -5,7 +5,7 @@ namespace {
 // Struct_14018e9d0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018e9d0_cur {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018e9d0_cur) == 0x10, "Struct_14018e9d0_cur layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14018e9d0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018e9d0_child {
     void* unk00;                        // 00
-    Struct_14018e9d0_child* unk08;      // 08
+    Struct_14018e9d0_child* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018e9d0_child) == 0x10, "Struct_14018e9d0_child layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14018e9d0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018e9d0_head {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018e9d0_head) == 0x10, "Struct_14018e9d0_head layout");
 }
@@ -36,18 +36,18 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 #include "call_noexcept.h"
 
 extern "C" void sub_14018e9d0(Struct_14018e9d0_head* head /* src: GUESS (medium) */) throw(...) {
-    Struct_14018e9d0_cur* cur = (Struct_14018e9d0_cur*)head->unk08;  // src: GUESS (medium)
+    Struct_14018e9d0_cur* cur = (Struct_14018e9d0_cur*)head->next;  // src: GUESS (medium)
     if (cur) {
         do {
-            void** link = (void**)&cur->unk08;  // src: GUESS (medium)
+            void** link = (void**)&cur->next;  // src: GUESS (medium)
             cur = (Struct_14018e9d0_cur*)*link;
             *link = 0;
-            Struct_14018e9d0_child* child = (Struct_14018e9d0_child*)head->unk08;  // src: GUESS (medium)
+            Struct_14018e9d0_child* child = (Struct_14018e9d0_child*)head->next;  // src: GUESS (medium)
             if (child) {
                 CallNoexcept(sub_14018e9d0, (Struct_14018e9d0_head*)child);
                 CallNoexcept(operator_delete_sized, (void*)(child), 16);
             }
-            head->unk08 = cur;
+            head->next = cur;
         } while (cur);
         head->unk00 = 0;
     } else {

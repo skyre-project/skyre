@@ -21,10 +21,10 @@ namespace {
 // Struct_1402ce1f0_bst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ce1f0_bst {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ce1f0_bst) == 0x20, "Struct_1402ce1f0_bst layout");
 }
@@ -35,7 +35,7 @@ struct Opaque_1402ce1f0_last;
 namespace {
 // Struct_1402ce1f0_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ce1f0_dest {
-    s64* unk00;  // 00
+    s64* outputArray;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ce1f0_dest) == 0x8, "Struct_1402ce1f0_dest layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_1402ce1f0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ce1f0_list {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ce1f0_list) == 0x28, "Struct_1402ce1f0_list layout");
 }
@@ -83,9 +83,9 @@ extern "C" int sub_1402ce1f0(Struct_1402ce1f0_list* list /* src: GUESS (low) */,
     long long* end = 0;  // src: GUESS (medium) one-past-last live entry
     long long* cur = 0;  // src: GUESS (medium) current live entry
     Opaque_1402ce1f0_last* last = 0;  // src: GUESS (medium) array end
-    Struct_1402ce1f0_head_el* head = (Struct_1402ce1f0_head_el*)list->unk20;  // src: GUESS (medium) entry array base
+    Struct_1402ce1f0_head_el* head = (Struct_1402ce1f0_head_el*)list->entries;  // src: GUESS (medium) entry array base
     if (head) {
-        last = (Opaque_1402ce1f0_last*)head[(size_t)list->unk04].unk00;
+        last = (Opaque_1402ce1f0_last*)head[(size_t)list->capacity].unk00;
         unsigned char dl = 0;  // src: GUESS (low) early-exit flag for the skip loop
         cur = (long long*)head;
         do {
@@ -95,14 +95,14 @@ extern "C" int sub_1402ce1f0(Struct_1402ce1f0_list* list /* src: GUESS (low) */,
             else
                 cur += 2;
         } while (!dl);
-        end = (long long*)head[(size_t)list->unk04].unk00;
+        end = (long long*)head[(size_t)list->capacity].unk00;
     }
     if (cur == end) return 1;
     do {
         {
             TESObjectREFR* obj = (TESObjectREFR*)(cur[0]);  // src: GUESS (medium) live refcounted entry
             ObjRef guard((char*)obj);  // src: GUESS (low) keeps obj alive for this iteration
-            s64* holder = dest_->unk00;  // src: GUESS (low) destination array owner
+            s64* holder = dest_->outputArray;  // src: GUESS (low) destination array owner
             if (obj && (void*)obj->data.objectReference == pMapMarker) {
                 if (((void* (*)(char*))TESObjectREFR_GetMapMarkerData)((char*)obj)) {
                     unsigned tmp;  // src: GUESS (low) scratch out-param for GetHandle
@@ -112,10 +112,10 @@ extern "C" int sub_1402ce1f0(Struct_1402ce1f0_list* list /* src: GUESS (low) */,
                     f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     f.data = (char*)bst;
                     // allocate/grow the value array, then store the matched value into the returned slot
-                    unsigned idx = BSTArrayBase_AddUninitialized(&bst->unk18, &f,  // src: GUESS (low) slot index
-                                                                 bst->unk10, 4);
+                    unsigned idx = BSTArrayBase_AddUninitialized(&bst->count, &f,  // src: GUESS (low) slot index
+                                                                 bst->capacity, 4);
                     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-                    *(unsigned*)(bst->unk08 + 4 * (size_t)idx) = *out;
+                    *(unsigned*)(bst->entries + 4 * (size_t)idx) = *out;
                 }
             }
         }

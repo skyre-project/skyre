@@ -15,7 +15,7 @@ namespace {
 // Struct_14133c190_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14133c190_cur {
     unsigned char _pad_0[0x259];
-    unsigned char unk259;  // 259
+    unsigned char isExcluded;  // 259  src: GUESS (low)
     unsigned char _pad_25A[0x4E];
 };
 static_assert(sizeof(Struct_14133c190_cur) == 0x2A8, "Struct_14133c190_cur layout");
@@ -34,9 +34,9 @@ static_assert(sizeof(Struct_14133c190_a1) == 0x50, "Struct_14133c190_a1 layout")
 namespace {
 // Struct_14133c190_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14133c190_a4 {
-    Struct_14133c190_unk00_el* unk00;  // 00
+    Struct_14133c190_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14133c190_a4) == 0x18, "Struct_14133c190_a4 layout");
@@ -109,13 +109,13 @@ extern "C" void sub_14133c190(Struct_14133c190_a1* owner /* src: GUESS (low) */,
     int errorCode = *keyId;
     LocalArray arr;
     if (!errorCode) {
-        Struct_14133c190_cur* cur = (Struct_14133c190_cur*)((recordSet->unk10 != 0) ? (char*)recordSet->unk00 : nullptr);
+        Struct_14133c190_cur* cur = (Struct_14133c190_cur*)((recordSet->count != 0) ? (char*)recordSet->entries : nullptr);
         for (;;) {
-            uint32_t n = recordSet->unk10;
-            char* end = n ? ((char*)(recordSet->unk00)[(uint64_t)n].unk00) : nullptr;
+            uint32_t n = recordSet->count;
+            char* end = n ? ((char*)(recordSet->entries)[(uint64_t)n].unk00) : nullptr;
             if ((char*)cur == end)
                 break;
-            if (cur->unk259 == 0) {
+            if (cur->isExcluded == 0) {
                 unsigned idx;
                 {
                     FunctorScope fn(&arr.data);

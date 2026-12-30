@@ -12,9 +12,9 @@ namespace {
 // Struct_1410c8c10_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c8c10_src {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    float radius;                        // 04  src: GUESS (low)
+    long long vertices;                    // 08  src: GUESS (medium)
+    int vertexCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -57,14 +57,14 @@ long long bhkCharControllerShape::Init(void* src /* src: GUESS (low) */) {
         int v10;
         int v11;
     } tmp;  // src: GUESS (low)
-    tmp.v10 = ((Struct_1410c8c10_src*)src)->unk10;
+    tmp.v10 = ((Struct_1410c8c10_src*)src)->vertexCount;
     tmp.v11 = 0x10;
-    tmp.v9 = ((Struct_1410c8c10_src*)src)->unk08;
+    tmp.v9 = ((Struct_1410c8c10_src*)src)->vertices;
     // per-thread allocator context, read from TLS slot
     char* tlsCtx = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
     Struct_1410c8c10_refObj* refObj = (Struct_1410c8c10_refObj*)(*(void* (**)(void*, unsigned int))(*(char**)tlsCtx + 8))(tlsCtx, 0x90);  // src: GUESS (medium)
     refObj->memSizeAndFlags = 0x90;
-    hkpConvexVerticesShape_ctor_3a870(refObj, &tmp, ((Struct_1410c8c10_src*)src)->unk18, ((Struct_1410c8c10_src*)src)->unk04);
+    hkpConvexVerticesShape_ctor_3a870(refObj, &tmp, ((Struct_1410c8c10_src*)src)->unk18, ((Struct_1410c8c10_src*)src)->radius);
     refObj->unk00 = hkCharControllerShape_vftable;
     this->SetReferencedObject((hkReferencedObject*)refObj);
     hkReferencedObject_RemoveReference((hkReferencedObject*)refObj);

@@ -7,9 +7,9 @@ namespace {
 // Struct_141255a50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255a50_a1 {
     unsigned char _pad_0[0x9];
-    char unk09;  // 09
+    char isEnabled;  // 09  src: GUESS (low)
     unsigned char _pad_A[0xBE];
-    void* unkC8;  // C8
+    void* platform;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141255a50_a1) == 0xD0, "Struct_141255a50_a1 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141255a50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255a50_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141255a50_a2) == 0x40, "Struct_141255a50_a2 layout");
 }
@@ -27,8 +27,8 @@ extern "C" long long BSPlatform_BNet_UserContentManager_SearchDefault(void*, voi
 
 extern "C" long long sub_141255a50(Struct_141255a50_a1* self /* src: GUESS (medium) */, Struct_141255a50_a2* object /* src: GUESS (low) */) {
     long long result = -1;
-    if (self->unk09) {
-        void* unkC8 = self->unkC8;
+    if (self->isEnabled) {
+        void* unkC8 = self->platform;
         if (unkC8) {
             // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v9) +0x0, v10 +0x38} as ONE object (were separate locals)
             alignas(16) unsigned char slf_buf[0x8 + 0x40];
@@ -39,18 +39,18 @@ extern "C" long long sub_141255a50(Struct_141255a50_a1* self /* src: GUESS (medi
             slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
             static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
             copy = 0;
-            void* o = object->unk38;
+            void* o = object->callback;
             if (o) {
                 copy = (*(long long (**)(void*, void*))(*(char**)o))(o, buf);
-                unkC8 = self->unkC8;
+                unkC8 = self->platform;
             }
             result = BSPlatform_BNet_UserContentManager_SearchDefault(unkC8, buf);
         }
     }
-    char* unk38 = (char*)object->unk38;
+    char* unk38 = (char*)object->callback;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
-        object->unk38 = 0;
+        object->callback = 0;
     }
     return result;
 }

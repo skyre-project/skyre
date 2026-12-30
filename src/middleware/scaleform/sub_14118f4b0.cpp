@@ -7,38 +7,38 @@
 namespace {
 // Struct_14118f4b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118f4b0_a1 {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118f4b0_a1) == 0x18, "Struct_14118f4b0_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_14118f4b0(Struct_14118f4b0_a1* object /* src: GUESS (low) */, long long unusedArg /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (medium) */) {
-    long long unk00 = object->unk00;
+    long long unk00 = object->entries;
     unsigned long long unk10;
     int allocInfo;
     if (capacity) {
         unk10 = (capacity + 3) & ~3ULL;
         if (unk00) {
             char* heap = (char*)GMemory_pGlobalHeap;
-            object->unk00 = (long long)((GMemoryHeap*)heap)->vtbl->Realloc((GMemoryHeap*)heap, (void*)unk00, 8 * unk10);
-            object->unk10 = unk10;
+            object->entries = (long long)((GMemoryHeap*)heap)->vtbl->Realloc((GMemoryHeap*)heap, (void*)unk00, 8 * unk10);
+            object->capacity = unk10;
             return;
         }
         allocInfo = 2;
         char* heap = (char*)GMemory_pGlobalHeap;
-        object->unk00 = (long long)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 8 * unk10, &allocInfo);
+        object->entries = (long long)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 8 * unk10, &allocInfo);
     } else {
         unk10 = 0;
         if (unk00) {
             char* heap = (char*)GMemory_pGlobalHeap;
             ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, (void*)unk00);
-            object->unk00 = 0;
-            object->unk10 = 0;
+            object->entries = 0;
+            object->capacity = 0;
             return;
         }
     }
-    object->unk10 = unk10;
+    object->capacity = unk10;
 }

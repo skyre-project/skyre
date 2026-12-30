@@ -58,7 +58,7 @@ namespace {
 // Struct_140958340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140958340_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char gamerIconTexture[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140958340_self) == 0x28, "Struct_140958340_self layout");
 }
@@ -66,9 +66,9 @@ static_assert(sizeof(Struct_140958340_self) == 0x28, "Struct_140958340_self layo
 namespace {
 // Struct_140958340_img: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140958340_img {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    long long pixels;                    // 00  src: GUESS (medium)
+    int width;                          // 08  src: GUESS (medium)
+    unsigned int height;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140958340_img) == 0x10, "Struct_140958340_img layout");
 }
@@ -363,13 +363,13 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
         NiSourceTexture* texObj = (NiSourceTexture*)NiSourceTexture_Create_f3b40(&FixedStr(sGamerIconTextureName_General));  // src: GUESS (medium)
         texObj->rendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(
             BSGraphics_gRenderer,
-            img->unk08,
-            img->unk0C,
-            img->unk00,
+            img->width,
+            img->height,
+            img->pixels,
             0,
             0x1C,
             0);
-        BSScaleformExternalTexture_SetTexture((volatile long**)&self->unk20, (volatile long*)texObj);
+        BSScaleformExternalTexture_SetTexture((volatile long**)&self->gamerIconTexture, (volatile long*)texObj);
     }
 
     {

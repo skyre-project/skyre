@@ -7,8 +7,8 @@
 namespace {
 // Struct_1414732e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414732e0_p {
-    int unk00;                          // 00
-    unsigned char unk04;                // 04
+    int selection;                          // 00  src: GUESS (low)
+    unsigned char isValid;                // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_1414732e0_p) == 0x8, "Struct_1414732e0_p layout");
@@ -22,20 +22,20 @@ extern "C" void* sub_1414732e0(void* self /* src: GUESS (medium) */, const char*
     StriCmpFn cmp = (StriCmpFn)bnet_StrICmp;
     Struct_1414732e0_p* p = (Struct_1414732e0_p*)self;
     if (!cmp(DAT_141a3f060, a2)) {
-        p->unk04 = 1;
-        p->unk00 = 0;
+        p->isValid = 1;
+        p->selection = 0;
         return self;
     }
     if (!cmp(DAT_1418c0ba8, a2)) {
-        p->unk04 = 1;
-        p->unk00 = 1;
+        p->isValid = 1;
+        p->selection = 1;
         return self;
     }
     if (!cmp(str_All, a2)) {
-        p->unk04 = 1;
-        p->unk00 = 2;
+        p->isValid = 1;
+        p->selection = 2;
         return self;
     }
-    p->unk04 = 0;
+    p->isValid = 0;
     return self;
 }

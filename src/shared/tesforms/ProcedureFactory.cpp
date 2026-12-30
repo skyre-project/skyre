@@ -10,7 +10,7 @@ namespace {
 // Struct_14045d250_DAT_1431eae10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045d250_DAT_1431eae10 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];  // +08
+    unsigned char procedures[0x4];  // +08  src: GUESS (low)
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     unsigned int unk14;                 // 14
     void* unk18;                        // 18
@@ -40,7 +40,7 @@ void* ProcedureFactory::GetSingleton() {
     if (BGSProcedurePatrol_InitSDM_guard > _Init_thread_epoch) {
         _Init_thread_header(&BGSProcedurePatrol_InitSDM_guard);
         if (BGSProcedurePatrol_InitSDM_guard == -1) {
-            memset((char*)&((Struct_14045d250_DAT_1431eae10*)g_ProcedureFactory_GetSingleton_data)->unk08[0], 0, 0x1820);
+            memset((char*)&((Struct_14045d250_DAT_1431eae10*)g_ProcedureFactory_GetSingleton_data)->procedures[0], 0, 0x1820);
             *(unsigned long long*)((Struct_14045d250_DAT_1431eae10*)g_ProcedureFactory_GetSingleton_data)->unk0C = 0;
             ((Struct_14045d250_DAT_1431eae10*)g_ProcedureFactory_GetSingleton_data)->unk14 = 0;
             ((Struct_14045d250_DAT_1431eae10*)g_ProcedureFactory_GetSingleton_data)->unk18 = BGSProcedurePatrol_InitSDM_static_data;

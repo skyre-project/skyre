@@ -84,11 +84,11 @@ namespace {
 // Struct_1402a0cf0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a0cf0_owner {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // +1A
+    signed char formType;  // +1A  src: GUESS (medium)
     unsigned char _pad_1B[0x49];
-    unsigned int unk64;  // 64
+    unsigned int bucketCount;  // 64  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    char* unk70;  // 70
+    char* sentinel;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
     char* buckets;  // 80  src: GUESS (low)
 };
@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_1402a0cf0_owner) == 0x88, "Struct_1402a0cf0_owner la
 namespace {
 // Struct_1402a0cf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a0cf0_node {
-    unsigned int unk00;  // 00
+    unsigned int cellKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* match;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -107,10 +107,10 @@ static_assert(sizeof(Struct_1402a0cf0_node) == 0x18, "Struct_1402a0cf0_node layo
 namespace {
 // Struct_1402a0cf0_pos: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a0cf0_pos {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* worldSpaceOrCell;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a0cf0_pos) == 0x18, "Struct_1402a0cf0_pos layout");
 }
@@ -263,13 +263,13 @@ static __forceinline int CellCoordinate(float value) {
 TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
     SKD_FN(1402a0cf0);
     Struct_1402a0cf0_pos* pos /* src: GUESS (medium) */ = (Struct_1402a0cf0_pos*)this;
-    Struct_1402a0cf0_owner* owner = (Struct_1402a0cf0_owner*)pos->unk10;  // src: GUESS (low)
+    Struct_1402a0cf0_owner* owner = (Struct_1402a0cf0_owner*)pos->worldSpaceOrCell;  // src: GUESS (low)
     if (owner) {
-        if (owner->unk1A == 0x3c)
+        if (owner->formType == 0x3c)
             return (TESObjectCELL*)owner;
-        if (owner->unk1A == 0x47) {
-            const int cellX = CellCoordinate(pos->unk00);
-            const int cellY = CellCoordinate(pos->unk04);
+        if (owner->formType == 0x47) {
+            const int cellX = CellCoordinate(pos->x);
+            const int cellY = CellCoordinate(pos->y);
             const unsigned cellKey = ((unsigned)cellX << 16) | (unsigned short)cellY;
 
             TESObjectCELL* match = nullptr;
@@ -279,15 +279,15 @@ TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
                 BSCRC32_CRC_4Bytes(&hash, cellKey);
                 Struct_1402a0cf0_node* buckets = (Struct_1402a0cf0_node*)owner->buckets;
                 if (buckets) {
-                    Struct_1402a0cf0_node* node = &buckets[(unsigned long long)(owner->unk64 - 1) & (unsigned long long)hash];
+                    Struct_1402a0cf0_node* node = &buckets[(unsigned long long)(owner->bucketCount - 1) & (unsigned long long)hash];
                     if (node->next) {
                         do {
-                            if (node->unk00 == cellKey) {
+                            if (node->cellKey == cellKey) {
                                 match = (TESObjectCELL*)node->match;
                                 break;
                             }
                             node = (Struct_1402a0cf0_node*)node->next;
-                        } while ((char*)node != owner->unk70);
+                        } while ((char*)node != owner->sentinel);
                     }
                 }
             }

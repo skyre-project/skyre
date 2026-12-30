@@ -5,11 +5,11 @@
 namespace {
 // Struct_140ecd2c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecd2c0_self {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    void* queue;                        // 00  src: GUESS (medium)
+    long long head;                    // 08  src: GUESS (medium)
+    long long tail;                    // 10  src: GUESS (medium)
+    unsigned int laneIndex;                 // 18  src: GUESS (medium)
+    unsigned int count;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecd2c0_self) == 0x20, "Struct_140ecd2c0_self layout");
 }
@@ -17,10 +17,10 @@ extern "C" void BSResource_EntryQueue_PushList(void*, long long, unsigned long l
 extern "C" void (*DAT_142079500)(void);
 extern "C" void sub_140ecd2c0(Struct_140ecd2c0_self* self) {
     try {
-        if (self->unk1C) {
+        if (self->count) {
             // head is advanced by one (mod 8) before the slot is read
-            unsigned nextSlot = (self->unk18 + 1) & 7;  // src: GUESS (medium)
-            BSResource_EntryQueue_PushList(&((unsigned long long*)self->unk00)[3ull * nextSlot + 1], self->unk08, self->unk10);
+            unsigned nextSlot = (self->laneIndex + 1) & 7;  // src: GUESS (medium)
+            BSResource_EntryQueue_PushList(&((unsigned long long*)self->queue)[3ull * nextSlot + 1], self->head, self->tail);
             BSResource_IEntryDB_QRequestQueuedCB_instance();
         }
     } catch (...) { throw; }

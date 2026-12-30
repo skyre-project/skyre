@@ -9,7 +9,7 @@ namespace {
 // Struct_140d0f790_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f790_v14 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f790_v14) == 0x14, "Struct_140d0f790_v14 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d0f790_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f790_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f790_v16) == 0x14, "Struct_140d0f790_v16 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d0f790_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f790_v23 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f790_v23) == 0x14, "Struct_140d0f790_v23 layout");
 }
@@ -71,7 +71,7 @@ extern "C" char sub_140d0f790(GASFnCall* fnCall) {
             GASValue_DropRefs((unsigned char*)result);
             result->unk08 = resultValueAgain;
             result->unk00 = 2;
-            if (--nameNode->unk10 == 0)
+            if (--nameNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)nameNode);
             GASValue_dtor((char*)buffer);
         } else {
@@ -84,9 +84,9 @@ extern "C" char sub_140d0f790(GASFnCall* fnCall) {
         if ((pr.f & 2) == 0) {
             Struct_140d0f790_v14* object = (Struct_140d0f790_v14*)pr.a;
             if (object) {
-                int unk10 = object->unk10;
+                int unk10 = object->refCount;
                 if (unk10 & 0x3FFFFFF) {
-                    object->unk10 = unk10 - 1;
+                    object->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                     secondHeld = pr.f;
                 }
@@ -96,9 +96,9 @@ extern "C" char sub_140d0f790(GASFnCall* fnCall) {
         if ((secondHeld & 1) == 0) {
             Struct_140d0f790_v16* object = (Struct_140d0f790_v16*)pr.b;
             if (object) {
-                int t = object->unk10;
+                int t = object->refCount;
                 if (t & 0x3FFFFFF) {
-                    object->unk10 = t - 1;
+                    object->refCount = t - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 }
             }

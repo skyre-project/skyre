@@ -5,15 +5,15 @@ namespace {
 // Struct_14101bc90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101bc90_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    long long unk18;                    // 18
+    unsigned char primaryAllocator[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long primaryEntries;                    // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int primaryCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    long long unk38;                    // 38
+    unsigned char secondaryAllocator[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long secondaryEntries;                    // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int secondaryCount;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_14101bc90_self) == 0x50, "Struct_14101bc90_self layout");
@@ -25,16 +25,16 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (low) *
 extern "C" void sub_14101bc90(Struct_14101bc90_self* self /* src: GUESS (medium) */) {
     try {
         // Clear each scrap array only when its head pointer is non-null.
-        if (self->unk38) {
-            BSScrapArrayAllocator_Deallocate(&self->unk30);
-            self->unk48 = 0;
+        if (self->secondaryEntries) {
+            BSScrapArrayAllocator_Deallocate(&self->secondaryAllocator);
+            self->secondaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk48);
-        if (self->unk18) {
-            BSScrapArrayAllocator_Deallocate(&self->unk10);
-            self->unk28 = 0;
+        BSTArrayBase_dtor_e0ca0(&self->secondaryCount);
+        if (self->primaryEntries) {
+            BSScrapArrayAllocator_Deallocate(&self->primaryAllocator);
+            self->primaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk28);
+        BSTArrayBase_dtor_e0ca0(&self->primaryCount);
     } catch (...) {
         throw;
     }

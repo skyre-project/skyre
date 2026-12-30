@@ -95,7 +95,7 @@ namespace {
 struct Struct_1402e57b0_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1402e57b0_node) == 0x48, "Struct_1402e57b0_node layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_1402e57b0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e57b0_container {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -115,7 +115,7 @@ namespace {
 struct Struct_1402e57b0_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* havokEntity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e57b0_obj) == 0x18, "Struct_1402e57b0_obj layout");
 }
@@ -350,12 +350,12 @@ namespace {
 // Struct_1402ef0c0_xform: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ef0c0_xform {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float centerX;                        // 18  src: GUESS (medium)
+    float centerY;                        // 1C  src: GUESS (medium)
+    float centerZ;                        // 20  src: GUESS (medium)
+    float extentX;                        // 24  src: GUESS (medium)
+    float extentY;                        // 28  src: GUESS (medium)
+    float extentZ;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ef0c0_xform) == 0x30, "Struct_1402ef0c0_xform layout");
 }
@@ -757,7 +757,7 @@ bool TESObjectREFR::IsHavokStillActive(void* node__p) {
     if (!node)
         return false;
 
-    Struct_1402e57b0_obj* obj = (Struct_1402e57b0_obj*)node->unk40;  // src: GUESS (medium)
+    Struct_1402e57b0_obj* obj = (Struct_1402e57b0_obj*)node->collisionObject;  // src: GUESS (medium)
     if (obj) {
         Struct_1402e57b0_listNode* listNode = (Struct_1402e57b0_listNode*)((void* (*)(void*))((void**)obj->unk00)[2])(obj);  // src: GUESS (medium)
         bool found = false;  // src: GUESS (medium)
@@ -768,9 +768,9 @@ bool TESObjectREFR::IsHavokStillActive(void* node__p) {
             }
             listNode = listNode->next;
         }
-        if (found && obj->unk10) {
+        if (found && obj->havokEntity) {
             u64 tmp = 0;  // src: GUESS (low)
-            char* tagName = hkpEntity_isActive(obj->unk10, &tmp);  // src: GUESS (low)
+            char* tagName = hkpEntity_isActive(obj->havokEntity, &tmp);  // src: GUESS (low)
             if (*tagName != 0)
                 return true;
         }
@@ -781,7 +781,7 @@ bool TESObjectREFR::IsHavokStillActive(void* node__p) {
     if (container) {
         unsigned short cnt = container->count;  // src: GUESS (medium)
         for (unsigned int i = 0; i < cnt; i++) {  // src: GUESS (medium)
-            Opaque_1402e57b0_child* child = (Opaque_1402e57b0_child*)((char**)container->unk118)[(size_t)i];  // src: GUESS (medium)
+            Opaque_1402e57b0_child* child = (Opaque_1402e57b0_child*)((char**)container->children)[(size_t)i];  // src: GUESS (medium)
             if (TESObjectREFR_IsHavokStillActive((Struct_1402e57b0_node*)child))
                 return true;
         }
@@ -982,18 +982,18 @@ float* TESObjectREFR::GetBoundMax_1402ef0c0(float* out /* src: GUESS (high) */, 
         Struct_1402ef0c0_xform* xform = (Struct_1402ef0c0_xform*)obj->GetExtraData((long long*)BSBound_TagS);  // src: GUESS (medium) (block returned for obj, used as float fields)
         if (xform != 0) {
             float z, y, x;  // src: GUESS (low) (vector components of the block sums)
-            x = xform->unk18;
+            x = xform->centerX;
             g_TESObjectREFR_float = x;
-            y = xform->unk1C;
+            y = xform->centerY;
             g_TESObjectREFR_float_2 = y;
-            z = xform->unk20;
+            z = xform->centerZ;
             g_TESObjectREFR_float_3 = z;
-            x = x + xform->unk24;
+            x = x + xform->extentX;
             g_TESObjectREFR_float = x;
-            y = y + xform->unk28;
+            y = y + xform->extentY;
             out[0] = x;
             g_TESObjectREFR_float_2 = y;
-            z = z + xform->unk2C;
+            z = z + xform->extentZ;
             out[1] = y;
             g_TESObjectREFR_float_3 = z;
             out[2] = z;

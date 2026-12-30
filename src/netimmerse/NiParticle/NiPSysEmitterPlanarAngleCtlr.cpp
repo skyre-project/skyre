@@ -38,7 +38,7 @@ namespace {
 // Struct_140faee20_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faee20_ctx {
     unsigned char _pad_0[0x168];
-    Struct_140faee20_node* unk168;  // 168
+    Struct_140faee20_node* modifierList;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faee20_ctx) == 0x170, "Struct_140faee20_ctx layout");
 }
@@ -51,7 +51,7 @@ namespace {
 struct Struct_140faee20_node {
     Struct_140faee20_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140faee20_entry* unk10;  // 10
+    Struct_140faee20_entry* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faee20_node) == 0x18, "Struct_140faee20_node layout");
 }
@@ -61,7 +61,7 @@ namespace {
 struct Struct_140faee20_entry {
     Struct_140faee20_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faee20_entry) == 0x18, "Struct_140faee20_entry layout");
 }
@@ -134,15 +134,15 @@ bool NiPSysEmitterPlanarAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p
     SKD_FN(140faee20);
     Struct_140faee20_ctx* ctx = (Struct_140faee20_ctx*)ctx__p;
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx)) goto fail;
-    Struct_140faee20_node* node = ctx->unk168;  // src: GUESS (low)
+    Struct_140faee20_node* node = ctx->modifierList;  // src: GUESS (low)
     if (!node) goto fail;
     Struct_140faee20_entry* entry;  // src: GUESS (low)
     for (;;) {
         // walk the list until an entry whose +0x10 matches this controller's unk50
-        entry = node->unk10;
+        entry = node->modifier;
         node = node->next;
         if (entry) {
-            if ((char*)entry->unk10 == (char*)(*(void**)&this->modifierName)) break;
+            if ((char*)entry->name == (char*)(*(void**)&this->modifierName)) break;
         }
         if (!node) goto fail;
     }

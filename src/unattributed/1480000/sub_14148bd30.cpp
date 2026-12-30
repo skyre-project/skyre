@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14148bd30_node_unk00) == 0x14, "Struct_14148bd30_nod
 namespace {
 // Struct_14148bd30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148bd30_node {
-    Struct_14148bd30_node_unk00* unk00;  // 00
+    Struct_14148bd30_node_unk00* variableTable;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148bd30_node) == 0x8, "Struct_14148bd30_node layout");
 }
@@ -65,12 +65,12 @@ struct TempStr {
 extern "C" unsigned char sub_14148bd30(Stream** streams /* src: GUESS (medium) */, Struct_14148bd30_node* node /* src: GUESS (medium) */) {
     {
         // name string is copied into a temporary and written first
-        TempStr s((void* const*)&node->unk00->unk08);  // src: GUESS (medium)
+        TempStr s((void* const*)&node->variableTable->unk08);  // src: GUESS (medium)
         BSScript_ObjectBindPolicy_WriteString(*streams, (const char**)&s.ptr);
     }
 
     // 3-bit signed flag taken from the top bits of the 32-bit header word
-    char val = ((int)(node->unk00->unk10 << 29)) >> 29;  // src: GUESS (medium)
+    char val = ((int)(node->variableTable->unk10 << 29)) >> 29;  // src: GUESS (medium)
     Stream* st = *streams;  // src: GUESS (medium)
     if (st->flag18 && st->buf) {
         if (!BSStorage_PrepareStreamBuffer(st, 1)) {
@@ -81,12 +81,12 @@ extern "C" unsigned char sub_14148bd30(Stream** streams /* src: GUESS (medium) *
     }
 
     // 29-bit unsigned value is the header word shifted right by the 3-bit flag width
-    Stream_WriteU16(*streams, node->unk00->unk10 >> 3);
+    Stream_WriteU16(*streams, node->variableTable->unk10 >> 3);
 
     Stream* ctx[5];  // src: GUESS (low)
     ctx[0] = streams[0];
     ctx[1] = streams[1];
     ctx[2] = streams[2];
-    sub_14148c4b0((char*)node->unk00, ctx);
+    sub_14148c4b0((char*)node->variableTable, ctx);
     return 1;
 }

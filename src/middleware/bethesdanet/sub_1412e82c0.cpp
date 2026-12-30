@@ -19,7 +19,7 @@ namespace {
 // Struct_1412e82c0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412e82c0_ptr {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userKey;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e82c0_ptr) == 0x4C0, "Struct_1412e82c0_ptr layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1412e82c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e82c0_a3 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* collectionId;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e82c0_a3) == 0x28, "Struct_1412e82c0_a3 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1412e82c0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e82c0_mgr {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e82c0_mgr) == 0x1A78, "Struct_1412e82c0_mgr layout");
 }
@@ -138,21 +138,21 @@ extern "C" char* sub_1412e82c0(char* self /* src: GUESS (medium) */, unsigned lo
     } else {
         Holder h19;
         (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(factory, &h19);
-        ((Struct_1412e82c0_ptr*)h19.ptr)->unk4B8 = key;
+        ((Struct_1412e82c0_ptr*)h19.ptr)->userKey = key;
 
         structOutGuard registryGuard;
         bnet_UserRegistry_Find(&registryGuard.o, key);
 
         SP checkRef(registryGuard.o);
         if (std_shared_ptr_ReleaseAndTest(&checkRef)) {
-            char* s = info->unk20;
+            char* s = info->collectionId;
             if (s && *s != 0) {
                 void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
                 SP requestRef(registryGuard.o);
                 char* obj = bnet_Mods_UpdateCollectionPreferenceRequest_ctor(mem, &requestRef, (char*)info, &h19);
                 Holder h23(obj, (void (*)(char*))bnet_DeleteObject_d7b00);
                 Struct_1412e82c0_mgr* mgr = (Struct_1412e82c0_mgr*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(mgr->unk1A70, self, &h23);
+                bnet_Network_StartRequest(mgr->network, self, &h23);
                 if (h23.deleter) {
                     h23.deleter(h23.ptr);
                 }

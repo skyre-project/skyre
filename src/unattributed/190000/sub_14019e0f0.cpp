@@ -13,7 +13,7 @@ namespace {
 // Struct_14019e0f0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019e0f0_cursor {
     void* unk00;                        // 00
-    Struct_14019e0f0_cursor* unk08;     // 08
+    Struct_14019e0f0_cursor* next;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e0f0_cursor) == 0x10, "Struct_14019e0f0_cursor layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_14019e0f0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14019e0f0_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e0f0_list) == 0x10, "Struct_14019e0f0_list layout");
 }
@@ -32,23 +32,23 @@ extern "C" void* sub_14019e0f0(Struct_14019e0f0_list* list /* src: GUESS (medium
                                void* (*callback)(void*, void*)/* src: GUESS (medium) */,
                                Opaque_14019e0f0_callbackArg* callbackArg /* src: GUESS (medium) */) {
     Opaque_14019e0f0_ret* ret;  // src: GUESS (low)
-    Struct_14019e0f0_cursor* cursor = (Struct_14019e0f0_cursor*)list->unk08;  // src: GUESS (medium)
+    Struct_14019e0f0_cursor* cursor = (Struct_14019e0f0_cursor*)list->head;  // src: GUESS (medium)
     if (cursor) {
         do {
             Struct_14019e0f0_list* node = (Struct_14019e0f0_list*)cursor;  // src: GUESS (medium)
-            ret = (Opaque_14019e0f0_ret*)(&node->unk08);
-            cursor = (Struct_14019e0f0_cursor*)node->unk08;
-            node->unk08 = 0;  // unlink node from the list
+            ret = (Opaque_14019e0f0_ret*)(&node->head);
+            cursor = (Struct_14019e0f0_cursor*)node->head;
+            node->head = 0;  // unlink node from the list
             if (callback) {
-                ret = (Opaque_14019e0f0_ret*)(callback(list->unk08, callbackArg));
+                ret = (Opaque_14019e0f0_ret*)(callback(list->head, callbackArg));
             } else {
-                Struct_14019e0f0_cursor* head = (Struct_14019e0f0_cursor*)list->unk08;  // src: GUESS (medium)
+                Struct_14019e0f0_cursor* head = (Struct_14019e0f0_cursor*)list->head;  // src: GUESS (medium)
                 if (head) {
                     sub_14019e0f0((Struct_14019e0f0_list*)head, 0, 0);  // recursively free the head
                     ret = (Opaque_14019e0f0_ret*)(((void* (*)(char*, int))operator_delete_sized)((char*)head, 16));
                 }
             }
-            list->unk08 = cursor;
+            list->head = cursor;
         } while (cursor);
         list->unk00 = 0;
     } else {

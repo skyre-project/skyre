@@ -9,16 +9,16 @@
 namespace {
 // Struct_140eab4e0_pathPage_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140eab4e0_pathPage_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int firstPoint;                 // 00  src: GUESS (medium)
+    unsigned int pointCount;                 // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140eab4e0_page_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140eab4e0_page_el {
-    short unk00;                        // 00
-    short unk02;                        // 02
+    short x;                        // 00  src: GUESS (medium)
+    short y;                        // 02  src: GUESS (medium)
 };
 }
 extern "C" void sub_140eab4e0(Struct_140eab040* p /* src: GUESS (medium) */) {
@@ -37,9 +37,9 @@ extern "C" void sub_140eab4e0(Struct_140eab040* p /* src: GUESS (medium) */) {
         do {
             uint64_t slot = pathIdx & 0xF;  // src: GUESS (medium)
             char* pathPage = *ARRAY_ELEMENT(char*, pathTable, (pathIdx >> 4));  // src: GUESS (medium)
-            unsigned pointCount = *(unsigned*)&((Struct_140eab4e0_pathPage_el*)pathPage)[slot].unk04;  // src: GUESS (medium)
+            unsigned pointCount = *(unsigned*)&((Struct_140eab4e0_pathPage_el*)pathPage)[slot].pointCount;  // src: GUESS (medium)
             if (pointCount > 2) {
-                unsigned firstPoint = *(unsigned*)&((Struct_140eab4e0_pathPage_el*)pathPage)[slot].unk00;  // src: GUESS (medium)
+                unsigned firstPoint = *(unsigned*)&((Struct_140eab4e0_pathPage_el*)pathPage)[slot].firstPoint;  // src: GUESS (medium)
                 size_t remaining = pointCount;  // src: GUESS (medium)
                 char* pointPages = (char*)shape->unk40;  // src: GUESS (medium)
                 unsigned lastPoint = firstPoint + pointCount - 1;  // src: GUESS (medium)
@@ -50,8 +50,8 @@ extern "C" void sub_140eab4e0(Struct_140eab040* p /* src: GUESS (medium) */) {
                 do {
                     uint64_t off = pointIdx & 0x3F;  // src: GUESS (low)
                     char* page = *ARRAY_ELEMENT(char*, pagesCur, (pointIdx >> 6));  // src: GUESS (low)
-                    short px = *(short*)&((Struct_140eab4e0_page_el*)page)[off].unk00;  // src: GUESS (medium) (x)
-                    short py = *(short*)&((Struct_140eab4e0_page_el*)page)[off].unk02;  // src: GUESS (medium) (y)
+                    short px = *(short*)&((Struct_140eab4e0_page_el*)page)[off].x;  // src: GUESS (medium) (x)
+                    short py = *(short*)&((Struct_140eab4e0_page_el*)page)[off].y;  // src: GUESS (medium) (y)
                     short newMinX = px;  // src: GUESS (low)
                     if (px >= minX) newMinX = minX;
                     maxXOut = px;
@@ -66,7 +66,7 @@ extern "C" void sub_140eab4e0(Struct_140eab040* p /* src: GUESS (medium) */) {
                     maxY = newMaxY;
                     int crossA = px * (short)(prevPackedPt >> 16);  // src: GUESS (low)
                     int crossB = (short)prevPackedPt;  // src: GUESS (low)
-                    prevPackedPt = *(int*)&((Struct_140eab4e0_page_el*)page)[off].unk00;
+                    prevPackedPt = *(int*)&((Struct_140eab4e0_page_el*)page)[off].x;
                     int cross = crossB * py - crossA;  // src: GUESS (low)
                     minX = newMinX;
                     area += cross;

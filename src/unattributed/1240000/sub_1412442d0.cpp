@@ -8,11 +8,11 @@
 namespace {
 // Struct_1412442d0_targetData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412442d0_targetData {
-    int unk00;                          // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    int mode;                          // 00  src: GUESS (medium)
+    float targetX;                        // 04  src: GUESS (medium)
+    float targetY;                        // 08  src: GUESS (medium)
+    float targetZ;                        // 0C  src: GUESS (medium)
+    float heading;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412442d0_targetData) == 0x18, "Struct_1412442d0_targetData layout");
@@ -42,14 +42,14 @@ extern "C" void sub_1412442d0(Struct_1412442d0_targetData* targetData /* src: GU
     outAngles->z = rotation.z;
     *(uint64_t*)&outAngles->x = 0;
 
-    int mode = targetData->unk00;  // src: GUESS (medium)
+    int mode = targetData->mode;  // src: GUESS (medium)
     if (mode == 1) {
-        outAngles->z = targetData->unk10;
+        outAngles->z = targetData->heading;
     } else if ((unsigned int)(mode - 2) <= 1) {
         NiPoint3 diff;  // src: GUESS (medium)
-        float dx = targetData->unk04 - position.x;  // src: GUESS (medium)
-        float dy = targetData->unk08 - position.y;  // src: GUESS (medium)
-        float dz = targetData->unk0C - (position.z + heightOffset);  // src: GUESS (medium)
+        float dx = targetData->targetX - position.x;  // src: GUESS (medium)
+        float dy = targetData->targetY - position.y;  // src: GUESS (medium)
+        float dz = targetData->targetZ - (position.z + heightOffset);  // src: GUESS (medium)
         diff.x = dx;
         diff.y = dy;
         diff.z = dz;
@@ -60,7 +60,7 @@ extern "C" void sub_1412442d0(Struct_1412442d0_targetData* targetData /* src: GU
             // heading from the offset vector (GetHeadingAngle), wrapped to [-pi, pi] (WrapAngleToRange)
             outAngles->z = NiPoint3_GetZAngleFromVector(&diff.x);
             WrapAngleToRange(&outAngles->z, -3.1415927f, 3.1415927f);
-            if (targetData->unk00 == 2) {
+            if (targetData->mode == 2) {
                 // pitch only for mode 2; clamp arcsin input to [-1, 1]
                 float s = diff.z / dist;  // src: GUESS (medium)
                 float pitch;  // src: GUESS (medium)

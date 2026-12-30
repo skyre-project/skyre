@@ -6,14 +6,14 @@
 namespace {
 // Struct_140544a10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140544a10_self {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char innerArray[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_20[0x18];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char extraArray[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140544a10_self) == 0x40, "Struct_140544a10_self layout");
 }
@@ -23,15 +23,15 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* storage /* src: 
 
 extern "C" void sub_140544a10(Struct_140544a10_self* self /* src: GUESS (high) */) {
     try {
-        sub_140545070((int*)&self->unk18, 1);
-        BSTArrayBase_dtor_e0ca0(&self->unk38);
-        char* data = (char*)&self->unk08;  // src: GUESS (medium) inline storage unless the sign test selects the heap pointer
-        if (self->unk00 >= 0) data = (char*)self->unk08;
+        sub_140545070((int*)&self->innerArray, 1);
+        BSTArrayBase_dtor_e0ca0(&self->extraArray);
+        char* data = (char*)&self->entries;  // src: GUESS (medium) inline storage unless the sign test selects the heap pointer
+        if (self->capacity >= 0) data = (char*)self->entries;
         if (data) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->unk10 = 0;
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk10);
+        BSTArrayBase_dtor_e0ca0(&self->count);
     } catch (...) {
         throw;
     }

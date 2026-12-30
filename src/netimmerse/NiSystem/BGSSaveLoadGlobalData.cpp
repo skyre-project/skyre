@@ -91,7 +91,7 @@ namespace {
 // Struct_14061b9a0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061b9a0_item {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x20];
     float unk34;  // 34
 };
@@ -103,7 +103,7 @@ struct Struct_14061b9a0_node;
 namespace {
 // Struct_14061b9a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061b9a0_node {
-    void* unk00;                        // 00
+    void* modifier;                        // 00  src: GUESS (medium)
     Struct_14061b9a0_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061b9a0_node) == 0x10, "Struct_14061b9a0_node layout");
@@ -114,9 +114,9 @@ struct Struct_14061b9a0_info {
     unsigned char _pad_0[0x14];
     float strength;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    float unk20;                        // 20
+    float startTime;                        // 20  src: GUESS (medium)
     unsigned int modifierFlags;                 // 24  src: GUESS (low)
-    unsigned long long unk28;           // 28
+    unsigned long long sourceForm;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061b9a0_info) == 0x30, "Struct_14061b9a0_info layout");
 }
@@ -840,7 +840,7 @@ bool BGSSaveLoadGlobalData::SaveGlobalData(unsigned int auiGlobalDataType /* nam
             if (it == end)
                 break;
             Struct_14061b9a0_item* item = (Struct_14061b9a0_item*)*it;  // src: GUESS (low)
-            if (((item->unk10 >> 6) & 1) == 0) {
+            if (((item->formFlags >> 6) & 1) == 0) {
                 WriteForm((char*)apSaveGameBuffer, (unsigned long long)item, 0);
                 float value = item->unk34;  // src: GUESS (low)
                 WriteData((char*)apSaveGameBuffer, &value, 4, 4, 0);
@@ -860,17 +860,17 @@ bool BGSSaveLoadGlobalData::SaveGlobalData(unsigned int auiGlobalDataType /* nam
         Struct_14061b9a0_node* node = (Struct_14061b9a0_node*)&g_tes->activeImageSpaceModifiers;  // src: GUESS (low)
         if (node) {
             do {
-                char* item = (char*)node->unk00;  // src: GUESS (low)
+                char* item = (char*)node->modifier;  // src: GUESS (low)
                 if (item && (item[0x24] & 1) == 0) {
                     Struct_14061b9a0_info* info = (Struct_14061b9a0_info*)(*(char* (**)(char*))(*(char**)item + 0x138))(item);  // src: GUESS (low)
                     if (info) {
                         float strength = info->strength;  // src: GUESS (low)
                         WriteData((char*)apSaveGameBuffer, &strength, 4, 4, 0);
-                        float elapsed = g_Main_OnIdle_float - info->unk20;  // src: GUESS (low)
+                        float elapsed = g_Main_OnIdle_float - info->startTime;  // src: GUESS (low)
                         WriteData((char*)apSaveGameBuffer, &elapsed, 4, 4, 0);
                         unsigned int modifierFlags = info->modifierFlags;  // src: GUESS (low)
                         WriteData((char*)apSaveGameBuffer, &modifierFlags, 4, 4, 0);
-                        WriteForm((char*)apSaveGameBuffer, info->unk28, 0);
+                        WriteForm((char*)apSaveGameBuffer, info->sourceForm, 0);
                         ++count;
                     }
                 }

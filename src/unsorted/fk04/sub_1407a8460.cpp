@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1407a8460_p_2) == 0x20, "Struct_1407a8460_p_2 layout
 namespace {
 // Struct_1407a8460_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407a8460_p {
-    unsigned int unk00;                 // 00
+    unsigned int targetHandle;                 // 00  src: GUESS (low)
     float unk04;                        // 04
     float unk08;                        // 08
     float unk0C;                        // 0C
@@ -35,7 +35,7 @@ extern "C" float DAT_14331c460;
 
 extern "C" void* sub_1407a8460(Struct_1407a8460_p* self) {
     Struct_1407a8460_p* p = self;
-    p->unk00 = BSUntypedPointerHandle_16_10_hNull;
+    p->targetHandle = BSUntypedPointerHandle_16_10_hNull;
     p->unk04 = NiPoint3_ZERO;
     p->unk08 = g_HighProcessData_ctor_float;
     p->unk0C = g_HighProcessData_ctor_float_2;

@@ -19,7 +19,7 @@ namespace {
 // Struct_1401864f0_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401864f0_rhs {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* data;  // 10  src: GUESS (low) (field of ExtraRoomRefData)
 };
 static_assert(sizeof(Struct_1401864f0_rhs) == 0x18, "Struct_1401864f0_rhs layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1401864f0_rhs) == 0x18, "Struct_1401864f0_rhs layout
 namespace {
 // Struct_1401864f0_lhsNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401864f0_lhsNode {
-    unsigned int unk00;  // 00
+    unsigned int room;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     char* next;  // 08  src: GUESS (medium)
 };
@@ -38,11 +38,11 @@ namespace {
 // Struct_1401864f0_rhsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401864f0_rhsData {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20;                // 20
+    unsigned char linkedRooms[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraRoomRefDataBlock)
+    unsigned char isMasterRoom;                // 20  src: GUESS (low) (field of ExtraRoomRefDataBlock)
     unsigned char _pad_21[0x7];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* lightingTemplate;                        // 28  src: GUESS (low) (field of ExtraRoomRefDataBlock)
+    void* imageSpace;                        // 30  src: GUESS (low) (field of ExtraRoomRefDataBlock)
 };
 static_assert(sizeof(Struct_1401864f0_rhsData) == 0x38, "Struct_1401864f0_rhsData layout");
 }
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_1401864f0_rhsData) == 0x38, "Struct_1401864f0_rhsDat
 namespace {
 // Struct_1401864f0_rhsNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401864f0_rhsNode {
-    unsigned int unk00;  // 00
+    unsigned int room;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     char* next;  // 08  src: GUESS (medium)
 };
@@ -96,22 +96,22 @@ bool ExtraRoomRefData::IsNotEqual(BSExtraData* rhs /* src: GUESS (high) */) {
     SKD_FN(1401864f0);
     ExtraRoomRefDataBlock* lhsData = (ExtraRoomRefDataBlock*)this->data;  // src: GUESS (medium)
     bool differs = false;  // src: GUESS (medium)
-    Struct_1401864f0_rhsData* rhsData = (Struct_1401864f0_rhsData*)((Struct_1401864f0_rhs*)rhs)->unk10;  // src: GUESS (medium)
+    Struct_1401864f0_rhsData* rhsData = (Struct_1401864f0_rhsData*)((Struct_1401864f0_rhs*)rhs)->data;  // src: GUESS (medium)
     if (!lhsData) {
         if (!rhsData)
             return differs;  // src: GUESS (low)
         differs = true;
-    } else if (!rhsData || rhsData->unk20 != lhsData->isMasterRoom) {
+    } else if (!rhsData || rhsData->isMasterRoom != lhsData->isMasterRoom) {
         differs = true;
     }
     Struct_1401864f0_lhsNode* lhsNode = (Struct_1401864f0_lhsNode*)&lhsData->linkedRooms;  // src: GUESS (medium)
-    Struct_1401864f0_rhsNode* rhsNode = (Struct_1401864f0_rhsNode*)&rhsData->unk10;  // src: GUESS (medium)
+    Struct_1401864f0_rhsNode* rhsNode = (Struct_1401864f0_rhsNode*)&rhsData->linkedRooms;  // src: GUESS (medium)
     if ((lhsNode == 0) != (rhsNode == 0))
         return true;
     if (differs)
         return differs;  // src: GUESS (low)
     while (lhsNode && rhsNode) {
-        bool nodeDiffers = lhsNode->unk00 != rhsNode->unk00;  // src: GUESS (medium)
+        bool nodeDiffers = lhsNode->room != rhsNode->room;  // src: GUESS (medium)
         lhsNode = (Struct_1401864f0_lhsNode*)lhsNode->next;
         rhsNode = (Struct_1401864f0_rhsNode*)rhsNode->next;
         if (nodeDiffers)
@@ -119,7 +119,7 @@ bool ExtraRoomRefData::IsNotEqual(BSExtraData* rhs /* src: GUESS (high) */) {
         if (differs)
             return differs;  // src: GUESS (low)
     }
-    if (lhsData->lightingTemplate != rhsData->unk28)
+    if (lhsData->lightingTemplate != rhsData->lightingTemplate)
         return true;
-    return lhsData->imageSpace != rhsData->unk30;
+    return lhsData->imageSpace != rhsData->imageSpace;
 }

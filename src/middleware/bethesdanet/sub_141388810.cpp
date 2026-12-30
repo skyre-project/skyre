@@ -13,7 +13,7 @@ namespace {
 // Struct_141388810_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141388810_owner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141388810_owner) == 0x18, "Struct_141388810_owner layout");
 }
@@ -22,11 +22,11 @@ namespace {
 // Struct_141388810_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141388810_a1 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];           // 01  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
-    unsigned char unk18[0x50];          // 18  src: SHAPE (embedded object: address only)
-    long long unk68;                    // 68
+    unsigned char isPending[0x7];           // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char result[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long requestId;                    // 10  src: GUESS (low)
+    unsigned char handle[0x50];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long nextRefreshTime;                    // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141388810_a1) == 0x70, "Struct_141388810_a1 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_141388810_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141388810_next {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* prevLink;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141388810_next) == 0x18, "Struct_141388810_next layout");
 }
@@ -128,14 +128,14 @@ extern "C" void sub_141388810(Struct_141388810_a1* self /* src: GUESS (medium) *
     arg.ctrl = c2;
     long long* res = (long long*)bnet_Session_Refresh(f, (char*)&arg, (char*)req);
 
-    self->unk10 = res[1];
+    self->requestId = res[1];
     res[1] = -1;
-    long long* node = (long long*)&self->unk18;
+    long long* node = (long long*)&self->handle;
     std_shared_ptr_dtor_84e80((void**)node);
     Struct_141388810_owner* owner = (Struct_141388810_owner*)res[3];
     char* cur = (char*)owner;
     if (owner) {
-        bnet_CriticalSection_Lock(&owner->unk10);
+        bnet_CriticalSection_Lock(&owner->lock);
         cur = (char*)res[3];
     }
     node[1] = (long long)cur;
@@ -143,12 +143,12 @@ extern "C" void sub_141388810(Struct_141388810_a1* self /* src: GUESS (medium) *
     node[0] = (long long)next;
     node[2] = res[4];
     if (next)
-        next->unk10 = node;
+        next->prevLink = node;
     res[4] = 0;
     res[2] = 0;
     res[3] = 0;
     if (owner)
-        bnet_CriticalSection_Unlock(&owner->unk10);
+        bnet_CriticalSection_Unlock(&owner->lock);
     std_shared_ptr_dtor_84e80((void**)(f + 0x10));
 
     // request object teardown
@@ -162,10 +162,10 @@ extern "C" void sub_141388810(Struct_141388810_a1* self /* src: GUESS (medium) *
     if (mgr)
         mgr(at<void*>(req, 0x08));
 
-    char st = bnet_AsyncResult_IsSet((char*)&self->unk08);
+    char st = bnet_AsyncResult_IsSet((char*)&self->result);
     _InterlockedExchange8((char*)self, st);
-    _InterlockedExchange8((char*)&self->unk01, *(volatile char*)self == 0);
-    self->unk68 = DAT_1420d6040 * 1000000000LL + now;
+    _InterlockedExchange8((char*)&self->isPending, *(volatile char*)self == 0);
+    self->nextRefreshTime = DAT_1420d6040 * 1000000000LL + now;
 
     // destroy the by-value shared_ptr parameter
     RefBlock* c = session->ctrl;

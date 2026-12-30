@@ -83,7 +83,7 @@ namespace {
 // Struct_140fd6a60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd6a60_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd6a60_entry) == 0x28, "Struct_140fd6a60_entry layout");
 }
@@ -91,8 +91,8 @@ namespace {
 // Struct_140fd6a60_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd6a60_table {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x40];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
+    unsigned char loader[0x40];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entryDatabase[0x8];          // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd6a60_table) == 0x118, "Struct_140fd6a60_table layout");
 }
@@ -121,18 +121,18 @@ namespace {
 // Struct_140fd7a40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd7a40_entry {
     long long movedVal;                    // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd7a40_entry) == 0x10, "Struct_140fd7a40_entry layout");
 }
 namespace {
 // Struct_140fd7a40_smallArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd7a40_smallArr {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd7a40_smallArr) == 0x30, "Struct_140fd7a40_smallArr layout");
 }
@@ -285,9 +285,9 @@ void BSTextureDB__QueuedHandles::AddRequest_140fd6a60(s64* keyPtr /* src: GUESS 
     long long shifted = (long long)(self->unk10) >> 16;  // src: GUESS (low)
     Struct_140fd6a60_table* table = (Struct_140fd6a60_table*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (medium) global resolver table
     if (*keyPtr) {
-        Struct_140fd6a60_entry* entry = (Struct_140fd6a60_entry*)BSResource_EntryDB_FindEntryAddRef(&table->unk110, sub_140ec8ed0((char*)(*keyPtr)));  // src: GUESS (medium) lookup in primary map
+        Struct_140fd6a60_entry* entry = (Struct_140fd6a60_entry*)BSResource_EntryDB_FindEntryAddRef(&table->entryDatabase, sub_140ec8ed0((char*)(*keyPtr)));  // src: GUESS (medium) lookup in primary map
         if (!entry) {
-            Struct_140fd6a60* entry2 = (Struct_140fd6a60*)BSResource_ConcurrentCache_GetOrCreate(&table->unk110, sub_140ec8ed0((char*)(*keyPtr)));  // src: GUESS (medium) fallback lookup
+            Struct_140fd6a60* entry2 = (Struct_140fd6a60*)BSResource_ConcurrentCache_GetOrCreate(&table->entryDatabase, sub_140ec8ed0((char*)(*keyPtr)));  // src: GUESS (medium) fallback lookup
             entry = (Struct_140fd6a60_entry*)entry2;
             if (!entry2) {
                 ReleasePooledNodeRef((NiRefObject*)handle);
@@ -295,10 +295,10 @@ void BSTextureDB__QueuedHandles::AddRequest_140fd6a60(s64* keyPtr /* src: GUESS 
             }
             if (!entry2->unk20) {
                 Guard21 g;
-                BSResource_CreateEntryStream((BPlusTreeCursorState*)(g.buf + 8), (char*)(*keyPtr), &entry->unk20, &flagB);
+                BSResource_CreateEntryStream((BPlusTreeCursorState*)(g.buf + 8), (char*)(*keyPtr), &entry->stream, &flagB);
             }
         }
-        int dispatchResult = ((unsigned int (*)(BSResourceLoaderContext* self /* src: GUESS (low) */, const char* name /* src: GUESS (low) */, void* ent /* src: GUESS (low) */, void* out /* src: GUESS (low) */, int flag /* src: GUESS (low) */, void* arg /* src: GUESS (low) */))BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry)((BSResourceLoaderContext*)&table->unkD0, 0, entry, &handle, (unsigned int)(unsigned char)shifted, &vout);  // src: GUESS (medium) dispatch result code
+        int dispatchResult = ((unsigned int (*)(BSResourceLoaderContext* self /* src: GUESS (low) */, const char* name /* src: GUESS (low) */, void* ent /* src: GUESS (low) */, void* out /* src: GUESS (low) */, int flag /* src: GUESS (low) */, void* arg /* src: GUESS (low) */))BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry)((BSResourceLoaderContext*)&table->loader, 0, entry, &handle, (unsigned int)(unsigned char)shifted, &vout);  // src: GUESS (medium) dispatch result code
         if (dispatchResult == 6) {
             BSResource_IEntryDB_QRequestQueuedCB_instance();
             vout.q = 0;
@@ -355,15 +355,15 @@ void BSTextureDB__QueuedHandles::AddEntry(u64* slot /* src: GUESS (medium) */, b
             allocator.arr = smallArr;
             unsigned slotIdx;  // src: GUESS (medium)
             try {
-                slotIdx = BSTArrayBase_AddUninitialized(&smallArr->unk28, &allocator, smallArr->unk00 & 0x7fffffffu, 0x10);
+                slotIdx = BSTArrayBase_AddUninitialized(&smallArr->count, &allocator, smallArr->capacity & 0x7fffffffu, 0x10);
             } catch (...) { throw; }
             allocator.vtbl = vtbl_1417e1408;
             // sign bit of count selects inline storage (+8) or heap pointer (+8 deref)
-            char* elems = ((int)smallArr->unk00 < 0) ? (char*)&smallArr->unk08 : smallArr->unk08;  // src: GUESS (medium)
+            char* elems = ((int)smallArr->capacity < 0) ? (char*)&smallArr->entries : smallArr->entries;  // src: GUESS (medium)
             Struct_140fd7a40_entry* entry = &((Struct_140fd7a40_entry*)elems)[(unsigned long long)slotIdx];  // src: GUESS (medium)
             entry->movedVal = (long long)movedVal;
             movedVal = 0;
-            BSFixedString_ctor_b1040(&entry->unk08, &handle.h);
+            BSFixedString_ctor_b1040(&entry->name, &handle.h);
         }
         ReleasePooledNodeRef(movedVal);
         if (flag) self->busyCount += 1;

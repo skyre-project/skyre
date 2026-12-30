@@ -15,13 +15,13 @@ namespace {
 // Struct_14045f240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14045f240_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // +08
-    void* unk10;  // +10
-    void* unk18;  // +18
-    void* unk20;  // +20
-    unsigned int unk28;  // 28
+    void* activateItem;  // +08  src: GUESS (low) (field of BGSProcedureActivateExecState)
+    void* activateObject;  // +10  src: GUESS (low) (field of BGSProcedureActivateExecState)
+    void* location;  // +18  src: GUESS (low) (field of BGSProcedureActivateExecState)
+    void* request;  // +20  src: GUESS (low) (field of BGSProcedureActivateExecState)
+    unsigned int numToActivate;  // 28  src: GUESS (low) (field of BGSProcedureActivateExecState)
     unsigned char _pad_2C[0x4];
-    unsigned short unk30;  // 30
+    unsigned short activateAnim;  // 30  src: GUESS (low) (field of BGSProcedureActivateExecState)
     unsigned char _pad_32[0x2];
 };
 static_assert(sizeof(Struct_14045f240_self) == 0x38, "Struct_14045f240_self layout");
@@ -65,12 +65,12 @@ BGSProcedureActivateExecState* BGSProcedureActivateExecState::Construct_14045f24
     SKD_FN(14045f240);
     Struct_14045f240_self* self /* src: GUESS (high) */ = (Struct_14045f240_self*)this;
     ((void**)self)[0] = BGSProcedureActivateExecState_vftable;  // vtable pointer
-    self->unk08 = nullptr;
-    self->unk10 = nullptr;
-    self->unk18 = nullptr;
-    self->unk20 = nullptr;
+    self->activateItem = nullptr;
+    self->activateObject = nullptr;
+    self->location = nullptr;
+    self->request = nullptr;
     *(unsigned*)&((BGSProcedureActivateExecState*)self)->activateAnimTimer = 0;  // src: GUESS (confidence: medium) (read off the code: member BGSProcedureActivateExecState)
-    self->unk30 = 0;
-    self->unk28 = 0xffffffffu;  // -1 as "unset" sentinel
+    self->activateAnim = 0;
+    self->numToActivate = 0xffffffffu;  // -1 as "unset" sentinel
     return (BGSProcedureActivateExecState*)self;  // src: GUESS (low)
 }

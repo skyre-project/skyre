@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_141612ed0_record_2) == 0x18, "Struct_141612ed0_recor
 namespace {
 // Struct_141612ed0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141612ed0_record {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float current;                        // 00  src: GUESS (medium)
+    float start;                        // 04  src: GUESS (medium)
     float negDelta;                        // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int curve;                          // 0C  src: GUESS (medium)
     int flags;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -30,22 +30,22 @@ extern "C" bool sub_141612ed0(Struct_141612df0* self /* src: GUESS (medium) */, 
     int newCount = stackCount - 1;  // src: GUESS (medium)
     if (newCount < 0) {
         // Underflow: emit a float record from the current value and the per-step delta.
-        float savedX = record->unk00;  // src: GUESS (low)
+        float savedX = record->current;  // src: GUESS (low)
         int flags = 0x3E800000;  // src: GUESS (low)
         float negDelta = -((float)stackCount * self->unk7C);  // src: GUESS (low)
         float newX;  // src: GUESS (low)
-        if (record->unk00 == negDelta) {
+        if (record->current == negDelta) {
             flags = 0;
             newX = -((float)stackCount * self->unk7C);
         } else {
-            newX = record->unk00;
+            newX = record->current;
         }
-        record->unk00 = newX;
+        record->current = newX;
         *(unsigned long long*)((Struct_141612ed0_record_2*)record)->unk14 = 0;
-        record->unk04 = savedX;
+        record->start = savedX;
         record->negDelta = negDelta;
         record->flags = flags;
-        record->unk0C = 1;
+        record->curve = 1;
         return true;
     }
     if (newCount != stackCount) {

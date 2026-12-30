@@ -7,8 +7,8 @@ namespace {
 // Struct_1405a99f0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405a99f0_refCounted {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a99f0_refCounted) == 0x10, "Struct_1405a99f0_refCounted layout");
 }
@@ -19,10 +19,10 @@ extern "C" char sub_1405a99f0(Struct_140575800* handle /* src: GUESS (medium) */
     int typeTag = handle->unk00->unk18;  // src: GUESS (medium)
     if (typeTag == 0 || typeTag == 0x6f || typeTag == 0x24) {
         Struct_1405a99f0_refCounted* refCounted = (Struct_1405a99f0_refCounted*)handle->unk08;  // src: GUESS (medium)
-        if (refCounted && !_InterlockedDecrement((volatile long*)&refCounted->unk08)) {
+        if (refCounted && !_InterlockedDecrement((volatile long*)&refCounted->useCount)) {
             // last strong ref: destroy object, then drop weak ref
             (*(void (**)(void*))(refCounted->unk00))(refCounted);
-            if (_InterlockedExchangeAdd((volatile long*)&refCounted->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&refCounted->weakCount, -1) == 1)
                 (*(void (**)(void*))(((char*)refCounted->unk00) + 8))(refCounted);
         }
         return 1;

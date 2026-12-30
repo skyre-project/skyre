@@ -5,7 +5,7 @@ namespace {
 // Struct_14041e000_records_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_14041e000_records_el {
     unsigned char unk00[0xC];           // 00
-    float unk0C;                        // 0C
+    float sortKey;                        // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];         // 10
 };
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14041e000_hiRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041e000_hiRec {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float tieKey;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14041e000_hiRec) == 0x10, "Struct_14041e000_hiRec layout");
@@ -51,7 +51,7 @@ struct Struct_14041e000_self {
     unsigned char _pad_0[0x8];
     Struct_14041e000_unk08_el* records;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14041e000_self) == 0x20, "Struct_14041e000_self layout");
@@ -85,10 +85,10 @@ extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* 
                 records = (char*)self->records;
                 pivotKey = pivotRec->pivotKey;
                 for (;;) {
-                    curKey = ((Struct_14041e000_records_el*)records)[rightScan].unk0C;
+                    curKey = ((Struct_14041e000_records_el*)records)[rightScan].sortKey;
                     hiRec = (Struct_14041e000_hiRec*)&((Struct_14041e000_records_el*)records)[rightScan];
                     if (curKey == pivotKey)
-                        cmp = !(pivotTie->unk08 >= hiRec->unk08);
+                        cmp = !(pivotTie->tieKey >= hiRec->tieKey);
                     else
                         cmp = pivotKey < curKey;  // src: GUESS (low)
                     if (!cmp) break;
@@ -97,10 +97,10 @@ extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* 
                     if (nextIdx <= (unsigned int)lowScan) goto LAB_14041e0b2;
                 }
                 for (;;) {
-                    curKey = ((Struct_14041e000_records_el*)records)[lowScan].unk0C;
+                    curKey = ((Struct_14041e000_records_el*)records)[lowScan].sortKey;
                     loRec = (Struct_14041e000_hiRec*)&((Struct_14041e000_records_el*)records)[lowScan];
                     if (curKey == pivotKey)
-                        cmp = !(pivotTie->unk08 >= loRec->unk08);
+                        cmp = !(pivotTie->tieKey >= loRec->tieKey);
                     else
                         cmp = pivotKey < curKey;  // src: GUESS (low)
                     if (cmp) break;
@@ -115,5 +115,5 @@ extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* 
         split = rightScan;
         MemSwapViaTemp((self->records)[left].unk00, (self->records)[rightScan].unk00, swapTmpB, 0x18);
         if (split != 0) sub_14041e000(self, sortContext, left, split - 1);
-    } while (split < (unsigned int)(self->unk18 - 1) && (split = split + 1, split < hi));
+    } while (split < (unsigned int)(self->count - 1) && (split = split + 1, split < hi));
 }

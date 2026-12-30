@@ -15,7 +15,7 @@ struct Struct_140ac6930_self {
     unsigned char _pad_18[0x2];
     unsigned char unk1A;  // 1A
     unsigned char _pad_1B[0x1];
-    bool unk1C;                         // 1C
+    bool isKeyframed;                         // 1C  src: GUESS (medium)
     unsigned char unk1D;                // 1D
     unsigned char _pad_1E[0x5E];
     unsigned int unk7C;  // 7C
@@ -31,7 +31,7 @@ extern "C" hkbRagdollDriver* sub_140ac6930(hkbRagdollDriver* self, void* a2, boo
     *(uint32_t*)&self->memSizeAndFlags = 0x1FFFF;
     (*(void**)self) = vtbl_1419c07b0;
     *(uint32_t*)&self->unk10 = 0;
-    ((Struct_140ac6930_self*)self)->unk1C = keyframed;
+    ((Struct_140ac6930_self*)self)->isKeyframed = keyframed;
     ((Struct_140ac6930_self*)self)->unk1D = 0;
     _mm_store_ps((float*)&self->unk20, _mm_setzero_ps());
     _mm_store_ps((float*)&self->unk30, kVec4_0_0_0_1_copy2);

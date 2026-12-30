@@ -5,13 +5,13 @@
 namespace {
 // Struct_1412f9f40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f9f40_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* begin;                        // 00  src: GUESS (low)
+    void* end;                        // 08  src: GUESS (low)
+    void* capacityEnd;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x208];
-    void* unk220;                       // 220
-    void* unk228;                       // 228
-    void* unk230;                       // 230
+    void* otherBegin;                       // 220  src: GUESS (low)
+    void* otherEnd;                       // 228  src: GUESS (low)
+    void* otherCapacityEnd;                       // 230  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f9f40_a1) == 0x238, "Struct_1412f9f40_a1 layout");
 }
@@ -20,21 +20,21 @@ extern "C" void* DAT_143356370;
 
 extern "C" void sub_1412f9f40(Struct_1412f9f40_a1* self /* src: GUESS (medium) */) {
     try {
-        void* p = self->unk220;
+        void* p = self->otherBegin;
         if (p) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
-            self->unk220 = 0;
-            self->unk228 = 0;
-            self->unk230 = 0;
+            self->otherBegin = 0;
+            self->otherEnd = 0;
+            self->otherCapacityEnd = 0;
         }
-        p = self->unk00;
+        p = self->begin;
         if (p) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
-            self->unk00 = 0;
-            self->unk08 = 0;
-            self->unk10 = 0;
+            self->begin = 0;
+            self->end = 0;
+            self->capacityEnd = 0;
         }
     } catch (...) {
         throw;

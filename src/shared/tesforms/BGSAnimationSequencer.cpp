@@ -11,10 +11,10 @@ namespace {
 // Struct_1401f3ad0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f3ad0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    int unk14;                          // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned char sequences[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int capacity;                          // 14  src: GUESS (medium)
+    unsigned int freeCount;                 // 18  src: GUESS (low)
+    unsigned int freeIndex;                 // 1C  src: GUESS (low)
     unsigned char _pad_20[0x10];
     void* entries;  // 30  src: GUESS (low)
 };
@@ -62,10 +62,10 @@ void BGSAnimationSequencer::Destruct_1401f3ad0() {
     unsigned liveCount;  // src: GUESS (low) (count written to +0x18 and +0x1c)
     // a null array has nothing to destroy; only the count is reset
     if (entries == 0) {
-        self->unk14 = 0;
+        self->capacity = 0;
         liveCount = 0;
     } else {
-        int remaining = self->unk14;  // src: GUESS (medium) (entry count at +0x14)
+        int remaining = self->capacity;  // src: GUESS (medium) (entry count at +0x14)
         liveCount = 0;
         if (remaining != 0) {
             do {
@@ -73,12 +73,12 @@ void BGSAnimationSequencer::Destruct_1401f3ad0() {
                 entries->~En23();
                 entries = entries + 1;
             } while (remaining != 0);
-            liveCount = self->unk14;
+            liveCount = self->capacity;
         }
     }
-    self->unk18 = liveCount;
-    self->unk1C = liveCount;
-    ClearEntriesAndFreeBuffer(&self->unk10);
+    self->freeCount = liveCount;
+    self->freeIndex = liveCount;
+    ClearEntriesAndFreeBuffer(&self->sequences);
 }
 
 // sub_1401f3c40  name: BGSAnimationSequencer::TriggerNextAnim  // src: LE_MAP (?TriggerNextAnim@BGSAnimationSequencer@@SAPAVBGSActionData@@ABUBSAnimationGraphEvent@@PAV?$BSTEventSource@UBSAnimationGraphEvent@@@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

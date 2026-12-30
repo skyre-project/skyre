@@ -59,8 +59,8 @@ namespace {
 // Struct_140937570_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140937570_base {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char messageType[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char questKey[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140937570_base) == 0x50, "Struct_140937570_base layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140937570_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140937570_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char musicTrack[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140937570_p) == 0x28, "Struct_140937570_p layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140937570_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140937570_data {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char stringPairs[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140937570_data) == 0x30, "Struct_140937570_data layout");
 }
@@ -105,9 +105,9 @@ namespace {
 // Struct_140937570_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140937570_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140937570_arr) == 0x18, "Struct_140937570_arr layout");
 }
@@ -701,8 +701,8 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
     if (key && this->queue.size) {
         Struct_140937570_base* base = (Struct_140937570_base*)this->queue.data;
         unsigned n = this->queue.size;
-        char* t = (char*)&base->unk40;
-        char* k = (char*)&base->unk48;
+        char* t = (char*)&base->messageType;
+        char* k = (char*)&base->questKey;
         unsigned i = 0;
         do {
             if (*(unsigned long long*)k == key && *(unsigned*)t - 0xe <= 2) {
@@ -732,7 +732,7 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
         else if (ty == 0x13)
             BSString_Set_0d710(&tB, sHUDFailed, 0);
         unsigned idx = hasKeyMatch ? keyIdx : typeIdx;
-        BSTArray_BSStringPair_Push((char*)&((Struct_140937570_unk28_el*)(((Struct_140937570_data*)this->queue.data)->unk28))[idx], &tp);
+        BSTArray_BSStringPair_Push((char*)&((Struct_140937570_unk28_el*)(((Struct_140937570_data*)this->queue.data)->stringPairs))[idx], &tp);
         FreeBlockAndNull((void**)&tB);
         FreeBlockAndNull((void**)&tA);
         return 1;
@@ -828,7 +828,7 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
         break;
     case 0x1A: {
         Struct_140937570_p* p = (Struct_140937570_p*)BGSDefaultObjectManager_GetDefaultObject(9);
-        char* musicTrack = p ? (char*)&p->unk20 : nullptr;
+        char* musicTrack = p ? (char*)&p->musicTrack : nullptr;
         if ((char*)g_pBSMusicManager->current != musicTrack) {
             switch (msgRec->typeData) {
             case 1:
@@ -862,7 +862,7 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
         HeapFunctor f;
         f.vtbl = vtbl_1417e16e8;
         f.arr = arr;
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &f, arr->unk08, 0x60);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 0x60);
         if (idx != 0xFFFFFFFFu)
             sub_14093ae60(arr, idx, 1, &rec);
     }

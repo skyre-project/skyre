@@ -41,7 +41,7 @@ namespace {
 // Struct_140fee650_DAT_1420cf7a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fee650_DAT_1420cf7a0 {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isEnabled;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fee650_DAT_1420cf7a0) == 0x9, "Struct_140fee650_DAT_1420cf7a0 layout");
 }
@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_140fee650_elements_unk00) == 0xF5, "Struct_140fee650
 namespace {
 // Struct_140fee650_elements: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fee650_elements {
-    Struct_140fee650_elements_unk00* unk00;  // 00
+    Struct_140fee650_elements_unk00* sceneObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fee650_elements) == 0x8, "Struct_140fee650_elements layout");
 }
@@ -295,16 +295,16 @@ void BSCullingProcess::ProcessObjectArray(Struct_140fee650* objectArray__p, NiCa
     SKD_FN(140fee650);
     Struct_140fee650* objectArray /* src: GUESS (medium) */ = objectArray__p;
     // enablePlaneOptimization @ 0x120, written as a raw byte from the setting
-    *(char*)&this->enablePlaneOptimization = ((Struct_140fee650_DAT_1420cf7a0*)Setting_bCullingJobEnablePlaneOptimization_General)->unk08;
+    *(char*)&this->enablePlaneOptimization = ((Struct_140fee650_DAT_1420cf7a0*)Setting_bCullingJobEnablePlaneOptimization_General)->isEnabled;
     char* queueOwner = g_BSCullingProcess_pBSCullingProcess;  // src: GUESS (low)
     if (queueMode) queueOwner = (char*)this;
     g_BSCullingProcess_pBSCullingProcess = queueOwner;
     unsigned int count = objectArray->unk10;  // src: GUESS (low)
     if (!count) return;
     Struct_140fee650_elements* elements = (Struct_140fee650_elements*)objectArray->unk00;  // src: GUESS (low)
-    if (!skipHidden || (elements->unk00->unkF4 & 1) == 0) {
+    if (!skipHidden || (elements->sceneObject->unkF4 & 1) == 0) {
         // vtbl slot 0x17 = Process2(this, camera, scene, visibleSet)
-        this->Process2(camera, (NiAVObject*)elements->unk00, 0);
+        this->Process2(camera, (NiAVObject*)elements->sceneObject, 0);
     }
     if (queueMode) {
         sub_140ebb430(&queueMode, g_BSCullingProcess_data);

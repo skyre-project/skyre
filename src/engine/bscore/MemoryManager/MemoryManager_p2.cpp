@@ -104,7 +104,7 @@ namespace {
 // Struct_14063b4b0_task: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063b4b0_task {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063b4b0_task) == 0x20, "Struct_14063b4b0_task layout");
 }
@@ -120,7 +120,7 @@ namespace {
 // Struct_14063b4b0_queueBase2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063b4b0_queueBase2 {
     unsigned char _pad_0[0x228];
-    unsigned char unk228[0x8];  // 228  src: SHAPE (embedded object: address only)
+    unsigned char activeBucket[0x8];  // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063b4b0_queueBase2) == 0x230, "Struct_14063b4b0_queueBase2 layout");
 }
@@ -629,8 +629,8 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
                     if (task == 0)
                         popped = false;
                     else {
-                        *headPtr = *(longlong*)task->unk18;
-                        *(ulonglong*)task->unk18 = 0;
+                        *headPtr = *(longlong*)task->next;
+                        *(ulonglong*)task->next = 0;
                         poppedTask = (longlong)task;
                         popped = true;
                         if (*headPtr == 0) lockWord->headPtr = headPtr;
@@ -658,8 +658,8 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
             uint bucket;  // src: GUESS (low)
             bool swapped;  // src: GUESS (low)
             do {
-                bucket = *(uint*)queueBase2->unk228;
-                swapped = (uint)_InterlockedCompareExchange((long*)&queueBase2->unk228, (bucket - 1) & 1, bucket) == bucket;
+                bucket = *(uint*)queueBase2->activeBucket;
+                swapped = (uint)_InterlockedCompareExchange((long*)&queueBase2->activeBucket, (bucket - 1) & 1, bucket) == bucket;
             } while (!swapped);
             longlong* headPtr = (longlong*)((longlong)queueBase2 + 0x200 + (ulonglong)bucket * 0x18);  // src: GUESS (medium)
             longlong poppedTask = 0;  // src: GUESS (low)
@@ -676,8 +676,8 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
                 if (task == 0)
                     popped = false;
                 else {
-                    *headPtr = *(longlong*)task->unk18;
-                    *(ulonglong*)task->unk18 = 0;
+                    *headPtr = *(longlong*)task->next;
+                    *(ulonglong*)task->next = 0;
                     poppedTask = (longlong)task;
                     popped = true;
                     if (*headPtr == 0) *(longlong**)((longlong)queueBase2 + 0x208 + (ulonglong)bucket * 0x18) = headPtr;

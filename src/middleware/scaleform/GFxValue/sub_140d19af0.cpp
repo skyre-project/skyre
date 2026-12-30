@@ -18,7 +18,7 @@ namespace {
 // Struct_140d19af0_movie: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d19af0_movie {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d19af0_movie) == 0x18, "Struct_140d19af0_movie layout");
 }
@@ -27,9 +27,9 @@ namespace {
 // Struct_140d19af0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d19af0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d19af0_obj) == 0x28, "Struct_140d19af0_obj layout");
 }
@@ -120,7 +120,7 @@ extern "C" void sub_140d19af0(GASFnCall* fn) {
     typedef char*(__fastcall * GetMovieFn)(char*);
     Struct_140d19af0_movie* movie = (Struct_140d19af0_movie*)(*(GetMovieFn*)(*(char**)unkE8 + 0xA8))(unkE8);
 
-    char* bag = (char*)&movie->unk10;
+    char* bag = (char*)&movie->stateBag;
     typedef RefObj*(__fastcall * GetStateFn)(char*, uint32_t);
     RefObj* state = (*(GetStateFn*)(*(char**)bag + 0x18))(bag, 0x1B);
     if (!state) {
@@ -130,8 +130,8 @@ extern "C" void sub_140d19af0(GASFnCall* fn) {
     char* textSlot = GASFnCall_Arg(fn, 0);
     Struct_140d19af0_obj* obj = (Struct_140d19af0_obj*)GASValue_ToObject(textSlot, (long long*)fn->Env);
     if (obj) {
-        obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
-        char* objIfc = (char*)&obj->unk20;
+        obj->refCount = (obj->refCount + 1) & 0x8FFFFFFFu;
+        char* objIfc = (char*)&obj->objectInterface;
 
         CandidateListStyle style;
         style.flags = 0;
@@ -222,9 +222,9 @@ extern "C" void sub_140d19af0(GASFnCall* fn) {
         GFxIMEManager_SetCandidateListStyle(state, &style);
         GASValue_dtor((char*)&val);
 
-        uint32_t rc = obj->unk10;
+        uint32_t rc = obj->refCount;
         if ((rc & 0x3FFFFFFu) != 0) {
-            obj->unk10 = rc - 1;
+            obj->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)obj);
         }
     }

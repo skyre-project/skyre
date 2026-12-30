@@ -8,8 +8,8 @@ struct Struct_141382650_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* heapBegin;                        // 20  src: GUESS (medium)
+    void* heapEnd;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     long long unk38;  // 38
 };
@@ -28,12 +28,12 @@ extern "C" void* sub_141382650(void* p, unsigned char flags /* src: GUESS (mediu
         Struct_141382650_self* self = (Struct_141382650_self*)p;
         self->unk00 = DAT_141afd418;
         self->unk18 = DAT_141afd468;
-        if (self->unk20 == self->unk28)
-            bnet_FixedVector_OwnedPointer_Destroy_Inline_82b50(&self->unk20);
+        if (self->heapBegin == self->heapEnd)
+            bnet_FixedVector_OwnedPointer_Destroy_Inline_82b50(&self->heapBegin);
         else
-            std_vector_clear_82fc0(&self->unk20);
+            std_vector_clear_82fc0(&self->heapBegin);
         self->unk38 = 0;
-        bnet_FixedVector_bnet_OwnedPointer_FreeBlock(&self->unk20);
+        bnet_FixedVector_bnet_OwnedPointer_FreeBlock(&self->heapBegin);
         self->unk00 = bnet_Job_vftable;
         if ((flags & 1) != 0)
             ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xe0);

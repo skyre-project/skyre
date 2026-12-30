@@ -6,7 +6,7 @@ namespace {
 // Struct_140152970_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140152970_mgr {
     unsigned char _pad_0[0x228];
-    unsigned int unk228;  // 228
+    unsigned int listSelector;  // 228  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140152970_mgr) == 0x22C, "Struct_140152970_mgr layout");
 }
@@ -17,7 +17,7 @@ struct Struct_140152970_rec {
     unsigned char _pad_0[0xC];
     int refcnt;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char nextLink[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140152970_rec) == 0x20, "Struct_140152970_rec layout");
 }
@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_140152970_rec) == 0x20, "Struct_140152970_rec layout
 namespace {
 // Struct_140152970_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140152970_arr {
-    int unk00;  // 00
+    int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int count;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_140152970_arr) == 0x30, "Struct_140152970_arr layout
 namespace {
 // Struct_140152970_freeList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140152970_freeList {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* tailLink;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140152970_freeList) == 0x18, "Struct_140152970_freeList layout");
 }
@@ -62,13 +62,13 @@ extern "C" void sub_140152970(Struct_140152970_arr* arr /* src: GUESS (medium) *
     long refcnt;  // src: GUESS (medium)
     unsigned int slot;  // src: GUESS (low)
 
-    entryCursor = (char**)&arr->unk08;
-    head = (char*)&arr->unk08;
-    if (arr->unk00 >= 0)
+    entryCursor = (char**)&arr->entries;
+    head = (char*)&arr->entries;
+    if (arr->capacityFlags >= 0)
         head = *entryCursor;
     if (head) {
         count = arr->count;
-        if (arr->unk00 >= 0)
+        if (arr->capacityFlags >= 0)
             entryCursor = (char**)*entryCursor;
         if (count) {
             do {
@@ -92,14 +92,14 @@ extern "C" void sub_140152970(Struct_140152970_arr* arr /* src: GUESS (medium) *
                     } while ((unsigned int)refcnt != 0x30000001);
 
                     // Pick one of two free-list heads (alternating by a counter parity), then spin-lock it.
-                    slot = ((mgr->unk228 + 1) & 1) + 0x15;
+                    slot = ((mgr->listSelector + 1) & 1) + 0x15;
                     freeList = &((Struct_140152970_freeList*)mgr)[(unsigned long long)slot];
                     while (_InterlockedCompareExchange((volatile long*)freeList, 1, 0))
                         Sleep(0);
                     _mm_mfence();
-                    *(char**)freeList->unk10 = (char*)rec;
-                    freeList->unk10 = &rec->unk18;
-                    freeList->unk00 = 0;
+                    *(char**)freeList->tailLink = (char*)rec;
+                    freeList->tailLink = &rec->nextLink;
+                    freeList->lock = 0;
                     _mm_mfence();
                 }
             LABEL_15:

@@ -47,14 +47,14 @@ namespace {
 // Struct_14155fd40_chain: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14155fd40_chain {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141560d10_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141560d10_arr_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char passGroup[0x30];  // 00  src: GUESS (low)
 };
 }
 
@@ -69,7 +69,7 @@ namespace {
 // Struct_141561650_rec_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141561650_rec_v {
     unsigned char _pad_0[0x26];
-    signed char unk26;  // 26
+    signed char recordFlags;  // 26  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141561650_rec_v) == 0x27, "Struct_141561650_rec_v layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_141560d10_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141560d10_data_el {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
+    unsigned int passCount;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];         // 2C
 };
 static_assert(sizeof(Struct_141560d10_data_el) == 0x30, "Struct_141560d10_data_el layout");
@@ -107,7 +107,7 @@ namespace {
 // Struct_14155fd40_freed: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_14155fd40_freed {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155fd40_freed) == 0x10, "Struct_14155fd40_freed layout");
 }
@@ -132,9 +132,9 @@ struct Struct_141561650_rec {
     long long unk08;                    // 08
     long long unk10;                    // 10
     unsigned char _pad_18[0x8];
-    float unk20;                        // 20
+    float depth;                        // 20  src: GUESS (medium)
     short unk24;                        // 24
-    signed char unk26;                  // 26
+    signed char recordFlags;                  // 26  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141561650_rec) == 0x28, "Struct_141561650_rec layout");
 }
@@ -1183,12 +1183,12 @@ char BSBatchRenderer::GetNextActivePassIndex(unsigned int* outKey /* src: GUESS 
     bool done;  // src: GUESS (low)
 
     node = (unsigned int*)*chain;
-    if (!node || (!*(void**)&((Struct_14155fd40_freed*)node)->unk08 && !*node))
+    if (!node || (!*(void**)&((Struct_14155fd40_freed*)node)->next && !*node))
         return 0;
     key = *node;
     *outKey = *node;
     while (key < self->currentFirstPass) {
-        node = *(unsigned int**)&((Struct_14155fd40_freed*)node)->unk08;
+        node = *(unsigned int**)&((Struct_14155fd40_freed*)node)->next;
         if (!node)
             return 0;
         key = *node;
@@ -1198,20 +1198,20 @@ char BSBatchRenderer::GetNextActivePassIndex(unsigned int* outKey /* src: GUESS 
         return 0;
     result = 0;
     if (!self->autoClearPasses) {
-        *chain = *(void**)&((Struct_14155fd40_chain*)(*chain))->unk08;
+        *chain = *(void**)&((Struct_14155fd40_chain*)(*chain))->next;
     } else {
         // Pop a node from the free list under a TLS-saved lock slot.
         freed = (char*)self->activePassIndexList.unk00;
         if (freed) {
-            self->activePassIndexList.unk00 = *(void**)&((Struct_14155fd40_freed*)freed)->unk08;
+            self->activePassIndexList.unk00 = *(void**)&((Struct_14155fd40_freed*)freed)->next;
             *(unsigned int*)&self->instanceRenderer = *(unsigned int*)freed;
-            *(void**)&((Struct_14155fd40_freed*)freed)->unk08 = nullptr;
+            *(void**)&((Struct_14155fd40_freed*)freed)->next = nullptr;
             {
                 TlsRestore restore;
                 core1_tlsAllocTag = 0x20;
                 void* lockRef;  // src: GUESS (medium)
                 BSAutoLock_BSSpinLock_ctor(&lockRef, g_BSBatchRenderer_RegisterPassCommon_data);
-                *(void**)&((Struct_14155fd40_freed*)freed)->unk08 = g_BSBatchRenderer_GeometryGroup_Render_data;
+                *(void**)&((Struct_14155fd40_freed*)freed)->next = g_BSBatchRenderer_GeometryGroup_Render_data;
                 g_BSBatchRenderer_GeometryGroup_Render_data = freed;
                 lockEntry = (clib::BSSpinLock*)(char*)lockRef;
                 if (lockEntry) {
@@ -1363,7 +1363,7 @@ void BSBatchRenderer::RegisterPassCommon(unsigned int* outFlags /* src: GUESS (m
 
     char* data = (char*)this->renderPass.data;
     unsigned int curIdx = *outIdx;
-    if (((Struct_141560d10_data_el*)data)[curIdx].unk28 == 0) {
+    if (((Struct_141560d10_data_el*)data)[curIdx].passCount == 0) {
         ListNode_141560d10* head = (ListNode_141560d10*)&this->instanceRenderer;
         if (key != 0) {
             ListNode_141560d10* curr = head;
@@ -1428,8 +1428,8 @@ char* BSBatchRenderer::StartGroupingAlphas(float* plane /* src: GUESS (medium) *
         float dist = (((NiAVObject*)basis)->world.rotate.entry[1][0] * plane[1] + ((NiAVObject*)basis)->world.rotate.entry[0][0] * plane[0]) + ((NiAVObject*)basis)->world.rotate.entry[2][0] * plane[2];  // src: GUESS (medium)
         if (subtractPlaneW)
             dist = dist - plane[3];
-        *(float*)&((Struct_141561650_rec*)rec)->unk20 = dist;
-        ((Struct_141561650_rec_v*)rec)->unk26 |= 1;
+        *(float*)&((Struct_141561650_rec*)rec)->depth = dist;
+        ((Struct_141561650_rec_v*)rec)->recordFlags |= 1;
         result = rec;
         (self->groupingAlphasCount)++;
     }

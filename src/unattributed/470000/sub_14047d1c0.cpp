@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14047d1c0_object) == 0x8, "Struct_14047d1c0_object l
 namespace {
 // Struct_14047d1c0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14047d1c0_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long creator;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047d1c0_entry) == 0x18, "Struct_14047d1c0_entry layout");
@@ -48,12 +48,12 @@ extern "C" long long sub_14047d1c0(void) {
             Struct_14047d1c0_entry* entry = (Struct_14047d1c0_entry*)(bucketTable + bucketIndex * 0x18);  // src: GUESS (medium)
             result = BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName;
             do {
-                if (entry->unk00 == BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName) goto found;
+                if (entry->key == BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName) goto found;
                 entry = (Struct_14047d1c0_entry*)entry->next;
             } while ((char*)entry != (char*)self->unk18);
             return result;
         found: {
-            Struct_14047d1c0_object* object = (Struct_14047d1c0_object*)entry->unk08;  // src: GUESS (medium)
+            Struct_14047d1c0_object* object = (Struct_14047d1c0_object*)entry->creator;  // src: GUESS (medium)
             if (object) {
                 Struct_14047d1c0_objVtbl* objVtbl = (Struct_14047d1c0_objVtbl*)object->unk00;  // src: GUESS (medium)
                 result = ((long long (*)(void*))objVtbl->unk08)(object);

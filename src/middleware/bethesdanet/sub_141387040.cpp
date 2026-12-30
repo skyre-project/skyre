@@ -7,12 +7,12 @@ namespace {
 // Struct_141387040_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387040_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x68];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char weakSession[0x68];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk98;                // 98
     unsigned char _pad_99[0x7];
-    unsigned long long unkA0;           // A0
-    void* unkA8;                        // A8
+    unsigned long long sessionTime;           // A0  src: GUESS (low)
+    void* otherSessionTime;                        // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141387040_a1) == 0xB0, "Struct_141387040_a1 layout");
 }
@@ -61,7 +61,7 @@ struct LockGuard {
 
 extern "C" void sub_141387040(Struct_141387040_a1* self /* src: GUESS (medium) */) {
     SharedPtr sp;
-    WeakPtr_Lock_132d0(&self->unk28, &sp);
+    WeakPtr_Lock_132d0(&self->weakSession, &sp);
     if (sp.ptr) {
         SharedPtr sp2 = {nullptr, nullptr};
         if (sp.rep) {
@@ -71,12 +71,12 @@ extern "C" void sub_141387040(Struct_141387040_a1* self /* src: GUESS (medium) *
         sp2.rep = sp.rep;
 
         {
-            LockGuard guard((char*)&self->unk90);
+            LockGuard guard((char*)&self->lock);
             self->unk98 = 0;
             unsigned long long tmp1;
-            self->unkA0 = *bnet_Session_GetTime800_Locked(sp2.ptr, &tmp1);
+            self->sessionTime = *bnet_Session_GetTime800_Locked(sp2.ptr, &tmp1);
             void* tmp2;
-            self->unkA8 = *(void**)bnet_Session_GetTime7F8_Locked(sp2.ptr, &tmp2);
+            self->otherSessionTime = *(void**)bnet_Session_GetTime7F8_Locked(sp2.ptr, &tmp2);
         }
     }
 }

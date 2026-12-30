@@ -3,16 +3,16 @@
 namespace {
 // Struct_1415b9280_zstream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415b9280_zstream {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* nextInput;                        // 00  src: GUESS (medium)
+    int availableInput;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    char* nextOutput;                        // 10  src: GUESS (medium)
+    int availableOutput;                          // 18  src: GUESS (medium)
+    int totalOutput;                          // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long allocFunction;                    // 30  src: GUESS (medium)
+    long long freeFunction;                    // 38  src: GUESS (medium)
+    long long opaqueContext;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415b9280_zstream) == 0x48, "Struct_1415b9280_zstream layout");
 }
@@ -27,18 +27,18 @@ extern "C" int deflateInit(void* strm, int level, const char* version, int size)
 extern "C" int sub_1415b9280(char* owner /* src: GUESS (low) */, int* streamState /* src: GUESS (low) */, Opaque_14159ba60_a2* input /* src: GUESS (medium) */, int availIn /* src: GUESS (medium) */, unsigned int level /* src: GUESS (medium) */) {
     char zstream[0x58];  // z_stream-like block, 0x58 bytes  // src: GUESS (medium)
     int initialValue = *streamState;  // src: GUESS (medium)
-    ((Struct_1415b9280_zstream*)zstream)->unk00 = input;
-    ((Struct_1415b9280_zstream*)zstream)->unk08 = availIn;
-    ((Struct_1415b9280_zstream*)zstream)->unk10 = owner;
-    ((Struct_1415b9280_zstream*)zstream)->unk18 = initialValue;
-    ((Struct_1415b9280_zstream*)zstream)->unk30 = 0;
-    ((Struct_1415b9280_zstream*)zstream)->unk38 = 0;
-    ((Struct_1415b9280_zstream*)zstream)->unk40 = 0;
+    ((Struct_1415b9280_zstream*)zstream)->nextInput = input;
+    ((Struct_1415b9280_zstream*)zstream)->availableInput = availIn;
+    ((Struct_1415b9280_zstream*)zstream)->nextOutput = owner;
+    ((Struct_1415b9280_zstream*)zstream)->availableOutput = initialValue;
+    ((Struct_1415b9280_zstream*)zstream)->allocFunction = 0;
+    ((Struct_1415b9280_zstream*)zstream)->freeFunction = 0;
+    ((Struct_1415b9280_zstream*)zstream)->opaqueContext = 0;
     int initRet = deflateInit(zstream, level, "1.2.7", 0x58);  // src: GUESS (medium)
     if (initRet == 0) {
         int finishRet = deflate(zstream, 4);  // flush=4 is Z_FINISH; src: GUESS (high)
         if (finishRet == 1) {
-            *streamState = ((Struct_1415b9280_zstream*)zstream)->unk1C;
+            *streamState = ((Struct_1415b9280_zstream*)zstream)->totalOutput;
             return deflateEnd(zstream);
         } else {
             deflateEnd(zstream);

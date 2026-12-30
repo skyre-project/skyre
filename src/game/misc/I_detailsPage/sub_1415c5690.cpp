@@ -18,7 +18,7 @@ namespace {
 struct Struct_1415c5690_strObj {
     Struct_1415c5690_strObj* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c5690_strObj) == 0x20, "Struct_1415c5690_strObj layout");
 }
@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_1415c5690_strObj) == 0x20, "Struct_1415c5690_strObj 
 namespace {
 // Struct_1415c5690_listener: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c5690_listener {
-    unsigned int unk00;  // 00
+    unsigned int eventId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x3C];
-    void* unk40;  // 40
+    void* callback;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x10];
-    void* unk58;  // 58
+    void* handlers;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c5690_listener) == 0x60, "Struct_1415c5690_listener layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1415c5690_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c5690_self {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
+    void* pageManager;                        // 60  src: GUESS (medium)
     void* strObj;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c5690_self) == 0x70, "Struct_1415c5690_self layout");
@@ -232,15 +232,15 @@ extern "C" void sub_1415c5690(Struct_1415c5690_self* self /* src: GUESS (medium)
 
     for (uint32_t i = 0; i < g_TESFileContainer_KillAll_BSTArrayBase; ++i) {
         Struct_1415c5690_listener* listener = (Struct_1415c5690_listener*)g_pEntry_3[i];
-        if (listener->unk00 == 0xB) {
-            void* cb_obj = listener->unk40;
+        if (listener->eventId == 0xB) {
+            void* cb_obj = listener->callback;
             if (cb_obj) {
                 *reinterpret_cast<uint32_t*>(&strsRef) = 0;
                 int evtId = 0xB;  // src: GUESS (medium) (event id 0xB per the file header)
                 (*reinterpret_cast<void (**)(void*, int*, PtrVec*, void**)>((*reinterpret_cast<char**>(cb_obj)) + 0x10))(
                     cb_obj, &evtId, &ptrs.v, &strsRef);
             }
-            Opaque_1415c5690_other_obj* other_obj = (Opaque_1415c5690_other_obj*)listener->unk58;
+            Opaque_1415c5690_other_obj* other_obj = (Opaque_1415c5690_other_obj*)listener->handlers;
             if (other_obj) {
                 BSPlatform_DispatchEventToHandlers((char*)other_obj, 0xB, reinterpret_cast<__int64>(&ptrs.v), 0);
             }
@@ -248,9 +248,9 @@ extern "C" void sub_1415c5690(Struct_1415c5690_self* self /* src: GUESS (medium)
     }
 
     Struct_1415c5690_strObj* strObj = (Struct_1415c5690_strObj*)self->strObj;  // src: GUESS (medium) (string object, first/size at 0x68)
-    if (reinterpret_cast<uintptr_t>(strObj->unk18) >= 0x10) {
+    if (reinterpret_cast<uintptr_t>(strObj->capacity) >= 0x10) {
         strObj = strObj->next;
     }
     *reinterpret_cast<uint8_t*>(&strsRef) = 0;
-    UIPageManager_OpenSearchResults(self->unk60, static_cast<unsigned>(reinterpret_cast<uintptr_t>(ptrsLast)), strObj, strsRef);  // src: GUESS (low)
+    UIPageManager_OpenSearchResults(self->pageManager, static_cast<unsigned>(reinterpret_cast<uintptr_t>(ptrsLast)), strObj, strsRef);  // src: GUESS (low)
 }

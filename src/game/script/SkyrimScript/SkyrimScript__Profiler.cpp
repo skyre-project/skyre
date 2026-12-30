@@ -19,8 +19,8 @@ struct Opaque_1409c43f0_query;
 namespace {
 // Struct_1409c4190_lockHandle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c4190_lockHandle {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c4190_lockHandle) == 0x8, "Struct_1409c4190_lockHandle layout");
 }
@@ -212,13 +212,13 @@ void SkyrimScript__Profiler::PushProfileCall(int argA /* src: GUESS (low) */, in
     Struct_1409c4190_lockHandle* lockHandle = lockGuard;  // src: GUESS (medium) (recursive thread lock record)
     if (lockHandle) {
         _mm_lfence();
-        if (lockHandle->unk00 == GetCurrentThreadId()) {
-            if (lockHandle->unk04 == 1) {
-                lockHandle->unk00 = 0;
+        if (lockHandle->owningThread == GetCurrentThreadId()) {
+            if (lockHandle->lockCount == 1) {
+                lockHandle->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockHandle->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockHandle->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockHandle->unk04);
+                _InterlockedDecrement((volatile long*)&lockHandle->lockCount);
             }
         }
     }
@@ -323,13 +323,13 @@ long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medi
     guardHandle = guard;
     if (guardHandle) {
         _mm_lfence();
-        if (guardHandle->unk00 == GetCurrentThreadId()) {
-            if (guardHandle->unk04 == 1) {
-                guardHandle->unk00 = 0;
+        if (guardHandle->owningThread == GetCurrentThreadId()) {
+            if (guardHandle->lockCount == 1) {
+                guardHandle->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardHandle->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardHandle->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardHandle->unk04);
+                _InterlockedDecrement((volatile long*)&guardHandle->lockCount);
             }
         }
     }

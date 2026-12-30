@@ -5,8 +5,8 @@
 namespace {
 // Struct_140b29e00_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b29e00_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* fromPose;                        // 00  src: GUESS (low)
+    void* toPose;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b29e00_a2) == 0x10, "Struct_140b29e00_a2 layout");
 }
@@ -15,10 +15,10 @@ namespace {
 // Struct_140b29e00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b29e00_a1 {
     unsigned char _pad_0[0x78];
-    float unk78;                        // 78
-    float unk7C;                        // 7C
+    float elapsedTime;                        // 78  src: GUESS (low)
+    float duration;                        // 7C  src: GUESS (low)
     unsigned char _pad_80[0xD];
-    char unk8D;  // 8D
+    char blendState;  // 8D  src: GUESS (low)
     unsigned char _pad_8E[0x2];
 };
 static_assert(sizeof(Struct_140b29e00_a1) == 0x90, "Struct_140b29e00_a1 layout");
@@ -44,13 +44,13 @@ extern "C" void sub_140b29e00(Struct_140b29e00_a1* object /* src: GUESS (low) */
     hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(object, &blendInDuration, &blendOutDuration);
 
     float t = -1.0f;
-    switch ((int)(signed char)object->unk8D) {
+    switch ((int)(signed char)object->blendState) {
     case 0:
         if (blendInDuration == 0.0f) {
-            hkbGeneratorOutput_Blend(sequence->unk00, sequence->unk08, 1.0f, resultRecord);
+            hkbGeneratorOutput_Blend(sequence->fromPose, sequence->toPose, 1.0f, resultRecord);
             return;
         }
-        t = sse_min(object->unk78 / blendInDuration, 1.0f);
+        t = sse_min(object->elapsedTime / blendInDuration, 1.0f);
         break;
     case 1:
         break;
@@ -58,18 +58,18 @@ extern "C" void sub_140b29e00(Struct_140b29e00_a1* object /* src: GUESS (low) */
         if (blendOutDuration == 0.0f) {
             t = sse_max(1.0f, 0.0f);
         } else {
-            float diff = sse_max(object->unk7C - object->unk78, 0.0f);
+            float diff = sse_max(object->duration - object->elapsedTime, 0.0f);
             t = sse_max(diff / blendOutDuration, 0.0f);
         }
         break;
     }
 
     if (t != -1.0f) {
-        hkbGeneratorOutput_Blend(sequence->unk00, sequence->unk08, t, resultRecord);
+        hkbGeneratorOutput_Blend(sequence->fromPose, sequence->toPose, t, resultRecord);
         return;
     }
 
-    long long* first = (long long*)sequence->unk00;
+    long long* first = (long long*)sequence->fromPose;
     if (resultRecord != first) {
         CopyRecordDataPlanes_Thunk(first, resultRecord);
     }

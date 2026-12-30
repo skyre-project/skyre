@@ -30,7 +30,7 @@ namespace {
 // Struct_140f030a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f030a0_self {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x8];           // 7C  src: SHAPE (embedded object: address only)
+    unsigned char world[0x8];           // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiBillboardNode)
     unsigned char unk84[0x8];           // 84  src: SHAPE (embedded object: address only)
     unsigned char unk8C[0x8];           // 8C  src: SHAPE (embedded object: address only)
     unsigned char unk94[0x8];           // 94  src: SHAPE (embedded object: address only)
@@ -372,7 +372,7 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         break;
     }
     case 5: {
-        *(long long*)((Struct_140f030a0_self*)this)->unk7C = 0x3f800000;
+        *(long long*)((Struct_140f030a0_self*)this)->world = 0x3f800000;
         *(long long*)((Struct_140f030a0_self*)this)->unk84 = 0;
         *(long long*)((Struct_140f030a0_self*)this)->unk94 = 0;
         *(long long*)((Struct_140f030a0_self*)this)->unk8C = 0x3f800000;

@@ -13,7 +13,7 @@ namespace {
 struct Struct_1415fc130_unk58 {
     unsigned char _pad_0[0x70];
     char* unk70;                        // 70
-    char* unk78;                        // 78
+    char* sizers;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fc130_unk58) == 0x80, "Struct_1415fc130_unk58 layout");
 }
@@ -60,7 +60,7 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
     } f;  // src: GUESS (low)
 
     Sizing_mpSizer_DeleteAllChildren((UI_bottomBar*)self->unk58);
-    entryRef = (Struct_1415fc130*)*(long long***)&((Struct_1415fc130_unk58*)self->unk58)->unk78;
+    entryRef = (Struct_1415fc130*)*(long long***)&((Struct_1415fc130_unk58*)self->unk58)->sizers;
     entryObj = entryRef->unk00;
     entryVtbl = (Struct_141611f30*)*(long long*)entryRef->unk00;
     entryReleaseFn = (void (*)(void*, long long))entryVtbl->unk98;
@@ -69,14 +69,14 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
     else
         entryReleaseFn(entryObj, 1);
 
-    obj2 = *(long long*)(((Struct_1415fc130_unk58*)self->unk58)->unk78 + 8);
+    obj2 = *(long long*)(((Struct_1415fc130_unk58*)self->unk58)->sizers + 8);
     fn2 = *(void (**)(long long, long long))(*(long long*)obj2 + 0x98);
     if (*(char**)obj2 == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)obj2 + 0x70))(obj2, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
     else
         fn2(obj2, 1);
 
-    obj3 = *(long long*)(((Struct_1415fc130_unk58*)self->unk58)->unk78 + 0x10);
+    obj3 = *(long long*)(((Struct_1415fc130_unk58*)self->unk58)->sizers + 0x10);
     fn3 = *(void (**)(long long, long long))(*(long long*)obj3 + 0x98);
     if (*(char**)obj3 == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)obj3 + 0x70))(obj3, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)

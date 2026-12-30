@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_140d32620_v21) == 0x14, "Struct_140d32620_v21 layout
 namespace {
 // Struct_140d32620_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d32620_a3 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long arguments;                    // 00  src: GUESS (medium)
+    int argCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d32620_a3) == 0x10, "Struct_140d32620_a3 layout");
@@ -38,10 +38,10 @@ namespace {
 // Struct_140d32620_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d32620_v9 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long stackTop;                    // 10  src: GUESS (medium)
+    long long stackPageStart;                    // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
-    int unk38;  // 38
+    int stackPageCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d32620_v9) == 0x40, "Struct_140d32620_v9 layout");
@@ -75,14 +75,14 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
     unsigned char buffer[32];
     buffer[0] = 0;
     long long environment = ((long long (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1C)(self);
-    int unk08 = params->unk08;
+    int unk08 = params->argCount;
     Struct_140d32620_v9* node = (Struct_140d32620_v9*)environment;
     if (unk08 > 0) {
         int remaining = unk08 - 1;
         GASPagedStack_GASValue_32* gasValue = (GASPagedStack_GASValue_32*)(environment + 0x10);
         long long position = 0x20LL * remaining;
         do {
-            long long unk00 = params->unk00;
+            long long unk00 = params->arguments;
             gasValue->pCurrent += 0x20;
             long long srcValue = position + unk00;
             long long dstSlot = gasValue->pCurrent;
@@ -95,8 +95,8 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
             --remaining;
         } while (remaining >= 0);
     }
-    GASPagedStack_GASValue_32* unk10 = (GASPagedStack_GASValue_32*)&node->unk10;
-    int count = ((node->unk10 - node->unk18) >> 5) - 0x20 + 0x20 * node->unk38;
+    GASPagedStack_GASValue_32* unk10 = (GASPagedStack_GASValue_32*)&node->stackTop;
+    int count = ((node->stackTop - node->stackPageStart) >> 5) - 0x20 + 0x20 * node->stackPageCount;
     CbFrame f;
     f.buf = buffer;
     f.count = count;

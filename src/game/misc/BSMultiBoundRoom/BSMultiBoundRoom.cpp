@@ -31,8 +31,8 @@ namespace {
 // Struct_140fce250_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fce250_entry {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0xC];           // E4  src: SHAPE (embedded object: address only)
-    unsigned int unkF0;                 // F0
+    unsigned char worldBound[0xC];           // E4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int radius;                 // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fce250_entry) == 0xF4, "Struct_140fce250_entry layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_140fce250_firstActive: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fce250_firstActive {
     unsigned char _pad_0[0xE4];
-    unsigned int unkE4;                 // E4
-    unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
+    unsigned int centerX;                 // E4  src: GUESS (low)
+    unsigned int centerY;                 // E8  src: GUESS (low)
+    unsigned int centerZ;                 // EC  src: GUESS (low)
     unsigned int radius;                 // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
@@ -58,7 +58,7 @@ namespace {
 struct Struct_140fce250_node {
     void* nxt;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* multiBound;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fce250_node) == 0x18, "Struct_140fce250_node layout");
 }
@@ -431,7 +431,7 @@ long long BSMultiBoundRoom::UpdateWorldBound_140fce250() {
             // walk the list at 0x168: each node is {next, _, item}
             Struct_140fce250_node* node = (Struct_140fce250_node*)this->joinedMultiBoundList.head;
             while (node) {
-                BSMultiBound* item = (BSMultiBound*)node->unk10;  // src: GUESS (low) list payload
+                BSMultiBound* item = (BSMultiBound*)node->multiBound;  // src: GUESS (low) list payload
                 Opaque_140fce250_nxt* nxt = (Opaque_140fce250_nxt*)node->nxt;  // src: GUESS (medium) next list node
                 BSMultiBoundShape* obj = item->data;  // src: GUESS (medium) object whose 0x158 slot is called
                 // splitlocal_fix: retail stack record rsp+0x20..0x30 {v16 +0x0, v18 +0xc} as ONE object (were separate locals)
@@ -466,15 +466,15 @@ long long BSMultiBoundRoom::UpdateWorldBound_140fce250() {
             }
             unsigned nextIdx = idx + 1;  // src: GUESS (medium) index after the first active entry
             unsigned radius = firstActive->radius;  // src: GUESS (high) copied into worldBound.radius
-            *(unsigned*)&this->worldBound.center.x = firstActive->unkE4;
-            *(unsigned*)&this->worldBound.center.y = firstActive->unkE8;
-            *(unsigned*)&this->worldBound.center.z = firstActive->unkEC;
+            *(unsigned*)&this->worldBound.center.x = firstActive->centerX;
+            *(unsigned*)&this->worldBound.center.y = firstActive->centerY;
+            *(unsigned*)&this->worldBound.center.z = firstActive->centerZ;
             *(unsigned*)&this->worldBound.radius = radius;
             for (unsigned k = nextIdx; k < count; k++) {  // src: GUESS (medium) loop index over remaining entries
                 char* arr = (char*)this->children.data;  // src: GUESS (medium) entry array at 0x118
                 Struct_140fce250_entry* entry = (Struct_140fce250_entry*)*ARRAY_ELEMENT(char*, arr, k);  // src: GUESS (low) candidate entry
-                if (entry && entry->unkF0)
-                    NiBound_Merge(&this->worldBound, &entry->unkE4);
+                if (entry && entry->radius)
+                    NiBound_Merge(&this->worldBound, &entry->worldBound);
             }
         }
     }

@@ -29,8 +29,8 @@ namespace {
 // Struct_1410e5720_tris: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410e5720_tris {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
+    unsigned short secondIndex;               // 02  src: GUESS (medium)
+    unsigned short thirdIndex;               // 04  src: GUESS (medium)
 };
 }
 
@@ -45,9 +45,9 @@ namespace {
 // Struct_1410e5720_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e5720_a1_2 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int partShift;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    unsigned int unk1C;  // 1C
+    unsigned int indexMask;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e5720_a1_2) == 0x20, "Struct_1410e5720_a1_2 layout");
 }
@@ -311,8 +311,8 @@ unsigned int hkpCompressedMeshShape::GetNextKey(unsigned int fromKey /* src: GUE
     if (fromKey == 0xFFFFFFFF) {
         idx = 0xFFFFFFFF;
     } else {
-        idx = fromKey & (((Struct_1410e5720_a1_2*)self)->unk1C);
-        part = fromKey >> (((Struct_1410e5720_a1_2*)self)->unk14);
+        idx = fromKey & (((Struct_1410e5720_a1_2*)self)->indexMask);
+        part = fromKey >> (((Struct_1410e5720_a1_2*)self)->partShift);
         if (part != 0)
             goto part_loop;
     }
@@ -325,8 +325,8 @@ unsigned int hkpCompressedMeshShape::GetNextKey(unsigned int fromKey /* src: GUE
                 uintptr_t verts = (uintptr_t)(unsigned long long)self->materials8.data;
                 uintptr_t tris = (uintptr_t)(unsigned long long)self->transforms.data;
                 uint16_t i0 = *(uint16_t*)(tris + off);
-                uint16_t i1 = *(uint16_t*)&((Struct_1410e5720_tris*)((char*)tris + off))->unk02;
-                uint16_t i2 = *(uint16_t*)&((Struct_1410e5720_tris*)((char*)tris + off))->unk04;
+                uint16_t i1 = *(uint16_t*)&((Struct_1410e5720_tris*)((char*)tris + off))->secondIndex;
+                uint16_t i2 = *(uint16_t*)&((Struct_1410e5720_tris*)((char*)tris + off))->thirdIndex;
                 if (!*hkpTriangleUtil_isDegenerate(
                         &res,
                         (__m128*)(verts + ((uint64_t)i0 << 4)),
@@ -345,7 +345,7 @@ unsigned int hkpCompressedMeshShape::GetNextKey(unsigned int fromKey /* src: GUE
     idx = 0xFFFFFFFF;
 
 part_loop: {
-    int maxPart = (1 << (32 - (((Struct_1410e5720_a1_2*)self)->unk14))) - 1;
+    int maxPart = (1 << (32 - (((Struct_1410e5720_a1_2*)self)->partShift))) - 1;
     if (part != maxPart) {
         int p = part - 1;
         if (p < self->bigVertices.size) {
@@ -364,7 +364,7 @@ part_loop: {
                         break;
                     unsigned int key =
                         ((flag & 1) << *(unsigned int*)&self->userData) |
-                        ((unsigned int)(p + 1) << (((Struct_1410e5720_a1_2*)self)->unk14)) |
+                        ((unsigned int)(p + 1) << (((Struct_1410e5720_a1_2*)self)->partShift)) |
                         (idx & self->type);
                     __m128* tri = (*(__m128 * (__fastcall**)(uintptr_t, unsigned int, char*))((uintptr_t)(*(unsigned long long*)self) + 0x28))(
                         (uintptr_t)self, key, buf);
@@ -381,7 +381,7 @@ part_loop: {
     int tailIdx = (int)idx + 1;
     if (tailIdx >= self->bigTriangles.size)
         return 0xFFFFFFFF;
-    return (unsigned int)tailIdx | ((unsigned int)maxPart << (((Struct_1410e5720_a1_2*)self)->unk14));
+    return (unsigned int)tailIdx | ((unsigned int)maxPart << (((Struct_1410e5720_a1_2*)self)->partShift));
 }
 }
 

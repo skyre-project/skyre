@@ -98,7 +98,7 @@ struct Opaque_140167c20_ref;
 namespace {
 // Struct_140156dc0_pb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140156dc0_pb {
-    unsigned char unk00;  // 00
+    unsigned char presenceBits;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140156dc0_pb) == 0x8, "Struct_140156dc0_pb layout");
@@ -310,7 +310,7 @@ BSExtraData* BaseExtraList::AddExtraData(BSExtraData* node /* src: GUESS (high) 
             bm->unk16 = 0;
         }
         Struct_140156dc0_pb* pb = (Struct_140156dc0_pb*)((unsigned long long)byteIdx + (char*)this->presence);  // src: GUESS (medium) bitmap byte pointer
-        pb->unk00 = pb->unk00 | (unsigned char)(1 << (k & 7));
+        pb->presenceBits = pb->presenceBits | (unsigned char)(1 << (k & 7));
     }
     return node;
 }

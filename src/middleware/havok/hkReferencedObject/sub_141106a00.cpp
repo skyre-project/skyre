@@ -5,8 +5,8 @@ namespace {
 // Struct_141106a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141106a00_self {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* listeners;                        // 30  src: GUESS (medium)
+    int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x3C];
     unsigned char unk78;  // 78
     unsigned char _pad_79[0x7];
@@ -28,13 +28,13 @@ extern "C" long long sub_141106a00(Struct_141106a00_self* self, Struct_141106a00
     long long off = 0;
     result = src->unk10;
     self->unk78 = result;
-    if (self->unk38 > 0) {
+    if (self->listenerCount > 0) {
         do {
-            void* obj = *(void**)(self->unk30 + off);
+            void* obj = *(void**)(self->listeners + off);
             result = (*(long long (**)(void*, void*, unsigned int))(*(char**)obj + 0x40))(obj, self, (unsigned char)(char)src->unk10);
             ++i;
             off += 8;
-        } while (i < self->unk38);
+        } while (i < self->listenerCount);
     }
     return result;
 }

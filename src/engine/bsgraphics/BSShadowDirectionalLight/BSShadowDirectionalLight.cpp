@@ -30,7 +30,7 @@ namespace {
 // Struct_14157ead0_data_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14157ead0_data_b {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* shadowAccumulator;  // 48  src: GUESS (low)
 };
 }
 
@@ -68,7 +68,7 @@ namespace {
 // Struct_14157ead0_data: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14157ead0_data {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* shadowAccumulator;  // 48  src: GUESS (low)
 };
 }
 
@@ -76,9 +76,9 @@ namespace {
 // Struct_14157ead0_x48: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14157ead0_x48 {
     unsigned char _pad_0[0x12E];
-    unsigned char unk12E;  // 12E
+    unsigned char isEnabled;  // 12E  src: GUESS (low)
     unsigned char _pad_12F[0x39];
-    unsigned int unk168;  // 168
+    unsigned int shadowMapIndex;  // 168  src: GUESS (medium)
 };
 }
 
@@ -86,15 +86,15 @@ namespace {
 // Struct_14157ebb0_data: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14157ebb0_data {
     unsigned char _pad_0[0x54];
-    int unk54;                          // 54
-    unsigned int unk58;                 // 58
+    int renderTarget;                          // 54  src: GUESS (medium)
+    unsigned int shadowMapSlot;                 // 58  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14157ebb0_unk160_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14157ebb0_unk160_el {
-    unsigned char unk00[0xF0];  // 00
+    unsigned char shadowMapData[0xF0];  // 00  src: GUESS (medium)
 };
 }
 
@@ -189,10 +189,10 @@ namespace {
 // Struct_14157ebb0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157ebb0_record {
     unsigned char _pad_0[0x54];
-    int unk54;                          // 54
-    unsigned int unk58;                 // 58
+    int renderTarget;                          // 54  src: GUESS (medium)
+    unsigned int shadowMapSlot;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x8C];
-    char unkE8;  // E8
+    char isEnabled;  // E8  src: GUESS (low)
     unsigned char _pad_E9[0x3];
 };
 static_assert(sizeof(Struct_14157ebb0_record) == 0xEC, "Struct_14157ebb0_record layout");
@@ -227,7 +227,7 @@ namespace {
 // Struct_14157ead0_shadowMapEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157ead0_shadowMapEntry {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;                // 160
+    unsigned int shadowLightIndex;                // 160  src: GUESS (medium)
     unsigned int maskBit;                // 164  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14157ead0_shadowMapEntry) == 0x168, "Struct_14157ead0_shadowMapEntry layout");
@@ -519,17 +519,17 @@ void BSShadowDirectionalLight::Accumulate(unsigned* globalShadowLightCount /* sr
     for (unsigned entryIndex = 0; entryIndex < this->shadowMapCount; ++entryIndex) {  // src: GUESS (medium)
         unsigned count = *globalShadowLightCount;  // src: GUESS (low)
         u64 entryOffset = (unsigned long long)entryIndex * 0xF0ULL;  // src: GUESS (high) [retyped entryOffset -> u64: GUESS (confidence: low), read off the code]
-        Struct_14157ead0_shadowMapEntry* shadowMapEntry = (Struct_14157ead0_shadowMapEntry*)((Struct_14157ead0_data*)((char*)this->shadowMapDataList.data + entryOffset))->unk48;  // src: GUESS (medium)
+        Struct_14157ead0_shadowMapEntry* shadowMapEntry = (Struct_14157ead0_shadowMapEntry*)((Struct_14157ead0_data*)((char*)this->shadowMapDataList.data + entryOffset))->shadowAccumulator;  // src: GUESS (medium)
         // Stamp the sequence number (0x160), mask bit (0x164), entry index (0x168) and enable flag (0x12E).
-        shadowMapEntry->unk160 = *globalShadowLightCount + 1;
+        shadowMapEntry->shadowLightIndex = *globalShadowLightCount + 1;
         unsigned maskBit;  // src: GUESS (medium)
         if (count > 0x1E)
             maskBit = 0;
         else
             maskBit = 1u << count;
         shadowMapEntry->maskBit = maskBit;
-        ((Struct_14157ead0_x48*)(((Struct_14157ead0_data_b*)((char*)this->shadowMapDataList.data + entryOffset))->unk48))->unk168 = entryIndex;
-        ((Struct_14157ead0_x48*)(((Struct_14157ead0_data_b*)((char*)this->shadowMapDataList.data + entryOffset))->unk48))->unk12E = 1;
+        ((Struct_14157ead0_x48*)(((Struct_14157ead0_data_b*)((char*)this->shadowMapDataList.data + entryOffset))->shadowAccumulator))->shadowMapIndex = entryIndex;
+        ((Struct_14157ead0_x48*)(((Struct_14157ead0_data_b*)((char*)this->shadowMapDataList.data + entryOffset))->shadowAccumulator))->isEnabled = 1;
         ((BSShadowLight*)this)->ProcessCullingPasses((char*)this->shadowMapDataList.data + entryOffset, globalShadowLightCount, &this->fullFrustumCullingProcessArray, entryIndex + 0xB);
     }
 }
@@ -546,8 +546,8 @@ void BSShadowDirectionalLight::Render(int* index /* src: GUESS (medium) */) {
     if (iEnableShadowCastingFlag_Display == 2) {
         for (shadowMapIndex = 0; shadowMapIndex < this->shadowMapCount; ++shadowMapIndex) {
             unsigned long long recordOffset = 0xF0ULL * shadowMapIndex;  // src: GUESS (medium)
-            ((Struct_14157ebb0_data*)((char*)this->shadowMapDataList.data + recordOffset))->unk54 = 3;
-            ((Struct_14157ebb0_data*)((char*)this->shadowMapDataList.data + recordOffset))->unk58 = shadowMapIndex;
+            ((Struct_14157ebb0_data*)((char*)this->shadowMapDataList.data + recordOffset))->renderTarget = 3;
+            ((Struct_14157ebb0_data*)((char*)this->shadowMapDataList.data + recordOffset))->shadowMapSlot = shadowMapIndex;
             char* record = recordOffset + (char*)this->shadowMapDataList.data;  // src: GUESS (medium)
             zeroValue = 0;
             ((BSShadowLight*)this)->RenderShadowMap(record, (unsigned*)&zeroValue, 0x100);
@@ -555,17 +555,17 @@ void BSShadowDirectionalLight::Render(int* index /* src: GUESS (medium) */) {
     }
     for (secondIndex = 0; secondIndex < this->shadowMapCount; ++secondIndex) {
         unsigned long long recordOffset = 0xF0ULL * secondIndex;  // src: GUESS (medium)
-        ((Struct_14157ebb0_data*)((char*)this->shadowMapDataList.data + recordOffset))->unk54 = 2;
-        ((Struct_14157ebb0_data*)((char*)this->shadowMapDataList.data + recordOffset))->unk58 = secondIndex;
+        ((Struct_14157ebb0_data*)((char*)this->shadowMapDataList.data + recordOffset))->renderTarget = 2;
+        ((Struct_14157ebb0_data*)((char*)this->shadowMapDataList.data + recordOffset))->shadowMapSlot = secondIndex;
         ((BSShadowLight*)this)->RenderShadowMap(recordOffset + (char*)this->shadowMapDataList.data, (unsigned*)index, 0);
     }
     if (this->hasFocusShadows) {
         for (lightIndex = 0; lightIndex < (unsigned int)g_ProcessPendingHandleQueue_BSTArrayBase; ++lightIndex) {
             zeroValue = 0;
             Struct_14157ebb0_record* record = (Struct_14157ebb0_record*)&((Struct_14157ebb0_unk160_el*)(&this->focusShadowMapData[0]))[lightIndex];  // src: GUESS (medium)
-            record->unk54 = 4;
-            record->unkE8 = 1;
-            record->unk58 = kInt32_4 + lightIndex;
+            record->renderTarget = 4;
+            record->isEnabled = 1;
+            record->shadowMapSlot = kInt32_4 + lightIndex;
             ((BSShadowLight*)this)->RenderShadowMap(record, (unsigned*)&zeroValue, 0);
         }
     }

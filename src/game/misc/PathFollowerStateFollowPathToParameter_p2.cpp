@@ -8,11 +8,11 @@ struct Opaque_1412461d0_extra;
 namespace {
 // Struct_1412461d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412461d0_self {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x14];
-    void* unk20;  // 20
+    void* movementAgent;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
     void* path;                         // 38  // src: FO4_PDB (confidence: medium) (PathFollowerStateUpdateData::spPath)
     float unk40;                        // 40
@@ -29,13 +29,13 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection_1412461
     Struct_1412461d0_self* self /* src: GUESS (medium) */ = (Struct_1412461d0_self*)self__p;
     Opaque_1412461d0_extra* extra /* src: GUESS (low) */ = (Opaque_1412461d0_extra*)extra__p;
     bool result = false;  // src: GUESS (high) default return when no target
-    MovementAgentPathFollowerStandard* target = (MovementAgentPathFollowerStandard*)self->unk20;  // src: GUESS (medium)
+    MovementAgentPathFollowerStandard* target = (MovementAgentPathFollowerStandard*)self->movementAgent;  // src: GUESS (medium)
     if (target) {
         float* targetPos = (float*)self->path;  // src: GUESS (medium)
         float delta[3];  // src: GUESS (medium) offset from self position to target
-        delta[0] = targetPos[0] - self->unk00;
-        delta[1] = targetPos[1] - self->unk04;
-        delta[2] = targetPos[2] - self->unk08;
+        delta[0] = targetPos[0] - self->x;
+        delta[1] = targetPos[1] - self->y;
+        delta[2] = targetPos[2] - self->z;
         // xmm2 argument is the float stored at self + 0x40
         if (PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(target, delta, self->unk40, targetPos, (float*)extra))
             return true;

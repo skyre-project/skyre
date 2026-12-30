@@ -182,7 +182,7 @@ namespace {
 // Struct_1404d8cc0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d8cc0_m {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404d8cc0_m) == 0x10, "Struct_1404d8cc0_m layout");
@@ -191,7 +191,7 @@ static_assert(sizeof(Struct_1404d8cc0_m) == 0x10, "Struct_1404d8cc0_m layout");
 namespace {
 // Struct_1404d8cc0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d8cc0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char coverLocation[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x60];
 };
 static_assert(sizeof(Struct_1404d8cc0_data_el) == 0x68, "Struct_1404d8cc0_data_el layout");
@@ -200,7 +200,7 @@ namespace {
 // Struct_1404d8cc0_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d8cc0_req {
     unsigned char _pad_0[0x118];
-    unsigned int unk118;  // 118
+    unsigned int maxResults;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d8cc0_req) == 0x11C, "Struct_1404d8cc0_req layout");
 }
@@ -217,9 +217,9 @@ namespace {
 // Struct_1404d8cc0_reqPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d8cc0_reqPtr {
     unsigned char _pad_0[0x11D];
-    unsigned char unk11D[0x1];          // 11D  src: SHAPE (embedded object: address only)
-    unsigned char unk11E[0x2];          // 11E  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char ignoreSideCheck[0x1];          // 11D  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char useReferenceSide[0x2];          // 11E  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char useThreatDistance[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d8cc0_reqPtr) == 0x128, "Struct_1404d8cc0_reqPtr layout");
 }
@@ -290,10 +290,10 @@ extern "C" unsigned int QuantizeNavcutCoord(float val, int edx_zero, bool r8_one
 namespace {
 // Struct_1404da740_location: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404da740_location {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* navMesh;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404da740_location) == 0x18, "Struct_1404da740_location layout");
 }
@@ -303,10 +303,10 @@ extern "C" float DAT_1417ed6a8;
 namespace {
 // Struct_1404da860_location: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404da860_location {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* navMesh;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404da860_location) == 0x18, "Struct_1404da860_location layout");
 }
@@ -644,7 +644,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
     void* func_init[2];
     func_init[0] = vtbl_1417efb40;
     func_init[1] = coverOutput;
-    BSTArrayBase_SetAllocSize(&coverOutput->size, (void***)func_init, coverOutput->capacity, req->unk118, 0x68);
+    BSTArrayBase_SetAllocSize(&coverOutput->size, (void***)func_init, coverOutput->capacity, req->maxResults, 0x68);
 
     ScrapArray_1404d8cc0 distArr;
     distArr.unk0 = nullptr;
@@ -785,7 +785,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
                             float dirY = ((float*)reqPtr)[0x4A];
                             float dirZ = ((float*)reqPtr)[0x4B];
 
-                            if (*((unsigned char*)reqPtr->unk120)) {
+                            if (*((unsigned char*)reqPtr->useThreatDistance)) {
                                 float tdz = threatZ - cz;
                                 float tdy = threatY - cy;
                                 float tdx = threatX - cx;
@@ -810,10 +810,10 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
                                 float cdy = cy - threatXY[1];
                                 float cdx = cx - threatXY[0];
                                 float sideDot = (diffX * cdx) + (cdy * diffY);
-                                if (*((unsigned char*)reqPtr->unk11E)) {
+                                if (*((unsigned char*)reqPtr->useReferenceSide)) {
                                     sideDot = ((threatX - savedRefX) * cdx) + ((threatY - savedRefY) * cdy);
                                 }
-                                if (*((unsigned char*)reqPtr->unk11D) || sideDot > 0.0f) {
+                                if (*((unsigned char*)reqPtr->ignoreSideCheck) || sideDot > 0.0f) {
                                     Pt normBuf[16];
                                     Pt* norm = (Pt*)curMesh->GetNormal(normBuf, tri);
                                     float nx = norm->x;
@@ -929,7 +929,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
                                                     bool resOk = BSTArrayBase_InsertUninitialized(&coverOutput->size, func_res_ins, (char*)coverOutput->data, coverOutput->capacity, insIdx, 0x68);
                                                     func_res_ins[0] = vtbl_1417e1408;
                                                     if (resOk) {
-                                                        CoverLoc* dst = (CoverLoc*)((Struct_1404d8cc0_data_el*)coverOutput->data)[insIdx].unk00;
+                                                        CoverLoc* dst = (CoverLoc*)((Struct_1404d8cc0_data_el*)coverOutput->data)[insIdx].coverLocation;
                                                         ((void (*)(void* dst, void* src))BSPathingLocation_ctor_b6600)(dst->inner, tempLoc.inner);
                                                         dst->vftable = vtbl_1418dce98;
                                                         dst->f38 = tempLoc.f38;
@@ -1006,7 +1006,7 @@ DONE:
             size_t n = meshArr.size;
             do {
                 Struct_1404d8cc0_m* m = (Struct_1404d8cc0_m*)*meshData;
-                if (m && _InterlockedExchangeAdd((volatile long*)&m->unk08, -1) == 1) {
+                if (m && _InterlockedExchangeAdd((volatile long*)&m->refCount, -1) == 1) {
                     ((PolymorphicObject*)m)->DeletingDtor(1);
                 }
                 ++meshData;
@@ -1044,17 +1044,17 @@ void Pathing::FindConnectedNavmeshesForLocation(void* location__p, float radius 
     Struct_1404da740_location* location /* src: GUESS (medium) */ = (Struct_1404da740_location*)location__p;
     void* val = navMeshesOut;
     Vec3_1404da740 minPos;  // src: GUESS (high)
-    minPos.x = location->unk00 - radius;
-    minPos.y = location->unk04 - radius;
+    minPos.x = location->x - radius;
+    minPos.y = location->y - radius;
     minPos.z = kFloat_NegMax;
 
     Vec3_1404da740 maxPos;  // src: GUESS (high)
-    maxPos.x = location->unk00 + radius;
-    maxPos.y = location->unk04 + radius;
+    maxPos.x = location->x + radius;
+    maxPos.y = location->y + radius;
     maxPos.z = kFloat_Max;
 
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(location)) {  // src: GUESS (medium)
-        ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshPtrFunctor_BSTArray(location->unk10, &minPos, &maxPos, &val);
+        ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshPtrFunctor_BSTArray(location->navMesh, &minPos, &maxPos, &val);
     }
 }
 
@@ -1074,16 +1074,16 @@ void Pathing::FindConnectedNavmeshesForLocation_1404da860(void* location__p, flo
     SKD_FN(1404da860);
     Struct_1404da860_location* location /* src: GUESS (high) */ = (Struct_1404da860_location*)location__p;
     Vec3_1404da860 minCorner;
-    minCorner.x = location->unk00 - radius;
-    minCorner.y = location->unk04 - radius;
+    minCorner.x = location->x - radius;
+    minCorner.y = location->y - radius;
     minCorner.z = kFloat_NegMax;
     Vec3_1404da860 maxCorner;
-    maxCorner.x = location->unk00 + radius;
-    maxCorner.y = location->unk04 + radius;
+    maxCorner.x = location->x + radius;
+    maxCorner.y = location->y + radius;
     maxCorner.z = kFloat_Max;
     void* navMeshes = (void*)navMeshOutput;
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(location))
-        ForEachConnectedNavmeshWithinRadiusRecursive_dd910(location->unk10, &minCorner, &maxCorner, &navMeshes);
+        ForEachConnectedNavmeshWithinRadiusRecursive_dd910(location->navMesh, &minCorner, &maxCorner, &navMeshes);
 }
 
 // sub_1404daa70  name: Pathing::FindConnectedNavmeshes  // src: FO4_PDB (?FindConnectedNavmeshes@Pathing@@QEBAXPEBVBSNavmeshInfo@@AEAV?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 6.6 above the next one)

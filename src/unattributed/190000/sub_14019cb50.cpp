@@ -15,7 +15,7 @@ struct Struct_Holder_cap_el {
 namespace {
 // Struct_14019cb50_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019cb50_out {
-    void* unk00;  // 00
+    void* storedRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019cb50_out) == 0x8, "Struct_14019cb50_out layout");
 }
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_14019cb50_out) == 0x8, "Struct_14019cb50_out layout"
 namespace {
 // Struct_14019cb50_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019cb50_node {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* storedRef;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019cb50_node) == 0x18, "Struct_14019cb50_node layout");
@@ -41,15 +41,15 @@ extern "C" unsigned char sub_14019cb50(clib::BSTScatterTable* self, int* key /* 
         unsigned long long bucketIdx = (self->capacity - 1U) & hash;  // src: GUESS (medium) bucket index from mask
         Struct_14019cb50_node* node = (Struct_14019cb50_node*)&((Struct_Holder_cap_el*)buckets)[bucketIdx];  // src: GUESS (medium) first entry of the chain
         if (((Struct_Holder_cap_el*)buckets)[bucketIdx].unk10 != 0) {
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = (Struct_14019cb50_node*)node->next;
-                if (&node->unk00 == (int*)self->sentinel) return 0;  // reached end of chain without a match
+                if (&node->key == (int*)self->sentinel) return 0;  // reached end of chain without a match
             }
-            void** oldValue = (void**)out->unk00;  // src: GUESS (medium) previously held refcounted object
-            void** newValue = (void**)node->unk08;  // src: GUESS (medium) value stored in the matched entry
+            void** oldValue = (void**)out->storedRef;  // src: GUESS (medium) previously held refcounted object
+            void** newValue = (void**)node->storedRef;  // src: GUESS (medium) value stored in the matched entry
             if (oldValue != newValue) {
                 if (newValue != 0) _InterlockedIncrement((volatile long*)(newValue + 1));
-                out->unk00 = newValue;
+                out->storedRef = newValue;
                 if (oldValue != 0) {
                     if (_InterlockedExchangeAdd((volatile long*)(oldValue + 1), -1) == 1)
                         ((PolymorphicObject*)oldValue)->DeletingDtor(1);  // last reference: release

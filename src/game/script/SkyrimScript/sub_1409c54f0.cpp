@@ -6,7 +6,7 @@ namespace {
 // Struct_1409c54f0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c54f0_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409c54f0_refObj) == 0x10, "Struct_1409c54f0_refObj layout");
@@ -16,12 +16,12 @@ namespace {
 // Struct_1409c54f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c54f0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* resolver;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char variable[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char resolvedName[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char marker[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char requestName[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c54f0_self) == 0x40, "Struct_1409c54f0_self layout");
 }
@@ -32,13 +32,13 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 
 extern "C" __int64 sub_1409c54f0(Struct_1409c54f0_self* self) {
     try {
-        ((void (*)(void*))&BSFixedString_Release)(&self->unk38);
-        ((void (*)(void*))&BSFixedString_Release)(&self->unk30);
-        ((void (*)(void*))&BSFixedString_Release)(&self->unk28);
-        BSScript_Variable_Cleanup(&self->unk18);
-        Struct_1409c54f0_refObj* refObj = (Struct_1409c54f0_refObj*)self->unk08;  // src: GUESS (medium) refcounted object at +8
+        ((void (*)(void*))&BSFixedString_Release)(&self->requestName);
+        ((void (*)(void*))&BSFixedString_Release)(&self->marker);
+        ((void (*)(void*))&BSFixedString_Release)(&self->resolvedName);
+        BSScript_Variable_Cleanup(&self->variable);
+        Struct_1409c54f0_refObj* refObj = (Struct_1409c54f0_refObj*)self->resolver;  // src: GUESS (medium) refcounted object at +8
         if (refObj) {
-            long refCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);  // src: GUESS (high) refcount decremented at +8
+            long refCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (high) refcount decremented at +8
             if (refCount == 1)
                 return (*(__int64 (**)(char*, int))(refObj->unk00))((char*)refObj, 1);
         }

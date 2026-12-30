@@ -188,16 +188,16 @@ namespace {
 // Struct_14022a010_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022a010_ret {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0xED];
-    char unk108;  // 108
+    char fixedSoul;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14022a010_ret) == 0x109, "Struct_14022a010_ret layout");
 }
 namespace {
 // Struct_14022a010_newHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022a010_newHead {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022a010_newHead) == 0x10, "Struct_14022a010_newHead layout");
@@ -542,8 +542,8 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
     Struct_14022a010_newHead* head;  // src: GUESS (medium)
     long long* newNode;  // src: GUESS (medium)
     Struct_14022a010_newHead* newHead;  // src: GUESS (medium)
-    ret = (Struct_14022a010_ret*)entry->unk00;
-    if (!entry->unk00 || ret->unk1A != 0x34 || !ret->unk108) {
+    ret = (Struct_14022a010_ret*)entry->item;
+    if (!entry->item || ret->formType != 0x34 || !ret->fixedSoul) {
         node = (Struct_14022a010_newHead*)entry->next;
         if (node)
             goto LABEL_31;
@@ -551,7 +551,7 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         node = (Struct_14022a010_newHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         if (node) {
-            node->unk00 = 0;
+            node->item = 0;
             node->next = 0;
         } else {
             node = 0;
@@ -560,7 +560,7 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
         if (node) {
         LABEL_31:
             do {
-                item = node->unk00;
+                item = node->item;
                 if (!item)
                     break;
                 if (!ExtraDataList_GetSoul((void*)item))
@@ -578,13 +578,13 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
         ret = (Struct_14022a010_ret*)ExtraDataList_SetSoul((void*)handle, flags);  // src: GUESS (low)
         head = (Struct_14022a010_newHead*)entry->next;
         if (handle) {
-            if (head->unk00) {
+            if (head->item) {
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                 newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
                 newHead = (Struct_14022a010_newHead*)newNode;
                 if (newNode) {
-                    *newNode = head->unk00;
+                    *newNode = head->item;
                     newNode[1] = 0;
                 } else {
                     newHead = 0;
@@ -593,7 +593,7 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
                 newHead->next = (long long)ret;
                 head->next = (long long)newHead;
             }
-            head->unk00 = handle;
+            head->item = handle;
         }
     }
     return (long long)ret;  // src: GUESS (low)

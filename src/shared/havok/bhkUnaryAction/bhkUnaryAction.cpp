@@ -80,7 +80,7 @@ struct Struct_141090df0_owner {
     unsigned char _pad_0[0x18];
     void* rigidBody;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
-    void* unk30;  // 30
+    void* entity;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090df0_owner) == 0x38, "Struct_141090df0_owner layout");
 }
@@ -90,7 +90,7 @@ namespace {
 struct Struct_141090df0_rigidBody {
     Struct_141090df0_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    char unk20;  // 20
+    char flags;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141090df0_rigidBody) == 0x28, "Struct_141090df0_rigidBody layout");
@@ -123,7 +123,7 @@ namespace {
 // Struct_141090d30_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141090d30_key {
     unsigned char _pad_0[0x18];
-    Struct_141090d30_key* unk18;  // 18
+    Struct_141090d30_key* wrapper;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141090d30_key) == 0x20, "Struct_141090d30_key layout");
 }
@@ -131,15 +131,15 @@ namespace {
 // Struct_141090d30_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141090d30_slot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long entity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090d30_slot) == 0x10, "Struct_141090d30_slot layout");
 }
 namespace {
 // Struct_141090d30_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141090d30_entry {
-    unsigned long long unk00;           // 00
-    Struct_141090d30_unk08* unk08;      // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    Struct_141090d30_unk08* clone;      // 08  src: GUESS (medium)
     Struct_141090d30_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090d30_entry) == 0x18, "Struct_141090d30_entry layout");
@@ -249,13 +249,13 @@ unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS
                 *tlsFlagSlot = 0x31;
                 Struct_141090df0_owner* owner = (Struct_141090df0_owner*)this->referencedObject;  // src: GUESS (low)
                 if (owner)
-                    owner = (Struct_141090df0_owner*)owner->unk30;
+                    owner = (Struct_141090df0_owner*)owner->entity;
                 if (owner) {
                     Struct_141090df0_rigidBody* rigidBody = (Struct_141090df0_rigidBody*)owner->rigidBody;  // src: GUESS (low)
                     if (rigidBody) {
                         if (!(*(unsigned int (**)(void*))(rigidBody->unk00)->unk138)(rigidBody) && !world->addBatchDepth) {
                             (*(void (**)(void*, void*))(rigidBody->unk00)->unk148)(rigidBody, world);
-                            if ((rigidBody->unk20 & 0x30) == 0) {
+                            if ((rigidBody->flags & 0x30) == 0) {
                                 char logCtx[0x18];  // src: GUESS (low)
                                 char logMsg[552];  // src: GUESS (low)
                                 hkOstream_hkOstream_FromMemory(logCtx, logMsg, 0x200u, true);
@@ -286,10 +286,10 @@ long long bhkUnaryAction::CopyMembers_90d30(bhkSerializable* copyArg /* src: GUE
     bhkSerializable* self = (bhkSerializable*)this;
     unsigned hash;  // src: GUESS (medium) output of sub_140ce25f0 on the key
     Struct_141090d30_slot* slot = (Struct_141090d30_slot*)self->CreateCinfo((bool*)&hash);  // src: GUESS (low)
-    Struct_141090d30_key* key = (Struct_141090d30_key*)slot->unk08;  // src: GUESS (medium)
+    Struct_141090d30_key* key = (Struct_141090d30_key*)slot->entity;  // src: GUESS (medium)
     if (key)
-        key = key->unk18;
-    slot->unk08 = 0;
+        key = key->wrapper;
+    slot->entity = 0;
     if (key) {
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
         char* buckets = (char*)table->entries;  // src: GUESS (medium)
@@ -297,12 +297,12 @@ long long bhkUnaryAction::CopyMembers_90d30(bhkSerializable* copyArg /* src: GUE
             unsigned long long bucketIndex = (unsigned long long)(table->capacity - 1) & (unsigned long long)hash;  // src: GUESS (low)
             Struct_141090d30_entry* entry = (Struct_141090d30_entry*)(buckets + bucketIndex * 24);  // src: GUESS (low)
             if (entry->next) {
-                while (entry->unk00 != (unsigned long long)key) {
+                while (entry->key != (unsigned long long)key) {
                     entry = entry->next;
                     if ((char*)entry == (char*)table->sentinel)
                         return bhkSerializable_CopyMembers(self, copyArg, table);
                 }
-                slot->unk08 = entry->unk08->unk10;
+                slot->entity = entry->clone->unk10;
             }
         }
     }

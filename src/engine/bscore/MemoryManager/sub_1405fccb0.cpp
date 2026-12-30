@@ -6,7 +6,7 @@ namespace {
 // Struct_1405fccb0_retval: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fccb0_retval {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fccb0_retval) == 0x20, "Struct_1405fccb0_retval layout");
 }
@@ -17,8 +17,8 @@ struct Opaque_1405fccb0_payload;
 namespace {
 // Struct_1405fccb0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fccb0_cursor {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* payload;                        // 00  src: GUESS (medium)
+    long long callback;                    // 08  src: GUESS (medium)
     long long ctrl;                    // 10  src: GUESS (low)
     long long retval;                    // 18  src: GUESS (low)
 };
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_1405fccb0_cursor) == 0x20, "Struct_1405fccb0_cursor 
 namespace {
 // Struct_1405fccb0_shared_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fccb0_shared_ref {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long callback;                    // 00  src: GUESS (low)
+    long long controlBlock;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fccb0_shared_ref) == 0x10, "Struct_1405fccb0_shared_ref layout");
 }
@@ -57,22 +57,22 @@ extern "C" long long sub_1405fccb0(Opaque_1405fccb0_payload* payload /* src: GUE
     if (retval) {
         // take a reference on the control block before copying it into the node
         // (ctrl+2 = strong count, ctrl+3 = weak count, by the usual refcount-block layout)
-        ctrl = (volatile long*)shared_ref->unk08;
+        ctrl = (volatile long*)shared_ref->controlBlock;
         if (ctrl) {
             _InterlockedIncrement(ctrl + 2);
-            ctrl = (volatile long*)shared_ref->unk08;
+            ctrl = (volatile long*)shared_ref->controlBlock;
         }
-        refObj = shared_ref->unk00;
-        savedObj = shared_ref->unk00;
+        refObj = shared_ref->callback;
+        savedObj = shared_ref->callback;
         *(void**)retval = payload;
         retval = 0;
-        node->unk08 = 0;
+        node->callback = 0;
         node->ctrl = 0;
         if (ctrl) {
             _InterlockedIncrement(ctrl + 2);
             refObj = savedObj;
         }
-        node->unk08 = refObj;
+        node->callback = refObj;
         node->ctrl = (long long)ctrl;
         node->retval = 0;
         if (ctrl) {
@@ -90,14 +90,14 @@ extern "C" long long sub_1405fccb0(Opaque_1405fccb0_payload* payload /* src: GUE
     // append node to the tail of the list
     cursor = (Struct_1405fccb0_cursor*)*list_head;
     if (*list_head) {
-        for (retval = cursor->retval; retval; retval = ((Struct_1405fccb0_retval*)retval)->unk18)
+        for (retval = cursor->retval; retval; retval = ((Struct_1405fccb0_retval*)retval)->next)
             cursor = (Struct_1405fccb0_cursor*)retval;
         cursor->retval = (long long)node;
     } else {
         *list_head = (long long)node;
     }
     // release the temporary reference held on shared_ref
-    ctrlTemp = (volatile long*)shared_ref->unk08;
+    ctrlTemp = (volatile long*)shared_ref->controlBlock;
     if (ctrlTemp) {
         retval = (unsigned int)_InterlockedExchangeAdd(ctrlTemp + 2, 0xFFFFFFFF);
         if ((int)retval == 1) {

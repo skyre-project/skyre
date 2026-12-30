@@ -11,14 +11,14 @@ namespace {
 // Struct_140dc4360_v6: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140dc4360_v6 {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140dc4360_v6_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140dc4360_v6_el {
-    char* unk00;                        // 00
+    char* focusedProxy;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];         // 08
 };
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140dc4360_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc4360_v12 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc4360_v12) == 0xC, "Struct_140dc4360_v12 layout");
 }
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140dc4360_v12) == 0xC, "Struct_140dc4360_v12 layout"
 namespace {
 // Struct_140dc4360_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc4360_v11 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* focusedCharacter;  // 08  src: GUESS (low)
 };
@@ -86,19 +86,19 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
         controllerIdx = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)fnCall->Env);
     }
     asCharacter = 0;
-    groupIndex = ((Struct_140dc4360_v6*)((char*)movieBase + (unsigned long long)controllerIdx))->unk2B4C + 0x7b;
+    groupIndex = ((Struct_140dc4360_v6*)((char*)movieBase + (unsigned long long)controllerIdx))->focusGroupIndexes + 0x7b;
     groupOffset = 0xA * groupIndex;
-    capturedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].unk00;
+    capturedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].focusedProxy;
     if (capturedProxy) {
         unk08 = (Struct_140dc4360_v12*)capturedProxy->focusedCharacter;
         if (unk08) {
             asCharacter = (GFxASCharacter*)unk08;
-            cnt = unk08->unk08 + 1;
+            cnt = unk08->refCount + 1;
             asCharacter->RefCount = cnt;
             cnt = asCharacter->RefCount + 1;
             asCharacter->RefCount = cnt;
         } else {
-            if ((capturedProxy->unk00)-- == 1) {
+            if ((capturedProxy->refCount)-- == 1) {
                 o = GMemory_pGlobalHeap;
                 o->vtbl->Free(o, capturedProxy);
             }
@@ -107,9 +107,9 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
     }
     if (asCharacter) goto LABEL_20;
     GFxMovieRoot_ActivateFocusCapture(movieBase, controllerIdx);
-    groupIndex = ((Struct_140dc4360_v6*)((char*)movieBase + (unsigned long long)controllerIdx))->unk2B4C + 0x7b;
+    groupIndex = ((Struct_140dc4360_v6*)((char*)movieBase + (unsigned long long)controllerIdx))->focusGroupIndexes + 0x7b;
     groupOffset = 0xA * groupIndex;
-    focusedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].unk00;
+    focusedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].focusedProxy;
     if (focusedProxy) {
         focusedCharacter = (char*)focusedProxy->focusedCharacter;
         if (focusedCharacter) {
@@ -122,7 +122,7 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
             cnt = asCharacter->RefCount + 1;
             asCharacter->RefCount = cnt;
         } else {
-            if ((focusedProxy->unk00)-- == 1) {
+            if ((focusedProxy->refCount)-- == 1) {
                 o = GMemory_pGlobalHeap;
                 o->vtbl->Free(o, focusedProxy);
             }

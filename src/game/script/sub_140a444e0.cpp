@@ -11,12 +11,12 @@ namespace {
 // Struct_140a444e0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a444e0_functor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     int ragdoll;                          // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int refHandle;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    char unk20;                         // 20
+    void* virtualMachine;                        // 18  src: GUESS (medium)
+    char isAdding;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140a444e0_functor) == 0x28, "Struct_140a444e0_functor layout");
@@ -51,14 +51,14 @@ extern "C" bool sub_140a444e0(BSScript__Internal__VirtualMachine* self /* src: G
     functor = (Struct_140a444e0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
     if (functor) {
         unsigned* srcValue = srcRef->GetHandle(&outValue);  // src: GUESS (low)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->ragdoll = ragdollParam;
         functor->unk00 = SkyrimScript_ForceAddRemoveRagdollFunctor_vftable;
-        functor->unk10 = *srcValue;
-        functor->unk18 = self;
+        functor->refHandle = *srcValue;
+        functor->virtualMachine = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);
-        functor->unk20 = 1;
+        functor->isAdding = 1;
     } else {
         functor = 0;
     }
@@ -66,7 +66,7 @@ extern "C" bool sub_140a444e0(BSScript__Internal__VirtualMachine* self /* src: G
     RefGuard g;  // src: GUESS (medium)
     g.p = (char*)functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     bool dispatched = GameVM_pInstance->QueuePostRenderCall((void**)&g);  // src: GUESS (low)
     return dispatched;  // src: GUESS (low)
 }

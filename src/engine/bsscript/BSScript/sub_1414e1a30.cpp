@@ -15,11 +15,11 @@ namespace {
 // Struct_1414e1a30_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e1a30_obj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x138];
-    unsigned char unk148[0x8];          // 148
-    unsigned char unk150[0x28];         // 150
-    unsigned char unk178[0x1];          // 178 only its address is used: extent unknown
+    unsigned char emptyState[0x8];          // 148  src: GUESS (medium)
+    unsigned char emptyStateFunctions[0x28];         // 150  src: GUESS (medium)
+    unsigned char states[0x1];          // 178 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e1a30_obj) == 0x180, "Struct_1414e1a30_obj layout");
 }
@@ -57,10 +57,10 @@ extern "C" bool sub_1414e1a30(BSScript__LinkerProcessor* self, s64* apFunc /* na
     const char* msg;  // src: GUESS (medium)
     unsigned sev;  // src: GUESS (medium)
     if (*stateName == sEmptyStateNameC_3) {
-        bindTbl = (long long)(&arObjectTypeInfo->unk148);
+        bindTbl = (long long)(&arObjectTypeInfo->emptyState);
     } else {
-        if (!sub_1414e3fe0(&arObjectTypeInfo->unk178, stateName, &stateTblFound) || (stateTbl = stateTblFound) == 0) {
-            crt_sprintf_s_18990(noStateMsg, 0x400, "Warning: Function \"%s\" has no state \"%s\" in object \"%s\".", *funcName, *stateNameRef, (const char*)arObjectTypeInfo->unk08);
+        if (!sub_1414e3fe0(&arObjectTypeInfo->states, stateName, &stateTblFound) || (stateTbl = stateTblFound) == 0) {
+            crt_sprintf_s_18990(noStateMsg, 0x400, "Warning: Function \"%s\" has no state \"%s\" in object \"%s\".", *funcName, *stateNameRef, (const char*)arObjectTypeInfo->name);
             msg = noStateMsg;
             goto LABEL_23;
         }
@@ -71,14 +71,14 @@ extern "C" bool sub_1414e1a30(BSScript__LinkerProcessor* self, s64* apFunc /* na
     if (!existingOwner)
         goto LABEL_18;
     if (!((BSScript__IFunction*)existingOwner)->GetIsNative()) {
-        crt_sprintf_s_18990(multiDefMsg, 0x400, "Warning: Function \"%s\" in state \"%s\" in object \"%s\" multiply defined - second definition ignored.", *funcName, *stateNameRef, (const char*)arObjectTypeInfo->unk08);
+        crt_sprintf_s_18990(multiDefMsg, 0x400, "Warning: Function \"%s\" in state \"%s\" in object \"%s\" multiply defined - second definition ignored.", *funcName, *stateNameRef, (const char*)arObjectTypeInfo->name);
         msg = multiDefMsg;
     LABEL_23:
         BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)self->errorHandler, (void*)msg, 1);
         goto LABEL_24;
     }
     if (((BSScript__IFunction*)existing)->GetIsNative() && !((BSScript__IFunction*)(*apFunc))->GetIsNative()) {
-        crt_sprintf_s_18990(nativeMsg, 0x400, "Warning: Function \"%s\" in state \"%s\" in object \"%s\" already defined as native, replacing native definition.", *funcName, *stateNameRef, (const char*)arObjectTypeInfo->unk08);
+        crt_sprintf_s_18990(nativeMsg, 0x400, "Warning: Function \"%s\" in state \"%s\" in object \"%s\" already defined as native, replacing native definition.", *funcName, *stateNameRef, (const char*)arObjectTypeInfo->name);
         sev = 1;
         msg = nativeMsg;
     LABEL_17:
@@ -91,12 +91,12 @@ extern "C" bool sub_1414e1a30(BSScript__LinkerProcessor* self, s64* apFunc /* na
             if (stateTbl)
                 BSTHashMap_Insert_e26e0((void*)(stateTbl + 8), funcName, apFunc, &stateNameRef);
             else
-                BSTHashMap_Insert_e26e0(&arObjectTypeInfo->unk150, funcName, apFunc, &dummySlot);
+                BSTHashMap_Insert_e26e0(&arObjectTypeInfo->emptyStateFunctions, funcName, apFunc, &dummySlot);
         }
         goto LABEL_25;
     }
     if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(self, (void*)*apFunc, (void*)existing)) {
-        crt_sprintf_s_18990(mismatchMsg, 0x400, "Error: Native function \"%s\" in state \"%s\" in object \"%s\" doesn't match already bound native function. Unbinding function.", *funcName, *stateNameRef, (const char*)arObjectTypeInfo->unk08);
+        crt_sprintf_s_18990(mismatchMsg, 0x400, "Error: Native function \"%s\" in state \"%s\" in object \"%s\" doesn't match already bound native function. Unbinding function.", *funcName, *stateNameRef, (const char*)arObjectTypeInfo->name);
         sev = 2;
         msg = mismatchMsg;
         goto LABEL_17;

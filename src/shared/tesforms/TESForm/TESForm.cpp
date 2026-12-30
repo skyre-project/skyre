@@ -149,9 +149,9 @@ static_assert(sizeof(Struct_1402cb270_self) == 0x98, "Struct_1402cb270_self layo
 namespace {
 // Struct_1403033e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403033e0_node {
-    int unk00;  // 00
+    int refHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403033e0_node) == 0x10, "Struct_1403033e0_node layout");
 }
@@ -301,7 +301,7 @@ namespace {
 // Struct_140331ee0_furnRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140331ee0_furnRef {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140331ee0_furnRef) == 0x100, "Struct_140331ee0_furnRef layout");
 }
@@ -349,9 +349,9 @@ namespace {
 // Struct_140382a60_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140382a60_this {
     unsigned char _pad_0[0xE8];
-    void* unkE8;  // E8
+    void* stages;  // E8  src: GUESS (medium)
     unsigned char _pad_F0[0x8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char objectives[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140382a60_this) == 0x100, "Struct_140382a60_this layout");
 }
@@ -360,9 +360,9 @@ namespace {
 // Struct_140447270_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140447270_this {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long forms;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int formCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140447270_this) == 0x38, "Struct_140447270_this layout");
@@ -382,7 +382,7 @@ namespace {
 // Struct_1407f6360_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f6360_child {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f6360_child) == 0x100, "Struct_1407f6360_child layout");
 }
@@ -459,9 +459,9 @@ namespace {
 // Struct_140331ee0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140331ee0_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* baseForm;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140331ee0_obj) == 0x48, "Struct_140331ee0_obj layout");
 }
@@ -488,10 +488,10 @@ namespace {
 // Struct_1407f6360_entryBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f6360_entryBytes {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    unsigned int unk08;                 // 08
+    float timer;                        // 04  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x1C];
-    Struct_1407f6360_unk28* unk28;  // 28
+    Struct_1407f6360_unk28* projectileBase;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f6360_entryBytes) == 0x30, "Struct_1407f6360_entryBytes layout");
 }
@@ -926,7 +926,7 @@ static_assert(sizeof(Struct_1402e4d50_node2) == 0x10, "Struct_1402e4d50_node2 la
 namespace {
 // Struct_1403033e0_nextNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403033e0_nextNode {
-    int unk00;  // 00
+    int refHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* nextPtr;  // 08  src: GUESS (low)
 };
@@ -947,8 +947,8 @@ static_assert(sizeof(Struct_140335d70_baseForm) == 0xE8, "Struct_140335d70_baseF
 namespace {
 // Struct_140382a60_node2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140382a60_node2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* objective;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140382a60_node2) == 0x10, "Struct_140382a60_node2 layout");
 }
@@ -2022,8 +2022,8 @@ char TESForm::PropagateFlag800ToChildren() {
     char r = 0;
     Struct_1403033e0_node* node = (Struct_1403033e0_node*)ExtraDataList_GetEnableStateChildren(&self->extraList);  // src: GUESS (medium) first child node of the list at +0x70
     while (node) {
-        void** nextPtr = (void**)&node->unk08;  // src: GUESS (medium) link to the next node
-        if ((*nextPtr) == nullptr && node->unk00 == 0)
+        void** nextPtr = (void**)&node->next;  // src: GUESS (medium) link to the next node
+        if ((*nextPtr) == nullptr && node->refHandle == 0)
             break;
         TESObjectREFR* outRef = 0;  // src: GUESS (medium) out-param filled by GetSmartPointer
         r = BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)node, (char**)&outRef);
@@ -2061,12 +2061,12 @@ char TESForm::PropagateFlag800ToChildren() {
             Struct_1403033e0_nextNode* nextNode = (Struct_1403033e0_nextNode*)(*nextPtr);  // src: GUESS (medium) node to splice in
             if (nextNode) {
                 *nextPtr = nextNode->nextPtr;
-                node->unk00 = nextNode->unk00;
+                node->refHandle = nextNode->refHandle;
                 nextNode->nextPtr = 0;
-                nextNode->unk00 = 0;
+                nextNode->refHandle = 0;
                 operator_delete_sized(nextNode, 0x10);
             } else {
-                node->unk00 = 0;
+                node->refHandle = 0;
             }
         }
         if (ref) {
@@ -2117,22 +2117,22 @@ char TESForm::IsCurrentFurnitureObj_Condition(TESForm* target /* src: GUESS (med
         if (this->formType == 0x3e)
             furnRef = (Struct_140331ee0_furnRef*)this;
         if (furnRef && target) {
-            unsigned* handle = AIProcess_GetOccupiedFurniture(furnRef->unkF8, handleBuf);  // src: GUESS (medium)
+            unsigned* handle = AIProcess_GetOccupiedFurniture(furnRef->currentProcess, handleBuf);  // src: GUESS (medium)
             smartPtr = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &smartPtr);
             obj = (Struct_140331ee0_obj*)smartPtr;
             if (obj) {
                 uint8_t targetType = target->formType;  // src: GUESS (medium)
                 if (targetType == 0x28) {
-                    if (obj->unk40 == (char*)target)
+                    if (obj->baseForm == (char*)target)
                         *(unsigned long long*)result = 0x3ff0000000000000ULL;
-                } else if (targetType == 0x5b && (int)BGSListForm_GetItemIndex((char*)target, obj->unk40) >= 0) {
+                } else if (targetType == 0x5b && (int)BGSListForm_GetItemIndex((char*)target, obj->baseForm) >= 0) {
                     *(unsigned long long*)result = 0x3ff0000000000000ULL;
                 }
             }
             // release the smart pointer's refcount when this was the last reference
-            if (obj && (_InterlockedDecrement((volatile long*)&obj->unk28) & 0x3FF) == 0) {
-                char* ptrHolder = (char*)&obj->unk20;  // src: GUESS (medium)
+            if (obj && (_InterlockedDecrement((volatile long*)&obj->refCount) & 0x3FF) == 0) {
+                char* ptrHolder = (char*)&obj->handleRefBase;  // src: GUESS (medium)
                 ((NiRefObject*)ptrHolder)->DeleteThis();
             }
         }
@@ -2285,7 +2285,7 @@ char TESForm::IsExitingInstant_Condition(Opaque_14033dcf0_context* context /* sr
 // sub_140382a60  name: `anonymous namespace'::CompleteAllQuestStagesFunctor  // src: LE_MAP (?CompleteAllQuestStagesFunctor@?A0x341337e7@@YA?AW4ForEachResult@BSContainer@@PAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 int TESForm::ClearReferenceLists() {
     SKD_FN(140382a60);
-    void** node = &((Struct_140382a60_this*)this)->unkE8;  // src: GUESS (medium) first list cursor at self+0xE8
+    void** node = &((Struct_140382a60_this*)this)->stages;  // src: GUESS (medium) first list cursor at self+0xE8
     if (node) {
         void** next;  // src: GUESS (medium) next link of node
         do {
@@ -2296,14 +2296,14 @@ int TESForm::ClearReferenceLists() {
             node = (void**)*next;
         } while (*next);
     }
-    Struct_140382a60_node2* node2 = (Struct_140382a60_node2*)((Struct_140382a60_this*)this)->unkF8;  // src: GUESS (medium) second list cursor at self+0xF8
+    Struct_140382a60_node2* node2 = (Struct_140382a60_node2*)((Struct_140382a60_this*)this)->objectives;  // src: GUESS (medium) second list cursor at self+0xF8
     if (node2) {
         void** next;  // src: GUESS (medium) next link of node2
         do {
-            next = &node2->unk08;
-            if (!node2->unk08 && !node2->unk00)
+            next = &node2->next;
+            if (!node2->next && !node2->objective)
                 break;  // empty entry ends the list
-            Opaque_140382a60_obj* obj = (Opaque_140382a60_obj*)node2->unk00;  // src: GUESS (medium) entry payload of node2
+            Opaque_140382a60_obj* obj = (Opaque_140382a60_obj*)node2->objective;  // src: GUESS (medium) entry payload of node2
             BGSQuestObjective_SetState(obj, 1);
             BGSQuestObjective_SetState(obj, 3);
             node2 = (Struct_140382a60_node2*)*next;
@@ -2348,31 +2348,31 @@ bool TESForm::CheckSuspicionsVsForm(Actor* other) {
     }
     if (kind != 0x2b) {
         if (kind == 0x5b) {
-            unsigned long long count = ((Struct_140447270_this*)this)->unk30;  // src: GUESS (medium) (child count at +0x30)
+            unsigned long long count = ((Struct_140447270_this*)this)->formCount;  // src: GUESS (medium) (child count at +0x30)
             bool found = false;  // src: GUESS (medium) (set when any child matches)
             long long* cursor;  // src: GUESS (medium) (iterator over child array)
-            if (((Struct_140447270_this*)this)->unk30 == 0)
+            if (((Struct_140447270_this*)this)->formCount == 0)
                 cursor = 0;
             else
-                cursor = (long long*)((Struct_140447270_this*)this)->unk20;  // src: GUESS (low)
+                cursor = (long long*)((Struct_140447270_this*)this)->forms;  // src: GUESS (low)
             while (true) {
                 long long* end;  // src: GUESS (medium) (one past last child)
                 if ((int)count == 0)
                     end = 0;
                 else
-                    end = (long long*)(((Struct_140447270_this*)this)->unk20 + count * 8);  // src: GUESS (low)
+                    end = (long long*)(((Struct_140447270_this*)this)->forms + count * 8);  // src: GUESS (low)
                 if (cursor == end) break;
                 char childHit = ::GuardUtils_CheckSuspicionsVsForm((char*)*cursor, other);  // src: GUESS (medium) (recursive child test)
                 if (childHit == 0) {
-                    count = ((Struct_140447270_this*)this)->unk30;
+                    count = ((Struct_140447270_this*)this)->formCount;
                     cursor = cursor + 1;
                 } else {
-                    count = ((Struct_140447270_this*)this)->unk30;
+                    count = ((Struct_140447270_this*)this)->formCount;
                     found = true;
-                    if (((Struct_140447270_this*)this)->unk30 == 0)
+                    if (((Struct_140447270_this*)this)->formCount == 0)
                         cursor = 0;
                     else
-                        cursor = (long long*)(((Struct_140447270_this*)this)->unk20 + count * 8);  // src: GUESS (low)
+                        cursor = (long long*)(((Struct_140447270_this*)this)->forms + count * 8);  // src: GUESS (low)
                 }
             }
             return found;  // src: GUESS (low)
@@ -2427,7 +2427,7 @@ void TESForm::UpdateMuzzleFlash(Projectile* projectile /* src: GUESS (medium) */
         return;
     }
 
-    child = ((Struct_1407f6360_child*)child)->unkF8;
+    child = ((Struct_1407f6360_child*)child)->currentProcess;
     if (child == 0)
         return;
 
@@ -2443,10 +2443,10 @@ void TESForm::UpdateMuzzleFlash(Projectile* projectile /* src: GUESS (medium) */
     if (entry == 0)
         return;
     Struct_1407f6360_entryBytes* entryBytes = (Struct_1407f6360_entryBytes*)AIProcess_GetMuzzleFlash(child);  // src: GUESS (medium)
-    if (entryBytes->unk04 <= 0.0f) {
+    if (entryBytes->timer <= 0.0f) {
         *(char*)entryBytes = 1;
         ((char*)entryBytes)[2] = 1;
-        entryBytes->unk08 = entryBytes->unk28->unkC0;
+        entryBytes->timeStamp = entryBytes->projectileBase->unkC0;
     }
 }
 

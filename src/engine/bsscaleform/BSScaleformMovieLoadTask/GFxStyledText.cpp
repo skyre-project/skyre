@@ -19,7 +19,7 @@ namespace {
 // Struct_140e42840_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e42840_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e42840_arr) == 0x10, "Struct_140e42840_arr layout");
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_140e42840_arr) == 0x10, "Struct_140e42840_arr layout
 namespace {
 // Struct_140e42840_iter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e42840_iter {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* paragraphs;                        // 00  src: GUESS (medium)
+    void* index;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e42840_iter) == 0x10, "Struct_140e42840_iter layout");
 }
@@ -38,7 +38,7 @@ struct Struct_140e42840_prev {
     unsigned long long text;           // 00  src: GUESS (low)
     unsigned long long length;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
-    unsigned long long unk38;  // 38
+    unsigned long long startIndex;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e42840_prev) == 0x40, "Struct_140e42840_prev layout");
 }
@@ -163,18 +163,18 @@ static __forceinline void JoinTo(Document* self, Paragraph* target, long long in
 char* GFxStyledText::GFxStyledText_InsertNewParagraph(void* iter__p, Struct_140dfd750* fmt /* src: GUESS (medium) */) {
     SKD_FN(140e42840);
     Struct_140e42840_iter* iter /* src: GUESS (high) */ = (Struct_140e42840_iter*)iter__p;
-    Struct_140e42840_arr* arr = (Struct_140e42840_arr*)iter->unk00;  // src: GUESS (medium)
+    Struct_140e42840_arr* arr = (Struct_140e42840_arr*)iter->paragraphs;  // src: GUESS (medium)
     if (!arr)
         return (char*)Scaleform_Render_Text_StyledText_AppendNewParagraph(this, fmt);
-    long long idx = (long long)iter->unk08;  // src: GUESS (high)
-    if (idx < 0 || idx >= (long long)arr->unk08)
+    long long idx = (long long)iter->index;  // src: GUESS (high)
+    if (idx < 0 || idx >= (long long)arr->count)
         return (char*)Scaleform_Render_Text_StyledText_AppendNewParagraph(this, fmt);
 
     u64 start = 0;  // src: GUESS (medium)
     if (idx != 0) {
         Struct_140e42840_prev* prev = (Struct_140e42840_prev*)((void**)(this->Paragraphs))[idx - 1];  // src: GUESS (medium)
         unsigned long long len = prev->length;  // src: GUESS (medium)
-        unsigned long long prevStart = prev->unk38;  // src: GUESS (medium)
+        unsigned long long prevStart = prev->startIndex;  // src: GUESS (medium)
         if (len != 0) {
             u64 last = len - 1;  // src: GUESS (high)
             unsigned short* text = (unsigned short*)prev->text;  // src: GUESS (medium)

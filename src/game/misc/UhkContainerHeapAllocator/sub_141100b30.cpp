@@ -7,7 +7,7 @@ namespace {
 struct Struct_141100b30_next {
     unsigned char _pad_0[0xA08];
     long long prev;                   // A08  src: GUESS (low)
-    long long unkA10;                   // A10
+    long long next;                   // A10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141100b30_next) == 0xA18, "Struct_141100b30_next layout");
 }
@@ -37,13 +37,13 @@ extern "C" __int64 sub_141100b30(Struct_141100b30_list* list /* src: GUESS (medi
         do {
             Struct_141100b30_next* node = (Struct_141100b30_next*)list->next;  // src: GUESS (medium)
             Struct_141100b30_prev* prev = (Struct_141100b30_prev*)node->prev;  // src: GUESS (medium)
-            __int64 next = node->unkA10;  // src: GUESS (medium)
+            __int64 next = node->next;  // src: GUESS (medium)
             // unlink node from the head or from its predecessor
             if (prev)
                 prev->next = next;
             else
                 list->next = next;
-            Struct_141100b30_next* nextNode = (Struct_141100b30_next*)node->unkA10;  // src: GUESS (medium)
+            Struct_141100b30_next* nextNode = (Struct_141100b30_next*)node->next;  // src: GUESS (medium)
             if (nextNode)
                 nextNode->prev = node->prev;
             // free the node through the allocator's vtable (slot 0x10), size 0xa20

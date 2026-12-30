@@ -13,7 +13,7 @@ namespace {
 // Struct_140d30e50_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d30e50_v6 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d30e50_v6) == 0x10, "Struct_140d30e50_v6 layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d30e50_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d30e50_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d30e50_v8) == 0x14, "Struct_140d30e50_v8 layout");
 }
@@ -67,7 +67,7 @@ extern "C" void* sub_140d30e50(GFxASCharacter* self, char flags) {
     if (oldGeomData) {
         MgrCall60(*(void**)&oldGeomData->MainPassFilters);
         Struct_140d30e50_v6* unk20 = (Struct_140d30e50_v6*)(void*)oldGeomData->PrePassResult;
-        if (unk20 && _InterlockedExchangeAdd((volatile long*)&unk20->unk08, -1) == 1)
+        if (unk20 && _InterlockedExchangeAdd((volatile long*)&unk20->refCount, -1) == 1)
             (*(void (**)(void*, int))(unk20->unk00))(unk20, 1);
         MgrCall60(*(void**)&oldGeomData->Filters);
         MgrCall60(oldGeomData);
@@ -79,13 +79,13 @@ extern "C" void* sub_140d30e50(GFxASCharacter* self, char flags) {
     if (activeMasks) {
         if (--activeMasks->unk00 <= 0) {
             Obj* unk20 = (Obj*)activeMasks->unk20;
-            if (--((Struct_140d30e50_v8*)unk20)->unk10 == 0)
+            if (--((Struct_140d30e50_v8*)unk20)->refCount == 0)
                 GASStringNode_ReleaseNode(unk20);
             Obj* unk18 = (Obj*)activeMasks->unk18;
-            if (--((Struct_140d30e50_v8*)unk18)->unk10 == 0)
+            if (--((Struct_140d30e50_v8*)unk18)->refCount == 0)
                 GASStringNode_ReleaseNode(unk18);
             Obj* unk10 = (Obj*)activeMasks->unk10;
-            if (--((Struct_140d30e50_v8*)unk10)->unk10 == 0)
+            if (--((Struct_140d30e50_v8*)unk10)->refCount == 0)
                 GASStringNode_ReleaseNode(unk10);
             MgrCall60(activeMasks);
         }

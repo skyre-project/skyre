@@ -75,7 +75,7 @@ namespace {
 // Struct_1408b6b80_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b6b80_manager {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b6b80_manager) == 0x130, "Struct_1408b6b80_manager layout");
 }
@@ -156,9 +156,9 @@ namespace {
 // Struct_1408b6b80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b6b80_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38;                // 38
+    unsigned char testFunction[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char valueFunction[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isFailure;                // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b6b80_this) == 0x39, "Struct_1408b6b80_this layout");
 }
@@ -167,7 +167,7 @@ namespace {
 // Struct_1408b6b80_apThread: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b6b80_apThread {
     unsigned char _pad_0[0x148];
-    unsigned int unk148;  // 148
+    unsigned int status;  // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b6b80_apThread) == 0x14C, "Struct_1408b6b80_apThread layout");
 }
@@ -763,21 +763,21 @@ void CombatBehaviorTreeConditionalNode::Enter(char* apThread /* name src: FO4_PD
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_140878f10_threadBlock* threadBlock = (Struct_140878f10_threadBlock*)tlsBlocks[tlsSlot];  // src: GUESS (medium)
     Struct_1408b6b80_manager* manager = (Struct_1408b6b80_manager*)threadBlock->unk6A0;  // src: GUESS (low)
-    __m128i loadedVec = _mm_loadu_si128((__m128i*)&manager->unk128);  // src: GUESS (low)
+    __m128i loadedVec = _mm_loadu_si128((__m128i*)&manager->contextStack);  // src: GUESS (low)
     u64* ptrLo = (u64*)*(unsigned long long*)&loadedVec;  // src: GUESS (low)
     unsigned int hiDword = *((unsigned int*)&loadedVec + 2);  // src: GUESS (low)
     unsigned long long target = 0;  // src: GUESS (low)
     if (ptrLo)
         target = (unsigned long long)hiDword + *ptrLo;
     // two functions: +0x30 computes a value for the target, +0x28 tests that value
-    float value = (*(FunctionPointer<float(unsigned long long)>*)((Struct_1408b6b80_this*)this)->unk30)(target);  // the inner function's result is the argument of the outer one (xmm0)
-    if ((*(FunctionPointer<bool(float)>*)((Struct_1408b6b80_this*)this)->unk28)(value)) {
+    float value = (*(FunctionPointer<float(unsigned long long)>*)((Struct_1408b6b80_this*)this)->valueFunction)(target);  // the inner function's result is the argument of the outer one (xmm0)
+    if ((*(FunctionPointer<bool(float)>*)((Struct_1408b6b80_this*)this)->testFunction)(value)) {
         // Ascend path (CombatBehaviorThread::Ascend)
         CombatBehaviorThread_Descend(apThread, 0);
         return;
     }
-    if (((Struct_1408b6b80_this*)this)->unk38)
-        ((Struct_1408b6b80_apThread*)apThread)->unk148 = 1;
+    if (((Struct_1408b6b80_this*)this)->isFailure)
+        ((Struct_1408b6b80_apThread*)apThread)->status = 1;
     CombatBehaviorThread_Ascend(apThread);
 }
 

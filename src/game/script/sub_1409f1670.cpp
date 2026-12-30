@@ -13,7 +13,7 @@ namespace {
 // Struct_1409f1670_childElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f1670_childElem {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int key;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409f1670_childElem) == 0x10, "Struct_1409f1670_childElem layout");
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1409f1670_childSlot_unk00) == 0xC, "Struct_1409f1670
 namespace {
 // Struct_1409f1670_childSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f1670_childSlot {
-    Struct_1409f1670_childSlot_unk00* unk00;  // 00
+    Struct_1409f1670_childSlot_unk00* item;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f1670_childSlot) == 0x8, "Struct_1409f1670_childSlot layout");
 }
@@ -78,12 +78,12 @@ extern "C" unsigned sub_1409f1670(clib::BSTArray<void>* heap /* src: GUESS (medi
                     Struct_1409f1670_childElem* leftChild = (Struct_1409f1670_childElem*)(((void**)heap->data))[childIndex];  // src: GUESS (medium)
                     Struct_1409f1670_childSlot* rightSlot = (Struct_1409f1670_childSlot*)&((void**)heap->data)[2 * index + 2];  // src: GUESS (medium)
                     // Pick the right child when it has the smaller key.
-                    if (!leftChild || !rightSlot->unk00 || leftChild->unk08 > rightSlot->unk00->unk08)
+                    if (!leftChild || !rightSlot->item || leftChild->key > rightSlot->item->unk08)
                         childIndex = 2 * index + 2;
                 }
                 Struct_1409f1670_childElem* childElem = (Struct_1409f1670_childElem*)(((void**)heap->data))[childIndex];  // src: GUESS (medium)
                 childSlot = (Struct_1409f1670_childSlot*)(((void**)heap->data) + childIndex);
-                if (!childElem || !keyElem || childElem->unk08 > keyElem->unk08) {
+                if (!childElem || !keyElem || childElem->key > keyElem->key) {
                 LABEL_20:
                     // Write the saved element into the final hole if the index moved.
                     if (index != origIndex) {
@@ -104,12 +104,12 @@ extern "C" unsigned sub_1409f1670(clib::BSTArray<void>* heap /* src: GUESS (medi
                     goto LABEL_19;
                 }
                 if (!childSlot) {
-                    holeSlot->unk00 = 0;
+                    holeSlot->item = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                     goto LABEL_19;
                 }
-                holeSlot->unk00 = childSlot->unk00;
+                holeSlot->item = childSlot->item;
             LABEL_19:
                 count = heap->size;
                 index = childIndex;

@@ -54,7 +54,7 @@ namespace {
 // Struct_14054d0f0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054d0f0_v7 {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054d0f0_v7) == 0x1B, "Struct_14054d0f0_v7 layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_14054d0f0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054d0f0_data {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entryValue;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054d0f0_data) == 0x10, "Struct_14054d0f0_data layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_14054d0f0_sm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054d0f0_sm {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* handleArray;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054d0f0_sm) == 0x10, "Struct_14054d0f0_sm layout");
 }
@@ -466,7 +466,7 @@ namespace {
 // Struct_14054d7a0_gen_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054d7a0_gen_2 {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char markTransform[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054d7a0_gen_2) == 0xB8, "Struct_14054d7a0_gen_2 layout");
 }
@@ -477,7 +477,7 @@ namespace {
 // Struct_14054d7a0_clipGen: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054d7a0_clipGen {
     unsigned char _pad_0[0x50];
-    Struct_14054d7a0_clip* unk50;  // 50
+    Struct_14054d7a0_clip* clip;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054d7a0_clipGen) == 0x58, "Struct_14054d7a0_clipGen layout");
 }
@@ -485,7 +485,7 @@ namespace {
 // Struct_14054d7a0_gen: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054d7a0_gen {
     unsigned char _pad_0[0x12A];
-    char unk12A;  // 12A
+    char isAtMark;  // 12A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054d7a0_gen) == 0x12B, "Struct_14054d7a0_gen layout");
 }
@@ -493,7 +493,7 @@ namespace {
 // Struct_14054d7a0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054d7a0_inner {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float duration;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14054d7a0_inner) == 0x18, "Struct_14054d7a0_inner layout");
@@ -502,9 +502,9 @@ namespace {
 // Struct_14054d7a0_clip: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054d7a0_clip {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long clipName;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x38];
-    Struct_14054d7a0_inner* unk88;  // 88
+    Struct_14054d7a0_inner* animation;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054d7a0_clip) == 0x90, "Struct_14054d7a0_clip layout");
 }
@@ -633,7 +633,7 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* handle /* src: GUE
     bool rejected = false;
     if (reference) {
         long long actor = 0;
-        if (((Struct_14054d0f0_v7*)reference)->unk1A == 0x3E) actor = reference;
+        if (((Struct_14054d0f0_v7*)reference)->formType == 0x3E) actor = reference;
         if (actor && (Actor_ShouldBeRagdolled(actor) || Actor_IsKnockedDown(actor) ||
                    (actor == TESObjectREFR_pPlayerRefr && ((Struct_14054d0f0_DAT_1431a5720*)VATS_pInstance)->unk80 != 0.0f)))
             rejected = true;
@@ -658,12 +658,12 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* handle /* src: GUE
             hasPairs = 1;
             LockGuard lg((char*)&this->characterALock);
             unsigned id = *handle;
-            sub_140550d40(&this->charactersCapacity, &id, *(long long*)sa.data, ((Struct_14054d0f0_data*)sa.data)->unk08);
+            sub_140550d40(&this->charactersCapacity, &id, *(long long*)sa.data, ((Struct_14054d0f0_data*)sa.data)->entryValue);
             Struct_14054d0f0_sm* sm = (Struct_14054d0f0_sm*)&this->characterHandlesCapacity;
             unsigned n = ((unsigned*)sm)[4];
             unsigned found = 0xFFFFFFFFu;
             for (unsigned i = 0; i < n && found == 0xFFFFFFFFu; ++i) {
-                unsigned* base = (((unsigned*)sm)[0] & 0x80000000) == 0 ? (unsigned int*)sm->unk08 : (unsigned int*)&sm->unk08;
+                unsigned* base = (((unsigned*)sm)[0] & 0x80000000) == 0 ? (unsigned int*)sm->handleArray : (unsigned int*)&sm->handleArray;
                 found = (base[i] == *handle) ? i : 0xFFFFFFFFu;
             }
             if (found == 0xFFFFFFFFu) {
@@ -672,7 +672,7 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* handle /* src: GUE
                 f.arr = sm;
                 unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)sm + 4, &f, (int)(((unsigned*)sm)[0] & 0x7FFFFFFF), 4);
                 if (idx != 0xFFFFFFFFu) {
-                    unsigned* dst = (((unsigned*)sm)[0] & 0x80000000) == 0 ? (unsigned int*)sm->unk08 : (unsigned int*)&sm->unk08;
+                    unsigned* dst = (((unsigned*)sm)[0] & 0x80000000) == 0 ? (unsigned int*)sm->handleArray : (unsigned int*)&sm->handleArray;
                     dst[idx] = *handle;
                 }
             }
@@ -965,19 +965,19 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(void* output /* src: GUESS
     Struct_14054d7a0_clip* clip = nullptr;
     if (first->clipGen) {
         SyncEntry* arr = (cap < 0) ? base : (SyncEntry*)this->charactersData;
-        clip = ((Struct_14054d7a0_clipGen*)arr->clipGen)->unk50;
+        clip = ((Struct_14054d7a0_clipGen*)arr->clipGen)->clip;
         if (clip) {
-            Struct_14054d7a0_inner* inner = clip->unk88;
+            Struct_14054d7a0_inner* inner = clip->animation;
             if (inner) {
-                uintptr_t rawName = (uintptr_t)clip->unk48 & ~1ULL;
+                uintptr_t rawName = (uintptr_t)clip->clipName & ~1ULL;
                 const char* name = rawName ? (const char*)rawName : "No Clip Name";
-                crt_sprintf_s_18990(buffer, 0x104, "%s %.4f", name, inner->unk10);
+                crt_sprintf_s_18990(buffer, 0x104, "%s %.4f", name, inner->duration);
                 goto print_header;
             }
         }
     }
     {
-        uintptr_t rawName = (uintptr_t)clip->unk48 & ~1ULL;
+        uintptr_t rawName = (uintptr_t)clip->clipName & ~1ULL;
         const char* name = rawName ? (const char*)rawName : "No Clip Name";
         crt_sprintf_s_18990(buffer, 0x104, "%s - Problem extracting clip information!!!", name);
     }
@@ -1002,14 +1002,14 @@ print_header:
         TESObjectREFR* actor = (TESObjectREFR*)ref.p;
         Struct_14054d7a0_gen* gen;
         if (actor && (gen = (Struct_14054d7a0_gen*)it->clipGen) != nullptr) {
-            if (gen->unk12A) {
+            if (gen->isAtMark) {
                 crt_sprintf_s_18990(markBuf, 0x104, "(At Mark)");
             } else {
                 NiTransform tf;
                 tf.pos.x = 0.0f;
                 tf.pos.y = 0.0f;
                 tf.pos.z = 0.0f;
-                NiTransform_FromHkQsTransform((char*)&tf, (char*)((Struct_14054d7a0_gen_2*)gen)->unkB0);
+                NiTransform_FromHkQsTransform((char*)&tf, (char*)((Struct_14054d7a0_gen_2*)gen)->markTransform);
                 float dz = tf.pos.z - actor->data.location.z;
                 float dy = tf.pos.y - actor->data.location.y;
                 float dx = tf.pos.x - actor->data.location.x;

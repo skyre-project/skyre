@@ -17,9 +17,9 @@ struct Struct_1409b41f0_bucket;
 namespace {
 // Struct_1409b41f0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b41f0_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* entry;                        // 08  src: GUESS (low)
     Struct_1409b41f0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b41f0_bucket) == 0x18, "Struct_1409b41f0_bucket layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_1409b41f0_foundRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b41f0_foundRef {
     unsigned char _pad_0[0x10];
-    Struct_1409b41f0_foundRef_unk10* unk10;  // 10
+    Struct_1409b41f0_foundRef_unk10* fragment;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b41f0_foundRef) == 0x18, "Struct_1409b41f0_foundRef layout");
 }
@@ -66,13 +66,13 @@ extern "C" bool sub_1409b41f0(Struct_1409b40a0* self /* src: GUESS (medium) */, 
     if (table) {
         bucket = &((Struct_1409b41f0_bucket*)table)[(unsigned long long)(hash & (self->unk7C - 1))];
         for (atEnd = bucket->next == nullptr; !atEnd; atEnd = (char*)bucket == (char*)self->unk88) {
-            if (bucket->unk00 == key) {
-                volatile long* refCount = (volatile long*)bucket->unk08;  // src: GUESS (medium) (intrusive refcount)
+            if (bucket->key == key) {
+                volatile long* refCount = (volatile long*)bucket->entry;  // src: GUESS (medium) (intrusive refcount)
                 if (refCount) {
                     foundRef = (Struct_1409b41f0_foundRef*)refCount;
                     _InterlockedIncrement(refCount);
                     ReleaseRefCountedObject_b90e0(0);
-                    char* target = (char*)foundRef->unk10;  // src: GUESS (medium) (object held by the entry)
+                    char* target = (char*)foundRef->fragment;  // src: GUESS (medium) (object held by the entry)
                     if (target) {
                         found = 1;
                         srcA = (char**)&((Struct_1409b41f0_foundRef_unk10*)target)->unk08[0];
@@ -89,7 +89,7 @@ extern "C" bool sub_1409b41f0(Struct_1409b40a0* self /* src: GUESS (medium) */, 
 LABEL_10:
     BSFixedString_assign_b11e0(outFirst, srcA);
     if (found)
-        srcB = (char**)&foundRef->unk10->unk10;
+        srcB = (char**)&foundRef->fragment->unk10;
     else
         srcB = (char**)GetEmptyUserEvent();
     BSFixedString_assign_b11e0(outSecond, srcB);

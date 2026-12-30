@@ -9,7 +9,7 @@ namespace {
 // Struct_140e16c40_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e16c40_a3 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int top;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e16c40_a3) == 0x8, "Struct_140e16c40_a3 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140e16c40_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e16c40_stream {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* pages;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e16c40_stream) == 0x20, "Struct_140e16c40_stream layout");
 }
@@ -28,10 +28,10 @@ namespace {
 struct Struct_140e16c40_a1 {
     unsigned char _pad_0[0x58];
     unsigned long long stream;           // 58  src: GUESS (medium)
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
+    unsigned int glyphCount;                 // 60  src: GUESS (medium)
+    unsigned int glyphTableOffset;                 // 64  src: GUESS (medium)
     unsigned char _pad_68[0x24];
-    int unk8C;  // 8C
+    int unitsPerEm;  // 8C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e16c40_a1) == 0x90, "Struct_140e16c40_a1 layout");
 }
@@ -62,18 +62,18 @@ __forceinline uint8_t ReadPagedByte(uint64_t** pages, uint32_t pos) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __m128* sub_140e16c40(Struct_140e16c40_a1* self, uint32_t glyphIndex /* src: GUESS (medium) */, __m128* prect /* src: GUESS (medium) */) {
     float bottom, right, top, left;
-    if (glyphIndex == 0xFFFFFFFF || glyphIndex >= self->unk60) {
+    if (glyphIndex == 0xFFFFFFFF || glyphIndex >= self->glyphCount) {
         right = kFloat_512;
         bottom = kFloat_1024;
         left = 0.0f;
-        ((Struct_140e16c40_a3*)prect)->unk04 = 0;
+        ((Struct_140e16c40_a3*)prect)->top = 0;
         top = 0.0f;
     } else {
-        uint32_t unk64 = self->unk64;
+        uint32_t unk64 = self->glyphTableOffset;
         GlyphBounds gb;
         gb.stream = self->stream;
         uint32_t glyphPosition = unk64 + 8 * glyphIndex;
-        uint64_t** pagedStream = (uint64_t**)((Struct_140e16c40_stream*)gb.stream)->unk18;
+        uint64_t** pagedStream = (uint64_t**)((Struct_140e16c40_stream*)gb.stream)->pages;
         uint32_t bytePosLow = glyphPosition + 4;
         uint32_t bytePosLowMid = bytePosLow + 1;
         uint32_t bytePosHighMid = bytePosLow + 2;
@@ -100,7 +100,7 @@ extern "C" __m128* sub_140e16c40(Struct_140e16c40_a1* self, uint32_t glyphIndex 
     ((float*)prect)[1] = top;
     ((float*)prect)[2] = right;
     ((float*)prect)[3] = bottom;
-    __m128 scaleVec = _mm_cvtepi32_ps(_mm_shuffle_epi32(_mm_cvtsi32_si128(self->unk8C), 0));
+    __m128 scaleVec = _mm_cvtepi32_ps(_mm_shuffle_epi32(_mm_cvtsi32_si128(self->unitsPerEm), 0));
     __m128 cur = _mm_loadu_ps((const float*)prect);
     __m128 cmp = _mm_cmplt_ps(scaleVec, _mm_setzero_ps());
     __m128 adj = _mm_add_ps(_mm_and_ps(cmp, DAT_141a3e600), scaleVec);

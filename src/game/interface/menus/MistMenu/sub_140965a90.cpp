@@ -11,7 +11,7 @@ namespace {
 // Struct_140965a90_unkC0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140965a90_unkC0 {
     unsigned char _pad_0[0x28];
-    int* unk28;  // 28
+    int* loadedModel;  // 28  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140965a90_DAT_143258430: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140965a90_DAT_143258430 {
     unsigned char _pad_0[0xC0];
-    char* unkC0;  // C0
+    char* logoModel;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140965a90_DAT_143258430) == 0xC8, "Struct_140965a90_DAT_143258430 layout");
 }
@@ -68,7 +68,7 @@ extern "C" void sub_140965a90(const char* key /* src: GUESS (medium) */, int* pa
         sameAsCached = (DefaultLogoNIF == keyStr.p);
     }
     if (!sameAsCached) {
-        Struct_1409644d0* node = (Struct_1409644d0*)((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->unkC0;  // src: GUESS (medium)
+        Struct_1409644d0* node = (Struct_1409644d0*)((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->logoModel;  // src: GUESS (medium)
         if (node) {
             if (((((node->unk0C) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
                 BSFadeNode* modelChild = (BSFadeNode*)node->unk28;  // src: GUESS (low)
@@ -76,9 +76,9 @@ extern "C" void sub_140965a90(const char* key /* src: GUESS (medium) */, int* pa
                     UI3DSceneManager_pInstance->DetachChild(modelChild);
             }
         }
-        Struct_140152b50* node2 = (Struct_140152b50*)(((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->unkC0);  // src: GUESS (low)
+        Struct_140152b50* node2 = (Struct_140152b50*)(((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->logoModel);  // src: GUESS (low)
         if (node2) {
-            ((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->unkC0 = nullptr;
+            ((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->logoModel = nullptr;
             BSModelDB_ReleaseEntry(node2);
         }
         {
@@ -103,7 +103,7 @@ extern "C" void sub_140965a90(const char* key /* src: GUESS (medium) */, int* pa
         colorIn[2] = originZ;
         if (MistMenu_InitLogo(MistMenu_pMenu, kFloat_1_copy10, colorIn, colorOut, 0LL)) {
             // node+0x28 holds the int block that receives params' three values
-            int* cameraPathData = ((Struct_140965a90_unkC0*)(((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->unkC0))->unk28;  // src: GUESS (low)
+            int* cameraPathData = ((Struct_140965a90_unkC0*)(((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->logoModel))->loadedModel;  // src: GUESS (low)
             cameraPathData[0x1b] = params[0];
             cameraPathData[0x1c] = params[1];
             cameraPathData[0x1d] = params[2];

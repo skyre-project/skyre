@@ -83,16 +83,16 @@ namespace {
 // Struct_1408356e0_handleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408356e0_handleRef {
     unsigned char _pad_0[0x20];
-    Struct_1408356e0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1408356e0_unk20* refObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408356e0_handleRef) == 0x30, "Struct_1408356e0_handleRef layout");
 }
 namespace {
 // Struct_1408356e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408356e0_node {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int dataOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -238,8 +238,8 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
         if (bucketBase) {
             node = &((Struct_1408356e0_node*)bucketBase)[(unsigned long long)(hash & (table->unk0C - 1))];
             for (atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->unk18) {
-                if ((char*)node->unk00 == MagicSummonRestrictionTimerKey) {
-                    cachedPair = (float*)((char*)table->unk30 + node->unk08);
+                if ((char*)node->key == MagicSummonRestrictionTimerKey) {
+                    cachedPair = (float*)((char*)table->unk30 + node->dataOffset);
                     goto LABEL9;
                 }
                 node = (Struct_1408356e0_node*)node->next;
@@ -276,8 +276,8 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
                     result = ((CombatState*)apCombatController->state)->unk05;
             }
             // Release the handle reference when this was the last user.
-            if (handleRef && ((_InterlockedExchangeAdd((volatile long*)&handleRef->unk28, -1) - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&handleRef->unk20)->DeleteThis();
+            if (handleRef && ((_InterlockedExchangeAdd((volatile long*)&handleRef->refCount, -1) - 1) & 0x3ff) == 0)
+                ((NiRefObject*)&handleRef->refObject)->DeleteThis();
         }
     }
     return result;

@@ -128,7 +128,7 @@ namespace {
 // Struct_140f40580_slotA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f40580_slotA {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f40580_slotA) == 0x48, "Struct_140f40580_slotA layout");
 }
@@ -165,10 +165,10 @@ struct Point3_140f40580 {
 };
 
 struct Struct_140f40580_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    Struct_140f40580_a2_unk10* unk10;   // 10
-    Struct_140f40580_a2_unk18* unk18;   // 18
+    void* objectA;                        // 00  src: GUESS (medium)
+    void* objectB;                        // 08  src: GUESS (medium)
+    Struct_140f40580_a2_unk10* rootA;   // 10  src: GUESS (low)
+    Struct_140f40580_a2_unk18* rootB;   // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
     Point3_140f40580 pointA;            // 30
     Point3_140f40580 pointB;            // 3C
@@ -659,7 +659,7 @@ typedef int (*Callback_140f40580)(void* record);
 // Gives the callback of the owner of an object slot, or of the owner of the root when the slot has none; null when
 // neither has an owner or the owner has no callback.
 Callback_140f40580 FindCallback_140f40580(Struct_140f40580_slotA* slot, void* root) {
-    Struct_140f40580_ownerA* owner = (Struct_140f40580_ownerA*)slot->unk40;
+    Struct_140f40580_ownerA* owner = (Struct_140f40580_ownerA*)slot->collisionObject;
     if (!owner) owner = (Struct_140f40580_ownerA*)((Struct_140f40580_a2_unk10*)root)->unk40;
     return owner ? *(Callback_140f40580*)&owner->unk50 : nullptr;
 }
@@ -673,15 +673,15 @@ int NiOBBNode::CollisionCallback(void* intr__p) {
     Struct_140f40580_a2* intr /* name src: FO4_PDB */ = (Struct_140f40580_a2*)intr__p;
     int firstResult = 0;  // src: GUESS (low) return of first callback
     int secondResult = 0;  // src: GUESS (low) return of second callback
-    if (intr->unk00) {
-        Callback_140f40580 callbackA = FindCallback_140f40580((Struct_140f40580_slotA*)intr->unk00, intr->unk10);
+    if (intr->objectA) {
+        Callback_140f40580 callbackA = FindCallback_140f40580((Struct_140f40580_slotA*)intr->objectA, intr->rootA);
         if (callbackA) firstResult = callbackA(intr);
     }
-    if (intr->unk08) {
-        Callback_140f40580 callbackB = FindCallback_140f40580((Struct_140f40580_slotA*)intr->unk08, intr->unk18);
+    if (intr->objectB) {
+        Callback_140f40580 callbackB = FindCallback_140f40580((Struct_140f40580_slotA*)intr->objectB, intr->rootB);
         if (callbackB) {
             // The two object slots swap before the second callback runs; the points swap as well.
-            intr->unk00 = std::exchange(intr->unk08, intr->unk00);
+            intr->objectA = std::exchange(intr->objectB, intr->objectA);
             const Point3_140f40580 point = intr->pointA;
             intr->pointA = intr->pointB;
             intr->pointB = point;

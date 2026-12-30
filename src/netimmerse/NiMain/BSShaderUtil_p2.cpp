@@ -58,7 +58,7 @@ namespace {
 // Struct_141514e70_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSOcclusionPlane, field names from there)
 struct Struct_141514e70_entry {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int activeState;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0xC];
     unsigned char cachedPlanes[0x4];           // 50  src: SHAPE (embedded object: address only)
     unsigned char unk54[0x70];          // 54  src: SHAPE (embedded object: address only)
@@ -193,11 +193,11 @@ bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(void* eye__p, NiCu
         if (!entry)
             continue;
         if (((BSOcclusionShape*)entry)->IsOcclusionPlane()) {
-            bool active = entry->unk40 != 2;  // src: GUESS (low)
-            if (entry->unk40 == 0) {
+            bool active = entry->activeState != 2;  // src: GUESS (low)
+            if (entry->activeState == 0) {
                 active = BSOcclusionPlane_WithinAdjustedFrustum((char*)entry, *(const Pt*)&process->camera->world.translate.x);
                 active &= BSOcclusionPlane_ViewerOnCorrectSide((BSOcclusionPlane*)entry, (const NiPoint3*)eye);
-                entry->unk40 = active ? 1 : 2;
+                entry->activeState = active ? 1 : 2;
             }
             if (active) {
                 BSOcclusionPlane_UpdateFrustumPlanes((BSOcclusionPlane*)entry, (void*)eye);
@@ -205,12 +205,12 @@ bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(void* eye__p, NiCu
                     visible = false;
             }
         } else {
-            bool active = entry->unk40 != 2;  // src: GUESS (low)
-            if (entry->unk40 == 0) {
+            bool active = entry->activeState != 2;  // src: GUESS (low)
+            if (entry->activeState == 0) {
                 active = BSOcclusionBox_WithinFrustum(entry, process->camera, &process->planes);
                 if (active)
                     active = BSOcclusionBox_UpdateFrustumPlanes(entry, process->camera);
-                entry->unk40 = active ? 1 : 2;
+                entry->activeState = active ? 1 : 2;
             }
             if (active && bound->CompletelyWithinFrustum(&entry->unk54) && bound->CompletelyWithinFrustum(&entry->unkC4))
                 visible = false;

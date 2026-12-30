@@ -19,11 +19,11 @@ static_assert(sizeof(Struct_1413b7a50_self) == 0x23040, "Struct_1413b7a50_self l
 namespace {
 // Struct_1413b7a50_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b7a50_v5 {
-    void* unk00;                        // 00
+    void* heapText;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* heapTextEnd;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b7a50_v5) == 0x28, "Struct_1413b7a50_v5 layout");
 }
@@ -57,9 +57,9 @@ extern "C" void* sub_1413b7a50(void* requestObj /* src: GUESS (medium) */, void*
     url = (Struct_1413b7a50_v5*)bnet_Url_ctor((char*)urlStorage, str_accountsCheckDisplay);
     flag = 1;
     bnet_Url_AppendPath((char*)urlStorage, (const char*)pathSuffix);
-    void* arg = url->unk00;
-    if (url->unk10 == arg) {
-        arg = &url->unk20;
+    void* arg = url->heapText;
+    if (url->heapTextEnd == arg) {
+        arg = &url->inlineText;
     }
     CALL(bnet_Request_ctor_d39a0(self, 1, arg, 0, 0, 0));
     *(void**)self = bnet_Account_CheckDisplayNameRequest_Base_vftable;

@@ -8,8 +8,8 @@
 namespace {
 // Struct_140a86890_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a86890_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* head;                        // 00  src: GUESS (medium)
+    void* size;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a86890_a1) == 0x10, "Struct_140a86890_a1 layout");
 }
@@ -58,12 +58,12 @@ struct StdString {
 }  // namespace
 
 extern "C" void sub_140a86890(Struct_140a86890_a1* self /* src: GUESS (high) */) {
-    void** head = (void**)self->unk00;
+    void** head = (void**)self->head;
     std_Tree_std_string_Json_Value_Erase(self, head[1]);
-    *((void***)self->unk00 + 1) = head;
-    *(void***)self->unk00 = head;
-    *((void***)self->unk00 + 2) = head;
-    self->unk08 = 0;
+    *((void***)self->head + 1) = head;
+    *(void***)self->head = head;
+    *((void***)self->head + 2) = head;
+    self->size = 0;
 
     char pad[16];
     {

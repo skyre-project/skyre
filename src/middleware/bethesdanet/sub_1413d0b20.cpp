@@ -10,7 +10,7 @@ namespace {
 // Struct_1413d0b20_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413d0b20_v9 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d0b20_v9) == 0x28, "Struct_1413d0b20_v9 layout");
 }
@@ -120,7 +120,7 @@ extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* session 
 
     char* unk20 = url->ptr;
     if ((char*)url->cap == unk20) {
-        unk20 = (char*)((Struct_1413d0b20_v9*)url)->unk20;
+        unk20 = (char*)((Struct_1413d0b20_v9*)url)->inlineText;
     }
 
     bnet_Request_ctor_d39a0(self, 5, unk20, 2, 0, 1);

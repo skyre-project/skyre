@@ -15,7 +15,7 @@ namespace {
 // Struct_1411c7210_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c7210_unk08 {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* nodes;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c7210_unk08) == 0x98, "Struct_1411c7210_unk08 layout");
 }
@@ -33,9 +33,9 @@ namespace {
 // Struct_1411c7210_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c7210_dst {
     unsigned char _pad_0[0x38];
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
+    float tangentX;                        // 38  src: GUESS (medium)
+    float tangentY;                        // 3C  src: GUESS (medium)
+    float tangentZ;                        // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1411c7210_dst) == 0x48, "Struct_1411c7210_dst layout");
@@ -45,10 +45,10 @@ namespace {
 // Struct_1411c7210_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c7210_elem {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float directionX;                        // 20  src: GUESS (medium)
+    float directionY;                        // 24  src: GUESS (medium)
+    float directionZ;                        // 28  src: GUESS (medium)
+    float directionScale;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c7210_elem) == 0x30, "Struct_1411c7210_elem layout");
 }
@@ -204,14 +204,14 @@ extern "C" unsigned char sub_1411c7210(Struct_1411c69d0* self /* src: GUESS (low
         }
         for (unsigned int j = 0; j < self->unk10; ++j) {  // src: GUESS (high)
             Struct_1411c7210_elem* elem = (Struct_1411c7210_elem*)(nodeArr.arr.data)[j].unk00;  // src: GUESS (medium)
-            float w = elem->unk2C;  // src: GUESS (medium)
-            float z = w * elem->unk28;  // src: GUESS (medium)
-            float y = w * elem->unk24;  // src: GUESS (medium)
-            float x = w * elem->unk20;  // src: GUESS (medium)
-            Struct_1411c7210_dst* dst = &((Struct_1411c7210_dst*)(((Struct_1411c7210_unk08*)self->unk08)->unk90))[j];  // src: GUESS (medium)
-            dst->unk38 = x;
-            dst->unk3C = y;
-            dst->unk40 = z;
+            float w = elem->directionScale;  // src: GUESS (medium)
+            float z = w * elem->directionZ;  // src: GUESS (medium)
+            float y = w * elem->directionY;  // src: GUESS (medium)
+            float x = w * elem->directionX;  // src: GUESS (medium)
+            Struct_1411c7210_dst* dst = &((Struct_1411c7210_dst*)(((Struct_1411c7210_unk08*)self->unk08)->nodes))[j];  // src: GUESS (medium)
+            dst->tangentX = x;
+            dst->tangentY = y;
+            dst->tangentZ = z;
         }
     }
     return result;

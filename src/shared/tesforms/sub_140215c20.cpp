@@ -18,7 +18,7 @@ namespace {
 struct Struct_140215c20_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140215c20_node) == 0x20, "Struct_140215c20_node layout");
@@ -30,7 +30,7 @@ extern "C" int sub_140215c20(Struct_140215c20_node* node /* src: GUESS (low) */)
     typedef void* (*fn5_t)(void*, int, void*);
     typedef int (*fn3_t)(void*, int);
     if (node == 0) return 0;
-    int kind = node->unk18;  // src: GUESS (medium)
+    int kind = node->shapeType;  // src: GUESS (medium)
     int total = 0;  // src: GUESS (medium)
     if (kind == 3) return 1;
     if (kind == 9 || kind == 10 || kind == 0x17 || kind == 0x18) {

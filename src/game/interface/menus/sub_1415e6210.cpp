@@ -26,7 +26,7 @@ namespace {
 // Struct_1415e6210_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e6210_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* rootSizer;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e6210_data) == 0x10, "Struct_1415e6210_data layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1415e6210_btn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e6210_btn {
     unsigned char _pad_0[0x5C];
-    float unk5C;  // 5C
+    float height;  // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e6210_btn) == 0x60, "Struct_1415e6210_btn layout");
 }
@@ -44,10 +44,10 @@ namespace {
 // Struct_1415e6210_im: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e6210_im {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e6210_im) == 0x1C, "Struct_1415e6210_im layout");
 }
@@ -106,11 +106,11 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
     void* mem = mmAlloc(0xa8);  // src: GUESS (medium)
     if (mem) {
         unsigned char extra[16] = {};  // src: GUESS (low)
-        btn = (UI_Button3*)UI_Button3_ctor(mem, ((Struct_1415e6210_data*)self->unk78.data)->unk08, 0, extra);
+        btn = (UI_Button3*)UI_Button3_ctor(mem, ((Struct_1415e6210_data*)self->unk78.data)->rootSizer, 0, extra);
     } else {
         btn = 0;
     }
-    ((Struct_1415e6210_btn*)btn)->unk5C = 75.0f;
+    ((Struct_1415e6210_btn*)btn)->height = 75.0f;
     UI_Text3* txt;  // src: GUESS (medium)
     mem = mmAlloc(0xf8);
     if (mem) {
@@ -179,7 +179,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
     if (*(void***)btn == vtbl_141b59cc8) {
         if (btn->unk68) lw = vc<float, 0x58>(btn->unk68);
         Struct_1415e6210_im* im = (Struct_1415e6210_im*)btn->image3;  // src: GUESS (medium)
-        if (im) lw += im->unk14 - im->unk0C;
+        if (im) lw += im->right - im->left;
     } else {
         lw = vc<float, 0x58>(btn);
     }
@@ -192,9 +192,9 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
     Rect sq = {0.0f, 0.0f, 70.0f, 70.0f};  // src: GUESS (medium)
     Struct_1415e6210_im* im = (Struct_1415e6210_im*)btn->image3;  // src: GUESS (medium)
     if (*(void***)im == vtbl_141b59880) {
-        *(unsigned long long*)&im->unk0C = 0;
-        im->unk14 = 70.0f;
-        im->unk18 = 70.0f;
+        *(unsigned long long*)&im->left = 0;
+        im->right = 70.0f;
+        im->bottom = 70.0f;
     } else {
         (*(void (**)(void*, Rect*))(*(char**)im + 0x40))(im, &sq);
     }
@@ -205,7 +205,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
         UI_Button3_AddCallback(btn, &copy);
     }
     btn->unk90 = userValue;
-    void* root = ((Struct_1415e6210_data*)self->unk78.data)->unk08;  // src: GUESS (medium)
+    void* root = ((Struct_1415e6210_data*)self->unk78.data)->rootSizer;  // src: GUESS (medium)
     (*(void (**)(void*, void*, int, int, int))(*(char**)root + 0x78))(root, btn, 0, 0x12, 0x1e);
     if (cb->impl) {
         (*(void (**)(void*, bool))(cb->impl->vt)->unk20)(cb->impl, (void*)cb->impl != (void*)cb);

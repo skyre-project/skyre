@@ -266,10 +266,10 @@ struct Struct_140599c40_entry {
     unsigned char _pad_0[0x8];
     Struct_140599c40_rec rec;  // 08
     unsigned char _pad_30[0x20];
-    unsigned char unk50[0x10];  // 50  // src: GUESS (confidence: low) (an id copied and compared with the lookup result)
+    unsigned char version[0x10];  // 50  // src: GUESS (confidence: low) (an id copied and compared with the lookup result); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140599c40_entry) == 0x60, "Struct_140599c40_entry layout");
-static_assert(offsetof(Struct_140599c40_entry, unk50) == 0x50, "Struct_140599c40_entry unk50");
+static_assert(offsetof(Struct_140599c40_entry, version) == 0x50, "Struct_140599c40_entry unk50");
 
 // the selection vector given by the caller (begin/end); src: SHAPE (unk<offset>)
 struct Struct_140599c40_selection {
@@ -578,7 +578,7 @@ long long BSPlatform__BSUserContent::Destruct_140599c40() {
         GetInstalledContentVersion(g_Main_Init_ptr, foundId, &lookupKey);
 
         unsigned char ownId[0x18];
-        Rec_ctor_e7ac0(ownId, entry->unk50);
+        Rec_ctor_e7ac0(ownId, entry->version);
         const bool same = IsVersionOlder(foundId, ownId);
         FreeBlockAndNull_Member08(ownId);
 

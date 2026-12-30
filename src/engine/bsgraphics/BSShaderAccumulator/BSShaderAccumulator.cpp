@@ -42,11 +42,11 @@ namespace {
 // Struct_141520f70_slot: the fields this code uses; src: SHAPE (8 accesses, class not known)
 struct Struct_141520f70_slot {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int occlusionQuery;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    float percentVisible;                        // 0C  src: GUESS (medium)
+    int pixelCount;                          // 10  src: GUESS (medium)
+    int failCount;                          // 14  src: GUESS (medium)
 };
 }
 
@@ -132,10 +132,10 @@ namespace {
 // Struct_14151e4e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_node {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    unsigned char unk1C;                // 1C
+    unsigned int passEnum;                 // 18  src: GUESS (medium)
+    unsigned char accumulationHint;                // 1C  src: GUESS (medium)
     unsigned char _pad_1D[0xB];
-    Struct_14151e4e0_node* unk28;  // 28
+    Struct_14151e4e0_node* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151e4e0_node) == 0x30, "Struct_14151e4e0_node layout");
 }
@@ -144,9 +144,9 @@ namespace {
 // Struct_14151e4e0_pass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_pass {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C;  // 1C
+    unsigned char accumulationHint;  // 1C  src: GUESS (medium)
     unsigned char _pad_1D[0xB];
-    Struct_14151e4e0_pass* unk28;  // 28
+    Struct_14151e4e0_pass* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151e4e0_pass) == 0x30, "Struct_14151e4e0_pass layout");
 }
@@ -154,7 +154,7 @@ static_assert(sizeof(Struct_14151e4e0_pass) == 0x30, "Struct_14151e4e0_pass layo
 namespace {
 // Struct_14151e4e0_passList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_passList {
-    Struct_14151e4e0_node* unk00;  // 00
+    Struct_14151e4e0_node* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151e4e0_passList) == 0x8, "Struct_14151e4e0_passList layout");
 }
@@ -436,8 +436,8 @@ struct NiObject;
 namespace {
 // Struct_14151e430_recursiveLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e430_recursiveLock {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151e430_recursiveLock) == 0x8, "Struct_14151e430_recursiveLock layout");
 }
@@ -459,7 +459,7 @@ struct BSBatchRenderer;
 namespace {
 // Struct_14151ed40_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151ed40_list {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151ed40_list) == 0x8, "Struct_14151ed40_list layout");
 }
@@ -469,10 +469,10 @@ namespace {
 // Struct_14151ed40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14151ed40_entry {
     unsigned char _pad_0[0x18];
-    int unk18;                          // 18
-    unsigned char unk1C;                // 1C
+    int passEnum;                          // 18  src: GUESS (medium)
+    unsigned char accumulationHint;                // 1C  src: GUESS (medium)
     unsigned char _pad_1D[0xB];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151ed40_entry) == 0x30, "Struct_14151ed40_entry layout");
 }
@@ -641,11 +641,11 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
 
     Struct_14151e4e0_passList* passList = (Struct_14151e4e0_passList*)shaderProperty->GetRenderPasses(geometry, this->renderMode, this);  // src: GUESS (medium)
     if (passList) {
-        Struct_14151e4e0_node* node = passList->unk00;
+        Struct_14151e4e0_node* node = passList->head;
         if (node) {
             do {
-                if (node->unk18 != 0) {
-                    switch (node->unk1C) {
+                if (node->passEnum != 0) {
+                    switch (node->accumulationHint) {
                     case 1:
                         sub_141561630((char*)this->batchRenderer, (char*)node, context);
                         break;
@@ -696,12 +696,12 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
                         BSBatchRenderer* acc = this->batchRenderer;
                         // retail loads the pass count (node+0x18) into r8d for the loop test and leaves it there:
                         // the accumulator's vfunc +0x10 receives it as its third argument
-                        acc->RegisterPassUnsorted(node, node->unk18);
+                        acc->RegisterPassUnsorted(node, node->passEnum);
                         break;
                     }
                     }
                 }
-                node = node->unk28;
+                node = node->next;
             } while (node);
 
             if (multiIndex) {
@@ -714,9 +714,9 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
                         Struct_14151e4e0_pass* pass = additionalPasses->pass;  // src: GUESS (medium)
                         if (pass) {
                             do {
-                                pass->unk1C = 12;
+                                pass->accumulationHint = 12;
                                 BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, pass, 2, true);
-                                pass = pass->unk28;
+                                pass = pass->next;
                             } while (pass);
                         }
                     }
@@ -877,11 +877,11 @@ long long BSShaderAccumulator::UpdateSunOcclusionTestResults() {
         if (*slot) {
             void* handle;  // src: GUESS (low)
             int cmpResult;  // src: GUESS (low)
-            if ((unsigned)i >= 3 || (handle = *(void**)&((Struct_141520f70_slot*)slot)[-1].unk04) == 0 ||
+            if ((unsigned)i >= 3 || (handle = *(void**)&((Struct_141520f70_slot*)slot)[-1].occlusionQuery) == 0 ||
                 (cmpResult = sub_1410106f0(BSGraphics_gRenderer, handle /* src: GUESS (low) */, 0, true), retVal = (unsigned)cmpResult /* src: GUESS (low) */, cmpResult == -1)) {
                 // lookup failed: mark slot as pending and flag the aggregate
                 if (*slot) {
-                    ++((Struct_141520f70_slot*)slot)[-1].unk14;
+                    ++((Struct_141520f70_slot*)slot)[-1].failCount;
                     allClean = false;
                     this->waitingForSunQuery = 1;
                 }
@@ -895,16 +895,16 @@ long long BSShaderAccumulator::UpdateSunOcclusionTestResults() {
                     }
                     decayFactor = 1.0f - (float)(long long)clamped * 0.00066666666f;
                 }
-                ((Struct_141520f70_slot*)slot)[-1].unk0C = decayFactor;
-                ((Struct_141520f70_slot*)slot)[-1].unk10 = cmpResult;
+                ((Struct_141520f70_slot*)slot)[-1].percentVisible = decayFactor;
+                ((Struct_141520f70_slot*)slot)[-1].pixelCount = cmpResult;
                 *slot = 0;
             }
         }
-        float slotValue = ((Struct_141520f70_slot*)slot)[-1].unk0C;  // src: GUESS (medium)
-        if (slotValue > 0.0f || ((Struct_141520f70_slot*)slot)[-1].unk10) {
+        float slotValue = ((Struct_141520f70_slot*)slot)[-1].percentVisible;  // src: GUESS (medium)
+        if (slotValue > 0.0f || ((Struct_141520f70_slot*)slot)[-1].pixelCount) {
             float maxCandidate = slotValue > maxValue ? slotValue : maxValue;  // src: GUESS (medium)
-            if ((unsigned)((Struct_141520f70_slot*)slot)[-1].unk10 < minValue)
-                minValue = *(unsigned*)&((Struct_141520f70_slot*)slot)[-1].unk10;
+            if ((unsigned)((Struct_141520f70_slot*)slot)[-1].pixelCount < minValue)
+                minValue = *(unsigned*)&((Struct_141520f70_slot*)slot)[-1].pixelCount;
             maxValue = maxCandidate;
         }
         slot += 0x18;
@@ -1106,14 +1106,14 @@ unsigned int BSShaderAccumulator::AccumulateSceneGraph_1e430(BSFadeNode* target 
     if (recursiveLock) {
         _mm_lfence();
         status = GetCurrentThreadId();
-        if (*(volatile unsigned long*)&recursiveLock->unk00 == status) {
-            if (*(volatile long*)&recursiveLock->unk04 == 1) {
+        if (*(volatile unsigned long*)&recursiveLock->ownerThread == status) {
+            if (*(volatile long*)&recursiveLock->lockCount == 1) {
                 // last recursion level: clear owner and release
-                recursiveLock->unk00 = 0;
+                recursiveLock->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&recursiveLock->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&recursiveLock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&recursiveLock->unk04);
+                _InterlockedDecrement((volatile long*)&recursiveLock->lockCount);
             }
         }
     }
@@ -1132,22 +1132,22 @@ char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: G
         target, lookupKey, self->renderMode, self);  // src: GUESS (medium)
     if (!list)
         return 1;
-    Struct_14151ed40_entry* entry = (Struct_14151ed40_entry*)list->unk00;  // src: GUESS (medium)
+    Struct_14151ed40_entry* entry = (Struct_14151ed40_entry*)list->head;  // src: GUESS (medium)
     while (entry) {
-        if (entry->unk18) {
+        if (entry->passEnum) {
             unsigned int mode;  // src: GUESS (low)
             // Types 6 and 7 are dispatched to the helper; 6 selects mode 0, 7 selects mode 1.
-            if (entry->unk1C == 6) {
+            if (entry->accumulationHint == 6) {
                 mode = 0;
                 goto LABEL_8;
             }
-            if (entry->unk1C == 7) {
+            if (entry->accumulationHint == 7) {
                 mode = 1;
             LABEL_8:
                 BSBatchRenderer_RegisterPassGeometryGroup((BSBatchRenderer*)self->batchRenderer, entry, mode, 0);
             }
         }
-        entry = (Struct_14151ed40_entry*)entry->unk28;
+        entry = (Struct_14151ed40_entry*)entry->next;
     }
     return 1;
 }

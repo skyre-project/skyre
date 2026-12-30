@@ -81,9 +81,9 @@ namespace {
 // Struct_1410b0bf0_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b0bf0_buf {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    unsigned long long spheres;           // 08  src: GUESS (medium)
+    int sphereCount;                          // 10  src: GUESS (medium)
+    int sphereCapacity;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b0bf0_buf) == 0x18, "Struct_1410b0bf0_buf layout");
 }
@@ -414,24 +414,24 @@ void bhkMultiSphereShape::SaveBinary(NiStream* ctx /* src: GUESS (low) */) {
     saved.data = 0;
     saved.a = 0;
     saved.b = 0x80000000;
-    saved.data = buf->unk08;
-    buf->unk08 = 0;
+    saved.data = buf->spheres;
+    buf->spheres = 0;
     int swapTmp = saved.a;  // src: GUESS (low) holds the previous a while the buffer is swapped
-    saved.a = buf->unk10;
-    buf->unk10 = swapTmp;
+    saved.a = buf->sphereCount;
+    buf->sphereCount = swapTmp;
     swapTmp = saved.b;
-    saved.b = buf->unk14;
-    buf->unk14 = swapTmp;
+    saved.b = buf->sphereCapacity;
+    buf->sphereCapacity = swapTmp;
     if (ctx->saveLittleEndian != 1) {
         int count = ((int (*)(void*))(*(bhkMultiSphereShape_vtbl**)(this))->QCinfoSize)(this);  // src: GUESS (low)
-        ByteSwapDWordArray((long long)buf, count, (__m128i*)&buf->unk08);  // src: GUESS (low)
+        ByteSwapDWordArray((long long)buf, count, (__m128i*)&buf->spheres);  // src: GUESS (low)
     }
     this->bhkShape::SaveBinary(ctx);
     SaveHkVector4Array(ctx, &saved);
     U64 result = ((U64(*)(void*, unsigned char))(*(bhkMultiSphereShape_vtbl**)(this))->KillCinfo)(this, pathFlag);  // src: GUESS (low) return value of the Unk_2B call
     if (!pathFlag && ctx->saveLittleEndian != 1) {
         int count2 = ((int (*)(void*))(*(bhkMultiSphereShape_vtbl**)(this))->QCinfoSize)(this);  // src: GUESS (low)
-        result = ByteSwapDWordArray((long long)buf, count2, (__m128i*)&buf->unk08);  // src: GUESS (low)
+        result = ByteSwapDWordArray((long long)buf, count2, (__m128i*)&buf->spheres);  // src: GUESS (low)
     }
     saved.a = 0;
     if (saved.b >= 0)

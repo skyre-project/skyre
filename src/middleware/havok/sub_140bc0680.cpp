@@ -31,7 +31,7 @@ namespace {
 // Struct_140bc0680_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc0680_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bc0680_obj) == 0x10, "Struct_140bc0680_obj layout");
@@ -42,8 +42,8 @@ namespace {
 struct Struct_140bc0680_worker {
     Struct_140bc0680_unk00* unk00;  // 00
     unsigned char _pad_8[0x420];
-    void* unk428;                       // 428
-    char unk430;                        // 430
+    void* semaphore;                       // 428  src: GUESS (medium)
+    char isEnabled;                        // 430  src: GUESS (medium)
     unsigned char _pad_431[0x7];
 };
 static_assert(sizeof(Struct_140bc0680_worker) == 0x438, "Struct_140bc0680_worker layout");
@@ -170,7 +170,7 @@ extern "C" void sub_140bc0680(BSAnimationGraphManager* self /* src: GUESS (high)
     }
 
     Struct_140bc0680_worker* worker = (Struct_140bc0680_worker*)g_pDeferredUpdate;
-    if (worker && worker->unk430) {
+    if (worker && worker->isEnabled) {
         void* retainedManager = self;
         if (self) {
             _InterlockedIncrement((volatile long*)&self->_refCount);
@@ -178,9 +178,9 @@ extern "C" void sub_140bc0680(BSAnimationGraphManager* self /* src: GUESS (high)
         }
         while (!(*(unsigned char(__fastcall**)(void*, void**))(worker->unk00)->unk10)(worker, &retainedManager))
             Sleep(0);
-        ReleaseSemaphore(worker->unk428, 1, nullptr);
+        ReleaseSemaphore(worker->semaphore, 1, nullptr);
         Struct_140bc0680_obj* obj = (Struct_140bc0680_obj*)retainedManager;
-        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
             (*(void(__fastcall**)(void*, int))(obj->unk00))(obj, 1);
     } else {
         char forceFlag = animUpdate->forceUpdate;

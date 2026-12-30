@@ -7,10 +7,10 @@
 namespace {
 // Struct_140645480_listB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140645480_listB {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140645480_listB) == 0x18, "Struct_140645480_listB layout");
@@ -50,19 +50,19 @@ void BGSSkillPerkTreeNode::sub_140645480(BGSSkillPerkTreeNode* objB /* src: GUES
         if (idx != 0xFFFFFFFFu)
             ((long long*)(*(char**)&listA->data))[idx] = (long long)objB;
 
-        n = listB->unk10;
+        n = listB->entryCount;
         idx = 0xFFFFFFFFu;
         // Look for objA already present in listB.
         for (unsigned i = 0; i < n && idx == 0xFFFFFFFFu; ++i)
-            if (((long long*)listB->unk00)[i] == (long long)this)
+            if (((long long*)listB->entries)[i] == (long long)this)
                 idx = i;
         if (idx != 0xFFFFFFFFu)
             return;
         {
             AllocFn g(((char*)listB));  // src: GUESS (medium) allocator context bound to listB
-            idx = BSTArrayBase_AddUninitialized(&listB->unk10, &g, listB->unk08, 8);
+            idx = BSTArrayBase_AddUninitialized(&listB->entryCount, &g, listB->capacity, 8);
         }
         if (idx != 0xFFFFFFFFu)
-            ((long long*)listB->unk00)[idx] = (long long)this;
+            ((long long*)listB->entries)[idx] = (long long)this;
     }
 }

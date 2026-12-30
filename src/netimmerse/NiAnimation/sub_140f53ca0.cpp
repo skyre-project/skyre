@@ -9,7 +9,7 @@ namespace {
 struct Struct_140f53ca0_slot {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f53ca0_slot) == 0xC, "Struct_140f53ca0_slot layout");
 }
@@ -29,7 +29,7 @@ extern "C" volatile signed __int32** sub_140f53ca0(clib::NiTArray<void>* self /*
     if (index < self->freeIdx) {
         volatile Struct_140f53ca0_slot* slot = (Struct_140f53ca0_slot*)*(volatile signed __int32**)((char*)self->data + 8 * (size_t)index);  // src: GUESS (medium)
         if (slot)
-            _InterlockedIncrement((volatile long*)&slot->unk08);
+            _InterlockedIncrement((volatile long*)&slot->refCount);
         RefGuard guard((&slot->unk00));  // src: GUESS (medium) (keeps extra ref alive until return)
         volatile signed __int32** slotPtr = (volatile signed __int32**)((char*)self->data + 8 * (size_t)index);  // src: GUESS (medium)
         NiRefObject* old = (NiRefObject*)*slotPtr;  // src: GUESS (medium)
@@ -45,7 +45,7 @@ extern "C" volatile signed __int32** sub_140f53ca0(clib::NiTArray<void>* self /*
             self->freeIdx = lastIndex;
         *out = &slot->unk00;
         if (slot)
-            _InterlockedIncrement((volatile long*)&slot->unk08);
+            _InterlockedIncrement((volatile long*)&slot->refCount);
         *out = &slot->unk00;
         return out;  // src: GUESS (low)
     } else {

@@ -20,20 +20,20 @@ struct Struct_141259880_self {
     unsigned char _pad_429[0x17];
     long long unk440;  // 440
     unsigned char _pad_448[0x1430];
-    void* unk1878;                      // 1878
-    unsigned char unk1880[0x8];         // 1880  src: SHAPE (embedded object: address only)
+    void* resource;                      // 1878  src: GUESS (low)
+    unsigned char deleter[0x8];         // 1880  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141259880_self) == 0x1888, "Struct_141259880_self layout");
 }
 extern "C" long long sub_141259880(Struct_141259880_self* self) {
     try {
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk1880);
+        void (*fn)(void*) = *(void (**)(void*))(&self->deleter);
         if (fn)
-            fn(self->unk1878);
+            fn(self->resource);
     } catch (...) {
         throw;
     }
-    self->unk1878 = nullptr;
+    self->resource = nullptr;
     ((Struct_141259880_self_2*)self)->unk440 = 0;
     if (self->unk428)
         self->unk428 = 0;

@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140346880_child) == 0x10, "Struct_140346880_child la
 namespace {
 // Struct_140346880_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140346880_list {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* count;                        // 00  src: GUESS (medium)
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140346880_list) == 0x10, "Struct_140346880_list layout");
 }
@@ -28,23 +28,23 @@ extern "C" void sub_140346880(Struct_140346880_list* list /* src: GUESS (low) */
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 extern "C" void sub_140346880(Struct_140346880_list* list /* src: GUESS (low) */) throw(...) {
-    Struct_140346880_child* node = (Struct_140346880_child*)list->unk08;  // src: GUESS (medium) first node of the list at +8
+    Struct_140346880_child* node = (Struct_140346880_child*)list->head;  // src: GUESS (medium) first node of the list at +8
     Opaque_140346880_last* last = 0;  // src: GUESS (low) last link visited, returned to the caller
     if (node) {
         do {
             last = (Opaque_140346880_last*)(&node->next);
             node = node->next;
             *(void**)last = 0;
-            Struct_140346880_child* child = (Struct_140346880_child*)list->unk08;  // src: GUESS (medium) node being released
+            Struct_140346880_child* child = (Struct_140346880_child*)list->head;  // src: GUESS (medium) node being released
             if (child) {
                 // recurse: release the child's own sub-list before freeing the node
-                CallNoexcept(sub_140346880, (Struct_140346880_list*)list->unk08);  // src: GUESS (low)
+                CallNoexcept(sub_140346880, (Struct_140346880_list*)list->head);  // src: GUESS (low)
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
-            list->unk08 = node;
+            list->head = node;
         } while (node);
-        list->unk00 = 0;
+        list->count = 0;
     } else {
-        list->unk00 = 0;
+        list->count = 0;
     }
 }

@@ -41,12 +41,12 @@ namespace {
 struct Struct_141616d70_button {
     Struct_141616d70_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (low) (field of UI_Button3)
+    float top;                        // 10  src: GUESS (low) (field of UI_Button3)
+    float right;                        // 14  src: GUESS (low) (field of UI_Button3)
+    float bottom;                        // 18  src: GUESS (low) (field of UI_Button3)
     unsigned char _pad_1C[0x34];
-    int unk50;  // 50
+    int kind;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_141616d70_button) == 0x58, "Struct_141616d70_button layout");
@@ -206,11 +206,11 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
             if (button->unk00 == (void*)UI_Button3_vftable) {
                 // UI_Button3 hit test: enabled flags and point inside its bounds
                 if (((char*)button)[8] && ((char*)button)[9] && ((char*)button)[0xA] &&
-                    point[0] <= button->unk14 && point[0] >= button->unk0C &&
-                    point[1] <= button->unk18 && point[1] >= button->unk10) {
+                    point[0] <= button->right && point[0] >= button->left &&
+                    point[1] <= button->bottom && point[1] >= button->top) {
                     UI_Button3_SetHighlighted((UI_Button3*)*(char**)(buttons + 8 * i), 1);
                     result->data = button;
-                    result->pad14 = button->unk50;
+                    result->pad14 = button->kind;
                     result->pad0C = (int)i;
                     hit = 1;
                     result->size = 0;

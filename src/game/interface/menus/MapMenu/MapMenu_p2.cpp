@@ -49,9 +49,9 @@ namespace {
 struct Struct_14099ea50_smartObj {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    int refCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x28];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char location[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099ea50_smartObj) == 0x58, "Struct_14099ea50_smartObj layout");
 }
@@ -59,9 +59,9 @@ static_assert(sizeof(Struct_14099ea50_smartObj) == 0x58, "Struct_14099ea50_smart
 namespace {
 // Struct_14099ea50_posSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099ea50_posSrc {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099ea50_posSrc) == 0xC, "Struct_14099ea50_posSrc layout");
 }
@@ -74,9 +74,9 @@ namespace {
 // Struct_14099ea50_pickRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099ea50_pickRecord {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float locationX;                        // 08  src: GUESS (medium)
+    float locationY;                        // 0C  src: GUESS (medium)
+    float locationZ;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14099ea50_pickRecord) == 0x18, "Struct_14099ea50_pickRecord layout");
@@ -470,9 +470,9 @@ unsigned long long MapMenu::ExecutePick() {
                     } else if ((unsigned char)NiPick_PickObjects((int*)&s, pickOrigin, pickDirection, 0)) {
                         Struct_14099ea50_pickRecord* pickRecord = (Struct_14099ea50_pickRecord*)*s.q;  // src: GUESS (low) (NiPick result record)
                         float pickPoint[3];  // src: GUESS (low)
-                        pickPoint[0] = pickRecord->unk08;
-                        pickPoint[1] = pickRecord->unk0C;
-                        pickPoint[2] = pickRecord->unk10;
+                        pickPoint[0] = pickRecord->locationX;
+                        pickPoint[1] = pickRecord->locationY;
+                        pickPoint[2] = pickRecord->locationZ;
                         PlayerCharacter_SetPlayerMapMarker(g_pPlayer, pickPoint, this->worldSpace);  // src: GUESS (low)
                         int copyA, copyB, copyC;  // src: GUESS (low) (scratch copies of marker data)
                         MapMarker_UpdatePlayerSetMarker(&copyA, &this->localMapMenu);
@@ -483,13 +483,13 @@ unsigned long long MapMenu::ExecutePick() {
                         unsigned* markerHandle = (unsigned*)MapMarker_UpdatePlayerSetMarker(&handleBuf, markers);  // src: GUESS (medium)
                         Struct_14099ea50_smartObj* smartObj = 0;  // src: GUESS (low) (smart pointer out-param)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(markerHandle, (char**)&smartObj);
-                        Struct_14099ea50_posSrc* posSrc = (Struct_14099ea50_posSrc*)(smartObj ? (char*)&smartObj->unk54 : NiPoint3_ZERO);  // src: GUESS (low)
-                        g_MapMenu_float = posSrc->unk00;
-                        g_MapMenu_float_2 = posSrc->unk04;
-                        g_MapMenu_float_3 = posSrc->unk08;
+                        Struct_14099ea50_posSrc* posSrc = (Struct_14099ea50_posSrc*)(smartObj ? (char*)&smartObj->location : NiPoint3_ZERO);  // src: GUESS (low)
+                        g_MapMenu_float = posSrc->x;
+                        g_MapMenu_float_2 = posSrc->y;
+                        g_MapMenu_float_3 = posSrc->z;
                         if (smartObj) {
                             char* refCounted = (char*)&smartObj->unk20;  // src: GUESS (low)
-                            if ((_InterlockedDecrement((volatile long*)&smartObj->unk28) & 0x3ff) == 0)
+                            if ((_InterlockedDecrement((volatile long*)&smartObj->refCount) & 0x3ff) == 0)
                                 ((NiRefObject*)refCounted)->DeleteThis();
                         }
                     } else {

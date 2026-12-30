@@ -8,7 +8,7 @@
 namespace {
 // Struct_140d6f320_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d6f320_slot {
-    void* unk00;  // 00
+    void* buttonMapping;  // 00  src: GUESS (low)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d6f320_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6f320_base {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6f320_base) == 0x18, "Struct_140d6f320_base layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140d6f320_nameSlot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6f320_nameSlot {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6f320_nameSlot) == 0x18, "Struct_140d6f320_nameSlot layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140d6f530_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6f530_record {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float heldTime;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d6f530_record) == 0x10, "Struct_140d6f530_record layout");
@@ -57,9 +57,9 @@ static_assert(sizeof(Struct_140d6f530_record) == 0x10, "Struct_140d6f530_record 
 namespace {
 // Struct_140d6f530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6f530_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* buttonRecord;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6f530_entry) == 0x18, "Struct_140d6f530_entry layout");
@@ -77,11 +77,11 @@ void BSInputDevice::ClearButtonMaps() {
     if (base) {
         count = this->deviceButtons.capacity;
         if (count) {
-            char* slot = (char*)&base->unk10;  // src: GUESS (medium)
+            char* slot = (char*)&base->next;  // src: GUESS (medium)
             do {
                 --count;
                 if (*(void**)slot) {
-                    Opaque_140d6f320_entryObj* entryObj = (Opaque_140d6f320_entryObj*)((Struct_140d6f320_slot*)slot)[-1].unk00;  // src: GUESS (medium)
+                    Opaque_140d6f320_entryObj* entryObj = (Opaque_140d6f320_entryObj*)((Struct_140d6f320_slot*)slot)[-1].buttonMapping;  // src: GUESS (medium)
                     if (entryObj) {
                         BSFixedString_Release(entryObj);
                         operator_delete_sized(entryObj, 0x10);
@@ -104,9 +104,9 @@ void BSInputDevice::ClearButtonMaps() {
         if (nameCount) {
             do {
                 --nameCount;
-                if (nameSlot->unk10) {
+                if (nameSlot->next) {
                     EmptyFunction_10e80(nameSlot, ((Struct_140d6f320_nameSlot_2*)nameSlot)->unk08);
-                    nameSlot->unk10 = 0;
+                    nameSlot->next = 0;
                     BSFixedString_Release(nameSlot);
                 }
                 ++nameSlot;
@@ -134,16 +134,16 @@ void BSInputDevice::ProcessAnalogButton(unsigned int key /* src: GUESS (high) */
         Struct_140d6f530_entry* entry = &((Struct_140d6f530_entry*)table)[(unsigned long long)(hash & (unsigned)((int)this->deviceButtons.capacity - 1))];  // src: GUESS (medium) (bucket entry, 0x18 bytes)
         if (entry->next) {
             for (;;) {
-                if (entry->unk00 == key) {
-                    Struct_140d6f530_record* record = (Struct_140d6f530_record*)entry->unk08;  // src: GUESS (medium) (per-button record holding the held time)
+                if (entry->key == key) {
+                    Struct_140d6f530_record* record = (Struct_140d6f530_record*)entry->buttonRecord;  // src: GUESS (medium) (per-button record holding the held time)
                     if (prevVal != 0.0f) {
-                        float oldHeld = record->unk08;  // src: GUESS (medium) (previously accumulated held time)
+                        float oldHeld = record->heldTime;  // src: GUESS (medium) (previously accumulated held time)
                         held = oldHeld;
                         if (curVal == 0.0f) {
-                            *(unsigned int*)&record->unk08 = 0;
+                            *(unsigned int*)&record->heldTime = 0;
                         } else {
                             held = oldHeld + step;
-                            record->unk08 = held;
+                            record->heldTime = held;
                         }
                     }
                     break;

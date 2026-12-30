@@ -168,8 +168,8 @@ namespace {
 // Struct_14032da00_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSTextureSet by the code it comes from or goes to, field names from there)
 struct Struct_14032da00_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char formFlags[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSTextureSet)
+    unsigned char boundData[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSTextureSet)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char textures[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
@@ -350,10 +350,10 @@ void BGSTextureSet::SetTexturePath_14032da00(int index, const char* str) {
     TagScope_14032da00 scope(0x65);
     switch (index) {
     case 0:
-        TESTexture_SetTextureName((TESTexture*)&self->unk10, str);
+        TESTexture_SetTextureName((TESTexture*)&self->formFlags, str);
         break;
     case 1:
-        TESTexture_SetTextureName((TESTexture*)&self->unk20, str);
+        TESTexture_SetTextureName((TESTexture*)&self->boundData, str);
         break;
     case 2:
         TESTexture_SetTextureName((TESTexture*)&self->textures, str);

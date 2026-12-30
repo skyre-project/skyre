@@ -10,8 +10,8 @@ namespace {
 // Struct_140d32000_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d32000_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    unsigned int unk14;                 // 14
+    int refCount;                          // 10  src: GUESS (medium)
+    unsigned int hashFlags;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d32000_v16) == 0x18, "Struct_140d32000_v16 layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_140d32000_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d32000_rbx {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d32000_rbx) == 0x28, "Struct_140d32000_rbx layout");
 }
@@ -52,13 +52,13 @@ extern "C" char sub_140d32000(GFxASCharacter* self, GASStringContext* stringCont
             goto label14;
         GASString_ToLower((long long*)name, (long long*)&lowercaseNode);
         lowerRaw = (long long)lowercaseNode;
-        if (!((unsigned char)(lowercaseNode->unk14 >> 28) & 1)) {
-            rc = &lowercaseNode->unk10;
+        if (!((unsigned char)(lowercaseNode->hashFlags >> 28) & 1)) {
+            rc = &lowercaseNode->refCount;
             if (--(*rc) == 0)
                 GASStringNode_ReleaseNode((Obj*)lowerRaw);
             goto label14;
         }
-        rc = &lowercaseNode->unk10;
+        rc = &lowercaseNode->refCount;
         if (--(*rc) == 0)
             GASStringNode_ReleaseNode((Obj*)lowerRaw);
     }
@@ -79,17 +79,17 @@ label14:
     rbx = (Struct_140d32000_rbx*)(*(char* (**)(char*))(vt + 0x208))((char*)self - 0x98);
     deleted = false;
     if (rbx) {
-        ecx = rbx->unk10;
+        ecx = rbx->refCount;
         ecx = (ecx + 1) & 0x8fffffffu;
-        rbx->unk10 = ecx;
-        vt = (char*)rbx->unk20;
-        if ((*(char (**)(char*, long long, long long*))(vt + 0x30))((char*)&rbx->unk20, (long long)stringContext, (long long*)name))
+        rbx->refCount = ecx;
+        vt = (char*)rbx->objectInterface;
+        if ((*(char (**)(char*, long long, long long*))(vt + 0x30))((char*)&rbx->objectInterface, (long long)stringContext, (long long*)name))
             deleted = true;
     }
     if (rbx) {
-        ecx = rbx->unk10;
+        ecx = rbx->refCount;
         if (ecx & 0x3ffffffu) {
-            rbx->unk10 = ecx - 1;
+            rbx->refCount = ecx - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)rbx);
         }
     }

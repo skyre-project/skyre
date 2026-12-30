@@ -64,10 +64,10 @@ static_assert(sizeof(Struct_140be9b10_Release_q) == 0x34, "Struct_140be9b10_Rele
 namespace {
 // Struct_140be9b10_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be9b10_arr {
-    char** unk00;  // +00
-    unsigned int unk08;  // +08
+    char** entries;  // +00  src: GUESS (medium)
+    unsigned int capacity;  // +08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be9b10_arr) == 0x18, "Struct_140be9b10_arr layout");
 }
@@ -177,10 +177,10 @@ extern "C" bool sub_140be9b10(Struct_140be9b10* self) {
             u32 slot;  // src: GUESS (medium) index returned by ReserveSlot
             {
                 Functor f(((char*)arr));
-                slot = BSTArrayBase_AddUninitialized(&arr->unk10, &f, (u32)arr->unk08, 8);
+                slot = BSTArrayBase_AddUninitialized(&arr->size, &f, (u32)arr->capacity, 8);
             }
             if (slot != 0xffffffff) {
-                (*(char***)&arr->unk00)[slot] = cur.p;
+                (*(char***)&arr->entries)[slot] = cur.p;
                 cur.p = 0;
             }
             u32 size = self->unk18;  // src: GUESS (medium) pending count

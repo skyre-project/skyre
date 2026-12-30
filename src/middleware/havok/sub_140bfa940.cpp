@@ -8,7 +8,7 @@
 namespace {
 // Struct_140bfa940_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bfa940_unk00_el {
-    unsigned char unk00[0x100];  // 00
+    unsigned char entry[0x100];  // 00  src: GUESS (low)
 };
 }
 
@@ -17,9 +17,9 @@ namespace {
 struct Struct_140bfa940_a1 {
     void* grownBlock;                        // 00  src: GUESS (low)
     int allocatedCapacity;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int head;                          // 0C  src: GUESS (medium)
+    int tail;                          // 10  src: GUESS (medium)
+    int count;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bfa940_a1) == 0x18, "Struct_140bfa940_a1 layout");
 }
@@ -44,10 +44,10 @@ extern "C" long long sub_140bfa940(Struct_140bfa940_a1* self, int newcap /* src:
         char* grownBlock = (char*)((AllocFn)vt[1])(obj, (unsigned int)allocatedCapacity << 8);
         result = (long long)self->grownBlock;
         if (self->grownBlock) {
-            int unk14 = self->unk14;
+            int unk14 = self->count;
             if (unk14) {
-                int unk0C = self->unk0C;
-                int unk10 = self->unk10;
+                int unk0C = self->head;
+                int unk10 = self->tail;
                 char* unk00 = (char*)&((Struct_140bfa940_unk00_el*)result)[(long long)unk0C];
                 unsigned int copyBytes;
                 char* copyDst;
@@ -63,9 +63,9 @@ extern "C" long long sub_140bfa940(Struct_140bfa940_a1* self, int newcap /* src:
                 }
                 hkString_memCpy(copyDst, unk00, (char*)(unsigned long long)copyBytes);
             }
-            result = (unsigned int)self->unk14;
-            self->unk10 = result;
-            self->unk0C = 0;
+            result = (unsigned int)self->count;
+            self->tail = result;
+            self->head = 0;
         }
         int unk08 = self->allocatedCapacity;
         if (unk08) {

@@ -9,7 +9,7 @@
 namespace {
 // Struct_140bd02f0_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bd02f0_a1_el {
-    unsigned char unk00[0x80];  // 00
+    unsigned char nodeData[0x80];  // 00  src: GUESS (low)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140bd02f0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd02f0_v9 {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float transform;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd02f0_v9) == 0x4C, "Struct_140bd02f0_v9 layout");
 }
@@ -35,8 +35,8 @@ struct Struct_140bd02f0_entry;
 namespace {
 // Struct_140bd02f0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd02f0_data_el {
-    Struct_140bd02f0_entry* unk00;      // 00
-    int unk08;                          // 08
+    Struct_140bd02f0_entry* node;      // 00  src: GUESS (medium)
+    int childIndex;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bd02f0_data_el) == 0x10, "Struct_140bd02f0_data_el layout");
@@ -46,8 +46,8 @@ namespace {
 // Struct_140bd02f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd02f0_entry {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0xE8];          // 48  src: SHAPE (embedded object: address only)
-    char* unk130;                       // 130
+    unsigned char transform[0xE8];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* children;                       // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd02f0_entry) == 0x138, "Struct_140bd02f0_entry layout");
 }
@@ -69,17 +69,17 @@ extern "C" void sub_140bd02f0(BShkbAnimationGraph* self /* src: GUESS (medium) *
     BShkbAnimationGraph* const self_ = self;
     char* out = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
     for (unsigned i = 0; i < self_->boneNodes.size; i++) {
-        Struct_140bd02f0_entry* entry = ((Struct_140bd02f0_data_el*)self_->boneNodes.data)[i].unk00;
+        Struct_140bd02f0_entry* entry = ((Struct_140bd02f0_data_el*)self_->boneNodes.data)[i].node;
         if (!entry)
             continue;
-        int idx = ((Struct_140bd02f0_data_el*)self_->boneNodes.data)[i].unk08;
+        int idx = ((Struct_140bd02f0_data_el*)self_->boneNodes.data)[i].childIndex;
         float* transform;
         if (idx < 0) {
-            transform = (float*)&entry->unk48;
+            transform = (float*)&entry->transform;
         } else {
-            Struct_140bd02f0_v8* nodeState = (Struct_140bd02f0_v8*)&((Struct_140bd02f0_a1_el*)entry->unk130)[(long long)idx];
+            Struct_140bd02f0_v8* nodeState = (Struct_140bd02f0_v8*)&((Struct_140bd02f0_a1_el*)entry->children)[(long long)idx];
             Struct_140bd02f0_v9* overrideNode = nodeState->overrideNode;
-            transform = &overrideNode->unk48;
+            transform = &overrideNode->transform;
             if (!overrideNode)
                 transform = (float*)nodeState;
         }

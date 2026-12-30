@@ -9,15 +9,15 @@ struct MemoryManager;
 namespace {
 // Struct_1415d5110_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d5110_rec {
-    long long unk00;                    // 00
+    long long texture;                    // 00  src: GUESS (medium)
     float valueA;                        // 08  src: GUESS (low)
     float valueB;                        // 0C  src: GUESS (low)
     long long unk10;                    // 10
     long long unk18;                    // 18
-    char unk20;                         // 20
+    char name;                         // 20  src: GUESS (medium)
     unsigned char _pad_21[0xF];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
+    long long nameLength;                    // 30  src: GUESS (medium)
+    long long nameCapacity;                    // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d5110_rec) == 0x40, "Struct_1415d5110_rec layout");
 }
@@ -70,18 +70,18 @@ extern "C" long long sub_1415d5110(const char* name /* src: GUESS (medium) */,
     if (rec) {
         Ref ownerRef(*ownerSlot);
         long long owner = ownerRef.p;  // src: GUESS (medium)
-        rec->unk00 = 0;
+        rec->texture = 0;
         rec->unk10 = 0;
         rec->unk18 = 0;
-        rec->unk30 = 0;
-        rec->unk38 = 0xf;
-        rec->unk20 = 0;
+        rec->nameLength = 0;
+        rec->nameCapacity = 0xf;
+        rec->name = 0;
         rec->valueA = valueA;
         rec->valueB = valueB;
         if (owner)
             _InterlockedExchangeAdd((volatile long*)(owner + 8), 1);
-        Release((void*)rec->unk00);
-        rec->unk00 = owner;
+        Release((void*)rec->texture);
+        rec->texture = owner;
         unsigned long long len;  // src: GUESS (medium)
         const char* text;  // src: GUESS (medium)
         if (name) {
@@ -94,7 +94,7 @@ extern "C" long long sub_1415d5110(const char* name /* src: GUESS (medium) */,
             len = 0;
             text = str_Empty_19;  // empty default string
         }
-        std_string_assign_0d1b0(&rec->unk20, text, len);  // src: GUESS (low)
+        std_string_assign_0d1b0(&rec->name, text, len);  // src: GUESS (low)
         ownerObj = (void*)owner;
     } else {
         rec = 0;

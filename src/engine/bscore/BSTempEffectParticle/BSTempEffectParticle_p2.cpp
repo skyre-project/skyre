@@ -18,8 +18,8 @@ namespace {
 // Struct_1404aeaf0_t: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404aeaf0_t {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char refCount[0x4];           // 08  src: GUESS (low) (field of BGSParticleObjectCloneTask)
+    unsigned int taskState;                 // 0C  src: GUESS (low) (field of BGSParticleObjectCloneTask)
 };
 static_assert(sizeof(Struct_1404aeaf0_t) == 0x10, "Struct_1404aeaf0_t layout");
 }
@@ -38,9 +38,9 @@ struct Struct_1404aeaf0_e {
     void* modelName;                        // 40
     void* dynamicCellNode;                        // 48
     unsigned char _pad_50[0x24];
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
-    unsigned int unk7C;                 // 7C
+    unsigned int posX;                 // 74  src: GUESS (low)
+    unsigned int posY;                 // 78  src: GUESS (low)
+    unsigned int posZ;                 // 7C  src: GUESS (low)
     float scale;                        // 80  src: GUESS (low)
     unsigned int flags;                 // 84
     unsigned char _pad_88[0x60];
@@ -165,17 +165,17 @@ char* BSTempEffectParticle::Spawn(TESObjectCELL* self, float life /* src: GUESS 
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1) ((void (*)(char*))(*(const NiRefObject_vtbl**)old)->DeleteThis)((char*)old);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     *(Mat3*)&((BSTempEffectParticle*)e)->particleEffectTransform = *rot;
-    e->unk74 = *(u32*)&((clib::NiPoint3*)pos)->x;
-    e->unk78 = *(u32*)&((clib::NiPoint3*)pos)->y;
-    e->unk7C = *(u32*)&((clib::NiPoint3*)pos)->z;
+    e->posX = *(u32*)&((clib::NiPoint3*)pos)->x;
+    e->posY = *(u32*)&((clib::NiPoint3*)pos)->y;
+    e->posZ = *(u32*)&((clib::NiPoint3*)pos)->z;
     e->scale = scale;
     e->flags = flags;
     e->unkE8 = 1;
     if (Struct_1404aeaf0_t* t = (Struct_1404aeaf0_t*)e->cloneTask) {  // src: GUESS (medium)
-        ((void (*)(char*, u32, int))(*(const ParticleNumberOwner_vtbl**)((char*)t))->GiveBack)((char*)t, t->unk0C, 0);  // class: GUESS (confidence: low) (placeholder: class not known)
+        ((void (*)(char*, u32, int))(*(const ParticleNumberOwner_vtbl**)((char*)t))->GiveBack)((char*)t, t->taskState, 0);  // class: GUESS (confidence: low) (placeholder: class not known)
         if ((t = (Struct_1404aeaf0_t*)(char*)e->cloneTask) != 0) {
             e->cloneTask = 0;
-            long r = _InterlockedExchangeAdd((volatile long*)t->unk08, -1);  // src: GUESS (medium)
+            long r = _InterlockedExchangeAdd((volatile long*)t->refCount, -1);  // src: GUESS (medium)
             if (r == 1) ((void (*)(char*, int))(*(const PolymorphicObject_vtbl**)((char*)t))->DeletingDtor)((char*)t, r);
         }
     }

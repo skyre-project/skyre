@@ -7,14 +7,14 @@ namespace {
 // Struct_1411a2730_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a2730_info {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int validChunks;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    short unk18;                        // 18
+    void* palette;                        // 10  src: GUESS (medium)
+    short paletteCount;                        // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x3];
-    signed char unk1D;  // 1D
+    signed char colorType;  // 1D  src: GUESS (medium)
     unsigned char _pad_1E[0xBE];
-    unsigned int unkDC;  // DC
+    unsigned int freeFlags;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a2730_info) == 0xE0, "Struct_1411a2730_info layout");
 }
@@ -25,7 +25,7 @@ extern "C" void* png_malloc(void*, unsigned);  // 1411a6f40
 extern "C" void sub_1411a2730(Struct_141196a30* png, Struct_1411a2730_info* info, void* pal, unsigned n) {
     if (png != 0 && info != 0) {
         if (0x100 < n) {
-            if ((char)info->unk1D != 3) {
+            if ((char)info->colorType != 3) {
                 png_warning_a16f0(png, "Invalid palette length");
                 return;
             }
@@ -36,10 +36,10 @@ extern "C" void sub_1411a2730(Struct_141196a30* png, Struct_1411a2730_info* info
         *(void**)&png->unk240 = dst;
         memset(dst, 0, 0x300);
         memcpy((void*)png->unk240, pal, (long long)(int)n * 3);
-        info->unk10 = (void*)png->unk240;
+        info->palette = (void*)png->unk240;
         png->unk248 = (short)n;
-        info->unkDC = info->unkDC | 0x1000;
-        info->unk08 = info->unk08 | 8;
-        info->unk18 = n;
+        info->freeFlags = info->freeFlags | 0x1000;
+        info->validChunks = info->validChunks | 8;
+        info->paletteCount = n;
     }
 }

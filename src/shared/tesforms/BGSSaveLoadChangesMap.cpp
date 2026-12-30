@@ -70,19 +70,19 @@ namespace {
 // Struct_140613570_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140613570_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char changeTable[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rwLock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveLoadChangesMap)
 };
 static_assert(sizeof(Struct_140613570_self) == 0x38, "Struct_140613570_self layout");
 }
 namespace {
 // Struct_140613570_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140613570_node {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    long long unk18;                    // 18
+    unsigned long long changeFlags;           // 08  src: GUESS (medium)
+    unsigned long long changeBuffer;           // 10  src: GUESS (low)
+    long long next;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613570_node) == 0x20, "Struct_140613570_node layout");
 }
@@ -204,17 +204,17 @@ namespace {
 // Struct_1406134a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406134a0_self {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int rwLock;  // 30  src: GUESS (low) (field of BGSSaveLoadChangesMap)
 };
 static_assert(sizeof(Struct_1406134a0_self) == 0x34, "Struct_1406134a0_self layout");
 }
 namespace {
 // Struct_1406134a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406134a0_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    unsigned long long changeBuffer;           // 10  src: GUESS (medium)
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406134a0_entry) == 0x20, "Struct_1406134a0_entry layout");
 }
@@ -231,8 +231,8 @@ namespace {
 // Struct_140613900_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140613900_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char changeTable[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rwLock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveLoadChangesMap)
 };
 static_assert(sizeof(Struct_140613900_self) == 0x38, "Struct_140613900_self layout");
 }
@@ -243,10 +243,10 @@ struct Struct_140613900_node;
 namespace {
 // Struct_140613900_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140613900_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    Struct_140613900_node* unk18;       // 18
+    unsigned char changeRecord[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_140613900_node* next;       // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613900_node) == 0x20, "Struct_140613900_node layout");
 }
@@ -330,7 +330,7 @@ void BGSSaveLoadChangesMap::AddChangeFlags(int key /* src: GUESS (medium) */, un
     SKD_FN(140613570);
     clib::BSTScatterTable* self = (clib::BSTScatterTable*)this;
     TagScope tag(0x5b);  // TLS tag held for the whole map operation (src: GUESS (low))
-    LockN lk((char*)((Struct_140613570_self*)self)->unk30);  // map lock, released on scope exit (src: GUESS (medium))
+    LockN lk((char*)((Struct_140613570_self*)self)->rwLock);  // map lock, released on scope exit (src: GUESS (medium))
     unsigned long long found[2];  // {value, value-pointer} of the matching entry (src: GUESS (medium))
     found[1] = 0;
     unsigned keyHash[2];  // hash output from sub_140ce2570 (src: GUESS (low))
@@ -338,21 +338,21 @@ void BGSSaveLoadChangesMap::AddChangeFlags(int key /* src: GUESS (medium) */, un
     unsigned existing = 0;  // previous flag bits when the key exists with no value pointer (src: GUESS (low))
     if (self->entries != nullptr) {
         Struct_140613570_node* node = &((Struct_140613570_node*)self->entries)[((unsigned long long)(self->capacity - 1U & keyHash[0]))];  // src: GUESS (low)
-        bool atEnd = node->unk18 == 0;  // src: GUESS (low)
+        bool atEnd = node->next == 0;  // src: GUESS (low)
         while (!atEnd) {
-            if (node->unk00 == key) {
-                found[0] = node->unk08;
-                found[1] = node->unk10;
+            if (node->key == key) {
+                found[0] = node->changeFlags;
+                found[1] = node->changeBuffer;
                 if (found[1] != 0) return;
                 existing = found[0];
                 break;
             }
-            node = (Struct_140613570_node*)node->unk18;
-            atEnd = &node->unk00 == (int*)self->sentinel;
+            node = (Struct_140613570_node*)node->next;
+            atEnd = &node->key == (int*)self->sentinel;
         }
     }
     *(unsigned*)&found[0] = existing | flags;
-    BSTScatterTable_Insert_140613a40(((Struct_140613570_self*)self)->unk08, &key, found, keyHash);  // src: GUESS (low)
+    BSTScatterTable_Insert_140613a40(((Struct_140613570_self*)self)->changeTable, &key, found, keyHash);  // src: GUESS (low)
 }
 
 // sub_1406136a0  name: BGSSaveLoadChangesMap::SetChangeFlags  // src: FO4_PDB (?SetChangeFlags@BGSSaveLoadChangesMap@@QEAAXIVBGSChangeFlags@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 14.1, 2.7 above the next one)
@@ -450,20 +450,20 @@ bool BGSSaveLoadChangesMap::CheckChangeFlags(unsigned key /* src: GUESS (medium)
 unsigned long long* BGSSaveLoadChangesMap::GetChangeBuffer(unsigned long long* outValue /* src: GUESS (medium) */, unsigned key /* src: GUESS (high) */) {
     SKD_FN(1406134a0);
     clib::BSTScatterTable* self = (clib::BSTScatterTable*)this;
-    LockRel g{(char*)&((Struct_1406134a0_self*)self)->unk30};
-    BSReadWriteLock_LockForRead(&((Struct_1406134a0_self*)self)->unk30);
+    LockRel g{(char*)&((Struct_1406134a0_self*)self)->rwLock};
+    BSReadWriteLock_LockForRead(&((Struct_1406134a0_self*)self)->rwLock);
     unsigned bucketHash;  // src: GUESS (medium) hash of key, selects the start bucket
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&bucketHash, key);
     char* table = (char*)self->entries;  // src: GUESS (medium) bucket array
     if (table) {
         unsigned long long bucketMask = self->capacity - 1;  // src: GUESS (medium) bucket count - 1
         Struct_1406134a0_entry* entry = &((Struct_1406134a0_entry*)table)[(((unsigned long long)bucketHash) & bucketMask)];  // src: GUESS (medium) start entry in bucket
-        while (entry->unk18 != 0) {
-            if (entry->unk00 == key) {
-                *outValue = entry->unk10;
+        while (entry->next != 0) {
+            if (entry->key == key) {
+                *outValue = entry->changeBuffer;
                 return outValue;  // src: GUESS (low)
             }
-            entry = (Struct_1406134a0_entry*)entry->unk18;  // src: GUESS (medium) next entry in chain
+            entry = (Struct_1406134a0_entry*)entry->next;  // src: GUESS (medium) next entry in chain
             if ((char*)entry == (char*)self->sentinel) break;  // stop at the chain sentinel
         }
     }
@@ -478,20 +478,20 @@ unsigned char BGSSaveLoadChangesMap::RemoveChangeFlags(unsigned key /* src: GUES
     SKD_FN(140613900);
     clib::BSTScatterTable* self /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;
     unsigned keyCopy = key;  // src: GUESS (low) -- passed by address to the helpers
-    Lock lk((char*)((Struct_140613900_self*)self)->unk30);  // src: GUESS (medium) -- RAII guard for the lock at +0x30
+    Lock lk((char*)((Struct_140613900_self*)self)->rwLock);  // src: GUESS (medium) -- RAII guard for the lock at +0x30
     unsigned char result = 0;  // src: GUESS (medium) -- set to 1 when the removal path is taken
     unsigned hash;  // src: GUESS (medium) -- bucket hash of key
     ((void (*)(unsigned* out, unsigned key))BSCRC32_CRC_4Bytes)(&hash, key);
     char* bucket = (char*)self->entries;  // src: GUESS (medium)
     if (bucket) {
         Struct_140613900_node* node = &((Struct_140613900_node*)bucket)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium)
-        for (bool atEnd = node->unk18 == nullptr; !atEnd; atEnd = (char*)node == (char*)self->sentinel) {  // src: GUESS (low) -- loop exit flag at the sentinel node
-            if (node->unk00 == key) {
-                __m128i value = _mm_loadu_si128((const __m128i*)&node->unk08);  // src: GUESS (medium) -- 16-byte value
+        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)self->sentinel) {  // src: GUESS (low) -- loop exit flag at the sentinel node
+            if (node->key == key) {
+                __m128i value = _mm_loadu_si128((const __m128i*)&node->changeRecord);  // src: GUESS (medium) -- 16-byte value
                 if (!_mm_cvtsi128_si64(_mm_srli_si128(value, 8))) {
                     value.m128i_i32[0] &= ~mask;
                     if (value.m128i_i32[0] || TESDataHandler_IsFormIDCreated(g_pTESDataHandler, key)) {
-                        BSTScatterTable_Insert_140613a40(((Struct_140613900_self*)self)->unk08, &keyCopy, &value, &hash);
+                        BSTScatterTable_Insert_140613a40(((Struct_140613900_self*)self)->changeTable, &keyCopy, &value, &hash);
                     } else {
                         result = 1;
                         if (BSTHashMap_Remove_13ff0(self, &keyCopy, &value)) {
@@ -504,7 +504,7 @@ unsigned char BGSSaveLoadChangesMap::RemoveChangeFlags(unsigned key /* src: GUES
                 }
                 break;
             }
-            node = node->unk18;
+            node = node->next;
         }
     }
     return result;

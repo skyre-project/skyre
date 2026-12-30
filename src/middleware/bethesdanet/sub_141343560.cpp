@@ -14,8 +14,8 @@ struct Struct_141343560_p {
     unsigned char _pad_128[0x20];
     void* unk148;  // 148
     unsigned char _pad_150[0xC0];
-    unsigned char unk210[0xFC0];        // 210  src: SHAPE (embedded object: address only)
-    unsigned char unk11D0[0x8];         // 11D0  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0xFC0];        // 210  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char otherBuffer[0x8];         // 11D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141343560_p) == 0x11D8, "Struct_141343560_p layout");
 }
@@ -33,7 +33,7 @@ extern "C" void sub_141343560(void* self) {
     p->unk18 = bnet_WinHttpTransport_vftable_for_IJobCollection;
     p->unk120 = bnet_WinHttpTransport_vftable_for_Observable;
     p->unk148 = bnet_WinHttpTransport_vftable_for_ChunkWriter;
-    bnet_Buffer_Close_43500(&p->unk11D0);
-    bnet_Buffer_Close_434a0(&p->unk210);
+    bnet_Buffer_Close_43500(&p->otherBuffer);
+    bnet_Buffer_Close_434a0(&p->buffer);
     UploadOperation_dtor(self);
 }

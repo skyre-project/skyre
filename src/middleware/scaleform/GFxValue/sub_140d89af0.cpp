@@ -10,7 +10,7 @@ namespace {
 // Struct_140d89af0_sObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d89af0_sObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89af0_sObj) == 0x14, "Struct_140d89af0_sObj layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d89af0_dispObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89af0_dispObj {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89af0_dispObj) == 0x25E4, "Struct_140d89af0_dispObj layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d89af0_docView: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89af0_docView {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* styledText;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89af0_docView) == 0x18, "Struct_140d89af0_docView layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140d89af0_docView4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89af0_docView4 {
     unsigned char _pad_0[0x180];
-    char* unk180;  // 180
+    char* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89af0_docView4) == 0x188, "Struct_140d89af0_docView4 layout");
 }
@@ -57,7 +57,7 @@ struct Struct_140d89af0_docView2 {
     unsigned char _pad_0[0x10];
     void* styledText;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x168];
-    void* unk180;  // 180
+    void* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89af0_docView2) == 0x188, "Struct_140d89af0_docView2 layout");
 }
@@ -137,7 +137,7 @@ extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
     if (dStart >= 0.0 && dEnd >= 0.0 && startIdx <= endIdx) {
         Struct_140d89af0_docView* docView = (Struct_140d89af0_docView*)tf->docView;
-        unsigned long long curLen = StyledText_GetTextLength((unsigned long long*)docView->unk10);
+        unsigned long long curLen = StyledText_GetTextLength((unsigned long long*)docView->styledText);
 
         Struct_140d89af0_docView2* docView2 = (Struct_140d89af0_docView2*)tf->docView;
         unsigned long long startPos = startIdx;
@@ -176,7 +176,7 @@ extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         char* editorKit = docView3->editorKit;
         if (editorKit && GFxTextEditorKit_GetCursorPos(editorKit) > newLen) {
             Struct_140d89af0_docView4* docView4 = (Struct_140d89af0_docView4*)tf->docView;
-            GFxTextEditorKit_SetCursorPos(docView4->unk180, newLen, false);
+            GFxTextEditorKit_SetCursorPos(docView4->editorKit, newLen, false);
         }
 
         unsigned int endNewPos = startIdx + repLen;
@@ -194,10 +194,10 @@ extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
         Struct_140d89af0_dispObj* dispObj = (Struct_140d89af0_dispObj*)(*(char* (**)(char*))((void**)tf->unk00 + 21))((char*)tf);
         if (dispObj)
-            dispObj->unk25E0 |= 0x400u;
+            dispObj->flags |= 0x400u;
     }
 
     Obj* sObj = (Obj*)strHolder;
-    if ((((Struct_140d89af0_sObj*)sObj)->unk10)-- == 1)
+    if ((((Struct_140d89af0_sObj*)sObj)->refCount)-- == 1)
         GASStringNode_ReleaseNode(sObj);
 }

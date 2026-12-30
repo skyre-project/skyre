@@ -7,7 +7,7 @@ namespace {
 // Struct_140e60720_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e60720_j {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char chars;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -15,8 +15,8 @@ namespace {
 // Struct_140e60720_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxAmpMemFragReport, field names from there)
 struct Struct_140e60720_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    char* entries;                        // 10  src: GUESS (medium)
+    unsigned long long count;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned char HeapInformation[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
@@ -30,7 +30,7 @@ struct Struct_140e60720_val {
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;  // 20
+    unsigned long long name;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e60720_val) == 0x28, "Struct_140e60720_val layout");
 }
@@ -78,13 +78,13 @@ struct Iter {
 extern "C" void sub_140e60720(Struct_140e60720_a1* fragReport /* src: GUESS (medium) */, Stream* stream /* src: GUESS (medium) */) {
     uint64_t tmp;
 
-    *(uint32_t*)&tmp = *(uint32_t*)&fragReport->unk18;
+    *(uint32_t*)&tmp = *(uint32_t*)&fragReport->count;
     stream->Write(&tmp, 4);
 
     uint64_t i = 0;
-    if (fragReport->unk18 > 0) {
+    if (fragReport->count > 0) {
         do {
-            ArrEntry* e = (ArrEntry*)(fragReport->unk10 + i * sizeof(ArrEntry));
+            ArrEntry* e = (ArrEntry*)(fragReport->entries + i * sizeof(ArrEntry));
             tmp = e->f0;
             stream->Write(&tmp, 8);
             tmp = e->f8;
@@ -94,7 +94,7 @@ extern "C" void sub_140e60720(Struct_140e60720_a1* fragReport /* src: GUESS (med
             tmp = e->f18;
             stream->Write(&tmp, 8);
             ++i;
-        } while (i < fragReport->unk18);
+        } while (i < fragReport->count);
     }
 
     Map* map = (Map*)&fragReport->HeapInformation;
@@ -139,14 +139,14 @@ extern "C" void sub_140e60720(Struct_140e60720_a1* fragReport /* src: GUESS (med
         *(uint32_t*)&tmp = val->unk18;
         stream->Write(&tmp, 4);
 
-        unsigned long long* pSub = &val->unk20;
+        unsigned long long* pSub = &val->name;
         *(uint32_t*)&tmp = GString_GetLength(pSub);
         stream->Write(&tmp, 4);
 
         uint64_t j = 0;
         if (GString_GetLength(pSub) != 0) {
             do {
-                *(uint8_t*)&tmp = *(uint8_t*)&((Struct_140e60720_j*)((char*)j + (*pSub & ~3ULL)))->unk0C;
+                *(uint8_t*)&tmp = *(uint8_t*)&((Struct_140e60720_j*)((char*)j + (*pSub & ~3ULL)))->chars;
                 stream->Write(&tmp, 1);
                 ++j;
             } while (j < GString_GetLength(pSub));

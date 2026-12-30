@@ -66,13 +66,13 @@ namespace {
 // Struct_140451420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140451420_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned char unk18[0x4];           // 18  src: SHAPE (embedded object: address only)
+    unsigned long long ref;           // 10  src: GUESS (low) (field of ObjectListItem)
+    unsigned char object[0x4];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ObjectListItem)
     unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
+    unsigned char amount[0x4];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ObjectListItem)
+    unsigned char acquireType[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ObjectListItem)
 };
 static_assert(sizeof(Struct_140451420_self) == 0x28, "Struct_140451420_self layout");
 }
@@ -300,7 +300,7 @@ ObjectListItem* ObjectListItem::Construct() {
 void ObjectListItem::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(140451420);
     Struct_140451420_self* self /* src: GUESS (medium) */ = (Struct_140451420_self*)this;
-    unsigned handle = self->unk08;  // src: GUESS (medium)
+    unsigned handle = self->refHandle;  // src: GUESS (medium)
     char* refPtr = nullptr;  // src: GUESS (medium)
     {
         // guard releases the resolved ref when the scope ends
@@ -309,12 +309,12 @@ void ObjectListItem::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) 
         guard.p = refPtr;
         BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)refPtr, 0);
     }
-    BGSSaveGameBuffer_SaveFormID_39b00(buf, self->unk10, 0);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, self->ref, 0);
     // four 32-bit fields at +0x18, +0x1C, +0x20, +0x24
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk18, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->object, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk1C, 4, 4, 0);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk20, 4, 4, 0);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk24, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->amount, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->acquireType, 4, 4, 0);
 }
 
 // sub_140451520  name: ObjectListItem::LoadBuffer  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x8 of IPackageData; the name our header has for it from CommonLib; LE: LoadGame)

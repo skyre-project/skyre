@@ -5,7 +5,7 @@ namespace {
 // Struct_1406efbd0_scrapArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406efbd0_scrapArr {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406efbd0_scrapArr) == 0x1C, "Struct_1406efbd0_scrapArr layout");
 }
@@ -14,10 +14,10 @@ namespace {
 // Struct_1406efbd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406efbd0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    long long unk18;                    // 18
+    unsigned char allocator[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long entries;                    // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406efbd0_self) == 0x30, "Struct_1406efbd0_self layout");
 }
@@ -27,14 +27,14 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_1406efbd0(Struct_1406efbd0_self* self /* src: GUESS (medium) */) {
     try {
-        Struct_1406efbd0_scrapArr* scrapArr = (Struct_1406efbd0_scrapArr*)&self->unk10;  // src: GUESS (medium) (ScrapArray embedded at +0x10)
+        Struct_1406efbd0_scrapArr* scrapArr = (Struct_1406efbd0_scrapArr*)&self->allocator;  // src: GUESS (medium) (ScrapArray embedded at +0x10)
         void* target;  // src: GUESS (medium) (pointer handed to the final callee)
-        if (self->unk18) {
+        if (self->entries) {
             BSScrapArrayAllocator_Deallocate(scrapArr);
-            target = &scrapArr->unk18;
-            scrapArr->unk18 = 0;
+            target = &scrapArr->count;
+            scrapArr->count = 0;
         } else {
-            target = &self->unk28;
+            target = &self->count;
         }
         BSTArrayBase_dtor_e0ca0(target);
     } catch (...) {

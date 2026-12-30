@@ -5,15 +5,15 @@
 namespace {
 // Struct_1412d1c30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d1c30_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* begin;                        // 00  src: GUESS (low)
+    void* end;                        // 08  src: GUESS (low)
+    void* capacityEnd;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x48];
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    void* unk70;                        // 70
+    void* otherBegin;                        // 60  src: GUESS (low)
+    void* otherEnd;                        // 68  src: GUESS (low)
+    void* otherCapacityEnd;                        // 70  src: GUESS (low)
     unsigned char _pad_78[0x48];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d1c30_self) == 0xC8, "Struct_1412d1c30_self layout");
 }
@@ -24,26 +24,26 @@ extern "C" void* DAT_143356370;
 
 extern "C" void sub_1412d1c30(Struct_1412d1c30_self* self) {
     try {
-        bnet_Buffer_Close_6dff0(&self->unkC0);
-        void* v = self->unk60;
+        bnet_Buffer_Close_6dff0(&self->buffer);
+        void* v = self->otherBegin;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     ((release_fn_1412d1c30)g_bnet_ModDetails_dtor_ptr)(v);
             }
-            self->unk60 = 0;
-            self->unk68 = 0;
-            self->unk70 = 0;
+            self->otherBegin = 0;
+            self->otherEnd = 0;
+            self->otherCapacityEnd = 0;
         }
-        v = self->unk00;
+        v = self->begin;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     ((release_fn_1412d1c30)g_bnet_ModDetails_dtor_ptr)(v);
             }
-            self->unk00 = 0;
-            self->unk08 = 0;
-            self->unk10 = 0;
+            self->begin = 0;
+            self->end = 0;
+            self->capacityEnd = 0;
         }
     } catch (...) {
         throw;

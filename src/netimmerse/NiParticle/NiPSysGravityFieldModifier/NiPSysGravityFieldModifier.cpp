@@ -14,7 +14,7 @@ namespace {
 // Struct_140fb0a90_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb0a90_found {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long fieldObj;  // 30  src: GUESS (low) (field of NiPSysGravityFieldModifier)
 };
 static_assert(sizeof(Struct_140fb0a90_found) == 0x38, "Struct_140fb0a90_found layout");
 }
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_140fb0a90_found) == 0x38, "Struct_140fb0a90_found la
 namespace {
 // Struct_140fb0a90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb0a90_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long clone;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb0a90_node) == 0x18, "Struct_140fb0a90_node layout");
@@ -144,12 +144,12 @@ long long NiPSysGravityFieldModifier::ProcessClone(NiCloningProcess* kCloning /*
         result = 3LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1));
         Struct_140fb0a90_node* node = (Struct_140fb0a90_node*)(buckets + 0x18LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1)));  // src: GUESS (medium) bucket chain cursor for this
         if (node->next) {
-            while (node->unk00 != (long long)this) {
+            while (node->key != (long long)this) {
                 node = (Struct_140fb0a90_node*)node->next;
                 if ((long long*)node == (long long*)tbl->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            found = (Struct_140fb0a90_found*)node->unk08;
+            found = (Struct_140fb0a90_found*)node->clone;
         }
     }
 LABEL_7: {
@@ -160,17 +160,17 @@ LABEL_7: {
         long long buckets2 = (long long)tbl->cloneMap.entries;
         Struct_140fb0a90_node* node2;  // src: GUESS (medium) bucket chain cursor for second key
         if (buckets2 && (node2 = (Struct_140fb0a90_node*)(buckets2 + 0x18LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1))), node2->next)) {
-            while (node2->unk00 != (long long)key) {
+            while (node2->key != (long long)key) {
                 node2 = (Struct_140fb0a90_node*)node2->next;
                 if ((long long*)node2 == (long long*)tbl->cloneMap.sentinel)
                     goto LABEL_12;
             }
-            result = node2->unk08;
+            result = node2->clone;
         } else {
         LABEL_12:
             result = (long long)this->fieldObj;
         }
-        found->unk30 = result;
+        found->fieldObj = result;
     }
     return result;
 }

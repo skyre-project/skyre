@@ -40,7 +40,7 @@ struct Struct_14147ff10_object {
     unsigned char _pad_0000[0x18];
     Struct_14147ff10_queue queue;  // 0018  // src: GUESS (low)
     unsigned char _pad_0020[0x180];
-    Opaque_14147ff10_part* unk01A0;  // 01A0  (an object: address only)
+    Opaque_14147ff10_part* socketHolder;  // 01A0  (an object: address only)  src: GUESS (medium)
     unsigned char _pad_01A8[0x8];
     unsigned long long unk01B0;  // 01B0
     unsigned char _pad_01B8[0x8];
@@ -54,7 +54,7 @@ struct Struct_14147ff10_object {
     unsigned char _pad_1251[0x17];
     volatile char succeeded;  // 1268  // src: GUESS (low)  (as in sub_14147cf00)
 };
-static_assert(offsetof(Struct_14147ff10_object, unk01A0) == 0x1A0 && offsetof(Struct_14147ff10_object, unk01D8) == 0x1D8 &&
+static_assert(offsetof(Struct_14147ff10_object, socketHolder) == 0x1A0 && offsetof(Struct_14147ff10_object, unk01D8) == 0x1D8 &&
                   offsetof(Struct_14147ff10_object, unk0208) == 0x208 && offsetof(Struct_14147ff10_object, closed) == 0x1250 &&
                   offsetof(Struct_14147ff10_object, succeeded) == 0x1268,
               "Struct_14147ff10_object layout");
@@ -88,13 +88,13 @@ extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* link);  // 141284e80: 
 extern "C" bnet::AsyncOperationProxy* sub_14147ff10(Struct_14147ff10_self* self /* src: GUESS (high) */, bnet::AsyncOperationProxy* result /* src: GUESS (high) */,
                                                     const Struct_14147ff10_key* key /* src: GUESS (medium) */, Opaque_14147ff10_runner** runner /* src: GUESS (medium) */,
                                                     const Struct_14147ff10_source* source /* src: GUESS (high) */) {
-    if (self->object && !self->object->closed && !bnet_SocketHolder_IsClosed(&self->object->unk01A0)) {
+    if (self->object && !self->object->closed && !bnet_SocketHolder_IsClosed(&self->object->socketHolder)) {
         Struct_14147ff10_object* object = self->object;  // src: GUESS (high)
         (void)object->succeeded;
         const unsigned long long unk1B0 = object->unk01B0;  // src: GUESS (high)
         void* memory = g_bnet_ModDetails_dtor_pItem(sizeof(Struct_14147ff10_request));  // src: GUESS (high)
         bnet::OwnedPointer request;  // src: GUESS (high)
-        request.object = bnet_SecureSocket_ReceiveTask_ctor(memory, &object->unk01A0, unk1B0, &object->unk01C0, &object->unk01D8, &object->unk0208, *key, runner, source);
+        request.object = bnet_SecureSocket_ReceiveTask_ctor(memory, &object->socketHolder, unk1B0, &object->unk01C0, &object->unk01D8, &object->unk0208, *key, runner, source);
         request.deleter = bnet_DeleteObject_7e2c0;
         Struct_14147ff10_request* made = (Struct_14147ff10_request*)request.object;  // src: GUESS (high)
         bnet_AsyncOperationProxy_ctor_ed4b0(result, made ? made->operation : nullptr);

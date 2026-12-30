@@ -11,14 +11,14 @@ namespace {
 struct Struct_14013b230_self {
     void* __vftable;                        // 00
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* getAreaBegin;                        // 18  src: GUESS (medium)
+    void* putAreaBegin;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* getAreaNext;                        // 38  src: GUESS (medium)
+    void* putAreaNext;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* getAreaCount;                        // 50  src: GUESS (medium)
+    void* putAreaCount;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     unsigned long long seekhigh;           // 68
     int mystate;                          // 70
@@ -52,13 +52,13 @@ extern "C" void* sub_14013b230(Struct_14013b230_self* self, unsigned long long* 
         char* buffer = (char*)MemoryManager_AllocAligned_0ec50(size);
         crt_memcpy(buffer, src, size);
         *(char**)self->seekhigh = buffer + size;
-        *(char**)self->unk18 = buffer;
-        *(char**)self->unk38 = buffer;
-        *(unsigned int*)self->unk50 = (unsigned)size;
+        *(char**)self->getAreaBegin = buffer;
+        *(char**)self->getAreaNext = buffer;
+        *(unsigned int*)self->getAreaCount = (unsigned)size;
         unsigned long long unk68 = self->seekhigh;
-        *(char**)self->unk20 = buffer;
-        *(char**)self->unk40 = buffer;
-        *(unsigned int*)self->unk58 = (unsigned)(unk68 - (unsigned long long)buffer);
+        *(char**)self->putAreaBegin = buffer;
+        *(char**)self->putAreaNext = buffer;
+        *(unsigned int*)self->putAreaCount = (unsigned)(unk68 - (unsigned long long)buffer);
         unk70 = 1;
     } else {
         self->seekhigh = 0;

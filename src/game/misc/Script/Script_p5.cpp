@@ -323,9 +323,9 @@ namespace {
 // Struct_140336600_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140336600_container {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* forms;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int formCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 }
@@ -1329,21 +1329,21 @@ char Script::GetEquippedConditionFunction(TESForm* self_140336600, TESForm* cont
                 Opaque_140336600_equipList* equipList = (Opaque_140336600_equipList*)TESObjectREFR_GetInventoryChanges((char*)target);  // src: GUESS (medium)
                 if (equipList) {
                     if (container->formType == 0x5b) {
-                        unsigned int count = ((Struct_140336600_container*)container)->unk30;  // src: GUESS (medium)
+                        unsigned int count = ((Struct_140336600_container*)container)->formCount;  // src: GUESS (medium)
                         double found = 0.0;  // src: GUESS (medium)
-                        void** it = count ? (void**)((Struct_140336600_container*)container)->unk20 : 0;  // src: GUESS (medium)
+                        void** it = count ? (void**)((Struct_140336600_container*)container)->forms : 0;  // src: GUESS (medium)
                         for (;;) {
-                            void** end = count ? &((void**)(((Struct_140336600_container*)container)->unk20))[count] : 0;  // src: GUESS (medium)
+                            void** end = count ? &((void**)(((Struct_140336600_container*)container)->forms))[count] : 0;  // src: GUESS (medium)
                             if (it == end)
                                 break;
                             TESBoundObject* item = (TESBoundObject*)*it;  // src: GUESS (medium)
                             if (((TESForm*)item)->IsBoundObject() &&
                                 InventoryChanges_WearingObject((LNode**)equipList, item, 0, 0)) {
-                                count = ((Struct_140336600_container*)container)->unk30;
+                                count = ((Struct_140336600_container*)container)->formCount;
                                 found = 1.0;
-                                it = count ? &((void**)(((Struct_140336600_container*)container)->unk20))[count] : 0;
+                                it = count ? &((void**)(((Struct_140336600_container*)container)->forms))[count] : 0;
                             } else {
-                                count = ((Struct_140336600_container*)container)->unk30;
+                                count = ((Struct_140336600_container*)container)->formCount;
                                 ++it;
                             }
                         }

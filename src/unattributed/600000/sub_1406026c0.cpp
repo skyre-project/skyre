@@ -12,7 +12,7 @@ struct Struct_1406026c0_self {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x1];  // 20 only its address is used: extent unknown
+    unsigned char entries[0x1];  // 20 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406026c0_self) == 0x24, "Struct_1406026c0_self layout");
 }
@@ -35,7 +35,7 @@ extern "C" char* sub_1406026c0(Struct_1406026c0_self* self /* src: GUESS (high) 
     self->unk10 = vecB[0];
     self->unk14 = vecB[1];
     self->unk18 = vecB[2];
-    InitGuard guard = {(char*)&self->unk20};  // src: GUESS (medium)
+    InitGuard guard = {(char*)&self->entries};  // src: GUESS (medium)
     // construct the two embedded members at +0x20 and +0x30
     BSTArrayHeapAllocator_ctor(guard.p);
     BSTArrayBase_ctor(guard.p + 0x10);

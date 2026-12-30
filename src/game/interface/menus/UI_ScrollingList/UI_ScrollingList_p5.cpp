@@ -60,12 +60,12 @@ namespace {
 struct Struct_14161b0c0_child {
     Struct_14161b0c0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x34];
-    unsigned int unk50;  // 50
+    unsigned int controlId;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14161b0c0_child) == 0x58, "Struct_14161b0c0_child layout");
@@ -410,11 +410,11 @@ char UI_ScrollingList::HitTest(float* point /* src: GUESS (high) */, Opaque_1416
         void* fn = child->unk00->unk20;  // src: GUESS (medium)
         if (fn == (void*)UI_listEntry_HitTest) {
             float px = *point;  // src: GUESS (medium)
-            if (px <= child->unk14 && px >= child->unk0C) {
+            if (px <= child->right && px >= child->left) {
                 float py = point[1];  // src: GUESS (medium)
-                if (py <= child->unk18 && py >= child->unk10 && px > 20.0f) {
+                if (py <= child->bottom && py >= child->top && px > 20.0f) {
                     outRecord->data = child;
-                    outRecord->pad14 = child->unk50;
+                    outRecord->pad14 = child->controlId;
                     goto LABEL_22;
                 }
             }

@@ -6,11 +6,11 @@ namespace {
 // Struct_14134f2d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134f2d0_a1 {
     unsigned char _pad_0[0x5750];
-    unsigned char unk5750[0x5A8];       // 5750  src: SHAPE (embedded object: address only)
-    unsigned char unk5CF8[0x4400];      // 5CF8  src: SHAPE (embedded object: address only)
-    unsigned char unkA0F8[0x920];       // A0F8  src: SHAPE (embedded object: address only)
-    unsigned char unkAA18[0x120];       // AA18  src: SHAPE (embedded object: address only)
-    unsigned char unkAB38[0x8];         // AB38  src: SHAPE (embedded object: address only)
+    unsigned char account[0x5A8];       // 5750  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entries[0x4400];      // 5CF8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char otherEntries[0x920];       // A0F8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lists[0x120];       // AA18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char items[0x8];         // AB38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14134f2d0_a1) == 0xAB40, "Struct_14134f2d0_a1 layout");
 }
@@ -27,11 +27,11 @@ extern "C" void* (*DAT_143356370)(void*);
 extern "C" void* sub_14134f2d0(Struct_14134f2d0_a1* content /* src: GUESS (medium) */) {
     void* result = content;
     if (content) {
-        std_vector_dtor_4fe40((char*)&content->unkAB38);
-        CRT_EHVectorDestructorIterator(&content->unkAA18, 0x18, 0xC, (void (*)(void*))std_vector_dtor_6e7a0);
-        bnet_FixedVector_dtor_6dfc0((char*)&content->unkA0F8);
-        bnet_FixedVector_dtor_6df90((char*)&content->unk5CF8);
-        bnet_AccountRecord_dtor((char*)&content->unk5750);
+        std_vector_dtor_4fe40((char*)&content->items);
+        CRT_EHVectorDestructorIterator(&content->lists, 0x18, 0xC, (void (*)(void*))std_vector_dtor_6e7a0);
+        bnet_FixedVector_dtor_6dfc0((char*)&content->otherEntries);
+        bnet_FixedVector_dtor_6df90((char*)&content->entries);
+        bnet_AccountRecord_dtor((char*)&content->account);
         result = bnet_Mods_ContentBase_dtor((char*)content);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;

@@ -11,15 +11,15 @@ namespace {
 // Struct_140a29db0_x30: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140a29db0_x30 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long objectParamType;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long xParamType;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long yParamType;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned long long unk38;  // 38
+    unsigned long long zParamType;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned long long unk48;  // 48
+    unsigned long long radiusParamType;  // 48  src: GUESS (low)
 };
 }
 struct BSScript__IVirtualMachine;
@@ -28,13 +28,13 @@ namespace {
 // Struct_140a29f30_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a29f30_unk30 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long xParamType;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long yParamType;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned long long unk38;  // 38
+    unsigned long long zParamType;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned long long unk48;  // 48
+    unsigned long long radiusParamType;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a29f30_unk30) == 0x50, "Struct_140a29f30_unk30 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140a29f30_paramInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a29f30_paramInfo {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long formParamType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a29f30_paramInfo) == 0x10, "Struct_140a29f30_paramInfo layout");
 }
@@ -113,16 +113,16 @@ NativeFunction5* NativeFunction5::Construct_140a29db0(const char* name /* src: G
         outObj->Destruct_141491e00();
         operator_delete_sized(outObj, 0x38);
     }
-    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->unk08 = resultSlot.q;
+    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->objectParamType = resultSlot.q;
     Slot defaultSlot;  // src: GUESS (medium)
     SetType(defaultSlot, 4);
-    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->unk18 = defaultSlot.q;
+    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->xParamType = defaultSlot.q;
     SetType(defaultSlot, 4);
-    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->unk28 = defaultSlot.q;
+    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->yParamType = defaultSlot.q;
     SetType(defaultSlot, 4);
-    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->unk38 = defaultSlot.q;
+    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->zParamType = defaultSlot.q;
     SetType(defaultSlot, 4);
-    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->unk48 = defaultSlot.q;
+    ((Struct_140a29db0_x30*)(*(char**)&this->_descTable))->radiusParamType = defaultSlot.q;
     return this;
 }
 
@@ -143,20 +143,20 @@ NativeFunction5* NativeFunction5::Construct_140a29f30(long long name /* src: GUE
     s64* argList = paramArgs;  // src: GUESS (low)
     self->_retType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&paramArgs, (BSScript__IVirtualMachine*)*paramArgs);
     Struct_140a29f30_paramInfo* paramInfo = (Struct_140a29f30_paramInfo*)self->paramInfo;  // src: GUESS (low)
-    paramInfo->unk08 = *BSScript_TypeTraits_TESForm_QTypeInfo(&paramArgs, (BSScript__IVirtualMachine*)(*argList));
+    paramInfo->formParamType = *BSScript_TypeTraits_TESForm_QTypeInfo(&paramArgs, (BSScript__IVirtualMachine*)(*argList));
     // four param-type slots, each set to 4
     unsigned long long t = 0;  // src: GUESS (low)
     *(unsigned*)&t = 4;
-    ((Struct_140a29f30_unk30*)self->paramInfo)->unk18 = t;
+    ((Struct_140a29f30_unk30*)self->paramInfo)->xParamType = t;
     t = 0;
     *(unsigned*)&t = 4;
-    ((Struct_140a29f30_unk30*)self->paramInfo)->unk28 = t;
+    ((Struct_140a29f30_unk30*)self->paramInfo)->yParamType = t;
     t = 0;
     *(unsigned*)&t = 4;
-    ((Struct_140a29f30_unk30*)self->paramInfo)->unk38 = t;
+    ((Struct_140a29f30_unk30*)self->paramInfo)->zParamType = t;
     t = 0;
     *(unsigned*)&t = 4;
-    ((Struct_140a29f30_unk30*)self->paramInfo)->unk48 = t;
+    ((Struct_140a29f30_unk30*)self->paramInfo)->radiusParamType = t;
     *tlsTag = savedTlsTag;
     return this;  // src: GUESS (low)
 }

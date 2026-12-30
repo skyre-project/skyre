@@ -319,7 +319,7 @@ namespace {
 // Struct_140562db0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140562db0_entry_2 {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C[0x4];  // 2C  src: SHAPE (embedded object: address only)
+    unsigned char isActive[0x4];  // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140562db0_entry_2) == 0x30, "Struct_140562db0_entry_2 layout");
 }
@@ -327,8 +327,8 @@ namespace {
 // Struct_140562db0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140562db0_entry {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float lastUpdateTime;                        // 20  src: GUESS (medium)
+    float updateInterval;                        // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140562db0_entry) == 0x28, "Struct_140562db0_entry layout");
 }
@@ -336,7 +336,7 @@ namespace {
 // Struct_140562db0_resetEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140562db0_resetEntry {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int updateInterval;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140562db0_resetEntry) == 0x28, "Struct_140562db0_resetEntry layout");
 }
@@ -345,8 +345,8 @@ namespace {
 struct Struct_140562db0_candidate {
     unsigned char _pad_0[0x28];
     int bestValue;                          // 28  src: GUESS (low)
-    char unk2C;                         // 2C
-    char unk2D;                         // 2D
+    char isActive;                         // 2C  src: GUESS (low)
+    char isValid;                         // 2D  src: GUESS (low)
     unsigned char _pad_2E[0x2];
 };
 static_assert(sizeof(Struct_140562db0_candidate) == 0x30, "Struct_140562db0_candidate layout");
@@ -355,7 +355,7 @@ namespace {
 // Struct_140562db0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140562db0_self {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* areas;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x8];
     unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
@@ -377,7 +377,7 @@ struct Opaque_140563050_key;
 namespace {
 // Struct_140563050_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563050_entry {
-    Struct_140563050_unk00* unk00;  // 00
+    Struct_140563050_unk00* area;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563050_entry) == 0x8, "Struct_140563050_entry layout");
 }
@@ -389,7 +389,7 @@ struct Struct_140563050_self {
     unsigned char _pad_88[0x8];
     unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
-    void* unk98;  // 98
+    void* currentArea;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563050_self) == 0xA0, "Struct_140563050_self layout");
 }
@@ -700,11 +700,11 @@ void CombatController::ForceUpdateCombatArea() {
     unsigned count = self->count;  // src: GUESS (medium)
     while (entryIndex < count) {
         // Reset the score of this entry before re-evaluating it.
-        Struct_140562db0_resetEntry* resetEntry = (Struct_140562db0_resetEntry*)*ARRAY_ELEMENT(char*, self->unk80, entryIndex);  // src: GUESS (medium)
-        resetEntry->unk24 = 0xBF800000u;  // reset to -1.0f
-        Struct_140562db0_entry* entry = (Struct_140562db0_entry*)*ARRAY_ELEMENT(char*, self->unk80, entryIndex);  // src: GUESS (medium)
-        float delta = *(float*)AITimer_fTimer - entry->unk20;  // src: GUESS (low)
-        if (delta > entry->unk24 && *((char*)((Struct_140562db0_entry_2*)entry)->unk2C) != 0) {
+        Struct_140562db0_resetEntry* resetEntry = (Struct_140562db0_resetEntry*)*ARRAY_ELEMENT(char*, self->areas, entryIndex);  // src: GUESS (medium)
+        resetEntry->updateInterval = 0xBF800000u;  // reset to -1.0f
+        Struct_140562db0_entry* entry = (Struct_140562db0_entry*)*ARRAY_ELEMENT(char*, self->areas, entryIndex);  // src: GUESS (medium)
+        float delta = *(float*)AITimer_fTimer - entry->lastUpdateTime;  // src: GUESS (low)
+        if (delta > entry->updateInterval && *((char*)((Struct_140562db0_entry_2*)entry)->isActive) != 0) {
             ((CombatArea*)entry)->Update();
         }
         count = self->count;
@@ -714,11 +714,11 @@ void CombatController::ForceUpdateCombatArea() {
     int bestValue = 0;  // src: GUESS (medium)
     Struct_140562db0_candidate* selected = 0;  // src: GUESS (medium)
     if (finalCount) {
-        char* cursor = (char*)self->unk80;  // src: GUESS (low)
+        char* cursor = (char*)self->areas;  // src: GUESS (low)
         unsigned remaining = finalCount;  // src: GUESS (low)
         do {
             Struct_140562db0_candidate* candidate = (Struct_140562db0_candidate*)*(char**)cursor;  // src: GUESS (low)
-            if (candidate->unk2C && candidate->unk2D && candidate->bestValue > bestValue) {
+            if (candidate->isActive && candidate->isValid && candidate->bestValue > bestValue) {
                 bestValue = candidate->bestValue;
                 selected = candidate;
             }
@@ -742,15 +742,15 @@ void CombatController::RemoveCombatArea(void* key__p) {
         Struct_140563050_entry* entry;  // src: GUESS (medium)
         do {
             entry = (Struct_140563050_entry*)&entries[index];
-            if (entry->unk00->unk18 == key)
+            if (entry->area->unk18 == key)
                 break;
             index = index + 1;
         } while (index < count);
         if (index >= count)
             return;
         // Clear the cached pointer if it refers to the entry being removed.
-        if ((char*)entry->unk00 == (char*)self->unk98)
-            self->unk98 = 0;
+        if ((char*)entry->area == (char*)self->currentArea)
+            self->currentArea = 0;
         if (count == 1) {
             // Last entry: release it and zero the count.
             if (entries) {
@@ -763,7 +763,7 @@ void CombatController::RemoveCombatArea(void* key__p) {
             }
         } else {
             // Release the found entry, then shift the tail down over it.
-            NiRefObject* released = (NiRefObject*)entry->unk00;  // src: GUESS (medium)
+            NiRefObject* released = (NiRefObject*)entry->area;  // src: GUESS (medium)
             if (released && _InterlockedExchangeAdd((long*)&released->_refCount, -1) == 1)
                 released->DeleteThis();
             BSTArrayBase_MoveItems(&self->count, (char*)self->entries, index, index + 1,

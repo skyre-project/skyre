@@ -19,7 +19,7 @@ namespace {
 // Struct_1408a0d90_tlsCtx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a0d90_tlsCtx_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a0d90_tlsCtx_2) == 0x130, "Struct_1408a0d90_tlsCtx_2 layout");
 }
@@ -30,7 +30,7 @@ struct Struct_1408a0d90_tlsCtx;
 namespace {
 // Struct_1408a0d90_ctxSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a0d90_ctxSlot {
-    Struct_1408a0d90_tlsCtx* unk00;  // 00
+    Struct_1408a0d90_tlsCtx* behaviorThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a0d90_ctxSlot) == 0x8, "Struct_1408a0d90_ctxSlot layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1408a0d90_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a0d90_tlsCtx {
     unsigned char _pad_0[0x158];
-    Struct_1408a0d90_unk158* unk158;  // 158
+    Struct_1408a0d90_unk158* behaviorController;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a0d90_tlsCtx) == 0x160, "Struct_1408a0d90_tlsCtx layout");
 }
@@ -81,8 +81,8 @@ struct OffsetEntry {
 extern "C" void sub_1408a0d90() {
     char** tlsBlock = reinterpret_cast<char**>(__readgsqword(0x58));  // src: GUESS (medium)
     Struct_1408a0d90_ctxSlot* ctxSlot = (Struct_1408a0d90_ctxSlot*)(tlsBlock[_tls_index] + 0x6A0);  // src: GUESS (medium)
-    Struct_1408a0d90_tlsCtx* tlsCtx = ctxSlot->unk00;  // src: GUESS (medium)
-    CombatController* ctxInfo = (CombatController*)*reinterpret_cast<char**>((char*)(tlsCtx->unk158)->unk20);  // src: GUESS (medium)
+    Struct_1408a0d90_tlsCtx* tlsCtx = ctxSlot->behaviorThread;  // src: GUESS (medium)
+    CombatController* ctxInfo = (CombatController*)*reinterpret_cast<char**>((char*)(tlsCtx->behaviorController)->unk20);  // src: GUESS (medium)
 
     char* refPtr;  // src: GUESS (medium)
     unsigned int handle;  // src: GUESS (high)
@@ -105,13 +105,13 @@ extern "C" void sub_1408a0d90() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair.handle, &refGuard.p);
         refPtr = refGuard.p;
         resolvedRef = refGuard.p;
-        tlsCtx = ctxSlot->unk00;
+        tlsCtx = ctxSlot->behaviorThread;
     } else {
         resolvedRef = refPtr;
     }
     (void)resolvedRef;
 
-    __m128i entryBytes = _mm_loadu_si128(reinterpret_cast<const __m128i*>((char*)((Struct_1408a0d90_tlsCtx_2*)tlsCtx)->unk128));  // src: GUESS (low)
+    __m128i entryBytes = _mm_loadu_si128(reinterpret_cast<const __m128i*>((char*)((Struct_1408a0d90_tlsCtx_2*)tlsCtx)->contextStack));  // src: GUESS (low)
     OffsetEntry entry;  // src: GUESS (medium)
     _mm_storeu_si128(reinterpret_cast<__m128i*>(&entry), entryBytes);
 
@@ -119,9 +119,9 @@ extern "C" void sub_1408a0d90() {
     if (entry.base) {
         targetSlot = (Struct_1408a0d90_ctxSlot*)(*entry.base + entry.offset);
     }
-    char* targetObj = (char*)targetSlot->unk00;  // src: GUESS (medium)
+    char* targetObj = (char*)targetSlot->behaviorThread;  // src: GUESS (medium)
     if (targetObj && (targetObj[0x94] & 1) != 0) {
-        CombatController* infoArg = (CombatController*)*reinterpret_cast<char**>((char*)(tlsCtx->unk158)->unk20);  // src: GUESS (medium)
+        CombatController* infoArg = (CombatController*)*reinterpret_cast<char**>((char*)(tlsCtx->behaviorController)->unk20);  // src: GUESS (medium)
         CombatController_ForceStance(infoArg, 1);
     }
 

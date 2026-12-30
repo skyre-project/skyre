@@ -29,7 +29,7 @@ namespace {
 // Struct_14077c950_process: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077c950_process {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077c950_process) == 0x2C, "Struct_14077c950_process layout");
 }
@@ -39,9 +39,9 @@ struct Opaque_14077c950_visitor;
 namespace {
 // Struct_14077c950_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077c950_newEntry {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char unk0C;                // 0C
+    void* actor;                        // 00  src: GUESS (medium)
+    unsigned int updateDelta;                 // 08  src: GUESS (low)
+    unsigned char runMovement;                // 0C  src: GUESS (low)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_14077c950_newEntry) == 0x10, "Struct_14077c950_newEntry layout");
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_14077c950_newEntry) == 0x10, "Struct_14077c950_newEn
 namespace {
 // Struct_14077c950_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077c950_entry {
-    void* unk00;                        // 00
+    void* actor;                        // 00  src: GUESS (medium)
     float priority;                        // 08  src: GUESS (low)
     unsigned char runMovement;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
@@ -222,11 +222,11 @@ void ProcessLists::RunActorUpdates(float priority /* src: GUESS (low) */, Opaque
         PlayerCharacter* singleton = g_pPlayer;  // src: GUESS (medium)
         if (singleton)
             _InterlockedIncrement((volatile long*)&singleton->_refCount);
-        char* oldRef = (char*)singletonEntry->unk00;  // src: GUESS (medium)
+        char* oldRef = (char*)singletonEntry->actor;  // src: GUESS (medium)
         if (oldRef != (char*)singleton) {
             if (singleton)
                 _InterlockedIncrement((volatile long*)&singleton->_refCount);
-            singletonEntry->unk00 = singleton;
+            singletonEntry->actor = singleton;
             if (oldRef)
                 releaseRef((TESObjectREFR*)oldRef);
         }
@@ -246,7 +246,7 @@ void ProcessLists::RunActorUpdates(float priority /* src: GUESS (low) */, Opaque
             BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)((char*)this->highActorHandles.data + byteOffset), &outProcess);
             Struct_14077c950_process* process = (Struct_14077c950_process*)outProcess;  // src: GUESS (medium)
             if (process)
-                _InterlockedIncrement((volatile long*)&process->unk28);
+                _InterlockedIncrement((volatile long*)&process->refCount);
             if (process) {
                 void* functor[2];
                 functor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -254,15 +254,15 @@ void ProcessLists::RunActorUpdates(float priority /* src: GUESS (low) */, Opaque
                 unsigned long long newIndex = BSTArrayBase_AddUninitialized(&g_ProcessLists_dtor_BSTArrayBase, (IAllocatorFunctor*)functor, g_ProcessLists_RunActorUpdates_int, 0x10);  // src: GUESS (medium)
                 if ((unsigned)newIndex != 0xffffffffu) {
                     Struct_14077c950_newEntry* newEntry = (Struct_14077c950_newEntry*)&((unsigned long long(*)[2])g_ProcessLists_RunActorUpdates_data)[newIndex];  // src: GUESS (medium)
-                    newEntry->unk00 = 0;
-                    newEntry->unk08 = 0;
-                    newEntry->unk0C = 0;
+                    newEntry->actor = 0;
+                    newEntry->updateDelta = 0;
+                    newEntry->runMovement = 0;
                 }
                 Struct_14077c950_entry* entry = (Struct_14077c950_entry*)&((unsigned long long(*)[2])g_ProcessLists_RunActorUpdates_data)[newIndex];  // src: GUESS (medium)
-                char* oldEntryRef = (char*)entry->unk00;  // src: GUESS (medium)
+                char* oldEntryRef = (char*)entry->actor;  // src: GUESS (medium)
                 if (oldEntryRef != (char*)process) {
-                    _InterlockedIncrement((volatile long*)&process->unk28);
-                    entry->unk00 = outProcess;
+                    _InterlockedIncrement((volatile long*)&process->refCount);
+                    entry->actor = outProcess;
                     if (oldEntryRef)
                         releaseRef((TESObjectREFR*)oldEntryRef);
                 }

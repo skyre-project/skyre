@@ -8,7 +8,7 @@
 namespace {
 // Struct_14061e300_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061e300_node {
-    void* unk00;                        // 00
+    void* modifier;                        // 00  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061e300_node) == 0x10, "Struct_14061e300_node layout");
@@ -17,11 +17,11 @@ namespace {
 // Struct_14061e300_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061e300_record {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float strength;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    float unk20;                        // 20
+    float startTime;                        // 20  src: GUESS (medium)
     int flags;                          // 24  src: GUESS (low)
-    unsigned long long unk28;           // 28
+    unsigned long long sourceForm;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061e300_record) == 0x30, "Struct_14061e300_record layout");
 }
@@ -40,19 +40,19 @@ void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer* buf /* src: GUESS (me
     Struct_14061e300_node* node = (Struct_14061e300_node*)(g_tes + 0x108);  // src: GUESS (medium) head of the entry list
     if (node) {
         do {
-            char* entry = (char*)node->unk00;  // src: GUESS (medium)
-            if (node->unk00) {
+            char* entry = (char*)node->modifier;  // src: GUESS (medium)
+            if (node->modifier) {
                 // Entries with bit 0 of byte 0x24 set are skipped.
                 if ((entry[0x24] & 1) == 0) {
                     Struct_14061e300_record* record = (Struct_14061e300_record*)(*(char* (**)(char*))(*(char**)entry + 0x138))(entry);  // src: GUESS (medium)
                     if (record) {
-                        float value14 = record->unk14;  // src: GUESS (low)
+                        float value14 = record->strength;  // src: GUESS (low)
                         buf->SaveDataEndian(&value14, 4);
-                        float value20Inverted = g_Main_OnIdle_float - record->unk20;  // src: GUESS (low)
+                        float value20Inverted = g_Main_OnIdle_float - record->startTime;  // src: GUESS (low)
                         buf->SaveDataEndian(&value20Inverted, 4);
                         int flags = record->flags;  // src: GUESS (low)
                         buf->SaveDataEndian(&flags, 4);
-                        buf->WriteTag3(record->unk28);
+                        buf->WriteTag3(record->sourceForm);
                         ++count;
                     }
                 }

@@ -6,8 +6,8 @@ namespace {
 // Struct_141392e70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141392e70_self {
     unsigned char _pad_0[0x1358];
-    unsigned char unk1358[0x8];         // 1358  src: SHAPE (embedded object: address only)
-    unsigned char unk1360[0x8];         // 1360  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];         // 1358  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entries[0x8];         // 1360  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141392e70_self) == 0x1368, "Struct_141392e70_self layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_141392e70_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141392e70_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* resource;                        // 10  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141392e70_a2) == 0x20, "Struct_141392e70_a2 layout");
 }
@@ -39,15 +39,15 @@ struct LockGuard {
 }
 
 extern "C" void* sub_141392e70(Struct_141392e70_self* self, Struct_141392e70_a2* entry /* src: GUESS (medium) */) {
-    void* lock = &self->unk1358;
+    void* lock = &self->lock;
     {
         LockGuard g(lock);
-        bnet_FixedVector_0x20_2_push_back(&self->unk1360, entry);
+        bnet_FixedVector_0x20_2_push_back(&self->entries, entry);
     }
-    void* (*f)(void*) = *(void* (**)(void*))entry->unk18;
+    void* (*f)(void*) = *(void* (**)(void*))entry->deleter;
     void* result = (void*)f;
     if (f)
-        result = f(entry->unk10);
-    entry->unk10 = 0;
+        result = f(entry->resource);
+    entry->resource = 0;
     return result;
 }

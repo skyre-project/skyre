@@ -8,12 +8,12 @@ namespace {
 // Struct_1409f1eb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f1eb0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk40;                 // 40
+    unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingUnregisters[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int unregisterCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char unk50;                         // 50
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isNotifying;                         // 50  src: GUESS (medium)
     unsigned char _pad_51[0x3];
 };
 static_assert(sizeof(Struct_1409f1eb0_self) == 0x54, "Struct_1409f1eb0_self layout");
@@ -66,10 +66,10 @@ __forceinline unsigned Find(Arr* a /* src: GUESS (medium) */, long long v /* src
 
 extern "C" void sub_1409f1eb0(Struct_1409f1eb0_self* self /* src: GUESS (medium) */, BSTEventSink* val /* src: GUESS (medium) */) {
     if (!val) return;
-    LockGuard g((unsigned*)&self->unk48);  // src: GUESS (medium) guard for the lock at +0x48
+    LockGuard g((unsigned*)&self->lock);  // src: GUESS (medium) guard for the lock at +0x48
     Arr* a;  // src: GUESS (medium) list selected by the flag at +0x50
-    if (self->unk50) {
-        a = (Arr*)&self->unk18;
+    if (self->isNotifying) {
+        a = (Arr*)&self->pendingRegisters;
         if (Find(a, (long long)val) != 0xFFFFFFFF) goto skip;
     } else {
         a = (Arr*)self;
@@ -77,15 +77,15 @@ extern "C" void sub_1409f1eb0(Struct_1409f1eb0_self* self /* src: GUESS (medium)
     }
     BSTArray_Push_f98c0((long long*)a, (long long*)&val);
 skip: {
-    Arr* r = (Arr*)&self->unk30;  // src: GUESS (medium) array being pruned
+    Arr* r = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium) array being pruned
     unsigned m = r->size;  // src: GUESS (medium) element count before removal
     unsigned k = Find(r, (long long)val);  // src: GUESS (medium) index of value to remove
     if (k != 0xFFFFFFFF) {
         unsigned c = m - k - 1;  // src: GUESS (low) elements after the removed slot
         unsigned one = 1;  // src: GUESS (low) move count, at most 1
         if (c < one) one = c;
-        BSTArrayBase_MoveItems(&self->unk40, r->data, k, m - one, one, 8);
-        --self->unk40;
+        BSTArrayBase_MoveItems(&self->unregisterCount, r->data, k, m - one, one, 8);
+        --self->unregisterCount;
     }
 }
 }

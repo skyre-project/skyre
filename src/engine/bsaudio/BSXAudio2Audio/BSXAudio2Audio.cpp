@@ -88,7 +88,7 @@ namespace {
 // Struct_140cd7cc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd7cc0_this {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int sampleRate;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd7cc0_this) == 0x20, "Struct_140cd7cc0_this layout");
 }
@@ -449,7 +449,7 @@ unsigned BSXAudio2Audio::CreateMonitor() {
         openReq.p = &openCtx;
         typedef int (*OpenFn)(void*, void*, int, unsigned, int, int, long long, void*);
         OpenFn openFn = ((OpenFn)(*(const IXAudio2_vtbl**)this->XAudio)->CreateSubmixVoice);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
-        if (openFn(this->XAudio, &endpointPair.hi, 2, ((Struct_140cd7cc0_this*)this)->unk1C, 0, -1, 0, &openReq) < 0) {
+        if (openFn(this->XAudio, &endpointPair.hi, 2, ((Struct_140cd7cc0_this*)this)->sampleRate, 0, -1, 0, &openReq) < 0) {
             if (endpointPair.lo) ((void (*)(long long, int))(*(CXAPOBase_vtbl**)endpointPair.lo)->DeletingDtor)(endpointPair.lo, 1);  // class: GUESS (confidence: medium) (read, not recorded)
             return idx;
         }

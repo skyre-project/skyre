@@ -10,7 +10,7 @@ namespace {
 // Struct_140e04e00_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e04e00_v15 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e04e00_v15) == 0xC, "Struct_140e04e00_v15 layout");
 }
@@ -22,11 +22,11 @@ namespace {
 // Struct_140e04e00_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e04e00_v18 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
     void* creatorRecord;                        // 18  src: GUESS (low)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char resourceKey[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
 };
@@ -116,19 +116,19 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib,
         if (pres) {
             pres->unk10 = 0;
             pres->unk00 = vtbl_141a2b938;
-            pres->unk08 = 1;
+            pres->refCount = 1;
             pres->unk00 = vtbl_141a3be78;
             pres->creatorRecord = 0;
-            GFxResourceKey_ctor_06980((char*)&pres->unk20);
+            GFxResourceKey_ctor_06980((char*)&pres->resourceKey);
             if (creatorRecord) {
-                ++creatorRecord->unk08;
+                ++creatorRecord->refCount;
             }
             unk18 = (char*)pres->creatorRecord;
             if (unk18) {
                 GRefCountNTSImpl_Release(unk18);
             }
             pres->creatorRecord = creatorRecord;
-            GFxResourceKey_assign((void**)&pres->unk20, (void**)keyPair);
+            GFxResourceKey_assign((void**)&pres->resourceKey, (void**)keyPair);
             pres->unk30 = 2;
             result = (long long)pres;
             GFxResourceLib_ResourceSlot_Resolve((char*)resourceSlot, (char*)pres);

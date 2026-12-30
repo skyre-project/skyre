@@ -19,7 +19,7 @@ namespace {
 struct Struct_14061b270_dst {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long childNode;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061b270_dst) == 0x18, "Struct_14061b270_dst layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_14061b270_table_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14061b270_table_a {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40[1];  // 40
+    unsigned long long children[1];  // 40  src: GUESS (medium)
 };
 }
 
@@ -52,7 +52,7 @@ L5:
     *_errno() = 0x16;
     _invalid_parameter_noinfo();
 L6:
-    result = ((Struct_14061b270_table_a*)table)->unk40[(unsigned int)(index + 1)];
-    dst->unk10 = result;
+    result = ((Struct_14061b270_table_a*)table)->children[(unsigned int)(index + 1)];
+    dst->childNode = result;
     return result;
 }

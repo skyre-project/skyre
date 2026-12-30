@@ -33,7 +33,7 @@ namespace {
 // Struct_140fc2c50_unk98: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fc2c50_unk98 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50
+    unsigned char eventHandle[0x8];  // 50  src: GUESS (medium)
 };
 }
 
@@ -59,8 +59,8 @@ namespace {
 // Struct_140fc2c50_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc2c50_req {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
+    int taskState;                          // 0C  src: GUESS (low) (field of BSTask)
+    void* taskKey;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc2c50_req) == 0x18, "Struct_140fc2c50_req layout");
 }
@@ -305,27 +305,27 @@ long long BSTaskManager::Destruct() {
 // sub_140fc2c50: CAS-claim request record, dispatch via vtable, release temp ref, signal event or restore state.
 char BSTaskManager::AddTask(char* req /* src: GUESS (medium) */) {
     SKD_FN(140fc2c50);
-    int state = ((Struct_140fc2c50_req*)req)->unk0C;  // src: GUESS (medium) current claim state, 6 = done
+    int state = ((Struct_140fc2c50_req*)req)->taskState;  // src: GUESS (medium) current claim state, 6 = done
     if (state != 6) {
         int prevState = _InterlockedCompareExchange((volatile long*)&((BSTask*)req)->taskState, 2, state);  // src: GUESS (medium) state read back by CAS
         _mm_mfence();
         if (state == prevState) {
-            unsigned slot = ((unsigned (*)(void*, void*))(*(const BSTaskManager_vtbl**)this)->vf8)(this, ((Struct_140fc2c50_req*)req)->unk10);  // src: GUESS (low) per-target slot index
+            unsigned slot = ((unsigned (*)(void*, void*))(*(const BSTaskManager_vtbl**)this)->vf8)(this, ((Struct_140fc2c50_req*)req)->taskKey);  // src: GUESS (low) per-target slot index
             void* reqRef = req;  // src: GUESS (medium) temp ref released by RefRel
             _InterlockedIncrement((volatile long*)&((BSTask*)req)->refCount);
             char claimed = ((char (*)(void*, void*, void**, int, unsigned long long))(*(const BSTaskManager_vtbl**)this)->vf4)(  // src: GUESS (low)
-                this, ((Struct_140fc2c50_req*)req)->unk10, &reqRef, 0, 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (medium) nonzero when claim succeeded
+                this, ((Struct_140fc2c50_req*)req)->taskKey, &reqRef, 0, 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (medium) nonzero when claim succeeded
             {
                 RefRel g = {reqRef};
             }
             if (claimed) {
                 _InterlockedIncrement(ARRAY_ELEMENT(volatile long, this->unkB0, slot));
                 _InterlockedIncrement((volatile long*)&this->pendingTaskCount);
-                ((Struct_140fc2c50_req*)req)->unk0C = 1;
-                SetEvent(*(HANDLE*)&((Struct_140fc2c50_unk98*)(*(char**)this->unk98))->unk50[0]);
+                ((Struct_140fc2c50_req*)req)->taskState = 1;
+                SetEvent(*(HANDLE*)&((Struct_140fc2c50_unk98*)(*(char**)this->unk98))->eventHandle[0]);
                 return 1;
             }
-            ((Struct_140fc2c50_req*)req)->unk0C = state;
+            ((Struct_140fc2c50_req*)req)->taskState = state;
         }
     }
     return 0;
@@ -364,22 +364,22 @@ void BSTaskManager::ProcessTasks() {
                 BSTaskThread_sDoPauseSleep = 0;
                 for (;;) {
                     _mm_mfence();
-                    unsigned st = e->unk0C;  // src: GUESS (high) entry state word
+                    unsigned st = e->taskState;  // src: GUESS (high) entry state word
                     if (st > 6) break;
                     if (st == 0) {
-                        long old = _InterlockedCompareExchange((volatile long*)&e->unk0C, 6, 0);  // src: GUESS (medium) CAS result
+                        long old = _InterlockedCompareExchange((volatile long*)&e->taskState, 6, 0);  // src: GUESS (medium) CAS result
                         _mm_mfence();
                         if (old != 0) continue;
                         e = (Struct_140fc2c50_req*)ref;
                         ((void (*)(void*, int, int))(*(const BSTask_vtbl**)e)->Cancel)(e, 0, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                         break;
                     } else if (st == 1) {
-                        long old = _InterlockedCompareExchange((volatile long*)&e->unk0C, 6, 1);  // src: GUESS (medium) CAS result
+                        long old = _InterlockedCompareExchange((volatile long*)&e->taskState, 6, 1);  // src: GUESS (medium) CAS result
                         _mm_mfence();
                         if (old != 1) continue;
                         e = (Struct_140fc2c50_req*)ref;
-                        unsigned idx = ((unsigned (*)(void*, void*))vf(this, SlotOf(BSTaskManager, vf8)))(this, e->unk10);  // src: GUESS (low) slot index
-                        if (((unsigned char (*)(void*, void*))vf(this, SlotOf(BSTaskManager, vf5)))(this, e->unk10)) {
+                        unsigned idx = ((unsigned (*)(void*, void*))vf(this, SlotOf(BSTaskManager, vf8)))(this, e->taskKey);  // src: GUESS (low) slot index
+                        if (((unsigned char (*)(void*, void*))vf(this, SlotOf(BSTaskManager, vf5)))(this, e->taskKey)) {
                             _InterlockedDecrement((volatile long*)(&((unsigned int*)this->unkB0)[(long long)idx]));
                             _InterlockedDecrement((volatile long*)&this->pendingTaskCount);
                         }
@@ -392,7 +392,7 @@ void BSTaskManager::ProcessTasks() {
                         _mm_pause();
                         continue;
                     } else if (st == 5) {
-                        long old = _InterlockedCompareExchange((volatile long*)&e->unk0C, 6, 5);  // src: GUESS (medium) CAS result
+                        long old = _InterlockedCompareExchange((volatile long*)&e->taskState, 6, 5);  // src: GUESS (medium) CAS result
                         _mm_mfence();
                         if (old != 5) continue;
                         e = (Struct_140fc2c50_req*)ref;

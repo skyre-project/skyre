@@ -20,7 +20,7 @@ namespace {
 // Struct_1410bca60_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bca60_obj2 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float rotation;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410bca60_obj2) == 0x44, "Struct_1410bca60_obj2 layout");
 }
@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_1410bca60_obj) == 0x58, "Struct_1410bca60_obj layout
 namespace {
 // Struct_1410bca60_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bca60_src {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
+    unsigned int w;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bca60_src) == 0x10, "Struct_1410bca60_src layout");
 }
@@ -231,11 +231,11 @@ bhkSerializable* bhkAngularDashpotAction::GetOrCreateParameters(bool* outCreated
             Struct_1410bca60_obj* obj = (Struct_1410bca60_obj*)this->referencedObject;  // src: GUESS (low)
             paramBlock->unk34 = obj ? obj->unk54 : 0.0f;
             Struct_1410bca60_obj2* obj2 = (Struct_1410bca60_obj2*)this->referencedObject;  // src: GUESS (low)
-            const Struct_1410bca60_src* src = (Struct_1410bca60_src*)(obj2 ? (const float*)&obj2->unk40 : kVec4_0_0_0_1_copy3);  // src: GUESS (low)
-            *(uint32_t*)&paramBlock->unk20 = src->unk00;
-            *(uint32_t*)&paramBlock->unk24 = src->unk04;
-            *(uint32_t*)&paramBlock->unk28 = src->unk08;
-            *(uint32_t*)&paramBlock->unk2C = src->unk0C;
+            const Struct_1410bca60_src* src = (Struct_1410bca60_src*)(obj2 ? (const float*)&obj2->rotation : kVec4_0_0_0_1_copy3);  // src: GUESS (low)
+            *(uint32_t*)&paramBlock->unk20 = src->x;
+            *(uint32_t*)&paramBlock->unk24 = src->y;
+            *(uint32_t*)&paramBlock->unk28 = src->z;
+            *(uint32_t*)&paramBlock->unk2C = src->w;
             Struct_1410bca60_obj3* obj3 = (Struct_1410bca60_obj3*)this->referencedObject;  // src: GUESS (low)
             paramBlock->unk30 = obj3 ? obj3->unk50 : 0.0f;
         }

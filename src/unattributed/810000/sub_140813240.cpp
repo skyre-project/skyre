@@ -22,7 +22,7 @@ struct Opaque_140813240_arg2;
 namespace {
 // Struct_140813240_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140813240_base {
-    unsigned int unk00;  // 00
+    unsigned int edgeFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140813240_base) == 0x8, "Struct_140813240_base layout");

@@ -8,8 +8,8 @@ namespace {
 // Struct_1412a8a80_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a8a80_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x448];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x448];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unk4C0;                        // 4C0
 };
 static_assert(sizeof(Struct_1412a8a80_a2) == 0x4C1, "Struct_1412a8a80_a2 layout");
@@ -19,9 +19,9 @@ namespace {
 // Struct_1412a8a80_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a8a80_v4 {
     void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x448];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x448];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unk4C0;                        // 4C0
     unsigned char _pad_4C1[0x7];
 };
@@ -51,16 +51,16 @@ struct DelPair {
 extern "C" long long* sub_1412a8a80(long long* out /* src: GUESS (medium) */, Struct_1412a8a80_a2* object /* src: GUESS (low) */) {
     Struct_1412a8a80_v4* newCallback = (Struct_1412a8a80_v4*)g_bnet_ModDetails_dtor_pItem(0x4C8);
     newCallback->unk00 = vtbl_141ad7f90;
-    long long* dst = (long long*)&newCallback->unk08;
+    long long* dst = (long long*)&newCallback->callback;
     dst[0] = 0;
     dst[1] = 0;
-    long long* src = (long long*)&object->unk08;
+    long long* src = (long long*)&object->callback;
     if (dst != src) {
         void* sourceCallable = (void*)src[0];
         if (sourceCallable && sourceCallable == (void*)(src + 2)) {
             DelPair tmp;
             long long* copiedCallable = (*(long long* (**)(void*, DelPair*, char*, int))(*(char**)sourceCallable + 0x18))(
-                sourceCallable, &tmp, (char*)&newCallback->unk18, 0x60);
+                sourceCallable, &tmp, (char*)&newCallback->inlineStorage, 0x60);
             bnet_OwnedPointer_assign_acdb0(dst, copiedCallable);
             if (tmp.fn)
                 tmp.fn(tmp.p);
@@ -78,7 +78,7 @@ extern "C" long long* sub_1412a8a80(long long* out /* src: GUESS (medium) */, St
             bnet_OwnedPointer_assign_acdb0(dst, src);
         }
     }
-    bnet_CallbackParams_ctor_abaf0((char*)&newCallback->unk78, (char*)&object->unk78);
+    bnet_CallbackParams_ctor_abaf0((char*)&newCallback->params, (char*)&object->params);
     newCallback->unk4C0 = object->unk4C0;
     newCallback->unk00 = vtbl_141ad7fb0;
     out[0] = (long long)newCallback;

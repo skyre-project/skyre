@@ -6,7 +6,7 @@
 namespace {
 // Struct_141446810_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141446810_a1 {
-    void* unk00;  // 00
+    void* counter;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141446810_a1) == 0x8, "Struct_141446810_a1 layout");
 }
@@ -15,22 +15,22 @@ namespace {
 // Struct_141446810_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141446810_p {
     unsigned char _pad_0[0xB570];
-    char unkB570;  // B570
+    char isComplete;  // B570  src: GUESS (low)
     unsigned char _pad_B571[0x8F];
-    unsigned long long unkB600;  // B600
+    unsigned long long expectedCount;  // B600  src: GUESS (medium)
     unsigned char _pad_B608[0x8];
-    unsigned int unkB610;  // B610
+    unsigned int completedCount;  // B610  src: GUESS (medium)
     unsigned char _pad_B614[0x4];
 };
 static_assert(sizeof(Struct_141446810_p) == 0xB618, "Struct_141446810_p layout");
 }
 
 extern "C" void sub_141446810(Struct_141446810_a1* holder /* src: GUESS (medium) */) {
-    Struct_141446810_p* p = (Struct_141446810_p*)holder->unk00;
+    Struct_141446810_p* p = (Struct_141446810_p*)holder->counter;
     if (p) {
-        _InterlockedExchangeAdd((volatile long*)&p->unkB610, 1);
-        if ((uint64_t)*(volatile uint32_t*)&p->unkB610 >= p->unkB600) {
-            _InterlockedExchange8(&p->unkB570, 1);
+        _InterlockedExchangeAdd((volatile long*)&p->completedCount, 1);
+        if ((uint64_t)*(volatile uint32_t*)&p->completedCount >= p->expectedCount) {
+            _InterlockedExchange8(&p->isComplete, 1);
         }
     }
 }

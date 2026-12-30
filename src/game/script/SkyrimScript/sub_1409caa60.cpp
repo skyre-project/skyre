@@ -7,10 +7,10 @@
 namespace {
 // Struct_1409caa60_node: a hash entry (key, refcounted value, next entry of the chain); src: SHAPE (class not known)
 struct Struct_1409caa60_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* incoming;                        // 08  src: GUESS (low)
-    Struct_1409caa60_node* unk10;       // 10
+    Struct_1409caa60_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409caa60_node) == 0x18, "Struct_1409caa60_node layout");
 }
@@ -33,11 +33,11 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 // ConstructEntry_1409caa60: fills a slot with a key, a value (taking a reference on it) and its chain link.
 void ConstructEntry_1409caa60(Struct_1409caa60_node* slot, const unsigned& key, volatile long* const& value, Struct_1409caa60_node* next) {
-    slot->unk00 = key;
+    slot->key = key;
     slot->incoming = (void*)value;
     if (value)
         _InterlockedIncrement(value);
-    slot->unk10 = next;
+    slot->next = next;
 }
 
 // AssignValue_1409caa60: replaces the value of an existing entry; the old value is released when its count reaches zero.
@@ -65,7 +65,7 @@ Struct_1409caa60_node* GetNewEntry_1409caa60(clib::BSTScatterTableBody* self, St
         do {
             self->good = (self->good - 1) & mask;
             Struct_1409caa60_node* candidate = &table[self->good];
-            if (candidate->unk10 == 0)
+            if (candidate->next == 0)
                 result = candidate;
         } while (result == 0);
         self->free = available - 1;
@@ -83,7 +83,7 @@ extern "C" bool sub_1409caa60(clib::BSTScatterTableBody* self /* src: GUESS (med
         Struct_1409caa60_node* table = (Struct_1409caa60_node*)self->entries;
         if (table) {
             Struct_1409caa60_node* bucket = &table[hash & (unsigned)(self->capacity - 1)];  // src: GUESS (medium)
-            if (!bucket->unk10) {
+            if (!bucket->next) {
                 // empty home bucket: insert directly
                 ConstructEntry_1409caa60(bucket, *keyPtr, *valuePtr, (Struct_1409caa60_node*)self->sentinel);
                 --self->free;
@@ -93,30 +93,30 @@ extern "C" bool sub_1409caa60(clib::BSTScatterTableBody* self /* src: GUESS (med
             // walk the chain: an existing key gets its refcounted value swapped in place
             Struct_1409caa60_node* cursor = bucket;
             do {
-                if (cursor->unk00 == *keyPtr) {
+                if (cursor->key == *keyPtr) {
                     AssignValue_1409caa60(cursor, *valuePtr);
                     return true;
                 }
-                cursor = cursor->unk10;
+                cursor = cursor->next;
             } while (cursor != (Struct_1409caa60_node*)self->sentinel);
 
             // key not found: take a free slot, then link the new entry in
             Struct_1409caa60_node* freeSlot = GetNewEntry_1409caa60(self, table);
             if (freeSlot) {
                 unsigned bucketHash;
-                BSCRC32_CRC_4Bytes(&bucketHash, bucket->unk00);
+                BSCRC32_CRC_4Bytes(&bucketHash, bucket->key);
                 Struct_1409caa60_node* home = &table[bucketHash & (unsigned)(self->capacity - 1)];
                 if (bucket == home) {
                     // occupant belongs to its home bucket: chain the new node behind it
-                    ConstructEntry_1409caa60(freeSlot, *keyPtr, *valuePtr, bucket->unk10);
-                    bucket->unk10 = freeSlot;
+                    ConstructEntry_1409caa60(freeSlot, *keyPtr, *valuePtr, bucket->next);
+                    bucket->next = freeSlot;
                 } else {
                     // occupant is foreign: move it to the free slot and put the new key in its place
                     Struct_1409caa60_node* prev = home;
-                    while (prev->unk10 != bucket)
-                        prev = prev->unk10;
+                    while (prev->next != bucket)
+                        prev = prev->next;
                     *freeSlot = *bucket;
-                    prev->unk10 = freeSlot;
+                    prev->next = freeSlot;
                     ConstructEntry_1409caa60(bucket, *keyPtr, *valuePtr, (Struct_1409caa60_node*)self->sentinel);
                 }
                 return true;

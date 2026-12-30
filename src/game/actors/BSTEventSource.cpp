@@ -90,8 +90,8 @@ extern "C" void BSTArray_PushBack_bcb90(void* self, long long* v);  // 1406bcb90
 namespace {
 // Struct_1406c2f60_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c2f60_lockOwner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406c2f60_lockOwner) == 0x8, "Struct_1406c2f60_lockOwner layout");
 }
@@ -403,13 +403,13 @@ void BSTEventSource::RemoveFromTrackedArrays(long long item /* src: GUESS (mediu
     Struct_1406c2f60_lockOwner* lockOwner = (Struct_1406c2f60_lockOwner*)guard.p;  // src: GUESS (medium)
     if (lockOwner) {
         _mm_lfence();
-        if (lockOwner->unk00 == (unsigned int)GetCurrentThreadId()) {
-            if ((long)lockOwner->unk04 == 1) {
-                lockOwner->unk00 = 0;
+        if (lockOwner->owningThread == (unsigned int)GetCurrentThreadId()) {
+            if ((long)lockOwner->lockCount == 1) {
+                lockOwner->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
             }
         }
     }

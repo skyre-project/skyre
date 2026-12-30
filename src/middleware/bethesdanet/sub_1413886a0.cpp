@@ -7,11 +7,11 @@ namespace {
 // Struct_1413886a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413886a0_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38;                // 38
-    unsigned char unk39[0x57];          // 39  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    long long unkA0;                    // A0
+    unsigned char weakSession[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isBusy;                // 38  src: GUESS (low)
+    unsigned char isClaimed[0x57];          // 39  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long refreshTime;                    // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413886a0_a1) == 0xA8, "Struct_1413886a0_a1 layout");
 }
@@ -60,19 +60,19 @@ struct LockGuard {
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_1413886a0(Struct_1413886a0_a1* self /* src: GUESS (medium) */) {
     SharedPtr sp;
-    WeakPtr_Lock_132d0((char*)&self->unk28, &sp);
+    WeakPtr_Lock_132d0((char*)&self->weakSession, &sp);
     bool res;
     if (sp.ptr) {
-        LockGuard guard((char*)&self->unk90);
-        if (self->unk38) {
+        LockGuard guard((char*)&self->lock);
+        if (self->isBusy) {
             res = true;
         } else {
-            _InterlockedExchange8((char*)&self->unk39, 1);
+            _InterlockedExchange8((char*)&self->isClaimed, 1);
             long long freq = crt_Query_perf_frequency();
             long long cnt = crt_Query_perf_counter();
             long long sec = (cnt / freq) * 1000000000LL;
             long long rem = ((cnt % freq) * 1000000000LL) / freq;
-            self->unkA0 = sec - 1000000000LL + rem;
+            self->refreshTime = sec - 1000000000LL + rem;
             res = true;
         }
     } else {

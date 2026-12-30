@@ -5,9 +5,9 @@
 namespace {
 // Struct_140a746d0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a746d0_vec {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a746d0_vec) == 0x18, "Struct_140a746d0_vec layout");
 }
@@ -20,9 +20,9 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void sub_140a746d0(Struct_140a746d0_vec* vec /* src: GUESS (high) */) {
-    char* begin = (char*)vec->unk00;  // src: GUESS (high) (first slot of {begin,end,cap})
+    char* begin = (char*)vec->begin;  // src: GUESS (high) (first slot of {begin,end,cap})
     if (begin) {
-        char* end = (char*)vec->unk08;  // src: GUESS (high) (second slot of {begin,end,cap})
+        char* end = (char*)vec->end;  // src: GUESS (high) (second slot of {begin,end,cap})
         if (begin != end) {
             do {
                 BSTArray_BSFixedString_dtor(begin + 0x50);
@@ -31,17 +31,17 @@ extern "C" void sub_140a746d0(Struct_140a746d0_vec* vec /* src: GUESS (high) */)
                 BSPlatform_ContentId_dtor(begin);
                 begin += 0x80;
             } while (begin != end);
-            begin = (char*)vec->unk00;
+            begin = (char*)vec->begin;
         }
         // Large blocks store their allocation base in the 8 bytes before the element.
-        if ((((uint64_t)((char*)vec->unk10 - begin)) & 0xFFFFFFFFFFFFFF80ULL) >= 0x1000) {
+        if ((((uint64_t)((char*)vec->capacityEnd - begin)) & 0xFFFFFFFFFFFFFF80ULL) >= 0x1000) {
             if ((uint64_t)(begin - *(char**)(begin - 8) - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
             begin = *(char**)(begin - 8);
         }
         ((void (*)(void*))operator_delete_sized)(begin);
-        vec->unk00 = 0;
-        vec->unk08 = 0;
-        vec->unk10 = 0;
+        vec->begin = 0;
+        vec->end = 0;
+        vec->capacityEnd = 0;
     }
 }

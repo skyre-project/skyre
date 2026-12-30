@@ -61,7 +61,7 @@ namespace {
 // Struct_1408f89b0_focusRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f89b0_focusRef {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f89b0_focusRef) == 0x28, "Struct_1408f89b0_focusRef layout");
 }
@@ -81,8 +81,8 @@ static_assert(sizeof(Struct_1408fbbf0_state) == 0xC, "Struct_1408fbbf0_state lay
 namespace {
 // Struct_1408fc8a0_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fc8a0_element {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* _refCount;                        // 00  src: GUESS (low) (field of TESCameraState)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408fc8a0_element) == 0x10, "Struct_1408fc8a0_element layout");
@@ -145,9 +145,9 @@ namespace {
 // Struct_1408f89b0_stateNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f89b0_stateNode {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float translateX;                        // A0  src: GUESS (medium)
+    float translateY;                        // A4  src: GUESS (medium)
+    float translateZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1408f89b0_stateNode) == 0xB0, "Struct_1408f89b0_stateNode layout");
@@ -353,9 +353,9 @@ unsigned long long PlayerCamera::GetCameraPosition(float* focusPos /* src: GUESS
                 goto genericAdd;
             }
             exact = 1;
-            focusPos[0] = stateNode->unkA0;
-            focusPos[1] = stateNode->unkA4;
-            focusPos[2] = stateNode->unkA8;
+            focusPos[0] = stateNode->translateX;
+            focusPos[1] = stateNode->translateY;
+            focusPos[2] = stateNode->translateZ;
             goto cache;
         }
 
@@ -386,7 +386,7 @@ release:
     if (focusRef != 0) {
         int oldCount = _InterlockedExchangeAdd((long*)&focusRef->_refCount, -1);  // src: GUESS (medium)
         if (((oldCount - 1) & 0x3ff) == 0)
-            ((BSHandleRefObject*)&(((Struct_1408f89b0_focusRef*)focusRef)->unk20))->DeleteThis();  // retail: rcx = the object
+            ((BSHandleRefObject*)&(((Struct_1408f89b0_focusRef*)focusRef)->handleRefObject))->DeleteThis();  // retail: rcx = the object
     }
     if (spinLock != 0) {
         DWORD threadId = GetCurrentThreadId();  // src: GUESS (high)
@@ -1044,9 +1044,9 @@ TESCameraState* PlayerCamera::PopState() {
         Struct_1408fc8a0_element* element = (Struct_1408fc8a0_element*)base[idx];  // src: GUESS (medium)
         if (element != 0) {
             // Drop one reference; destroy the object when this was the last one.
-            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&element->unk08, -1);  // src: GUESS (medium)
+            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&element->refCount, -1);  // src: GUESS (medium)
             if (prevRefCount == 1) {
-                void** vtable = (void**)element->unk00;  // src: GUESS (medium)
+                void** vtable = (void**)element->_refCount;  // src: GUESS (medium)
                 ((PolymorphicObject*)element)->DeletingDtor(1);
             }
         }

@@ -10,7 +10,7 @@ namespace {
 // Struct_1414e4080_oldValue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e4080_oldValue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e4080_oldValue) == 0x10, "Struct_1414e4080_oldValue layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1414e4080_newValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e4080_newValue {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e4080_newValue) == 0xC, "Struct_1414e4080_newValue layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1414e4080_newValue) == 0xC, "Struct_1414e4080_newVal
 namespace {
 // Struct_1414e4080_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e4080_out {
-    void* unk00;  // 00
+    void* function;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414e4080_out) == 0x8, "Struct_1414e4080_out layout");
 }
@@ -39,8 +39,8 @@ struct Struct_1414e4080_bucket;
 namespace {
 // Struct_1414e4080_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e4080_bucket {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* function;                        // 08  src: GUESS (low)
     Struct_1414e4080_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e4080_bucket) == 0x18, "Struct_1414e4080_bucket layout");
@@ -58,18 +58,18 @@ extern "C" bool sub_1414e4080(clib::BSTScatterTable* self, u64* key /* src: GUES
     Struct_1414e4080_bucket* bucket = &((Struct_1414e4080_bucket*)buckets)[bucketIndex];  // src: GUESS (medium) — 0x18-byte bucket entry
     if (bucket->next == nullptr) return false;
     Struct_1414e4080_bucket* node = bucket;  // src: GUESS (medium) — chain node: [key, value, next]
-    while (node->unk00 != (void*)(*key)) {
+    while (node->key != (void*)(*key)) {
         node = node->next;
         if ((void**)node == (void**)self->sentinel) return false;  // end-of-chain sentinel
     }
-    Struct_1414e4080_newValue* newValue = (Struct_1414e4080_newValue*)node->unk08;  // src: GUESS (medium) — refcounted value on hit
-    void* oldValue = out->unk00;  // src: GUESS (medium) — value previously held in *out
+    Struct_1414e4080_newValue* newValue = (Struct_1414e4080_newValue*)node->function;  // src: GUESS (medium) — refcounted value on hit
+    void* oldValue = out->function;  // src: GUESS (medium) — value previously held in *out
     if (newValue != oldValue) {
         if (newValue)
-            _InterlockedIncrement((volatile long*)&newValue->unk08);  // AddRef new
-        out->unk00 = newValue;
+            _InterlockedIncrement((volatile long*)&newValue->refCount);  // AddRef new
+        out->function = newValue;
         if (oldValue) {
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1414e4080_oldValue*)oldValue)->unk08, -1) == 1)  // Release old
+            if (_InterlockedExchangeAdd((volatile long*)((Struct_1414e4080_oldValue*)oldValue)->refCount, -1) == 1)  // Release old
                 ((PolymorphicObject*)oldValue)->DeletingDtor(1);
         }
     }

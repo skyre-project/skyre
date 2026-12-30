@@ -7,11 +7,11 @@ namespace {
 // Struct_1410bbd70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bbd70_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char bridgeAtom;  // 18  src: GUESS (medium)
     unsigned char _pad_19[0x17];
-    void* unk30;                        // 30
-    short unk38;                        // 38
-    short unk3A;                        // 3A
+    void* constraintData;                        // 30  src: GUESS (medium)
+    short runtimeSize;                        // 38  src: GUESS (medium)
+    short solverResultCount;                        // 3A  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1410bbd70_a1) == 0x40, "Struct_1410bbd70_a1 layout");
@@ -37,13 +37,13 @@ extern "C" char* sub_1410bbd70(Struct_1410bbd70_a1* self, RefObj* object /* src:
     TagScope tg((int*)(tls + 0x768));
     if (object)
         hkReferencedObject_AddReference((char*)object);
-    RefObj* unk30 = (RefObj*)self->unk30;
+    RefObj* unk30 = (RefObj*)self->constraintData;
     if (unk30)
         hkReferencedObject_RemoveReference(unk30);
-    self->unk30 = object;
+    self->constraintData = object;
     short buf[4];
     ((hkpConstraintData*)object)->getRuntimeInfo(1, buf);
-    self->unk38 = buf[0];
-    self->unk3A = buf[2];
-    return hkpBridgeConstraintAtom_init((char*)&self->unk18, (char*)self);
+    self->runtimeSize = buf[0];
+    self->solverResultCount = buf[2];
+    return hkpBridgeConstraintAtom_init((char*)&self->bridgeAtom, (char*)self);
 }

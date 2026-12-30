@@ -49,9 +49,9 @@ namespace {
 // Struct_141240f30_data: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_141240f30_data {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float positionX;                        // 18  src: GUESS (medium)
+    float positionY;                        // 1C  src: GUESS (medium)
+    float positionZ;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -469,18 +469,18 @@ __int64 BSPathingSearchRayCast::ComputeBounds(Opaque_141240f30_elems__p* elems__
         do {
             u64 elemOff = 5ull * elemIdx;  // src: GUESS (low)
             elemIdx = elemIdx + 1;
-            float newMinX = mn(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk18, minX);  // src: GUESS (low)
+            float newMinX = mn(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->positionX, minX);  // src: GUESS (low)
             ((BSPathingSearchRayCast*)bounds)->boundsMin.x = newMinX; minX = newMinX;
-            float newMinY = mn(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk1C, minY);  // src: GUESS (low)
+            float newMinY = mn(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->positionY, minY);  // src: GUESS (low)
             ((BSPathingSearchRayCast*)bounds)->boundsMin.y = newMinY; minY = newMinY;
-            float newMinZ = mn(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk20, minZ);  // src: GUESS (low)
+            float newMinZ = mn(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->positionZ, minZ);  // src: GUESS (low)
             ((BSPathingSearchRayCast*)bounds)->boundsMin.z = newMinZ; minZ = newMinZ;
-            float newMaxX = mx(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk18, runMaxX);  // src: GUESS (low)
+            float newMaxX = mx(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->positionX, runMaxX);  // src: GUESS (low)
             ((BSPathingSearchRayCast*)bounds)->boundsMax.x = newMaxX; runMaxX = newMaxX;
-            float newMaxY = mx(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk1C, maxY);  // src: GUESS (low)
+            float newMaxY = mx(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->positionY, maxY);  // src: GUESS (low)
             ((BSPathingSearchRayCast*)bounds)->boundsMax.y = newMaxY; maxY = newMaxY;
             firstPtr = (long long)elems->data;
-            float newMaxZ = mx(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk20, maxZ);  // src: GUESS (low)
+            float newMaxZ = mx(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->positionZ, maxZ);  // src: GUESS (low)
             ((BSPathingSearchRayCast*)bounds)->boundsMax.z = newMaxZ; maxZ = newMaxZ;
         } while (elemIdx < elems->size);
     }

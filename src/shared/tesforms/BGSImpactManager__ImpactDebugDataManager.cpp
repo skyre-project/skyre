@@ -8,8 +8,8 @@
 namespace {
 // Struct_1406439b0_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406439b0_lockWord {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406439b0_lockWord) == 0x8, "Struct_1406439b0_lockWord layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1406439b0_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406439b0_objB {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* name;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406439b0_objB) == 0x30, "Struct_1406439b0_objB layout");
 }
@@ -81,7 +81,7 @@ unsigned long BGSImpactManager__ImpactDebugDataManager::TrackImpact(char* objA /
             item0 = (char*)g_pszNotSet;
         }
         if (objB)
-            item1 = (char*)objB->unk28;
+            item1 = (char*)objB->name;
         else
             item1 = fallback;
         if (objC) {
@@ -113,13 +113,13 @@ unsigned long BGSImpactManager__ImpactDebugDataManager::TrackImpact(char* objA /
     }
     _mm_lfence();
     threadId = GetCurrentThreadId();
-    if ((unsigned long)lockWord->unk00 == threadId) {  // lock owned by this thread: release it
-        if ((long)lockWord->unk04 == 1) {
-            lockWord->unk00 = 0;
+    if ((unsigned long)lockWord->owningThread == threadId) {  // lock owned by this thread: release it
+        if ((long)lockWord->lockCount == 1) {
+            lockWord->owningThread = 0;
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&lockWord->unk04, 0, 1);
+            return _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lockWord->unk04);
+            _InterlockedDecrement((volatile long*)&lockWord->lockCount);
         }
     }
     return threadId;  // src: GUESS (low)

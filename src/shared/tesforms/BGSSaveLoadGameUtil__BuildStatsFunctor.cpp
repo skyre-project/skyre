@@ -12,7 +12,7 @@ struct TESForm;
 namespace {
 // Struct_140636260_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140636260_ptr {
-    unsigned char unk00;                // 00
+    unsigned char formTypeBits;                // 00  src: GUESS (medium)
     unsigned char flagByte;                // 01  src: GUESS (low)
     unsigned char _pad_2[0x6];
 };
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140636260_ctx_unk00) == 0x3C, "Struct_140636260_ctx_
 namespace {
 // Struct_140636260_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140636260_ctx {
-    Struct_140636260_ctx_unk00* unk00;  // 00
+    Struct_140636260_ctx_unk00* statsMap;  // 00  src: GUESS (medium)
     void* ctxBuffer;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140636260_ctx) == 0x10, "Struct_140636260_ctx layout");
@@ -85,26 +85,26 @@ bool BGSSaveLoadGameUtil__BuildStatsFunctor::sub_140636260(void* ctx__p) {
         Struct_140636260_ptr* ptr = (Struct_140636260_ptr*)cur->ptr10;  // src: GUESS (medium)
         unsigned int key = cur->key;
         if (ptr) {
-            if ((ctx->unk00->unk38 >> 1) & 1) {
+            if ((ctx->statsMap->unk38 >> 1) & 1) {
                 goto next_entry;
             }
             unsigned char flagByte = ptr->flagByte;  // src: GUESS (low)
-            unsigned int slotVal = cSaveGameFormTypes[ptr->unk00 & 0x3F];  // src: GUESS (low)
+            unsigned int slotVal = cSaveGameFormTypes[ptr->formTypeBits & 0x3F];  // src: GUESS (low)
             int packedA = BGSUnloadedFormBuffer_GetOverhead(&cur->ptr10);  // src: GUESS (low)
             unsigned int packedB = BGSUnloadedFormBuffer_GetDataSize(&cur->ptr10);  // src: GUESS (low)
             unsigned int packedC = BGSUnloadedFormBuffer_GetUncompressedSize(&cur->ptr10);  // src: GUESS (low)
-            BGSSaveLoadStatsMap_AddForm(ctx->unk00, key, nullptr, slotVal, cur->val8, packedC, packedB, packedA, 0, flagByte, 0);
+            BGSSaveLoadStatsMap_AddForm(ctx->statsMap, key, nullptr, slotVal, cur->val8, packedC, packedB, packedA, 0, flagByte, 0);
         } else {
             TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium)
             if (form) {
-                BGSSaveLoadStatsMap_SaveForm(ctx->unk00, form, cur->val8, (BGSSaveGameBuffer*)ctx->ctxBuffer);
-                unsigned int unk21 = BGSSaveLoadStatsMap_GetCompressedSize(ctx->unk00, (FormSaveRecord*)ctx->ctxBuffer);  // src: GUESS (low)
+                BGSSaveLoadStatsMap_SaveForm(ctx->statsMap, form, cur->val8, (BGSSaveGameBuffer*)ctx->ctxBuffer);
+                unsigned int unk21 = BGSSaveLoadStatsMap_GetCompressedSize(ctx->statsMap, (FormSaveRecord*)ctx->ctxBuffer);  // src: GUESS (low)
                 Struct_140636260* ctxBuf = (Struct_140636260*)ctx->ctxBuffer;  // src: GUESS (low)
                 unsigned int formTypeVal = form->formType;  // src: GUESS (medium)
                 unsigned char flags20 = ctxBuf->unk20;  // src: GUESS (low)
                 unsigned int packedFieldValue = ctxBuf->unk14;  // src: GUESS (low)
                 unsigned int unk24 = BGSSaveFormBuffer_GetOverhead(ctxBuf);  // src: GUESS (low)
-                BGSSaveLoadStatsMap_AddForm(ctx->unk00, key, form, formTypeVal, cur->val8, packedFieldValue, unk21, unk24, 0, flags20, 0);
+                BGSSaveLoadStatsMap_AddForm(ctx->statsMap, key, form, formTypeVal, cur->val8, packedFieldValue, unk21, unk24, 0, flags20, 0);
             }
         }
     next_entry:

@@ -127,8 +127,8 @@ struct LockHold {  // scoped holder of one recursive lock; released on scope exi
 namespace {
 // Struct_1407845e0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407845e0_listHead {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407845e0_listHead) == 0x10, "Struct_1407845e0_listHead layout");
 }
@@ -140,7 +140,7 @@ extern "C" void sub_1407f61c0(char* p);
 namespace {
 // Struct_140786a40_lastNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140786a40_lastNode {
-    void* unk00;                        // 00
+    void* item;                        // 00  src: GUESS (medium)
     void* lastNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140786a40_lastNode) == 0x10, "Struct_140786a40_lastNode layout");
@@ -255,13 +255,13 @@ void ProcessLists::SpawnReferenceMuzzleFlash(Projectile* projectile /* src: GUES
     found = 0;
     listHead = (Struct_1407845e0_listHead*)&this->referenceMuzzleFlashList;
     node = listHead;
-    while (node && (node->unk08 || node->unk00)) {
-        entry = (Struct_1407f61c0*)node->unk00;
+    while (node && (node->next || node->item)) {
+        entry = (Struct_1407f61c0*)node->item;
         if (entry && (long long)entry->unk28 == (long long)projectile->data.objectReference &&
             (long long)entry->unk30 == (long long)projectile->weaponSource &&
             entry->unk38 == hash)
             found = (char*)entry;
-        node = (Struct_1407845e0_listHead*)node->unk08;
+        node = (Struct_1407845e0_listHead*)node->next;
         if (found) goto LABEL_28;
     }
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -269,21 +269,21 @@ void ProcessLists::SpawnReferenceMuzzleFlash(Projectile* projectile /* src: GUES
     found = alloc ? (char*)sub_1407f5750((Rec*)alloc, projectile, owner) : 0;
     TESObjectREFR_SetTargeted(owner, true);
     if (!found) return;
-    if (listHead->unk00) {
+    if (listHead->item) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         newNode = (char**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         newNodeSlot = newNode;
         alloc = (char*)newNode;
         if (newNode) {
-            *newNode = (char*)listHead->unk00;
+            *newNode = (char*)listHead->item;
             newNode[1] = 0;
         } else {
             newNodeSlot = 0;
         }
-        newNodeSlot[1] = (char*)listHead->unk08;
-        listHead->unk08 = newNodeSlot;
+        newNodeSlot[1] = (char*)listHead->next;
+        listHead->next = newNodeSlot;
     }
-    listHead->unk00 = found;
+    listHead->item = found;
 LABEL_28:
     sub_1407f61c0(found);
 }
@@ -309,7 +309,7 @@ void* ProcessLists::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             lastNode = (Struct_140786a40_lastNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
             if (lastNode) {
-                lastNode->unk00 = 0;
+                lastNode->item = 0;
                 lastNode->lastNode = 0;
             } else {
                 lastNode = 0;
@@ -324,12 +324,12 @@ void* ProcessLists::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
                 lastNode = (Struct_140786a40_lastNode*)Crime_LoadGame(node, stream);  // src: GUESS (low)
                 Struct_140786a40_lastNode* slotCur = (Struct_140786a40_lastNode*)*slotHead;  // src: GUESS (medium) (current list head)
                 if (node) {
-                    if (slotCur->unk00) {
+                    if (slotCur->item) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         lastNode = (Struct_140786a40_lastNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
                         if (lastNode) {
-                            lastNode->unk00 = slotCur->unk00;
+                            lastNode->item = slotCur->item;
                             lastNode->lastNode = 0;
                         } else {
                             lastNode = 0;
@@ -337,7 +337,7 @@ void* ProcessLists::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
                         lastNode->lastNode = slotCur->lastNode;
                         slotCur->lastNode = lastNode;
                     }
-                    slotCur->unk00 = node;
+                    slotCur->item = node;
                 }
                 --remaining;
             } while (remaining);

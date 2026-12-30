@@ -7,8 +7,8 @@ struct Struct_140b62160_e {
     unsigned char _pad_0[0x28];
     int unk28;  // 28
     unsigned char _pad_2C[0x5];
-    char unk31;                         // 31
-    unsigned char unk32;                // 32
+    char cleanupFlags;                         // 31  src: GUESS (low)
+    unsigned char stateFlags;                // 32  src: GUESS (low)
     unsigned char _pad_33[0x35];
     int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -24,12 +24,12 @@ extern "C" long long sub_140b62160(hkpWorld* self, long long* arr, int d, long l
             do {
                 Struct_140b62160_e* e = (Struct_140b62160_e*)*p;
                 if (skip != (long long)e) {
-                    if ((e->unk32 & 0xc) != 0) {
+                    if ((e->stateFlags & 0xc) != 0) {
                         int v = e->unk28;
                         if (v < e->unk68) v = e->unk68;
                         if (v + d < (int)self->minDesiredIslandSize) {
-                            e->unk31 = e->unk31 & 0xf7;
-                            e->unk31 = e->unk31 | 4;
+                            e->cleanupFlags = e->cleanupFlags & 0xf7;
+                            e->cleanupFlags = e->cleanupFlags | 4;
                             return (long long)e;
                         }
                     }

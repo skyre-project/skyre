@@ -8,9 +8,9 @@ namespace {
 // Struct_141306ae0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141306ae0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    unsigned char lock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* session;                        // 10  src: GUESS (medium)
+    void* sharedControl;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141306ae0_self) == 0x20, "Struct_141306ae0_self layout");
 }
@@ -27,13 +27,13 @@ struct RcObj {
 }
 
 extern "C" char sub_141306ae0(Struct_141306ae0_self* self, void** transfer /* src: GUESS (low) */) {
-    char* unk08 = (char*)&self->unk08;
+    char* unk08 = (char*)&self->lock;
     if (unk08)
         ((void (*)(void*))bnet_SharedMutex_lock)(unk08);
-    if (self->unk10 == *transfer) {
-        self->unk10 = nullptr;
-        RcObj* p = (RcObj*)self->unk18;
-        self->unk18 = nullptr;
+    if (self->session == *transfer) {
+        self->session = nullptr;
+        RcObj* p = (RcObj*)self->sharedControl;
+        self->sharedControl = nullptr;
         if (p) {
             if (_InterlockedExchangeAdd(&p->r1, -1) == 1) {
                 (*(void (**)(RcObj*))p->vt)(p);

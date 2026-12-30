@@ -11,7 +11,7 @@ namespace {
 // Struct_1402204f0_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402204f0_slotObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402204f0_slotObj) == 0x10, "Struct_1402204f0_slotObj layout");
 }
@@ -60,7 +60,7 @@ extern "C" long long sub_1402204f0(NiControllerSequence* self) {
         if (slotObj) {
             *(void**)((char*)self->interpArray.unk00 + byteOffset + 8) = 0;
             // Drop the slot's reference; destroy the object when this was the last one.
-            if (_InterlockedExchangeAdd((volatile long*)&slotObj->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&slotObj->refCount, -1) == 1)
                 (*(void (**)(void*, void*))(*(char**)slotObj + 8))(slotObj, entry);
         }
         *(long long*)((char*)self->interpArray.unk00 + byteOffset + 0x10) = 0;

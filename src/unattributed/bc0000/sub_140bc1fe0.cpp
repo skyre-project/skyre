@@ -16,7 +16,7 @@ namespace {
 // Struct_140bc1fe0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc1fe0_dst {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc1fe0_dst) == 0x10, "Struct_140bc1fe0_dst layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_140bc1fe0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc1fe0_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bc1fe0_src) == 0x20, "Struct_140bc1fe0_src layout");
@@ -70,11 +70,11 @@ __forceinline void assign(Ref** p /* src: GUESS (medium) */, Ref* n /* src: GUES
 }
 
 extern "C" bool sub_140bc1fe0(Struct_140bc1fe0_src* src /* src: GUESS (medium) */, unsigned* dst /* src: GUESS (medium) */) {
-    unsigned srcCount = src->unk18;  // src: GUESS (medium)
+    unsigned srcCount = src->count;  // src: GUESS (medium)
     if (dst[4] >= srcCount) {
         unsigned idx = 0;  // src: GUESS (medium)
         if (srcCount) {
-            Ref** srcIt = (Ref**)src->unk08;  // src: GUESS (medium)
+            Ref** srcIt = (Ref**)src->entries;  // src: GUESS (medium)
             Ref** srcEnd = srcIt + srcCount;  // src: GUESS (medium)
             if (srcIt != srcEnd) {
                 do {
@@ -83,7 +83,7 @@ extern "C" bool sub_140bc1fe0(Struct_140bc1fe0_src* src /* src: GUESS (medium) *
                     assign(slotPtr, *srcIt);
                     ++srcIt;
                 } while (srcIt != srcEnd);
-                srcCount = src->unk18;
+                srcCount = src->count;
             }
         }
         BSTSmallSharedArray_SetSize(dst, srcCount);
@@ -94,9 +94,9 @@ extern "C" bool sub_140bc1fe0(Struct_140bc1fe0_src* src /* src: GUESS (medium) *
     if (cap >= srcCount || (ok = ([&] { Fn f(dst); /* src: GUESS (low) */ return BSTArrayBase_SetAllocSize(dst + 4, &f, cap, srcCount, 8); })())) {
         unsigned dstCount = dst[4];  // src: GUESS (medium)
         unsigned idx = 0;  // src: GUESS (medium)
-        unsigned copyCount = src->unk18;  // src: GUESS (medium)
+        unsigned copyCount = src->count;  // src: GUESS (medium)
         if (copyCount) {
-            Ref** srcIt = (Ref**)src->unk08;  // src: GUESS (medium)
+            Ref** srcIt = (Ref**)src->entries;  // src: GUESS (medium)
             for (Ref** srcEnd = srcIt + copyCount; srcIt != srcEnd; ++srcIt) {  // src: GUESS (medium)
                 if (idx < dstCount) {
                     Ref** slotPtr = slot(dst, idx);  // src: GUESS (medium)
@@ -106,7 +106,7 @@ extern "C" bool sub_140bc1fe0(Struct_140bc1fe0_src* src /* src: GUESS (medium) *
                     Fn f(dst);  // src: GUESS (low)
                     int r = BSTArrayBase_AddUninitialized(dst + 4, &f, *dst & 0x7FFFFFFF, 8);  // src: GUESS (medium)
                     if (r != -1) {
-                        Ref** slotPtr = (((int)*dst < 0) ? (Ref**)&((Struct_140bc1fe0_dst*)dst)->unk08 : (Ref**)((Struct_140bc1fe0_dst*)dst)->unk08) + (unsigned)r;  // src: GUESS (medium)
+                        Ref** slotPtr = (((int)*dst < 0) ? (Ref**)&((Struct_140bc1fe0_dst*)dst)->entries : (Ref**)((Struct_140bc1fe0_dst*)dst)->entries) + (unsigned)r;  // src: GUESS (medium)
                         *slotPtr = *srcIt;
                         if (*srcIt) _InterlockedIncrement(&(*srcIt)->rc);
                     }

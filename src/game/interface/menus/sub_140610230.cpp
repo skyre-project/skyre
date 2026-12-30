@@ -9,11 +9,11 @@ namespace {
 // Struct_140610230_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140610230_target {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x40];          // 30  src: SHAPE (embedded object: address only)
-    float unk70;                        // 70
+    unsigned char name[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callback[0x40];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float expireTime;                        // 70  src: GUESS (low)
     unsigned char _pad_74[0x24];
-    unsigned int unk98;  // 98
+    unsigned int timeoutMillis;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_140610230_target) == 0xA0, "Struct_140610230_target layout");
@@ -81,9 +81,9 @@ extern "C" bool sub_140610230(Struct_140610230_target* target /* src: GUESS (low
         }
     }
 
-    BSString_Set_0d710(&target->unk20, name, 0);
+    BSString_Set_0d710(&target->name, name, 0);
 
-    FuncStorage* dst = (FuncStorage*)&target->unk30;  // src: GUESS (medium) destination slot at +0x30
+    FuncStorage* dst = (FuncStorage*)&target->callback;  // src: GUESS (medium) destination slot at +0x30
     FuncStorage tmp1;  // src: GUESS (medium) scratch slot for the clone
     FuncStorage tmp2;  // src: GUESS (medium) scratch slot for the swap
 
@@ -126,10 +126,10 @@ extern "C" bool sub_140610230(Struct_140610230_target* target /* src: GUESS (low
         (*(void (**)(void*, bool))(*(char**)to_free + 0x20))(to_free, to_free != (void*)&tmp1);
     }
 
-    *(uint32_t*)&target->unk70 = 0xBF800000u;
+    *(uint32_t*)&target->expireTime = 0xBF800000u;
     BSWin32SystemUtility* mgr = BSWin32SystemUtility_func();  // src: GUESS (medium) system utility singleton
     if (sub_141599470(mgr, (void*)&RegisterMissingFixedStrings) == 1) {
-        target->unk70 = (float)(target->unk98) * kFloat_0p001 + kFloat_5_copy2;
+        target->expireTime = (float)(target->timeoutMillis) * kFloat_0p001 + kFloat_5_copy2;
     }
 
     void* storedImpl = callback->impl;  // src: GUESS (medium) impl re-read for final release

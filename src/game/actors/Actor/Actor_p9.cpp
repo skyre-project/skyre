@@ -382,7 +382,7 @@ namespace {
 // Struct_140563770_heldD8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563770_heldD8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563770_heldD8) == 0x28, "Struct_140563770_heldD8 layout");
 }
@@ -398,7 +398,7 @@ namespace {
 // Struct_140563770_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140563770_self {
     unsigned char _pad_0[0xD8];
-    Struct_140563770_heldD8* unkD8;  // D8
+    Struct_140563770_heldD8* heldTarget;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140563770_self) == 0xE0, "Struct_140563770_self layout");
 }
@@ -407,7 +407,7 @@ namespace {
 struct Struct_140563770_heldD0 {
     unsigned char _pad_0[0x20];
     Struct_140563770_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563770_heldD0) == 0x30, "Struct_140563770_heldD0 layout");
 }
@@ -1070,13 +1070,13 @@ void Actor::ReleaseCombatRefs() {
         if (heldD0) {
             *(char**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this) = 0;
             // Refcount at +0x28 of the held object; the last release goes through its vtable slot 1.
-            if (((_InterlockedExchangeAdd((volatile long*)&heldD0->unk28, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd((volatile long*)&heldD0->refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)&heldD0->unk20)->DeleteThis();
         }
-        Struct_140563770_heldD8* heldD8 = ((Struct_140563770_self*)this)->unkD8;  // src: GUESS (medium)
+        Struct_140563770_heldD8* heldD8 = ((Struct_140563770_self*)this)->heldTarget;  // src: GUESS (medium)
         if (heldD8) {
-            ((Struct_140563770_self*)this)->unkD8 = 0;
-            NiRefObject* heldD8Obj = (NiRefObject*)&heldD8->unk20;  // src: GUESS (medium)
+            ((Struct_140563770_self*)this)->heldTarget = 0;
+            NiRefObject* heldD8Obj = (NiRefObject*)&heldD8->handleRefObject;  // src: GUESS (medium)
             if (((_InterlockedExchangeAdd((volatile long*)&heldD8Obj->_refCount, -1) - 1) & 0x3FF) == 0)
                 heldD8Obj->DeleteThis();
         }

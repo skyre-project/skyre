@@ -20,7 +20,7 @@ namespace {
 // Struct_14093b0b0_entry_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14093b0b0_entry_b {
     unsigned char _pad_0[0xDF];
-    unsigned char unkDF;  // DF
+    unsigned char questType;  // DF  src: GUESS (low)
 };
 }
 struct TESQuest;
@@ -31,7 +31,7 @@ namespace {
 struct Struct_14093b0b0_entry {
     unsigned char _pad_0[0x8];
     char* entryObj;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093b0b0_entry) == 0x18, "Struct_14093b0b0_entry layout");
 }
@@ -42,7 +42,7 @@ struct Opaque_14093b0b0_trackRef;
 namespace {
 // Struct_14093b0b0_entryObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14093b0b0_entryObj {
-    void* unk00;  // 00
+    void* targets;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int arrayCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -54,7 +54,7 @@ namespace {
 // Struct_14093b0b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14093b0b0_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -82,29 +82,29 @@ extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) 
     if (entries) {
         char found = 0;  // src: GUESS (low)
         entry = (Struct_14093b0b0_entry*)entries;
-        entryEnd = (char*)&((Struct_14093b0b0_entries_el*)entries)[self->unk04];
+        entryEnd = (char*)&((Struct_14093b0b0_entries_el*)entries)[self->capacity];
         do {
             if ((char*)entry >= entryEnd) break;
-            if (entry->unk10)
+            if (entry->next)
                 found = 1;
             else
                 ++entry;
         } while (!found);
     endEndEntryPlaceholder:
-        endEntry = (char*)&((Struct_14093b0b0_entries_el*)entries)[self->unk04];
+        endEntry = (char*)&((Struct_14093b0b0_entries_el*)entries)[self->capacity];
     } else {
         endEntry = 0;
     }
     if ((char*)entry == endEntry) return 1;
     do {
         Struct_14093b0b0_entryObj* entryObj = (Struct_14093b0b0_entryObj*)entry->entryObj;  // src: GUESS (low)
-        char** cursor = entryObj->arrayCount ? (char**)entryObj->unk00 : 0;  // src: GUESS (medium) -- walks the handle array
+        char** cursor = entryObj->arrayCount ? (char**)entryObj->targets : 0;  // src: GUESS (medium) -- walks the handle array
         while (1) {
             bool needsVisit = false;  // src: GUESS (medium)
             if (bShowQuestMarkers_GamePlay[0] && ctx->unk14BC < 0x10u) {
                 unsigned long long arrayCount = entryObj->arrayCount;  // src: GUESS (low)
                 bits |= 1u;
-                char** arrayEnd = (unsigned)arrayCount ? (char**)entryObj->unk00 + arrayCount : 0;  // src: GUESS (low)
+                char** arrayEnd = (unsigned)arrayCount ? (char**)entryObj->targets + arrayCount : 0;  // src: GUESS (low)
                 if (cursor != arrayEnd) needsVisit = true;
             }
             if (bits & 1) bits &= 0xfffffffeu;
@@ -116,7 +116,7 @@ extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) 
                         TESQuestTarget* target = (TESQuestTarget*)(*cursor);  // src: GUESS (low)
                         unsigned refCount = target->teleportPath.teleportRefs.size;  // src: GUESS (medium)
                         if ((refCount || target->teleportPath.spaces.size) &&
-                            (g_BGSQuestObjective_SetState_flag[0] || ((Struct_14093b0b0_entry_b*)(*(char**)entry))->unkDF != 6)) {
+                            (g_BGSQuestObjective_SetState_flag[0] || ((Struct_14093b0b0_entry_b*)(*(char**)entry))->questType != 6)) {
                             unsigned resultKind = g_HUDMenu_UpdateQuestTargetMarkers_int;  // src: GUESS (low)
                             if (!refCount) resultKind = Compass_uiMarkerFrames;
                             unsigned trackOut = 0;  // src: GUESS (low)
@@ -130,7 +130,7 @@ extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) 
         }
         do {
             ++entry;
-        } while ((char*)entry < entryEnd && !entry->unk10);
+        } while ((char*)entry < entryEnd && !entry->next);
     } while ((char*)entry != endEntry);
     return 1;
 }

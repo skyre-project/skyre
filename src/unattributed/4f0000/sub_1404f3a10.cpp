@@ -9,18 +9,18 @@
 namespace {
 // Struct_1404f3a10_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404f3a10_a0_el {
-    unsigned char unk00[0x38];  // 00
+    unsigned char pathingNode[0x38];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1404f3a10_sizeField: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f3a10_sizeField {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f3a10_sizeField) == 0x80, "Struct_1404f3a10_sizeField layout");
 }
@@ -47,11 +47,11 @@ extern "C" unsigned sub_1404f3a10(char* self /* src: GUESS (medium) */, Struct_1
     Struct_1404f3a10_sizeField* sizeField = (Struct_1404f3a10_sizeField*)(self + 8);  // src: GUESS (medium)
     descr[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
     descr[1] = sizeField;
-    unsigned slot = BSTArrayBase_AddUninitialized(&sizeField->unk78, descr, (unsigned)sizeField->unk00 & 0x7FFFFFFFu, 0x38);  // src: GUESS (low)
+    unsigned slot = BSTArrayBase_AddUninitialized(&sizeField->count, descr, (unsigned)sizeField->capacity & 0x7FFFFFFFu, 0x38);  // src: GUESS (low)
     descr[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFFu) {
         TempGuard tempElem(BSPathingLocation_ctor_b6600(tmpElem, tempIn.p));  // src: GUESS (low)
-        char* data = (sizeField->unk00 >= 0) ? sizeField->unk08 : (char*)&sizeField->unk08;  // src: GUESS (low)
+        char* data = (sizeField->capacity >= 0) ? sizeField->entries : (char*)&sizeField->entries;  // src: GUESS (low)
         BSVirtualPathingNode_ctor_03710((char*)&((Struct_1404f3a10_a0_el*)data)[slot], tempElem.p);  // src: GUESS (low)
     }
     return slot;  // src: GUESS (low)

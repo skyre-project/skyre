@@ -4,9 +4,9 @@
 namespace {
 // Struct_1405f73e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f73e0_owner {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f73e0_owner) == 0x18, "Struct_1405f73e0_owner layout");
 }
@@ -24,9 +24,9 @@ struct Struct_1405f73e0_node {
     unsigned char _pad_0[0x1C];
     int unk1C;  // 1C
     unsigned char _pad_20[0x10];
-    void* unk30;  // 30
+    void* key;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    Struct_1405f73e0_node* unk48;  // 48
+    Struct_1405f73e0_node* next;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f73e0_node) == 0x50, "Struct_1405f73e0_node layout");
 }
@@ -34,12 +34,12 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 
 extern "C" void sub_1405f73e0(Struct_1405f73e0_owner* owner /* src: GUESS (low) */, Opaque_1405f73e0_key* key /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
-    char* cs = (char*)&owner->unk10;  // src: GUESS (medium) critical section embedded at +0x10
+    char* cs = (char*)&owner->lock;  // src: GUESS (medium) critical section embedded at +0x10
     EnterCriticalSection(cs);
-    Struct_1405f73e0_node* node = (Struct_1405f73e0_node*)owner->unk00;  // src: GUESS (medium) head of a singly linked list
+    Struct_1405f73e0_node* node = (Struct_1405f73e0_node*)owner->head;  // src: GUESS (medium) head of a singly linked list
     if (node) {
-        while (node->unk30 != key) {  // match on the key stored at +0x30
-            node = node->unk48;  // next pointer
+        while (node->key != key) {  // match on the key stored at +0x30
+            node = node->next;  // next pointer
             if (!node)
                 goto leave;
         }

@@ -19,7 +19,7 @@ struct Struct_14114cc00_self {
     unsigned char _pad_0[0x30];
     void* curr;  // 30  src: GUESS (low)
     unsigned char _pad_38[0xD1];
-    unsigned char unk109;  // 109
+    unsigned char isConvex;  // 109  src: GUESS (low)
     unsigned char _pad_10A[0x6];
 };
 static_assert(sizeof(Struct_14114cc00_self) == 0x110, "Struct_14114cc00_self layout");
@@ -95,8 +95,8 @@ extern "C" void sub_14114cc00(Struct_14114cc00_self* self, int group, const __m1
             }
             curr = next;
         } while (curr);
-        self->unk109 = 0;
+        self->isConvex = 0;
     } else {
-        self->unk109 = 0;
+        self->isConvex = 0;
     }
 }

@@ -27,10 +27,10 @@ namespace {
 // Struct_1405c3280_event: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c3280_event {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* firstBody;                        // 08  src: GUESS (medium)
+    void* secondBody;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* contactData;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c3280_event) == 0x30, "Struct_1405c3280_event layout");
 }
@@ -66,15 +66,15 @@ void bhkTelekinesisListener::contactPointCallback(void* eventData /* src: GUESS 
     (void)((void*)this);
     RefGuard g;
     Struct_1405c3280_event* event = (Struct_1405c3280_event*)eventData;  // src: GUESS (low) (callback payload)
-    char* nodeA = (char*)event->unk08;  // src: GUESS (low) (first node, may be swapped)
+    char* nodeA = (char*)event->firstBody;  // src: GUESS (low) (first node, may be swapped)
     if (!nodeA)
         return;
-    hkpWorldObject* nodeB = (hkpWorldObject*)event->unk10;  // src: GUESS (low) (second node)
+    hkpWorldObject* nodeB = (hkpWorldObject*)event->secondBody;  // src: GUESS (low) (second node)
     if (!nodeB)
         return;
     if (TESHavokUtilities_IsNonSelfDamagingThrownObject((void*)nodeB->userData)) {
-        nodeA = (char*)event->unk10;
-        nodeB = (hkpWorldObject*)event->unk08;
+        nodeA = (char*)event->secondBody;
+        nodeB = (hkpWorldObject*)event->firstBody;
     }
     TESForm* actorForm = 0;  // src: GUESS (medium) (set when formType is kActorCharacter)
     NiAVObject* targetNode = 0;  // src: GUESS (medium) (node resolved from lookup)
@@ -111,7 +111,7 @@ void bhkTelekinesisListener::contactPointCallback(void* eventData /* src: GUESS 
                 bhkCharacterController* actorObj = Actor_GetCharController((Actor*)actorForm);  // src: GUESS (low)
                 if (actorObj) {
                     if (bhkCharacterController_IsHurtfulBody(nodeA))
-                        bhkCharacterController_ProcessHurtfulBody(actorObj, (const hkpRigidBody*)nodeA, event->unk28);
+                        bhkCharacterController_ProcessHurtfulBody(actorObj, (const hkpRigidBody*)nodeA, event->contactData);
                 }
             }
         }

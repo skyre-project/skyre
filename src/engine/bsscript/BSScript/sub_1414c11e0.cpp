@@ -12,8 +12,8 @@ namespace {
 // Struct_1414c11e0_iterCur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c11e0_iterCur {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* stack;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c11e0_iterCur) == 0x18, "Struct_1414c11e0_iterCur layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1414c11e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c11e0_p {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int stackID;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c11e0_p) == 0x84, "Struct_1414c11e0_p layout");
 }
@@ -33,7 +33,7 @@ struct Struct_1414c11e0_entryNode {
     unsigned char _pad_0[0x8];
     Struct_1414c11e0_entryNode* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char variable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c11e0_entryNode) == 0x30, "Struct_1414c11e0_entryNode layout");
 }
@@ -44,7 +44,7 @@ struct Opaque_1414c11e0_obj;
 namespace {
 // Struct_1414c11e0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c11e0_bucket {
-    unsigned int unk00;  // 00
+    unsigned int stackID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* stack;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -179,7 +179,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             if (bucketTable) {
                 Struct_1414c11e0_bucket* bucket = (Struct_1414c11e0_bucket*)(bucketTable + 0x18ULL * (hash & (vm->allRunningStacks.capacity - 1)));  // src: GUESS (medium)
                 for (bool done = (bucket->next == nullptr); !done; done = ((char*)bucket == (char*)vm->allRunningStacks.sentinel)) {  // src: GUESS (medium)
-                    if (bucket->unk00 == stackId) {
+                    if (bucket->stackID == stackId) {
                         volatile long* newStack = (volatile long*)bucket->stack;  // src: GUESS (medium)
                         if (newStack != sp.p) {
                             volatile long* oldStack = sp.p;  // src: GUESS (medium)
@@ -246,7 +246,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             do {
                 if ((unsigned long long)iterCur >= iterEnd)
                     break;
-                if (iterCur->unk10)
+                if (iterCur->next)
                     found = 1;
                 else
                     ++iterCur;
@@ -265,7 +265,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                     goto finish;
                 }
                 if (iterCur) {
-                    volatile long* newStack = *(volatile long**)&iterCur->unk08;  // src: GUESS (low)
+                    volatile long* newStack = *(volatile long**)&iterCur->stack;  // src: GUESS (low)
                     if (newStack != sp.p) {
                         volatile long* oldStack = sp.p;  // src: GUESS (low)
                         if (newStack) {
@@ -289,7 +289,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             remove_stack:
                 Struct_1414c11e0_entryNode* entryNode = (Struct_1414c11e0_entryNode*)*(char**)&stackData->unk60;  // src: GUESS (medium)
                 while (entryNode) {
-                    Opaque_1414c11e0_obj* obj = (Opaque_1414c11e0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->unk28);  // src: GUESS (low)
+                    Opaque_1414c11e0_obj* obj = (Opaque_1414c11e0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->variable);  // src: GUESS (low)
                     if (obj)
                         BSScript_Object_UnlockForRunning(obj, stackData);
                     entryNode = entryNode->next;
@@ -316,7 +316,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             unsigned int j = 0;  // src: GUESS (medium)
             if (failedIds.s.size) {
                 unsigned int* pId = failedIds.s.data;  // src: GUESS (medium)
-                unsigned int targetId = ((Struct_1414c11e0_p*)sp.p)->unk80;  // src: GUESS (medium)
+                unsigned int targetId = ((Struct_1414c11e0_p*)sp.p)->stackID;  // src: GUESS (medium)
                 while (true) {
                     unsigned int curJ = j;  // src: GUESS (low)
                     if (foundIdx != 0xFFFFFFFF)
@@ -338,7 +338,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             advance_iter:
                 ++iterCur;
                 iter[0] = (unsigned long long)iterCur;
-            } while ((unsigned long long)iterCur < iter[1] && !iterCur->unk10);
+            } while ((unsigned long long)iterCur < iter[1] && !iterCur->next);
         }
     }
 

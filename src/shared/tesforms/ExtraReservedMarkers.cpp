@@ -10,7 +10,7 @@ namespace {
 // Struct_1401824d0_handleSlot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401824d0_handleSlot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401824d0_handleSlot) == 0x10, "Struct_1401824d0_handleSlot layout");
 }
@@ -75,15 +75,15 @@ extern "C" char DAT_1417e5f20[];
 namespace {
 // Struct_1401824d0_entry: a record only this function uses (one 12-byte reserved-marker entry: handle, key, time); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1401824d0_entry {
-    unsigned int unk00;                 // 00  handle
-    int unk04;                          // 04  key
-    float unk08;                        // 08  expiry time
+    unsigned int reserverHandle;                 // 00  handle  src: GUESS (medium)
+    int markerIndex;                          // 04  key  src: GUESS (medium)
+    float expireTime;                        // 08  expiry time  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401824d0_entry) == 0xC, "Struct_1401824d0_entry layout");
 // Struct_1401824d0_obj: a record only this function uses (the object a handle-table slot points to); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1401824d0_obj {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08  refcount word (handle index in bits 11+)
+    unsigned int handleBits;  // 08  refcount word (handle index in bits 11+)  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401824d0_obj) == 0xC, "Struct_1401824d0_obj layout");
 }
@@ -105,13 +105,13 @@ unsigned* ExtraReservedMarkers::sub_1401824d0(unsigned* out /* src: GUESS (high)
         Struct_1401824d0_entry* entries = ((Struct_1401824d0_entry*)this->reservedMarkerArray.data);  // src: GUESS (medium)
         unsigned next;  // src: GUESS (low)
         do {
-            if (key == entries[index].unk04) {
-                if (0.0f < entries[index].unk08 - AITimer_fTimer) {
-                    unsigned handle = entries[index].unk00;  // src: GUESS (medium)
+            if (key == entries[index].markerIndex) {
+                if (0.0f < entries[index].expireTime - AITimer_fTimer) {
+                    unsigned handle = entries[index].reserverHandle;  // src: GUESS (medium)
                     unsigned handleIndex = handle & 0xfffff;  // src: GUESS (medium)
                     Struct_1401824d0_handleSlot* handleSlot = &((Struct_1401824d0_handleSlot*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)handleIndex];  // src: GUESS (medium)
                     if (((((unsigned*)handleSlot)[0] >> 0x1a) & 1) && ((((unsigned*)handleSlot)[0] & 0x3f00000) == (handle & 0x3f00000)) &&
-                        (((Struct_1401824d0_obj*)handleSlot->unk08)->unk08 >> 0xb) == handleIndex) {
+                        (((Struct_1401824d0_obj*)handleSlot->refObject)->handleBits >> 0xb) == handleIndex) {
                         *out = handle;
                         break;
                     }

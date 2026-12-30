@@ -53,10 +53,10 @@ namespace {
 struct Struct_140eed6e0_revIDArr {
     unsigned char _pad_0[0x8];
     void* revIDs;                        // 08  src: GUESS (low)
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
-    unsigned short unk16;               // 16
+    unsigned short capacity;               // 10  src: GUESS (medium)
+    unsigned short freeIndex;               // 12  src: GUESS (medium)
+    unsigned short elementCount;               // 14  src: GUESS (medium)
+    unsigned short growBy;               // 16  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eed6e0_revIDArr) == 0x18, "Struct_140eed6e0_revIDArr layout");
 }
@@ -297,22 +297,22 @@ __int64 NiSwitchNode::AttachChild_140eed6e0(NiAVObject* child /* src: GUESS (med
     this->NiNode::ParseNameForValue(child, firstAvail);
     this->revID = 1;
     Struct_140eed6e0_revIDArr* revIDArr = (Struct_140eed6e0_revIDArr*)&this->childRevID;  // src: GUESS (medium) NiTArray<uint32_t> childRevID at 0x138
-    unsigned int newIndex = revIDArr->unk12;  // src: GUESS (medium) next free slot index
+    unsigned int newIndex = revIDArr->freeIndex;  // src: GUESS (medium) next free slot index
     unsigned short count = newIndex;  // src: GUESS (medium) slot count, re-read after grow
-    if (newIndex >= revIDArr->unk10) {
-        NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize((clib::NiTArray<void>*)revIDArr, newIndex + revIDArr->unk16);
-        count = revIDArr->unk12;
+    if (newIndex >= revIDArr->capacity) {
+        NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize((clib::NiTArray<void>*)revIDArr, newIndex + revIDArr->growBy);
+        count = revIDArr->freeIndex;
     }
     unsigned int* revIDs = (unsigned int*)revIDArr->revIDs;  // src: GUESS (medium) slot data pointer
     s64 retval = count;  // src: GUESS (low) return value
     if (newIndex < count) {
         if (revIDs[newIndex]) {
             retval = 0xFFFF;
-            revIDArr->unk14 += 0xFFFF;
+            revIDArr->elementCount += 0xFFFF;
         }
         revIDs[newIndex] = 0;
     } else {
-        revIDArr->unk12 = newIndex + 1;
+        revIDArr->freeIndex = newIndex + 1;
         revIDs[newIndex] = 0;
     }
     return retval;  // src: GUESS (low)

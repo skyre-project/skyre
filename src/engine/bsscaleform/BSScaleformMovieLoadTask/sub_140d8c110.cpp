@@ -7,7 +7,7 @@ namespace {
 // Struct_140d8c110_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d8c110_cell {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8c110_cell) == 0xC, "Struct_140d8c110_cell layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140d8c110_cell) == 0xC, "Struct_140d8c110_cell layou
 namespace {
 // Struct_140d8c110_buckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8c110_buckets {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8c110_buckets) == 0x10, "Struct_140d8c110_buckets layout");
 }
@@ -52,8 +52,8 @@ extern "C" unsigned long long sub_140d8c110(u64* table /* src: GUESS (medium) */
     unsigned long long ret = 0;  // src: GUESS (low)
     GHashSetBase_CheckExpand_8f930(table, (void*)key);
     Struct_140d8c110_buckets* header = (Struct_140d8c110_buckets*)(*table);  // src: GUESS (medium)
-    unsigned long long slot = header->unk08 & mask;  // src: GUESS (medium)
-    header->unk00++;
+    unsigned long long slot = header->sizeMask & mask;  // src: GUESS (medium)
+    header->entryCount++;
     char* buckets = (char*)(*table);  // src: GUESS (medium)
     Struct_140d8c110_entry* entry = (Struct_140d8c110_entry*)(buckets + (slot << 5));  // src: GUESS (medium)
     if (entry->probe == 0xFFFFFFFFFFFFFFFEull) {
@@ -61,8 +61,8 @@ extern "C" unsigned long long sub_140d8c110(u64* table /* src: GUESS (medium) */
         ret = GStringLH_CopyConstructHelper((unsigned long long*)entry + 4, src);  // src: GUESS (low)
         Struct_140d8c110_cell* cell = (Struct_140d8c110_cell*)src->cell;  // src: GUESS (medium)
         if (cell) {
-            ret = (unsigned int)(cell->unk08 + 1);
-            cell->unk08 = ret;
+            ret = (unsigned int)(cell->refCount + 1);
+            cell->refCount = ret;
             cell = (Struct_140d8c110_cell*)src->cell;
         }
         entry->cell = (unsigned long long)cell;
@@ -70,7 +70,7 @@ extern "C" unsigned long long sub_140d8c110(u64* table /* src: GUESS (medium) */
         unsigned long long probe = slot;  // src: GUESS (low)
         unsigned long long probeOff;  // src: GUESS (low)
         do {
-            probe = header->unk08 & (probe + 1);
+            probe = header->sizeMask & (probe + 1);
             probeOff = probe << 5;
         } while (*(unsigned long long*)(buckets + probeOff + 0x10) != 0xFFFFFFFFFFFFFFFEull);
         unsigned long long headSlot = entry->headSlot;  // src: GUESS (medium)
@@ -79,7 +79,7 @@ extern "C" unsigned long long sub_140d8c110(u64* table /* src: GUESS (medium) */
             GString_assign_fd1f0((unsigned long long*)entry + 4, src);
             Struct_140d8c110_cell* cell = (Struct_140d8c110_cell*)src->cell;  // src: GUESS (medium)
             if (cell)
-                ++cell->unk08;
+                ++cell->refCount;
             unsigned long long oldCell = entry->cell;  // src: GUESS (medium)
             if (oldCell)
                 GRefCountNTSImpl_Release((void*)oldCell);
@@ -95,7 +95,7 @@ extern "C" unsigned long long sub_140d8c110(u64* table /* src: GUESS (medium) */
             GString_assign_fd1f0((unsigned long long*)entry + 4, src);
             Struct_140d8c110_cell* cell = (Struct_140d8c110_cell*)src->cell;  // src: GUESS (medium)
             if (cell)
-                ++cell->unk08;
+                ++cell->refCount;
             unsigned long long oldCell = entry->cell;  // src: GUESS (medium)
             if (oldCell)
                 GRefCountNTSImpl_Release((void*)oldCell);

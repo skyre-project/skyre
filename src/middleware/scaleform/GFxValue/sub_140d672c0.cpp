@@ -18,7 +18,7 @@ namespace {
 // Struct_140d672c0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d672c0_unk10 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d672c0_unk10) == 0x28, "Struct_140d672c0_unk10 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d672c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d672c0_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d672c0_p) == 0x14, "Struct_140d672c0_p layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d672c0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d672c0_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d672c0_v11) == 0x14, "Struct_140d672c0_v11 layout");
 }
@@ -91,21 +91,21 @@ extern "C" void sub_140d672c0(GASMovieClipObject* self, char* stringContext, GAS
         {
             Struct_140d672c0_p* p = (Struct_140d672c0_p*)((char*)self - 0x20);
             if (p) {
-                p->unk10 = (p->unk10 + 1) & 0x8FFFFFFFu;
+                p->refCount = (p->refCount + 1) & 0x8FFFFFFFu;
             }
             curP = (char*)p;
         }
         {
-            char* unk20 = (char*)((Struct_140d672c0_unk10*)self->RefCount)->unk20;
+            char* unk20 = (char*)((Struct_140d672c0_unk10*)self->RefCount)->objectInterface;
             curStringContext = stringContext;
             (*(void (**)(char*, char*, char*, int, void*))(*(char**)unk20 + 0x40))(unk20, stringContext, (char*)&ctorSlot, 0xD, nullptr);
         }
         {
             Struct_140d672c0_v11* object = (Struct_140d672c0_v11*)curP;
             if (object) {
-                unsigned unk10 = object->unk10;
+                unsigned unk10 = object->refCount;
                 if (unk10 & 0x3FFFFFFu) {
-                    object->unk10 = unk10 - 1;
+                    object->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 }
             }

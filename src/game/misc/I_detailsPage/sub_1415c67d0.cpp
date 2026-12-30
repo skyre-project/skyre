@@ -42,7 +42,7 @@ namespace {
 // Struct_1415c67d0_sizerChildA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c67d0_sizerChildA {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int flags;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415c67d0_sizerChildA) == 0x10, "Struct_1415c67d0_sizerChildA layout");
@@ -74,9 +74,9 @@ extern "C" void** sub_1415c67d0(Struct_1415c67d0_self* self /* src: GUESS (mediu
     Struct_1415c67d0_key1* key1 = (Struct_1415c67d0_key1*)self->unkF0;  // src: GUESS (low)
     // Mark both sizer children with flag 0x400.
     Struct_1415c67d0_sizerChildA* sizerChildA = (Struct_1415c67d0_sizerChildA*)FindChild((char*)self, key1, 0x148);  // src: GUESS (medium)
-    sizerChildA->unk08 |= 0x400u;
+    sizerChildA->flags |= 0x400u;
     Struct_1415c67d0_sizerChildA* sizerChildB = (Struct_1415c67d0_sizerChildA*)FindChild((char*)self, self->unk178, 0x148);  // src: GUESS (medium)
-    sizerChildB->unk08 |= 0x400u;
+    sizerChildB->flags |= 0x400u;
     Struct_1415c67d0_target* target = (Struct_1415c67d0_target*)*(char**)&self->unk178;  // src: GUESS (medium)
     self->unk208 = 0;
     void** vtbl = (void**)target->unk00;  // src: GUESS (medium)

@@ -67,8 +67,8 @@ static_assert(sizeof(Struct_140184030_list) == 0x18, "Struct_140184030_list layo
 namespace {
 // Struct_140184030_insertedNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140184030_insertedNode {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long reference;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140184030_insertedNode) == 0x10, "Struct_140184030_insertedNode layout");
 }
@@ -151,30 +151,30 @@ long long* ExtraWaterLightRefs::AddReference(s64 key /* src: GUESS (medium) */) 
     long long* newNode;  // src: GUESS (medium)
     Struct_140184030_insertedNode* insertedNode;  // src: GUESS (medium)
     if ((char*)list == (char*)-16) goto LABEL_4;
-    while (node->unk00 != key) {
-        node = (Struct_140184030_insertedNode*)node->unk08;
+    while (node->reference != key) {
+        node = (Struct_140184030_insertedNode*)node->next;
         if (!node) goto LABEL_4;
     }
     goto DONE;
 LABEL_4:
     if (key) {
-        if (sentinel->unk00) {
+        if (sentinel->reference) {
             // Lazily initialise the allocator's once-flag before first use.
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
             insertedNode = (Struct_140184030_insertedNode*)newNode;
             if (newNode) {
-                *newNode = sentinel->unk00;
+                *newNode = sentinel->reference;
                 newNode[1] = 0;
             } else {
                 insertedNode = nullptr;
             }
-            node = (Struct_140184030_insertedNode*)sentinel->unk08;
-            insertedNode->unk08 = (long long)node;
-            sentinel->unk08 = (long long)insertedNode;
+            node = (Struct_140184030_insertedNode*)sentinel->next;
+            insertedNode->next = (long long)node;
+            sentinel->next = (long long)insertedNode;
         }
-        sentinel->unk00 = key;
+        sentinel->reference = key;
     }
 DONE:
     *tlsFlag = savedFlag;

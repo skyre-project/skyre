@@ -73,11 +73,11 @@ namespace {
 // Struct_14150ed00_altTree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14150ed00_altTree {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x8];
-    unsigned int unk12C;  // 12C
+    unsigned int index;  // 12C  src: GUESS (low) (field of NiSwitchNode)
 };
 static_assert(sizeof(Struct_14150ed00_altTree) == 0x130, "Struct_14150ed00_altTree layout");
 }
@@ -87,9 +87,9 @@ namespace {
 struct Struct_14150ed00_childTree {
     long long unk00;  // 00
     unsigned char _pad_8[0x110];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14150ed00_childTree) == 0x128, "Struct_14150ed00_childTree layout");
@@ -100,9 +100,9 @@ namespace {
 struct Struct_14150f0c0_root {
     long long unk00;  // 00
     unsigned char _pad_8[0x110];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    short unk122;  // 122
+    short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14150f0c0_root) == 0x128, "Struct_14150f0c0_root layout");
@@ -357,9 +357,9 @@ unsigned char NiAVObject::VisitNodeTree(ShadowSceneNode* visitCtx /* src: GUESS 
         unsigned char allVisited /* src: GUESS (medium) */ = 1;
         Struct_14150ed00_altTree* altTree /* src: GUESS (low) */ = (Struct_14150ed00_altTree*)(long long)((NiObject*)childTree)->AsSwitchNode();  // class: RECORDED (receiver seen in the original game)
         if (altTree == 0) {
-            if (childTree->unk122 != 0) {
+            if (childTree->childCount != 0) {
                 do {
-                    long long* child /* src: GUESS (medium) */ = ((long long**)childTree->unk118)[childIndex];
+                    long long* child /* src: GUESS (medium) */ = ((long long**)childTree->children)[childIndex];
                     if (child != 0) {
                         // slot 7 test: zero selects the plain tree visit, nonzero the light-list update
                         s64 childKind /* src: GUESS (low) */ = (long long)((NiObject*)child)->AsGeometry();  // class: RECORDED (receiver seen in the original game)
@@ -372,12 +372,12 @@ unsigned char NiAVObject::VisitNodeTree(ShadowSceneNode* visitCtx /* src: GUESS 
                     }
                     unsigned nextIndex /* src: GUESS (low) */ = (unsigned)childIndex + 1;
                     childIndex = nextIndex;
-                } while ((unsigned)childIndex < childTree->unk122);
+                } while ((unsigned)childIndex < childTree->childCount);
             }
         } else {
-            unsigned altChildIdx /* src: GUESS (low) */ = altTree->unk12C;
-            if ((int)altChildIdx > -1 && (int)altChildIdx < (int)(unsigned)altTree->unk122) {
-                NiNode* altChild /* src: GUESS (low) */ = (NiNode*)((long long*)altTree->unk118)[(unsigned long long)altChildIdx];
+            unsigned altChildIdx /* src: GUESS (low) */ = altTree->index;
+            if ((int)altChildIdx > -1 && (int)altChildIdx < (int)(unsigned)altTree->childCount) {
+                NiNode* altChild /* src: GUESS (low) */ = (NiNode*)((long long*)altTree->children)[(unsigned long long)altChildIdx];
                 if (altChild != 0) {
                     unsigned char altResult /* src: GUESS (low) */ = altChild->VisitNodeTree(visitCtx, visitMode, visitArg0, visitArg1);
                     return altResult & 1;
@@ -402,10 +402,10 @@ unsigned char NiAVObject::DispatchHandlersToChildren(void* data /* src: GUESS (l
         unsigned char ok = 1;  // src: GUESS (medium)
         Struct_14150ed00_altTree* selected = (Struct_14150ed00_altTree*)((NiObject*)root)->AsSwitchNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
         if (selected == 0) {
-            if (root->unk122 != 0) {
+            if (root->childCount != 0) {
                 do {
                     s64 handlerIdx = 0;  // src: GUESS (medium)
-                    BSGeometry* child = (BSGeometry*)((long long**)root->unk118)[childIdx];  // src: GUESS (medium)
+                    BSGeometry* child = (BSGeometry*)((long long**)root->children)[childIdx];  // src: GUESS (medium)
                     if (child != 0) {
                         if (child->AsGeometry() == 0) {
                             unsigned char childResult = child->DispatchHandlersToChildren(data, handlers, flag);  // src: GUESS (low)
@@ -425,12 +425,12 @@ unsigned char NiAVObject::DispatchHandlersToChildren(void* data /* src: GUESS (l
                     }
                     unsigned nextIdx = (unsigned)childIdx + 1;  // src: GUESS (low)
                     childIdx = nextIdx;
-                } while ((unsigned)childIdx < (unsigned short)root->unk122);
+                } while ((unsigned)childIdx < (unsigned short)root->childCount);
             }
         } else {
-            unsigned selIdx = selected->unk12C;  // src: GUESS (medium) (selected child index)
-            if (-1 < (int)selIdx && (int)selIdx < (int)(unsigned)selected->unk122) {
-                Opaque_14150f0c0_selectedChild* selectedChild = (Opaque_14150f0c0_selectedChild*)((long long**)selected->unk118)[(unsigned long long)selIdx];  // src: GUESS (medium)
+            unsigned selIdx = selected->index;  // src: GUESS (medium) (selected child index)
+            if (-1 < (int)selIdx && (int)selIdx < (int)(unsigned)selected->childCount) {
+                Opaque_14150f0c0_selectedChild* selectedChild = (Opaque_14150f0c0_selectedChild*)((long long**)selected->children)[(unsigned long long)selIdx];  // src: GUESS (medium)
                 if (selectedChild != 0) {
                     unsigned char childResult = ShadowSceneNode_UpdateQueuedObjectLightingList((long long*)selectedChild, data, handlers, flag);  // src: GUESS (low)
                     return childResult & 1;

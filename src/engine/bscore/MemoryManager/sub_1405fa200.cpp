@@ -7,7 +7,7 @@ namespace {
 // Struct_1405fa200_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fa200_DAT_1432049c0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pendingRequests[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fa200_DAT_1432049c0) == 0x10, "Struct_1405fa200_DAT_1432049c0 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1405fa200_registry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fa200_registry {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa200_registry) == 0x50, "Struct_1405fa200_registry layout");
 }
@@ -26,7 +26,7 @@ namespace {
 struct Struct_1405fa200_obj {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa200_obj) == 0x10, "Struct_1405fa200_obj layout");
 }
@@ -46,7 +46,7 @@ struct Struct_1405fa200_rec {
     unsigned char _pad_0[0x20];
     int nameLength;                          // 20  src: GUESS (low)
     int unk24;                          // 24
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char label[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fa200_rec) == 0x30, "Struct_1405fa200_rec layout");
 }
@@ -93,7 +93,7 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
     void* pairCopy[2];  // src: GUESS (low) pair passed to the publish call
 
     BSStringRecord_InitEmpty(&o);
-    if (BNETRequestList_Take(((Struct_1405fa200_DAT_1432049c0*)g_pRequester)->unk08, keyName, &o)) {
+    if (BNETRequestList_Take(((Struct_1405fa200_DAT_1432049c0*)g_pRequester)->pendingRequests, keyName, &o)) {
         id = recordId;
         Opaque_1405f81a0_self* registry = (Opaque_1405f81a0_self*)g_pRequester;  // src: GUESS (medium) registry, publish target at +0x48
         const char* nameText = str_Empty_19;  // src: GUESS (low) default empty string
@@ -104,25 +104,25 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
         Struct_1405fa200_rec* rec = (Struct_1405fa200_rec*)pair[0];  // src: GUESS (low) new record
         rec->nameLength = nameLength;
         rec->unk24 = v20;
-        BSStr* recName = (BSStr*)&rec->unk28;  // src: GUESS (low) embedded string at +0x28 [retyped recName -> BSStr: GUESS (confidence: medium), read off the code]
+        BSStr* recName = (BSStr*)&rec->label;  // src: GUESS (low) embedded string at +0x28 [retyped recName -> BSStr: GUESS (confidence: medium), read off the code]
         const char* labelText = str_Empty_19;  // src: GUESS (low) default empty string
         if (label)
             labelText = label;
         BSString_Set_0d710(recName, labelText, 0);
         Opaque_1405fa200_refHolder* refHolder = (Opaque_1405fa200_refHolder*)pair[1];  // src: GUESS (low) refcounted holder
         if (refHolder) {
-            _InterlockedIncrement((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->pendingRequests);
             refHolder = (Opaque_1405fa200_refHolder*)pair[1];
         }
         pairCopy[0] = pair[0];
         pairCopy[1] = pair[1];
-        BNETRequester_QueueResponse(((Struct_1405fa200_registry*)registry)->unk48, pairCopy);
+        BNETRequester_QueueResponse(((Struct_1405fa200_registry*)registry)->responseQueue, pairCopy);
         if (refHolder) {
             // drop the extra reference taken above; destroy when last one goes
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->pendingRequests, -1) == 1) {
                 Struct_1405fa200_obj* obj = (Struct_1405fa200_obj*)pair[1];
                 (*(void (**)(void*))(obj->unk00))(obj);
-                if (_InterlockedExchangeAdd((volatile long*)&obj->unk0C, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&obj->weakCount, -1) == 1)
                     (*(void (**)(void*))(obj->unk00 + 8))(obj);
             }
         }

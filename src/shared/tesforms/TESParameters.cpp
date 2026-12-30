@@ -20,7 +20,7 @@
 namespace {
 // Struct_1404a8ad0_DAT_14207eab8_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404a8ad0_DAT_14207eab8_el_2 {
-    char* unk00;                        // 00
+    char* paramInfos;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];         // 08
 };
 }
@@ -28,7 +28,7 @@ struct Struct_1404a8ad0_DAT_14207eab8_el_2 {
 namespace {
 // Struct_1404a8ad0_DAT_14207eab2_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404a8ad0_DAT_14207eab2_el {
-    unsigned short unk00;               // 00
+    unsigned short paramCount;               // 00  src: GUESS (medium)
     unsigned char _pad_2[0x4E];         // 02
 };
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1404a8ad0_DAT_14207eab8_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404a8ad0_DAT_14207eab8_el {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int paramType;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_1404a8ad0_arCompareToFuncData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a8ad0_arCompareToFuncData {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char params[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a8ad0_arCompareToFuncData) == 0x10, "Struct_1404a8ad0_arCompareToFuncData layout");
 }
@@ -406,7 +406,7 @@ unsigned long long TESParameters::Compare(void* arFuncData__p, void* arCompareTo
     if (*(unsigned short*)arCompareToFuncData != key) return 1;
     unsigned char mismatch = 0;  // src: GUESS (high) set to 1 on first difference
     u64 slotIdx = 0;  // src: GUESS (medium) loop index over the slots
-    unsigned short slotCount = ((Struct_1404a8ad0_DAT_14207eab2_el*)g_TESParameters_GetParamCount_data)[(unsigned long long)key].unk00;  // src: GUESS (medium) per-key count
+    unsigned short slotCount = ((Struct_1404a8ad0_DAT_14207eab2_el*)g_TESParameters_GetParamCount_data)[(unsigned long long)key].paramCount;  // src: GUESS (medium) per-key count
     if (slotCount == 0) return 0;
     do {
         if (mismatch != 0) break;
@@ -416,12 +416,12 @@ unsigned long long TESParameters::Compare(void* arFuncData__p, void* arCompareTo
         if (slotCount <= slot) {
             usesPtrCompare = false;
         } else {
-            int flags = ((Struct_1404a8ad0_DAT_14207eab8_el*)(((Struct_1404a8ad0_DAT_14207eab8_el_2*)g_TESParameters_Compare_data)[(unsigned long long)key].unk00))[slotIdx].unk08;  // src: GUESS (low) entry flags
+            int flags = ((Struct_1404a8ad0_DAT_14207eab8_el*)(((Struct_1404a8ad0_DAT_14207eab8_el_2*)g_TESParameters_Compare_data)[(unsigned long long)key].paramInfos))[slotIdx].paramType;  // src: GUESS (low) entry flags
             usesPtrCompare = (flags == 0 || flags == 0x4c);
         }
         if (usesPtrCompare) {
-            s64* rhsPtr = (s64*)((void**)arCompareToFuncData->unk08)[slotIdx];  // src: GUESS (medium) pointer from record 2
-            s64* lhsPtr = (s64*)((void**)arFuncData->unk08)[slotIdx];  // src: GUESS (medium) pointer from record 1
+            s64* rhsPtr = (s64*)((void**)arCompareToFuncData->params)[slotIdx];  // src: GUESS (medium) pointer from record 2
+            s64* lhsPtr = (s64*)((void**)arFuncData->params)[slotIdx];  // src: GUESS (medium) pointer from record 1
             if (lhsPtr == 0) {
                 if (rhsPtr != 0) mismatch = 1;
             } else if (rhsPtr == 0) {
@@ -431,7 +431,7 @@ unsigned long long TESParameters::Compare(void* arFuncData__p, void* arCompareTo
             }
         } else {
             mismatch = 0;
-            if (((void**)arCompareToFuncData->unk08)[slotIdx] != ((void**)arFuncData->unk08)[slotIdx]) mismatch = 1;
+            if (((void**)arCompareToFuncData->params)[slotIdx] != ((void**)arFuncData->params)[slotIdx]) mismatch = 1;
         }
         slotIdx = slot + 1;
     } while (slotIdx < (unsigned int)slotCount);

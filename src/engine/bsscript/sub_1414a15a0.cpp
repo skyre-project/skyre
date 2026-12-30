@@ -8,7 +8,7 @@
 namespace {
 // Struct_1414a15a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a15a0_entry {
-    long long unk00;                    // 00
+    long long elements;                    // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_1414a15a0_entry) == 0x10, "Struct_1414a15a0_entry la
 namespace {
 // Struct_1414a15a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a15a0_self {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x28];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a15a0_self) == 0x40, "Struct_1414a15a0_self layout");
 }
@@ -34,10 +34,10 @@ extern "C" unsigned sub_1414a15a0(Struct_1414a15a0_self* self /* src: GUESS (hig
     void* functor[4];  // src: GUESS (medium) allocator functor on the stack
     functor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
     functor[1] = self;
-    unsigned index = BSTArrayBase_AddUninitialized(&self->unk38, functor, self->unk00 & 0x7FFFFFFFu, 0x10);  // src: GUESS (medium) slot index returned by reserve
-    char* base = ((int)self->unk00 >= 0) ? (char*)self->unk08 : (char*)&self->unk08;  // src: GUESS (medium) element storage base
+    unsigned index = BSTArrayBase_AddUninitialized(&self->count, functor, self->capacity & 0x7FFFFFFFu, 0x10);  // src: GUESS (medium) slot index returned by reserve
+    char* base = ((int)self->capacity >= 0) ? (char*)self->entries : (char*)&self->entries;  // src: GUESS (medium) element storage base
     Struct_1414a15a0_entry* entry = &((Struct_1414a15a0_entry*)base)[(unsigned long long)index];  // src: GUESS (medium) target element
-    entry->unk00 = (long long)elem->data;
+    entry->elements = (long long)elem->data;
     elem->data = 0;
     entry->capacity = elem->capacity;
     return index;  // src: GUESS (low)

@@ -348,15 +348,15 @@ namespace {
 // Struct_1408b8c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b8c30_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04
-    float unk08;                        // 08
+    unsigned char meleeState[0x4];           // 04  src: GUESS (low)
+    float timeStamp;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    Struct_1408b8c30_self_unk18* unk18; // 18
+    Struct_1408b8c30_self_unk18* timerBlock; // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned int elementCount;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x8];
-    unsigned char unk34[0x4];           // 34
-    void* unk38;                        // 38
+    unsigned char flags[0x4];           // 34  src: GUESS (low)
+    void* combatObject;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b8c30_self) == 0x40, "Struct_1408b8c30_self layout");
 }
@@ -1207,16 +1207,16 @@ void CombatBehaviorContextMelee::SaveGame(BGSSaveGameBuffer* stream /* src: GUES
     Struct_1408b8c30_self* self /* src: GUESS (medium) */ = (Struct_1408b8c30_self*)this;
     unsigned index = 0;  // src: GUESS (high)
     stream->SaveDataEndian(self, 4);
-    stream->SaveDataEndian(&self->unk34, 4);
-    stream->SaveDataEndian(&self->unk04, 4);
-    AITimeStamp_SaveGame(&self->unk08, stream);
-    CombatObject_Save(stream, self->unk38);
+    stream->SaveDataEndian(&self->flags, 4);
+    stream->SaveDataEndian(&self->meleeState, 4);
+    AITimeStamp_SaveGame(&self->timeStamp, stream);
+    CombatObject_Save(stream, self->combatObject);
     int elementCount = self->elementCount;  // src: GUESS (medium)
     stream->SaveDataEndian(&elementCount, 4);
     if (self->elementCount) {
         // each element is 0x30 bytes, starting at +0x28 inside the array block
         do {
-            AITimer_SaveGame((char*)&self->unk18->unk28 + 0x30 * index, stream);
+            AITimer_SaveGame((char*)&self->timerBlock->unk28 + 0x30 * index, stream);
             index = index + 1;
         } while (index < self->elementCount);
     }

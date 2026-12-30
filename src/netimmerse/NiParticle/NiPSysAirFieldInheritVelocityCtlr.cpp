@@ -17,7 +17,7 @@ namespace {
 // Struct_140fa47d0_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa47d0_candidate {
     unsigned char _pad_0[0x168];
-    Struct_140fa47d0_listNode* unk168;  // 168
+    Struct_140fa47d0_listNode* modifierList;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa47d0_candidate) == 0x170, "Struct_140fa47d0_candidate layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_140fa47d0_listNode {
     Struct_140fa47d0_listNode* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fa47d0_entry* unk10;  // 10
+    Struct_140fa47d0_entry* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa47d0_listNode) == 0x18, "Struct_140fa47d0_listNode layout");
 }
@@ -62,7 +62,7 @@ namespace {
 struct Struct_140fa47d0_entry {
     Struct_140fa47d0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa47d0_entry) == 0x18, "Struct_140fa47d0_entry layout");
 }
@@ -144,13 +144,13 @@ bool NiPSysAirFieldInheritVelocityCtlr::InterpTargetIsCorrectType(NiObjectNET* c
     Struct_140fa47d0_entry* entry;  // src: GUESS (medium)
     Struct_140fa47d0_chain* chain;  // src: GUESS (low)
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)candidate)) goto L6;
-    listNode = ((Struct_140fa47d0_candidate*)candidate)->unk168;
+    listNode = ((Struct_140fa47d0_candidate*)candidate)->modifierList;
     if (!listNode) goto L6;
     for (;;) {
-        entry = listNode->unk10;
+        entry = listNode->modifier;
         listNode = listNode->next;
         if (entry) {
-            if ((char*)entry->unk10 == (char*)(*(void**)&this->modifierName)) break;
+            if ((char*)entry->name == (char*)(*(void**)&this->modifierName)) break;
         }
         if (!listNode) goto L6;
     }

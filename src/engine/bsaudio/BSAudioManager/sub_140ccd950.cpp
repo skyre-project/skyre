@@ -10,10 +10,10 @@ namespace {
 // Struct_140ccd950_mgr: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSAudioManager (confidence: medium), field names from there)
 struct Struct_140ccd950_mgr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x30];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x30];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char messageQueues[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAudioManager)
+    unsigned char activeSounds[0x30];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char objectOutputOverrides[0x30];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char movingSounds[0x30];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkC0[0x28];          // C0  src: SHAPE (embedded object: address only)
     unsigned char audioCache[0x20];          // E8  src: SHAPE (embedded object: address only)
     unsigned char initSettings[0x38];         // 108  src: SHAPE (embedded object: address only)
@@ -75,7 +75,7 @@ extern "C" void sub_140ccd950(Struct_140ccd950_mgr* mgr /* src: GUESS (high) */)
         }
         relsz(freeListHead, 8);
     }
-    char** queueSlot = (char**)&mgr->unk08;  // src: GUESS (medium)
+    char** queueSlot = (char**)&mgr->messageQueues;  // src: GUESS (medium)
     unsigned remaining = 2;  // src: GUESS (medium)
     do {
         Opaque_140ccd950_queue* queue = (Opaque_140ccd950_queue*)*queueSlot;  // src: GUESS (medium)
@@ -100,7 +100,7 @@ extern "C" void sub_140ccd950(Struct_140ccd950_mgr* mgr /* src: GUESS (high) */)
     BSFixedString_Release(&mgr->initSettings);
     ClearCircularList_d2320(&mgr->audioCache);
     HashMapTable_Clear(&mgr->unkC0);
-    BSTHashMap_Clear((char*)&mgr->unk90, (void*)EmptyFunction_d34f0, true);
-    BSTHashMap_Clear_d24e0(&mgr->unk60);
-    BSTHashMap_Clear_d2420(&mgr->unk30);
+    BSTHashMap_Clear((char*)&mgr->movingSounds, (void*)EmptyFunction_d34f0, true);
+    BSTHashMap_Clear_d24e0(&mgr->objectOutputOverrides);
+    BSTHashMap_Clear_d2420(&mgr->activeSounds);
 }

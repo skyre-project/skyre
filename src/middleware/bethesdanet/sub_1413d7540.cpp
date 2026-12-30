@@ -13,7 +13,7 @@ namespace {
 // Struct_1413d7540_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d7540_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d7540_c) == 0xC, "Struct_1413d7540_c layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1413d7540_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d7540_d {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d7540_d) == 0xC, "Struct_1413d7540_d layout");
 }
@@ -30,11 +30,11 @@ static_assert(sizeof(Struct_1413d7540_d) == 0xC, "Struct_1413d7540_d layout");
 namespace {
 // Struct_1413d7540_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d7540_s {
-    void* unk00;  // 00
+    void* begin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacityEnd;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d7540_s) == 0x28, "Struct_1413d7540_s layout");
 }
@@ -92,9 +92,9 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GU
         UrlGuard g{url};
         Struct_1413d7540_s* s = (Struct_1413d7540_s*)bnet_Url_ctor((char*)url, "/ugcmods/v2/stats/");
         bnet_Url_AppendPath((char*)url, (const char*)pair[0]);
-        void* data = s->unk00;
-        if (s->unk10 == s->unk00)
-            data = &s->unk20;
+        void* data = s->begin;
+        if (s->capacityEnd == s->begin)
+            data = &s->inlineText;
         bnet_Request_ctor_d39a0(self, 0xa, data, 2, 0, 0);
         self->unk00 = bnet_HttpRequest_void_t_vftable;
         JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
@@ -113,7 +113,7 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GU
     SP sessionCopy = {0, 0};
     Struct_1413d7540_c* c = (Struct_1413d7540_c*)session[1];
     if (c) {
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
         c = (Struct_1413d7540_c*)session[1];
     }
     sessionCopy.obj = session[0];
@@ -125,7 +125,7 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GU
     SP v13 = {0, 0};
     Struct_1413d7540_d* d = (Struct_1413d7540_d*)session[1];
     if (d) {
-        _InterlockedIncrement((volatile long*)&d->unk08);
+        _InterlockedIncrement((volatile long*)&d->refCount);
         d = (Struct_1413d7540_d*)session[1];
     }
     v13.obj = session[0];

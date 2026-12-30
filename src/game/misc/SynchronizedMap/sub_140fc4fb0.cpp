@@ -11,7 +11,7 @@
 namespace {
 // Struct_140fc4fb0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc4fb0_unk08_el {
-    unsigned int unk00;  // 00
+    unsigned int threadId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140fc4fb0_unk08_el) == 0x8, "Struct_140fc4fb0_unk08_el layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_140fc4fb0_unk08_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140fc4fb0_unk08_a {
     unsigned char _pad_0[0x8];
-    void* unk08[1];  // 08
+    void* entries[1];  // 08  src: GUESS (medium)
 };
 }
 
@@ -36,8 +36,8 @@ extern "C" SynchronizedMapEntry* sub_140fc4fb0(BSTaskManager* owner /* src: GUES
             // Build the entry through the owner's vtable factory (slot 1).
             entry = (SynchronizedMapEntry*)((void* (*)(void*, unsigned int))(*(const BSTaskManager_vtbl**)owner)->AllocateInterface)(owner, index);
             u64 byteOffset = 2ull * index;  // src: GUESS (low)
-            ((Struct_140fc4fb0_unk08_a*)slotTable->unk08)->unk08[byteOffset] = entry;
-            ((Struct_140fc4fb0_unk08_el*)slotTable->unk08)[byteOffset].unk00 = GetCurrentThreadId();
+            ((Struct_140fc4fb0_unk08_a*)slotTable->unk08)->entries[byteOffset] = entry;
+            ((Struct_140fc4fb0_unk08_el*)slotTable->unk08)[byteOffset].threadId = GetCurrentThreadId();
             TlsSetValue(slotTable->unk04, entry);
         }
         return entry;  // src: GUESS (low)

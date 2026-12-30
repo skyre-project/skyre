@@ -14,7 +14,7 @@ namespace {
 // Struct_141562f70_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562f70_list {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int lock;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562f70_list) == 0x8, "Struct_141562f70_list layout");
 }
@@ -22,15 +22,15 @@ static_assert(sizeof(Struct_141562f70_list) == 0x8, "Struct_141562f70_list layou
 namespace {
 // Struct_141562f70_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562f70_listHead {
-    void* unk00;  // 00
+    void* tail;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562f70_listHead) == 0x8, "Struct_141562f70_listHead layout");
 }
 namespace {
 // Struct_141562f70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141562f70_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 00  src: GUESS (medium)
+    unsigned long long payload;           // 08  src: GUESS (low)
     int nodeTag;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -62,18 +62,18 @@ extern "C" unsigned int sub_141562f70(Struct_141562f70_list* list /* src: GUESS 
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_141562f70_node* node = (Struct_141562f70_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
     if (node) {
-        node->unk00 = 0;
-        node->unk08 = payload;
+        node->next = 0;
+        node->payload = payload;
         node->nodeTag = nodeTag;
     } else {
         node = 0;
     }
-    volatile long* spinFlag = (volatile long*)&list->unk04;  // src: GUESS (medium)
+    volatile long* spinFlag = (volatile long*)&list->lock;  // src: GUESS (medium)
     while (_InterlockedCompareExchange(spinFlag, 1, 0))
         Sleep(0);
     _mm_mfence();
-    *(unsigned long long*)listHead->unk00 = (unsigned long long)node;
-    listHead->unk00 = node;
+    *(unsigned long long*)listHead->tail = (unsigned long long)node;
+    listHead->tail = node;
     if (spinFlag) {
         *spinFlag = 0;
         _mm_mfence();

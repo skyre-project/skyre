@@ -8,7 +8,7 @@ namespace {
 // Struct_141478ca0_ctx1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141478ca0_ctx1 {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78
+    unsigned long long operationId;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141478ca0_ctx1) == 0x80, "Struct_141478ca0_ctx1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141478ca0_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141478ca0_ctx2 {
     unsigned char _pad_0[0x88];
-    unsigned long long unk88;  // 88
+    unsigned long long resultCode;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141478ca0_ctx2) == 0x90, "Struct_141478ca0_ctx2 layout");
 }
@@ -25,11 +25,11 @@ static_assert(sizeof(Struct_141478ca0_ctx2) == 0x90, "Struct_141478ca0_ctx2 layo
 namespace {
 // Struct_141478ca0_str_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141478ca0_str_obj {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long first;           // 00  src: GUESS (medium)
+    unsigned long long last;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long count;           // 18  src: GUESS (medium)
+    unsigned char inlineText;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141478ca0_str_obj) == 0x28, "Struct_141478ca0_str_obj layout");
@@ -88,15 +88,15 @@ extern "C" void sub_141478ca0(uint64_t* a1, uint64_t* key /* src: GUESS (low) */
     Arg2Guard guard{key};
 
     Struct_141478ca0_ctx1* ctx1 = (Struct_141478ca0_ctx1*)*(uint64_t*)(*a1 + 0x1A8);
-    ctx1->unk78 = key[0];
+    ctx1->operationId = key[0];
 
     Struct_141478ca0_ctx2* ctx2 = (Struct_141478ca0_ctx2*)*(uint64_t*)(*a1 + 0x1A8);
-    ctx2->unk88 = key[2];
+    ctx2->resultCode = key[2];
 
     Struct_141478ca0_str_obj* str_obj = (Struct_141478ca0_str_obj*)(*(uint64_t*)(*a1 + 0x1A8) + 0x90);
-    str_obj->unk18 = 0;
-    str_obj->unk20 = 0;
-    str_obj->unk08 = str_obj->unk00;
+    str_obj->count = 0;
+    str_obj->inlineText = 0;
+    str_obj->last = str_obj->first;
 
     uint64_t src1 = key[3];
     if (key[5] == src1) {

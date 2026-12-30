@@ -119,7 +119,7 @@ namespace {
 // Struct_141215690_cursor2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141215690_cursor2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -189,8 +189,8 @@ namespace {
 // Struct_141215690_base2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141215690_base2 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* storage;                        // 08  src: GUESS (medium)
+    unsigned int size;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141215690_base2) == 0x18, "Struct_141215690_base2 layout");
@@ -221,7 +221,7 @@ namespace {
 // Struct_1412134a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412134a0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* movementInterface;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412134a0_entry) == 0x10, "Struct_1412134a0_entry layout");
 }
@@ -229,11 +229,11 @@ static_assert(sizeof(Struct_1412134a0_entry) == 0x10, "Struct_1412134a0_entry la
 namespace {
 // Struct_1412134a0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412134a0_arr {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* storage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0xA8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412134a0_arr) == 0xC0, "Struct_1412134a0_arr layout");
 }
@@ -1000,16 +1000,16 @@ char MovementControllerAI::RegisterInterface(void** src /* src: GUESS (medium) *
     AllocFunctor alloc /* src: GUESS (medium) */;
     alloc.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_vftable;
     alloc.arr = (char*)arr;
-    unsigned index /* src: GUESS (high) */ = BSTArrayBase_AddUninitialized((unsigned*)&arr->unkB8, (IAllocatorFunctor*)&alloc,
-                                                                           arr->unk00 & 0x7FFFFFFFu, 0x10u);
+    unsigned index /* src: GUESS (high) */ = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&alloc,
+                                                                           arr->capacityFlags & 0x7FFFFFFFu, 0x10u);
     alloc.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFFu) {
-        char* data /* src: GUESS (medium) */ = (char*)&arr->unk08;
-        if ((int)arr->unk00 >= 0)
-            data = (char*)arr->unk08;
+        char* data /* src: GUESS (medium) */ = (char*)&arr->storage;
+        if ((int)arr->capacityFlags >= 0)
+            data = (char*)arr->storage;
         Struct_1412134a0_entry* entry /* src: GUESS (medium) */ = &((Struct_1412134a0_entry*)data)[index];
         BSFixedString_ctor_b1040((void**)entry, (void* const*)src);
-        entry->unk08 = value;
+        entry->movementInterface = value;
     }
     return 1;
 }
@@ -1175,7 +1175,7 @@ void MovementControllerAI::DestroyAllAgents() {
                 *cursor1 &= ~1ULL;
                 uint64_t obj = *cursor1;  // src: GUESS (medium) refcounted object
                 if (obj) {
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_141215690_cursor2*)obj)->unk08[0], -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_141215690_cursor2*)obj)->refCount[0], -1) == 1) {
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     }
                 }
@@ -1208,17 +1208,17 @@ void MovementControllerAI::DestroyAllAgents() {
     // Release refcounts of the second array, then free its storage.
     int cap2 = this->agentCapacity;  // src: GUESS (medium) capacity field
     Struct_141215690_base2* base2 = (Struct_141215690_base2*)&this->agentCapacity;  // src: GUESS (medium) second array header
-    uint64_t* data2 = cap2 < 0 ? (uint64_t*)&base2->unk08 : (uint64_t*)base2->unk08;  // src: GUESS (medium) array base
+    uint64_t* data2 = cap2 < 0 ? (uint64_t*)&base2->storage : (uint64_t*)base2->storage;  // src: GUESS (medium) array base
     if (data2) {
-        uint64_t* cursor2 = cap2 < 0 ? (uint64_t*)&base2->unk08 : (uint64_t*)base2->unk08;  // src: GUESS (medium) walking pointer
-        unsigned int count2 = base2->unk10;  // src: GUESS (medium) element count
+        uint64_t* cursor2 = cap2 < 0 ? (uint64_t*)&base2->storage : (uint64_t*)base2->storage;  // src: GUESS (medium) walking pointer
+        unsigned int count2 = base2->size;  // src: GUESS (medium) element count
         if (count2) {
             uint64_t remaining = count2;  // src: GUESS (high) loop countdown
             do {
                 *cursor2 &= ~1ULL;
                 uint64_t obj = *cursor2;  // src: GUESS (medium) refcounted object
                 if (obj) {
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_141215690_cursor2*)obj)->unk08[0], -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_141215690_cursor2*)obj)->refCount[0], -1) == 1) {
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     }
                 }
@@ -1227,7 +1227,7 @@ void MovementControllerAI::DestroyAllAgents() {
             } while (remaining);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)base2);
-        base2->unk10 = 0;
+        base2->size = 0;
     }
 }
 

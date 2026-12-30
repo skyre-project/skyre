@@ -15,15 +15,15 @@ namespace {
 // Struct_140eb40b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb40b0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb40b0_node) == 0x10, "Struct_140eb40b0_node layout");
 }
 namespace {
 // Struct_140eb40b0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb40b0_list {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb40b0_list) == 0x10, "Struct_140eb40b0_list layout");
 }
@@ -48,17 +48,17 @@ void* BSSimpleList::Destruct_140eb40b0(char flags /* src: GUESS (low) */) {
     SKD_FN(140eb40b0);
     Struct_140eb40b0_list* list /* src: GUESS (medium) */ = (Struct_140eb40b0_list*)this;
     try {
-        Struct_140eb40b0_node* node = (Struct_140eb40b0_node*)list->unk08;  // src: GUESS (medium)
+        Struct_140eb40b0_node* node = (Struct_140eb40b0_node*)list->next;  // src: GUESS (medium)
         while (node) {
-            void** nextLink = (void**)&node->unk08;  // src: GUESS (medium)
+            void** nextLink = (void**)&node->next;  // src: GUESS (medium)
             node = (Struct_140eb40b0_node*)*nextLink;
             *nextLink = 0;
-            Struct_140eb3600* head = (Struct_140eb3600*)list->unk08;  // src: GUESS (medium)
+            Struct_140eb3600* head = (Struct_140eb3600*)list->next;  // src: GUESS (medium)
             if (head)
                 BSSimpleList_char_const_ptr64_dtor((Struct_140eb40b0_list*)head, 1);
-            list->unk08 = node;
+            list->next = node;
         }
-        list->unk00 = 0;
+        list->item = 0;
         if (flags & 1)
             operator_delete_sized(list, 16);
         return list;  // src: GUESS (low)

@@ -5,7 +5,7 @@ namespace {
 struct Struct_140450550_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140450550_self) == 0x18, "Struct_140450550_self layout");
 }
@@ -20,11 +20,11 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 // BGSNamedPackageData<IAITarget> ctor: clear low tag bits at +0x10, set vptrs, call base init on +0x10
 extern "C" void** sub_140450550(Struct_140450550_self* self /* src: GUESS (high) */) {
     // low two bits of the qword at +0x10 are tag bits; cleared before base init
-    self->unk10 &= ~3ULL;
+    self->name &= ~3ULL;
     // first vtable is the base-class vptr, second is the intermediate one
     self->unk00 = BGSNamedPackageData_IAITarget_vftable;
     self->unk08 = BGSNamedPackageData_IAITarget_vftable_IPackageData;
-    BSFixedString_Release(&self->unk10);
+    BSFixedString_Release(&self->name);
     // final vptrs for the most-derived class
     self->unk08 = IPackageData_vftable;
     self->unk00 = IAIWorldLocationHandle_vftable;

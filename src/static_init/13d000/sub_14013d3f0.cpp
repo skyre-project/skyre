@@ -8,8 +8,8 @@ namespace {
 // Struct_14013d3f0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013d3f0_dst_2 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x50];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char textParams[0x50];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nextElement[0x8];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013d3f0_dst_2) == 0xF0, "Struct_14013d3f0_dst_2 layout");
 }
@@ -45,10 +45,10 @@ extern "C" __int64 sub_14013d3f0(char* a1, char* src, char* end, Struct_14013d3f
         dst->unk88 = 0;
         dst->unk90 = 0xf;
         ((char*)dst)[0x78] = 0;
-        GFxDrawTextManager_TextParams_ctor((char*)((Struct_14013d3f0_dst_2*)dst)->unk98);
+        GFxDrawTextManager_TextParams_ctor((char*)((Struct_14013d3f0_dst_2*)dst)->textParams);
         dst->unkD8 = 0;
         result = (__int64)UI_Text_assign((char*)dst, i);
-        dst = (Struct_14013d3f0_dst*)((Struct_14013d3f0_dst_2*)dst)->unkE8;
+        dst = (Struct_14013d3f0_dst*)((Struct_14013d3f0_dst_2*)dst)->nextElement;
     }
     return result;
 }

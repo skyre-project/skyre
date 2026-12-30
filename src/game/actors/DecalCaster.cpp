@@ -157,7 +157,7 @@ namespace {
 // Struct_14105dd10_physRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105dd10_physRoot {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105dd10_physRoot) == 0x28, "Struct_14105dd10_physRoot layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_14105dd10_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105dd10_root {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105dd10_root) == 0x28, "Struct_14105dd10_root layout");
 }
@@ -192,7 +192,7 @@ namespace {
 // Struct_14105dd10_rootObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105dd10_rootObj {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14105dd10_rootObj) == 0x28, "Struct_14105dd10_rootObj layout");
@@ -211,7 +211,7 @@ namespace {
 struct Struct_14105dd10_self {
     Struct_14105dd10_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int hitCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x204];
     Struct_14105dd10_self_unk220* phantom;  // 220
 };
@@ -371,10 +371,10 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
         bhkRefObject* physNode = (bhkRefObject*)self->phantom;  // src: GUESS (medium)
         if (physNode) {
             Struct_14105dd10_root* root = (Struct_14105dd10_root*)physNode->referencedObject;  // src: GUESS (low)
-            char* rootData = root ? (char*)&root->unk20 : 0;  // src: GUESS (low)
+            char* rootData = root ? (char*)&root->collidable : 0;  // src: GUESS (low)
             Struct_14105dd10_rootObj* rootObj = (Struct_14105dd10_rootObj*)(rootData ? *(char**)rootData : 0);  // src: GUESS (low)
             if (rootObj)
-                rootObj->unk20 = scale * 0.0142875f;
+                rootObj->radius = scale * 0.0142875f;
         }
     }
     (*(void (**)(void*))(self->unk00)->unk10)(self);
@@ -413,7 +413,7 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
                 ((void (*)(char* a))bhkWorld_LockForRead)((char*)otherBody);
         }
         Struct_14105dd10_physRoot* physRoot = self->phantom->unk10;  // src: GUESS (low)
-        char* physRootData = physRoot ? (char*)&physRoot->unk20 : 0;  // src: GUESS (low)
+        char* physRootData = physRoot ? (char*)&physRoot->collidable : 0;  // src: GUESS (low)
         hkpWorld* otherChain = (hkpWorld*)(*(long long (**)(void*))(*(char**)other + 0x138))(other);  // src: GUESS (low) [retyped otherChain -> hkpWorld: GUESS (confidence: low), read off the code]
         hkpWorld_LinearCast(otherChain, physRootData, offsetHk, self, self);
         if (otherObjCopy) {
@@ -422,5 +422,5 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
                 ((void (*)(char* a))bhkWorld_UnlockForRead)((char*)otherBody2);
         }
     }
-    return self->unk18;
+    return self->hitCount;
 }

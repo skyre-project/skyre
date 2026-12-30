@@ -21,10 +21,10 @@ namespace {
 // Struct_1410895f0_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410895f0_desc {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float radius;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];           // 10
-    unsigned char unk18[0x8];           // 18
+    unsigned char halfExtentsXY[0x8];           // 10  src: GUESS (medium)
+    unsigned char halfExtentsZW[0x8];           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410895f0_desc) == 0x20, "Struct_1410895f0_desc layout");
 }
@@ -62,12 +62,12 @@ uint64_t bhkBoxShape::Init_1410895f0(char* desc /* src: GUESS (medium) */) {
     SKD_FN(1410895f0);
     TagScope tag(0x35);  // src: GUESS (medium) -- tag 0x35 set during Havok alloc and construction
     Opaque_1410895f0_mem* mem = (Opaque_1410895f0_mem*)HkShapeMem::operator new(0x40);  // src: GUESS (medium)
-    __m128 ext_x = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->unk10[0]);  // src: GUESS (low)
-    __m128 ext_z = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->unk18[0]);  // src: GUESS (low)
-    __m128 ext_y = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->unk10[4]);  // src: GUESS (low)
-    __m128 ext_w = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->unk18[4]);  // src: GUESS (low)
+    __m128 ext_x = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->halfExtentsXY[0]);  // src: GUESS (low)
+    __m128 ext_z = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->halfExtentsZW[0]);  // src: GUESS (low)
+    __m128 ext_y = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->halfExtentsXY[4]);  // src: GUESS (low)
+    __m128 ext_w = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->halfExtentsZW[4]);  // src: GUESS (low)
     __m128 ext = _mm_unpacklo_ps(_mm_unpacklo_ps(ext_x, ext_z), _mm_unpacklo_ps(ext_y, ext_w));  // src: GUESS (medium)
-    RefObj* shape = hkpBoxShape_ctor(mem, &ext, ((Struct_1410895f0_desc*)desc)->unk04);  // src: GUESS (medium)
+    RefObj* shape = hkpBoxShape_ctor(mem, &ext, ((Struct_1410895f0_desc*)desc)->radius);  // src: GUESS (medium)
     this->SetReferencedObject((hkReferencedObject*)shape);
     hkReferencedObject_RemoveReference((hkReferencedObject*)shape);
     return ((uint64_t (*)(void*, char*))(*(const bhkBoxShape_vtbl**)(this))->PostInit)(this, desc);

@@ -63,8 +63,8 @@ namespace {
 // Struct_1406297f0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406297f0_rec {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char saveFileMap[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char quickSaveName[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406297f0_rec) == 0x48, "Struct_1406297f0_rec layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_1406297f0_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1406297f0_cur {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int autoSaveIndex;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x38];
 };
 static_assert(sizeof(Struct_1406297f0_cur) == 0x48, "Struct_1406297f0_cur layout");
@@ -82,9 +82,9 @@ static_assert(sizeof(Struct_1406297f0_cur) == 0x48, "Struct_1406297f0_cur layout
 namespace {
 // Struct_1406220c0_eventQueue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406220c0_eventQueue {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406220c0_eventQueue) == 0x18, "Struct_1406220c0_eventQueue layout");
@@ -288,8 +288,8 @@ namespace {
 // Struct_140626e00_DAT_143223e60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140626e00_DAT_143223e60 {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0;               // 2B0
-    unsigned char unk2B1;               // 2B1
+    unsigned char thread;               // 2B0  src: GUESS (low) (field of BGSSaveLoadManager)
+    unsigned char hasPendingLoad;               // 2B1  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140626e00_DAT_143223e60) == 0x2B2, "Struct_140626e00_DAT_143223e60 layout");
 }
@@ -305,7 +305,7 @@ namespace {
 // Struct_140626e00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140626e00_a1 {
     unsigned char _pad_0[0x2B1];
-    unsigned char unk2B1;  // 2B1
+    unsigned char hasPendingLoad;  // 2B1  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140626e00_a1) == 0x2B2, "Struct_140626e00_a1 layout");
 }
@@ -386,11 +386,11 @@ void** BGSSaveLoadManager::Destruct() {
     if (this->lastFileName.data)
         this->lastFileName.data = nullptr;
     Struct_1406220c0_eventQueue* eventQueue = (Struct_1406220c0_eventQueue*)&this->saveGameList;  // src: GUESS (low)
-    if (eventQueue->unk00) {
+    if (eventQueue->entries) {
         BSTArrayHeapAllocator_Deallocate((void**)eventQueue);
-        eventQueue->unk10 = 0;
+        eventQueue->entryCount = 0;
     }
-    ((void (*)(void*)) reinterpret_cast<void*>(BSTArrayBase_dtor_e0ca0))(&eventQueue->unk10);
+    ((void (*)(void*)) reinterpret_cast<void*>(BSTArrayBase_dtor_e0ca0))(&eventQueue->entryCount);
     ((void (*)(void*)) reinterpret_cast<void*>(BSTArrayHeapAllocator_dtor))(eventQueue);
     sub_14062bb20(&this->loadedEntries);
     BSTScatterTable_BSFixedString_BSFixedString_dtor(&this->unk0A8);
@@ -535,7 +535,7 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
         Struct_1406297f0_cur* cur = (Struct_1406297f0_cur*)this->loadedEntries.data;  // src: GUESS (medium)
         char* end = (char*)&((Struct_1406297f0_cur_el*)cur)[entryCount];  // src: GUESS (medium)
         if ((char*)cur != end) {
-            char* slot = (char*)&cur->unk0C;  // src: GUESS (medium) per-entry field
+            char* slot = (char*)&cur->autoSaveIndex;  // src: GUESS (medium) per-entry field
             do {
                 if (SaveCharacterID_Equal(slot - 0xC, (char*)characterKey) || *characterKey == -1) {
                     *(uint64_t*)&((Struct_1406297f0_slot*)slot)[-1].unk04 = 1;
@@ -577,11 +577,11 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
                 if (rec->fileSize - rec->saveTime != iAutoSaveCount_SaveGame) {
                     FixedStr tmp(str);
                     char dummy;
-                    BSScatterTable_Insert_2b060(((Struct_1406297f0_rec*)rec)->unk18, &valCopy, &tmp, &dummy);
+                    BSScatterTable_Insert_2b060(((Struct_1406297f0_rec*)rec)->saveFileMap, &valCopy, &tmp, &dummy);
                 }
-            } else if (hasLocationName && !(uint32_t)BSFixedString_length((char* const*)((Struct_1406297f0_rec*)rec)->unk40)) {
+            } else if (hasLocationName && !(uint32_t)BSFixedString_length((char* const*)((Struct_1406297f0_rec*)rec)->quickSaveName)) {
                 FixedStr tmp(str);
-                BSFixedString_MoveAssign((char*)((Struct_1406297f0_rec*)rec)->unk40, (char*)&tmp);
+                BSFixedString_MoveAssign((char*)((Struct_1406297f0_rec*)rec)->quickSaveName, (char*)&tmp);
             }
 
             if ((uint32_t)rec->saveIndex <= 1u && !hasLocationName && !isCustomSave)
@@ -604,7 +604,7 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
         Struct_1406297f0_cur* cur = (Struct_1406297f0_cur*)this->loadedEntries.data;  // src: GUESS (medium)
         for (char* end = (char*)&((Struct_1406297f0_cur_el*)cur)[count2]; (char*)cur != end; ++cur) {
             if (SaveCharacterID_Equal((char*)cur, (char*)characterKey) || *characterKey == -1) {
-                cur->unk0C = (cur->unk0C % iAutoSaveCount_SaveGame) + 1;
+                cur->autoSaveIndex = (cur->autoSaveIndex % iAutoSaveCount_SaveGame) + 1;
             }
         }
     }
@@ -790,7 +790,7 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
                 } while (i < g_ProcessPendingStateTransition_BSTArrayBase_2);
             }
             if (sub_140a69280(g_Main_Init_ptr, (char*)&arr, 1)) {
-                ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->unk2B1 = 1;
+                ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->hasPendingLoad = 1;
                 *(unsigned short*)((Struct_140626e00_DAT_143230530*)appMain)->unk11 = 0x101;
             }
             char* p = g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2;
@@ -825,7 +825,7 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
             BSTArrayBase_dtor_e0ca0();
             BSTArrayHeapAllocator_dtor();
         } else if (state == 1) {
-            ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->unk2B1 = 1;
+            ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->hasPendingLoad = 1;
             BSTArrayHeapAllocator_ctor((char*)&arr.data);
             BSTArrayBase_ctor((char*)&arr.size);
             unsigned int j = 0;
@@ -893,7 +893,7 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
             BSTArrayBase_dtor_e0ca0();
             BSTArrayHeapAllocator_dtor();
         } else if (state == 2) {
-            ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->unk2B1 = 1;
+            ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->hasPendingLoad = 1;
             MarketplaceMenu_StartForMissingContent(&g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
             char** p = (char**)g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3;
             if (p) {
@@ -948,10 +948,10 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
         } else if (state == 4) {
             sub_140a69f30(g_Main_Init_ptr, (char*)&pSaveLoadManager->contentNamesToApply);
             *(unsigned short*)((Struct_140626e00_DAT_143230530*)appMain)->unk11 = 0x101;
-            ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->unk2B0 = 1;
-            ((Struct_140626e00_a1*)this)->unk2B1 = 1;
+            ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->thread = 1;
+            ((Struct_140626e00_a1*)this)->hasPendingLoad = 1;
         }
-    } else if (((Struct_140626e00_a1*)this)->unk2B1 != 0) {
+    } else if (((Struct_140626e00_a1*)this)->hasPendingLoad != 0) {
         this->isReplayingPendingLoad = 1;
         BGSSaveLoadFileEntry* pendingEntry = (BGSSaveLoadFileEntry*)this->pendingLoadEntry;
         if (pendingEntry) {
@@ -961,6 +961,6 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
         } else {
             (reinterpret_cast<void (*)(__int64)>(BGSSaveLoadManager_LoadMostRecentSaveGame_On_PSaveLoadManager))(UISaveLoadManager_pInstance);
         }
-        *(unsigned short*)&((Struct_140626e00_a1*)this)->unk2B1 = 0;
+        *(unsigned short*)&((Struct_140626e00_a1*)this)->hasPendingLoad = 0;
     }
 }

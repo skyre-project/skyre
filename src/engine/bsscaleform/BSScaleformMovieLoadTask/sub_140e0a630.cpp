@@ -11,7 +11,7 @@ namespace {
 // Struct_140e0a630_alloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0a630_alloc {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char drawingContext[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0a630_alloc) == 0x40, "Struct_140e0a630_alloc layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140e0a630_spans: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0a630_spans {
     void* entries;                        // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -75,7 +75,7 @@ extern "C" void sub_140e0a630(Struct_140e0a630_spans* spans /* src: GUESS (mediu
     u64 remaining = end - begin;  // src: GUESS (medium)
     uint64_t spanStart = 0;  // src: GUESS (medium)
     u64 index = 0;  // src: GUESS (medium)
-    if (spans->unk08 > 0) {
+    if (spans->count > 0) {
         uint64_t byteOff = 0;  // src: GUESS (medium)
         do {
             char* entries = (char*)spans->entries;  // src: GUESS (medium)
@@ -89,7 +89,7 @@ extern "C" void sub_140e0a630(Struct_140e0a630_spans* spans /* src: GUESS (mediu
                     Struct_140e0a630_alloc* alloc = (Struct_140e0a630_alloc*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)factory + 0x50))(factory, 0xF8, 0);  // src: GUESS (medium)
                     if (alloc) {
                         sub_140e75ec0(alloc);
-                        GFxDrawingContext_ctor((GFxDrawingContext*)&alloc->unk38);
+                        GFxDrawingContext_ctor((GFxDrawingContext*)&alloc->drawingContext);
                         proc = (char*)alloc;
                     } else {
                         proc = nullptr;
@@ -128,6 +128,6 @@ extern "C" void sub_140e0a630(Struct_140e0a630_spans* spans /* src: GUESS (mediu
             ++index;
             byteOff += 0x10;
             spanStart = spanEnd;
-        } while (index < spans->unk08);
+        } while (index < spans->count);
     }
 }

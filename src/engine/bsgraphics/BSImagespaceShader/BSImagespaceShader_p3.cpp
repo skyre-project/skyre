@@ -12,8 +12,8 @@
 namespace {
 // Struct_141565090_lockHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141565090_lockHolder {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141565090_lockHolder) == 0x8, "Struct_141565090_lockHolder layout");
 }
@@ -40,13 +40,13 @@ long long BSImagespaceShader::Render(BSTriShape* fallbackTarget /* src: GUESS (l
     Struct_141565090_lockHolder* lockHolder = lockGuard;  // src: GUESS (medium) (owner/count pair, lock released below)
     if (lockHolder) {
         _mm_lfence();
-        if (*(volatile long*)&lockHolder->unk00 == (long)GetCurrentThreadId()) {
-            if (*(volatile long*)&lockHolder->unk04 == 1) {
-                lockHolder->unk00 = 0;
+        if (*(volatile long*)&lockHolder->ownerThread == (long)GetCurrentThreadId()) {
+            if (*(volatile long*)&lockHolder->lockCount == 1) {
+                lockHolder->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockHolder->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockHolder->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockHolder->unk04);
+                _InterlockedDecrement((volatile long*)&lockHolder->lockCount);
             }
         }
     }

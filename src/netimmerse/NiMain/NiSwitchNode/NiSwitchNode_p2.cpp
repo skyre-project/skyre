@@ -22,8 +22,8 @@ namespace {
 // Struct_140eed630_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eed630_arr {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* items;                        // 08  src: GUESS (medium)
+    int capacity;                          // 10  src: GUESS (low)
     int unk14;                          // 14
 };
 static_assert(sizeof(Struct_140eed630_arr) == 0x18, "Struct_140eed630_arr layout");
@@ -61,9 +61,9 @@ NiSwitchNode* NiSwitchNode::Construct() {
         // childRevID is a NiTArray<uint32_t>; initialised through raw offsets
         Struct_140eed630_arr* arr = (Struct_140eed630_arr*)&this->childRevID;  // src: GUESS (medium)
         arr->unk00 = NiTArray_int_NiTMallocInterface_int_vftable;
-        arr->unk10 = 1;
+        arr->capacity = 1;
         arr->unk14 = 0x10000;
-        arr->unk08 = (void*)crt_NiMalloc(4);
+        arr->items = (void*)crt_NiMalloc(4);
         arr->unk00 = NiTPrimitiveArray_int_vftable;
         this->flags_128 |= 3;
     } catch (...) {

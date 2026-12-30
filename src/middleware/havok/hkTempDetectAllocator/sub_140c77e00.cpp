@@ -10,9 +10,9 @@
 namespace {
 // Struct_140c77e00_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c77e00_p {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    long long entries;                    // 00  src: GUESS (medium)
+    int elementCount;                          // 08  src: GUESS (medium)
+    unsigned int hashMod;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c77e00_p) == 0x10, "Struct_140c77e00_p layout");
 }
@@ -22,11 +22,11 @@ extern "C" void hkMapBase_clear(void* self);  // 140c77d40
 extern "C" long long sub_140c77e00(Struct_140c77e00_p* self, hkMemoryAllocator* alloc) {
     hkMapBase_clear(self);
     Struct_140c77e00_p* p = self;
-    if (p->unk08 >= 0) {
-        alloc->blockFree((void*)p->unk00, 8 * p->unk0C + 8);
+    if (p->elementCount >= 0) {
+        alloc->blockFree((void*)p->entries, 8 * p->hashMod + 8);
     }
-    p->unk0C = -1;
-    p->unk00 = 0;
-    p->unk08 = 0;
+    p->hashMod = -1;
+    p->entries = 0;
+    p->elementCount = 0;
     return 0;
 }

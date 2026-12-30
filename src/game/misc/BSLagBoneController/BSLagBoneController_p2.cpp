@@ -8,7 +8,7 @@ namespace {
 // Struct_141004a70_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141004a70_target_2 {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float rotation;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141004a70_target_2) == 0x4C, "Struct_141004a70_target_2 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_141004a70_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141004a70_target {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141004a70_target) == 0x78, "Struct_141004a70_target layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_141004a70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141004a70_this {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float targetRotation;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141004a70_this) == 0x4C, "Struct_141004a70_this layout");
 }
@@ -40,15 +40,15 @@ void BSLagBoneController::UpdateTargetTransform() {
     SKD_FN(141004a70);
     Struct_141004a70_target* target = (Struct_141004a70_target*)this->target;
     if (target) {
-        float px = target->unk6C;  // src: GUESS (low)
-        float py = target->unk70;  // src: GUESS (low)
-        float pz = target->unk74;  // src: GUESS (low)
+        float px = target->translateX;  // src: GUESS (low)
+        float py = target->translateY;  // src: GUESS (low)
+        float pz = target->translateZ;  // src: GUESS (low)
         this->localPosition.x = px;
         this->localPosition.y = py;
         this->localPosition.z = pz;
         // quaternion stored inline at this+0x48 (not a header member)
-        float* quat = &((Struct_141004a70_this*)this)->unk48;  // src: GUESS (medium)
-        NiQuaternion_FromRotation(quat, &((Struct_141004a70_target_2*)target)->unk48);
+        float* quat = &((Struct_141004a70_this*)this)->targetRotation;  // src: GUESS (medium)
+        NiQuaternion_FromRotation(quat, &((Struct_141004a70_target_2*)target)->rotation);
         float lenSq = quat[0] * quat[0];  // src: GUESS (medium)
         lenSq = lenSq + quat[1] * quat[1];
         lenSq = lenSq + quat[2] * quat[2];

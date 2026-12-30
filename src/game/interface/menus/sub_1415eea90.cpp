@@ -9,11 +9,11 @@ namespace {
 // Struct_1415eea90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415eea90_obj {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* pageManager;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x29];
-    unsigned char unk91;  // 91
+    unsigned char isSearchPending;  // 91  src: GUESS (low)
     unsigned char _pad_92[0xF];
-    unsigned char unkA1;  // A1
+    unsigned char hasSearchFailed;  // A1  src: GUESS (low)
     unsigned char _pad_A2[0xE];
     unsigned int unkB0;  // B0
     unsigned char _pad_B4[0x4];
@@ -132,21 +132,21 @@ extern "C" void sub_1415eea90(Opaque_1415eea90_flag* flag /* src: GUESS (low) */
             SendMarketplaceEvent_c1cc0(0x17, str_Empty_19, 0, 0);
             char* s = str.c_str();  // src: GUESS (medium) message text
             *(char*)&flag = 1;
-            UIPageManager_OpenSearchResults(obj->unk60, 0, s, flag);
+            UIPageManager_OpenSearchResults(obj->pageManager, 0, s, flag);
         } else {
-            obj->unkA1 = 1;
+            obj->hasSearchFailed = 1;
             SendMarketplaceEvent_c1cc0(0x16, str_Empty_19, 0, 0);
         }
     } else if (state == 1) {
         Struct_1415eea90_obj* obj = (Struct_1415eea90_obj*)mgr->obj30;  // src: GUESS (medium) state-1 owner object
         StdVec vec;  // src: GUESS (medium) output buffer for lookup
         StdStr str;  // src: GUESS (medium) output message string
-        if (sub_1415c23c0(&str, &vec) && obj->unk91 != 0) {
-            obj->unk91 = 0;
+        if (sub_1415c23c0(&str, &vec) && obj->isSearchPending != 0) {
+            obj->isSearchPending = 0;
             SendMarketplaceEvent_c1cc0(0x17, str_Empty_19, 0, 0);
             char* s = str.c_str();  // src: GUESS (medium) message text
             *(char*)&flag = 0;
-            UIPageManager_OpenSearchResults(obj->unk60, 0, s, flag);
+            UIPageManager_OpenSearchResults(obj->pageManager, 0, s, flag);
         }
     }
 }

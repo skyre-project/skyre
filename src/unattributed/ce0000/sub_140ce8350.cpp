@@ -8,7 +8,7 @@ namespace {
 // Struct_140ce8350_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce8350_self {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long startCounter;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
     int unk20;                          // 20
@@ -41,7 +41,7 @@ extern "C" void sub_140ce8350(Struct_140ce8350_self* self, int interval) {
         g_fTimerTicksPerUs = g_fTimerTicksPerMs * 0.001f;
     }
 
-    self->unk08 = ReadCounter_140ce8350();
+    self->startCounter = ReadCounter_140ce8350();
     self->unk34 = 0;
     self->unk10 = 0;
     self->unk18 = 0;
@@ -49,7 +49,7 @@ extern "C" void sub_140ce8350(Struct_140ce8350_self* self, int interval) {
 
     if (interval == 0) {
         // elapsed ms since the start counter stored at +0x08
-        self->interval = (unsigned)((double)(ReadCounter_140ce8350() - self->unk08) / g_fTimerTicksPerMs);
+        self->interval = (unsigned)((double)(ReadCounter_140ce8350() - self->startCounter) / g_fTimerTicksPerMs);
     } else {
         self->interval = interval;
     }

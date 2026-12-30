@@ -6,7 +6,7 @@ namespace {
 // Struct_1412bf900_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412bf900_obj {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long lastHandle;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bf900_obj) == 0x60, "Struct_1412bf900_obj layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_1412bf900_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bf900_v8 {
     char* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bf900_v8) == 0x10, "Struct_1412bf900_v8 layout");
 }
@@ -51,12 +51,12 @@ extern "C" unsigned long long sub_1412bf900(void* object /* src: GUESS (low) */,
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
         UserContentManager_StartSearch(object, &out, searchText, buffer, 0xFFFFFFFFFFFFFFFELL);
-        unk58 = out.obj->unk58;
+        unk58 = out.obj->lastHandle;
         Struct_1412bf900_v8* controlBlock = out.rc;
         if (controlBlock) {
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
                 (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
-                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                     (*(void (**)(void*))(controlBlock->unk00 + 8))(controlBlock);
             }
         }

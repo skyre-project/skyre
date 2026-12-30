@@ -23,9 +23,9 @@ namespace {
 // Struct_14053c2e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c2e0_self {
     unsigned char _pad_0[0xB4];
-    unsigned int unkB4;  // B4
+    unsigned int capacity;  // B4  src: GUESS (medium)
     unsigned char _pad_B8[0x8];
-    void* unkC0;  // C0
+    void* sentinel;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x8];
     void* buckets;  // D0  src: GUESS (low)
 };
@@ -35,9 +35,9 @@ static_assert(sizeof(Struct_14053c2e0_self) == 0xD8, "Struct_14053c2e0_self layo
 namespace {
 // Struct_14053c2e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c2e0_node {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* mappedItem;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c2e0_node) == 0x18, "Struct_14053c2e0_node layout");
@@ -52,16 +52,16 @@ extern "C" bool sub_14053c2e0(Struct_14053c2e0_self* self /* src: GUESS (medium)
     if (!buckets)
         return 0;
     // Mask the hash down to the bucket count (bucket count - 1 is the mask).
-    unsigned long long bucketIndex = (unsigned long long)(self->unkB4 - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+    unsigned long long bucketIndex = (unsigned long long)(self->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_14053c2e0_node* node = (Struct_14053c2e0_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium)
     if (!node->next)
         return 0;
     // Walk the collision chain until the key matches or the chain sentinel is reached.
-    while (node->unk00 != formId) {
+    while (node->formID != formId) {
         node = (Struct_14053c2e0_node*)node->next;
-        if ((char*)node == (char*)self->unkC0)
+        if ((char*)node == (char*)self->sentinel)
             return 0;
     }
-    Struct_14053c2e0_value* value = (Struct_14053c2e0_value*)node->unk08;  // src: GUESS (low)
+    Struct_14053c2e0_value* value = (Struct_14053c2e0_value*)node->mappedItem;  // src: GUESS (low)
     return value && value->unk10;
 }

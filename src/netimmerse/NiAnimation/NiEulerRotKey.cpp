@@ -15,9 +15,9 @@ namespace {
 // Struct_140f6e150_axes: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140f6e150_axes {
     unsigned char _pad_0[0x20];
-    int unk20[3];  // 20
+    int keyTypes[3];  // 20  src: GUESS (medium)
     unsigned char _pad_2C[0x1C];
-    unsigned char unk48[12];  // 48
+    unsigned char lastKeyIndices[12];  // 48  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140f6e150_track_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f6e150_track_h {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char keyArrays[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -33,11 +33,11 @@ namespace {
 // Struct_140f6e150_track: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140f6e150_track {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int keyCounts;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int keyTypes;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x24];
-    unsigned char unk48[0x8];  // 48
+    unsigned char lastKeyIndices[0x8];  // 48  src: GUESS (low)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140f6e150_track_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f6e150_track_b {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C;  // 2C
+    unsigned char keyStride;  // 2C  src: GUESS (medium)
 };
 }
 // sub_140f6dd00: 3-iteration stream read loop with per-entry table dispatch
@@ -53,10 +53,10 @@ namespace {
 // Struct_140f6dd00_channels: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6dd00_channels {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int keyCounts;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned long long unk30;           // 30
+    unsigned char keyTypes[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long keyArrays;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6dd00_channels) == 0x38, "Struct_140f6dd00_channels layout");
 }
@@ -72,9 +72,9 @@ namespace {
 // Struct_140f6dd00_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f6dd00_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int currentPos;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* readFn;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6dd00_stream) == 0x20, "Struct_140f6dd00_stream layout");
 }
@@ -96,8 +96,8 @@ static_assert(sizeof(Struct_140f6dff0_slotFlagPtr_2) == 0x8, "Struct_140f6dff0_s
 namespace {
 // Struct_140f6dff0_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6dff0_allocated {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char items[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6dff0_allocated) == 0x10, "Struct_140f6dff0_allocated layout");
 }
@@ -105,8 +105,8 @@ namespace {
 // Struct_140f6dff0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f6dff0_unk00 {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x1C];          // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char keyCounts[0x1C];          // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char keyArrays[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6dff0_unk00) == 0x38, "Struct_140f6dff0_unk00 layout");
 }
@@ -116,14 +116,14 @@ struct Struct_140f6dff0_slotFlagPtr {
     unsigned char _pad_0[0xC];
     int callbackIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x24];
-    unsigned int unk34;  // 34
+    unsigned int lastKeyIndex;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f6dff0_slotFlagPtr) == 0x38, "Struct_140f6dff0_slotFlagPtr layout");
 }
 namespace {
 // Struct_140f6dff0_recordOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6dff0_recordOut {
-    void* unk00;  // 00
+    void* rotationKey;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f6dff0_recordOut) == 0x8, "Struct_140f6dff0_recordOut layout");
 }
@@ -186,20 +186,20 @@ long long NiEulerRotKey::SaveBinary(void* self__p, void* channels__p) {
     SKD_FN(140f6dd00);
     Struct_140f6dd00_self* self /* src: GUESS (medium) */ = (Struct_140f6dd00_self*)self__p;
     Struct_140f6dd00_channels* channels /* src: GUESS (low) */ = (Struct_140f6dd00_channels*)channels__p;
-    unsigned long long* dataPtrs = &channels->unk30;  // src: GUESS (low)
-    unsigned* blockCounts = &channels->unk14;  // src: GUESS (low)
+    unsigned long long* dataPtrs = &channels->keyArrays;  // src: GUESS (low)
+    unsigned* blockCounts = &channels->keyCounts;  // src: GUESS (low)
     int remaining = 3;  // src: GUESS (high)
-    char* streamPos = (char*)&channels->unk20;  // src: GUESS (low)
+    char* streamPos = (char*)&channels->keyTypes;  // src: GUESS (low)
     long long result;  // src: GUESS (low)
     do {
         Struct_140f6dd00_stream* stream = (Struct_140f6dd00_stream*)self->stream;  // src: GUESS (medium)
         int readSize = 4;  // src: GUESS (medium)
-        int bytesRead = ((StreamFn)(stream->unk18))(stream, streamPos - 0xc, 4, &readSize, 1);  // src: GUESS (medium)
-        stream->unk08 += bytesRead;
+        int bytesRead = ((StreamFn)(stream->readFn))(stream, streamPos - 0xc, 4, &readSize, 1);  // src: GUESS (medium)
+        stream->currentPos += bytesRead;
         if (*blockCounts) {
             Struct_140f6dd00_stream* stream2 = (Struct_140f6dd00_stream*)self->stream;  // src: GUESS (medium)
             readSize = 4;
-            stream2->unk08 += ((StreamFn)(stream2->unk18))(stream2, streamPos, 4, &readSize, 1);
+            stream2->currentPos += ((StreamFn)(stream2->readFn))(stream2, streamPos, 4, &readSize, 1);
             result = ((long long (*)(char*, unsigned long long, unsigned))((void* const*)NiAnimationKey_ms_saves)[(int)blockCounts[3]])((char*)self, *dataPtrs, *blockCounts);
         }
         streamPos += 4;
@@ -260,18 +260,18 @@ bool NiEulerRotKey::Insert(float t /* src: GUESS (low) time or delta passed to s
         Struct_140f6dff0_allocated* allocated = (Struct_140f6dff0_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) raw 0x60-byte allocation
         char* rec;  // src: GUESS (medium) record base after the refcount header
         if (allocated) {
-            allocated->unk00 = 1;
-            rec = (char*)&allocated->unk08;
+            allocated->count = 1;
+            rec = (char*)&allocated->items;
             EHVectorConstructorIterator(rec, 0x58, 1, (void(__cdecl*)(void*))NiEulerRotKey_ctor, (void(__cdecl*)(void*))EmptyFunction_608c0);
         } else {
             rec = 0;
         }
-        recordOut->unk00 = rec;
+        recordOut->rotationKey = rec;
         *initState = 1;
     }
     unsigned char anyResult = 0;  // src: GUESS (high) set when a callback returns nonzero
-    char* slotValuePtr = (char*)((Struct_140f6dff0_unk00*)recordOut->unk00)->unk30;  // src: GUESS (medium) 64-bit slot values
-    Struct_140f6dff0_slotFlagPtr* slotFlagPtr = (Struct_140f6dff0_slotFlagPtr*)((Struct_140f6dff0_unk00*)recordOut->unk00)->unk14;  // src: GUESS (medium) 32-bit slot flags
+    char* slotValuePtr = (char*)((Struct_140f6dff0_unk00*)recordOut->rotationKey)->keyArrays;  // src: GUESS (medium) 64-bit slot values
+    Struct_140f6dff0_slotFlagPtr* slotFlagPtr = (Struct_140f6dff0_slotFlagPtr*)((Struct_140f6dff0_unk00*)recordOut->rotationKey)->keyCounts;  // src: GUESS (medium) 32-bit slot flags
     int remaining = 3;  // src: GUESS (high) three slots
     do {
         unsigned long long slotValue = *(unsigned long long*)slotValuePtr;  // src: GUESS (medium) working copy of slot value
@@ -284,7 +284,7 @@ bool NiEulerRotKey::Insert(float t /* src: GUESS (low) time or delta passed to s
                 anyResult = 1;
             *(unsigned*)slotFlagPtr = slotFlags;
             *(unsigned long long*)slotValuePtr = slotValue;
-            slotFlagPtr->unk34 = 0;
+            slotFlagPtr->lastKeyIndex = 0;
         }
         slotValuePtr += 8;
         slotFlagPtr = (Struct_140f6dff0_slotFlagPtr*)((Struct_140f6dff0_slotFlagPtr_2*)slotFlagPtr)->unk04;
@@ -303,11 +303,11 @@ void NiEulerRotKey::Interpolate(float x /* src: GUESS (medium) evaluation time *
     Opaque_140f6e150_a3* a3 /* src: GUESS (low) not read by this function */ = (Opaque_140f6e150_a3*)a3__p;
     float tmp[3];  // src: GUESS (medium) per-axis evaluated keys
     for (unsigned i = 0; i < 3; ++i) {  // src: GUESS (high) axis index
-        unsigned keyCount = *(unsigned*)&((Struct_140f6e150_track*)(&((unsigned int*)track)[i]))->unk14;  // src: GUESS (medium) 0 = no keys on this axis
+        unsigned keyCount = *(unsigned*)&((Struct_140f6e150_track*)(&((unsigned int*)track)[i]))->keyCounts;  // src: GUESS (medium) 0 = no keys on this axis
         float r;  // src: GUESS (low) axis value
         if (keyCount) {
-            r = NiFloatKey_GenInterp(x, *ARRAY_ELEMENT(char*, ((Struct_140f6e150_track_h*)track)->unk30, i), ((Struct_140f6e150_axes*)track)->unk20[i], keyCount,
-                                     (char*)&((unsigned char(*)[4])((Struct_140f6e150_axes*)track)->unk48)[i], ((Struct_140f6e150_track_b*)((char*)track + i))->unk2C);
+            r = NiFloatKey_GenInterp(x, *ARRAY_ELEMENT(char*, ((Struct_140f6e150_track_h*)track)->keyArrays, i), ((Struct_140f6e150_axes*)track)->keyTypes[i], keyCount,
+                                     (char*)&((unsigned char(*)[4])((Struct_140f6e150_axes*)track)->lastKeyIndices)[i], ((Struct_140f6e150_track_b*)((char*)track + i))->keyStride);
         } else {
             r = 0.0f;
         }

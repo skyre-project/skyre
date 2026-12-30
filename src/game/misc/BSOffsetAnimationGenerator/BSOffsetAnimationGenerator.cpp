@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140bb4d60_outData) == 0x4F, "Struct_140bb4d60_outDat
 namespace {
 // Struct_140bb4b70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb4b70_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int startTicks;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140bb4b70_cur) == 0x18, "Struct_140bb4b70_cur layout
 namespace {
 // Struct_140bb4b70_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb4b70_v14 {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int endTicks;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -118,7 +118,7 @@ struct Struct_140bb4b70_result {
     unsigned char _pad_0[0x8];
     unsigned long long endCursor;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb4b70_result) == 0x20, "Struct_140bb4b70_result layout");
 }
@@ -173,7 +173,7 @@ namespace {
 struct Struct_140bb4a30_q {
     Struct_140bb4a30_q_unk00* firstChild;    // 00  src: GUESS (low)
     int count;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb4a30_q) == 0x10, "Struct_140bb4a30_q layout");
 }
@@ -365,7 +365,7 @@ void** BSOffsetAnimationGenerator::getChildren(Opaque_140bb4a30_otherRef* otherR
     int count = sub_140bb5530((char*)this, (char*)otherRef);  // src: GUESS (medium)
     Struct_140bb4a30_q* arr = (Struct_140bb4a30_q*)arrHolder->unk00;  // src: GUESS (medium)
     int countCopy = count;  // src: GUESS (medium)
-    int capacity = arr->unk0C & 0x3fffffff;  // src: GUESS (medium)
+    int capacity = arr->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium)
     if (capacity < count) {
         int doubled = 2 * capacity;  // src: GUESS (medium)
         int newCap = count;  // src: GUESS (medium)
@@ -429,11 +429,11 @@ void* BSOffsetAnimationGenerator::Update(Struct_140bb4e00* updateContext /* src:
     Struct_140bb4b70_result* v = (Struct_140bb4b70_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bb4b70_cur* cur = (Struct_140bb4b70_cur*)v->endCursor;
     unsigned long long key = 0;
-    if ((unsigned long long)cur < v->unk18) {
-        cur->unk00 = str_TtBSOffsetAnimationGeneratorUpdate;
+    if ((unsigned long long)cur < v->bufferEnd) {
+        cur->timerName = str_TtBSOffsetAnimationGeneratorUpdate;
         unsigned long long t = __rdtsc();
         key = t & 0xFFFFFFFF00000000ULL;
-        cur->unk08 = t;
+        cur->startTicks = t;
         v->endCursor = (unsigned long long)&cur->unk10;
     }
     unsigned short animationBindingIndex;
@@ -460,8 +460,8 @@ void* BSOffsetAnimationGenerator::Update(Struct_140bb4e00* updateContext /* src:
     Struct_140bb4b70_result* result = (Struct_140bb4b70_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bb4b70_result* savedResult = result;
     Struct_140bb4b70_v14* unk08 = (Struct_140bb4b70_v14*)savedResult->endCursor;
-    if ((unsigned long long)unk08 < savedResult->unk18) {
-        unk08->unk00 = str_Et;
+    if ((unsigned long long)unk08 < savedResult->bufferEnd) {
+        unk08->timerName = str_Et;
         unsigned long long endTicks = __rdtsc();
         unk08->endTicks = endTicks;
         savedResult->endCursor = (unsigned long long)&unk08->unk10;
@@ -475,7 +475,7 @@ void* BSOffsetAnimationGenerator::generate(__int64 a2 /* src: GUESS (low) */, vo
     SKD_FN(140bb4c80);
     Struct_140bb4b70_result* tlsBuf = (Struct_140bb4b70_result*)TlsGetValue((hkMonitorStream_m_instance));  // src: GUESS (medium)
     Struct_140bb4c80_cursor* cursor = (Struct_140bb4c80_cursor*)tlsBuf->endCursor;  // src: GUESS (medium)
-    if ((unsigned long long)cursor < tlsBuf->unk18) {
+    if ((unsigned long long)cursor < tlsBuf->bufferEnd) {
         cursor->unk00 = str_TtBSOffsetAnimationGeneratorGenerate;
         unsigned long long stamp = __rdtsc();  // src: GUESS (medium)
         cursor->stamp = stamp;
@@ -491,7 +491,7 @@ void* BSOffsetAnimationGenerator::generate(__int64 a2 /* src: GUESS (low) */, vo
     Struct_140bb4b70_result* endBuf = tlsBufEnd;  // src: GUESS (medium)
     Struct_140bb4c80_endCursor* endCursor = (Struct_140bb4c80_endCursor*)tlsBufEnd->endCursor;  // src: GUESS (medium)
     void* result = tlsBufEnd;
-    if ((unsigned long long)endCursor < tlsBufEnd->unk18) {
+    if ((unsigned long long)endCursor < tlsBufEnd->bufferEnd) {
         endCursor->unk00 = str_Et;
         unsigned long long endStamp = __rdtsc();  // src: GUESS (medium)
         result = (void*)endStamp;

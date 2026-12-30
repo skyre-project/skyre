@@ -45,10 +45,10 @@ namespace {
 // Struct_140bea4f0_scrapArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bea4f0_scrapArray {
     unsigned char _pad_0[0x8];
-    Struct_140bea4f0_unk08_el* unk08;   // 08
-    unsigned int unk10;                 // 10
+    Struct_140bea4f0_unk08_el* entries;   // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bea4f0_scrapArray) == 0x20, "Struct_140bea4f0_scrapArray layout");
 }
@@ -234,10 +234,10 @@ bool AnimationStreamLoadGame::LoadAnimationIDs(void* scrapArray__p, void* contex
     Opaque_140bea4f0_context* context /* src: GUESS (low) */ = (Opaque_140bea4f0_context*)context__p;
     unsigned int index = 0;  // src: GUESS (high) loop counter
     unsigned int recordCount = 0;  // src: GUESS (medium) filled by stream read at vtbl+0x58
-    unsigned int* scrapSize = (unsigned int*)&scrapArray->unk18;  // src: GUESS (medium) size field of the array
+    unsigned int* scrapSize = (unsigned int*)&scrapArray->size;  // src: GUESS (medium) size field of the array
 
     // Reset the size when the array already holds data
-    if (scrapArray->unk08 != nullptr)
+    if (scrapArray->entries != nullptr)
         *scrapSize = 0;
 
     if (((uint8_t (*)(void*))(*(AnimationStreamLoadGame_vtbl**)(this))->DoGetVersion)(this) >= 0x35u)
@@ -246,7 +246,7 @@ bool AnimationStreamLoadGame::LoadAnimationIDs(void* scrapArray__p, void* contex
     if (((uint8_t (*)(void*, unsigned int*))(*(AnimationStreamLoadGame_vtbl**)(this))->ReadImpl_B)(this, &recordCount)) {
         {
             ReserveFunctor fn(((char*)scrapArray));
-            BSTArrayBase_SetAllocSize(scrapSize, (void***)&fn, scrapArray->unk10, recordCount, 0xC);
+            BSTArrayBase_SetAllocSize(scrapSize, (void***)&fn, scrapArray->capacity, recordCount, 0xC);
         }
         Elem12 record;  // src: GUESS (medium) one 12-byte record read from the stream
         *(uint64_t*)&record.a = 0;
@@ -259,10 +259,10 @@ bool AnimationStreamLoadGame::LoadAnimationIDs(void* scrapArray__p, void* contex
                         unsigned int slot;  // src: GUESS (medium) index returned by the allocator
                         {
                             FunctorGuard fn(((char*)scrapArray));
-                            slot = BSTArrayBase_AddUninitialized(scrapSize, (IAllocatorFunctor*)&fn, scrapArray->unk10, 0xC);
+                            slot = BSTArrayBase_AddUninitialized(scrapSize, (IAllocatorFunctor*)&fn, scrapArray->capacity, 0xC);
                         }
                         if (slot != 0xFFFFFFFFu) {
-                            Elem12* dst = (Elem12*)(scrapArray->unk08)[slot].unk00;
+                            Elem12* dst = (Elem12*)(scrapArray->entries)[slot].unk00;
                             dst->a = record.a;
                             dst->b = record.b;
                             dst->c = record.c;

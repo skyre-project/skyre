@@ -7,9 +7,9 @@ namespace {
 // Struct_14095cde0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14095cde0_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* movieView;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char functionHandler[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095cde0_a1) == 0x48, "Struct_14095cde0_a1 layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_14095cde0_a1) == 0x48, "Struct_14095cde0_a1 layout")
 namespace {
 // Struct_14095cde0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14095cde0_a4 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int type;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* objectHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095cde0_a4) == 0x18, "Struct_14095cde0_a4 layout");
 }
@@ -45,10 +45,10 @@ extern "C" unsigned int sub_14095cde0(Struct_14095cde0_a1* menu /* src: GUESS (m
     Frame f;
     f.v11 = 0;
     f.v12 = 0;
-    char* unk10 = menu->unk10;
-    void* functionHandler = menu ? (void*)&menu->unk40 : (void*)0;
+    char* unk10 = menu->movieView;
+    void* functionHandler = menu ? (void*)&menu->functionHandler : (void*)0;
     (*(void (**)(void*, void*, void*, void*))(*(char**)unk10 + 0x78))(unk10, &f.v11, functionHandler, (void*)(__int64)functionId);
-    GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, (void*)key, &f.v11,
-                                       (movieObject->unk08 & 0x8F) == 8);
+    GFxValue_ObjectInterface_SetMember((void**)movieObject->objectInterface, movieObject->objectHandle, (void*)key, &f.v11,
+                                       (movieObject->type & 0x8F) == 8);
     return f.v12 >> 6;
 }

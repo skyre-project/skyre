@@ -10,7 +10,7 @@ namespace {
 // Struct_14128baf0_self_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14128baf0_self_3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14128baf0_self_3) == 0x10, "Struct_14128baf0_self_3 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14128baf0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14128baf0_self_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14128baf0_self_2) == 0x18, "Struct_14128baf0_self_2 layout");
 }
@@ -51,11 +51,11 @@ extern "C" void sub_14128baf0(Struct_14128baf0_self_2* self, const void* src, un
     if (src != 0) {
         if (n != 0) {
             FixedString_WarnUnless_83470(self, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
-            unsigned long long avail = 0x1ff - (((Struct_14128baf0_self_3*)self)->unk08);
+            unsigned long long avail = 0x1ff - (((Struct_14128baf0_self_3*)self)->length);
             if (n < avail) avail = n;
-            crt_memcpy_s_8e660((char*)self->unk10 + (((Struct_14128baf0_self_3*)self)->unk08), avail, src, avail);
-            (((Struct_14128baf0_self_3*)self)->unk08) += avail;
-            ((char*)self)[(((Struct_14128baf0_self_3*)self)->unk08) + 0x10] = 0;
+            crt_memcpy_s_8e660((char*)self->inlineText + (((Struct_14128baf0_self_3*)self)->length), avail, src, avail);
+            (((Struct_14128baf0_self_3*)self)->length) += avail;
+            ((char*)self)[(((Struct_14128baf0_self_3*)self)->length) + 0x10] = 0;
             return;
         }
     } else if (n != 0) {

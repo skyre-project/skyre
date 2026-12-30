@@ -8,7 +8,7 @@ namespace {
 // Struct_1401b3060_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b3060_obj {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* worldWrapper;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b3060_obj) == 0x438, "Struct_1401b3060_obj layout");
 }
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_1401b3060_obj) == 0x438, "Struct_1401b3060_obj layou
 namespace {
 // Struct_1401b3060_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b3060_holder {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* world;                        // 00  src: GUESS (medium)
+    unsigned int lockMode;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401b3060_holder) == 0x10, "Struct_1401b3060_holder layout");
@@ -29,16 +29,16 @@ extern "C" void bhkWorld_UnlockForWrite(void* a);  // 14104fd00
 // Release-and-reset of the object pointed to by holder (state word at +8 set to 2).
 extern "C" void sub_1401b3060(Struct_1401b3060_holder* holder /* src: GUESS (medium) */) {
     try {
-        Struct_1401b3060_obj* obj = (Struct_1401b3060_obj*)holder->unk00;  // src: GUESS (medium)
+        Struct_1401b3060_obj* obj = (Struct_1401b3060_obj*)holder->world;  // src: GUESS (medium)
         if (obj) {
-            Opaque_1401b3060_inner* inner = (Opaque_1401b3060_inner*)obj->unk430;  // src: GUESS (medium)
-            if (holder->unk08) {
+            Opaque_1401b3060_inner* inner = (Opaque_1401b3060_inner*)obj->worldWrapper;  // src: GUESS (medium)
+            if (holder->lockMode) {
                 if (inner) bhkWorld_UnlockForWrite(inner);
             } else if (inner) {
                 bhkWorld_UnlockForRead((char*)inner);
             }
-            holder->unk00 = 0;
-            holder->unk08 = 2;
+            holder->world = 0;
+            holder->lockMode = 2;
         }
     } catch (...) {
         throw;

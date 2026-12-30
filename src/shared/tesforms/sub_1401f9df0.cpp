@@ -12,9 +12,9 @@ namespace {
 struct Struct_1401f9df0_slotNode {
     unsigned char _pad_0[0x14];
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (medium)
     unsigned long long unk30;           // 30
     unsigned char unk38;                // 38
     unsigned char _pad_39[0x7];
@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_1401f9df0_slotNode) == 0x40, "Struct_1401f9df0_slotN
 namespace {
 // Struct_1401f9df0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f9df0_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long cellMap;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9df0_entry) == 0x18, "Struct_1401f9df0_entry layout");
@@ -37,11 +37,11 @@ namespace {
 // Struct_1401f9df0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f9df0_node {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
+    unsigned char capacity[0x8];           // 0C  src: GUESS (medium)
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (medium)
     unsigned long long unk30;           // 30
     unsigned char unk38;                // 38
     unsigned char _pad_39[0x7];
@@ -75,12 +75,12 @@ extern "C" long long sub_1401f9df0(clib::BSTScatterTable* table /* src: GUESS (m
             goto LABEL5;
     }
     // Walk the collision chain looking for an existing entry with this key.
-    while (entry->unk00 != key) {
+    while (entry->key != key) {
         entry = (Struct_1401f9df0_entry*)entry->next;
         if ((long long)entry == (long long)table->sentinel)
             goto LABEL5;
     }
-    node = (Struct_1401f9df0_node*)entry->unk08;
+    node = (Struct_1401f9df0_node*)entry->cellMap;
     goto DONE;
 LABEL5:
     // Miss: allocate a new 0x40-byte node and insert it.
@@ -89,10 +89,10 @@ LABEL5:
     hashOrNode = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
     node = (Struct_1401f9df0_node*)hashOrNode;
     if (hashOrNode) {
-        (*(unsigned long long*)&node->unk0C) = 0;
+        (*(unsigned long long*)&node->capacity) = 0;
         node->unk14 = 0;
-        node->unk18 = g_BGSConstructFormsInFileMap_AddCellForm_data_2;
-        node->unk28 = 0;
+        node->sentinel = g_BGSConstructFormsInFileMap_AddCellForm_data_2;
+        node->entries = 0;
         node->unk30 = 0;
         node->unk38 = 1;
     } else {

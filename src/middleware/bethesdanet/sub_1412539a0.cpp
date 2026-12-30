@@ -6,8 +6,8 @@ namespace {
 // Struct_1412539a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412539a0_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0x2F];          // 09  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
+    unsigned char isEnabled[0x2F];          // 09  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* platform;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412539a0_a1) == 0x40, "Struct_1412539a0_a1 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1412539a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412539a0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412539a0_a2) == 0x40, "Struct_1412539a0_a2 layout");
 }
@@ -33,20 +33,20 @@ struct Scratch {
 extern "C" __int64 sub_1412539a0(Struct_1412539a0_a1* self /* src: GUESS (medium) */, Struct_1412539a0_a2* object /* src: GUESS (low) */) {
     __int64 result = -1;
     {
-        if (*(char*)&self->unk09 && self->unk38) {
+        if (*(char*)&self->isEnabled && self->platform) {
             Scratch s;
             s.r = 0;
-            void* obj = object->unk38;
+            void* obj = object->callback;
             if (obj) {
                 s.r = (*(__int64 (**)(void*, void*))(*(char**)obj))(obj, s.buf);
             }
-            result = BSPlatform_Account_IsAccountLinkable(self->unk38, s.buf);
+            result = BSPlatform_Account_IsAccountLinkable(self->platform, s.buf);
         }
     }
-    void* unk38 = object->unk38;
+    void* unk38 = object->callback;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != object);
-        object->unk38 = 0;
+        object->callback = 0;
     }
     return result;
 }

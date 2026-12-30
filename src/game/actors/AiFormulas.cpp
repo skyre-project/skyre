@@ -75,10 +75,10 @@ struct Struct_14041d570_entry {
 namespace {
 // Struct_14041d570_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14041d570_rec {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* follower;                        // 00  src: GUESS (medium)
+    float distanceSquared;                        // 08  src: GUESS (medium)
     unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
+    float radius;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 }
@@ -227,7 +227,7 @@ namespace {
 // Struct_14041d570_arr_data_a_e0: an element of the array at 0, the fields this code uses; src: SHAPE (class not known)
 struct Struct_14041d570_arr_data_a_e0 {
     unsigned char unk00[0x10];          // 00
-    float unk10;                        // 10
+    float radius;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14041d570_arr_data_a_e0) == 0x18, "Struct_14041d570_arr_data_a_e0 layout");
@@ -266,13 +266,13 @@ float AiFormulas::GetFollowRadiusFudgeForMultipleFollowers(Actor* self, float* r
                     TESObjectREFR* ref = (TESObjectREFR*)(handle.p);  // src: GUESS (medium)
                     if (ref) {
                         Struct_14041d570_rec* rec = (Struct_14041d570_rec*)ARRAY_ELEMENT(Struct_14041d570_arr_data_a_e0, ((Struct_14041d570_arr_data_a*)arr.data)->unk00, filled)->unk00;  // src: GUESS (medium)
-                        rec->unk00 = ref;
+                        rec->follower = ref;
                         float dx = refr[0x15] - ref->data.location.x;
                         float dy = refr[0x16] - ref->data.location.y;
                         float dz = refr[0x17] - ref->data.location.z;
-                        rec->unk08 = (dx * dx + dy * dy) + dz * dz;
+                        rec->distanceSquared = (dx * dx + dy * dy) + dz * dz;
                         rec->unk0C = entry->unk04;
-                        rec->unk10 = Actor_GetBoundRadius(ref);
+                        rec->radius = Actor_GetBoundRadius(ref);
                         ++filled;
                     } else {
                         --count;
@@ -300,7 +300,7 @@ float AiFormulas::GetFollowRadiusFudgeForMultipleFollowers(Actor* self, float* r
                     float* cur = (float*)(arr.data + 0xC);  // src: GUESS (medium)
                     while (1) {
                         if (i)
-                            running = running + ((ARRAY_ELEMENT(Struct_14041d570_arr_data_a_e0, ((Struct_14041d570_arr_data_a*)arr.data)->unk00, (i - 1))->unk10 + cur[1]) + fFollowSpaceBetweenFollowers);
+                            running = running + ((ARRAY_ELEMENT(Struct_14041d570_arr_data_a_e0, ((Struct_14041d570_arr_data_a*)arr.data)->unk00, (i - 1))->radius + cur[1]) + fFollowSpaceBetweenFollowers);
                         float runMax = (*cur > running) ? *cur : running;  // src: GUESS (medium)
                         running = runMax;
                         if (*(void**)(cur - 3) == (void*)self) {

@@ -10,9 +10,9 @@ namespace {
 // Struct_1411390b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411390b0_a1 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    void* hits;                        // 08  src: GUESS (low)
+    int hitCount;                          // 10  src: GUESS (low)
+    int hitCapacity;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411390b0_a1) == 0x18, "Struct_1411390b0_a1 layout");
 }
@@ -25,13 +25,13 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_1411390b0(Struct_1411390b0_a1* self, char flags) {
     Struct_1411390b0_a1* result = self;
     result->unk00 = vtbl_141a98d88;
-    int unk14 = result->unk14;
-    result->unk10 = 0;
+    int unk14 = result->hitCapacity;
+    result->hitCount = 0;
     if (unk14 >= 0) {
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, result->unk08, (unsigned)(unk14 & 0x3fffffff) * 8);
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, result->hits, (unsigned)(unk14 & 0x3fffffff) * 8);
     }
-    result->unk08 = 0;
-    result->unk14 = 0x80000000;
+    result->hits = 0;
+    result->hitCapacity = 0x80000000;
     result->unk00 = vtbl_141a98718;
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(result, 0x418);

@@ -12,7 +12,7 @@ namespace {
 // Struct_1409b5ed0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b5ed0_blk {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b5ed0_blk) == 0x76C, "Struct_1409b5ed0_blk layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_1409b5ed0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b5ed0_self {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x8];           // A8  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];           // A8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char tableBody[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b5ed0_self) == 0xB8, "Struct_1409b5ed0_self layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1409b5ed0_self) == 0xB8, "Struct_1409b5ed0_self layo
 namespace {
 // Struct_1409b5ed0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b5ed0_newObj {
-    unsigned long long unk00;           // 00
+    unsigned long long refCount;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -57,10 +57,10 @@ extern "C" __int64 sub_1409b5ed0(Struct_1409b5ed0_self* self /* src: GUESS (medi
     unsigned savedTls;  // src: GUESS (medium) previous value of the TLS word
     Struct_1409b5ed0_blk* blk;  // src: GUESS (medium) per-thread block from TLS array
     lookupKey = key;
-    result = HashMap_TryGet(self->unkA8, &lookupKey, slot);
+    result = HashMap_TryGet(self->table, &lookupKey, slot);
     if (!(char)result || !*slot) {
         blk = (Struct_1409b5ed0_blk*)((char**)__readgsqword(0x58))[g_tls_index];
-        tlsSlot = &blk->unk768;
+        tlsSlot = &blk->allocTag;
         savedTls = *tlsSlot;
         *tlsSlot = 0x18;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -68,7 +68,7 @@ extern "C" __int64 sub_1409b5ed0(Struct_1409b5ed0_self* self /* src: GUESS (medi
         newObj = (Struct_1409b5ed0_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
         tmpObj = (__int64)newObj;
         if (newObj) {
-            newObj->unk00 = 0;
+            newObj->refCount = 0;
             *(unsigned*)newObj = 0;
             newObj->unk08 = 0;
             newObj->unk10 = 0;
@@ -85,7 +85,7 @@ extern "C" __int64 sub_1409b5ed0(Struct_1409b5ed0_self* self /* src: GUESS (medi
             BSTSmartPointerIntrusiveRefCount_Release_b9000((void*)oldObj);
         }
         BSTSmartPointerIntrusiveRefCount_Release_b9000(newObj);
-        BSScatterTable_Insert_b66e0(self->unkB0, &lookupKey, slot, &tmpObj);
+        BSScatterTable_Insert_b66e0(self->tableBody, &lookupKey, slot, &tmpObj);
         result = savedTls;
         *tlsSlot = savedTls;
     }

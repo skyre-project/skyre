@@ -8,7 +8,7 @@ namespace {
 // Struct_14043a9f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043a9f0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043a9f0_p) == 0x10, "Struct_14043a9f0_p layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14043a9f0_p) == 0x10, "Struct_14043a9f0_p layout");
 namespace {
 // Struct_14043a9f0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043a9f0_item {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043a9f0_item) == 0x8, "Struct_14043a9f0_item layout");
 }
@@ -53,7 +53,7 @@ extern "C" unsigned sub_14043a9f0(Arr* arr /* src: GUESS (high) */, Struct_14043
         do {
             if (idx != 0xFFFFFFFFu) break;
             idx = i;
-            if (arr->data[i] != item->unk00) idx = 0xFFFFFFFFu;
+            if (arr->data[i] != item->element) idx = 0xFFFFFFFFu;
             i++;
         } while (i < count);
     }
@@ -65,11 +65,11 @@ extern "C" unsigned sub_14043a9f0(Arr* arr /* src: GUESS (high) */, Struct_14043
         alloc.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (idx != 0xFFFFFFFFu) {
             Struct_14043a9f0_item* slot = (Struct_14043a9f0_item*)(arr->data + idx);  // src: GUESS (medium) (new element slot)
-            slot->unk00 = item->unk00;
-            Opaque_14043a9f0_p* p = (Opaque_14043a9f0_p*)item->unk00;  // src: GUESS (medium) (object to AddRef)
+            slot->element = item->element;
+            Opaque_14043a9f0_p* p = (Opaque_14043a9f0_p*)item->element;  // src: GUESS (medium) (object to AddRef)
             // Refcount is the uint32 at +0x8 of NiRefObject-derived objects.
-            if (p) _InterlockedIncrement((volatile long*)((Struct_14043a9f0_p*)p)->unk08);
-            slot->unk00 = p;
+            if (p) _InterlockedIncrement((volatile long*)((Struct_14043a9f0_p*)p)->refCount);
+            slot->element = p;
         }
     }
     return idx;

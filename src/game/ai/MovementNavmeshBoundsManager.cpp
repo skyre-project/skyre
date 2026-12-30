@@ -44,17 +44,17 @@ struct LockGuard {
 namespace {
 // Struct_141212790_arr: growable pointer array header (data, size at +8, grow state at +0x10); src: SHAPE (docs/naming.md)
 struct Struct_141212790_arr {
-    void** unk00;                       // 00
-    unsigned unk08;                     // 08
+    void** entries;                       // 00  src: GUESS (medium)
+    unsigned capacity;                     // 08  src: GUESS (medium)
     unsigned _pad_0C;
-    unsigned unk10;  // 10
+    unsigned size;  // 10  src: GUESS (medium)
 };
 // Struct_141212790_self: lock word at +4, then the array at +0x10; src: SHAPE (docs/naming.md)
 struct Struct_141212790_self {
     unsigned char _pad_0[4];
-    unsigned long unk04;  // 04 lock
+    unsigned long lock;  // 04 lock  src: GUESS (medium)
     unsigned char _pad_8[8];
-    Struct_141212790_arr unk10;  // 10
+    Struct_141212790_arr operations;  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -80,14 +80,14 @@ char MovementNavmeshBoundsManager::AddOperation(void* item__p) {
     Struct_141212790_self* self /* src: GUESS (medium) */ = (Struct_141212790_self*)this;
     Struct_141212790_item* item /* src: GUESS (medium) */ = (Struct_141212790_item*)item__p;
     LockGuard guard;  // RAII release of the lock taken below  // src: GUESS (low)
-    BSAutoLock_BSSpinLock_ctor(&guard.p, &self->unk04);
-    Struct_141212790_arr* arr = &self->unk10;  // src: GUESS (medium) array header base
+    BSAutoLock_BSSpinLock_ctor(&guard.p, &self->lock);
+    Struct_141212790_arr* arr = &self->operations;  // src: GUESS (medium) array header base
     FunctorObj functor;  // allocator functor over arr (src: GUESS (low))
     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.arr = arr;
-    unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &functor, arr->unk08, 8);  // src: GUESS (medium) slot index, 0xFFFFFFFF = failed
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &functor, arr->capacity, 8);  // src: GUESS (medium) slot index, 0xFFFFFFFF = failed
     if (idx != 0xFFFFFFFFu) {
-        void** data = arr->unk00;  // src: GUESS (medium) element storage
+        void** data = arr->entries;  // src: GUESS (medium) element storage
         data[idx] = item->ptr;
         if (item->ptr)
             _InterlockedIncrement((volatile long*)item->ptr);  // AddRef

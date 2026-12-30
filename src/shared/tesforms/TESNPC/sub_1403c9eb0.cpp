@@ -8,7 +8,7 @@ struct Opaque_1403c9eb0_entry;
 namespace {
 // Struct_1403c9eb0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c9eb0_list {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_1403c9eb0_list) == 0x18, "Struct_1403c9eb0_list layo
 namespace {
 // Struct_1403c9eb0_minMaxOut: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c9eb0_minMaxOut {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    void* maxEntry;                        // 00  src: GUESS (medium)
+    void* minEntry;                        // 08  src: GUESS (medium)
+    int maxScore;                          // 10  src: GUESS (medium)
+    int minScore;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c9eb0_minMaxOut) == 0x18, "Struct_1403c9eb0_minMaxOut layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long sub_1403c9eb0(Struct_1403c9eb0_list* list /* src: GUESS (me
     unsigned int count = list->count;  // src: GUESS (medium)
     if (!count)
         return 1;
-    char** cursor = (char**)list->unk00;  // src: GUESS (medium)
+    char** cursor = (char**)list->entries;  // src: GUESS (medium)
     char** arrayEnd = cursor + count;  // src: GUESS (medium)
     if (cursor == arrayEnd)
         return 1;
@@ -44,13 +44,13 @@ extern "C" long long sub_1403c9eb0(Struct_1403c9eb0_list* list /* src: GUESS (me
         if (entry) {
             unsigned int formId = BGSRelationship_GetRelationshipLevel_a4a80((char*)(uintptr_t)0 + (uintptr_t)entry);  // src: GUESS (low)
             int score = BGSRelationship_GetRelationshipValue((char*)(uintptr_t)formId);  // src: GUESS (low)
-            if (score > minMaxOut->unk10) {
-                minMaxOut->unk10 = score;
-                minMaxOut->unk00 = entry;
+            if (score > minMaxOut->maxScore) {
+                minMaxOut->maxScore = score;
+                minMaxOut->maxEntry = entry;
             }
-            if (score < minMaxOut->unk14) {
-                minMaxOut->unk14 = score;
-                minMaxOut->unk08 = entry;
+            if (score < minMaxOut->minScore) {
+                minMaxOut->minScore = score;
+                minMaxOut->minEntry = entry;
             }
         }
         ++cursor;

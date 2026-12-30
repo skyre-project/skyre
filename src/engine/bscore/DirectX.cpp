@@ -163,7 +163,7 @@ struct Struct_141026430_outBlock {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long arraySize;           // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
@@ -226,17 +226,17 @@ static_assert(sizeof(Struct_141027f80_srcDesc) == 0x38, "Struct_141027f80_srcDes
 namespace {
 // Struct_141027f80_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141027f80_container {
-    long long unk00;  // 00
+    long long imageCount;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
-    long long unk48;  // 48
+    long long images;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141027f80_container) == 0x50, "Struct_141027f80_container layout");
 }
 namespace {
 // Struct_141027f80_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141027f80_dst {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long width;           // 00  src: GUESS (medium)
+    unsigned long long height;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141027f80_dst) == 0x10, "Struct_141027f80_dst layout");
 }
@@ -458,9 +458,9 @@ namespace {
 // Struct_14102fc40_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14102fc40_node {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long rowPitch;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14102fc40_node) == 0x30, "Struct_14102fc40_node layout");
 }
@@ -469,25 +469,25 @@ extern "C" bool DirectX_LoadScanline(void* dst /* src: GUESS (low) */, unsigned 
 namespace {
 // Struct_14102fd70_dstDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14102fd70_dstDesc {
-    long long unk00;                    // 00
+    long long width;                    // 00  src: GUESS (medium)
     long long elemCount;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long rowPitch;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    long long unk28;  // 28
+    long long pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14102fd70_dstDesc) == 0x30, "Struct_14102fd70_dstDesc layout");
 }
 namespace {
 // Struct_14102fd70_srcDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14102fd70_srcDesc {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long width;                    // 00  src: GUESS (medium)
+    long long height;                    // 08  src: GUESS (medium)
+    unsigned int format;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned long long stride;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14102fd70_srcDesc) == 0x30, "Struct_14102fd70_srcDesc layout");
 }
@@ -566,7 +566,7 @@ namespace {
 // Struct_141030120_A: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141030120_A {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formatFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141030120_A) == 0x18, "Struct_141030120_A layout");
@@ -676,8 +676,8 @@ struct ScratchImage_1410317f0 {
 namespace {
 // Struct_141031b10_outArgs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141031b10_outArgs {
-    long long unk00;                    // 00
-    void* unk08;                        // 08
+    long long mipLevels;                    // 00  src: GUESS (medium)
+    void* mipChain;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141031b10_outArgs) == 0x10, "Struct_141031b10_outArgs layout");
 }
@@ -686,7 +686,7 @@ namespace {
 struct Struct_141031b10_table {
     long long alignA;                    // 00  src: GUESS (low)
     long long alignB;                    // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int format;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141031b10_table) == 0x18, "Struct_141031b10_table layout");
@@ -1517,7 +1517,7 @@ int DirectX::LoadFromWICMemory(void* input__p, size_t size /* src: GUESS (medium
                                 outBlock->unk00 = parseOut[0];
                                 outBlock->unk08 = parseOut[1];
                                 outBlock->unk10 = parseOut[2];
-                                outBlock->unk18 = parseOut[3];
+                                outBlock->arraySize = parseOut[3];
                                 outBlock->unk20 = parseOut[4];
                                 outBlock->unk28 = parseOut[5];
                                 outBlock->unk30 = parseOut[6];
@@ -1677,11 +1677,11 @@ int DirectX::Compress_141027f80(void* dims__p, u64 sliceCount /* src: GUESS (med
     if (DirectX_IsTypeless_28460(format))
         return 0x80070057;
 
-    uint64_t w = dims->unk00;  // src: GUESS (medium) image width
+    uint64_t w = dims->width;  // src: GUESS (medium) image width
     if ((w & 3) != 0 && (w - 1) > 1)
         return 0x80070057;
 
-    uint64_t h = dims->unk08;  // src: GUESS (medium) image height
+    uint64_t h = dims->height;  // src: GUESS (medium) image height
     if ((h & 3) != 0 && (h - 1) > 1)
         return 0x80070057;
 
@@ -1702,12 +1702,12 @@ int DirectX::Compress_141027f80(void* dims__p, u64 sliceCount /* src: GUESS (med
     if (hr < 0)
         return hr;
 
-    if (sliceCount != (uint64_t)container->unk00) {
+    if (sliceCount != (uint64_t)container->imageCount) {
         DirectX_ScratchImage_Release((MemoryManager*)container);
         return 0x80004005;
     }
 
-    char* dstBase = (char*)container->unk48;  // src: GUESS (medium) destination base pointer
+    char* dstBase = (char*)container->images;  // src: GUESS (medium) destination base pointer
     if (!dstBase) {
         DirectX_ScratchImage_Release((MemoryManager*)container);
         return 0x80004003;
@@ -1722,12 +1722,12 @@ int DirectX::Compress_141027f80(void* dims__p, u64 sliceCount /* src: GUESS (med
     do {
         uint64_t cw = cur[0];  // src: GUESS (medium) slice width
         Struct_141027f80_dst* dst = (Struct_141027f80_dst*)((char*)cur + diff);  // src: GUESS (medium) matching destination slice
-        if (cw != dst->unk00) {
+        if (cw != dst->width) {
             DirectX_ScratchImage_Release((MemoryManager*)container);
             return 0x80004005;
         }
         uint64_t ch = cur[1];  // src: GUESS (medium) slice height
-        if (ch != dst->unk08) {
+        if (ch != dst->height) {
             DirectX_ScratchImage_Release((MemoryManager*)container);
             return 0x80004005;
         }
@@ -3310,7 +3310,7 @@ int DirectX::_ConvertToR32G32B32A32(Struct_14102fc40* self /* src: GUESS (low) *
         Struct_14102fc40_node* node = (Struct_14102fc40_node*)((void* (*)(const void* session /* src: GUESS (medium) */, unsigned long long mode /* src: GUESS (low) */, unsigned long long arg2 /* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */))DirectX_ScratchImage_GetImage)(session, 0, 0, 0);  // src: GUESS (medium)
         Struct_14102fc40_node* nodeRef = node;  // src: GUESS (medium)
         char* cursor;  // src: GUESS (medium)
-        if (node && (cursor = (char*)node->unk28) != nullptr) {
+        if (node && (cursor = (char*)node->pixels) != nullptr) {
             unsigned long long* dst = (unsigned long long*)self->unk28;  // src: GUESS (medium)
             u64 index = 0;  // src: GUESS (medium)
             if (self->unk08) {
@@ -3318,7 +3318,7 @@ int DirectX::_ConvertToR32G32B32A32(Struct_14102fc40* self /* src: GUESS (low) *
                 while (DirectX_LoadScanline(cursor, *(long long*)self, dst, stride, self->unk10)) {
                     stride = self->unk18;
                     ++index;
-                    cursor = cursor + nodeRef->unk18;
+                    cursor = cursor + nodeRef->rowPitch;
                     dst = (unsigned long long*)((char*)dst + stride);
                     if (index >= self->unk08)
                         return 0;
@@ -3342,26 +3342,26 @@ int DirectX::_ConvertFromR32G32B32A32(void* dstDesc__p, void* srcDesc__p) {
     SKD_FN(14102fd70);
     Struct_14102fd70_dstDesc* dstDesc /* src: GUESS (low) */ = (Struct_14102fd70_dstDesc*)dstDesc__p;
     Struct_14102fd70_srcDesc* srcDesc /* src: GUESS (low) */ = (Struct_14102fd70_srcDesc*)srcDesc__p;
-    char* dst = (char*)dstDesc->unk28;  // src: GUESS (low)
+    char* dst = (char*)dstDesc->pixels;  // src: GUESS (low)
     if (!dst)
         return 0x80004003;
-    char* src = (char*)srcDesc->unk28;  // src: GUESS (low)
+    char* src = (char*)srcDesc->pixels;  // src: GUESS (low)
     if (!src)
         return 0x80004003;
-    if (dstDesc->unk00 != srcDesc->unk00)
+    if (dstDesc->width != srcDesc->width)
         return 0x80004005;
     long long elemCount = dstDesc->elemCount;  // src: GUESS (low)
-    if (elemCount != srcDesc->unk08)
+    if (elemCount != srcDesc->height)
         return 0x80004005;
     u64 index = 0;  // src: GUESS (low)
     if (elemCount) {
         unsigned long long stride = srcDesc->stride;  // src: GUESS (low)
         do {
-            if (!DirectX_StoreScanline(src, stride, srcDesc->unk10, dst, dstDesc->unk00))
+            if (!DirectX_StoreScanline(src, stride, srcDesc->format, dst, dstDesc->width))
                 return 0x80004005;
             stride = srcDesc->stride;
             ++index;
-            dst += dstDesc->unk18;
+            dst += dstDesc->rowPitch;
             src += stride;
         } while (index < (unsigned long long)dstDesc->elemCount);
         return 0;
@@ -3496,7 +3496,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
     if (DirectX_IsTypeless_307c0(fmtSrc)) f |= 0x1000000;
     unsigned flagsDstTypeless = f;
     if (DirectX_IsTypeless_307c0(fmtDst)) flagsDstTypeless |= 0x2000000;
-    unsigned aF = A->unk10;
+    unsigned aF = A->formatFlags;
     unsigned flagsSrcMasked = flagsDstTypeless;
     if (aF & 8) flagsSrcMasked = flagsDstTypeless & 0xfeffffff;
     unsigned bF = B->bFlags;
@@ -3523,7 +3523,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
             p++;
         } while (n);
         bF = B->bFlags;
-        aF = A->unk10;
+        aF = A->formatFlags;
     }
 
     if (bF != aF) {
@@ -3578,7 +3578,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
         }
 
         unsigned bFlagsCopy = B->bFlags;
-        if (((bFlagsCopy & 0xf0000) == 0x80000) && ((A->unk10 & 0x80000) == 0)) {
+        if (((bFlagsCopy & 0xf0000) == 0x80000) && ((A->formatFlags & 0x80000) == 0)) {
             float(*p)[4] = px;
             for (long long n = count; n; n--, p++) {
                 float x = (*p)[0];
@@ -3587,7 +3587,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
                 (*p)[2] = x;
                 (*p)[3] = x;
             }
-        } else if (((A->unk10 & 0xf0000) == 0x80000) && ((bFlagsCopy & 0x80000) == 0)) {
+        } else if (((A->formatFlags & 0xf0000) == 0x80000) && ((bFlagsCopy & 0x80000) == 0)) {
             float(*p)[4] = px;
             for (long long n = count; n; n--, p++) {
                 float w = (*p)[3];
@@ -3596,7 +3596,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
                 (*p)[2] = w;
                 (*p)[3] = w;
             }
-        } else if (((A->unk10 & 0x70000) == 0x10000) && ((bFlagsCopy & 0x70000) == 0x70000)) {
+        } else if (((A->formatFlags & 0x70000) == 0x10000) && ((bFlagsCopy & 0x70000) == 0x70000)) {
             float(*p)[4] = px;
             for (long long n = count; n; n--, p++) {
                 float x = (*p)[0];
@@ -3806,8 +3806,8 @@ int DirectX::GenerateMipMaps3D(void* table__p, size_t count /* src: GUESS (low) 
     if (!count)
         return 0x80070057u;
     long long alignA = table->alignA;  // src: GUESS (low)
-    long long* entry = (long long*)&table->unk10;  // src: GUESS (low)
-    int kind = table->unk10;  // src: GUESS (low)
+    long long* entry = (long long*)&table->format;  // src: GUESS (low)
+    int kind = table->format;  // src: GUESS (low)
     long long alignB = table->alignB;  // src: GUESS (low)
     if (!table->alignA || ((alignA - 1) & alignA) != 0 || !alignB || ((alignB - 1) & alignB) != 0 || ((count - 1) & count) != 0 || !DirectX_CalculateMipLevels3D(table->alignA, table->alignB, count, outArgs /* src: GUESS (low) */)) {
         return 0x80070057u;
@@ -3828,8 +3828,8 @@ int DirectX::GenerateMipMaps3D(void* table__p, size_t count /* src: GUESS (low) 
     int modeBits = flags & 0xF00000;  // src: GUESS (medium)
     if (modeBits) {
         if (modeBits == 0x100000) {
-            long long ptrArg = outArgs->unk00;  // src: GUESS (low)
-            Struct_141020fb0* outSlot = (Struct_141020fb0*)outArgs->unk08;  // src: GUESS (low)
+            long long ptrArg = outArgs->mipLevels;  // src: GUESS (low)
+            Struct_141020fb0* outSlot = (Struct_141020fb0*)outArgs->mipChain;  // src: GUESS (low)
             int status = ScratchImage_InitializeArrayFromImages(table, count, ptrArg, outSlot);  // src: GUESS (low)
             if (status < 0)
                 return status;  // src: GUESS (low)
@@ -3846,8 +3846,8 @@ int DirectX::GenerateMipMaps3D(void* table__p, size_t count /* src: GUESS (low) 
         if (modeBits != 0x400000)
             return 0x80070032u;
     }
-    Struct_141020fb0* ptrOut = (Struct_141020fb0*)outArgs->unk08;  // src: GUESS (low)
-    long long value = outArgs->unk00;  // src: GUESS (low)
+    Struct_141020fb0* ptrOut = (Struct_141020fb0*)outArgs->mipChain;  // src: GUESS (low)
+    long long value = outArgs->mipLevels;  // src: GUESS (low)
     int status = ScratchImage_InitializeArrayFromImages(table, count, value, ptrOut);  // src: GUESS (low)
     if (status < 0)
         return status;  // src: GUESS (low)

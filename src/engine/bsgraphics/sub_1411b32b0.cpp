@@ -9,14 +9,14 @@ struct Struct_1411b32b0_self {
     unsigned char _pad_0[0xC];
     unsigned int index;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int bufferCount;                 // 18  src: GUESS (medium)
+    unsigned int columnCount;                 // 1C  src: GUESS (medium)
+    unsigned int rowCount;                 // 20  src: GUESS (medium)
     unsigned int outW;                 // 24  src: GUESS (low)
     unsigned int outH;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x8];
-    unsigned int unk34;                 // 34
-    void* unk38;                        // 38
+    unsigned int tileSize;                 // 34  src: GUESS (medium)
+    void* buffers;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b32b0_self) == 0x40, "Struct_1411b32b0_self layout");
 }
@@ -29,28 +29,28 @@ extern "C" int sub_1411b32b0(Struct_1411b32b0_self* self /* src: GUESS (medium) 
         unsigned d;
     } out;  // src: GUESS (medium) (fetched entry)
     unsigned index = self->index;  // src: GUESS (medium) (current iterator index)
-    if (index < self->unk18 && BSGraphics_MapBuffer(BSGraphics_gRenderer, *(void**)((char*)self->unk38 + 8 * index), 4, &out)) {
+    if (index < self->bufferCount && BSGraphics_MapBuffer(BSGraphics_gRenderer, *(void**)((char*)self->buffers + 8 * index), 4, &out)) {
         if (outQword) (*outQword) = out.q;
         if (outDword) *outDword = out.d;
         // stride includes one extra column when the +0x24 value is nonzero
-        unsigned stride = self->unk1C + (self->outW != 0);  // src: GUESS (medium) (column stride)
+        unsigned stride = self->columnCount + (self->outW != 0);  // src: GUESS (medium) (column stride)
         unsigned row = self->index / stride;  // src: GUESS (medium) (row index)
         unsigned col = self->index % stride;  // src: GUESS (medium) (column index)
-        if (outX) *outX = col * self->unk34;
-        if (outY) *outY = row * self->unk34;
+        if (outX) *outX = col * self->tileSize;
+        if (outY) *outY = row * self->tileSize;
         if (outW) {
-            if (col < self->unk1C)
-                *outW = self->unk34;
+            if (col < self->columnCount)
+                *outW = self->tileSize;
             else
                 *outW = self->outW;  // src: GUESS (low)
         }
         if (outH) {
-            if (row >= self->unk20) {
+            if (row >= self->rowCount) {
                 *outH = self->outH;
                 ++self->index;
                 return 1;
             }
-            *outH = self->unk34;
+            *outH = self->tileSize;
         }
         ++self->index;
         return 1;

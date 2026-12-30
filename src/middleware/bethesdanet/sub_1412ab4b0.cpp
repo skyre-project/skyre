@@ -9,9 +9,9 @@ namespace {
 // Struct_1412ab4b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ab4b0_obj {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    void* unk48;                        // 48
+    void* captured;                        // 08  src: GUESS (low)
+    unsigned char inlineStorage[0x38];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* impl;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ab4b0_obj) == 0x50, "Struct_1412ab4b0_obj layout");
 }
@@ -32,11 +32,11 @@ extern "C" void* sub_1412ab4b0(void** source /* src: GUESS (medium) */) {
     void* objBlock = obj;
     try {
         obj->unk00 = std_Func_impl_no_alloc_lambda_1459e3345bd16f8390f2a6d7e256b9ad_void_BSPlatform_BNetResult_unsigned_int64_vftab;
-        obj->unk08 = source[0];
-        obj->unk48 = 0;
+        obj->captured = source[0];
+        obj->impl = 0;
         void** callable = (void**)source[8];
         if (callable)
-            obj->unk48 = (*(void* (**)(void*, void*)) * callable)(callable, &obj->unk10);
+            obj->impl = (*(void* (**)(void*, void*)) * callable)(callable, &obj->inlineStorage);
         result = obj;
     } catch (...) {
         MemoryManager_SizedDeallocate(objBlock, 0x50);

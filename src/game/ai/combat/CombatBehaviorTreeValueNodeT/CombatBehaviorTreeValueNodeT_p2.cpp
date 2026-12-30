@@ -10,11 +10,11 @@ namespace {
 // Struct_1408b3d10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b3d10_this {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x1];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk41[0x7];           // 41  src: SHAPE (embedded object: address only)
-    float unk48;                        // 48
+    unsigned char predicate[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char measureFunc[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char attackerSource[0x1];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char targetSource[0x7];           // 41  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float threshold;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b3d10_this) == 0x4C, "Struct_1408b3d10_this layout");
 }
@@ -63,12 +63,12 @@ CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_1408b39
 int CombatBehaviorTreeValueNodeT::IsTargetWithinCombatThreshold() {
     SKD_FN(1408b3d10);
     Opaque_1408a8fe0_combatState* combatState = (Opaque_1408a8fe0_combatState*)CombatBehaviorController_GetCurrentCombatState(this);  // src: GUESS (high) (GetCurrentCombatState)
-    if ((*(FunctionPointer<unsigned char(void*)>*)((Struct_1408b3d10_this*)this)->unk30)(combatState))
+    if ((*(FunctionPointer<unsigned char(void*)>*)((Struct_1408b3d10_this*)this)->predicate)(combatState))
         return false;
-    Opaque_140881570_target* target = (Opaque_140881570_target*)CombatBehaviorTree_GetTarget(((Struct_1408b3d10_this*)this)->unk41);  // src: GUESS (medium) (GetTarget on +0x41)
-    Opaque_14055f290_object* attacker = (Opaque_14055f290_object*)CombatBehaviorTree_GetAttacker(((Struct_1408b3d10_this*)this)->unk40);  // src: GUESS (medium) (GetAttacker on +0x40)
-    float value = (*(FunctionPointer<float(void*, void*)>*)((Struct_1408b3d10_this*)this)->unk38)(attacker, target);  // src: GUESS (low)
-    return value < ((Struct_1408b3d10_this*)this)->unk48;
+    Opaque_140881570_target* target = (Opaque_140881570_target*)CombatBehaviorTree_GetTarget(((Struct_1408b3d10_this*)this)->targetSource);  // src: GUESS (medium) (GetTarget on +0x41)
+    Opaque_14055f290_object* attacker = (Opaque_14055f290_object*)CombatBehaviorTree_GetAttacker(((Struct_1408b3d10_this*)this)->attackerSource);  // src: GUESS (medium) (GetAttacker on +0x40)
+    float value = (*(FunctionPointer<float(void*, void*)>*)((Struct_1408b3d10_this*)this)->measureFunc)(attacker, target);  // src: GUESS (low)
+    return value < ((Struct_1408b3d10_this*)this)->threshold;
 }
 
 // sub_1408c3950  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,bool (__cdecl Actor::*)(void) __ptr64>,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpNotEquals> >,OpOr> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)

@@ -16,7 +16,7 @@ namespace {
 // Struct_1410a9c00_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a9c00_refObj {
     unsigned char _pad_0[0xA8];
-    char* unkA8;  // A8
+    char* subparts;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a9c00_refObj) == 0xB0, "Struct_1410a9c00_refObj layout");
 }
@@ -34,8 +34,8 @@ namespace {
 // Struct_1410a9c00_recordBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a9c00_recordBlock {
     unsigned char _pad_0[0xD0];
-    Struct_1410a9c00_recordBlock_unkD0* unkD0;  // D0
-    int unkD8;                                  // D8
+    Struct_1410a9c00_recordBlock_unkD0* subparts;  // D0  src: GUESS (low)
+    int subpartCount;                                  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_1410a9c00_recordBlock) == 0xE0, "Struct_1410a9c00_recordBlock layout");
@@ -49,17 +49,17 @@ extern "C" __int64 sub_1410a9c00(bhkMoppBvTreeShape* shape /* src: GUESS (medium
         hkReferencedObject* refObj = shape->referencedObject;  // src: GUESS (low)
         if (refObj) {
             int recordIndex = 0;  // src: GUESS (medium)
-            if (recordBlock->unkD8 > 0) {
+            if (recordBlock->subpartCount > 0) {
                 s64 byteOffset = 0;  // src: GUESS (medium)
                 do {
                     // 0x60-byte records; each call passes one record and one array entry (hkArray_AssignUInt16Copy)
                     hkArray_AssignUInt16Copy(
-                        (char*)&recordBlock->unkD0->unk40 + 0x60 * (__int64)recordIndex,
-                        *(void**)(((Struct_1410a9c00_refObj*)refObj)->unkA8 + byteOffset + 0x40),
-                        *(unsigned int*)(((Struct_1410a9c00_refObj*)refObj)->unkA8 + byteOffset + 0x48));
+                        (char*)&recordBlock->subparts->unk40 + 0x60 * (__int64)recordIndex,
+                        *(void**)(((Struct_1410a9c00_refObj*)refObj)->subparts + byteOffset + 0x40),
+                        *(unsigned int*)(((Struct_1410a9c00_refObj*)refObj)->subparts + byteOffset + 0x48));
                     recordIndex++;
                     byteOffset += 0x60;
-                } while (recordIndex < recordBlock->unkD8);
+                } while (recordIndex < recordBlock->subpartCount);
             }
         }
     }

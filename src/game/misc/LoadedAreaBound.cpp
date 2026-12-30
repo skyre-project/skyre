@@ -35,7 +35,7 @@ namespace {
 // Struct_140400e30_nb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140400e30_nb {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of bhkAabbPhantom)
     unsigned char _pad_C[0x1C];
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
@@ -58,7 +58,7 @@ namespace {
 // Struct_140400e30_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140400e30_cur {
     unsigned char _pad_0[0x10];
-    Struct_140400e30_cur_unk10* unk10;  // 10
+    Struct_140400e30_cur_unk10* referencedObject;  // 10  src: GUESS (low) (field of bhkAabbPhantom)
 };
 static_assert(sizeof(Struct_140400e30_cur) == 0x18, "Struct_140400e30_cur layout");
 }
@@ -454,10 +454,10 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
         Struct_140400e30_cur* cur = (Struct_140400e30_cur*)*faceSlot;
         bool updated = false;
         if (cur) {
-            Opaque_140400e30_w* w = (Opaque_140400e30_w*)cur->unk10->unk10;
+            Opaque_140400e30_w* w = (Opaque_140400e30_w*)cur->referencedObject->unk10;
             void* (*getWorld)(void*) = ((void* (*)(void*))(*(const bhkSerializable_vtbl**)world)->GetWorld1);  // class: RECORDED (receiver seen in the original game)
             if (getWorld(world) == w) {
-                hkpAabbPhantom_setAabb((char*)cur->unk10, aabb);
+                hkpAabbPhantom_setAabb((char*)cur->referencedObject, aabb);
                 updated = true;
             }
         }
@@ -477,7 +477,7 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
             NiRefObject* old = (NiRefObject*)*faceSlot;
             if ((volatile long*)old != (volatile long*)nb) {
                 if (nb)
-                    _InterlockedIncrement((volatile long*)&nb->unk08);
+                    _InterlockedIncrement((volatile long*)&nb->_refCount);
                 *faceSlot = (volatile long*)nb;
                 if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
                     old->DeleteThis();

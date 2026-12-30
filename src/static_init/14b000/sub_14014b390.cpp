@@ -20,9 +20,9 @@ namespace {
 // Struct_14014b390_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014b390_a2 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    void* unk60;                        // 60
-    unsigned int unk68;                 // 68
+    unsigned char predicate[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* predicateContext;                        // 60  src: GUESS (medium)
+    unsigned int flagMask;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0xC];
     unsigned int unk78;                 // 78
     unsigned char _pad_7C[0x5C];
@@ -35,12 +35,12 @@ extern "C" bool sub_14014b390(Struct_14014b390_a1* object /* src: GUESS (low) */
     bool result = true;
     if (filter) {
         typedef unsigned char (*PredFn)(void*, void*);
-        PredFn f = *(PredFn*)&filter->unk58;
+        PredFn f = *(PredFn*)&filter->predicate;
         if (f) {
-            if (!f(object, filter->unk60))
+            if (!f(object, filter->predicateContext))
                 return false;
         }
-        unsigned int unk68 = filter->unk68;
+        unsigned int unk68 = filter->flagMask;
         if (unk68) {
             unsigned int itemFlags = object->itemFlags;
             if (matchAny) {

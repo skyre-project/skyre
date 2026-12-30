@@ -5,7 +5,7 @@ namespace {
 // Struct_1411b0d60_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b0d60_node_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char children[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b0d60_node_2) == 0x20, "Struct_1411b0d60_node_2 layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_1411b0d60_pending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b0d60_pending {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* leftChild;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x28];
-    unsigned long long unk48;  // 48
+    unsigned long long nodeKey;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b0d60_pending) == 0x50, "Struct_1411b0d60_pending layout");
 }
@@ -50,19 +50,19 @@ extern "C" long long sub_1411b0d60(s64* treeRoot /* src: GUESS (medium) root slo
                     return (long long)node;
             }
             char* sibling = node->sibling;  // src: GUESS (low) second child link at +0x20
-            node = (Struct_1411b0d60_node*)((char**)(((Struct_1411b0d60_node_2*)node)->unk18))[(bit >> 0x3f)];
+            node = (Struct_1411b0d60_node*)((char**)(((Struct_1411b0d60_node_2*)node)->children))[(bit >> 0x3f)];
             if (sibling && sibling != (char*)node)
                 pending = (Struct_1411b0d60_pending*)sibling;
             if (!node)
                 break;
         }
         for (; pending;) {
-            if (pending->unk48 >= key && pending->unk48 - key < bestDiff) {
-                bestDiff = pending->unk48 - key;
+            if (pending->nodeKey >= key && pending->nodeKey - key < bestDiff) {
+                bestDiff = pending->nodeKey - key;
                 best = (char*)pending;
             }
             long long childOffset = 0x18;  // src: GUESS (low) selects child link at +0x18 or +0x20
-            if (!pending->unk18)
+            if (!pending->leftChild)
                 childOffset = 0x20;
             pending = (Struct_1411b0d60_pending*)*(char**)((char*)pending + childOffset);
         }

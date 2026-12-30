@@ -11,7 +11,7 @@ namespace {
 struct Struct_140dd9ac0_a1 {
     int Conditions;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* entries;                        // 08  src: GUESS (medium)
     unsigned long long capacity;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
@@ -61,12 +61,12 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
         if (newCapacity >= unk10) {
             if (newCapacity >= unk18) {
                 unsigned long long paddedCapacity = newCapacity + (newCapacity >> 2);
-                GArrayDataBase_Reserve_daf10((char*)&self->unk08, (char*)&self->unk08, paddedCapacity);
+                GArrayDataBase_Reserve_daf10((char*)&self->entries, (char*)&self->entries, paddedCapacity);
             }
         } else if (newCapacity < (unk18 >> 1)) {
-            GArrayDataBase_Reserve_daf10((char*)&self->unk08, (char*)&self->unk08, newCapacity);
+            GArrayDataBase_Reserve_daf10((char*)&self->entries, (char*)&self->entries, newCapacity);
         }
-        char* unk08 = (char*)self->unk08;
+        char* unk08 = (char*)self->entries;
         self->capacity = newCapacity;
         *(void**)(unk08 + 8 * newCapacity - 8) = actionBufferData;
     }

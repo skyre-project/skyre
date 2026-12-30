@@ -5,8 +5,8 @@ namespace {
 // Struct_140917a00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140917a00_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* keywords;                        // 08  src: GUESS (medium)
+    unsigned int keywordCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140917a00_a1) == 0x18, "Struct_140917a00_a1 layout");
@@ -15,17 +15,17 @@ extern "C" unsigned BGSListForm_GetItemIndex(char* self, char* e);  // 140320140
 extern "C" __int64 sub_140917a00(Struct_140917a00_a1* keywordForm /* src: GUESS (low) */, char* search /* src: GUESS (low) */) {
     unsigned i = 0;
     unsigned n;
-    if (keywordForm->unk10 > i) {
+    if (keywordForm->keywordCount > i) {
         do {
-            char* e = ((char**)keywordForm->unk08)[(size_t)i];
+            char* e = ((char**)keywordForm->keywords)[(size_t)i];
             if (e && (int)BGSListForm_GetItemIndex(*(char**)search, e) >= 0) {
                 search[8] = 1;
-                i = keywordForm->unk10;
+                i = keywordForm->keywordCount;
                 n = i;
             } else {
                 if (search[8])
-                    i = keywordForm->unk10;
-                n = keywordForm->unk10;
+                    i = keywordForm->keywordCount;
+                n = keywordForm->keywordCount;
             }
             i++;
         } while (i < n);

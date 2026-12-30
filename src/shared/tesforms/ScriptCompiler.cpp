@@ -73,7 +73,7 @@ namespace {
 // Struct_14034b150_st: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14034b150_st {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char lineList[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034b150_st) == 0x80, "Struct_14034b150_st layout");
 }
@@ -83,8 +83,8 @@ struct Struct_14034b150_cur;
 namespace {
 // Struct_14034b150_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034b150_cur {
-    void* unk00;                        // 00
-    Struct_14034b150_cur* unk08;        // 08
+    void* line;                        // 00  src: GUESS (medium)
+    Struct_14034b150_cur* next;        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034b150_cur) == 0x10, "Struct_14034b150_cur layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_14034b150_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14034b150_link {
     void* line;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034b150_link) == 0x10, "Struct_14034b150_link layout");
 }
@@ -349,17 +349,17 @@ int ScriptCompiler::GetNextExpression(void* st__p) {
         return 0xffff;
     }
     // append to the singly linked list {item @0, next @8} headed at st+0x78
-    Struct_14034b150_link* link = (Struct_14034b150_link*)((Struct_14034b150_st*)st)->unk78;  // src: GUESS (medium) list tail cursor
-    for (Struct_14034b150_cur* cur = (Struct_14034b150_cur*)link->unk08; cur; cur = cur->unk08)  // src: GUESS (medium) walker over list nodes
+    Struct_14034b150_link* link = (Struct_14034b150_link*)((Struct_14034b150_st*)st)->lineList;  // src: GUESS (medium) list tail cursor
+    for (Struct_14034b150_cur* cur = (Struct_14034b150_cur*)link->next; cur; cur = cur->next)  // src: GUESS (medium) walker over list nodes
         link = (Struct_14034b150_link*)cur;
     if (link->line) {
         Struct_14034b150_link* newNode = (Struct_14034b150_link*)heap_alloc(0x10);  // src: GUESS (high) list node allocation
         if (newNode) {
             newNode->line = line;
-            newNode->unk08 = 0;
-            link->unk08 = newNode;
+            newNode->next = 0;
+            link->next = newNode;
         } else {
-            link->unk08 = 0;
+            link->next = 0;
         }
     } else {
         link->line = line;

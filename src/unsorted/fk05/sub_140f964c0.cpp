@@ -7,9 +7,9 @@ namespace {
 // Struct_140f964c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f964c0_a1 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x4];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk44[0x3C];          // 44  src: SHAPE (embedded object: address only)
-    float unk80;                        // 80
+    unsigned char nextKey[0x4];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondKeyRotation[0x3C];          // 44  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float thirdKeyTime;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f964c0_a1) == 0x84, "Struct_140f964c0_a1 layout");
 }
@@ -18,11 +18,11 @@ namespace {
 // Struct_140f964c0_curQuat: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140f964c0_curQuat {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    unsigned char unk1C[0x10];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
+    float tension;                        // 10  src: GUESS (medium)
+    float continuity;                        // 14  src: GUESS (medium)
+    float bias;                        // 18  src: GUESS (medium)
+    unsigned char inTangent[0x10];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char outTangent[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_30[0x10];
 };
 static_assert(sizeof(Struct_140f964c0_curQuat) == 0x40, "Struct_140f964c0_curQuat layout");
@@ -45,12 +45,12 @@ extern "C" void NiTCBRotKey_CalculateDVals(void* self, const void* prevKey, cons
 extern "C" void sub_140f964c0(Struct_140f964c0_a1* rotKey /* src: GUESS (low) */, unsigned int keyCount /* src: GUESS (low) */, unsigned char isLooping /* src: GUESS (low) */) {
     if (keyCount >= 2) {
         NiRotKey_FillDerivedVals((char*)rotKey, keyCount, isLooping);
-        NiTCBRotKey_CalculateDVals(rotKey, rotKey, &rotKey->unk40);
+        NiTCBRotKey_CalculateDVals(rotKey, rotKey, &rotKey->nextKey);
         unsigned int lastIdx = keyCount - 1;
         if (lastIdx > 1) {
             size_t count = lastIdx - 1;
-            float* nextTime = &rotKey->unk80;
-            Struct_140f964c0_curQuat* curQuat = (Struct_140f964c0_curQuat*)&rotKey->unk44;
+            float* nextTime = &rotKey->thirdKeyTime;
+            Struct_140f964c0_curQuat* curQuat = (Struct_140f964c0_curQuat*)&rotKey->secondKeyRotation;
             do {
                 __m128 logNext;
                 __m128 logPrev;
@@ -83,9 +83,9 @@ extern "C" void sub_140f964c0(Struct_140f964c0_a1* rotKey /* src: GUESS (low) */
 
                 float invDt = 1.0f / (*nextTime - nextTime[-32]);
                 float dtPrev = *(float*)((char*)curQuat - 4) - nextTime[-32];
-                float c = curQuat->unk14;
-                float omT = 1.0f - curQuat->unk10;
-                float b = curQuat->unk18;
+                float c = curQuat->continuity;
+                float omT = 1.0f - curQuat->tension;
+                float b = curQuat->bias;
                 float omC = 1.0f - c;
                 float opC = c + 1.0f;
                 float omB = 1.0f - b;
@@ -121,7 +121,7 @@ extern "C" void sub_140f964c0(Struct_140f964c0_a1* rotKey /* src: GUESS (low) */
                 float v33_2 = logPrev.m128_f32[2];
                 float v33_1 = logPrev.m128_f32[1];
                 float v33_0 = logPrev.m128_f32[0];
-                *(__m128*)curQuat->unk1C = *out0;
+                *(__m128*)curQuat->inTangent = *out0;
 
                 float dtNext = *nextTime - *(float*)((char*)curQuat - 4);
                 float v33_3 = logPrev.m128_f32[3];
@@ -152,7 +152,7 @@ extern "C" void sub_140f964c0(Struct_140f964c0_a1* rotKey /* src: GUESS (low) */
                 float* exp1 = NiQuaternion_Exp(&expSecond, &halfNextBlend);
                 __m128* out1 = NiQuaternion_multiply_f96e0((__m128*)curQuat, &outSecond, exp1);
                 nextTime += 0x10;
-                *(__m128*)curQuat->unk2C = *out1;
+                *(__m128*)curQuat->outTangent = *out1;
                 ++curQuat;
                 --count;
             } while (count);

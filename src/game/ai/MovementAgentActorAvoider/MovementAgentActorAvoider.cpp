@@ -34,7 +34,7 @@
 namespace {
 // Struct_14121ddc0_unk00_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14121ddc0_unk00_el {
-    unsigned char unk00[0x24];  // 00
+    unsigned char avoidNode[0x24];  // 00  src: GUESS (medium)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_14121ddc0_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14121ddc0_unk00 {
     unsigned char unk00[0x8];           // 00
-    unsigned char unk08[0x8];           // 08
+    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -98,7 +98,7 @@ struct Struct_14121e100_a0 {
 namespace {
 // Struct_14121e550_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121e550_this {
-    void* unk00;                        // 00
+    void* movementState;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -106,14 +106,14 @@ struct Struct_14121e550_this {
 namespace {
 // Struct_14121e550_vftable_IMovementPathMan_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121e550_vftable_IMovementPathMan_el {
-    unsigned char unk00[0x40];  // 00
+    unsigned char avoidActor[0x40];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_14121e670_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121e670_self_b {
-    char* unk00;                        // 00
+    char* movementState;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_14121e670_records: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121e670_records {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int actorID;  // 2C  src: GUESS (low)
 };
 }
 
@@ -156,7 +156,7 @@ static_assert(sizeof(Struct_14121d9a0_subobject) == 0x18, "Struct_14121d9a0_subo
 namespace {
 // Struct_14121e670_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14121e670_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char obstacle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x14];
 };
 static_assert(sizeof(Struct_14121e670_data_el) == 0x1C, "Struct_14121e670_data_el layout");
@@ -166,7 +166,7 @@ namespace {
 // Struct_14121ddc0_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14121ddc0_cursor {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int type;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14121ddc0_cursor) == 0x24, "Struct_14121ddc0_cursor layout");
 }
@@ -196,10 +196,10 @@ namespace {
 // Struct_14121e670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121e670_self {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* request;                        // 18  src: GUESS (medium)
     char* records;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char actorFilter[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14121e670_self) == 0x40, "Struct_14121e670_self layout");
 }
@@ -237,11 +237,11 @@ static_assert(sizeof(Struct_14121df60_entry) == 0x40, "Struct_14121df60_entry la
 namespace {
 // Struct_14121e550_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121e550_record {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x24];
-    float unk30;  // 30
+    float radius;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14121e550_record) == 0x38, "Struct_14121e550_record layout");
@@ -273,7 +273,7 @@ static_assert(sizeof(Struct_14121e820_rec) == 0x40, "Struct_14121e820_rec layout
 namespace {
 // Struct_14121ddc0_elemArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14121ddc0_elemArray {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -512,7 +512,7 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
     long long oldObj = (long long)outer->request;  // src: GUESS (medium)
     if (*objRef != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&((Struct_14121ddc0_unk00*)newObj)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_14121ddc0_unk00*)newObj)->refCount[0]);
         *(long long*)&outer->request = newObj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&((PathingRequest*)oldObj)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
@@ -523,19 +523,19 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
         unsigned int count = elemArray->count;  // src: GUESS (medium)
         Struct_14121ddc0_cursor* cursor = 0;  // src: GUESS (medium)
         if (count)
-            cursor = (Struct_14121ddc0_cursor*)elemArray->unk00;
+            cursor = (Struct_14121ddc0_cursor*)elemArray->entries;
         while (1) {
             if (count) {
-                result = (Struct_14121ddc0_result*)&((Struct_14121ddc0_unk00_el*)elemArray->unk00)[count];
+                result = (Struct_14121ddc0_result*)&((Struct_14121ddc0_unk00_el*)elemArray->entries)[count];
             } else {
                 count = elemArray->count;
                 result = 0;
             }
             if ((long long)cursor == (long long)result)
                 break;
-            if (cursor->unk20 == 2) {
-                long long base = elemArray->unk00;  // src: GUESS (medium)
-                long long index = ((long long)cursor - elemArray->unk00) / 0x24;  // src: GUESS (medium)
+            if (cursor->type == 2) {
+                long long base = elemArray->entries;  // src: GUESS (medium)
+                long long index = ((long long)cursor - elemArray->entries) / 0x24;  // src: GUESS (medium)
                 if (count == 1) {
                     if (base) {
                         elemArray->count = 0;
@@ -547,7 +547,7 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
                     count = --elemArray->count;
                 }
                 if (count) {
-                    cursor = (Struct_14121ddc0_cursor*)&((Struct_14121ddc0_unk00_el*)elemArray->unk00)[(unsigned int)index];
+                    cursor = (Struct_14121ddc0_cursor*)&((Struct_14121ddc0_unk00_el*)elemArray->entries)[(unsigned int)index];
                 } else {
                     count = 0;
                     cursor = 0;
@@ -745,7 +745,7 @@ bool MovementAgentActorAvoider::AreActorsToAvoidCloseBy(float reach /* src: GUES
     MovementAgentActorAvoider* outer = reinterpret_cast<MovementAgentActorAvoider*>(reinterpret_cast<char*>(this) - 0x28);
     if (!this->__vftable_IMovementPlannerAgent_)
         return false;
-    void* owner = ((Struct_14121e550_this*)this)[-1].unk00;  // src: GUESS (low) object reached through a negative offset from this
+    void* owner = ((Struct_14121e550_this*)this)[-1].movementState;  // src: GUESS (low) object reached through a negative offset from this
     struct Pt {
         float x, y, z;
     } queryPos;  // src: GUESS (medium)
@@ -762,10 +762,10 @@ bool MovementAgentActorAvoider::AreActorsToAvoidCloseBy(float reach /* src: GUES
         if (anyInRange)
             break;
         Struct_14121e550_record* record = (Struct_14121e550_record*)&((Struct_14121e550_vftable_IMovementPathMan_el*)this->__vftable_IMovementPathManagerAgent_)[(unsigned long long)recordIndex];  // src: GUESS (medium)
-        float reachRadius = (ownerRadius + reach) + record->unk30;  // src: GUESS (medium)
-        float dx = record->unk00 - queryPos.x;  // src: GUESS (medium)
-        float dy = record->unk04 - queryPos.y;  // src: GUESS (medium)
-        float dz = record->unk08 - queryPos.z;  // src: GUESS (medium)
+        float reachRadius = (ownerRadius + reach) + record->radius;  // src: GUESS (medium)
+        float dx = record->x - queryPos.x;  // src: GUESS (medium)
+        float dy = record->y - queryPos.y;  // src: GUESS (medium)
+        float dz = record->z - queryPos.z;  // src: GUESS (medium)
         anyInRange = (reachRadius * reachRadius) > ((dy * dy + dx * dx) + dz * dz);
         ++recordIndex;
     } while (recordIndex < recordCount);
@@ -795,15 +795,15 @@ bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* sc
         }
         scrap->size = 0;
     }
-    if (self->unk18) {
-        char* owner = ((Struct_14121e670_self_b*)self)[-1].unk00;  // src: GUESS (low)
+    if (self->request) {
+        char* owner = ((Struct_14121e670_self_b*)self)[-1].movementState;  // src: GUESS (low)
         float ownerScale = ((IMovementState*)owner)->DoGetMovementRadius();  // src: GUESS (low)
         if ((outer->avoidActorsA.size) > recordIndex) {
             do {
                 uint64_t recOffset = (uint64_t)recordIndex << 6;  // src: GUESS (medium)
                 char* records = self->records;  // src: GUESS (medium)
-                MovementAgentActorAvoider* shape = (MovementAgentActorAvoider*)BSPathingRequest_GetMovementActorAvoidanceParametersAddress(self->unk18);  // src: GUESS (low)
-                if (((unsigned char (*)(MovementAgentActorAvoider* a1, unsigned int a2, unsigned int* a3, unsigned int a4, unsigned int* a5))MovementActorAvoidanceParameters_ShouldAvoidActor)(shape, (outer->myID), (unsigned*)&self->unk38, *(unsigned*)&((Struct_14121e670_records*)((char*)records + recOffset))->unk2C, (unsigned*)(records + recOffset + 0x24))) {
+                MovementAgentActorAvoider* shape = (MovementAgentActorAvoider*)BSPathingRequest_GetMovementActorAvoidanceParametersAddress(self->request);  // src: GUESS (low)
+                if (((unsigned char (*)(MovementAgentActorAvoider* a1, unsigned int a2, unsigned int* a3, unsigned int a4, unsigned int* a5))MovementActorAvoidanceParameters_ShouldAvoidActor)(shape, (outer->myID), (unsigned*)&self->actorFilter, *(unsigned*)&((Struct_14121e670_records*)((char*)records + recOffset))->actorID, (unsigned*)(records + recOffset + 0x24))) {
                     // allocator functor passed to the array grow routine
                     struct {
                         void* vt;
@@ -815,7 +815,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* sc
                                                                   scrap->capacity, 0x1c);  // src: GUESS (medium)
                     allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (slot != 0xFFFFFFFFu)
-                        sub_141247980((char*)((Struct_14121e670_data_el*)scrap->data)[(uint64_t)slot].unk00);  // src: GUESS (low)
+                        sub_141247980((char*)((Struct_14121e670_data_el*)scrap->data)[(uint64_t)slot].obstacle);  // src: GUESS (low)
                     float* rec = (float*)(self->records + recOffset);  // src: GUESS (medium)
                     float dir[3];  // src: GUESS (low)
                     float dirZ = rec[0xE] * rec[8];  // src: GUESS (low)
@@ -823,10 +823,10 @@ bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* sc
                     dir[0] = rec[0xE] * rec[6];
                     dir[1] = dirY;
                     dir[2] = dirZ;
-                    char* entry = (char*)((Struct_14121e670_data_el*)scrap->data)[(uint64_t)slot].unk00;  // src: GUESS (medium)
+                    char* entry = (char*)((Struct_14121e670_data_el*)scrap->data)[(uint64_t)slot].obstacle;  // src: GUESS (medium)
                     // on failure, drop the entry just appended
                     if (!VelocityObstacle_Utilities_BuildVOForMovingSphere(ownerScale, (char*)rec, rec[0xC], dir, entry)) {
-                        EmptyFunction_479a0((char*)((Struct_14121e670_data_el*)scrap->data)[(uint64_t)(scrap->size - 1)].unk00);
+                        EmptyFunction_479a0((char*)((Struct_14121e670_data_el*)scrap->data)[(uint64_t)(scrap->size - 1)].obstacle);
                         --scrap->size;
                     }
                 }

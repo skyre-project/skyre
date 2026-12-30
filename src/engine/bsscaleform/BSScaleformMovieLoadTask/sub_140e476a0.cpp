@@ -6,9 +6,9 @@ namespace {
 // Struct_140e476a0_table: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140e476a0_table {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long probe;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* fontHandle;  // 20  src: GUESS (medium)
 };
 }
 
@@ -48,9 +48,9 @@ extern "C" void sub_140e476a0(Struct_140e476a0_self* self) {
     u64 offset = 0;  // src: GUESS (medium) byte offset of the current 0x18-byte entry
     do {
         char* table = (char*)self->table;  // src: GUESS (medium) entry table base
-        if (((Struct_140e476a0_table*)((char*)table + offset))->unk10 != -2) {
-            if (((Struct_140e476a0_table*)((char*)table + offset))->unk20 != 0) GFxFontHandle_Release(((Struct_140e476a0_table*)((char*)table + offset))->unk20);
-            ((Struct_140e476a0_table*)((char*)table + offset))->unk10 = -2;
+        if (((Struct_140e476a0_table*)((char*)table + offset))->probe != -2) {
+            if (((Struct_140e476a0_table*)((char*)table + offset))->fontHandle != 0) GFxFontHandle_Release(((Struct_140e476a0_table*)((char*)table + offset))->fontHandle);
+            ((Struct_140e476a0_table*)((char*)table + offset))->probe = -2;
         }
         offset += 0x18;
         --count;

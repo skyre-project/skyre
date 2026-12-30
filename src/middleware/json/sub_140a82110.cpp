@@ -8,8 +8,8 @@ namespace {
 // Struct_140a82110_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a82110_a2 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long start;                    // 08  src: GUESS (medium)
+    long long end;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a82110_a2) == 0x18, "Struct_140a82110_a2 layout");
 }
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140a82110_a2) == 0x18, "Struct_140a82110_a2 layout")
 namespace {
 // Struct_140a82110_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a82110_o {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* payload;                        // 00  src: GUESS (low)
+    unsigned int typeFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a82110_o) == 0x10, "Struct_140a82110_o layout");
@@ -51,18 +51,18 @@ extern "C" unsigned char sub_140a82110(Struct_140a88ca0* self /* src: GUESS (med
         result = 0;
     } else {
         Struct_140a82110_o* o = (Struct_140a82110_o*)GetLastSegmentedElement(self);
-        char ch = *(char*)&o->unk08;
-        *(char*)&o->unk08 = g.v13;
+        char ch = *(char*)&o->typeFlags;
+        *(char*)&o->typeFlags = g.v13;
         unsigned negative = g.v13 ^ (unsigned char)(ch ^ g.v13);
-        void* unk00 = o->unk00;
-        o->unk00 = g.p;
+        void* unk00 = o->payload;
+        o->payload = g.p;
         g.p = unk00;
-        unsigned unk08 = o->unk08;
-        o->unk08 = unk08 ^ ((negative ^ unk08) & 0x100);
+        unsigned unk08 = o->typeFlags;
+        o->typeFlags = unk08 ^ ((negative ^ unk08) & 0x100);
         g.v13 = negative ^ ((negative ^ unk08) & 0x100);
-        long long startOffset = object->unk08 - (long long)self->unk70;
+        long long startOffset = object->start - (long long)self->unk70;
         *(long long*)(GetLastSegmentedElement(self) + 0x18) = startOffset;
-        long long endOffset = object->unk10 - (long long)self->unk70;
+        long long endOffset = object->end - (long long)self->unk70;
         *(long long*)(GetLastSegmentedElement(self) + 0x20) = endOffset;
         result = 1;
     }

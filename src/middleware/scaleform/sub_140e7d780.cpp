@@ -14,7 +14,7 @@ struct Struct_findEntry_t_el {
 namespace {
 // Struct_140e7d780_t_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e7d780_t_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char entries[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140e7d780_packed: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e7d780_packed {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int adjustment;  // 04  src: GUESS (medium)
 };
 }
 
@@ -47,9 +47,9 @@ namespace {
 // Struct_140e7d780_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7d780_a1 {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* codeSet;  // 90  src: GUESS (low)
     unsigned char _pad_98[0x20];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char kerningPairs[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e7d780_a1) == 0xC0, "Struct_140e7d780_a1 layout");
 }
@@ -76,7 +76,7 @@ __forceinline long long findEntry(char* t, unsigned short k) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140e7d780(Struct_140e7d780_a1* compactor /* src: GUESS (medium) */, unsigned short leftCode /* src: GUESS (medium) */, unsigned short rightCode /* src: GUESS (medium) */, int kernValue /* src: GUESS (medium) */) {
-    char* t = compactor->unk90;
+    char* t = compactor->codeSet;
     unsigned long long result;
     unsigned long long packed;
     unsigned short* pw = (unsigned short*)&packed;
@@ -89,8 +89,8 @@ extern "C" unsigned long long sub_140e7d780(Struct_140e7d780_a1* compactor /* sr
             if (j >= 0 && (char*)&((Struct_140e7d780_t_el*)t)[(3 * j + 4)]) {
                 pw[1] = rightCode;
                 pw[0] = leftCode;
-                ((Struct_140e7d780_packed*)(&packed))->unk04 = kernValue;
-                Struct_140e7d780* vb = (Struct_140e7d780*)&compactor->unkB8;
+                ((Struct_140e7d780_packed*)(&packed))->adjustment = kernValue;
+                Struct_140e7d780* vb = (Struct_140e7d780*)&compactor->kerningPairs;
                 unsigned long long pairSlot = vb->unk00;
                 unsigned long long idx = pairSlot >> 6;
                 if (idx >= vb->unk08) {

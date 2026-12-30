@@ -6,27 +6,27 @@
 namespace {
 // Struct_14118f550_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118f550_a1 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118f550_a1) == 0x18, "Struct_14118f550_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_14118f550(Struct_14118f550_a1* slotArray /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, unsigned long long newCount /* src: GUESS (medium) */) {
-    if (newCount < (unsigned long long)slotArray->unk10)
+    if (newCount < (unsigned long long)slotArray->capacity)
         return;
-    void* rdx = slotArray->unk00;
+    void* rdx = slotArray->entries;
     if (newCount == 0) {
         if (rdx) {
             void* o = GMemory_pGlobalHeap;
             ((GMemoryHeap*)o)->vtbl->Free((GMemoryHeap*)o, rdx);
-            slotArray->unk00 = 0;
-            slotArray->unk10 = 0;
+            slotArray->entries = 0;
+            slotArray->capacity = 0;
             return;
         }
-        slotArray->unk10 = 0;
+        slotArray->capacity = 0;
         return;
     }
     unsigned long long rdi = (newCount + 3) & ~3ULL;
@@ -34,13 +34,13 @@ extern "C" void sub_14118f550(Struct_14118f550_a1* slotArray /* src: GUESS (medi
     if (rdx) {
         void* o = GMemory_pGlobalHeap;
         void* r = ((GMemoryHeap*)o)->vtbl->Realloc((GMemoryHeap*)o, rdx, size);
-        slotArray->unk00 = r;
-        slotArray->unk10 = (void*)rdi;
+        slotArray->entries = r;
+        slotArray->capacity = (void*)rdi;
         return;
     }
     int v = 2;
     void* o = GMemory_pGlobalHeap;
     void* r = ((GMemoryHeap*)o)->vtbl->AllocAutoHeap_E((GMemoryHeap*)o, heapOwner, size, &v);
-    slotArray->unk00 = r;
-    slotArray->unk10 = (void*)rdi;
+    slotArray->entries = r;
+    slotArray->capacity = (void*)rdi;
 }

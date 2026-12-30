@@ -37,8 +37,8 @@ struct Struct_RelGuard_p {
 namespace {
 // Struct_140824480_entries_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140824480_entries_el {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    float equipTime;                        // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -47,7 +47,7 @@ struct Struct_140824480_obj {
     unsigned char _pad_0[0x28];
     unsigned int handleBits;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
     void* list;  // D0  src: GUESS (low)
 };
@@ -191,7 +191,7 @@ namespace {
 // Struct_140826ba0_form_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140826ba0_form_h {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68
+    unsigned char variations[0x8];  // 68  src: GUESS (medium)
 };
 }
 namespace {
@@ -206,13 +206,13 @@ namespace {
 // Struct_140826ba0_unk1F8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140826ba0_unk1F8 {
     unsigned char _pad_0[0x108];
-    unsigned int unk108;  // 108
+    unsigned int raceFlags;  // 108  src: GUESS (low)
 };
 }
 namespace {
 // Struct_140826ba0_form_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140826ba0_form_el {
-    void* unk00;                        // 00
+    void* spell;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -245,11 +245,11 @@ namespace {
 // Struct_140826ba0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140826ba0_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
     unsigned char _pad_1B[0x75];
-    void* unk90;  // 90
+    void* enchantment;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x105];
-    unsigned char unk19D;  // 19D
+    unsigned char animationType;  // 19D  src: GUESS (medium)
     unsigned char _pad_19E[0x2];
 };
 static_assert(sizeof(Struct_140826ba0_form) == 0x1A0, "Struct_140826ba0_form layout");
@@ -258,7 +258,7 @@ namespace {
 // Struct_140826ba0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140826ba0_actor {
     unsigned char _pad_0[0x1F8];
-    char* unk1F8;  // 1F8
+    char* race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140826ba0_actor) == 0x200, "Struct_140826ba0_actor layout");
 }
@@ -426,7 +426,7 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
     unsigned index = 0;  // src: GUESS (medium) loop index over entries
     unsigned handleBits;  // src: GUESS (low) handle bits for BSPointerHandle::get
     Actor* list;  // src: GUESS (low) entry container pointer
-    if (obj->unkC8) {
+    if (obj->cacheCount) {
         list = (Actor*)obj->list;
         handleBits = 0;
     } else {
@@ -448,12 +448,12 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
         if (holder->equippedItemArray.size) {
             do {
                 char* entries = (char*)holder->equippedItemArray.data;  // src: GUESS (medium) entry array base
-                CombatInventoryItem* entry = (CombatInventoryItem*)((Struct_140824480_entries_el*)entries)[index].unk00;  // src: GUESS (medium) current entry
+                CombatInventoryItem* entry = (CombatInventoryItem*)((Struct_140824480_entries_el*)entries)[index].item;  // src: GUESS (medium) current entry
                 if (entry == (void*)filter)
                     break;
                 if (bitMask & entry->itemSlot.unk08) {
                     if ((list->actorState2.weaponState & 0xE0u) >= 0x60) {
-                        float dist = *(float*)AITimer_fTimer - ((Struct_140824480_entries_el*)entries)[index].unk08;  // src: GUESS (low) distance to threshold
+                        float dist = *(float*)AITimer_fTimer - ((Struct_140824480_entries_el*)entries)[index].equipTime;  // src: GUESS (low) distance to threshold
                         if (CombatInventoryItem_GetMinEquipTime(entry) > dist ||
                             entry->CheckBusy((*(void**)holder))) {
                             found = 0;
@@ -724,7 +724,7 @@ unsigned CombatInventory::GetSlot(BGSEquipSlot* node /* src: GUESS (high) */) {
 bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
     SKD_FN(140826ba0);
     bool added = false;
-    switch (((Struct_140826ba0_form*)form)->unk1A) {
+    switch (((Struct_140826ba0_form*)form)->formType) {
     case 0x16: {
         int cast = ((MagicItem*)form)->GetSpellType();
         if (cast != 0 && cast != 5)
@@ -776,7 +776,7 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
             ActorRef who((char*)this->combatController);
             if (Actor_CanUseWeapon(who.actor, form, true) && ((TESObjectWEAP*)form)->formEnchanting) {
                 void* slot = BGSEquipType_GetEquipSlotForForm(form);
-                if (((((Struct_140826ba0_unk1F8*)(((Struct_140826ba0_actor*)who.actor)->unk1F8))->unk108 >> 0x1e) & 1) && slot == BGSEquipSlot_GetRightHandSlot())
+                if (((((Struct_140826ba0_unk1F8*)(((Struct_140826ba0_actor*)who.actor)->race))->raceFlags >> 0x1e) & 1) && slot == BGSEquipSlot_GetRightHandSlot())
                     slot = BGSEquipSlot_GetEitherHandSlot();
                 if (CombatInventory_CheckSlot((char*)this, slot))
                     added = CombatInventory_AddItem_269a0((char*)this, CombatInventory_CreateMagicInventoryItem((char*)this, 6, form, (MagicItem*)((*(void**)&((TESObjectWEAP*)form)->formEnchanting))), slot);
@@ -809,7 +809,7 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
         return CombatInventory_AddItem_269a0((char*)this, CombatInventory_CreateMagicInventoryItem((char*)this, 7, form, (MagicItem*)form), slot);
     }
     case 0x77: {
-        MagicItem* spell = (MagicItem*)((Struct_140826ba0_form_el*)((Struct_140826ba0_form_h*)form)->unk68)[TESShout_GetHighestVariation(form)].unk00;
+        MagicItem* spell = (MagicItem*)((Struct_140826ba0_form_el*)((Struct_140826ba0_form_h*)form)->variations)[TESShout_GetHighestVariation(form)].spell;
         if (!spell)
             return added;
         void* slot = BGSEquipType_GetEquipSlotForForm(form);

@@ -10,7 +10,7 @@ struct Struct_140857b80_node;
 namespace {
 // Struct_140857b80_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140857b80_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     unsigned int offset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_140857b80_node* next;  // 10  src: GUESS (medium)
@@ -22,13 +22,13 @@ namespace {
 // Struct_140857b80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140857b80_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
+    unsigned char offsetMap[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* endSentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* slots;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* valueBuffer;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140857b80_self) == 0x38, "Struct_140857b80_self layout");
 }
@@ -53,27 +53,27 @@ extern "C" long long sub_140857b80(Struct_140857b80_self* selfp /* src: GUESS (m
     BSCRC32_CRC_8Bytes(&hash, key);
     slots = (char*)self->slots;
     if (!slots) goto insert;
-    bucket = hash & (unsigned)(self->unk0C - 1);
+    bucket = hash & (unsigned)(self->capacity - 1);
     node = (Struct_140857b80_node*)(slots + 0x18 * bucket);
     if (node->next == nullptr) goto insert;
     do {
-        if (node->unk00 == key) {
+        if (node->key == key) {
             offset = node->offset;
             goto store;
         }
         node = node->next;
-    } while ((char*)node != (char*)self->unk18);
+    } while ((char*)node != (char*)self->endSentinel);
 insert:
-    ByteBuffer_ReserveAdvance(&self->unk30, &probeOut, 4);  // src: GUESS (low)
-    slotArr = (char*)self->unk30;
+    ByteBuffer_ReserveAdvance(&self->valueBuffer, &probeOut, 4);  // src: GUESS (low)
+    slotArr = (char*)self->valueBuffer;
     newOffset = probeOut.unk08;
     offset = newOffset;
     slotVal = newOffset;
     insertKey = key;
     *(unsigned*)(slotArr + offset) = 0xFF7FFFFFu;  // -FLT_MAX sentinel
-    BSTHashMap_Insert_644c0(&self->unk08, &insertKey, &slotVal, &hash);
+    BSTHashMap_Insert_644c0(&self->offsetMap, &insertKey, &slotVal, &hash);
 store:
-    slotBase = (long long)self->unk30;
+    slotBase = (long long)self->valueBuffer;
     *(float*)((char*)slotBase + offset) = *value;
     return slotBase;  // src: GUESS (low)
 }

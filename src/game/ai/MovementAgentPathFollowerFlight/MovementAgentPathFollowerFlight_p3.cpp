@@ -7,7 +7,7 @@
 namespace {
 // Struct_141228b80_data_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141228b80_data_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char point[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -24,16 +24,16 @@ namespace {
 // Struct_141228b80_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141228b80_unk40 {
     unsigned char _pad_0[0xC0];
-    float unkC0;  // C0
+    float radius;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141228b80_unk40) == 0xC4, "Struct_141228b80_unk40 layout");
 }
 namespace {
 // Struct_141228b80_pathPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141228b80_pathPt {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141228b80_pathPt) == 0x10, "Struct_141228b80_pathPt layout");
@@ -42,7 +42,7 @@ namespace {
 // Struct_141228b80_curPath: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141228b80_curPath {
     unsigned char _pad_0[0x90];
-    Struct_141228b80_unk90_el* unk90;  // 90
+    Struct_141228b80_unk90_el* nodes;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
     unsigned int pointCount;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
@@ -93,7 +93,7 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
     }
     if (!this->curPathNodeIndex)
         this->curPathNodeIndex = 1;  // cursor 0 becomes 1 so the walk starts after the current position
-    float scale2 = ((Struct_141228b80_unk40*)this->request)->unkC0;  // src: GUESS (low)
+    float scale2 = ((Struct_141228b80_unk40*)this->request)->radius;  // src: GUESS (low)
     scale2 = scale2 + scale2;
     float dirX = dir[0];  // src: GUESS (medium)
     float newZ = scale2 * dir[2] + pos[2];  // src: GUESS (medium)
@@ -115,7 +115,7 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
             Struct_141228b80_curPath* curPath = (Struct_141228b80_curPath*)this->path;  // src: GUESS (medium)
             if (pathIdx >= curPath->pointCount)
                 break;
-            Struct_141228b80_pathPt* pathPt = (Struct_141228b80_pathPt*)(curPath->unk90)[pathIdx].unk00;  // src: GUESS (medium)
+            Struct_141228b80_pathPt* pathPt = (Struct_141228b80_pathPt*)(curPath->nodes)[pathIdx].unk00;  // src: GUESS (medium)
             {
                 ScrapFunctor scrapFunctor(&scrapPoints);  // src: GUESS (low)
                 slot = BSTArrayBase_AddUninitialized(&scrapPoints.size, &scrapFunctor, scrapPoints.cap, 0xc);  // src: GUESS (low)
@@ -123,11 +123,11 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
             if (slot != 0xffffffff) {
                 unsigned* dst = (unsigned*)&((Struct_141228b80_data_el*)scrapPoints.data)[slot];  // src: GUESS (low)
                 dst[0] = ((unsigned*)pathPt)[0];
-                dst[1] = *(unsigned int*)&pathPt->unk04;
-                dst[2] = *(unsigned int*)&pathPt->unk08;
+                dst[1] = *(unsigned int*)&pathPt->y;
+                dst[2] = *(unsigned int*)&pathPt->z;
             }
             float* endPoint = (float*)this->request;  // src: GUESS (medium)
-            if (endPoint[0x16] == pathPt->unk00 && endPoint[0x17] == pathPt->unk04 && endPoint[0x18] == pathPt->unk08) {
+            if (endPoint[0x16] == pathPt->x && endPoint[0x17] == pathPt->y && endPoint[0x18] == pathPt->z) {
                 ++this->curPathNodeIndex;  // the end point also advances the cursor once more
                 break;
             }

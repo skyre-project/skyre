@@ -46,7 +46,7 @@ namespace {
 // Struct_140cd14b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd14b0_this {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int soundCapacity;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd14b0_this) == 0x10, "Struct_140cd14b0_this layout");
 }
@@ -55,8 +55,8 @@ namespace {
 // Struct_140cd14b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd14b0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* sound;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd14b0_entry) == 0x18, "Struct_140cd14b0_entry layout");
 }
@@ -546,29 +546,29 @@ long long BSAudioManager::StopAllSounds(long long unusedArg /* src: GUESS (low) 
     unsigned char foundNonEmpty = 0;  // src: GUESS (medium)
     long long ret;  // src: GUESS (medium)
     if (tableBase) {
-        unsigned int entryCount = ((Struct_140cd14b0_this*)this)->unk0C;  // src: GUESS (medium)
+        unsigned int entryCount = ((Struct_140cd14b0_this*)this)->soundCapacity;  // src: GUESS (medium)
         entry = (Struct_140cd14b0_entry*)tableBase;
         entryEnd = tableBase + 0x18ULL * entryCount;
         do {
             if ((unsigned long long)entry >= entryEnd)
                 break;
-            if (entry->unk10)
+            if (entry->next)
                 foundNonEmpty = 1;
             else
                 ++entry;
         } while (!foundNonEmpty);
-        ret = ((Struct_140cd14b0_this*)this)->unk0C;
+        ret = ((Struct_140cd14b0_this*)this)->soundCapacity;
         endEntry = tableBase + 0x18ULL * (unsigned long long)ret;
     }
     while ((unsigned long long)entry != endEntry) {
-        void*** obj = (void***)entry->unk08;  // src: GUESS (medium)
+        void*** obj = (void***)entry->sound;  // src: GUESS (medium)
         sub_140cd5aa0(obj);
         Struct_140cd14b0_vtbl* vtbl = (Struct_140cd14b0_vtbl*)*(void***)obj;  // src: GUESS (medium)
         *((unsigned int*)obj + 0x17) &= ~0x200u;  // clears flag 0x200 at +0x5c
         ret = ((long long (*)(void*, unsigned char))(*(const BSGameSound_vtbl**)obj)->SetSoundFinished)(obj, 1);
         do
             ++entry;
-        while ((unsigned long long)entry < entryEnd && !entry->unk10);
+        while ((unsigned long long)entry < entryEnd && !entry->next);
     }
     return ret;  // src: GUESS (low)
 }

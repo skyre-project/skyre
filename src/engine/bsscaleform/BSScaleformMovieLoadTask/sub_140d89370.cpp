@@ -8,7 +8,7 @@ namespace {
 // Struct_140d89370_refNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89370_refNode {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x58];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char textField[0x58];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unkD8[0x8];           // D8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d89370_refNode) == 0xE0, "Struct_140d89370_refNode layout");
@@ -20,8 +20,8 @@ struct Struct_140d89370_entry {
     unsigned char _pad_0[0x20];
     char* unk20;  // 20
     unsigned char _pad_28[0x40];
-    unsigned char unk68[0x48];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char textFormat[0x48];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char paragraphFormat[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89370_entry) == 0xB8, "Struct_140d89370_entry layout");
 }
@@ -49,7 +49,7 @@ namespace {
 struct Struct_140d89370_holderBase {
     unsigned char _pad_0[0x30];
     long long ctxA;                    // 30  src: GUESS (low)
-    long long unk38;                    // 38
+    long long defaultTextFormat;                    // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89370_holderBase) == 0x40, "Struct_140d89370_holderBase layout");
 }
@@ -76,17 +76,17 @@ extern "C" void sub_140d89370(GASFnCall* self /* src: GUESS (medium) */) {
             Struct_140d89370_entry* entry = (Struct_140d89370_entry*)chainNode;  // src: GUESS (low)
             if (entry) {
                 if (((unsigned int (*)(void*))(*(const GASObjectInterface_vtbl**)&entry->unk20)->GASObjectInterface_02)(&entry->unk20) == 0x1e) {  // class: GUESS (confidence: medium) (read, not recorded)
-                    char* ptrSlot = refNode ? (char*)&refNode->unk80 : (char*)0x118;  // src: GUESS (low)
+                    char* ptrSlot = refNode ? (char*)&refNode->textField : (char*)0x118;  // src: GUESS (low)
                     Struct_140d89370_holderAgain* holder = (Struct_140d89370_holderAgain*)*(char**)ptrSlot;  // src: GUESS (low)
                     Struct_140d89370_holderBase* holderBase = (Struct_140d89370_holderBase*)holder->holderBase;  // src: GUESS (low)
                     long long ctxA = holderBase->ctxA;  // src: GUESS (low)
                     long long keyBuf[11];  // src: GUESS (low)
-                    unsigned int* key = GFxTextFormat_Merge((void*)holderBase->unk38, keyBuf, &entry->unk68);  // src: GUESS (low)
+                    unsigned int* key = GFxTextFormat_Merge((void*)holderBase->defaultTextFormat, keyBuf, &entry->textFormat);  // src: GUESS (low)
                     GFxStyledText_SetDefaultTextFormat_45180(holder->holderBase, key);
                     GFxTextFormat_dtor(keyBuf);
                     Struct_140d89370_holderAgain* holderAgain = (Struct_140d89370_holderAgain*)*(char**)ptrSlot;  // src: GUESS (low)
                     char fmtBuf[32];  // src: GUESS (low)
-                    Fmt* fmtOut = (Fmt*)GFxTextParagraphFormat_Merge((Fmt*)ctxA, fmtBuf, &entry->unkB0);  // src: GUESS (low)
+                    Fmt* fmtOut = (Fmt*)GFxTextParagraphFormat_Merge((Fmt*)ctxA, fmtBuf, &entry->paragraphFormat);  // src: GUESS (low)
                     GFxStyledText_SetDefaultParagraphFormat_450a0(holderAgain->holderBase, fmtOut);
                     GFxTextParagraphFormat_FreeTabStops(fmtBuf);
                 }

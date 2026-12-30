@@ -32,13 +32,13 @@ namespace {
 // Struct_14061efe0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061efe0_self {
     unsigned char _pad_0[0x30];
-    int unk30;                          // 30
-    int unk34;                          // 34
-    int unk38;                          // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
+    int version;                          // 30  src: GUESS (medium)
+    int saveNumber;                          // 34  src: GUESS (low)
+    int playerLevel;                          // 38  src: GUESS (low)
+    float currentXP;                        // 3C  src: GUESS (low)
+    float levelUpXP;                        // 40  src: GUESS (low)
+    unsigned int saveTimeLow;                 // 44  src: GUESS (low)
+    unsigned int saveTimeHigh;                 // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061efe0_self) == 0x4C, "Struct_14061efe0_self layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_14061efe0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061efe0_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061efe0_obj) == 0x28, "Struct_14061efe0_obj layout");
 }
@@ -455,14 +455,14 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
     SKD_FN(14061efe0);
     int version;  // src: GUESS (medium) (gates fields on ver >= 7 and ver >= 11)
     BGSLoadGameBuffer_LoadDataEndian(((char*)this), &version, 4, 4);
-    ((Struct_14061efe0_self*)self)->unk30 = version;
+    ((Struct_14061efe0_self*)self)->version = version;
     // format version gates: fields below exist only in newer save versions
     if (version >= 7) {
         unsigned short flag11 = 0;
 
         int v27 = 0;
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v27, 4, 4);
-        ((Struct_14061efe0_self*)self)->unk34 = v27;
+        ((Struct_14061efe0_self*)self)->saveNumber = v27;
 
         char* firstString = this->BGSLoadGameBuffer::ReadString(nullptr);
         StrGuard g(firstString);
@@ -473,7 +473,7 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
 
         int v28 = 0;
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v28, 4, 4);
-        ((Struct_14061efe0_self*)self)->unk38 = v28;
+        ((Struct_14061efe0_self*)self)->playerLevel = v28;
 
         char* secondString = this->BGSLoadGameBuffer::ReadString(nullptr);
         g.p = secondString;
@@ -498,7 +498,7 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
         char* editorId = this->ReadString(tmpBuf);  // src: GUESS (low)
         TESForm* obj = TESForm_GetFormByEditorID(editorId);
         if (obj) {
-            TESFullName* subObj = (TESFullName*)((Struct_14061efe0_obj*)obj)->unk20;  // embedded sub-object of the looked-up form (src: GUESS (low))
+            TESFullName* subObj = (TESFullName*)((Struct_14061efe0_obj*)obj)->fullName;  // embedded sub-object of the looked-up form (src: GUESS (low))
             const char* name = subObj->GetFullName();  // src: GUESS (low)
             FixedStr fs(name);
             BSFixedString_MoveAssign(self + 0x28, (char*)&fs);
@@ -511,8 +511,8 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
         float f2 = 0.0f;
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &f1, 4, 4);
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &f2, 4, 4);
-        ((Struct_14061efe0_self*)self)->unk3C = f1;
-        ((Struct_14061efe0_self*)self)->unk40 = f2;
+        ((Struct_14061efe0_self*)self)->currentXP = f1;
+        ((Struct_14061efe0_self*)self)->levelUpXP = f2;
 
         unsigned int v21, saveTimeHigh;
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v21, 4, 4);
@@ -522,8 +522,8 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
         uint64_t headerWord = g_BGSSaveLoadHeader_SaveHeader_qword;
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &headerWord, 4, 4);
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), (char*)&headerWord + 4, 4, 4);
-        ((Struct_14061efe0_self*)self)->unk44 = headerWord;
-        ((Struct_14061efe0_self*)self)->unk48 = headerWord >> 32;
+        ((Struct_14061efe0_self*)self)->saveTimeLow = headerWord;
+        ((Struct_14061efe0_self*)self)->saveTimeHigh = headerWord >> 32;
 
         if (version >= 11) {
             unsigned short flagWord = 0;

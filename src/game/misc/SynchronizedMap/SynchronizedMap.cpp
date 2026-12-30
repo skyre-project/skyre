@@ -103,8 +103,8 @@ static_assert(sizeof(Struct_140fc4e70_ptr) == 0x10, "Struct_140fc4e70_ptr layout
 namespace {
 // Struct_140fc5f40_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc5f40_v {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc5f40_v) == 0x8, "Struct_140fc5f40_v layout");
 }
@@ -112,7 +112,7 @@ static_assert(sizeof(Struct_140fc5f40_v) == 0x8, "Struct_140fc5f40_v layout");
 namespace {
 // Struct_140fc4880_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc4880_cursor {
-    void* unk00;                        // 00
+    void* map;                        // 00  src: GUESS (medium)
     void* bucketFirst;                        // 08  src: GUESS (low)
     void* bucketSecond;                        // 10  src: GUESS (low)
     void* bucketThird;                        // 18  src: GUESS (low)
@@ -330,7 +330,7 @@ void* SynchronizedMap::CreateBucketIterator(unsigned bucketIndex /* src: GUESS (
         Opaque_140fc4880_p0* bucketFirst = (Opaque_140fc4880_p0*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[bucketSlot];  // src: GUESS (medium)
         cursor->unk28 = 0;
         cursor->unk30 = 0;
-        cursor->unk00 = this;
+        cursor->map = this;
         cursor->bucketFirst = bucketFirst;
         cursor->bucketSecond = bucketSecond;
         cursor->bucketThird = bucketThird;
@@ -445,13 +445,13 @@ unsigned char SynchronizedMap::Lookup(int mode /* src: GUESS (low) */, __int64 k
             if (v) {
                 // Recursive lock: only the owning thread releases; count 1 means full unlock.
                 _mm_lfence();
-                if (*(volatile long*)&v->unk00 == (long)GetCurrentThreadId()) {
-                    if (*(volatile long*)&v->unk04 == 1) {
-                        v->unk00 = 0;
+                if (*(volatile long*)&v->owningThread == (long)GetCurrentThreadId()) {
+                    if (*(volatile long*)&v->lockCount == 1) {
+                        v->owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&v->unk04, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&v->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&v->unk04);
+                        _InterlockedDecrement((volatile long*)&v->lockCount);
                     }
                 }
             }

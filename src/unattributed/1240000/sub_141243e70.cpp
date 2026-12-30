@@ -12,7 +12,7 @@ struct NiPoint3;
 namespace {
 // Struct_141243e70_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141243e70_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_141243e70_data_el) == 0x28, "Struct_141243e70_data_el layout");
@@ -31,10 +31,10 @@ namespace {
 // Struct_141243e70_scrapArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141243e70_scrapArray {
     unsigned char _pad_0[0x8];
-    Struct_141243e70_unk08_el* unk08;   // 08
-    unsigned int unk10;                 // 10
+    Struct_141243e70_unk08_el* entries;   // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141243e70_scrapArray) == 0x20, "Struct_141243e70_scrapArray layout");
 }
@@ -86,20 +86,20 @@ extern "C" bool sub_141243e70(clib::BSScrapArray<void>* recordSet /* src: GUESS 
         }
         if (found) {
             i = limit - 1;
-            Struct_1411b6ab0* pathTmp = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(f.pathBuf, ((Struct_141243e70_data_el*)recordSet->data)[i].unk00);  // src: GUESS (medium) (path built from record)
+            Struct_1411b6ab0* pathTmp = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(f.pathBuf, ((Struct_141243e70_data_el*)recordSet->data)[i].location);  // src: GUESS (medium) (path built from record)
             f.vec[2] = scale * scaleVec[2];
             f.vec[1] = scale * scaleVec[1];
             f.vec[0] = scale * scaleVec[0];
             f.handles[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             f.handles[1] = (unsigned long long)scrapArray;
-            unsigned slot = BSTArrayBase_AddUninitialized(&scrapArray->unk18, f.handles,  // src: GUESS (low)
-                                                          scrapArray->unk10, 0x48u);  // src: GUESS (medium) (ReserveSlot index)
+            unsigned slot = BSTArrayBase_AddUninitialized(&scrapArray->count, f.handles,  // src: GUESS (low)
+                                                          scrapArray->capacity, 0x48u);  // src: GUESS (medium) (ReserveSlot index)
             u64 slotIndex = slot;  // src: GUESS (medium) (index widened for addressing)
             f.handles[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
             if (slot != 0xFFFFFFFFu) {
                 Struct_1411b6ab0* built = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(f.pathBuf2, pathTmp);  // src: GUESS (medium) (second path built from first)
                 f.pathObj = (unsigned long long)built;
-                BSPathBuilder_ctor_03cd0((scrapArray->unk08)[slotIndex].unk00, built, (const NiPoint3*)f.vec);
+                BSPathBuilder_ctor_03cd0((scrapArray->entries)[slotIndex].unk00, built, (const NiPoint3*)f.vec);
                 BSPathingLocation_dtor_b6ab0(built);
             }
             BSPathingLocation_dtor_b6ab0(pathTmp);

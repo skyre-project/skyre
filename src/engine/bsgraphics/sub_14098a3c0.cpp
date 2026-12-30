@@ -20,7 +20,7 @@ namespace {
 // Struct_14098a3c0_ctx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098a3c0_ctx_2 {
     unsigned char _pad_0[0x1D];
-    unsigned char unk1D[0x3];  // 1D  src: SHAPE (embedded object: address only)
+    unsigned char extraParam[0x3];  // 1D  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSRenderPass)
 };
 static_assert(sizeof(Struct_14098a3c0_ctx_2) == 0x20, "Struct_14098a3c0_ctx_2 layout");
 }
@@ -43,9 +43,9 @@ namespace {
 struct Struct_14098a3c0_item {
     void* unk00;  // 00
     unsigned char _pad_8[0x138];
-    unsigned int unk140;  // 140
+    unsigned int shadowMapCount;  // 140  src: GUESS (low) (field of BSShadowLight)
     unsigned char _pad_144[0x4];
-    void* unk148;  // 148
+    void* shadowMapDataList;  // 148  src: GUESS (low) (field of BSShadowLight)
     unsigned char _pad_150[0x3D0];
     unsigned int index;  // 520  src: GUESS (low)
     unsigned char _pad_524[0x4];
@@ -141,7 +141,7 @@ extern "C" float sub_14098a3c0() {
                 flag = 0x1000000;
         }
 
-        Struct_14098a3c0_subObj* subObj = (Struct_14098a3c0_subObj*)item->unk148;  // src: GUESS (medium)  // sub-object of item
+        Struct_14098a3c0_subObj* subObj = (Struct_14098a3c0_subObj*)item->shadowMapDataList;  // src: GUESS (medium)  // sub-object of item
         g_BSGraphics_RenderQueuedPasses_float = subObj->unk58;
 
         {
@@ -149,7 +149,7 @@ extern "C" float sub_14098a3c0() {
 
             BSTriShape* r8_val = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->screenTriShape);  // src: GUESS (low)  // value passed as third arg
             BSRenderPass* ctx = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, 0, r8_val, (flag | 0x2002) + 0x2B, 1, &item);  // src: GUESS (medium)  // render pass object
-            *(uint16_t*)((Struct_14098a3c0_ctx_2*)ctx)->unk1D = 0xFF;
+            *(uint16_t*)((Struct_14098a3c0_ctx_2*)ctx)->extraParam = 0xFF;
 
             uint32_t idx = item->index;  // src: GUESS (medium)  // index into table
             uint32_t val = Table_BSGraphics_RenderQueuedPasses[idx];  // src: GUESS (medium)  // looked-up state value
@@ -163,7 +163,7 @@ extern "C" float sub_14098a3c0() {
             BSBatchRenderer_EndPass();
 
             ((BSShadowLight*)item)->ReturnShadowmaps();
-            offset += item->unk140;
+            offset += item->shadowMapCount;
             item = (Struct_14098a3c0_item*)ShadowSceneNode_GetShadowLight_0fee0((ShadowSceneNode*)g_pShadowSceneNode, (char*)(uintptr_t)offset);
         }
     }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140c55840_pBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c55840_pBase_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char velocityPair[0x20];  // 00  src: GUESS (low)
 };
 }
 
@@ -14,8 +14,8 @@ namespace {
 // Struct_140c55840_pData: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c55840_pData {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float minLimit;                        // 04  src: GUESS (medium)
+    float maxLimit;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -23,11 +23,11 @@ namespace {
 // Struct_140c55840_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c55840_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int rowCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];
-    char* unk38;                        // 38
+    char* matrices;                        // 38  src: GUESS (medium)
     char* pData;                        // 40  src: GUESS (low)
-    char* unk48;                        // 48
+    char* targets;                        // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c55840_a1) == 0x50, "Struct_140c55840_a1 layout");
 }
@@ -44,8 +44,8 @@ struct VecPair {
 
 extern "C" void sub_140c55840(Struct_140c55840_a1* scanState /* src: GUESS (medium) */, int* outRow /* src: GUESS (medium) */, int* outAxis /* src: GUESS (medium) */, float* outVal /* src: GUESS (medium) */) {
     int bestIdx = -1;
-    char* pBase = scanState->unk48 + 0x20;
-    int i = scanState->unk08 - 1;
+    char* pBase = scanState->targets + 0x20;
+    int i = scanState->rowCount - 1;
     VecPair diff;
     diff.v0 = _mm_setzero_ps();
     diff.v1 = _mm_setzero_ps();
@@ -59,7 +59,7 @@ extern "C" void sub_140c55840(Struct_140c55840_a1* scanState /* src: GUESS (medi
         int64_t off3c0 = 0x3C0LL * i;
         do {
             VecPair tmp;
-            hkMatrix6_multiplyVector(&tmp, scanState->unk38 + 0x180 + off3c0, &diff);
+            hkMatrix6_multiplyVector(&tmp, scanState->matrices + 0x180 + off3c0, &diff);
             float* pVal = (float*)&diff.v1;
             int axis = 0;
             int64_t curOff = off64;
@@ -70,8 +70,8 @@ extern "C" void sub_140c55840(Struct_140c55840_a1* scanState /* src: GUESS (medi
                 uint8_t flags = (uint8_t)pData[off64] >> (2 * axis);
                 if ((flags & 3) == 0) {
                     float v = *pVal;
-                    float d1 = ((Struct_140c55840_pData*)((char*)pData + curOff))->unk08 * scale - v;
-                    float d0 = v - ((Struct_140c55840_pData*)((char*)pData + curOff))->unk04 * scale;
+                    float d1 = ((Struct_140c55840_pData*)((char*)pData + curOff))->maxLimit * scale - v;
+                    float d0 = v - ((Struct_140c55840_pData*)((char*)pData + curOff))->minLimit * scale;
                     if (d0 <= d1)
                         d0 = d1;
                     if (d0 > maxVal) {

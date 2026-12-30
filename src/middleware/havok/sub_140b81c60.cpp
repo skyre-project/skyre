@@ -49,22 +49,22 @@ struct Struct_Cp24_a0 {
 namespace {
 // Struct_140b81c60_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b81c60_unk00_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char entry[0x20];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140b81c60_cursor_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b81c60_cursor_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char entry[0x18];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140b81c60_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b81c60_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b81c60_a1) == 0x10, "Struct_140b81c60_a1 layout");
@@ -73,8 +73,8 @@ static_assert(sizeof(Struct_140b81c60_a1) == 0x10, "Struct_140b81c60_a1 layout")
 namespace {
 // Struct_140b81c60_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b81c60_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b81c60_a2) == 0x10, "Struct_140b81c60_a2 layout");
@@ -106,11 +106,11 @@ __forceinline void Cp24(char* d, const char* s) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b81c60(Struct_140b81c60_a1* self /* src: GUESS (medium) */, Struct_140b81c60_a2* target /* src: GUESS (medium) */) {
-    char* unk00 = (char*)self->unk00;
-    int unk08 = self->unk08;
+    char* unk00 = (char*)self->entries;
+    int unk08 = self->count;
     char* sourceEnd = (char*)&((Struct_140b81c60_unk00_el*)unk00)[(long long)unk08];
     if (unk00 != sourceEnd) {
-        int requestedCount = unk08 + target->unk08;
+        int requestedCount = unk08 + target->count;
         int mergedCount = requestedCount;
         Buf buf;
         char* outBuf;
@@ -121,14 +121,14 @@ extern "C" void sub_140b81c60(Struct_140b81c60_a1* self /* src: GUESS (medium) *
             outBuf = (char*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&requestedBytes);
             requestedCount = requestedBytes / 0x18;
         }
-        char* cursor = (char*)target->unk00;
+        char* cursor = (char*)target->entries;
         unsigned bufCap = 0x80000000u;
         if (requestedCount)
             bufCap = requestedCount;
         buf.n = mergedCount;
         buf.p = outBuf;
         buf.cap = bufCap;
-        char* targetEnd = (char*)&((Struct_140b81c60_cursor_el*)cursor)[(long long)target->unk08];
+        char* targetEnd = (char*)&((Struct_140b81c60_cursor_el*)cursor)[(long long)target->count];
         if (unk00 < sourceEnd) {
             while (cursor < targetEnd) {
                 if (MKey(unk00) >= MKey(cursor)) {
@@ -155,7 +155,7 @@ extern "C" void sub_140b81c60(Struct_140b81c60_a1* self /* src: GUESS (medium) *
         }
         sub_140b81e40((char*)target, (char*)&buf);
         unsigned capacity = buf.cap;
-        self->unk08 = 0;
+        self->count = 0;
         if ((int)capacity >= 0)
             ((void (*)(hkMemoryAllocator*, char*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, buf.p, 24u * (capacity & 0x3FFFFFFFu));
     }

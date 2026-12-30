@@ -9,7 +9,7 @@ namespace {
 // Struct_140d9fd50_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9fd50_v5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9fd50_v5) == 0x10, "Struct_140d9fd50_v5 layout");
 }
@@ -18,10 +18,10 @@ namespace {
 // Struct_140d9fd50_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9fd50_v8 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* next;                        // 08  src: GUESS (medium)
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9fd50_v8) == 0x20, "Struct_140d9fd50_v8 layout");
 }
@@ -36,24 +36,24 @@ extern "C" void sub_140d9fd50(Struct_140d84db0* self, GRefCountCollector_323* pr
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk90, (char*)prcc);
     Struct_140d9fd50_v5* unkA8 = (Struct_140d9fd50_v5*)self->unkA8;
     if (unkA8) {
-        unsigned long long unk08 = unkA8->unk08;
+        unsigned long long unk08 = unkA8->count;
         for (unsigned long long i = 0; i < unk08; ++i) {
             char* listenerArray = self->unkA8;
             Struct_140d9fd50_v8* object = (Struct_140d9fd50_v8*)((char**)(*(char**)listenerArray))[i];
             if (object) {
-                if ((--object->unk10 & 0x3FFFFFF) != 0) {
+                if ((--object->refCount & 0x3FFFFFF) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(prcc, (char*)object);
-                    unsigned int f = object->unk10 | 0x4000000u;
-                    object->unk10 = f;
+                    unsigned int f = object->refCount | 0x4000000u;
+                    object->refCount = f;
                     if (((f >> 0x1B) & 1) == 0) {
-                        object->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        object->unk08 = (char*)prcc->pLastPtr->pNext;
+                        object->prev = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        object->next = (char*)prcc->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)object;
                         *(char**)&prcc->pLastPtr->pNext = (char*)object;
                         prcc->pLastPtr = (GRefCountBaseGC_323*)object;
-                        object->unk10 |= 0x8000000u;
+                        object->refCount |= 0x8000000u;
                     }
                 }
             }

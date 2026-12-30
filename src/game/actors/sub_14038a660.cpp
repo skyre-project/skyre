@@ -24,10 +24,10 @@ namespace {
 struct Struct_14038a660_flagNode {
     void* unk00;  // 00
     unsigned char _pad_8[0x80];
-    unsigned int unk88;  // 88
+    unsigned int numPartitions;  // 88  src: GUESS (low) (field of BSDismemberSkinInstance)
     unsigned char _pad_8C[0x4];
-    void* unk90;                        // 90
-    char unk98;                         // 98
+    void* partitions;                        // 90  src: GUESS (low) (field of BSDismemberSkinInstance)
+    char visiblePartitions;                         // 98  src: GUESS (low) (field of BSDismemberSkinInstance)
     unsigned char _pad_99[0x7];
 };
 static_assert(sizeof(Struct_14038a660_flagNode) == 0xA0, "Struct_14038a660_flagNode layout");
@@ -72,13 +72,13 @@ extern "C" void sub_14038a660(unsigned int markValue /* src: GUESS (low) */, NiO
                     if (hasTarget)
                         flagNode = (Struct_14038a660_flagNode*)flagOwner;
                     if (flagNode) {
-                        flagNode->unk98 = 0;
-                        if (flagNode->unk88) {
+                        flagNode->visiblePartitions = 0;
+                        if (flagNode->numPartitions) {
                             do {
                                 unsigned int entryIndex = flagIndex++;  // src: GUESS (medium)
-                                *((char*)flagNode->unk90 + 4 * entryIndex) = 1;
-                                flagNode->unk98 = 1;
-                            } while (flagIndex < flagNode->unk88);
+                                *((char*)flagNode->partitions + 4 * entryIndex) = 1;
+                                flagNode->visiblePartitions = 1;
+                            } while (flagIndex < flagNode->numPartitions);
                         }
                     }
                 }

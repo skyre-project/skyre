@@ -34,8 +34,8 @@ namespace {
 // Struct_14030efb0_m2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030efb0_m2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* buckets;                        // 10  src: GUESS (medium)
+    unsigned int count;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14030efb0_m2) == 0x20, "Struct_14030efb0_m2 layout");
@@ -45,10 +45,10 @@ namespace {
 // Struct_14030efb0_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030efb0_map {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* buckets;                        // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14030efb0_map) == 0x20, "Struct_14030efb0_map layout");
@@ -380,14 +380,14 @@ namespace {
 // field names: those of TESWorldSpace at the same offsets
 struct Struct_14030e320_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x68];          // 30
+    unsigned char model[0x68];          // 30  src: GUESS (medium)
     unsigned long long climate;           // 98
     unsigned char _pad_A0[0xC8];
     unsigned long long worldWater;          // 168
     unsigned long long lodWater;          // 170
     unsigned int lodWaterHeight;                // 178
     unsigned char _pad_17C[0xC];
-    unsigned long long unk188;          // 188
+    unsigned long long worldMapData;          // 188  src: GUESS (low) (field of TESWorldSpace)
     unsigned long long unk190;          // 190
     unsigned int unk198;                // 198
     unsigned int unk19C;                // 19C
@@ -730,11 +730,11 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                     map = (Struct_14030efb0_map*)MMAlloc(0x20);
                     if (map) {
                         map->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
-                        map->unk08 = 0x25;
-                        map->unk18 = 0;
+                        map->capacity = 0x25;
+                        map->count = 0;
                         Opaque_14030efb0_buckets* buckets /* src: GUESS (medium) */ = (Opaque_14030efb0_buckets*)crt_NiMalloc(0x128);
                         map->buckets = buckets;
-                        memset(buckets, 0, 8ull * map->unk08);
+                        memset(buckets, 0, 8ull * map->capacity);
                         map->unk00 = NiTPointerMap_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
                     }
                     *(char**)&this->overlappedMultiboundMap = (char*)map;
@@ -759,7 +759,7 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                     }
                     Struct_14030efb0_m2* tableRec /* src: GUESS (low) */ = (Struct_14030efb0_m2*)this->overlappedMultiboundMap;
                     unsigned slotIndex /* src: GUESS (low) */ = CallSlot<unsigned>(&NiTMapBase_vtbl::KeyToHashIndex, tableRec, key);  // class: GUESS (confidence: medium) (read, not recorded)
-                    Node* f /* src: GUESS (low) */ = ((Node**)tableRec->unk10)[slotIndex];
+                    Node* f /* src: GUESS (low) */ = ((Node**)tableRec->buckets)[slotIndex];
                     bool found /* src: GUESS (medium) */ = false;
                     for (; f; f = f->next) {
                         if (VC<SlotOf(NiTMapBase, IsKeysEqual), char, unsigned, unsigned>(tableRec, key, f->key)) {
@@ -772,9 +772,9 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                     } else {
                         Node* n /* src: GUESS (low) */ = CallSlot<Node*>(&NiTMapBase_vtbl::NewItem, tableRec);  // class: GUESS (confidence: medium) (read, not recorded)
                         VC<SlotOf(NiTMapBase, SetValue), void, void*, unsigned, void*>(tableRec, n, key, nl);  // class: GUESS (confidence: medium) (read, not recorded)
-                        n->next = ((Node**)tableRec->unk10)[slotIndex];
-                        ((Node**)tableRec->unk10)[slotIndex] = n;
-                        ++tableRec->unk18;
+                        n->next = ((Node**)tableRec->buckets)[slotIndex];
+                        ((Node**)tableRec->buckets)[slotIndex] = n;
+                        ++tableRec->count;
                     }
                     list = nl;
                 }
@@ -1002,8 +1002,8 @@ long long TESWorldSpace::TESObject_14030e320() {
     self->lodWater = 0;
     self->lodWaterHeight = 0;
     self->defaultWaterHeight = 0;
-    s64 modelInitResult = TESModel_SetModel(&self->unk30, 0);  // src: GUESS (low) (TESModel::SetModel, return value unused until the end)
-    self->unk188 = 0;
+    s64 modelInitResult = TESModel_SetModel(&self->model, 0);  // src: GUESS (low) (TESModel::SetModel, return value unused until the end)
+    self->worldMapData = 0;
     self->unk190 = 0;
     self->unk198 = 0x47435000u;
     self->unk19C = 0x479C4000u;

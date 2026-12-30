@@ -10,7 +10,7 @@ namespace {
 // Struct_140e19c80_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e19c80_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -26,11 +26,11 @@ namespace {
 // Struct_140e19c80_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e19c80_v8 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* provider;                        // 10  src: GUESS (low)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    unsigned char name[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int styleFlags;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e19c80_v8) == 0x28, "Struct_140e19c80_v8 layout");
@@ -56,19 +56,19 @@ extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: 
     Struct_140e19c80_v8* keyData = (Struct_140e19c80_v8*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x28, 0);
     if (keyData) {
         keyData->unk00 = GRefCountImplCore_vftable;
-        keyData->unk08 = 1;
+        keyData->refCount = 1;
         _ReadWriteBarrier();
         keyData->unk00 = DAT_141a3e5c0;
         keyData->provider = 0;
-        GString_ctor_fc9d0(&keyData->unk18);
+        GString_ctor_fc9d0(&keyData->name);
         void** r = GString_ctor_fc860((void**)&nameString, str);
         GString_ToLower((unsigned long long*)r, &lowerString);
-        GString_assign_fd1f0((unsigned long long*)&keyData->unk18, &lowerString);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull*)(lowerString & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+        GString_assign_fd1f0((unsigned long long*)&keyData->name, &lowerString);
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull*)(lowerString & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(lowerString & 0xFFFFFFFFFFFFFFFCull));
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b*)(nameString & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b*)(nameString & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(nameString & 0xFFFFFFFFFFFFFFFCull));
-        keyData->unk20 = fontFlags & 3;
+        keyData->styleFlags = fontFlags & 3;
         if (provider)
             RefCountImpl_AddRef(provider);
         void* old = keyData->provider;

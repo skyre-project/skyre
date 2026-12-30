@@ -7,10 +7,10 @@ namespace {
 // Struct_140bc4720_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc4720_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    void* entries;                        // 10  src: GUESS (medium)
+    int count;                          // 18  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 1C  src: GUESS (medium)
+    void* rootContainer;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc4720_a1) == 0x28, "Struct_140bc4720_a1 layout");
 }
@@ -37,15 +37,15 @@ extern "C" void* sub_140bc4720(Struct_140bc4720_a1* resourceCache /* src: GUESS 
         result = (*(void* (**)(void*, void*, void*))(resourceVtable + 0x30))(resource, (void*)className, savedRegistry);
         void* unk20 = result;
         if (result) {
-            int unk18 = resourceCache->unk18;
-            if (unk18 == (int)(resourceCache->unk1C & 0x3FFFFFFF)) {
-                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&resourceCache->unk10, 8);
-                unk18 = resourceCache->unk18;
+            int unk18 = resourceCache->count;
+            if (unk18 == (int)(resourceCache->capacityAndFlags & 0x3FFFFFFF)) {
+                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&resourceCache->entries, 8);
+                unk18 = resourceCache->count;
             }
-            result = resourceCache->unk10;
+            result = resourceCache->entries;
             ((void**)result)[(long long)unk18] = resource;
-            ++resourceCache->unk18;
-            resourceCache->unk20 = unk20;
+            ++resourceCache->count;
+            resourceCache->rootContainer = unk20;
         }
     }
     return result;

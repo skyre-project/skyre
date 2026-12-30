@@ -16,8 +16,8 @@ namespace {
 // Struct_140b5d830_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5d830_a1 {
     unsigned char _pad_0[0xB8];
-    Struct_140b5d830_unkB8_el* unkB8;   // B8
-    int unkC0;                          // C0
+    Struct_140b5d830_unkB8_el* slots;   // B8  src: GUESS (medium)
+    int slotCount;                          // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_140b5d830_a1) == 0xC8, "Struct_140b5d830_a1 layout");
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140b5d830_a1) == 0xC8, "Struct_140b5d830_a1 layout")
 namespace {
 // Struct_140b5d830_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5d830_e {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5d830_e) == 0x10, "Struct_140b5d830_e layout");
 }
@@ -45,9 +45,9 @@ extern "C" char DAT_1420bce08[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b5d830(Struct_140b5d830_a1* slotTable /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, __int64 payload /* src: GUESS (medium) */) {
     int slotIdx = 0;
-    __int64 n = slotTable->unkC0;
+    __int64 n = slotTable->slotCount;
     if (n > 0) {
-        char* p = (char*)slotTable->unkB8;
+        char* p = (char*)slotTable->slots;
         __int64 probed = 0;
         while (*(int*)p != key) {
             ++slotIdx;
@@ -56,19 +56,19 @@ extern "C" __int64 sub_140b5d830(Struct_140b5d830_a1* slotTable /* src: GUESS (m
             if (probed >= n)
                 goto notfound;
         }
-        slotTable->unkB8[slotIdx].unk08 = payload;
+        slotTable->slots[slotIdx].unk08 = payload;
         return 2LL * slotIdx;
     }
 notfound:
-    ArrData* d = (ArrData*)&slotTable->unkB8;
-    if (slotTable->unkC0 == (int)(d->cap & 0x3fffffffu)) {
+    ArrData* d = (ArrData*)&slotTable->slots;
+    if (slotTable->slotCount == (int)(d->cap & 0x3fffffffu)) {
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 0x10);
         payload = payload;
     }
     int idx = d->count;
     Struct_140b5d830_e* e = &((Struct_140b5d830_e*)d->data)[(__int64)idx];
     d->count = idx + 1;
-    e->unk08 = payload;
-    e->unk00 = key;
+    e->payload = payload;
+    e->key = key;
     return (__int64)(unsigned)(idx + 1);
 }

@@ -11,8 +11,8 @@ namespace {
 // Struct_140196d50_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140196d50_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long refTarget;                    // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140196d50_entry) == 0x18, "Struct_140196d50_entry layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140196d50_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140196d50_next {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140196d50_next) == 0x18, "Struct_140196d50_next layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140196d50_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140196d50_prev {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140196d50_prev) == 0x18, "Struct_140196d50_prev layout");
 }
@@ -55,17 +55,17 @@ extern "C" void sub_140196d50(Struct_140195980* self /* src: GUESS (medium) */, 
     if (self->unk90 != nullptr) {
         Struct_140196d50_entry* entry = (Struct_140196d50_entry*)((long long)self->unk90 +  // src: GUESS (low)
                                                                   (unsigned long long)(((int)self->unk74 - 1U) & hash[0]) * 0x18);  // src: GUESS (medium)
-        if (entry->unk10 != 0) {
+        if (entry->next != 0) {
             Struct_140196d50_prev* prev = 0;  // src: GUESS (medium)
             for (;;) {
                 if (*(int*)entry == *key) {
-                    Struct_140196d50_next* next = (Struct_140196d50_next*)*(int**)&entry->unk10;  // src: GUESS (medium)
+                    Struct_140196d50_next* next = (Struct_140196d50_next*)*(int**)&entry->next;  // src: GUESS (medium)
                     if ((int*)next == (int*)self->unk80) {
                         if (prev != 0)
-                            prev->unk10 = self->unk80;
+                            prev->next = self->unk80;
                         ((int*)entry)[4] = 0;
                         ((int*)entry)[5] = 0;
-                        long long v = entry->unk08;  // src: GUESS (medium)
+                        long long v = entry->refTarget;  // src: GUESS (medium)
                         if (v != 0) {
                             long pr = _InterlockedExchangeAdd((long*)(v + 8), -1);  // src: GUESS (medium)
                             if ((int)pr == 1)
@@ -74,7 +74,7 @@ extern "C" void sub_140196d50(Struct_140195980* self /* src: GUESS (medium) */, 
                     } else {
                         ((int*)entry)[4] = 0;
                         ((int*)entry)[5] = 0;
-                        long long v = entry->unk08;  // src: GUESS (medium)
+                        long long v = entry->refTarget;  // src: GUESS (medium)
                         if (v != 0) {
                             long pr = _InterlockedExchangeAdd((long*)(v + 8), -1);  // src: GUESS (medium)
                             if ((int)pr == 1)
@@ -95,15 +95,15 @@ extern "C" void sub_140196d50(Struct_140195980* self /* src: GUESS (medium) */, 
                             ((int*)entry)[1] = ((int*)next)[1];
                             ((int*)entry)[2] = ((int*)next)[2];
                             ((int*)entry)[3] = ((int*)next)[3];
-                            entry->unk10 = next->unk10;
+                            entry->next = next->next;
                         }
-                        *(int*)&next->unk10 = 0;
+                        *(int*)&next->next = 0;
                         ((int*)next)[5] = 0;
                     }
                     self->unk78 = self->unk78 + 1;  // removal counter
                     break;
                 }
-                int* link = (int*)&entry->unk10;  // src: GUESS (medium)
+                int* link = (int*)&entry->next;  // src: GUESS (medium)
                 prev = (Struct_140196d50_prev*)entry;
                 entry = (Struct_140196d50_entry*)*(int**)link;
                 if (*(int**)link == (int*)self->unk80)

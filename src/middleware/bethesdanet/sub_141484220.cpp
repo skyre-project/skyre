@@ -7,16 +7,16 @@ namespace {
 // Struct_141484220_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141484220_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long errorCode;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x1];
-    unsigned char unk11;  // 11
+    unsigned char isStarted;  // 11  src: GUESS (low)
     unsigned char _pad_12[0x26];
-    unsigned long long unk38;  // 38
+    unsigned long long receivedBytes;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x100];
-    unsigned long long unk140;  // 140
+    unsigned long long resultCode;  // 140  src: GUESS (low)
     unsigned char _pad_148[0x48];
-    unsigned long long unk190;          // 190
-    unsigned long long unk198;          // 198
+    unsigned long long operation;          // 190  src: GUESS (medium)
+    unsigned long long operationDeleter;          // 198  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141484220_a1) == 0x1A0, "Struct_141484220_a1 layout");
 }
@@ -37,15 +37,15 @@ struct HolderGuard {
 
 extern "C" void sub_141484220(char* self /* src: GUESS (medium) */) {
     sub_14130a960((void**)self);
-    if (((Struct_141484220_a1*)self)->unk11) {
+    if (((Struct_141484220_a1*)self)->isStarted) {
         uint64_t receiver = (*(uint64_t (**)(char*))(*(uint64_t*)self + 0x40))(self);
-        uint64_t receivedBytes = ((Struct_141484220_a1*)self)->unk38;
+        uint64_t receivedBytes = ((Struct_141484220_a1*)self)->receivedBytes;
         if ((*(uint64_t (**)(uint64_t))(*(uint64_t*)receiver + 0x28))(receiver) + receivedBytes == 0) {
-            if (((Struct_141484220_a1*)self)->unk190) {
-                ((Struct_141484220_a1*)self)->unk140 = ((Struct_141484220_a1*)self)->unk08;
-                HolderGuard hg{*(long long*)&((Struct_141484220_a1*)self)->unk190, *(void (**)(long long))(self + 0x198)};
-                ((Struct_141484220_a1*)self)->unk190 = 0;
-                ((Struct_141484220_a1*)self)->unk198 = 0;
+            if (((Struct_141484220_a1*)self)->operation) {
+                ((Struct_141484220_a1*)self)->resultCode = ((Struct_141484220_a1*)self)->errorCode;
+                HolderGuard hg{*(long long*)&((Struct_141484220_a1*)self)->operation, *(void (**)(long long))(self + 0x198)};
+                ((Struct_141484220_a1*)self)->operation = 0;
+                ((Struct_141484220_a1*)self)->operationDeleter = 0;
                 bnet_JobQueueSet_Push_dd9e0((char**)(self + 0x188), &hg.p);
             }
         }

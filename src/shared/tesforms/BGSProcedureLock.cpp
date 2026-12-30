@@ -19,7 +19,7 @@ namespace {
 // Struct_140476a90_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140476a90_arContext {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parameterContext;  // 10  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140476a90_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140476a90_state {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140476a90_state) == 0x10, "Struct_140476a90_state layout");
 }
@@ -107,9 +107,9 @@ void BGSProcedureLock::InitActorLocation(Struct_140476a00* arContext /* name src
 unsigned int BGSProcedureLock::InitExecState(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(140476a90);
     Struct_140476a90_state* state = (Struct_140476a90_state*)((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped owner -> Struct_1404696e0: GUESS (confidence: low), read off the code]
-    this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&state->unk08);  // BGSProcedureBase::ReleaseAndRecreate
+    this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&state->location);  // BGSProcedureBase::ReleaseAndRecreate
     *(char*)&((Struct_140469c20*)state)->unk10 = 1;
-    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, ((Struct_140476a90_arContext*)(*(char**)arContext))->unk10);  // src: GUESS (medium)
+    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, ((Struct_140476a90_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (medium)
     if (found) {
         unsigned char bit1 = (unsigned char)((unsigned char)found[8] >> 1) & 1;  // src: GUESS (medium)
         ((char*)&((Struct_140469c20*)state)->unk10)[2] = bit1;

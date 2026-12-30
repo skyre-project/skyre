@@ -8,7 +8,7 @@ namespace {
 // Struct_140c22d10_m128_u64_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c22d10_m128_u64_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char entries[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -16,12 +16,12 @@ namespace {
 // Struct_140c22d10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c22d10_a1 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char modelType;  // 02  src: GUESS (low)
     unsigned char _pad_3[0x1];
-    unsigned char unk04;  // 04
+    unsigned char strengthIndex;  // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     float limit;                        // 08  src: GUESS (low)
-    float unk0C;                        // 0C
+    float scaleFactor;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c22d10_a1) == 0x10, "Struct_140c22d10_a1 layout");
 }
@@ -45,7 +45,7 @@ extern "C" __m128* sub_140c22d10(
     __m128* pairInfo /* src: GUESS (medium) */,
     __m128** outCursor /* src: GUESS (medium) */) {
     (void)a7;
-    if (config->unk02 != 1) {
+    if (config->modelType != 1) {
         __m128 eps = _mm_castsi128_ps(_mm_set1_epi32(0x34000000));
         __m128* out = *outCursor;
         __m128 dirVecA = *dirA;
@@ -86,7 +86,7 @@ extern "C" __m128* sub_140c22d10(
 
         __m128* bodyA = (__m128*)jacobian[3].m128_u64[0];
         __m128* bodyB = (__m128*)jacobian[3].m128_u64[1];
-        __m128 c12 = _mm_set_ss(config->unk0C);
+        __m128 c12 = _mm_set_ss(config->scaleFactor);
         c12 = _mm_shuffle_ps(c12, c12, 0);
 
         __m128 bA3 = bodyA[3];
@@ -143,7 +143,7 @@ extern "C" __m128* sub_140c22d10(
             if ((_mm_movemask_ps(_mm_shuffle_ps(dchk, dchk, 0)) & 1) != 0) {
                 uint32_t idx = _InterlockedExchangeAdd(counter, 1);
                 if (idx < 0x80)
-                    *&((uint64_t*)((Struct_140c22d10_m128_u64_h*)jacobian[8].m128_u64[0])->unk08)[idx] = jacobian[7].m128_u64[0];
+                    *&((uint64_t*)((Struct_140c22d10_m128_u64_h*)jacobian[8].m128_u64[0])->entries)[idx] = jacobian[7].m128_u64[0];
             }
         }
 
@@ -154,7 +154,7 @@ extern "C" __m128* sub_140c22d10(
     } else {
         __m128* bodyA = (__m128*)jacobian[3].m128_u64[0];
         __m128* bodyB = (__m128*)jacobian[3].m128_u64[1];
-        uint8_t idx4 = config->unk04;
+        uint8_t idx4 = config->strengthIndex;
 
         __m128 posB = transformB[3];
         __m128 angA = bodyA[2];
@@ -211,7 +211,7 @@ extern "C" __m128* sub_140c22d10(
             if ((_mm_movemask_ps(_mm_shuffle_ps(echk, echk, 0)) & 1) != 0) {
                 uint32_t idx = _InterlockedExchangeAdd(counter, 1);
                 if (idx < 0x80)
-                    *&((uint64_t*)((Struct_140c22d10_m128_u64_h*)jacobian[8].m128_u64[0])->unk08)[idx] = jacobian[7].m128_u64[0];
+                    *&((uint64_t*)((Struct_140c22d10_m128_u64_h*)jacobian[8].m128_u64[0])->entries)[idx] = jacobian[7].m128_u64[0];
             }
         }
 

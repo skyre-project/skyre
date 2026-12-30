@@ -9,7 +9,7 @@ namespace {
 // Struct_1405f2830_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f2830_self {
     long long unk00;                    // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f2830_self) == 0x10, "Struct_1405f2830_self layout");
 }
@@ -24,7 +24,7 @@ struct LNode2 {
 };
 }
 extern "C" void sub_1405f2830(Struct_1405f2830_self* self, void (*cb)(void*, void*), Opaque_1405f2830_arg* arg) {
-    LNode2* node = (LNode2*)self->unk08;  // src: GUESS (medium) current node, starts at list head
+    LNode2* node = (LNode2*)self->next;  // src: GUESS (medium) current node, starts at list head
     if (node == 0) {
         self->unk00 = 0;
     } else {
@@ -33,12 +33,12 @@ extern "C" void sub_1405f2830(Struct_1405f2830_self* self, void (*cb)(void*, voi
             node = *link;  // src: GUESS (medium) advance to the next node before detaching
             *link = 0;
             if (cb == 0) {
-                LNode2* head = (LNode2*)self->unk08;  // src: GUESS (medium) node just unlinked from the head
+                LNode2* head = (LNode2*)self->next;  // src: GUESS (medium) node just unlinked from the head
                 if (head != 0) delete head;
             } else {
-                cb(self->unk08, arg);
+                cb(self->next, arg);
             }
-            self->unk08 = node;
+            self->next = node;
         } while (node != 0);
         self->unk00 = 0;
     }

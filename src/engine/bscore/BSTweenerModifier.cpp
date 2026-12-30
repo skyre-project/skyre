@@ -15,7 +15,7 @@ namespace {
 // Struct_140bbc1b0_buf_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bbc1b0_buf_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char rotation[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140bbc1b0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbc1b0_buf {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short transformOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbc1b0_buf) == 0x16, "Struct_140bbc1b0_buf layout");
 }
@@ -40,10 +40,10 @@ static_assert(sizeof(Struct_140bbc1b0_tlsCur) == 0xC, "Struct_140bbc1b0_tlsCur l
 namespace {
 // Struct_140bbc1b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbc1b0_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbc1b0_cur) == 0x18, "Struct_140bbc1b0_cur layout");
 }
@@ -63,7 +63,7 @@ struct Struct_140bbc1b0_tlsBlock {
     unsigned char _pad_0[0x8];
     unsigned long long tlsCur;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbc1b0_tlsBlock) == 0x20, "Struct_140bbc1b0_tlsBlock layout");
 }
@@ -167,10 +167,10 @@ void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src:
     SKD_FN(140bbc1b0);
     Struct_140bbc1b0_tlsBlock* tlsBlock = (Struct_140bbc1b0_tlsBlock*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) (TLS block pointer)
     Struct_140bbc1b0_cur* cur = (Struct_140bbc1b0_cur*)tlsBlock->tlsCur;  // src: GUESS (medium) (TLS record cursor)
-    if ((unsigned long long)cur < tlsBlock->unk18) {
-        cur->unk00 = str_TtBSTweenerModifier;
-        cur->unk08 = __rdtsc();
-        tlsBlock->tlsCur = (unsigned long long)&cur->unk10;
+    if ((unsigned long long)cur < tlsBlock->bufferEnd) {
+        cur->label = str_TtBSTweenerModifier;
+        cur->timeStamp = __rdtsc();
+        tlsBlock->tlsCur = (unsigned long long)&cur->nextEntry;
     }
     float denom = this->duration;  // src: GUESS (medium) (divisor for the progress ratio)
     __m128 blend = _mm_setzero_ps();  // src: GUESS (medium) (clamped blend factor)
@@ -183,7 +183,7 @@ void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src:
     if (this->tweenPosition) {
         __m128 blendSplat = _mm_shuffle_ps(blend, blend, 0);  // src: GUESS (medium) (blend broadcast to all lanes)
         Struct_140bbc1b0_buf* buf = (Struct_140bbc1b0_buf*)*(char**)inOut;  // src: GUESS (medium) (output buffer base)
-        *(__m128*)((char*)buf + buf->unk14) = _mm_add_ps(
+        *(__m128*)((char*)buf + buf->transformOffset) = _mm_add_ps(
             _mm_mul_ps(_mm_sub_ps(*(__m128*)kVec4_1_copy2, blendSplat), *(__m128*)&this->startTransform),
             _mm_mul_ps(*(__m128*)&this->targetPosition, blendSplat));
     }
@@ -191,12 +191,12 @@ void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src:
         __m128 blendOut;  // src: GUESS (medium) (secondary blend result)
         ::QuaternionNlerp_bc2e0(this, (char*)&this->startTransformRotation[0], (char*)&this->targetRotation[0], _mm_cvtss_f32(blend), &blendOut);  // retail: the blend factor in xmm3 (was the TLS pointer)
         Struct_140bbc1b0_buf* buf = (Struct_140bbc1b0_buf*)*(char**)inOut;  // src: GUESS (low)
-        *(__m128*)&((Struct_140bbc1b0_buf_b*)((char*)buf + buf->unk14))->unk10[0] = blendOut;
+        *(__m128*)&((Struct_140bbc1b0_buf_b*)((char*)buf + buf->transformOffset))->rotation[0] = blendOut;
     }
     void* tlsRet = TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) (TLS block, reused for exit record)
     Struct_140bbc1b0_tlsBlock* tlsRecord = (Struct_140bbc1b0_tlsBlock*)tlsRet;  // src: GUESS (medium) (TLS record block)
     Struct_140bbc1b0_tlsCur* tlsCur = (Struct_140bbc1b0_tlsCur*)tlsRecord->tlsCur;  // src: GUESS (medium) (TLS record cursor)
-    if ((unsigned long long)tlsCur < tlsRecord->unk18) {
+    if ((unsigned long long)tlsCur < tlsRecord->bufferEnd) {
         *(void**)tlsCur = str_Et;
         tlsRet = (void*)__rdtsc();
         tlsCur->tlsRet = (unsigned)(unsigned long long)tlsRet;

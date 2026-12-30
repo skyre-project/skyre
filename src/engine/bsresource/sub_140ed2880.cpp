@@ -11,9 +11,9 @@ namespace {
 // Struct_140ed2880_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed2880_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdds[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemoves[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed2880_self_2) == 0x50, "Struct_140ed2880_self_2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140ed2880_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed2880_self {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed2880_self) == 0x51, "Struct_140ed2880_self layout");
 }
@@ -79,12 +79,12 @@ __forceinline void EraseOne(Arr* c, unsigned idx) {
 }
 }
 extern "C" void sub_140ed2880(Struct_140ed2880_self* self, Opaque_140ed2880_setArg* setArg /* src: GUESS (medium) */) {
-    LockGuard g((char*)((Struct_140ed2880_self_2*)self)->unk48);  // src: GUESS (medium)
-    char old = self->unk50;  // src: GUESS (medium)
-    self->unk50 = 1;
+    LockGuard g((char*)((Struct_140ed2880_self_2*)self)->lock);  // src: GUESS (medium)
+    char old = self->isNotifying;  // src: GUESS (medium)
+    self->isNotifying = 1;
     Arr* act = (Arr*)self;  // src: GUESS (medium)
-    Arr* padd = (Arr*)((Struct_140ed2880_self_2*)self)->unk18;  // src: GUESS (medium)
-    Arr* prem = (Arr*)((Struct_140ed2880_self_2*)self)->unk30;  // src: GUESS (medium)
+    Arr* padd = (Arr*)((Struct_140ed2880_self_2*)self)->pendingAdds;  // src: GUESS (medium)
+    Arr* prem = (Arr*)((Struct_140ed2880_self_2*)self)->pendingRemoves;  // src: GUESS (medium)
     if (!old && padd->size) {
         unsigned n = padd->size;  // src: GUESS (medium)
         if (n) {
@@ -109,7 +109,7 @@ extern "C" void sub_140ed2880(Struct_140ed2880_self* self, Opaque_140ed2880_setA
             } while (end != e);
         }
     }
-    self->unk50 = old;
+    self->isNotifying = old;
     if (!old && prem->size) {
         unsigned m = prem->size;  // src: GUESS (medium)
         if (m) {

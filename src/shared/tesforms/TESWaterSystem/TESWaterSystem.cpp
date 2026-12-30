@@ -114,7 +114,7 @@ namespace {
 // Struct_14052dc00_AsGeometry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14052dc00_AsGeometry {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (low) (field of BSGeometry)
 };
 }
 
@@ -290,8 +290,8 @@ namespace {
 // Struct_14052dc00_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052dc00_helper {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x80];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk88;                 // 88
+    unsigned char refCount[0x80];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int shaderFlags;                 // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052dc00_helper) == 0x8C, "Struct_14052dc00_helper layout");
 }
@@ -328,9 +328,9 @@ namespace {
 struct Struct_14052dc00_obj {
     Struct_14052dc00_unk00* unk00;  // 00
     unsigned char _pad_8[0x64];
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
+    unsigned int positionX;                 // 6C  src: GUESS (low)
+    unsigned int positionY;                 // 70  src: GUESS (low)
+    unsigned int positionZ;                 // 74  src: GUESS (low)
     unsigned char _pad_78[0xA0];
     void* helper;  // 118  src: GUESS (medium)
 };
@@ -1847,13 +1847,13 @@ char* TESWaterSystem::CreateWaterObject(unsigned* position /* src: GUESS (high) 
         obj = (Struct_14052dc00_obj*)NiObject_Clone_dc920(factory, &desc);
     }
     if (obj) {
-        obj->unk6C = position[0];
-        obj->unk70 = position[1];
-        obj->unk74 = position[2];
+        obj->positionX = position[0];
+        obj->positionY = position[1];
+        obj->positionZ = position[2];
         this->waterRoot->AttachChild((NiAVObject*)obj, true);
         Struct_14052dc00_helper* helper;  // src: GUESS (medium)
         if (((NiObject*)obj)->AsGeometry())  // class: RECORDED (receiver seen in the original game)
-            helper = (Struct_14052dc00_helper*)((Struct_14052dc00_AsGeometry*)(((NiObject*)obj)->AsGeometry()))->unk128;  // class: GUESS (confidence: medium) (read, not recorded)
+            helper = (Struct_14052dc00_helper*)((Struct_14052dc00_AsGeometry*)(((NiObject*)obj)->AsGeometry()))->shaderProperty;  // class: GUESS (confidence: medium) (read, not recorded)
         else
             helper = 0;
         if (!helper) {
@@ -1862,13 +1862,13 @@ char* TESWaterSystem::CreateWaterObject(unsigned* position /* src: GUESS (high) 
             helper = (Struct_14052dc00_helper*)h;
             NiRefObject* oldHelper = (NiRefObject*)obj->helper;  // src: GUESS (medium)
             if ((char*)oldHelper != (char*)helper) {
-                if (helper) _InterlockedIncrement((volatile long*)&helper->unk08);
+                if (helper) _InterlockedIncrement((volatile long*)&helper->refCount);
                 obj->helper = helper;
                 if (oldHelper && _InterlockedExchangeAdd((volatile long*)&oldHelper->_refCount, -1) == 1)
                     oldHelper->DeleteThis();
             }
         }
-        helper->unk88 |= 1u;
+        helper->shaderFlags |= 1u;
         struct {
             float a;
             int b;

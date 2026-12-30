@@ -18,9 +18,9 @@ namespace {
 // Struct_140d13360_a3: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d13360_a3 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
     unsigned char _pad_500[0x20];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d13360_strNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d13360_strNode {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13360_strNode) == 0x14, "Struct_140d13360_strNode layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d13360_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d13360_s {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13360_s) == 0x14, "Struct_140d13360_s layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140d13360_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13360_holder {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13360_holder) == 0x14, "Struct_140d13360_holder layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140d13360_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d13360_cur {
     void* name;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* nativeFunction;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13360_cur) == 0x10, "Struct_140d13360_cur layout");
 }
@@ -93,16 +93,16 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* owner /* src: GUE
     (void)(void*)a1;
     Struct_140d13360_holder* holder = (Struct_140d13360_holder*)GASGlobalContext_GetPrototype((char*)*stringContext, 7);
     if (holder)
-        holder->unk10 = (holder->unk10 + 1u) & 0x8fffffffu;
+        holder->refCount = (holder->refCount + 1u) & 0x8fffffffu;
 
     if (*tbl) {
         Struct_140d13360_cur* cur = (Struct_140d13360_cur*)tbl;
         size_t idx = 0;
         do {
-            void* heap = ((Struct_140d13360_a3*)(*stringContext))->unk520;
+            void* heap = ((Struct_140d13360_a3*)(*stringContext))->heap;
             typedef void** (*AllocFn)(void*, size_t, size_t);
             void** mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
-            char* fnObj = mem ? (char*)GASCFunctionObject_ctor_16100(mem, stringContext, (char*)holder, cur->unk08) : nullptr;
+            char* fnObj = mem ? (char*)GASCFunctionObject_ctor_16100(mem, stringContext, (char*)holder, cur->nativeFunction) : nullptr;
 
             FuncWrap wrap;
             wrap.flags = 0;
@@ -118,17 +118,17 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* owner /* src: GUE
                 ++len;
             } while (name[len] != 0);
 
-            char* pool = ((Struct_140d13360_a3*)(*stringContext))->unk4F8;
+            char* pool = ((Struct_140d13360_a3*)(*stringContext))->stringManager;
             Obj* strNode = (Obj*)GASStringManager_CreateConstStringNode(pool, name, len, 0);
             Obj* strSlot = strNode;
-            ++((Struct_140d13360_strNode*)strNode)->unk10;
+            ++((Struct_140d13360_strNode*)strNode)->refCount;
 
             void* target = &owner->objectInterfaceVtable;
             typedef void (*SetMemberFn)(void*, void**, Obj**, unsigned char*, void*);
             (*(SetMemberFn*)(*(char**)target + 0x50))(target, stringContext, &strSlot, val, flag);
 
             Obj* s = strSlot;
-            if (((Struct_140d13360_s*)s)->unk10 += -1, ((Struct_140d13360_s*)s)->unk10 == 0)
+            if (((Struct_140d13360_s*)s)->refCount += -1, ((Struct_140d13360_s*)s)->refCount == 0)
                 GASStringNode_ReleaseNode(s);
 
             GASValue_dtor((char*)val);

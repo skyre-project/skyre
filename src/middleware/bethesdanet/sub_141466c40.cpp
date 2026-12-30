@@ -9,12 +9,12 @@ struct Struct_141466c40_p {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* hostName;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    long long unk38;  // 38
+    long long hostNameEnd;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned char unk48[0x100];         // 48  src: SHAPE (embedded object: address only)
-    unsigned short unk148;              // 148
+    unsigned char hostStorage[0x100];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned short port;              // 148  src: GUESS (low)
     unsigned char _pad_14A[0x6];
     unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
     unsigned long long unk158;          // 158
@@ -36,10 +36,10 @@ extern "C" void sub_141466c40(Struct_141466c40_p* p) {
     Tmp socketHolder;
     char taskStorage[16];
     void* unk18 = p->unk18;
-    void* unk28 = p->unk28;
-    if (!((p->unk38 - (long long)unk28) >> 1))
-        unk28 = &p->unk48;
+    void* unk28 = p->hostName;
+    if (!((p->hostNameEnd - (long long)unk28) >> 1))
+        unk28 = &p->hostStorage;
     void* proxyResult = (*(void* (**)(void*, void*, void*, unsigned short, void*, unsigned long long))(*(char**)unk18 + 8))(
-        unk18, taskStorage, unk28, p->unk148, &p->unk150, p->unk158);
+        unk18, taskStorage, unk28, p->port, &p->unk150, p->unk158);
     bnet_MoveListNode_Locked(&p->unk168, proxyResult);
 }

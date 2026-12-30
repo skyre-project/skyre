@@ -6,13 +6,13 @@ namespace {
 // Struct_141262c60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141262c60_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* itemsBegin;                        // 08  src: GUESS (low)
+    void* itemsEnd;                        // 10  src: GUESS (low)
+    void* itemsCapacity;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0xD0];
-    void* unkF0;                        // F0
-    void* unkF8;                        // F8
-    void* unk100;                       // 100
+    void* entriesBegin;                        // F0  src: GUESS (low)
+    void* entriesEnd;                        // F8  src: GUESS (low)
+    void* entriesCapacity;                       // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141262c60_a1) == 0x108, "Struct_141262c60_a1 layout");
 }
@@ -23,24 +23,24 @@ extern "C" void* DAT_143356370;
 extern "C" void sub_141262c60(void* p) {
     if (!p) return;
     Struct_141262c60_a1* catalogRecord = (Struct_141262c60_a1*)p;
-    void* unkF0 = catalogRecord->unkF0;
+    void* unkF0 = catalogRecord->entriesBegin;
     if (unkF0) {
         if (g_bnet_ModDetails_dtor_pItem) {
             void* fp = g_bnet_ModDetails_dtor_ptr;
             if (fp) ((void (*)(void*))fp)(unkF0);
         }
-        catalogRecord->unkF0 = 0;
-        catalogRecord->unkF8 = 0;
-        catalogRecord->unk100 = 0;
+        catalogRecord->entriesBegin = 0;
+        catalogRecord->entriesEnd = 0;
+        catalogRecord->entriesCapacity = 0;
     }
-    void* unk08 = catalogRecord->unk08;
+    void* unk08 = catalogRecord->itemsBegin;
     if (unk08) {
         if (g_bnet_ModDetails_dtor_pItem) {
             void* fp = g_bnet_ModDetails_dtor_ptr;
             if (fp) ((void (*)(void*))fp)(unk08);
         }
-        catalogRecord->unk08 = 0;
-        catalogRecord->unk10 = 0;
-        catalogRecord->unk18 = 0;
+        catalogRecord->itemsBegin = 0;
+        catalogRecord->itemsEnd = 0;
+        catalogRecord->itemsCapacity = 0;
     }
 }

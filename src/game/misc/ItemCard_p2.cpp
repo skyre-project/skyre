@@ -30,31 +30,31 @@ namespace {
 // Struct_1409472c0_spell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409472c0_spell {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char description[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1409472c0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409472c0_unk10 {
     unsigned char _pad_0[0xC4];
-    unsigned int unkC4;  // C4
+    unsigned int actorValue;  // C4  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1409472c0_ammoForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409472c0_ammoForm {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x30];          // E8  src: SHAPE (embedded object: address only)
-    unsigned char unk118;               // 118
+    unsigned char description[0x30];          // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char ammoFlags;               // 118  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1409472c0_bookForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409472c0_bookForm {
     unsigned char _pad_0[0x110];
-    unsigned char unk110;  // 110
+    unsigned char bookFlags;  // 110  src: GUESS (medium)
     unsigned char _pad_111[0x17];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char description[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 // Opaque_1409472c0_effItem: an object the code only passes on; src: SHAPE (class not known)
@@ -63,7 +63,7 @@ namespace {
 // Struct_1409472c0_ingrForm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409472c0_ingrForm {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     unsigned int numEffects;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0xA4];
@@ -357,7 +357,7 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
         SetMember((char*)self, "damage", val);
 
         Struct_1409472c0_ammoForm* ammoForm = (Struct_1409472c0_ammoForm*)formAndExtra[0];
-        TESDescription_GetDescriptionFormatted(&ammoForm->unkE8, &self->infoText, g_strFontFaceEverywhereMediumFontSize20Color, g_strFont, nullptr, 0x43534544);
+        TESDescription_GetDescriptionFormatted(&ammoForm->description, &self->infoText, g_strFontFaceEverywhereMediumFontSize20Color, g_strFont, nullptr, 0x43534544);
 
         val.SetNumber(kDouble_100);
         SetMember((char*)self, "charge", val);
@@ -367,7 +367,7 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
         TESObjectWEAP* eqWeap = ((PlayerCharacter*)g_pPlayer)->GetCurrentWeapon((unsigned long long)nullptr);
         if (eqWeap) {
             uint8_t weapType = eqWeap->weaponData.animationType;
-            bool isBolt = (ammoForm->unk118 & 4) != 0;
+            bool isBolt = (ammoForm->ammoFlags & 4) != 0;
             if ((weapType == 7 && !isBolt) || (weapType == 9 && isBolt)) {
                 TempBuffer buf;
                 float dmgChange = 0.0f;
@@ -426,7 +426,7 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
         SetMember((char*)self, costKey, val);
 
         Struct_140155440* eff = (Struct_140155440*)magicForm->GetCostliestEffectItem(5, 0);
-        uint32_t av = ((Struct_1409472c0_unk10*)eff->unk10)->unkC4;
+        uint32_t av = ((Struct_1409472c0_unk10*)eff->unk10)->actorValue;
         int potionType = 2;
         if (av == 0x18 || av == 0x1B || av == 0x9B)
             potionType = 0;
@@ -443,10 +443,10 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
     }
     case 0x1B: {
         Struct_1409472c0_bookForm* bookForm = (Struct_1409472c0_bookForm*)formAndExtra[0];
-        if ((bookForm->unk110 & 4) != 0) {
+        if ((bookForm->bookFlags & 4) != 0) {
             itemType = 6;
             Struct_1409472c0_spell* spell = (Struct_1409472c0_spell*)sub_14027ff40(bookForm);
-            TESDescription_GetDescriptionFormatted(&spell->unkB0, &self->infoText, g_strFontFaceEverywhereMediumFontSize20Color, g_strFont, nullptr, 0x43534544);
+            TESDescription_GetDescriptionFormatted(&spell->description, &self->infoText, g_strFontFaceEverywhereMediumFontSize20Color, g_strFont, nullptr, 0x43534544);
             if (self->infoText.size == 0)
                 ItemCardUpdater_BuildEffectsString(self, spell, &self->infoText);
             ItemCard_ExpandSurvivalTags(&self->infoText);
@@ -458,7 +458,7 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
         } else {
             itemType = 4;
             ScopedBSStr descStr;
-            TESDescription_GetDescription((char*)&bookForm->unk128, &descStr, (char*)bookForm, 0x4D414E43);
+            TESDescription_GetDescription((char*)&bookForm->description, &descStr, (char*)bookForm, 0x4D414E43);
             const char* desc = descStr.data ? descStr.data : str_Empty_19;
             val.SetString(desc);
             SetMember((char*)self, "description", val);
@@ -479,7 +479,7 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
         for (uint32_t i = 0; i < numEffects; ++i) {
             int32_t mask = ingrForm->mask;
             if (_bittest((const long*)&mask, i)) {
-                Opaque_1409472c0_effItem* effItem = (Opaque_1409472c0_effItem*)*(char**)((char*)ingrForm->unk58 + i * 8);
+                Opaque_1409472c0_effItem* effItem = (Opaque_1409472c0_effItem*)*(char**)((char*)ingrForm->effects + i * 8);
                 Struct_14020d100* baseEff = (Struct_14020d100*)EffectItem_GetEffectName((char*)effItem);
                 const char* effName = SkipIDTagPrefix((char**)baseEff);
                 val.SetString(effName);

@@ -65,7 +65,7 @@ namespace {
 // Struct_140f9ddc0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9ddc0_dst {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float unk58;                        // 58
     unsigned char _pad_5C[0xC];
     unsigned int unk68;                 // 68
@@ -300,7 +300,7 @@ __int64 BSPSysHavokUpdateModifier::Initialize(Struct_140fa1eb0* ctx /* src: GUES
     dst->unk6C = srcVec[0];
     dst->unk70 = srcVec[1];
     dst->unk74 = srcVec[2];
-    _mm_storeu_ps((float*)&dst->unk48, _mm_loadu_ps((float*)NiMatrix3_IDENTITY));
+    _mm_storeu_ps((float*)&dst->rotation, _mm_loadu_ps((float*)NiMatrix3_IDENTITY));
     _mm_storeu_ps(&dst->unk58, _mm_loadu_ps((float*)g_Sun_Update_float));
     dst->unk68 = g_Sun_Update_float_2;
     NiPSysRotationModifier* ctrl = this->rotationModifier;  // src: GUESS (low)

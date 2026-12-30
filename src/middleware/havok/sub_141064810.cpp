@@ -34,8 +34,8 @@ namespace {
 // Struct_141064810_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141064810_base {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    long long unk08;                    // 08
+    int broadPhaseKey;                          // 04  src: GUESS (low)
+    long long broadPhaseValue;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x4];
     unsigned int unk14;  // 14
 };
@@ -45,7 +45,7 @@ namespace {
 // Struct_141064810_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141064810_a {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* childEntries;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141064810_a) == 0x38, "Struct_141064810_a layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_141064810_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141064810_e {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* userObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141064810_e) == 0x18, "Struct_141064810_e layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_141064810_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141064810_info {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141064810_info) == 0x1C, "Struct_141064810_info layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_141064810_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141064810_t {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int materialId;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141064810_t) == 0x24, "Struct_141064810_t layout");
 }
@@ -81,9 +81,9 @@ namespace {
 // Struct_141064810_tg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141064810_tg {
     unsigned char _pad_0[0x70];
-    unsigned short unk70;  // 70
+    unsigned short keyCount;  // 70  src: GUESS (low)
     unsigned char _pad_72[0x6];
-    void* unk78;  // 78
+    void* keys;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141064810_tg) == 0x80, "Struct_141064810_tg layout");
 }
@@ -146,7 +146,7 @@ extern "C" void sub_141064810(bhkCharRigidBodyController* self, unsigned char en
     bhkRefObject* node = (bhkRefObject*)bhkCharacterController_GetCurrentShape(self);
     if (!node) return;
     Struct_141064810_info* info = (Struct_141064810_info*)node->referencedObject;
-    if (!info || info->unk18 != 9) return;
+    if (!info || info->shapeType != 9) return;
     void* owner = vcall(self, 0x78);
     void* ctx = owner ? vcall(owner, 0x140) : 0;
     CtxLock lock(ctx);
@@ -161,20 +161,20 @@ extern "C" void sub_141064810(bhkCharRigidBodyController* self, unsigned char en
         for (unsigned i = 0; n; i++, off += 0x20, n--) {
             Struct_141064810_a* a = (Struct_141064810_a*)node->referencedObject;
             if (!a) continue;
-            Struct_141064810_e* e = (Struct_141064810_e*)*(char**)(a->unk30 + off);
+            Struct_141064810_e* e = (Struct_141064810_e*)*(char**)(a->childEntries + off);
             if (!e) continue;
-            Struct_141064810_t* t = (Struct_141064810_t*)e->unk10;
+            Struct_141064810_t* t = (Struct_141064810_t*)e->userObject;
             if (!t) continue;
-            if (t->unk20 != g_bhkCollisionFilter_isCollisionEnabled_7c720_data) continue;
+            if (t->materialId != g_bhkCollisionFilter_isCollisionEnabled_7c720_data) continue;
             if (en) {
                 hkpListShape_enableChild(arr, i);
             } else {
                 BitArray_ClearBit(arr, i);
                 Struct_141064810_tg* tg = (Struct_141064810_tg*)vcall(self, 0x80);
-                char* base = (char*)tg->unk78;
-                if (base && (int)i < tg->unk70) {
-                    ((Struct_141064810_base*)((char*)base + off))->unk04 = 0x7fff0000;
-                    ((Struct_141064810_base*)((char*)base + off))->unk08 = 0x7fff0000;
+                char* base = (char*)tg->keys;
+                if (base && (int)i < tg->keyCount) {
+                    ((Struct_141064810_base*)((char*)base + off))->broadPhaseKey = 0x7fff0000;
+                    ((Struct_141064810_base*)((char*)base + off))->broadPhaseValue = 0x7fff0000;
                     *(long long*)&((Struct_141064810_base*)((char*)base + off))->unk14 = 0;
                 }
             }

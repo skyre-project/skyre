@@ -14,7 +14,7 @@ namespace {
 // Struct_140225e20_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140225e20_found {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long baseRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140225e20_found) == 0x10, "Struct_140225e20_found layout");
 }
@@ -35,7 +35,7 @@ namespace {
 struct Struct_140225e20_node {
     Struct_140225e20_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140225e20_owner* unk10;  // 10
+    Struct_140225e20_owner* parent;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140225e20_node) == 0x18, "Struct_140225e20_node layout");
 }
@@ -46,8 +46,8 @@ struct Struct_140225e20_query {
     unsigned char _pad_0[0x10];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* target;                        // 18  src: GUESS (medium)
+    unsigned int targetIndex;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     int flags;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -66,7 +66,7 @@ extern "C" __int64 sub_140225e20(Struct_140225e20_node* node /* src: GUESS (medi
         found = (*(__int64 (**)(void*))(node->unk00)->unk10)(node);
         if (!found) goto L6;
         while ((char*)found != g_strWeaponObject) {
-            found = ((Struct_140225e20_found*)found)->unk08;
+            found = ((Struct_140225e20_found*)found)->baseRtti;
             if (!found) goto L6;
         }
         return found;  // src: GUESS (low)
@@ -74,12 +74,12 @@ extern "C" __int64 sub_140225e20(Struct_140225e20_node* node /* src: GUESS (medi
         flags = query->flags;
     }
     if ((flags & 2) != 0) {
-        void* child = node->unk10;  // src: GUESS (medium)
+        void* child = node->parent;  // src: GUESS (medium)
         if (child) {
             found = (*(__int64 (**)(void*))(*(char**)child + 0x10))(child);
             if (found) {
                 while ((char*)found != BSFadeNode_ms_RTTI) {
-                    found = ((Struct_140225e20_found*)found)->unk08;
+                    found = ((Struct_140225e20_found*)found)->baseRtti;
                     if (!found) goto L12;
                 }
                 return found;  // src: GUESS (low)
@@ -88,7 +88,7 @@ extern "C" __int64 sub_140225e20(Struct_140225e20_node* node /* src: GUESS (medi
             flags = query->flags;
         }
         if ((flags & 2) != 0) {
-            Struct_140225e20_owner* owner = node->unk10;  // src: GUESS (medium)
+            Struct_140225e20_owner* owner = node->parent;  // src: GUESS (medium)
             if (owner) {
                 char* token = owner->token;  // src: GUESS (medium)
                 if (token) {
@@ -107,8 +107,8 @@ extern "C" __int64 sub_140225e20(Struct_140225e20_node* node /* src: GUESS (medi
         }
     }
     count = query->count;  // src: GUESS (medium)
-    if (count == query->unk20)
-        query->unk18 = node;
+    if (count == query->targetIndex)
+        query->target = node;
     found = (unsigned int)(count + 1);
     query->count = found;
     return found;  // src: GUESS (low)

@@ -10,7 +10,7 @@ namespace {
 // Struct_1404deb40_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404deb40_target {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1404deb40_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404deb40_tempRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404deb40_tempRef) == 0x10, "Struct_1404deb40_tempRef layout");
@@ -28,8 +28,8 @@ namespace {
 // Struct_1404deb40_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404deb40_list {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -64,7 +64,7 @@ extern "C" unsigned sub_1404deb40(void** owner /* src: GUESS (medium) */, Struct
     if (!count) goto LABEL_9;
     tempRef = (Struct_1404deb40_tempRef*)target;
     while (foundIndex == 0xFFFFFFFF) {
-        if (((char**)list->unk08)[i] == target)
+        if (((char**)list->entries)[i] == target)
             foundIndex = i;
         if (++i >= count) {
             if (foundIndex != 0xFFFFFFFF)
@@ -77,18 +77,18 @@ LABEL_9:
     // not found: append through the array's allocator
     allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocCtx[1] = list;
-    slot = BSTArrayBase_AddUninitialized(&list->count, allocCtx, list->unk10, 8);
+    slot = BSTArrayBase_AddUninitialized(&list->count, allocCtx, list->capacity, 8);
     if (slot != 0xFFFFFFFF) {
-        ((char**)list->unk08)[slot] = target;
+        ((char**)list->entries)[slot] = target;
         tempRef = (Struct_1404deb40_tempRef*)target;
         if (target)
-            _InterlockedIncrement((volatile long*)&((Struct_1404deb40_target*)target)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1404deb40_target*)target)->refCount[0]);
     }
     tempRef = (Struct_1404deb40_tempRef*)target;
     added = 1;
 LABEL_15:
     // drop the temporary reference; destroy when it was the last one
-    if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->unk08, -1) == 1)
+    if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->refCount, -1) == 1)
         ((PolymorphicObject*)tempRef)->DeletingDtor(1);
     return added;  // src: GUESS (low)
 }

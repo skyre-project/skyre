@@ -334,9 +334,9 @@ namespace {
 // Struct_140ee8040_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee8040_handler {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int currentPos;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee8040_handler) == 0x20, "Struct_140ee8040_handler layout");
 }
@@ -344,11 +344,11 @@ namespace {
 // Struct_140ee8040_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee8040_base {
     unsigned char _pad_0[0xD0];
-    int unkD0;  // D0
+    int groupsCapacity;  // D0  src: GUESS (low)
     unsigned char _pad_D4[0x4];
     void* table;  // D8  src: GUESS (low)
     unsigned char _pad_E0[0x18];
-    int unkF8;  // F8
+    int groupCount;  // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x1A4];
     void* handler;  // 2A0  src: GUESS (low)
 };
@@ -1191,20 +1191,20 @@ int NiStream::SaveObjectGroups() {
     Struct_140ee8040_base* self = (Struct_140ee8040_base*)this;
     Struct_140ee8040_base* base = self;  // src: GUESS (medium) alias of self for byte-offset access
     Struct_140ee8040_handler* handler = (Struct_140ee8040_handler*)base->handler;  // src: GUESS (low) sub-object whose +8 accumulates the sums
-    int lastIndex = base->unkF8 - 1;  // src: GUESS (medium) index of final table entry
+    int lastIndex = base->groupCount - 1;  // src: GUESS (medium) index of final table entry
     int elemSize = 4;  // src: GUESS (medium) element size passed to the vfunc
     int index = lastIndex;  // src: GUESS (medium) index value passed to the vfunc
-    int delta = (((int (*)(void*, int*, int, int*, int))handler->unk18))(handler, &index, 4, &elemSize, 1);  // src: GUESS (low) vfunc+0x18 result
-    handler->unk08 += delta;
-    for (unsigned idx = 1; idx < (unsigned int)base->unkF8; ++idx) {
+    int delta = (((int (*)(void*, int*, int, int*, int))handler->writeFn))(handler, &index, 4, &elemSize, 1);  // src: GUESS (low) vfunc+0x18 result
+    handler->currentPos += delta;
+    for (unsigned idx = 1; idx < (unsigned int)base->groupCount; ++idx) {
         char* table = (char*)&base->table;  // src: GUESS (medium) entry table, inline or heap-allocated
-        if (base->unkD0 >= 0)  // heap-allocated when the flag at +0xD0 is non-negative
+        if (base->groupsCapacity >= 0)  // heap-allocated when the flag at +0xD0 is non-negative
             table = (char*)base->table;
         Struct_140ee8040_handler* target = (Struct_140ee8040_handler*)base->handler;  // src: GUESS (low) sub-object whose +8 accumulates the sums
         elemSize = 4;
         index = **(int**)(table + 8 * idx);
-        delta = (((int (*)(void*, int*, int, int*, int))target->unk18))(target, &index, 4, &elemSize, 1);
-        target->unk08 += delta;
+        delta = (((int (*)(void*, int*, int, int*, int))target->writeFn))(target, &index, 4, &elemSize, 1);
+        target->currentPos += delta;
     }
     return delta;  // src: GUESS (low) last vfunc result
 }

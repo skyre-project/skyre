@@ -13,7 +13,7 @@ namespace {
 struct Struct_1415e3340_lastNode {
     long long lastNode;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x11];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_1415e3340_lastNode) == 0x20, "Struct_1415e3340_lastNode layout");
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_1415e3340_lastNode) == 0x20, "Struct_1415e3340_lastN
 namespace {
 // Struct_1415e3340_treeHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3340_treeHead {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long leftmost;                    // 00  src: GUESS (medium)
+    long long parent;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e3340_treeHead) == 0x10, "Struct_1415e3340_treeHead layout");
 }
@@ -33,9 +33,9 @@ namespace {
 struct Struct_1415e3340_up {
     unsigned char _pad_0[0x8];
     long long next;                    // 08  src: GUESS (medium)
-    long long unk10;                    // 10
+    long long right;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_1415e3340_up) == 0x20, "Struct_1415e3340_up layout");
@@ -73,7 +73,7 @@ extern "C" void sub_1415e3340(Struct_1415e3340_lastNode* lastNode /* src: GUESS 
 
     // tree walk: treeHead is the sentinel head, node is the current tree node
     Struct_1415e3340_treeHead* treeHead = (Struct_1415e3340_treeHead*)g_pMapNode.head;  // src: GUESS (medium)
-    long long* node = (long long*)treeHead->unk00;  // src: GUESS (medium)
+    long long* node = (long long*)treeHead->leftmost;  // src: GUESS (medium)
     while (node != (long long*)treeHead) {
         long long value = node[8];  // src: GUESS (medium)
         if (value) {
@@ -82,11 +82,11 @@ extern "C" void sub_1415e3340(Struct_1415e3340_lastNode* lastNode /* src: GUESS 
             treeHead = (Struct_1415e3340_treeHead*)g_pMapNode.head;
         }
         Struct_1415e3340_lastNode* right = (Struct_1415e3340_lastNode*)node[2];  // src: GUESS (medium)
-        if (right->unk19) {
+        if (right->isNil) {
             // right child is nil: climb to the ancestor
             Struct_1415e3340_up* up = (Struct_1415e3340_up*)node[1];  // src: GUESS (medium)
-            while (!up->unk19) {
-                if (node != (long long*)up->unk10)
+            while (!up->isNil) {
+                if (node != (long long*)up->right)
                     break;
                 node = (long long*)up;
                 up = (Struct_1415e3340_up*)up->next;
@@ -95,11 +95,11 @@ extern "C" void sub_1415e3340(Struct_1415e3340_lastNode* lastNode /* src: GUESS 
         } else {
             // right child exists: descend to its leftmost node
             node = (long long*)right;
-            for (lastNode = (Struct_1415e3340_lastNode*)right->lastNode; !lastNode->unk19; lastNode = (Struct_1415e3340_lastNode*)lastNode->lastNode)
+            for (lastNode = (Struct_1415e3340_lastNode*)right->lastNode; !lastNode->isNil; lastNode = (Struct_1415e3340_lastNode*)lastNode->lastNode)
                 node = (long long*)lastNode;
         }
     }
-    std_Tree_Erase_243b0(lastNode, (void*)treeHead->unk08);
+    std_Tree_Erase_243b0(lastNode, (void*)treeHead->parent);
     g_pMapNode.head[1] = (long long)treeHead;
     *g_pMapNode.head = (long long)treeHead;
     g_pMapNode.head[2] = (long long)treeHead;

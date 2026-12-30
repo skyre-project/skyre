@@ -408,18 +408,18 @@ namespace {
 // Struct_1405d1570_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d1570_entry {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* spell;                        // 40  src: GUESS (medium)
+    void* effect;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x2C];
-    unsigned int unk7C;  // 7C
+    unsigned int effectFlags;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d1570_entry) == 0x80, "Struct_1405d1570_entry layout");
 }
 namespace {
 // Struct_1405d1570_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d1570_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* activeEffect;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d1570_node) == 0x10, "Struct_1405d1570_node layout");
 }
@@ -478,14 +478,14 @@ namespace {
 // Struct_1405d3000_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d3000_other {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* effect;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d3000_other) == 0x50, "Struct_1405d3000_other layout");
 }
 namespace {
 // Struct_1405d3000_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d3000_cursor {
-    void* unk00;                        // 00
+    void* activeEffect;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d3000_cursor) == 0x10, "Struct_1405d3000_cursor layout");
@@ -494,12 +494,12 @@ namespace {
 // Struct_1405d3000_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d3000_node {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* spell;                        // 40  src: GUESS (low) (field of ActiveEffect)
+    void* effect;                        // 48  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_50[0x20];
-    unsigned int unk70;  // 70
+    unsigned int elapsedSeconds;  // 70  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_74[0x8];
-    unsigned int unk7C;  // 7C
+    unsigned int flags;  // 7C  src: GUESS (low) (field of ActiveEffect)
 };
 static_assert(sizeof(Struct_1405d3000_node) == 0x80, "Struct_1405d3000_node layout");
 }
@@ -1317,9 +1317,9 @@ bool MagicTarget::IsLastEffect(void* owner__p, void* excluded /* src: GUESS (med
     if (EffectItem_IsUsageMonitorEffect(((Struct_1405d1570_excluded*)excluded)->effect))
         return false;
     unsigned matchCount = 0;  // src: GUESS (medium)
-    for (Struct_1405d1570_node* node = (Struct_1405d1570_node*)((MagicTarget*)self)->GetActiveEffectList(); node; node = (Struct_1405d1570_node*)node->unk08) {  // src: GUESS (medium)
-        Struct_1405d1570_entry* entry = (Struct_1405d1570_entry*)node->unk00;  // src: GUESS (medium)
-        if (entry && entry->unk40 == owner && (entry->unk7C & 0x8000) == 0 && !EffectItem_IsUsageMonitorEffect(entry->unk48) && entry != excluded) {
+    for (Struct_1405d1570_node* node = (Struct_1405d1570_node*)((MagicTarget*)self)->GetActiveEffectList(); node; node = (Struct_1405d1570_node*)node->next) {  // src: GUESS (medium)
+        Struct_1405d1570_entry* entry = (Struct_1405d1570_entry*)node->activeEffect;  // src: GUESS (medium)
+        if (entry && entry->spell == owner && (entry->effectFlags & 0x8000) == 0 && !EffectItem_IsUsageMonitorEffect(entry->effect) && entry != excluded) {
             ++matchCount;
         }
     }
@@ -1446,14 +1446,14 @@ bool MagicTarget::ResetEffectElapsedTime(char* key /* src: GUESS (low) */, Actor
     Struct_1405d3000_node* node;  // src: GUESS (medium)
     do {
         // stop when the cursor or both of its links are null
-        if (!cursor || (!cursor->next && !cursor->unk00))
+        if (!cursor || (!cursor->next && !cursor->activeEffect))
             break;
-        node = (Struct_1405d3000_node*)cursor->unk00;
+        node = (Struct_1405d3000_node*)cursor->activeEffect;
         cursor = (Struct_1405d3000_cursor*)cursor->next;
         // match: not flagged at bit 18 of +0x7c, key at +0x40, optional filter and other-name check
-        if (node && !((node->unk7C >> 18) & 1) && (char*)node->unk40 == key && (!filter || ActiveEffect_IsCaster((ActiveEffect*)node, filter)) && (!other || !((bool (*)(Effect* a, const Effect* b))EffectItem_Compare)((Effect*)node->unk48, (const Effect*)other->unk48))) {
+        if (node && !((node->flags >> 18) & 1) && (char*)node->spell == key && (!filter || ActiveEffect_IsCaster((ActiveEffect*)node, filter)) && (!other || !((bool (*)(Effect* a, const Effect* b))EffectItem_Compare)((Effect*)node->effect, (const Effect*)other->effect))) {
             // clear the matched node's +0x70 field
-            node->unk70 = 0;
+            node->elapsedSeconds = 0;
             found = true;
         }
     } while (!found);

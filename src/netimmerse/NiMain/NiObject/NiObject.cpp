@@ -60,7 +60,7 @@ namespace {
 // Struct_14101a9e0_out_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14101a9e0_out_el {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* emitter;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101a9e0_out_el) == 0x10, "Struct_14101a9e0_out_el layout");
 }
@@ -117,7 +117,7 @@ namespace {
 // Struct_14101a9e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14101a9e0_this {
     unsigned char _pad_0[0x168];
-    Struct_14101a9e0_entry* unk168;  // 168
+    Struct_14101a9e0_entry* modifierList;  // 168  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14101a9e0_this) == 0x170, "Struct_14101a9e0_this layout");
 }
@@ -298,7 +298,7 @@ namespace {
 struct Struct_14101a9e0_entry {
     Struct_14101a9e0_entry* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_14101a9e0_child* unk10;  // 10
+    Struct_14101a9e0_child* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101a9e0_entry) == 0x18, "Struct_14101a9e0_entry layout");
 }
@@ -381,9 +381,9 @@ namespace {
 struct Struct_14101a9e0_child {
     Struct_14101a9e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x88];
-    void* unk90;  // 90
+    void* emitterMeshes;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x2];
-    unsigned short unk9A;  // 9A
+    unsigned short emitterMeshCount;  // 9A  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_14101a9e0_child) == 0xA0, "Struct_14101a9e0_child layout");
@@ -1314,9 +1314,9 @@ long long NiObject::CollectGeometryPasses(void* out /* src: GUESS (low) */, unsi
     SKD_FN(14101a9e0);
     unsigned int i = 0;  // src: GUESS (low)
     if (this->AsParticlesGeom()) {
-        Struct_14101a9e0_entry* entry = ((Struct_14101a9e0_this*)this)->unk168;  // src: GUESS (low)
+        Struct_14101a9e0_entry* entry = ((Struct_14101a9e0_this*)this)->modifierList;  // src: GUESS (low)
         while (entry) {
-            Struct_14101a9e0_child* child = entry->unk10;  // src: GUESS (low)
+            Struct_14101a9e0_child* child = entry->modifier;  // src: GUESS (low)
             entry = entry->next;
             if (child) {
                 Struct_14101a9e0_tag* tag = (Struct_14101a9e0_tag*)((NiObject*)child)->GetRTTI();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
@@ -1327,19 +1327,19 @@ long long NiObject::CollectGeometryPasses(void* out /* src: GUESS (low) */, unsi
                             goto LABEL_14;
                     }
                     unsigned int k = 0;  // src: GUESS (low)
-                    if (child->unk9A) {
+                    if (child->emitterMeshCount) {
                         unsigned int idx = *index;  // src: GUESS (low)
                         do {
-                            ((Struct_14101a9e0_out_el*)out)[(size_t)idx].unk08 = child;
+                            ((Struct_14101a9e0_out_el*)out)[(size_t)idx].emitter = child;
                             Opaque_14101a9e0_sub* sub;  // src: GUESS (low)
-                            if (k >= child->unk9A)
+                            if (k >= child->emitterMeshCount)
                                 sub = 0;
                             else
-                                sub = (Opaque_14101a9e0_sub*)((void**)child->unk90)[k];
+                                sub = (Opaque_14101a9e0_sub*)((void**)child->emitterMeshes)[k];
                             ++k;
                             ((void*(*)[2])out)[(size_t)(*index)++][0] = sub;
                             idx = *index;
-                        } while (k < child->unk9A);
+                        } while (k < child->emitterMeshCount);
                     }
                 }
             }

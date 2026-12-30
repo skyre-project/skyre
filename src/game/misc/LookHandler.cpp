@@ -21,7 +21,7 @@ namespace {
 // Struct_1407b32a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b32a0_this {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int savedEventSource;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b32a0_this) == 0x44, "Struct_1407b32a0_this layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1407b32a0_ev: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b32a0_ev {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char orientation[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b32a0_ev) == 0x88, "Struct_1407b32a0_ev layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1407b32a0_DAT_1420b88d8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b32a0_DAT_1420b88d8 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b32a0_DAT_1420b88d8) == 0xC, "Struct_1407b32a0_DAT_1420b88d8 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1407b32a0_DAT_1420b8908: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b32a0_DAT_1420b8908 {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isEnabled;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b32a0_DAT_1420b8908) == 0x9, "Struct_1407b32a0_DAT_1420b8908 layout");
 }
@@ -210,14 +210,14 @@ run:
     }
 
     // Re-seed the handler's saved event when it was reset or the event source changed
-    if (this->activeSixaxisID == -1 || ev->mouseInputX != ((Struct_1407b32a0_this*)this)->unk40)
+    if (this->activeSixaxisID == -1 || ev->mouseInputX != ((Struct_1407b32a0_this*)this)->savedEventSource)
         sub_1407b1790((char*)&this->sixaxisEvent, (char*)ev);
 
     float e[4];  // src: GUESS (medium) event quaternion copy
     float saved[4];  // src: GUESS (medium) saved quaternion copy
     float scratch[4];  // src: GUESS (low) scratch output for the quat helper
     memcpy(saved, &this->sixaxisEvent.data[88], 0x10);
-    memcpy(e, ((Struct_1407b32a0_ev*)ev)->unk80, 0x10);
+    memcpy(e, ((Struct_1407b32a0_ev*)ev)->orientation, 0x10);
     float* rp = NiQuaternion_UnitInverse(scratch, saved);
     float invQuatX = rp[0], invQuatY = rp[1], invQuatZ = rp[2], invQuatW = rp[3];  // src: GUESS (medium) saved quaternion components
     float eventQuatX = e[0], eventQuatY = e[1], eventQuatZ = e[2], e3 = e[3];  // src: GUESS (medium) event quaternion components
@@ -269,11 +269,11 @@ run:
         kx = one;
         ky = one;
     } else {
-        float inv = one / ((Struct_1407b32a0_DAT_1420b88d8*)Setting_fSixaxisAlphaMaxThreshold_Controls)->unk08;  // src: GUESS (low) reciprocal of setting
+        float inv = one / ((Struct_1407b32a0_DAT_1420b88d8*)Setting_fSixaxisAlphaMaxThreshold_Controls)->settingValue;  // src: GUESS (low) reciprocal of setting
         kx = fabsf(x) * inv;
         ky = fabsf(y) * inv;
     }
-    float lo = ((Struct_1407b32a0_DAT_1420b88d8*)Setting_fSixaxisAlphaMin_Controls)->unk08;  // src: GUESS (low) lower clamp from setting
+    float lo = ((Struct_1407b32a0_DAT_1420b88d8*)Setting_fSixaxisAlphaMin_Controls)->settingValue;  // src: GUESS (low) lower clamp from setting
     float fx, fy;  // src: GUESS (low) clamped smoothing factors
     if (kx > one)
         fx = one;
@@ -293,10 +293,10 @@ run:
         float s = one;  // src: GUESS (low) scale factor
         float lim = fDefaultWorldFOV_Display;  // src: GUESS (low) scale limit
         float cur = Main_spWorldRoot->cameraFOV;  // src: GUESS (low) current value
-        if (((Struct_1407b32a0_DAT_1420b8908*)Setting_bSixaxisAimingRespectsFOV_Controls)->unk08 != 0 && cur < lim)
+        if (((Struct_1407b32a0_DAT_1420b8908*)Setting_bSixaxisAimingRespectsFOV_Controls)->isEnabled != 0 && cur < lim)
             s = cur / lim;
         float cap = one;  // src: GUESS (low) cap from setting
-        if (((Struct_1407b32a0_DAT_1420b8908*)Setting_bSixaxisAimingRespectsTimeMultiplier_Controls)->unk08 != 0)
+        if (((Struct_1407b32a0_DAT_1420b8908*)Setting_bSixaxisAimingRespectsTimeMultiplier_Controls)->isEnabled != 0)
             cap = BSTimer_fGlobalTimeMultiplierTarget;
         cap = cap < s ? cap : s;
         x *= cap;

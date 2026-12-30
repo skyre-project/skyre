@@ -11,7 +11,7 @@ namespace {
 // Struct_140c3c770_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c3c770_data {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* className;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c3c770_data) == 0x30, "Struct_140c3c770_data layout");
 }
@@ -20,11 +20,11 @@ namespace {
 // Struct_140c3c770_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c3c770_res {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned long long buffer;           // 10  src: GUESS (medium)
+    unsigned int bufferSize;                 // 18  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 1C  src: GUESS (medium)
     void* resObj;                        // 20  src: GUESS (low)
     void* typeName;                        // 28  src: GUESS (low)
 };
@@ -70,17 +70,17 @@ extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int sectionFlags /* src:
     hkMemoryAllocator* memAlloc = tlsPtr->heap;
     Struct_140c3c770_res* res = (Struct_140c3c770_res*)(char*)memAlloc->blockAlloc(0x30);
 
-    res->unk08 = 0x30;
-    void* typeName = *(void**)((Struct_140c3c770_data*)arr.data)->unk28;
-    *(uint32_t*)&res->unk08 = 0x1FFFF;
+    res->memSize = 0x30;
+    void* typeName = *(void**)((Struct_140c3c770_data*)arr.data)->className;
+    *(uint32_t*)&res->memSize = 0x1FFFF;
     res->unk00 = vtbl_141a12088;
-    res->unk10 = 0;
-    res->unk18 = 0;
-    res->unk1C = 0x80000000;
+    res->buffer = 0;
+    res->bufferSize = 0;
+    res->capacityAndFlags = 0x80000000;
     res->resObj = resObj;
     res->typeName = typeName;
 
-    hkArray_char_hkContainerHeapAllocator_swap((char*)&res->unk10, (char*)&arr);
+    hkArray_char_hkContainerHeapAllocator_swap((char*)&res->buffer, (char*)&arr);
 
     int cap = arr.capAndFlags;
     arr.size = 0;

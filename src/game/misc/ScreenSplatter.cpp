@@ -255,7 +255,7 @@ namespace {
 // Struct_14024cdd0_uv2Slot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024cdd0_uv2Slot_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char upperRightV[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024cdd0_uv2Slot_2) == 0x8, "Struct_14024cdd0_uv2Slot_2 layout");
 }
@@ -263,8 +263,8 @@ namespace {
 // Struct_14024cdd0_prop1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024cdd0_prop1 {
     unsigned char _pad_0[0x88];
-    void* unk88;                        // 88
-    void* unk90;                        // 90
+    void* extraTexture;                        // 88  src: GUESS (low)
+    void* baseTexture;                        // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024cdd0_prop1) == 0x98, "Struct_14024cdd0_prop1 layout");
 }
@@ -272,18 +272,18 @@ namespace {
 // Struct_14024cdd0_prop2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024cdd0_prop2 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* flareTexture;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024cdd0_prop2) == 0xA0, "Struct_14024cdd0_prop2 layout");
 }
 namespace {
 // Struct_14024cdd0_uv2Slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14024cdd0_uv2Slot {
-    unsigned int unk00;  // 00
+    unsigned int upperRightU;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x8];
-    unsigned int unk0C;                 // 0C
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned int upperLeftV;                 // 0C  src: GUESS (low)
+    unsigned long long lowerRightUv;           // 10  src: GUESS (low)
+    unsigned long long lowerLeftUv;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024cdd0_uv2Slot) == 0x20, "Struct_14024cdd0_uv2Slot layout");
 }
@@ -536,11 +536,11 @@ NiObjectNET* ScreenSplatter::CreateGeometry(ScreenSplatter* source /* src: GUESS
         uv1Slot[7] = vBase;
 
         Struct_14024cdd0_uv2Slot* uv2Slot = (Struct_14024cdd0_uv2Slot*)(&((unsigned long long*)pUv2)[vBaseIdx]);
-        uv2Slot->unk00 = 0x3F800000u;
-        *(uint64_t*)((Struct_14024cdd0_uv2Slot_2*)uv2Slot)->unk04 = 0x3F800000ull;
-        uv2Slot->unk0C = 0x3F800000u;
-        uv2Slot->unk10 = 0x3F800000ull;
-        uv2Slot->unk18 = 0ull;
+        uv2Slot->upperRightU = 0x3F800000u;
+        *(uint64_t*)((Struct_14024cdd0_uv2Slot_2*)uv2Slot)->upperRightV = 0x3F800000ull;
+        uv2Slot->upperLeftV = 0x3F800000u;
+        uv2Slot->lowerRightUv = 0x3F800000ull;
+        uv2Slot->lowerLeftUv = 0ull;
 
         unsigned int iBase = 6u * (unsigned int)i;
         idx1[iBase + 0] = vBaseIdx;
@@ -565,8 +565,8 @@ NiObjectNET* ScreenSplatter::CreateGeometry(ScreenSplatter* source /* src: GUESS
     BSGeometry* geom1 = (BSGeometry*)((void* (*)(void*, unsigned int, unsigned int, void*, void*, void*, void*))(*(const IRendererResourceManager_vtbl**)factory1)->CreateTriShape)(factory1, numTris, numVerts, pPos1, pUv1, nullptr, idx1);
 
     PropObj* prop1 = new PropObj();
-    AssignRef((volatile long**)&((Struct_14024cdd0_prop1*)prop1)->unk88, (volatile long*)source->textures[1]);
-    AssignRef((volatile long**)&((Struct_14024cdd0_prop1*)prop1)->unk90, (volatile long*)source->textures[0]);
+    AssignRef((volatile long**)&((Struct_14024cdd0_prop1*)prop1)->extraTexture, (volatile long*)source->textures[1]);
+    AssignRef((volatile long**)&((Struct_14024cdd0_prop1*)prop1)->baseTexture, (volatile long*)source->textures[0]);
     if (prop1)
         ((NiShadeProperty*)prop1)->SetupGeometry(geom1);
     AssignRef((volatile long**)&geom1->shaderProperty, (volatile long*)prop1);
@@ -576,7 +576,7 @@ NiObjectNET* ScreenSplatter::CreateGeometry(ScreenSplatter* source /* src: GUESS
     BSGeometry* geom2 = (BSGeometry*)((void* (*)(void*, unsigned int, unsigned int, void*, void*, void*, void*))(*(const IRendererResourceManager_vtbl**)factory2)->CreateTriShape)(factory2, numTris, numVerts, pPos2, pUv2, nullptr, idx2);
 
     PropObj* prop2 = new PropObj();
-    AssignRef((volatile long**)&((Struct_14024cdd0_prop2*)prop2)->unk98, (volatile long*)source->textures[2]);
+    AssignRef((volatile long**)&((Struct_14024cdd0_prop2*)prop2)->flareTexture, (volatile long*)source->textures[2]);
     if (prop2)
         ((NiShadeProperty*)prop2)->SetupGeometry(geom2);
     AssignRef((volatile long**)&geom2->shaderProperty, (volatile long*)prop2);

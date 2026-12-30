@@ -18,7 +18,7 @@ namespace {
 // Struct_140d17950_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d17950_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d17950_v11) == 0x18, "Struct_140d17950_v11 layout");
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d17950_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d17950_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d17950_v8) == 0x18, "Struct_140d17950_v8 layout");
@@ -73,9 +73,9 @@ extern "C" char sub_140d17950(GASObject* self, GASStringContext* stringContext, 
     unsigned char result = reloadedFlags;
     if ((reloadedFlags & 2) == 0) {
         if (heldFunction) {
-            int unk10 = heldFunction->unk10;
+            int unk10 = heldFunction->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                heldFunction->unk10 = unk10 - 1;
+                heldFunction->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)heldFunction);
                 result = reloadedFlags;
             }
@@ -85,9 +85,9 @@ extern "C" char sub_140d17950(GASObject* self, GASStringContext* stringContext, 
     if ((result & 1) == 0) {
         Struct_140d17950_v11* releasedFrame = (Struct_140d17950_v11*)funcPair[1];
         if (releasedFrame) {
-            int t = releasedFrame->unk10;
+            int t = releasedFrame->refCount;
             if ((t & 0x3ffffff) != 0) {
-                releasedFrame->unk10 = t - 1;
+                releasedFrame->refCount = t - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedFrame);
             }
         }

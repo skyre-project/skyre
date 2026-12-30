@@ -9,8 +9,8 @@ struct Struct_140dda710_v1 {
     unsigned char _pad_0[0x29];
     char unk29;  // 29
     unsigned char _pad_2A[0x22];
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
+    unsigned int position;                 // 4C  src: GUESS (medium)
+    unsigned int bufferLength;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
     void* buffer;  // 60  src: GUESS (low)
 };
@@ -22,15 +22,15 @@ extern "C" __int64 sub_140dda710(GFxLoadProcess* self) {
     Struct_140dda710_v1* unk3E8 = (Struct_140dda710_v1*)(char*)self->pAltStream;
     if (!unk3E8)
         unk3E8 = (Struct_140dda710_v1*)&self->ProcessInfo_Stream___vftable;
-    unsigned int unk4C = unk3E8->unk4C;
-    int bytesAvailable = (int)unk3E8->unk50 - (int)unk4C;
+    unsigned int unk4C = unk3E8->position;
+    int bytesAvailable = (int)unk3E8->bufferLength - (int)unk4C;
     unk3E8->unk29 = 0;
     if (bytesAvailable < 1) {
         GFxStream_PopulateBuffer1((char*)unk3E8);
-        unk4C = unk3E8->unk4C;
+        unk4C = unk3E8->position;
     }
     unsigned char* buf = (unsigned char*)unk3E8->buffer;
     __int64 result = buf[unk4C];
-    unk3E8->unk4C = unk4C + 1;
+    unk3E8->position = unk4C + 1;
     return result;
 }

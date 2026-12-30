@@ -87,7 +87,7 @@ namespace {
 // Struct_1402c1f60_scan_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402c1f60_scan_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c1f60_scan_2) == 0x18, "Struct_1402c1f60_scan_2 layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_1402c5890_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c5890_entry {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int refCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c5890_entry) == 0x34, "Struct_1402c5890_entry layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_1402c1f60_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402c1f60_cursor {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c1f60_cursor) == 0x10, "Struct_1402c1f60_cursor layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_1402c1f60_scan: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402c1f60_scan {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long nextEntryLink;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c1f60_scan) == 0x20, "Struct_1402c1f60_scan layout");
 }
@@ -122,8 +122,8 @@ static_assert(sizeof(Struct_1402c1f60_scan) == 0x20, "Struct_1402c1f60_scan layo
 namespace {
 // Struct_1402c1400_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c1400_lock {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c1400_lock) == 0x8, "Struct_1402c1400_lock layout");
 }
@@ -131,8 +131,8 @@ static_assert(sizeof(Struct_1402c1400_lock) == 0x8, "Struct_1402c1400_lock layou
 namespace {
 // Struct_1402c5890_recursiveLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c5890_recursiveLock {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c5890_recursiveLock) == 0x8, "Struct_1402c5890_recursiveLock layout");
 }
@@ -425,9 +425,9 @@ namespace {
 // Struct_1402cacc0_innerNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cacc0_innerNode {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402cacc0_innerNode) == 0x128, "Struct_1402cacc0_innerNode layout");
@@ -436,7 +436,7 @@ namespace {
 // Struct_1402cacc0_node3D: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cacc0_node3D {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cacc0_node3D) == 0xF8, "Struct_1402cacc0_node3D layout");
 }
@@ -448,9 +448,9 @@ struct Struct_1402cacc0_cur {
     unsigned char _pad_10[0x28];
     void* childTable;  // 38  src: GUESS (low)
     unsigned char _pad_40[0xD8];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_1402cacc0_cur) == 0x128, "Struct_1402cacc0_cur layout");
@@ -810,13 +810,13 @@ void TESObjectCELL::ClearReference3D() {
     }
 
     _mm_lfence();
-    if (lock->unk00 == GetCurrentThreadId()) {
-        if (lock->unk04 == 1) {
-            lock->unk00 = 0;
+    if (lock->ownerThread == GetCurrentThreadId()) {
+        if (lock->lockCount == 1) {
+            lock->ownerThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock->unk04);
+            _InterlockedDecrement((volatile long*)&lock->lockCount);
         }
     }
 }
@@ -855,7 +855,7 @@ unsigned TESObjectCELL::AttachModels(char flag /* src: GUESS (medium) */) {
             do {
                 if ((char*)cursor >= tableEnd)
                     break;
-                if (cursor->unk08)
+                if (cursor->next)
                     found = 1;
                 else
                     ++cursor;
@@ -874,7 +874,7 @@ unsigned TESObjectCELL::AttachModels(char flag /* src: GUESS (medium) */) {
                 dropRef(entry);
                 do
                     ++cursor;
-                while ((char*)cursor < tableEnd && !cursor->unk08);
+                while ((char*)cursor < tableEnd && !cursor->next);
             } while ((char*)cursor != tableEnd);
         }
         unlockRecursive(lockWord);
@@ -899,7 +899,7 @@ unsigned TESObjectCELL::AttachModels(char flag /* src: GUESS (medium) */) {
                 do {
                     if ((char*)cursor >= tableEnd)
                         break;
-                    if (cursor->unk08)
+                    if (cursor->next)
                         found = 1;
                     else
                         ++cursor;
@@ -918,12 +918,12 @@ unsigned TESObjectCELL::AttachModels(char flag /* src: GUESS (medium) */) {
                     unsigned char found = 0;
                     Struct_1402c1f60_scan* scan = (Struct_1402c1f60_scan*)cursor;  // src: GUESS (low) (scan position)
                     do {
-                        cursor = (Struct_1402c1f60_cursor*)((Struct_1402c1f60_scan_2*)scan)->unk10;
+                        cursor = (Struct_1402c1f60_cursor*)((Struct_1402c1f60_scan_2*)scan)->nextEntry;
                         if ((char*)cursor >= tableEnd)
                             break;
-                        if (scan->unk18)
+                        if (scan->nextEntryLink)
                             found = 1;
-                        scan = (Struct_1402c1f60_scan*)((Struct_1402c1f60_scan_2*)scan)->unk10;
+                        scan = (Struct_1402c1f60_scan*)((Struct_1402c1f60_scan_2*)scan)->nextEntry;
                     } while (!found);
                 } while ((char*)cursor != tableEnd);
             }
@@ -976,13 +976,13 @@ unsigned TESObjectCELL::UnLoadAllTempData() {
     else
         host1_tls670 |= 1;
     _mm_lfence();
-    if (recursiveLock->unk00 == GetCurrentThreadId()) {
-        if (recursiveLock->unk04 == 1) {
-            recursiveLock->unk00 = 0;
+    if (recursiveLock->ownerThread == GetCurrentThreadId()) {
+        if (recursiveLock->lockCount == 1) {
+            recursiveLock->ownerThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&recursiveLock->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&recursiveLock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&recursiveLock->unk04);
+            _InterlockedDecrement((volatile long*)&recursiveLock->lockCount);
         }
     }
 
@@ -1016,7 +1016,7 @@ unsigned TESObjectCELL::UnLoadAllTempData() {
                         SP t;
                         Struct_1402c5890_entry* entry = (Struct_1402c5890_entry*)*(char**)NavMeshArray_GetNavMeshByIndex(refTable, &t.p, idx);  // src: GUESS (medium)
                         pinnedRef.p = (char*)entry;
-                        if (entry) _InterlockedIncrement((volatile long*)&entry->unk30);
+                        if (entry) _InterlockedIncrement((volatile long*)&entry->refCount);
                     }
                     pSaveLoadGame->UnloadForm((TESObjectREFR*)pinnedRef.p, 0);
                     NavMeshArray_RemoveNavMeshByIndex(refTable, idx--);
@@ -1254,17 +1254,17 @@ long long TESObjectCELL::CullChildrenOfMultibounds(char enable /* src: GUESS (hi
     if (cur) {
         cur = (Struct_1402cacc0_cur*)cur->next;
         if (cur) {
-            if (cur->unk124 > 7) {
-                cur = (Struct_1402cacc0_cur*)cur->unk118;
+            if (cur->childCount > 7) {
+                cur = (Struct_1402cacc0_cur*)cur->children;
                 Struct_1402cacc0_innerNode* childTable = (Struct_1402cacc0_innerNode*)cur->childTable;  // src: GUESS (low)
                 if (childTable) {
                     unsigned outerIdx = 0;  // src: GUESS (low)
-                    if (childTable->unk122) {
+                    if (childTable->childCount) {
                         do {
-                            Struct_1402cacc0_innerNode* innerNode = (Struct_1402cacc0_innerNode*)*(char**)((char*)childTable->unk118 + 8 * outerIdx);  // src: GUESS (low)
+                            Struct_1402cacc0_innerNode* innerNode = (Struct_1402cacc0_innerNode*)*(char**)((char*)childTable->children + 8 * outerIdx);  // src: GUESS (low)
                             if (innerNode) {
-                                for (unsigned i = 0; i < innerNode->unk122; ++i) {  // src: GUESS (low)
-                                    TESObjectREFR* leaf = (TESObjectREFR*)*(char**)((char*)innerNode->unk118 + 8 * i);  // src: GUESS (low)
+                                for (unsigned i = 0; i < innerNode->childCount; ++i) {  // src: GUESS (low)
+                                    TESObjectREFR* leaf = (TESObjectREFR*)*(char**)((char*)innerNode->children + 8 * i);  // src: GUESS (low)
                                     if (leaf) {
                                         TESObjectREFR* refr = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(leaf);  // src: GUESS (medium)
                                         RefGuard_1402cacc0 guard((char*)refr);  // src: GUESS (medium)
@@ -1288,9 +1288,9 @@ long long TESObjectCELL::CullChildrenOfMultibounds(char enable /* src: GUESS (hi
                                                 if (actor) {
                                                     Struct_1402cacc0_node3D* node3DVirt = (Struct_1402cacc0_node3D*)((void* (*)(void*))(*(const TESObjectREFR_vtbl**)refr)->Get3D2)(refr);  // src: GUESS (medium)
                                                     if (enable)
-                                                        node3DVirt->unkF4 |= 1u;
+                                                        node3DVirt->nodeFlags |= 1u;
                                                     else
-                                                        node3DVirt->unkF4 &= 0xfffffffeu;
+                                                        node3DVirt->nodeFlags &= 0xfffffffeu;
                                                 }
                                             }
                                         }
@@ -1298,7 +1298,7 @@ long long TESObjectCELL::CullChildrenOfMultibounds(char enable /* src: GUESS (hi
                                 }
                             }
                             ++outerIdx;
-                            cur = (Struct_1402cacc0_cur*)(uintptr_t)childTable->unk122;
+                            cur = (Struct_1402cacc0_cur*)(uintptr_t)childTable->childCount;
                         } while (outerIdx < (unsigned)(uintptr_t)cur);
                     }
                 }

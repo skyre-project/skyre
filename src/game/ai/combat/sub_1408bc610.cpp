@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1408bc610_ctx_unk08) == 0x30, "Struct_1408bc610_ctx_
 namespace {
 // Struct_1408bc610_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bc610_ctx {
-    Struct_1408bc610_ctx_unk00* unk00;  // 00
+    Struct_1408bc610_ctx_unk00* combatPath;  // 00  src: GUESS (medium)
     Struct_1408bc610_ctx_unk08* unk08;  // 08
 };
 static_assert(sizeof(Struct_1408bc610_ctx) == 0x10, "Struct_1408bc610_ctx layout");
@@ -38,8 +38,8 @@ extern "C" void CombatPath_Update(void* s);  // 1408d8da0
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" void sub_1408bc610(Struct_1408bc610_ctx* ctx /* src: GUESS (medium) */) {
-    CombatPath_Update(ctx->unk00);
-    int objType = ctx->unk00->unk14;  // src: GUESS (medium)
+    CombatPath_Update(ctx->combatPath);
+    int objType = ctx->combatPath->unk14;  // src: GUESS (medium)
     if (objType == 5) {
         // type 5: clear the flag on the secondary object, then hand the thread to Ascend
         *(char*)&ctx->unk08->unk2C = 0;

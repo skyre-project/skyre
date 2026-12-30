@@ -44,7 +44,7 @@ namespace {
 // Struct_140537440_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140537440_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140537440_entry) == 0x18, "Struct_140537440_entry layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140537440_entry2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140537440_entry2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140537440_entry2) == 0x10, "Struct_140537440_entry2 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1405371c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405371c0_node {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int flags;  // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405371c0_node) == 0x40, "Struct_1405371c0_node layout");
 }
@@ -71,10 +71,10 @@ namespace {
 // Struct_1405371c0_scrap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405371c0_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405371c0_scrap) == 0x20, "Struct_1405371c0_scrap layout");
 }
@@ -566,11 +566,11 @@ unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* questVisited /* src: G
             unsigned idx;  // src: GUESS (medium)
             {
                 ScrapFunctor fn(((char*)scrap));
-                idx = BSTArrayBase_AddUninitialized((unsigned*)&scrap->unk18, &fn, scrap->unk10, 8);
+                idx = BSTArrayBase_AddUninitialized((unsigned*)&scrap->entryCount, &fn, scrap->capacity, 8);
             }
-            ((long long*)(scrap->unk08))[idx] = (long long)questVisited;
+            ((long long*)(scrap->entries))[idx] = (long long)questVisited;
             Struct_1405371c0_node* node = (Struct_1405371c0_node*)*(long long*)&self->lastQuestParent;  // src: GUESS (medium)
-            char bit = (~(unsigned char)(node->unk3C >> 17)) & 1;  // src: GUESS (low)
+            char bit = (~(unsigned char)(node->flags >> 17)) & 1;  // src: GUESS (low)
             ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(8, (int*)self->event, questVisited, (long long)node, bit, 0.0f, 0.0f);
             result = 0;
         } else if (!btimedout) {
@@ -637,9 +637,9 @@ void BGSStoryManagerQuestFinder::Reset() {
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk10) {
+                if (entry->next) {
                     ((void (*)(void*, void*))EmptyFunction_353b0)(entry, ((Struct_140537440_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (remaining);
@@ -658,9 +658,9 @@ void BGSStoryManagerQuestFinder::Reset() {
         if (remaining2) {
             do {
                 --remaining2;
-                if (entry2->unk08) {
+                if (entry2->next) {
                     ((void (*)(void*, void*))EmptyFunction_353c0)(entry2, entry2);
-                    entry2->unk08 = 0;
+                    entry2->next = 0;
                 }
                 ++entry2;
             } while (remaining2);

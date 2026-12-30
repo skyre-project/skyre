@@ -20,9 +20,9 @@ namespace {
 // Struct_1401dcba0_actor: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401dcba0_actor {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int actorFlags;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x11C];
-    void* unk158;  // 158
+    void* race;  // 158  src: GUESS (medium)
 };
 }
 
@@ -38,11 +38,11 @@ namespace {
 // Struct_1401dcba0_ref_v: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1401dcba0_ref_v {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x25];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xB0];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401dcba0_ref_v) == 0x100, "Struct_1401dcba0_ref_v layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1401dcba0_levForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dcba0_levForm {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char leveledList[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dcba0_levForm) == 0x38, "Struct_1401dcba0_levForm layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1401dcba0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dcba0_ref {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char referenceLock[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1401dcba0_ref) == 0x98, "Struct_1401dcba0_ref layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_1401dcba0_npc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dcba0_npc {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* actorBaseData;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dcba0_npc) == 0x38, "Struct_1401dcba0_npc layout");
 }
@@ -282,7 +282,7 @@ void TESActorBaseData::CalcTemplateForRef(void** ref, bool keepState) {
     if (TESObjectREFR_HasLeveledCreatureCalced(ref)) return;
     levForm = this->baseTemplateForm;
     if ((char)levForm->formType != ',' || !levForm) return;
-    TESLeveledList* ll = (TESLeveledList*)((Struct_1401dcba0_levForm*)levForm)->unk30;  // leveled list entries
+    TESLeveledList* ll = (TESLeveledList*)((Struct_1401dcba0_levForm*)levForm)->leveledList;  // leveled list entries
     if (!ll) return;
     ScrapArray arr;
     {
@@ -296,9 +296,9 @@ void TESActorBaseData::CalcTemplateForRef(void** ref, bool keepState) {
         return;
     }
     if ((!pSaveLoadGame || !((unsigned char)(bsa43_tlsFlags670 >> 2) & 1)) && CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, ref)) {  // class: GUESS (confidence: medium) (read, not recorded)
-        char* actor = ((Struct_1401dcba0_ref_v*)ref)->unk1A == '>' ? (char*)ref : 0;
-        if (actor && ((Struct_1401dcba0_ref_v*)ref)->unkF8) CallSlot<void*>(&Actor_vtbl::MovetoLow, ref);  // class: GUESS (confidence: medium) (read, not recorded)
-        RefLock* lk = (RefLock*)((Struct_1401dcba0_ref*)ref)->unk90;
+        char* actor = ((Struct_1401dcba0_ref_v*)ref)->formType == '>' ? (char*)ref : 0;
+        if (actor && ((Struct_1401dcba0_ref_v*)ref)->currentProcess) CallSlot<void*>(&Actor_vtbl::MovetoLow, ref);  // class: GUESS (confidence: medium) (read, not recorded)
+        RefLock* lk = (RefLock*)((Struct_1401dcba0_ref*)ref)->referenceLock;
         unsigned tid = GetCurrentThreadId();
         _mm_lfence();
         bool one = true;
@@ -322,7 +322,7 @@ void TESActorBaseData::CalcTemplateForRef(void** ref, bool keepState) {
         }
     }
 unlocked:
-    TESForm* baseForm = (TESForm*)((Struct_1401dcba0_ref_v*)ref)->unk40;  // ref's base form  // src: GUESS (medium)
+    TESForm* baseForm = (TESForm*)((Struct_1401dcba0_ref_v*)ref)->baseForm;  // ref's base form  // src: GUESS (medium)
     TESForm* npc;
     {
         TagScope tag2(0x67);
@@ -330,7 +330,7 @@ unlocked:
         bsa43_tlsFlags670 |= 1;  // temporary NPC is created with flag bit 0 set
         npc = (TESForm*)TESDataHandler_CreateFormOfType(baseForm->formType);
         npc->Copy(baseForm);
-        void** tpl = &((Struct_1401dcba0_npc*)npc)->unk30;
+        void** tpl = &((Struct_1401dcba0_npc*)npc)->actorBaseData;
         ((TESActorBaseData*)tpl)->CopyFromTemplateForms((void*)calcedNpc);
         if (!(~old & 1))
             bsa43_tlsFlags670 |= 1;
@@ -339,7 +339,7 @@ unlocked:
     }
     TESObjectREFR_SetLeveledCreature(ref, baseForm, calcedNpc);  // src: GUESS (low)
     ((TESObjectREFR*)ref)->SetObjectReference((TESBoundObject*)npc);  // class: RECORDED (receiver seen in the original game)
-    char* actor = ((Struct_1401dcba0_ref_v*)ref)->unk1A == '>' ? (char*)ref : 0;
+    char* actor = ((Struct_1401dcba0_ref_v*)ref)->formType == '>' ? (char*)ref : 0;
     if (!keepState) {
         sub_1402e87b0(ref);
         TESObjectREFR_RefreshInventoryScripts(ref);
@@ -347,13 +347,13 @@ unlocked:
             Actor_ResetAIProcessFlags(actor);
             Actor_CalculateGuard(actor);
             Actor_CalculateMount(actor);
-            bool b = Actor_GetActorBase(actor) && ((unsigned char)(((Struct_1401dcba0_actor*)(Actor_GetActorBase(actor)))->unk38 >> 6) & 1);
+            bool b = Actor_GetActorBase(actor) && ((unsigned char)(((Struct_1401dcba0_actor*)(Actor_GetActorBase(actor)))->actorFlags >> 6) & 1);
             Actor_SetNotShowOnStealthMeter(actor, b);
         }
         TESObjectREFR_InitInventoryIfRequired(ref, 0);  // TESObjectREFR::InitInventoryIfRequired
     }
     if (actor) {
-        Actor_SwitchRace(actor, ((Struct_1401dcba0_actor*)(Actor_GetActorBase(actor)))->unk158, 0);  // Actor::SwitchRace
+        Actor_SwitchRace(actor, ((Struct_1401dcba0_actor*)(Actor_GetActorBase(actor)))->race, 0);  // Actor::SwitchRace
         Actor_ClearCachedActorValues(actor, true);
     }
 }

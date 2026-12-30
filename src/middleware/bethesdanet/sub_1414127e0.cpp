@@ -23,7 +23,7 @@ namespace {
 // Struct_1414127e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414127e0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414127e0_a1) == 0x28, "Struct_1414127e0_a1 layout");
 }
@@ -77,7 +77,7 @@ extern "C" long long sub_1414127e0(Struct_1414127e0_a1* elements /* src: GUESS (
 
     unsigned long long n = (unsigned long long)((long long*)elements)[3] + 1;
     if (n <= kInline) {
-        char* slot = (char*)&elements->unk20 + (n - 1) * kElem;
+        char* slot = (char*)&elements->inlineStorage + (n - 1) * kElem;
         memset(slot, 0, kElem);
         bnet_Messages_MessagePart_ctor(slot);
         ++((long long*)elements)[3];
@@ -97,7 +97,7 @@ extern "C" long long sub_1414127e0(Struct_1414127e0_a1* elements /* src: GUESS (
     }
     unsigned long long count = ((long long*)elements)[3];
     if (count) {
-        Struct_1414127e0_src* src = (Struct_1414127e0_src*)&elements->unk20;
+        Struct_1414127e0_src* src = (Struct_1414127e0_src*)&elements->inlineStorage;
         for (unsigned long long i = 0; i < count; ++i, ++src) {
             Struct_1414127e0_dst* dst = (Struct_1414127e0_dst*)((long long*)elements)[1];
             if ((char*)((long long*)elements)[2] == (char*)dst) {
@@ -112,7 +112,7 @@ extern "C" long long sub_1414127e0(Struct_1414127e0_a1* elements /* src: GUESS (
         }
     }
     if (count) {
-        char* p = (char*)&elements->unk20;
+        char* p = (char*)&elements->inlineStorage;
         for (unsigned long long i = 0; i < (unsigned long long)((long long*)elements)[3]; ++i, p += kElem)
             bnet_Messages_MessagePart_dtor(p);
     }

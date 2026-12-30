@@ -46,7 +46,7 @@ struct Struct_141005640_unk20_el {
 namespace {
 // Struct_1410068e0_nodes: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410068e0_nodes {
-    int unk00;                          // 00
+    int parentIndex;                          // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
 };
 }
@@ -185,9 +185,9 @@ namespace {
 // Struct_1410068e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410068e0_self {
     Struct_1410068e0_unk00_el* nodes;   // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410068e0_self) == 0x18, "Struct_1410068e0_self layout");
 }
@@ -604,13 +604,13 @@ long long BSProceduralGeometry__Lightning::CreateBranches(void* self__p, int par
     AllocFunctor allocator;  // src: GUESS (medium)
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.owner = self;
-    unsigned reservedIndex = BSTArrayBase_AddUninitialized(&self->unk10, &allocator, self->unk08, 0xC);  // src: GUESS (medium)
+    unsigned reservedIndex = BSTArrayBase_AddUninitialized(&self->count, &allocator, self->capacity, 0xC);  // src: GUESS (medium)
     unsigned nodeIndex = reservedIndex;  // src: GUESS (medium)
     if (reservedIndex != 0xFFFFFFFFu) {
         // Reserved slot: initialise its header (-1 marker, zeroed trailer).
         u64 slotOffset = 3ull * nodeIndex;  // src: GUESS (low)
         char* nodes = (char*)self->nodes;  // src: GUESS (medium)
-        ((Struct_1410068e0_nodes*)(&((unsigned int*)nodes)[slotOffset]))->unk00 = -1;
+        ((Struct_1410068e0_nodes*)(&((unsigned int*)nodes)[slotOffset]))->parentIndex = -1;
         *(unsigned long long*)&((Struct_1410068e0_nodes*)(&((unsigned int*)nodes)[slotOffset]))->unk04 = 0;
     }
     Struct_1410068e0_node* node = (Struct_1410068e0_node*)(self->nodes)[reservedIndex].unk00;  // src: GUESS (medium)

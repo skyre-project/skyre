@@ -30,7 +30,7 @@ struct Opaque_140255ed0_context;
 namespace {
 // Struct_140255270_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140255270_head {
-    void* unk00;                        // 00
+    void* region;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140255270_head) == 0x10, "Struct_140255270_head layout");
@@ -181,20 +181,20 @@ bool TESRegionList::Add(TESRegion* item /* src: GUESS (medium) */) {
     Struct_140255270_head* cur = head;  // src: GUESS (high) scan cursor over the list
     if (head) {
         do {
-            if (cur->unk00 == (void*)item) return true;
+            if (cur->region == (void*)item) return true;
             cur = (Struct_140255270_head*)cur->next;
         } while (cur);
     }
-    if (head->unk00) {
+    if (head->region) {
         Struct_140255270_head* newNode = (Struct_140255270_head*)G4_MMAlloc(0x10);  // src: GUESS (medium) node that takes over the old head
         if (newNode) {
-            newNode->unk00 = head->unk00;
+            newNode->region = head->region;
             newNode->next = 0;
         }
         newNode->next = head->next;
         head->next = newNode;
     }
-    head->unk00 = item;
+    head->region = item;
     return true;
 }
 

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d3bdc0_object: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3bdc0_object {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long emptyHandle;  // F0  src: GUESS (low)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d3bdc0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3bdc0_v7 {
     unsigned char _pad_0[0x10];
-    Struct_140d3bdc0_unk10* unk10;  // 10
+    Struct_140d3bdc0_unk10* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3bdc0_v7) == 0x18, "Struct_140d3bdc0_v7 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 struct Struct_140d3bdc0_v6 {
     long long unk00;  // 00
     unsigned char _pad_8[0x8E];
-    unsigned char unk96;  // 96
+    unsigned char flags;  // 96  src: GUESS (medium)
     unsigned char _pad_97[0x39];
     Struct_140d3bdc0_v7* characterHandle;  // D0  src: GUESS (low)
 };
@@ -51,15 +51,15 @@ extern "C" void sub_140d3bdc0(GFxDisplayList* self, GASObjectInterface__MemberVi
     unsigned long long i = 0;
     for (; i < unk08; ++i) {
         Struct_140d3bdc0_v6* object = (Struct_140d3bdc0_v6*)((long long*)self->DisplayObjectArray)[i];
-        if ((object->unk96 >> 7) & 1) {
+        if ((object->flags >> 7) & 1) {
             Struct_140d3bdc0_v7* characterHandle = object->characterHandle;
             if (!characterHandle) {
                 characterHandle = (Struct_140d3bdc0_v7*)GFxASCharacter_CreateCharacterHandle((long long*)(((long long*)self->DisplayObjectArray)[i]));
                 if (!characterHandle)
-                    characterHandle = (Struct_140d3bdc0_v7*)((Struct_140d3bdc0_object*)((*(long long (**)(long long))(object->unk00 + 0xD8))((long long)object)))->unkF0;
+                    characterHandle = (Struct_140d3bdc0_v7*)((Struct_140d3bdc0_object*)((*(long long (**)(long long))(object->unk00 + 0xD8))((long long)object)))->emptyHandle;
             }
-            long long unk10 = (long long)&characterHandle->unk10;
-            if (characterHandle->unk10->unk18) {
+            long long unk10 = (long long)&characterHandle->name;
+            if (characterHandle->name->unk18) {
                 long long visitorVtable = *(long long*)pvisitor;
                 char buffer[56];
                 GFxTaggedValueSlot* value = GASValue_ctor_0bc90(buffer, object);

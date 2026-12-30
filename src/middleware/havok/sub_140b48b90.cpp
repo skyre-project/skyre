@@ -20,10 +20,10 @@ namespace {
 // Struct_140b48b90_s_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b48b90_s_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char intToFloatScale[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char floatToIntScale[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char floatToIntOffset[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extents[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b48b90_s_2) == 0x68, "Struct_140b48b90_s_2 layout");
 }
@@ -66,10 +66,10 @@ extern "C" void* sub_140b48b90(hkpStorageSampledHeightFieldShape* p, Struct_140b
     int cellCount = self->zRes * self->xRes;
     *(char*)&self->triangleFlip = flag;
     *(int*)&self->heightCenter = s->heightCenter;
-    (*(__m128*)&self->intToFloatScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk30;
-    (*(__m128*)&self->floatToIntScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk40;
-    (*(__m128*)&self->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk50;
-    (*(__m128*)&self->extents.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk60;
+    (*(__m128*)&self->intToFloatScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->intToFloatScale;
+    (*(__m128*)&self->floatToIntScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->floatToIntScale;
+    (*(__m128*)&self->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->floatToIntOffset;
+    (*(__m128*)&self->extents.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->extents;
     int curCap = self->storage.capacityAndFlags & 0x3FFFFFFF;
     if (curCap < cellCount) {
         int doubleCap = 2 * curCap;

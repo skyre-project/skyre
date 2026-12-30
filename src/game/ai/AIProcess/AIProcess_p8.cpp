@@ -118,9 +118,9 @@ struct Struct_14070d050_P {
     unsigned char _pad_30[0x274];
     float packageEvalTimer;  // 2A4  // src: FO4_PDB (confidence: medium) (HighProcessData::fPackageEvalTimer)
     unsigned char _pad_2A8[0x4];
-    float unk2AC;  // 2AC
+    float greetTimer;  // 2AC  src: GUESS (low)
     unsigned char _pad_2B0[0x1A9];
-    signed char unk459;  // 459
+    signed char inCommandState;  // 459  src: GUESS (low) (field of HighProcessData)
 };
 }
 
@@ -128,7 +128,7 @@ namespace {
 // Struct_14070d050_cachedEntry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14070d050_cachedEntry {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 }
 
@@ -136,7 +136,7 @@ namespace {
 // Struct_140721c50_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140721c50_a3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* root;  // 08  src: GUESS (medium)
 };
 }
 
@@ -260,7 +260,7 @@ namespace {
 // Struct_14070d050_subAfter: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14070d050_subAfter {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int flags;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14070d050_subAfter) == 0x28, "Struct_14070d050_subAfter layout");
 }
@@ -296,7 +296,7 @@ namespace {
 // Struct_140721c50_carriedItem: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140721c50_carriedItem {
     unsigned char _pad_0[0x1E0];
-    long long unk1E0;  // 1E0
+    long long idleSound;  // 1E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140721c50_carriedItem) == 0x1E8, "Struct_140721c50_carriedItem layout");
 }
@@ -307,10 +307,10 @@ namespace {
 // Struct_140721c50_comp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140721c50_comp {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // +F4
+    unsigned int flags;  // +F4  src: GUESS (low) (field of NiAVObject)
     unsigned char _pad_F8[0x128];
-    unsigned char unk220[0x20];         // 220  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
+    unsigned char quiverNodeName[0x20];         // 220  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char arrowNodeName[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140721c50_comp) == 0x248, "Struct_140721c50_comp layout");
 }
@@ -318,7 +318,7 @@ namespace {
 // Struct_140721c50_itemData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140721c50_itemData {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char descriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140721c50_itemData) == 0x28, "Struct_140721c50_itemData layout");
 }
@@ -350,12 +350,12 @@ namespace {
 struct Struct_140728ae0_physics {
     void* unk00;  // 00
     unsigned char _pad_8[0x88];
-    unsigned char unk90[0x10];          // 90
-    unsigned char unkA0[0x70];          // A0
-    long long unk110;                   // 110
+    unsigned char outVelocity[0x10];          // 90  src: GUESS (low) (field of bhkCharacterController)
+    unsigned char initialVelocity[0x70];          // A0  src: GUESS (low) (field of bhkCharacterController)
+    long long supportNorm;                   // 110  src: GUESS (low) (field of bhkCharacterController)
     long long unk118;                   // 118
     unsigned char _pad_120[0x60];
-    unsigned char unk180[0x80];         // 180
+    unsigned char cachedLinearVelocityX[0x80];         // 180  src: GUESS (low) (field of bhkCharacterController)
     unsigned int stateByte;                // 200  src: GUESS (low)
     unsigned char _pad_204[0x14];
     unsigned int flags;                // 218
@@ -708,9 +708,9 @@ bool AIProcess::CheckforNewPackage_High(Actor* actor /* src: GUESS (medium) */, 
     Struct_14070d050_subAfter* subObj = (Struct_14070d050_subAfter*)&((AIProcess*)P)->currentPackage.packageLock.owningThread;  // src: GUESS (medium)
     if (*(long long*)&((AIProcess*)P)->currentPackage.package == 0) subObj = 0;
     unsigned char subFlagBit21 = 0;  // src: GUESS (medium) (bit 21 of sub-object flags)
-    if (subObj != 0) subFlagBit21 = (subObj->unk24 >> 0x15) & 1;
+    if (subObj != 0) subFlagBit21 = (subObj->flags >> 0x15) & 1;
     unsigned char recomputed = 0;  // src: GUESS (high) (returned from sub_1406ece20)
-    if ((*(long long*)&((AIProcess*)P)->high == 0 || ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->unk459 == 0) && actor != 0) {
+    if ((*(long long*)&((AIProcess*)P)->high == 0 || ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->inCommandState == 0) && actor != 0) {
         unsigned targetFlags = actor->actorState1.lifeState;  // src: GUESS (high) (target +0xc8 mode bits)
         if (((targetFlags & 0x3c000) != 0 && (targetFlags & 0x3c000) != 0xc000 && (targetFlags & 0x3c000) != 0x1c000) ||
             (AIProcess_GetRunOncePackage(P) != 0 && force == 0) || sub_140727080(P) != 0)
@@ -731,7 +731,7 @@ bool AIProcess::CheckforNewPackage_High(Actor* actor /* src: GUESS (medium) */, 
             stateObj = (Struct_14070d050_stateObj*)*(long long*)&((AIProcess*)P)->high;
         }
         stateObj->packageEvalTimer = stateObj->packageEvalTimer - appTimer_2;
-        ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->unk2AC = ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->unk2AC - appTimer_2;
+        ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->greetTimer = ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->greetTimer - appTimer_2;
         if (recomputed != 0) {
             TESPackage* pkgSub = AIProcess_GetRunOncePackage(P);  // src: GUESS (low)
             if (pkgSub != 0) {
@@ -744,10 +744,10 @@ bool AIProcess::CheckforNewPackage_High(Actor* actor /* src: GUESS (medium) */, 
             ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->sandBoxLocation = 0;
             Struct_14070d050_subAfter* subAfter = (Struct_14070d050_subAfter*)&((AIProcess*)P)->currentPackage.packageLock.owningThread;  // src: GUESS (low)
             if (*(long long*)&((AIProcess*)P)->currentPackage.package == 0) subAfter = 0;
-            if (subFlagBit21 != 0 && subAfter != 0 && ((subAfter->unk24 >> 0x15) & 1) == 0) {
+            if (subFlagBit21 != 0 && subAfter != 0 && ((subAfter->flags >> 0x15) & 1) == 0) {
                 long long* cachedEntry = (long long*)Actor_GetBestWeapon(actor, 5);  // src: GUESS (medium)
                 if (cachedEntry != 0) {
-                    if (*cachedEntry != 0 && ((Struct_14070d050_cachedEntry*)(*cachedEntry))->unk1A == 0x29 && ItemChange_GetWorn((InventoryEntryData*)cachedEntry) == 0)
+                    if (*cachedEntry != 0 && ((Struct_14070d050_cachedEntry*)(*cachedEntry))->formType == 0x29 && ItemChange_GetWorn((InventoryEntryData*)cachedEntry) == 0)
                         ActorEquipManager_EquipObject_dc220(ActorEquipManager_pInstance, actor, cachedEntry, 1, 0);
                     InventoryEntryData_dtor(cachedEntry);
                     operator_delete_sized(cachedEntry, 0x18);
@@ -775,7 +775,7 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
         refTarget = 0;
     } else {
         component = (NiNode*)((char* (*)())FixedStrings_GetSingleton)();
-        component = (NiNode*)((char* (*)(void*, void*, int))BSUtilities_GetObjectByName)(((Struct_140721c50_a3*)ref->refTarget)->unk08, &component->previousWorld, 1);
+        component = (NiNode*)((char* (*)(void*, void*, int))BSUtilities_GetObjectByName)(((Struct_140721c50_a3*)ref->refTarget)->root, &component->previousWorld, 1);
         refTarget = (long long)ref->refTarget;
     }
     if (refTarget == 0 || (refTarget = (long long)((BipedAnim*)refTarget)->root, refTarget == 0))
@@ -796,17 +796,17 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
         }
         if (refTarget != 0) {
             Struct_140721c50_comp* comp = (Struct_140721c50_comp*)((char* (*)())FixedStrings_GetSingleton)();  // src: GUESS (medium)
-            comp = (Struct_140721c50_comp*)((char* (*)(void*, void*, int))BSUtilities_GetObjectByName)((void*)refTarget, &comp->unk240, 1);
+            comp = (Struct_140721c50_comp*)((char* (*)(void*, void*, int))BSUtilities_GetObjectByName)((void*)refTarget, &comp->arrowNodeName, 1);
             if (comp != 0) {
                 if (*(long long*)&this->middleHigh->bothHands == 0 || InventoryEntryData_GetCountDelta(*(void**)&this->middleHigh->bothHands) == 0)  // retail 0x140721d7e: rcx = (this+8)->+0x268
-                    comp->unkF4 |= 1;
+                    comp->flags |= 1;
                 else
-                    comp->unkF4 &= 0xfffffffe;
+                    comp->flags &= 0xfffffffe;
             }
             comp = (Struct_140721c50_comp*)((char* (*)())FixedStrings_GetSingleton)();
-            comp = (Struct_140721c50_comp*)((char* (*)(void*, void*, int))BSUtilities_GetObjectByName)((void*)refTarget, &comp->unk220, 1);
+            comp = (Struct_140721c50_comp*)((char* (*)(void*, void*, int))BSUtilities_GetObjectByName)((void*)refTarget, &comp->quiverNodeName, 1);
             if (comp != 0)
-                comp->unkF4 |= 1;
+                comp->flags |= 1;
         }
     }
     Actor_SetHavokWeapon_c7cb0(actor, arg);
@@ -819,7 +819,7 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
         if ((char)carried->formType == 0x29) carriedItem = carried;
     }
     if (actor != 0 && actor->IsDead(false) == 0 && carriedItem != 0 &&
-        ((Struct_140721c50_carriedItem*)carriedItem)->unk1E0 != 0) {
+        ((Struct_140721c50_carriedItem*)carriedItem)->idleSound != 0) {
         // sound/effect handle record: id = -1 (invalid) until BSSoundHandle setup
         struct {
             unsigned id;
@@ -833,9 +833,9 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
         if (BSSoundHandle_IsValid(&soundHandle) == 0) {
             if ((long long*)actor == (*(long long**)&g_pPlayer) && ((long long)PlayerCamera_pInstance->currentState) == ((long long)PlayerCamera_pInstance->cameraStates[0]))
                 refTarget = 0x400;
-            Struct_140721c50_itemData* itemData = (Struct_140721c50_itemData*)((char*)((Struct_140721c50_carriedItem*)carriedItem)->unk1E0);  // src: GUESS (medium)
+            Struct_140721c50_itemData* itemData = (Struct_140721c50_itemData*)((char*)((Struct_140721c50_carriedItem*)carriedItem)->idleSound);  // src: GUESS (medium)
             BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-            BSAudioManager_GetSoundHandle(audioMgr, &soundHandle, &itemData->unk20, refTarget);
+            BSAudioManager_GetSoundHandle(audioMgr, &soundHandle, &itemData->descriptor, refTarget);
             soundHandle.b = 1;
             NiNode* followObj = (NiNode*)(actor->Get3D2());  // src: GUESS (medium)
             BSSoundHandle_SetObjectToFollow(&soundHandle, followObj);
@@ -888,9 +888,9 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     }
     if (refObj != 0 && (refObj->actorState1.lifeState & 0x3c000) == 0)
         refObj->SetChaseBip(0);
-    stream->LoadDataEndian(&physics->unk90, 0x10);
-    stream->LoadDataEndian(&physics->unkA0, 0x10);
-    stream->LoadDataEndian(&physics->unk180, 0xc);
+    stream->LoadDataEndian(&physics->outVelocity, 0x10);
+    stream->LoadDataEndian(&physics->initialVelocity, 0x10);
+    stream->LoadDataEndian(&physics->cachedLinearVelocityX, 0xc);
     float rawVec2[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) (second raw vector from stream)
     stream->LoadDataEndian(rawVec2, 0xc);
     scaledVec[0] = rawVec2[0] * 0.0142875f;
@@ -921,7 +921,7 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     if (refObj != 0 && ((refObj->actorState1.lifeState & 0x3c000) == 0xc000 || (refObj->actorState1.lifeState & 0x3c000) == 0x1c000)) {
         physics->stateByte = 0;
         VF_(void (*)(void*, void*), physics, 0x38)(physics, kVec4_Zero_copy2);
-        physics->unk110 = 0;
+        physics->supportNorm = 0;
         physics->unk118 = 0x3f800000;
     }
 }
@@ -952,7 +952,7 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
     Struct_14070d050_subAfter* subRecord = (Struct_14070d050_subAfter*)((long long*)P + 3);  // src: GUESS (low) (sub-record at P+0x18)
     if ((long long)((AIProcess*)P)->currentPackage.package == 0) subRecord = 0;
     bool wasPackageActive;  // src: GUESS (low) (package/sub-record gate result)
-    if (curPackage == 0 || ((curPackage->packData.packType) != 4 && (subRecord == 0 || ((subRecord->unk24 >> 0x15) & 1) == 0)))
+    if (curPackage == 0 || ((curPackage->packData.packType) != 4 && (subRecord == 0 || ((subRecord->flags >> 0x15) & 1) == 0)))
         wasPackageActive = false;
     else
         wasPackageActive = true;
@@ -1006,7 +1006,7 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
             Struct_14070d050_subAfter* subobject = (Struct_14070d050_subAfter*)((long long*)P + 3);  // src: GUESS (low) (sub-record at P+0x18)
             if ((long long)((AIProcess*)P)->currentPackage.package == 0) subobject = 0;
             unsigned char reRegFlag = 1;  // src: GUESS (low) (registration flag)
-            if (subobject != 0 && ((subobject->unk24 >> 0x15) & 1) != 0) reRegFlag = 0;
+            if (subobject != 0 && ((subobject->flags >> 0x15) & 1) != 0) reRegFlag = 0;
             if (controller != 0) TESNPC_InitDefaultWorn(controller, obj, 1, reRegFlag, 0, 1);
         }
         obj->RememberPackageStartLocation();

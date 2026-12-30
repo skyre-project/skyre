@@ -20,7 +20,7 @@ namespace {
 struct Struct_141612b50_element {
     Struct_141612b50_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    void* unk58;  // 58
+    void* item;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141612b50_element) == 0x60, "Struct_141612b50_element layout");
 }
@@ -29,21 +29,21 @@ namespace {
 // Struct_141612b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141612b50_self {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* begin;                        // 58  src: GUESS (medium)
+    void* end;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141612b50_self) == 0x68, "Struct_141612b50_self layout");
 }
 extern "C" unsigned long long sub_141612b50(Struct_141612b50_self* self /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */, Opaque_141612b50_val* val /* src: GUESS (medium) */) {
     if (idx >= 0) {
-        char* begin = (char*)self->unk58;  // src: GUESS (medium) element array begin
+        char* begin = (char*)self->begin;  // src: GUESS (medium) element array begin
         s64 i = idx;
-        unsigned long long count = (unsigned long long)((char*)self->unk60 - begin) >> 3;  // src: GUESS (medium) element count (8-byte stride)
+        unsigned long long count = (unsigned long long)((char*)self->end - begin) >> 3;  // src: GUESS (medium) element count (8-byte stride)
         if ((unsigned long long)i < count) {
             Struct_141612b50_element* element = (Struct_141612b50_element*)*(char**)(begin + 8 * i);  // src: GUESS (medium) element at idx
-            element->unk58 = val;
+            element->item = val;
             (*(void (**)(void*))(element->unk00)->unk70)(element);
-            char* element2 = ((char**)self->unk58)[i];  // src: GUESS (medium) element re-fetched after the call
+            char* element2 = ((char**)self->begin)[i];  // src: GUESS (medium) element re-fetched after the call
             return (*(unsigned long long (**)(void*))(*(char**)element2 + 0x70))(element2);
         }
         return count;  // src: GUESS (low)

@@ -12,14 +12,14 @@ namespace {
 // Struct_140f14890_byteOff: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f14890_byteOff {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short index;  // 06  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140f14890_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f14890_unk08_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char position[0xC];  // 00  src: GUESS (medium)
 };
 }
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -131,7 +131,7 @@ void NiParticlesData__SortData::Sort(unsigned count /* src: GUESS (medium) */, v
         long long byteOff = 0;  // src: GUESS (medium)
         do {
             byteOff += 2;
-            ((Struct_140f14890_byteOff*)((char*)byteOff + ((Struct_140f147a0*)this)->unk18))[-1].unk06 = index++;
+            ((Struct_140f14890_byteOff*)((char*)byteOff + ((Struct_140f147a0*)this)->unk18))[-1].index = index++;
         } while (index < count);
     }
     if (count > 1) {

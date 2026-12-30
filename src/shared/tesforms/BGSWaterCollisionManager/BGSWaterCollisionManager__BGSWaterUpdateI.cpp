@@ -46,7 +46,7 @@ struct Struct_RefGuard_p {
 namespace {
 // Struct_140525280_shapeArray_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140525280_shapeArray_el {
-    char* unk00;                        // 00
+    char* collidable;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140524ee0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140524ee0_entry {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int refHandle;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140524ee0_entry) == 0x24, "Struct_140524ee0_entry layout");
 }
@@ -175,8 +175,8 @@ namespace {
 // Struct_140524ee0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140524ee0_inner {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    char* waterType;                        // 18  src: GUESS (low)
+    unsigned int waterHeight;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140524ee0_inner) == 0x28, "Struct_140524ee0_inner layout");
@@ -186,10 +186,10 @@ namespace {
 // Struct_140524ee0_smartObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140524ee0_smartObj {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* handleRefObject;                        // 20  src: GUESS (medium)
+    int handleRefCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x3C];
-    Struct_140524ee0_inner* unk68;  // 68
+    Struct_140524ee0_inner* loadedData;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140524ee0_smartObj) == 0x70, "Struct_140524ee0_smartObj layout");
 }
@@ -281,10 +281,10 @@ namespace {
 // Struct_140524ee0_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140524ee0_refObj {
     unsigned char _pad_0[0x20];
-    Struct_140524ee0_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_140524ee0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    long handleRefCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x3C];
-    Struct_140524ee0_refObj_unk68* unk68;  // 68
+    Struct_140524ee0_refObj_unk68* loadedData;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140524ee0_refObj) == 0x70, "Struct_140524ee0_refObj layout");
 }
@@ -317,13 +317,13 @@ static_assert(sizeof(Struct_1405257f0_v9) == 0x168, "Struct_1405257f0_v9 layout"
 namespace {
 // Struct_140525280_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140525280_entry {
-    int unk00;  // 00
+    int capacityBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* shapeArray;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int shapeCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned unk20;  // 20
+    unsigned refHandle;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140525280_entry) == 0x28, "Struct_140525280_entry layout");
 }
@@ -559,20 +559,20 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::Destruct_140524ee0() {
         entry = (Struct_140524ee0_entry*)((char**)(*(void**)&this->unk10))[index];
         smartObj = 0;
         // resolve the smart pointer held by this entry
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&entry->unk20, (char**)&smartObj);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&entry->refHandle, (char**)&smartObj);
         refObj = (Struct_140524ee0_refObj*)smartObj;
         if (refObj) {
-            inner = (Struct_140524ee0_inner*)refObj->unk68;
+            inner = (Struct_140524ee0_inner*)refObj->loadedData;
             if (inner) {
-                inner->unk20 = 0xFF7FFFFF;
-                refObj->unk68->unk18 = 0;
+                inner->waterHeight = 0xFF7FFFFF;
+                refObj->loadedData->unk18 = 0;
             }
         }
         if (refObj) {
             // drop one reference; destroy when the count reaches zero
-            long old = _InterlockedExchangeAdd(&refObj->unk28, -1);  // src: GUESS (medium) previous refcount
+            long old = _InterlockedExchangeAdd(&refObj->handleRefCount, -1);  // src: GUESS (medium) previous refcount
             if ((((unsigned)(old - 1)) & 0x3FF) == 0)
-                ((NiRefObject*)&refObj->unk20)->DeleteThis();
+                ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
         }
     }
     node = (Struct_140524ee0_node*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
@@ -661,7 +661,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::ProcessWaterCollisions(float del
             unsigned char isWaterUpdate = ((unsigned char (*)(char*))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)this)->vf6)((char*)this);  // src: GUESS (low)
             Struct_140fcca40* callbackCtx = (Struct_140fcca40*)this->unk38;  // src: GUESS (low)
             TESObjectREFR* refRaw = 0;  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&entry->unk20, (char**)&refRaw);
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&entry->refHandle, (char**)&refRaw);
             unsigned char anyHit = 0;  // src: GUESS (medium)
             TESObjectREFR* ref = refRaw;  // src: GUESS (medium)
             NodeRelease nodeGuard = {((char*)ref)};  // src: GUESS (medium)
@@ -690,19 +690,19 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::ProcessWaterCollisions(float del
                     }
                 }
                 unsigned int i = 0;  // src: GUESS (medium)
-                if (entry->unk18) {
+                if (entry->shapeCount) {
                     do {
                         char* shapeArray = (char*)&entry->shapeArray;  // src: GUESS (low)
-                        if (entry->unk00 >= 0)
+                        if (entry->capacityBits >= 0)
                             shapeArray = (char*)entry->shapeArray;
-                        Opaque_140525280_collidable* collidable = (Opaque_140525280_collidable*)((Struct_140525280_shapeArray_el*)shapeArray)[(size_t)i].unk00;  // src: GUESS (medium)
+                        Opaque_140525280_collidable* collidable = (Opaque_140525280_collidable*)((Struct_140525280_shapeArray_el*)shapeArray)[(size_t)i].collidable;  // src: GUESS (medium)
                         if (ref->ProcessInWater((char*)collidable, levelValue, deltaTime)) {
                             anyHit = 1;
                             if (callbackCtx)
                                 BGSWaterCollisionManager_ApplyCurrent(deltaTime, ref, (char*)collidable, callbackCtx);
                         }
                         ++i;
-                    } while (i < entry->unk18);
+                    } while (i < entry->shapeCount);
                 }
                 if ((unsigned char)sub_1402f5930((char*)ref) != anyHit)
                     TESObjectREFR_SetUnderwater(ref, anyHit);
@@ -727,8 +727,8 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::ResetPendingWaterUpdates_1405257
         if (resolved) {
             Struct_140524ee0_inner* refObj = resolved->unk68;  // src: GUESS (low) (sub-object at +0x68)
             if (refObj) {
-                refObj->unk20 = 0xFF7FFFFFu;  // clears a float field to -FLT_MAX
-                resolved->unk68->unk18 = 0;
+                refObj->waterHeight = 0xFF7FFFFFu;  // clears a float field to -FLT_MAX
+                resolved->unk68->waterType = 0;
             }
         }
     }

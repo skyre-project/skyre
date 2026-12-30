@@ -11,14 +11,14 @@ namespace {
 // Struct_140ad9980_arr10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad9980_arr10 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* behaviorGraph;  // 40  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ad9980_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad9980_a1_el {
-    unsigned char unk00[0x50];  // 00
+    unsigned char stepInput[0x50];  // 00  src: GUESS (low)
 };
 }
 
@@ -32,10 +32,10 @@ struct Struct_BShkbAnimationGraph_generatorOutputs_el {
 namespace {
 // Struct_140ad9980_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad9980_cur {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad9980_cur) == 0x18, "Struct_140ad9980_cur layout");
 }
@@ -43,10 +43,10 @@ static_assert(sizeof(Struct_140ad9980_cur) == 0x18, "Struct_140ad9980_cur layout
 namespace {
 // Struct_140ad9980_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad9980_cur2 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad9980_cur2) == 0x18, "Struct_140ad9980_cur2 layout");
 }
@@ -54,10 +54,10 @@ static_assert(sizeof(Struct_140ad9980_cur2) == 0x18, "Struct_140ad9980_cur2 layo
 namespace {
 // Struct_140ad9980_cur2End: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad9980_cur2End {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad9980_cur2End) == 0x18, "Struct_140ad9980_cur2End layout");
 }
@@ -65,10 +65,10 @@ static_assert(sizeof(Struct_140ad9980_cur2End) == 0x18, "Struct_140ad9980_cur2En
 namespace {
 // Struct_140ad9980_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad9980_curEnd {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad9980_curEnd) == 0x18, "Struct_140ad9980_curEnd layout");
 }
@@ -111,10 +111,10 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
         MonitorStream* mon = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140ad9980_cur* cur = (Struct_140ad9980_cur*)mon->cur;
         if ((char*)cur < mon->capacityEnd) {
-            cur->unk00 = str_TtstepSt;
+            cur->timerName = str_TtstepSt;
             unsigned __int64 tsc = __rdtsc();
             cur->tsc = tsc;
-            mon->cur = (char*)&cur->unk10;
+            mon->cur = (char*)&cur->nextRecord;
         }
 
         hkbWorld_allocateWorkingData(world, timestep);
@@ -127,7 +127,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
             do {
                 StepInfoBlock* b = (StepInfoBlock*)world->unk140;
                 long long idx = i;
-                char* obj = ((Struct_140ad9980_arr10*)((char*)b->arr10 + off))->unk40;
+                char* obj = ((Struct_140ad9980_arr10*)((char*)b->arr10 + off))->behaviorGraph;
                 long long stepIn = (unsigned long long)&((Struct_140ad9980_a1_el*)b->arr0)[idx];
                 long long stepOut = (unsigned long long)&((Struct_BShkbAnimationGraph_generatorOutputs_el*)b->arr8)[idx];
                 hkbBehaviorGraph_generate(obj, stepIn, stepOut, 0, 0, 0);
@@ -152,20 +152,20 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
         MonitorStream* monEnd = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140ad9980_curEnd* curEnd = (Struct_140ad9980_curEnd*)monEnd->cur;
         if ((char*)curEnd < monEnd->capacityEnd) {
-            curEnd->unk00 = str_Et;
+            curEnd->timerName = str_Et;
             unsigned __int64 tsc = __rdtsc();
             curEnd->tsc = tsc;
-            monEnd->cur = (char*)&curEnd->unk10;
+            monEnd->cur = (char*)&curEnd->nextRecord;
         }
     }
 
     MonitorStream* mon2 = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad9980_cur2* cur2 = (Struct_140ad9980_cur2*)mon2->cur;
     if ((char*)cur2 < mon2->capacityEnd) {
-        cur2->unk00 = str_TtpostGenCb;
+        cur2->timerName = str_TtpostGenCb;
         unsigned __int64 tsc = __rdtsc();
         cur2->tsc = tsc;
-        mon2->cur = (char*)&cur2->unk10;
+        mon2->cur = (char*)&cur2->nextRecord;
     }
 
     int outer = 0;
@@ -191,9 +191,9 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
     MonitorStream* mon2End = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad9980_cur2End* cur2End = (Struct_140ad9980_cur2End*)mon2End->cur;
     if ((char*)cur2End < mon2End->capacityEnd) {
-        cur2End->unk00 = str_Et;
+        cur2End->timerName = str_Et;
         unsigned __int64 tsc = __rdtsc();
         cur2End->tsc = tsc;
-        mon2End->cur = (char*)&cur2End->unk10;
+        mon2End->cur = (char*)&cur2End->nextRecord;
     }
 }
