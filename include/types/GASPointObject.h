@@ -40,9 +40,9 @@ struct GASPointObject {
     const GASPointObject_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];                 // 20
+    unsigned char objectInterface[0x8];       // 20  // src: GUESS (confidence: medium) (embedded script object interface asked for type and members)
 };
 
 static_assert(sizeof(GASPointObject) == 0x28, "GASPointObject layout");
 static_assert(offsetof(GASPointObject, __vftable) == 0x00, "GASPointObject layout");
-static_assert(offsetof(GASPointObject, unk20) == 0x20, "GASPointObject layout");
+static_assert(offsetof(GASPointObject, objectInterface) == 0x20, "GASPointObject layout");

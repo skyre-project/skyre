@@ -11,7 +11,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GASObjectCtorFunction* sub_140d11cc0(GASObjectCtorFunction* self, char flags) {
     *(void**)self = DAT_141a28010;
-    self->unk20 = DAT_141a28098;
+    self->objectInterface = DAT_141a28098;
     GASFunctionObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

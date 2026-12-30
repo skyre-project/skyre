@@ -155,7 +155,7 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
             slot->poolSlot = 0;
             u64 poolBase = (u64)((Struct_140bc7980_mgr_2*)mgr)->unk168;  // src: GUESS (medium) (handle table base)
             if (prevHandle >= poolBase && prevHandle < poolBase + 0x6000) {
-                BSFixedString_Release((void*)&((Struct_140546ee0*)prevHandle)->unk10);
+                BSFixedString_Release((void*)&((Struct_140546ee0*)prevHandle)->name);
                 unsigned releaseSpins = 0;
                 u64 poolSlotAddr = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_140bc7980_unk168*)poolBase)->unk8000[0], 1);
                 while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140bc7980_poolBase*)poolSlotAddr)->unk6000[0], prevHandle, 0)) {

@@ -10,12 +10,12 @@
 
 
 struct Struct_140d18bb0 {
-    uint8_t unk00;                            // 00  std::uint8_t
+    uint8_t valueType;                        // 00  std::uint8_t  // src: GUESS (confidence: medium) (kind of the script result, set beside the value)
     unsigned char _pad_1[0x7];
     uint8_t unk08;                            // 08  std::uint8_t
     unsigned char _pad_9[0x7];
 };
 
 static_assert(sizeof(Struct_140d18bb0) == 0x10, "Struct_140d18bb0 layout");
-static_assert(offsetof(Struct_140d18bb0, unk00) == 0x00, "Struct_140d18bb0 layout");
+static_assert(offsetof(Struct_140d18bb0, valueType) == 0x00, "Struct_140d18bb0 layout");
 static_assert(offsetof(Struct_140d18bb0, unk08) == 0x08, "Struct_140d18bb0 layout");

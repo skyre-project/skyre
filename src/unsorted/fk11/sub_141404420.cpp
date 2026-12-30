@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" char* sub_141404420(Struct_141404420* buffer /* src: GUESS (medium) */) {
-    char* data = (char*)buffer->unk00;
+    char* data = (char*)buffer->elements;
     int64_t off = buffer->unk18 * 0x5A8;
     if (data != (char*)buffer->unk08)
         return data + off - 0x5A8;

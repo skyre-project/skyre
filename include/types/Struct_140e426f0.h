@@ -11,7 +11,7 @@
 
 struct Struct_140e426f0 {
     void* unk00;                              // 00
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t length;                          // 08  std::uint64_t  // src: GUESS (confidence: medium) (number of two byte characters to allocate and copy)
     unsigned char _pad_10[0x8];
     void* unk18;                              // 18
     void* unk20;                              // 20
@@ -22,7 +22,7 @@ struct Struct_140e426f0 {
 
 static_assert(sizeof(Struct_140e426f0) == 0x40, "Struct_140e426f0 layout");
 static_assert(offsetof(Struct_140e426f0, unk00) == 0x00, "Struct_140e426f0 layout");
-static_assert(offsetof(Struct_140e426f0, unk08) == 0x08, "Struct_140e426f0 layout");
+static_assert(offsetof(Struct_140e426f0, length) == 0x08, "Struct_140e426f0 layout");
 static_assert(offsetof(Struct_140e426f0, unk18) == 0x18, "Struct_140e426f0 layout");
 static_assert(offsetof(Struct_140e426f0, unk20) == 0x20, "Struct_140e426f0 layout");
 static_assert(offsetof(Struct_140e426f0, unk28) == 0x28, "Struct_140e426f0 layout");

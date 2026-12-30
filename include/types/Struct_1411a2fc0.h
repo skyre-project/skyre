@@ -10,7 +10,7 @@
 
 struct Struct_1411a2fc0 {
     unsigned char _pad_0[0x8];
-    uint32_t unk08;                           // 08
+    uint32_t validChunks;                     // 08  // src: GUESS (confidence: medium) (bits of the chunks present, used to detect duplicates)
     unsigned char _pad_C[0xD0];
     uint32_t unkDC;                           // DC
     unsigned char _pad_E0[0x10];
@@ -22,7 +22,7 @@ struct Struct_1411a2fc0 {
 };
 
 static_assert(sizeof(Struct_1411a2fc0) == 0x108, "Struct_1411a2fc0 layout");
-static_assert(offsetof(Struct_1411a2fc0, unk08) == 0x08, "Struct_1411a2fc0 layout");
+static_assert(offsetof(Struct_1411a2fc0, validChunks) == 0x08, "Struct_1411a2fc0 layout");
 static_assert(offsetof(Struct_1411a2fc0, unkDC) == 0xDC, "Struct_1411a2fc0 layout");
 static_assert(offsetof(Struct_1411a2fc0, unkF0) == 0xF0, "Struct_1411a2fc0 layout");
 static_assert(offsetof(Struct_1411a2fc0, unkF8) == 0xF8, "Struct_1411a2fc0 layout");

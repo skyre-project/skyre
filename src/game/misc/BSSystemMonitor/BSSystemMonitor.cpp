@@ -813,14 +813,14 @@ void BSSystemMonitor::SendClientMemOpMessage(int code /* src: GUESS (low) */, vo
     void* eventHandle;  // src: GUESS (medium) event to signal
     if (!*pending)
         return;
-    entry = (Struct_141594640_entry*)BSTLocklessQueue_PtrMultiProdCons_Next(((unsigned char*)&((BSSystemMonitor*)queue)->unk8C100));
+    entry = (Struct_141594640_entry*)BSTLocklessQueue_PtrMultiProdCons_Next(((unsigned char*)&((BSSystemMonitor*)queue)->memOpMessageQueue));
     if (entry)
         goto LABEL_7;
     // free list empty: wake the consumer and wait until an entry is returned
     while (*pending) {
         SetEvent(queue->clientMemOpMessageEvent);
         WaitForSingleObjectEx(queue->messageAvailEvent, 100, 0);
-        entry = (Struct_141594640_entry*)BSTLocklessQueue_PtrMultiProdCons_Next(((unsigned char*)&((BSSystemMonitor*)queue)->unk8C100));
+        entry = (Struct_141594640_entry*)BSTLocklessQueue_PtrMultiProdCons_Next(((unsigned char*)&((BSSystemMonitor*)queue)->memOpMessageQueue));
         if (entry)
             goto LABEL_7;
     }
@@ -843,7 +843,7 @@ LABEL_7:
             return;
         eventHandle = queue->clientMemOpMessageEvent;
     } else {
-        BSTLocklessQueue_PtrMultiProdCons_Add(((unsigned char*)&((BSSystemMonitor*)queue)->unk8C100), entry);
+        BSTLocklessQueue_PtrMultiProdCons_Add(((unsigned char*)&((BSSystemMonitor*)queue)->memOpMessageQueue), entry);
         eventHandle = queue->messageAvailEvent;
     }
     SetEvent(eventHandle);

@@ -332,7 +332,7 @@ float CombatMagicItemData::CalculateCost() {
     Struct_140832f60_refCounted* refCounted = 0;  // src: GUESS (low)
     int useHandle;  // src: GUESS (medium)
     long long resourceObj;  // src: GUESS (medium)
-    if (item->unkC8) {
+    if (item->cacheCount) {
         resourceObj = (long long)item->unkD0;
         useHandle = 0;
     } else {
@@ -437,13 +437,13 @@ float CombatMagicItemData::CalcScaledMagnitude(char* ref /* src: GUESS (low) */,
     if (result <= 0.0f)
         return result;
     Actor* manager2 = (Actor*)this->target;  // src: GUESS (medium) same manager, re-read for the gate
-    if (!manager2 || manager2->GetActorValuePercentage(record->unk04) <= 0.2f)
+    if (!manager2 || manager2->GetActorValuePercentage(record->actorValue) <= 0.2f)
         return 0.0f;
     unsigned char gate;  // src: GUESS (medium) per-type gate result
-    if (record->unk04 == 0x19) {
+    if (record->actorValue == 0x19) {
         gate = CombatUtilities_IsActorUsingSpells(this->target);
     } else {
-        if (record->unk04 != 0x1A)
+        if (record->actorValue != 0x1A)
             return result;
         gate = CombatUtilities_IsActorUsingMelee(this->target);
     }

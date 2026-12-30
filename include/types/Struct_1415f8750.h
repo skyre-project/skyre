@@ -11,7 +11,7 @@
 
 struct Struct_1415f8750 {
     unsigned char _pad_0[0x80];
-    void* unk80;                              // 80
+    void* name;                               // 80  // src: GUESS (confidence: medium) (text compared to find the matching list entry)
     unsigned char _pad_88[0x50];
     uint8_t unkD8;                            // D8  std::uint8_t
     unsigned char _pad_D9[0x8];
@@ -20,6 +20,6 @@ struct Struct_1415f8750 {
 };
 
 static_assert(sizeof(Struct_1415f8750) == 0xE8, "Struct_1415f8750 layout");
-static_assert(offsetof(Struct_1415f8750, unk80) == 0x80, "Struct_1415f8750 layout");
+static_assert(offsetof(Struct_1415f8750, name) == 0x80, "Struct_1415f8750 layout");
 static_assert(offsetof(Struct_1415f8750, unkD8) == 0xD8, "Struct_1415f8750 layout");
 static_assert(offsetof(Struct_1415f8750, unkE1) == 0xE1, "Struct_1415f8750 layout");

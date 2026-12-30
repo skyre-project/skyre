@@ -10,6 +10,6 @@ extern "C" char DAT_141a39e20[];
 extern "C" GVClass_141a39dd8* sub_140dde470(GVClass_141a39dd8* self, s64 environment /* src: GUESS (medium) */) {
     GASBitmapFilterObject_ctor(self, environment, 0, 2);
     *(char**)self = GASDropShadowFilterObject_vftable;
-    self->unk20 = GASDropShadowFilterObject_vftable_GASObjectInterface;
+    self->objectInterface = GASDropShadowFilterObject_vftable_GASObjectInterface;
     return self;
 }

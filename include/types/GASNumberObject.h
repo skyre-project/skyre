@@ -28,7 +28,7 @@ struct GASNumberObject {
     const GASNumberObject_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded object interface through which the prototype is set)
     unsigned char _pad_28[0x20];
     double ResolveHandler_LocalFrame;         // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
     uint64_t ResolveHandler_Flags;            // 50  // src: SCALEFORM_SDK +0x50 (old: unk50)
@@ -39,7 +39,7 @@ struct GASNumberObject {
 
 static_assert(sizeof(GASNumberObject) == 0x78, "GASNumberObject layout");
 static_assert(offsetof(GASNumberObject, __vftable) == 0x00, "GASNumberObject layout");
-static_assert(offsetof(GASNumberObject, unk20) == 0x20, "GASNumberObject layout");
+static_assert(offsetof(GASNumberObject, objectInterface) == 0x20, "GASNumberObject layout");
 static_assert(offsetof(GASNumberObject, ResolveHandler_LocalFrame) == 0x48, "GASNumberObject layout");
 static_assert(offsetof(GASNumberObject, ResolveHandler_Flags) == 0x50, "GASNumberObject layout");
 static_assert(offsetof(GASNumberObject, Value) == 0x68, "GASNumberObject layout");

@@ -1172,7 +1172,7 @@ long long Scaleform__Render__Text__DocView::AppendText_140e487d0(long long text 
 char* Scaleform__Render__Text__DocView::CreateHighlighterManager() {
     SKD_FN(140e48c80);
     Struct_140e503d0* self /* src: GUESS (medium) */ = (Struct_140e503d0*)this;
-    char* loaded = ((char*)self->unk28);  // src: GUESS (medium) cached object at +0x28
+    char* loaded = ((char*)self->highlight);  // src: GUESS (medium) cached object at +0x28
     if (!loaded) {
         unsigned int poolSize = 0x144;  // src: GUESS (low) in/out size for the allocator
         Struct_140e48c80_allocated* allocated = (Struct_140e48c80_allocated*)((char* (*)(void*, char*, unsigned int, unsigned int*))(*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->AllocAutoHeap_E)((*(GMemoryHeap**)&GMemory_pGlobalHeap), (char*)self, 0x108, &poolSize);  // src: GUESS (low)
@@ -1183,10 +1183,10 @@ char* Scaleform__Render__Text__DocView::CreateHighlighterManager() {
             allocated->unkF8 = 0xbf800000;
             allocated->unk100 = 0;
             allocated->unkFC = 0xbf800000;
-            (*(void**)&self->unk28) = allocated;
+            (*(void**)&self->highlight) = allocated;
             return (char*)allocated;  // src: GUESS (low)
         } else {
-            (self->unk28) = 0;
+            (self->highlight) = 0;
         }
     }
     return loaded;  // src: GUESS (low)
@@ -1304,7 +1304,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                     *cached = v;
                 }
                 if (v == 0) {
-                    if (allowLog == 0 && (((Struct_140e49d30*)this)->unk1C8 & 0x10) == 0 && (long long)((Struct_140e49d30*)this)->unk1B8 != 0) {
+                    if (allowLog == 0 && (((Struct_140e49d30*)this)->viewFlags & 0x10) == 0 && (long long)((Struct_140e49d30*)this)->unk1B8 != 0) {
                         struct {
                             unsigned count;
                             unsigned pad;
@@ -1334,7 +1334,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         u64* fontListRef = (u64*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
                         GFxLogBase_LogError_FromSubobject((void*)((long long)((Struct_140e49d30*)this)->unk1B8 + 0x18), "Missing font \"%s\" in \"%s\". Search log:\n%s",
                                                           (char*)((*fontListRef & ~3ull) + 0xc), (char*)((res & ~3ull) + 0xc), msg);
-                        ((Struct_140e49d30*)this)->unk1C8 |= 0x10;
+                        ((Struct_140e49d30*)this)->viewFlags |= 0x10;
                         relStr(res);
                         if (lv != nullptr) GFxFontHandle_Release(lv);
                         sub_140cfd1d0((GStringBuffer*)sink.buf);
@@ -1945,7 +1945,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                     GParagraph_GetIterator((char*)styledText, fmtIt.data);
                     while (fmtIt.pos < fmtIt.limitObj[1]) {
                         Struct_140e4f0b0_e1* startRun = (Struct_140e4f0b0_e1*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                        uint64_t spanStart = (uint64_t)startRun->startIndex + styledText->unk38;
+                        uint64_t spanStart = (uint64_t)startRun->startIndex + styledText->startIndex;
                         Struct_140e4f0b0_e2* formatRun = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
                         GFxTextSpanRecord* spanFmt = (GFxTextSpanRecord*)formatRun->spanFmt;
                         if ((spanFmt->spanFlags & 0x100) != 0 &&

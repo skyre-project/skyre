@@ -63,5 +63,5 @@ extern "C" void sub_140c95760(hkpGskCache* self, ConvexShape* shapeA, ConvexShap
     int cornersA = shapeA->GetNumCollisionSpheres();
     int cornersB = shapeB->GetNumCollisionSpheres();
     self->gskFlags = 0;
-    self->unk0A = (uint8_t)((ClampedCornerCount(cornersA) & 15) | ClampedCornerCount(cornersB) << 4);
+    self->maxDimensions = (uint8_t)((ClampedCornerCount(cornersA) & 15) | ClampedCornerCount(cornersB) << 4);
 }

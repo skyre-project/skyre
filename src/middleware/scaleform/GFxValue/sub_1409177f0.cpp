@@ -66,7 +66,7 @@ extern "C" long long sub_1409177f0(Struct_1409177f0* sortedArray /* src: GUESS (
     if (highIndex < 0)
         return lowIndex;
     while (result == 0xFFFFFFFFu) {
-        char* unk08 = (char*)sortedArray->unk08;
+        char* unk08 = (char*)sortedArray->entries;
         Struct_1409177f0_v13* itemSource = (Struct_1409177f0_v13*)*(char**)itemRef;
         unsigned int middleIndex = lowIndex + (unsigned int)((int)(highIndex - (int)lowIndex) >> 1);
         unsigned int unk10 = itemSource->itemCount;

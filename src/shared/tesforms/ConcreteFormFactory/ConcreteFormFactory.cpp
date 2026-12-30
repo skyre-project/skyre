@@ -4220,7 +4220,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSSoundCategory() {
             *(void**)&static_cast<BSISoundCategory&>(*category) = BGSSoundCategory_vftable_BSISoundCategory;
             category->flags = 0;
             category->parentCategory = 0;
-            *(unsigned int*)&category->unk48 = 0;
+            *(unsigned int*)&category->stateFlags = 0;
             *(unsigned int*)&category->staticMult = 0xFFFFFFFFu;
             *(unsigned int*)&category->volumeMult = 0x3F800000u;
             *(unsigned int*)&category->frequencyMult = 0x3F800000u;

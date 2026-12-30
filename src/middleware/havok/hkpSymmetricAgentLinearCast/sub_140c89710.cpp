@@ -36,7 +36,7 @@ extern "C" char sub_140c89710(__int64 agent /* src: GUESS (medium) */, __int64 b
         *unk3020 = _mm_xor_ps(*unk3020, kMask_SSS0);
         unsigned char lastVertex = self->toi.gskCache.dimA;
         ch = self->toi.gskCache.dimB;
-        *(char*)&self->toi.gskCache.unk0A = (char)((0x10 * (self->toi.gskCache.unk0A & 0xF)) | ((unsigned char)*(char*)&self->toi.gskCache.unk0A >> 4));
+        *(char*)&self->toi.gskCache.maxDimensions = (char)((0x10 * (self->toi.gskCache.maxDimensions & 0xF)) | ((unsigned char)*(char*)&self->toi.gskCache.maxDimensions >> 4));
         self->toi.gskCache.dimB = (char)lastVertex;
         self->toi.gskCache.dimA = ch;
         short savedVertex = self->toi.gskCache.vertices[0];

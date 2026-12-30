@@ -27,7 +27,7 @@ struct Struct_140fc4fb0_unk08_a {
 
 extern "C" SynchronizedMapEntry* sub_140fc4fb0(BSTaskManager* owner /* src: GUESS (low) */) {
     Struct_140fc3e90* slotTable = (Struct_140fc3e90*)owner->threadInterfaceTable;  // src: GUESS (medium)
-    SynchronizedMapEntry* cached = (SynchronizedMapEntry*)TlsGetValue(slotTable->unk04);  // src: GUESS (medium)
+    SynchronizedMapEntry* cached = (SynchronizedMapEntry*)TlsGetValue(slotTable->tlsIndex);  // src: GUESS (medium)
     if (!cached) {
         SynchronizedMapEntry* entry = nullptr;  // src: GUESS (medium)
         // Claim the next free slot index atomically across threads.
@@ -36,9 +36,9 @@ extern "C" SynchronizedMapEntry* sub_140fc4fb0(BSTaskManager* owner /* src: GUES
             // Build the entry through the owner's vtable factory (slot 1).
             entry = (SynchronizedMapEntry*)((void* (*)(void*, unsigned int))(*(const BSTaskManager_vtbl**)owner)->AllocateInterface)(owner, index);
             u64 byteOffset = 2ull * index;  // src: GUESS (low)
-            ((Struct_140fc4fb0_unk08_a*)slotTable->unk08)->entries[byteOffset] = entry;
-            ((Struct_140fc4fb0_unk08_el*)slotTable->unk08)[byteOffset].threadId = GetCurrentThreadId();
-            TlsSetValue(slotTable->unk04, entry);
+            ((Struct_140fc4fb0_unk08_a*)slotTable->entries)->entries[byteOffset] = entry;
+            ((Struct_140fc4fb0_unk08_el*)slotTable->entries)[byteOffset].threadId = GetCurrentThreadId();
+            TlsSetValue(slotTable->tlsIndex, entry);
         }
         return entry;  // src: GUESS (low)
     }

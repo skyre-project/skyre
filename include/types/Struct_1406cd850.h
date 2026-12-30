@@ -11,8 +11,8 @@
 
 struct Struct_1406cd850 {
     unsigned char _pad_0[0x20];
-    void* unk20;                              // 20
+    void* collidable;                         // 20  // src: GUESS (confidence: medium) (embedded collision part whose layer bits are read)
 };
 
 static_assert(sizeof(Struct_1406cd850) == 0x28, "Struct_1406cd850 layout");
-static_assert(offsetof(Struct_1406cd850, unk20) == 0x20, "Struct_1406cd850 layout");
+static_assert(offsetof(Struct_1406cd850, collidable) == 0x20, "Struct_1406cd850 layout");

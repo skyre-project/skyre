@@ -179,7 +179,7 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
     long long childOffset;  // src: GUESS (medium)
     Struct_1402143a0_extra* extra;  // src: GUESS (low)
     if (!statsOverride)
-        stats = (int*)&ctx->unk08;
+        stats = (int*)&ctx->stats;
     if (!node)
         goto done;
 

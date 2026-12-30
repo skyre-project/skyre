@@ -46,7 +46,7 @@ extern "C" void sub_14148ff60(Struct_14148fc20* self /* src: GUESS (high) */) {
         *(int*)&self->unk0C -= 6;
     }
     self->unk10 = nullptr;
-    Struct_14148ff60_freeHead* freeHead = (Struct_14148ff60_freeHead*)*(char**)&self->unk18;  // src: GUESS (medium)
+    Struct_14148ff60_freeHead* freeHead = (Struct_14148ff60_freeHead*)*(char**)&self->freeHead;  // src: GUESS (medium)
     while (freeHead) {
         Struct_14148ff60_freeHead* freeItem = freeHead;  // src: GUESS (medium)
         freeHead = freeHead->unk30;

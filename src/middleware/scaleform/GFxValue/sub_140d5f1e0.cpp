@@ -104,8 +104,8 @@ extern "C" void sub_140d5f1e0(GFxSprite* self, GFxASCharacter__FillTabableParams
             buffer[0] = 0;
             constStringNode = (Struct_140d5f1e0_v17*)GASStringManager_CreateConstStringNode(((Struct_140d5f1e0_unk258*)self->ASEnvironment_StringContext_pContext)->stringManager, str_tabChildren, 0xb, 0);
             ++constStringNode->refCount;
-            memberFound = (*(bool (**)(char*, char*, unsigned long long**, char*))((Struct_140d5f1e0_unk20*)proto->unk20)->unk58)(
-                (char*)&proto->unk20, unk258, (unsigned long long**)&constStringNode, buffer);
+            memberFound = (*(bool (**)(char*, char*, unsigned long long**, char*))((Struct_140d5f1e0_unk20*)proto->objectInterface)->unk58)(
+                (char*)&proto->objectInterface, unk258, (unsigned long long**)&constStringNode, buffer);
             if (--constStringNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)constStringNode);
             if (memberFound && buffer[0] && buffer[0] != 0xA)

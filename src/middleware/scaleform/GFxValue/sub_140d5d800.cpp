@@ -33,7 +33,7 @@ extern "C" void GASMovieClipObject_Set_proto(void* self, void* src, void* r8);  
 extern "C" void* sub_140d5d800(GASMovieClipObject* a1, void** environment /* src: GUESS (medium) */) {
     GASEnvironment* p = (GASEnvironment*)environment;
     Struct_140d16ab0* f0 = (Struct_140d16ab0*)(*(int64_t*)&p->StringContext_pContext);
-    void* o = f0->unk520;
+    void* o = f0->heap;
     void* result = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)o + 0x50))(o, 0x78u, 0u);
     Struct_140d5d800_v4* clipObject = (Struct_140d5d800_v4*)result;
     if (result) {

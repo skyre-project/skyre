@@ -13,7 +13,7 @@ struct Struct_140ce70a0 {
     unsigned char _pad_0[0x10];
     uint64_t unk10;                           // 10  std::uint64_t
     unsigned char _pad_18[0x8];
-    void* unk20;                              // 20
+    void* storeEnd;                           // 20  // src: GUESS (confidence: medium) (upper limit of the block addresses in the store)
     uint64_t unk28;                           // 28  std::uint64_t
     unsigned char _pad_30[0x228];
     uint64_t unk258;                          // 258  std::uint64_t
@@ -23,7 +23,7 @@ struct Struct_140ce70a0 {
 
 static_assert(sizeof(Struct_140ce70a0) == 0x290, "Struct_140ce70a0 layout");
 static_assert(offsetof(Struct_140ce70a0, unk10) == 0x10, "Struct_140ce70a0 layout");
-static_assert(offsetof(Struct_140ce70a0, unk20) == 0x20, "Struct_140ce70a0 layout");
+static_assert(offsetof(Struct_140ce70a0, storeEnd) == 0x20, "Struct_140ce70a0 layout");
 static_assert(offsetof(Struct_140ce70a0, unk28) == 0x28, "Struct_140ce70a0 layout");
 static_assert(offsetof(Struct_140ce70a0, unk258) == 0x258, "Struct_140ce70a0 layout");
 static_assert(offsetof(Struct_140ce70a0, unk288) == 0x288, "Struct_140ce70a0 layout");

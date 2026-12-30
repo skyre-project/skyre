@@ -40,7 +40,7 @@ struct GASBitmapData {
     const GASBitmapData_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface, prototype is set through it)
     unsigned char _pad_28[0x20];
     uint64_t ResolveHandler_LocalFrame;       // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
     unsigned char _pad_50[0x18];
@@ -51,6 +51,6 @@ struct GASBitmapData {
 static_assert(sizeof(GASBitmapData) == 0x78, "GASBitmapData layout");
 static_assert(offsetof(GASBitmapData, __vftable) == 0x00, "GASBitmapData layout");
 static_assert(offsetof(GASBitmapData, ResolveHandler_LocalFrame) == 0x48, "GASBitmapData layout");
-static_assert(offsetof(GASBitmapData, unk20) == 0x20, "GASBitmapData layout");
+static_assert(offsetof(GASBitmapData, objectInterface) == 0x20, "GASBitmapData layout");
 static_assert(offsetof(GASBitmapData, pImageRes) == 0x68, "GASBitmapData layout");
 static_assert(offsetof(GASBitmapData, pMovieDef) == 0x70, "GASBitmapData layout");

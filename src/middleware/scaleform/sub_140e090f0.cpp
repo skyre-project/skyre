@@ -62,8 +62,8 @@ extern "C" void sub_140e090f0(void* ownerRaw /* src: GUESS (low) */, unsigned in
     unsigned char hiByte = textBuf[readPos + 1];  // src: GUESS (medium)
     unsigned char loByte = textBuf[readPos];  // src: GUESS (medium)
     reader->bufferPosition = readPos + 2;
-    void* factory = *(void**)(*(char**)(*(char**)&self_->unk38) + 0); /* placeholder replaced below */  // src: GUESS (low)
-    Struct_140e090f0_ownerHolder* ownerHolder = (Struct_140e090f0_ownerHolder*)*(char**)&self_->unk38;  // src: GUESS (low)
+    void* factory = *(void**)(*(char**)(*(char**)&self_->loadTaskData) + 0); /* placeholder replaced below */  // src: GUESS (low)
+    Struct_140e090f0_ownerHolder* ownerHolder = (Struct_140e090f0_ownerHolder*)*(char**)&self_->loadTaskData;  // src: GUESS (low)
     factory = ownerHolder->factory;
     void* alloc = (*(void* (**)(void*, int))(*(char**)factory + 0x50))(factory, 0x68);  // src: GUESS (low)
     Struct_140e090f0_task* task = (Struct_140e090f0_task*)alloc;  // src: GUESS (medium)
@@ -87,7 +87,7 @@ extern "C" void sub_140e090f0(void* ownerRaw /* src: GUESS (low) */, unsigned in
     GFxLogBase_LogParse_2b8b0(&owner->unk20, "TextCharacter, id = %d\n", textId);
     ReadDefineTextRecord(task, owner, *keyPtr);
     if (!self_->unk390) {
-        void* holder = self_->unk38;  // src: GUESS (low)
+        void* holder = self_->loadTaskData;  // src: GUESS (low)
         int textIdCopy = textId;  // src: GUESS (low)
         GFxMovieDataDef_LoadTaskData_AddResource(holder, &textIdCopy, task);
     }

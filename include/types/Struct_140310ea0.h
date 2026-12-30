@@ -13,12 +13,12 @@ struct Struct_140310ea0 {
     unsigned char _pad_0[0x88];
     void* unk88;                              // 88
     unsigned char _pad_90[0x12];
-    uint8_t unkA2;                            // A2  std::uint8_t
+    uint8_t parentUseFlags;                   // A2  std::uint8_t  // src: GUESS (confidence: medium) (bits telling what is taken from the parent world)
     unsigned char _pad_A3[0xB5];
     int64_t unk158;                           // 158  std::int64_t
 };
 
 static_assert(sizeof(Struct_140310ea0) == 0x160, "Struct_140310ea0 layout");
 static_assert(offsetof(Struct_140310ea0, unk88) == 0x88, "Struct_140310ea0 layout");
-static_assert(offsetof(Struct_140310ea0, unkA2) == 0xA2, "Struct_140310ea0 layout");
+static_assert(offsetof(Struct_140310ea0, parentUseFlags) == 0xA2, "Struct_140310ea0 layout");
 static_assert(offsetof(Struct_140310ea0, unk158) == 0x158, "Struct_140310ea0 layout");

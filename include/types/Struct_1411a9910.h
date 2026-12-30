@@ -11,9 +11,9 @@
 
 struct Struct_1411a9910 {
     unsigned char _pad_0[0x8];
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t validChunks;                     // 08  std::uint32_t  // src: GUESS (confidence: medium) (bits of the chunks present, used to detect duplicates)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(Struct_1411a9910) == 0x10, "Struct_1411a9910 layout");
-static_assert(offsetof(Struct_1411a9910, unk08) == 0x08, "Struct_1411a9910 layout");
+static_assert(offsetof(Struct_1411a9910, validChunks) == 0x08, "Struct_1411a9910 layout");

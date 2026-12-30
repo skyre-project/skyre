@@ -11,7 +11,7 @@
 
 struct Struct_14082a1c0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* entries;                            // 08  // src: GUESS (confidence: medium) (records searched by actor value index)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
     uint32_t unk18;                           // 18  std::uint32_t
@@ -21,7 +21,7 @@ struct Struct_14082a1c0 {
 };
 
 static_assert(sizeof(Struct_14082a1c0) == 0x30, "Struct_14082a1c0 layout");
-static_assert(offsetof(Struct_14082a1c0, unk08) == 0x08, "Struct_14082a1c0 layout");
+static_assert(offsetof(Struct_14082a1c0, entries) == 0x08, "Struct_14082a1c0 layout");
 static_assert(offsetof(Struct_14082a1c0, unk10) == 0x10, "Struct_14082a1c0 layout");
 static_assert(offsetof(Struct_14082a1c0, unk18) == 0x18, "Struct_14082a1c0 layout");
 static_assert(offsetof(Struct_14082a1c0, owner) == 0x20, "Struct_14082a1c0 layout");

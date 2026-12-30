@@ -29,7 +29,7 @@ extern "C" char* sub_140e17ec0(GFxFontResource* self, char* pfont, void** src /*
     self->pFont = 0;
     self->pTGData = 0;
     self->pBinding = 0;
-    GFxResourceKey_ctor_06980((char*)&self->unk30);
+    GFxResourceKey_ctor_06980((char*)&self->resourceKey);
     if (pfont)
         RefCountImpl_AddRef(pfont);
     char* unk18 = (char*)self->pFont;
@@ -49,7 +49,7 @@ extern "C" char* sub_140e17ec0(GFxFontResource* self, char* pfont, void** src /*
     self->pTGData = fontData;
     self->HandlerArrayFlag = 0;
     self->pHandler = 0;
-    GFxResourceKey_assign((void**)&self->unk30, src);
+    GFxResourceKey_assign((void**)&self->resourceKey, src);
     self->LowerCaseTop = 0;
     return (char*)self;
 }

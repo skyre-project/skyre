@@ -235,8 +235,8 @@ bool ConeProjectile::DoPick(char* excludeNode /* src: GUESS (medium) */, char* c
                 hitBase = 0;
             Struct_1403fcdc0* handleOut = (Struct_1403fcdc0*)hkpWorldObject_GetProperty_47d80(handleBuf, (char*)hitBase, 2);  // src: GUESS (low)
             Opaque_1403fd240_refNode* hitNode = 0;  // src: GUESS (low)
-            if (handleOut->unk00)
-                hitNode = (Opaque_1403fd240_refNode*)*(char**)((unsigned long long)handleOut->unk00 + 0x10);
+            if (handleOut->propertyValue)
+                hitNode = (Opaque_1403fd240_refNode*)*(char**)((unsigned long long)handleOut->propertyValue + 0x10);
             if (hitNode) {
                 TESObjectREFR* hitOwner = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D((char*)hitNode);  // src: GUESS (medium)
                 if (hitOwner) {

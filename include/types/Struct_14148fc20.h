@@ -14,11 +14,11 @@ struct Struct_14148fc20 {
     uint32_t unk08;                           // 08  std::uint32_t
     uint32_t unk0C;                           // 0C  std::uint32_t
     void* unk10;                              // 10
-    uint64_t unk18;                           // 18  std::uint64_t
+    uint64_t freeHead;                        // 18  std::uint64_t  // src: GUESS (confidence: medium) (first node of the list of nodes kept for reuse)
 };
 
 static_assert(sizeof(Struct_14148fc20) == 0x20, "Struct_14148fc20 layout");
 static_assert(offsetof(Struct_14148fc20, unk08) == 0x08, "Struct_14148fc20 layout");
 static_assert(offsetof(Struct_14148fc20, unk0C) == 0x0C, "Struct_14148fc20 layout");
 static_assert(offsetof(Struct_14148fc20, unk10) == 0x10, "Struct_14148fc20 layout");
-static_assert(offsetof(Struct_14148fc20, unk18) == 0x18, "Struct_14148fc20 layout");
+static_assert(offsetof(Struct_14148fc20, freeHead) == 0x18, "Struct_14148fc20 layout");

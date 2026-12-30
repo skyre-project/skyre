@@ -102,7 +102,7 @@ struct BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCat
     uint32_t flags;                           // 38  REX::TEnumSet<Flag, std::uint32_t>
     uint32_t unk3C;                           // 3C  std::uint32_t
     BGSSoundCategory* parentCategory;         // 40
-    uint16_t unk48;                           // 48  std::uint16_t
+    uint16_t stateFlags;                      // 48  std::uint16_t  // src: GUESS (confidence: medium) (bits telling whether the category is muted or paused)
     uint16_t attenuation;                     // 4A  std::uint16_t
     uint16_t staticMult;                      // 4C  std::uint16_t
     uint16_t defaultMenuValue;                // 4E  std::uint16_t
@@ -138,7 +138,7 @@ static_assert(offsetof(BGSSoundCategory, fullName) == 0x28, "BGSSoundCategory la
 static_assert(offsetof(BGSSoundCategory, flags) == 0x38, "BGSSoundCategory layout");
 static_assert(offsetof(BGSSoundCategory, unk3C) == 0x3C, "BGSSoundCategory layout");
 static_assert(offsetof(BGSSoundCategory, parentCategory) == 0x40, "BGSSoundCategory layout");
-static_assert(offsetof(BGSSoundCategory, unk48) == 0x48, "BGSSoundCategory layout");
+static_assert(offsetof(BGSSoundCategory, stateFlags) == 0x48, "BGSSoundCategory layout");
 static_assert(offsetof(BGSSoundCategory, attenuation) == 0x4A, "BGSSoundCategory layout");
 static_assert(offsetof(BGSSoundCategory, staticMult) == 0x4C, "BGSSoundCategory layout");
 static_assert(offsetof(BGSSoundCategory, defaultMenuValue) == 0x4E, "BGSSoundCategory layout");

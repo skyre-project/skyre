@@ -54,10 +54,10 @@ extern "C" Struct_141112f80* hkgpPooledList_allocPool_13040(char*);  // 14111304
 
 extern "C" Struct_141113040* sub_141112f80(Struct_141112f80_a1* self /* src: GUESS (medium) */, Struct_141112f80_a2* object /* src: GUESS (low) */) {
     Struct_141112f80* unk00 = (Struct_141112f80*)self->pool;
-    if (!unk00 || !unk00->unkE00)
+    if (!unk00 || !unk00->freeList)
         unk00 = hkgpPooledList_allocPool_13040((char*)self);
-    Struct_141113040* unkE00 = (Struct_141113040*)unk00->unkE00;
-    unk00->unkE00 = unkE00->unk00;
+    Struct_141113040* unkE00 = (Struct_141113040*)unk00->freeList;
+    unk00->freeList = unkE00->unk00;
     unkE00->unk60 = unk00;
     ++*(unsigned int*)&unk00->unkE18;
     *(__m128i*)((Struct_141112f80_v5*)unkE00)->unk10 = *(__m128i*)((Struct_141112f80_v5*)object)->unk10;

@@ -31,7 +31,7 @@ struct ExtraLinkedRefChildren : public BSExtraData {
     // flat union member was: const ExtraLinkedRefChildren_vtbl* vtbl;      // classhdr: vtable access
 
     unsigned char linkedChildren[0x18];                // 10  BSTSmallArray<LinkedRefChild>
-    int32_t unk28;                            // 28  std::int32_t
+    int32_t linkedChildCount;                 // 28  std::int32_t  // src: GUESS (confidence: medium) (size of the linked children array, zeroed when it is freed)
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -41,4 +41,4 @@ struct ExtraLinkedRefChildren : public BSExtraData {
 static_assert(sizeof(ExtraLinkedRefChildren) == 0x30, "ExtraLinkedRefChildren layout");
 static_assert(offsetof(ExtraLinkedRefChildren, next) == 0x08, "ExtraLinkedRefChildren layout");
 static_assert(offsetof(ExtraLinkedRefChildren, linkedChildren) == 0x10, "ExtraLinkedRefChildren layout");
-static_assert(offsetof(ExtraLinkedRefChildren, unk28) == 0x28, "ExtraLinkedRefChildren layout");
+static_assert(offsetof(ExtraLinkedRefChildren, linkedChildCount) == 0x28, "ExtraLinkedRefChildren layout");

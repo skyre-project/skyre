@@ -10,7 +10,7 @@
 
 
 struct Struct_140243f50 {
-    uint32_t unk00;                           // 00  std::uint32_t
+    uint32_t rowCount;                        // 00  std::uint32_t  // src: GUESS (confidence: medium) (multiplied by the column count to get the buffer size)
     uint32_t unk04;                           // 04  std::uint32_t
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
@@ -21,7 +21,7 @@ struct Struct_140243f50 {
 };
 
 static_assert(sizeof(Struct_140243f50) == 0x28, "Struct_140243f50 layout");
-static_assert(offsetof(Struct_140243f50, unk00) == 0x00, "Struct_140243f50 layout");
+static_assert(offsetof(Struct_140243f50, rowCount) == 0x00, "Struct_140243f50 layout");
 static_assert(offsetof(Struct_140243f50, unk04) == 0x04, "Struct_140243f50 layout");
 static_assert(offsetof(Struct_140243f50, unk08) == 0x08, "Struct_140243f50 layout");
 static_assert(offsetof(Struct_140243f50, unk10) == 0x10, "Struct_140243f50 layout");

@@ -36,9 +36,9 @@ struct GVClass_141a2fa10 {
     const GVClass_141a2fa10_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface, constant members are added to it)
 };
 
 static_assert(sizeof(GVClass_141a2fa10) == 0x28, "GVClass_141a2fa10 layout");
 static_assert(offsetof(GVClass_141a2fa10, __vftable) == 0x00, "GVClass_141a2fa10 layout");
-static_assert(offsetof(GVClass_141a2fa10, unk20) == 0x20, "GVClass_141a2fa10 layout");
+static_assert(offsetof(GVClass_141a2fa10, objectInterface) == 0x20, "GVClass_141a2fa10 layout");

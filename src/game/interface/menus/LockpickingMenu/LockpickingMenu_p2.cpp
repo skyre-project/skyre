@@ -518,9 +518,9 @@ char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (lo
         }
         if (!self->isLeftEngaged && bRequireSixaxisLockpickingEngageLeft_Controls) return 0;
         if (self->anchor == 0.0f)
-            *(int*)&self->anchor = *(int*)&event->unk54;
+            *(int*)&self->anchor = *(int*)&event->tiltAngle;
         float anchor = self->anchor;  // src: GUESS (medium)
-        float delta = (event->unk54 - anchor) * *(float*)fPickMaxAngle;  // src: GUESS (medium)
+        float delta = (event->tiltAngle - anchor) * *(float*)fPickMaxAngle;  // src: GUESS (medium)
         delta = delta * *(float*)kFloat_4;
         delta = delta - (self->pickAngle - self->startPickAngle);
         LockpickingMenu_RotateLockpick((char*)self - 0x30, delta);
@@ -533,7 +533,7 @@ char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (lo
         float startX = self->turnAnchor;  // src: GUESS (medium)
         float velocity;  // src: GUESS (low)
         if (startX == 0.0f) {
-            float startPos = event->unk54;  // src: GUESS (low)
+            float startPos = event->tiltAngle;  // src: GUESS (low)
             velocity = 0.0f;
             self->turnAnchor = startPos;
             startX = startPos;
@@ -541,10 +541,10 @@ char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (lo
         } else {
             velocity = self->turnOffset;
         }
-        float offset = event->unk54 - startX;  // src: GUESS (low)
+        float offset = event->tiltAngle - startX;  // src: GUESS (low)
         if (velocity * offset >= 0.0f) {
             float absVelocity = *(float*)&(*(unsigned*)& velocity = *(unsigned*)&velocity & 0x7FFFFFFFu);  // src: GUESS (low)
-            float offsetCopy = event->unk54 - startX;  // src: GUESS (low)
+            float offsetCopy = event->tiltAngle - startX;  // src: GUESS (low)
             unsigned absBits = *(unsigned*)&offsetCopy & 0x7FFFFFFFu;  // src: GUESS (low)
             float absOffset = *(float*)&absBits;  // src: GUESS (low)
             if (absOffset > minThreshold && absOffset > (absVelocity - slack)) {

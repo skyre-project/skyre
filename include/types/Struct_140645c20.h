@@ -15,7 +15,7 @@ struct Struct_140645c20 {
     unsigned char _pad_20[0x10];
     void* unk30;                              // 30
     unsigned char _pad_38[0x8];
-    uint32_t unk40;                           // 40  std::uint32_t
+    uint32_t entryCount;                      // 40  std::uint32_t  // src: GUESS (confidence: medium) (loop limit when the item is searched in the array)
     unsigned char _pad_44[0x4];
     uint32_t unk48;                           // 48  std::uint32_t
     unsigned char _pad_4C[0x4];
@@ -26,6 +26,6 @@ struct Struct_140645c20 {
 static_assert(sizeof(Struct_140645c20) == 0x58, "Struct_140645c20 layout");
 static_assert(offsetof(Struct_140645c20, unk18) == 0x18, "Struct_140645c20 layout");
 static_assert(offsetof(Struct_140645c20, unk30) == 0x30, "Struct_140645c20 layout");
-static_assert(offsetof(Struct_140645c20, unk40) == 0x40, "Struct_140645c20 layout");
+static_assert(offsetof(Struct_140645c20, entryCount) == 0x40, "Struct_140645c20 layout");
 static_assert(offsetof(Struct_140645c20, unk48) == 0x48, "Struct_140645c20 layout");
 static_assert(offsetof(Struct_140645c20, unk50) == 0x50, "Struct_140645c20 layout");

@@ -23,7 +23,7 @@ extern "C" void** sub_140d85270(GVClass_141a2e370* self, GASEnvironment* ctx) {
     GASObject_ctor_10f50(self, ctx);
     ((void**)self)[0] = GASMovieClipLoader_vftable;
     self->objectInterfaceVtable = GASMovieClipLoader_vftable_GASObjectInterface;
-    self->unk68 = 0;
+    self->progressByPath = 0;
     unsigned long long v = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&ctx->StringContext_pContext), 0x1d);
     (*(void (**)(void*, char*, unsigned long long))((Struct_140d85270_unk20*)self->objectInterfaceVtable)->unk68)(&self->objectInterfaceVtable, (char*)&ctx->StringContext_pContext, v);
     GASAsBroadcaster_InitializeInstance_b95c0(&ctx->StringContext_pContext, &self->objectInterfaceVtable);

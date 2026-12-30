@@ -79,7 +79,7 @@ extern "C" void sub_140513320(Struct_1405137e0* a1 /* src: GUESS (low) */, Struc
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         terrainPiece = (BGSTerrainChunk*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
         if (terrainPiece)
-            loadRequest = terrainPiece->Construct((Opaque_140510d90_ownerPtr*)slotEntry->unk00, (NiStream*)request, slotEntry->refCount, slotEntry->unk0C);
+            loadRequest = terrainPiece->Construct((Opaque_140510d90_ownerPtr*)slotEntry->owner, (NiStream*)request, slotEntry->refCount, slotEntry->unk0C);
         outRef->loadRequest = (char*)loadRequest;
         loadRequest->doneLoading = 1;
         BGSTerrainNode* inner = loadRequest->terrainNode;  // src: GUESS (low)

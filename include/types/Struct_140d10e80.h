@@ -12,9 +12,9 @@
 struct Struct_140d10e80 {
     unsigned char _pad_0[0x10];
     int32_t unk10;                            // 10  std::int32_t
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t hashFlags;                       // 14  std::uint32_t  // src: GUESS (confidence: medium) (hash of the string, masked to get the table slot)
 };
 
 static_assert(sizeof(Struct_140d10e80) == 0x18, "Struct_140d10e80 layout");
 static_assert(offsetof(Struct_140d10e80, unk10) == 0x10, "Struct_140d10e80 layout");
-static_assert(offsetof(Struct_140d10e80, unk14) == 0x14, "Struct_140d10e80 layout");
+static_assert(offsetof(Struct_140d10e80, hashFlags) == 0x14, "Struct_140d10e80 layout");

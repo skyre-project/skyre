@@ -22,7 +22,7 @@ struct GVClass_141a2d3c0 {
     const GVClass_141a2d3c0_vtbl* vtbl;
     };
     unsigned char _pad_8[0x10];
-    void* unk18;                              // 18
+    void* acquireInterface;                   // 18  // src: GUESS (confidence: medium) (embedded second base used to acquire the waitable)
     char unk20;                               // 20
     char unk21;                               // 21
     unsigned char _pad_22[0x6];
@@ -30,6 +30,6 @@ struct GVClass_141a2d3c0 {
 
 static_assert(sizeof(GVClass_141a2d3c0) == 0x28, "GVClass_141a2d3c0 layout");
 static_assert(offsetof(GVClass_141a2d3c0, __vftable) == 0x00, "GVClass_141a2d3c0 layout");
-static_assert(offsetof(GVClass_141a2d3c0, unk18) == 0x18, "GVClass_141a2d3c0 layout");
+static_assert(offsetof(GVClass_141a2d3c0, acquireInterface) == 0x18, "GVClass_141a2d3c0 layout");
 static_assert(offsetof(GVClass_141a2d3c0, unk20) == 0x20, "GVClass_141a2d3c0 layout");
 static_assert(offsetof(GVClass_141a2d3c0, unk21) == 0x21, "GVClass_141a2d3c0 layout");

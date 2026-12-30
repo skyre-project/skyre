@@ -36,7 +36,7 @@ struct Struct_1411991e0 {
     unsigned char _pad_408[0x18];
     int64_t unk420;                           // 420
     unsigned char _pad_428[0x8];
-    uint64_t unk430;                          // 430
+    uint64_t freeFunction;                    // 430  // src: GUESS (confidence: medium) (function that frees memory, saved over the struct reset)
 };
 
 static_assert(sizeof(Struct_1411991e0) == 0x438, "Struct_1411991e0 layout");
@@ -59,4 +59,4 @@ static_assert(offsetof(Struct_1411991e0, unk3D8) == 0x3D8, "Struct_1411991e0 lay
 static_assert(offsetof(Struct_1411991e0, unk3F8) == 0x3F8, "Struct_1411991e0 layout");
 static_assert(offsetof(Struct_1411991e0, unk400) == 0x400, "Struct_1411991e0 layout");
 static_assert(offsetof(Struct_1411991e0, unk420) == 0x420, "Struct_1411991e0 layout");
-static_assert(offsetof(Struct_1411991e0, unk430) == 0x430, "Struct_1411991e0 layout");
+static_assert(offsetof(Struct_1411991e0, freeFunction) == 0x430, "Struct_1411991e0 layout");

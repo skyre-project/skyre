@@ -386,7 +386,7 @@ void NiStream::RemoveChild(void* target__p) {
     unsigned int count = self->count;  // src: GUESS (medium)
     if (count) {
         Struct_140ee9eb0* arr = (Struct_140ee9eb0*)&self->topObjects;  // src: GUESS (medium)
-        void** data = (void**)arr->unk08;  // src: GUESS (medium)
+        void** data = (void**)arr->entries;  // src: GUESS (medium)
         // linear search for the target pointer; bail out if not present
         while (target != data[idx]) {
             ++idx;

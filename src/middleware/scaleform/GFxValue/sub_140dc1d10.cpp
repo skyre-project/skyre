@@ -37,7 +37,7 @@ extern "C" void sub_140dc1d10(GASMouseCtorFunction* self, GASStringContext* stri
     if ((*(unsigned char (**)(char*, long long*, long long, char*))((Struct_140dc1d10_unk20*)self->unk20)->unk58)((char*)&self->unk20, (long long*)stringContext, (long long)stringContext->pContext + 0x298, buffer)) {
         listenersArray = (Struct_140dc0080*)GASValue_ToObject(buffer, (long long*)environment);
         if (listenersArray && (*(unsigned (**)(void*))((Struct_140dc1d10_unk20_2*)listenersArray->unk20)->unk10)(&listenersArray->unk20) == 7) {
-            listenersArray->unk10 = ((unsigned int)listenersArray->unk10 + 1) & 0x8FFFFFFF;
+            listenersArray->refCount = ((unsigned int)listenersArray->refCount + 1) & 0x8FFFFFFF;
             reloadedListenersArray = (GVClass_141a2c670*)self->pListenersArray;
             if (reloadedListenersArray) {
                 unk10 = reloadedListenersArray->refCount;

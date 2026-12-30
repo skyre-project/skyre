@@ -28,9 +28,9 @@ struct GASMouse {
     const GASMouse_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface, prototype is set through it)
 };
 
 static_assert(sizeof(GASMouse) == 0x28, "GASMouse layout");
 static_assert(offsetof(GASMouse, __vftable) == 0x00, "GASMouse layout");
-static_assert(offsetof(GASMouse, unk20) == 0x20, "GASMouse layout");
+static_assert(offsetof(GASMouse, objectInterface) == 0x20, "GASMouse layout");

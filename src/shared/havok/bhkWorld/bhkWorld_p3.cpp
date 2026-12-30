@@ -418,7 +418,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                     BSReadWriteLock_UnlockForRead(lk);
                 if (motionType == 3) {
                     Struct_140bcb290* qb = (Struct_140bcb290*)bhkMultithreadedSystem_pInstance;
-                    hkpWorld_stepMultithreaded(wrapper, qb->unk28, qb->unk30, g_bhkWorld_float);
+                    hkpWorld_stepMultithreaded(wrapper, qb->jobQueue, qb->threadPool, g_bhkWorld_float);
                 } else {
                     wrapper->violatedConstraintArray->nextFreeElement = 0;
                     hkpWorld_stepDeltaTime((char*)wrapper, g_bhkWorld_float);
@@ -631,7 +631,7 @@ unsigned int bhkWorld::InitHavok(NiAVObject* sceneObject /* src: COMMONLIB */, N
     if (!sceneObject || !root) return false;
     const unsigned kHasHavok = 1 << 1;  // src: COMMONLIB (BSXFlags)
     const Struct_1404059c0* const flags = (const Struct_1404059c0*)NiObjectNET_GetTypedExtraData(root);  // BSXFlags
-    if (!flags || !(flags->unk18 & kHasHavok)) return false;
+    if (!flags || !(flags->havokFlags & kHasHavok)) return false;
 
     bool canMove = false, isMoved = false;
     NiObject* const object = (NiObject*)sceneObject->collisionObject;

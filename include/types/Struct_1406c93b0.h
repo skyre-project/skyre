@@ -10,10 +10,10 @@
 
 
 struct Struct_1406c93b0 {
-    void* unk00;                              // 00
+    void* item;                               // 00  // src: GUESS (confidence: medium) (form of the list entry that is equipped)
     int64_t unk08;                            // 08  std::int64_t
 };
 
 static_assert(sizeof(Struct_1406c93b0) == 0x10, "Struct_1406c93b0 layout");
-static_assert(offsetof(Struct_1406c93b0, unk00) == 0x00, "Struct_1406c93b0 layout");
+static_assert(offsetof(Struct_1406c93b0, item) == 0x00, "Struct_1406c93b0 layout");
 static_assert(offsetof(Struct_1406c93b0, unk08) == 0x08, "Struct_1406c93b0 layout");

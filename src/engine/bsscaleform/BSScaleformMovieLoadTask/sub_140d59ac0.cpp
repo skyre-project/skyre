@@ -54,7 +54,7 @@ extern "C" unsigned int* sub_140d59ac0(Struct_140d5d610* table /* src: GUESS (me
     Struct_140d59ac0* block = (Struct_140d59ac0*)table->table;  // src: GUESS (medium) table storage header
     u64 newCapacity;  // src: GUESS (medium) new bucket count when growing
     if (block) {
-        unsigned long long bucketMask = block->unk08;  // src: GUESS (medium) mask of bucket count
+        unsigned long long bucketMask = block->sizeMask;  // src: GUESS (medium) mask of bucket count
         if (5ULL * block->unk00 <= (unsigned long long)(4 * bucketMask + 4))
             goto L6;
         newCapacity = 2 * bucketMask + 2;
@@ -64,7 +64,7 @@ extern "C" unsigned int* sub_140d59ac0(Struct_140d5d610* table /* src: GUESS (me
     GHashSetBase_GStringLH_HashNode_unsigned_int_SetRawCapacity(table, ctx, newCapacity, ctx);
 L6:
     Struct_140d59ac0* header = (Struct_140d59ac0*)table->table;  // src: GUESS (medium) reloaded after grow
-    unsigned long long home = header->unk08 & hash;  // src: GUESS (medium) home bucket index
+    unsigned long long home = header->sizeMask & hash;  // src: GUESS (medium) home bucket index
     ++header->unk00;
     char* nodes = (char*)table->table;  // src: GUESS (medium) node array base
     Struct_140d59ac0_freeNode* homeNode = (Struct_140d59ac0_freeNode*)&((Struct_140d59ac0_nodes_el*)nodes)[home];  // src: GUESS (medium) node at home bucket

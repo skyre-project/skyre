@@ -79,7 +79,7 @@ long long* CombatBehaviorContextShout::Construct_1408d0b00(Struct_1408b3f80* src
     SKD_FN(1408d0b00);
     Struct_1408d0b00* dst /* src: GUESS (medium) */ = (Struct_1408d0b00*)this;
     CombatBehaviorContextMagic_ctor(dst, (CombatInventoryItemMagicT*)src);  // src: GUESS (low)
-    long long cached = (long long)src->unk10;  // src: GUESS (low)
+    long long cached = (long long)src->item;  // src: GUESS (low)
     *(long long*)&dst->unk20 = cached;
     if (dst->unk18) {
         RefRel guard;  // src: GUESS (medium) (refcount release on scope exit)

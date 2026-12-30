@@ -24,7 +24,7 @@ inline bool bit(unsigned v, unsigned n) { return ((unsigned char)(v >> n) & 1) !
 extern "C" char sub_140e522a0(ScaleformTextEditState* task /* src: GUESS (medium) */, int limit /* src: GUESS (low) */) {
     if (!limit)
         return 0;
-    unsigned short flags = task->unk88;  // src: GUESS (medium)
+    unsigned short flags = task->stateFlags;  // src: GUESS (medium)
     if (bit(flags, 5))  // bit 5 set: range is locked, nothing to do
         return 0;
     unsigned long long range = task->cursorPos;  // src: GUESS (medium)

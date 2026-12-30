@@ -30,9 +30,9 @@ extern "C" void sub_1403f0b00(LinkedNodeListEntry* list /* src: GUESS (medium) *
                 }
                 list->next = node;
             } while (node);
-            list->unk00 = 0;
+            list->item = 0;
         } else {
-            list->unk00 = 0;
+            list->item = 0;
         }
     } catch (...) {
         throw;

@@ -69,7 +69,7 @@ extern "C" unsigned long long* sub_140e503e0(GFxHashTableRef* tableRef /* src: G
         result = (unsigned long long*)tableRef->buckets;
         if (result) {
             unsigned long long offset = 0;  // src: GUESS (medium) byte offset into table
-            unsigned long long remaining = ((Struct_140e503e0*)result)->unk08 + 1;  // src: GUESS (medium) bucket count
+            unsigned long long remaining = ((Struct_140e503e0*)result)->sizeMask + 1;  // src: GUESS (medium) bucket count
             do {
                 unsigned long long* table = (unsigned long long*)tableRef->buckets;  // src: GUESS (medium) current table
                 if (((Struct_140e503e0_table*)((char*)table + offset))->probe != 0xFFFFFFFFFFFFFFFEULL) {

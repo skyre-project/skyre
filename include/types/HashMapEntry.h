@@ -19,7 +19,7 @@ struct HashMapEntry {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     uint64_t key;                             // 00  std::uint64_t  // src: GUESS (confidence: high) (compared with the key looked up and hashed to find its bucket)
-    Struct_1401c7b40* unk08;                  // 08
+    Struct_1401c7b40* mappedItem;             // 08  // src: GUESS (confidence: medium) (counted object stored for the key)
     HashMapEntry* next;                       // 10  // src: GUESS (confidence: high) (chain walk follows it; a null value marks the bucket as empty)
 
     // ---- class methods (classhdr.py) ----
@@ -28,5 +28,5 @@ struct HashMapEntry {
 
 static_assert(sizeof(HashMapEntry) == 0x18, "HashMapEntry layout");
 static_assert(offsetof(HashMapEntry, key) == 0x00, "HashMapEntry layout");
-static_assert(offsetof(HashMapEntry, unk08) == 0x08, "HashMapEntry layout");
+static_assert(offsetof(HashMapEntry, mappedItem) == 0x08, "HashMapEntry layout");
 static_assert(offsetof(HashMapEntry, next) == 0x10, "HashMapEntry layout");

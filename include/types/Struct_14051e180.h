@@ -12,7 +12,7 @@
 struct Struct_14051e180 {
     unsigned char _pad_0[0x8];
     uint8_t unk08[4];                         // 08  std::uint8_t [0x4]
-    int32_t unk0C;                            // 0C  std::int32_t
+    int32_t capacity;                         // 0C  std::int32_t  // src: GUESS (confidence: medium) (number of table slots, zero when there is no storage)
     int32_t unk10;                            // 10  std::int32_t
     int32_t unk14;                            // 14  std::int32_t
     unsigned char _pad_18[0x10];
@@ -23,7 +23,7 @@ struct Struct_14051e180 {
 
 static_assert(sizeof(Struct_14051e180) == 0x48, "Struct_14051e180 layout");
 static_assert(offsetof(Struct_14051e180, unk08) == 0x08, "Struct_14051e180 layout");
-static_assert(offsetof(Struct_14051e180, unk0C) == 0x0C, "Struct_14051e180 layout");
+static_assert(offsetof(Struct_14051e180, capacity) == 0x0C, "Struct_14051e180 layout");
 static_assert(offsetof(Struct_14051e180, unk10) == 0x10, "Struct_14051e180 layout");
 static_assert(offsetof(Struct_14051e180, unk14) == 0x14, "Struct_14051e180 layout");
 static_assert(offsetof(Struct_14051e180, unk28) == 0x28, "Struct_14051e180 layout");

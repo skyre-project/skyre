@@ -2213,7 +2213,7 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
     if (self->unk378 && enable) {
         float scale = fFeedbackTimeMS_RagdollAnim;
         self->unk360 = BSPrecisionTimer_GetTimer();
-        self->unk368 = (int64_t)(BSPrecisionTimer_fFrequencyMS * scale);
+        self->feedbackDuration = (int64_t)(BSPrecisionTimer_fFrequencyMS * scale);
         return;
     }
 
@@ -2221,9 +2221,9 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
     if (enable) {
         float scale = fFeedbackTimeMS_RagdollAnim;
         self->unk360 = BSPrecisionTimer_GetTimer();
-        self->unk368 = (int64_t)(BSPrecisionTimer_fFrequencyMS * scale);
+        self->feedbackDuration = (int64_t)(BSPrecisionTimer_fFrequencyMS * scale);
     } else {
-        self->unk368 = 0;
+        self->feedbackDuration = 0;
         self->unk33C = 0;
     }
 

@@ -32,12 +32,12 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 void** CombatBehaviorFollowPath::Construct_1408bc1b0(void* volatile* src) {
     SKD_FN(1408bc1b0);
     CombatBehaviorFollowPath* dst = this;
-    dst->unk00 = *src;
+    dst->path = *src;
     Opaque_1408bc1b0_p* p = (Opaque_1408bc1b0_p*)*src;
     if (p) {
         _InterlockedIncrement((volatile long*)((Struct_1408bc1b0_p*)p)->unk08);
     }
-    dst->unk00 = p;
+    dst->path = p;
     return (void**)dst;
 }
 
@@ -46,12 +46,12 @@ void* CombatBehaviorFollowPath::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     SKD_FN(1408bc2d0);
     CombatBehaviorFollowPath* slot /* src: GUESS (medium) */ = this;
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile Struct_1408bc2d0_oldRef* oldRef = (Struct_1408bc2d0_oldRef*)slot->unk00;  // src: GUESS (medium)
-    if (slot->unk00 != newRef) {
+    volatile Struct_1408bc2d0_oldRef* oldRef = (Struct_1408bc2d0_oldRef*)slot->path;  // src: GUESS (medium)
+    if (slot->path != newRef) {
         // Take a new reference before dropping the old one.
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
-        slot->unk00 = newRef;
+        slot->path = newRef;
         if (oldRef) {
             unsigned int oldCount = _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, 0xFFFFFFFF);  // src: GUESS (medium)
             newRef = (CombatProjectileAimController*)(uintptr_t)oldCount;

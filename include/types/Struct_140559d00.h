@@ -10,8 +10,8 @@
 
 
 struct Struct_140559d00 {
-    void* unk00;                              // 00
+    void* soundDescriptor;                    // 00  // src: GUESS (confidence: medium) (receives the sound descriptor found for the form)
 };
 
 static_assert(sizeof(Struct_140559d00) == 0x8, "Struct_140559d00 layout");
-static_assert(offsetof(Struct_140559d00, unk00) == 0x00, "Struct_140559d00 layout");
+static_assert(offsetof(Struct_140559d00, soundDescriptor) == 0x00, "Struct_140559d00 layout");

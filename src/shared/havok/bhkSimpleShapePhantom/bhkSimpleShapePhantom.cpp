@@ -256,10 +256,10 @@ NiObject* bhkSimpleShapePhantom::CreateClone(void* setupArg__p /* src: GUESS (lo
         ++bhkPhantom_iCount;
         *(void**)result = bhkShapePhantom_vftable;
         ++bhkShapePhantom_iCount;
-        result->unk28 = 0;
+        result->phantomFlags = 0;
         *(void**)result = bhkSimpleShapePhantom_vftable;
         ++bhkSimpleShapePhantom_iCount;
-        result->unk28 = 0;
+        result->phantomFlags = 0;
     } else {
         result = 0;
     }
@@ -475,10 +475,10 @@ bhkWorldObject* bhkSimpleShapePhantom::Create_141088200() {
         ++bhkPhantom_iCount;
         *(void**)phantom = bhkShapePhantom_vftable;
         ++bhkShapePhantom_iCount;
-        phantom->unk28 = 0;
+        phantom->phantomFlags = 0;
         *(void**)phantom = bhkSimpleShapePhantom_vftable;
         ++bhkSimpleShapePhantom_iCount;
-        phantom->unk28 = 0;
+        phantom->phantomFlags = 0;
     } else {
         result = 0;
     }

@@ -91,7 +91,7 @@ void GFxDrawingContext::PackPath() {
     SKD_FN(140e06d70);
     Struct_140e06d70* object /* src: GUESS (low) */ = (Struct_140e06d70*)this;
     Struct_140e06d70_v1* unk10 = (Struct_140e06d70_v1*)object->unk10;
-    Struct_140e06d70_v2* unk18 = (Struct_140e06d70_v2*)&object->unk18;
+    Struct_140e06d70_v2* unk18 = (Struct_140e06d70_v2*)&object->pathPacker;
     if (unk18->unk38 != 0)
         GFxPathPacker_Pack(unk18, &unk10->unk40, &unk10->unk58);
 }
@@ -154,7 +154,7 @@ char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, vo
 void GFxDrawingContext::LineTo(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */) {
     SKD_FN(140e07070);
     Struct_140e06d70* self = (Struct_140e06d70*)this;
-    sub_140e291b0((char*)&self->unk18, (char*)(uintptr_t)(unsigned)(int)x, (char*)(uintptr_t)(unsigned)(int)y);
+    sub_140e291b0((char*)&self->pathPacker, (char*)(uintptr_t)(unsigned)(int)x, (char*)(uintptr_t)(unsigned)(int)y);
     self->unkB9 = 0;  // clear flag byte at +0xB9
 }
 
@@ -164,7 +164,7 @@ void GFxDrawingContext::LineTo(float x /* src: GUESS (low) */, float y /* src: G
 void GFxDrawingContext::MoveTo(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */) {
     SKD_FN(140e070a0);
     Struct_140e06d70* context = (Struct_140e06d70*)this;
-    GFxPathPacker_SetMoveTo(&context->unk18, x, y, 0);
+    GFxPathPacker_SetMoveTo(&context->pathPacker, x, y, 0);
 }
 
 // sub_140e07220  name: GFxDrawingContext::GRenderer_ClearPointer18_Stub  // src: GUESS (confidence: low) (clears the pointer at +0x18 and returns 0)

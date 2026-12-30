@@ -21,21 +21,21 @@ extern "C" char DAT_1420bce08[];
 extern "C" void** sub_140ad2240(hkbFootIkDriver* self /* src: GUESS (high) */) {
     int i = 0;
     (*(void**)self) = hkbFootIkDriver_vftable;
-    if (self->unk18 > 0) {
+    if (self->entryCount > 0) {
         long long off = 0;
         do {
-            void* v = ((Struct_140ad2240_unk10*)((char*)self->unk10 + off))->unk20;
+            void* v = ((Struct_140ad2240_unk10*)((char*)self->entries + off))->unk20;
             if (v)
                 (*(void (**)(void*, int))(*(char**)v))(v, 1);
             ++i;
             off += 0x30;
-        } while (i < self->unk18);
+        } while (i < self->entryCount);
     }
     int capacity = self->unk1C;
-    self->unk18 = 0;
+    self->entryCount = 0;
     if (capacity >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk10, 0x30u * ((unsigned int)capacity & 0x3fffffffu));
-    self->unk10 = 0;
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->entries, 0x30u * ((unsigned int)capacity & 0x3fffffffu));
+    self->entries = 0;
     self->unk1C = 0x80000000;
     (*(void**)self) = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

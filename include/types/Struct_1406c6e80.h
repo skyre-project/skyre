@@ -27,7 +27,7 @@ struct Struct_1406c6e80 {
     char unk6C;                               // 6C
     char unk6D;                               // 6D
     unsigned char _pad_6E[0x2A];
-    void* unk98;                              // 98
+    void* combatController;                   // 98  // src: GUESS (confidence: medium) (asked whether it is fleeing, holds the target handle)
     uint8_t unkA0;                            // A0  std::uint8_t
     unsigned char _pad_A1[0x7];
 };
@@ -46,5 +46,5 @@ static_assert(offsetof(Struct_1406c6e80, unk1C) == 0x1C, "Struct_1406c6e80 layou
 static_assert(offsetof(Struct_1406c6e80, unk20) == 0x20, "Struct_1406c6e80 layout");
 static_assert(offsetof(Struct_1406c6e80, unk6C) == 0x6C, "Struct_1406c6e80 layout");
 static_assert(offsetof(Struct_1406c6e80, unk6D) == 0x6D, "Struct_1406c6e80 layout");
-static_assert(offsetof(Struct_1406c6e80, unk98) == 0x98, "Struct_1406c6e80 layout");
+static_assert(offsetof(Struct_1406c6e80, combatController) == 0x98, "Struct_1406c6e80 layout");
 static_assert(offsetof(Struct_1406c6e80, unkA0) == 0xA0, "Struct_1406c6e80 layout");

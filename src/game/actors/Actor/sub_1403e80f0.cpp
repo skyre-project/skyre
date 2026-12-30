@@ -17,7 +17,7 @@ extern "C" unsigned long long sub_1403e80f0(Struct_1403e80f0_self* self /* src: 
     if (container) {
         Struct_140261400* entry = (Struct_140261400*)container->GetImpactData(key);  // src: GUESS (low)
         if (entry)
-            return (unsigned long long)entry->unk60;
+            return (unsigned long long)entry->decalTextureSet;
     }
     return 0;
 }

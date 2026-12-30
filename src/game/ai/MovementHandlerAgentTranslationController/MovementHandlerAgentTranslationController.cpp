@@ -297,7 +297,7 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
         MovementUtils_DampenMovementVector_0fa60((long long)altVec, (long long)desired, params->acceleration, params->deceleration, params->rotationRate,
                                                  params->deltaTime, (long long)outVec);
         {
-            float* outRaw = (float*)paramsOut->unk08;  // src: GUESS (medium)
+            float* outRaw = (float*)paramsOut->output;  // src: GUESS (medium)
             float k = params->deltaTime;  // src: GUESS (low)
             float newZ = outVec[2] - k * outRaw[6];  // src: GUESS (low)
             float newY = outVec[1] - k * outRaw[5];  // src: GUESS (low)
@@ -362,9 +362,9 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
         outVec[3] = speedClamp;
     }
 
-    Struct_141221370_outPtr* outPtr = (Struct_141221370_outPtr*)paramsOut->unk08;  // src: GUESS (high)
+    Struct_141221370_outPtr* outPtr = (Struct_141221370_outPtr*)paramsOut->output;  // src: GUESS (high)
     outPtr->speed = outVec[3];
-    outPtr = (Struct_141221370_outPtr*)paramsOut->unk08;
+    outPtr = (Struct_141221370_outPtr*)paramsOut->output;
     outPtr->rotationX = outVec[0];
     outPtr->rotationY = outVec[1];
     outPtr->rotationZ = outVec[2];

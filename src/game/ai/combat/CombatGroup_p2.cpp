@@ -3449,7 +3449,7 @@ void CombatGroup::UpdateSearch() {
 void CombatGroup::UpdateSearchLocations() {
     SKD_FN(14081dac0);
     Struct_14081d020* self /* src: GUESS (medium) */ = (Struct_14081d020*)this;
-    unsigned entryCount = self->unk130;  // src: GUESS (medium)
+    unsigned entryCount = self->searchLocationCount;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
     while (index < entryCount) {
         char* entryArray = (char*)self->unk120;  // src: GUESS (medium)
@@ -3461,8 +3461,8 @@ void CombatGroup::UpdateSearchLocations() {
             int moveCount = 1;  // src: GUESS (low)
             unsigned remMinusOne = remaining - 1;  // src: GUESS (low)
             if (remMinusOne < 1) moveCount = remMinusOne;
-            BSTArrayBase_MoveItems(&self->unk130, entryArray, index, entryCount - moveCount, moveCount, 0x20);
-            entryCount = --self->unk130;
+            BSTArrayBase_MoveItems(&self->searchLocationCount, entryArray, index, entryCount - moveCount, moveCount, 0x20);
+            entryCount = --self->searchLocationCount;
         } else {
             index++;
         }
@@ -3869,8 +3869,8 @@ Struct_1408c78c0* CombatGroup::FindSearchLocation(Actor* other /* src: GUESS (me
     BSReadWriteLock_LockForRead(lock);
     for (unsigned index = 0; index < self->searchLocations.size; ++index) {  // src: GUESS (medium)
         Struct_1408c78c0* entry = ARRAY_ELEMENT(Struct_1408c78c0, self->searchLocations.data, index);  // src: GUESS (medium)
-        float entryKey = entry->unk18;  // src: GUESS (low)
-        float score = entry->unk1C - (AITimer_fTimer - entryKey);  // src: GUESS (low)
+        float entryKey = entry->timeStamp;  // src: GUESS (low)
+        float score = entry->baseScore - (AITimer_fTimer - entryKey);  // src: GUESS (low)
         if (score >= bestScore && entryKey > minKey && (!combatArea || combatArea->CheckMovement(entry, 0.0f))) {
             best = entry;
             bestScore = score;
@@ -3970,7 +3970,7 @@ Struct_14081f450* CombatGroup::ReserveSearchDoor(TESObjectREFR* ref /* src: GUES
     char* self /* src: GUESS (medium) */ = (char*)this;
     Struct_14081f450* result = CombatGroup_GetCombatSearchDoor(self, ref);  // retail forwards rcx/rdx  // src: GUESS (low)
     if (result)
-        result->unk0A = 1;
+        result->isReserved = 1;
     return result;
 }
 
@@ -3981,7 +3981,7 @@ Struct_14081f450* CombatGroup::UnreserveSearchDoor(TESObjectREFR* ref /* src: GU
     char* self /* src: GUESS (medium) */ = (char*)this;
     Struct_14081f450* found = CombatGroup_GetCombatSearchDoor(self, ref);  // src: GUESS (medium) lookup result, retail forwards rcx/rdx
     if (found)
-        found->unk0A = 0;  // clears the flag byte at +0xA of the found entry
+        found->isReserved = 0;  // clears the flag byte at +0xA of the found entry
     return found;  // src: GUESS (low)
 }
 
@@ -4028,7 +4028,7 @@ void CombatGroup::UpdateCombatStrength() {
                         float val8 = entry->combatStrength;
                         if (val8 >= 0.0f && 0.0f <= entry->playerStrength) {
                             this->memberCombatStrength = val8 + this->memberCombatStrength;
-                            this->unkCC = this->unkCC + entry->playerStrength;
+                            this->memberPlayerStrength = this->memberPlayerStrength + entry->playerStrength;
                             ++validCount1;
                         }
                     }
@@ -4040,7 +4040,7 @@ void CombatGroup::UpdateCombatStrength() {
 
         if (validCount1) {
             // average of the accumulated value over the valid entries
-            this->unkCC = this->unkCC / (float)(unsigned int)validCount1;
+            this->memberPlayerStrength = this->memberPlayerStrength / (float)(unsigned int)validCount1;
         }
     }
 
@@ -4279,7 +4279,7 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void*
 
     AITimer_SaveGame((float*)&self->combatStrengthTimer, buf);
     Write((char*)buf, &self->memberCombatStrength, 4);
-    Write((char*)buf, &self->unkCC, 4);
+    Write((char*)buf, &self->memberPlayerStrength, 4);
     Write((char*)buf, &self->targetCombatStrength, 4);
     Write((char*)buf, &self->averageTargetCombatStrength, 4);
     AITimer_SaveGame((float*)&self->combatMusicUpdateTimer, buf);
@@ -4594,7 +4594,7 @@ after_arr2_resize:
 
     AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->combatStrengthTimer), stream);
     stream->LoadDataEndian(&self->memberCombatStrength, 4);
-    stream->LoadDataEndian(&self->unkCC, 4);
+    stream->LoadDataEndian(&self->memberPlayerStrength, 4);
     stream->LoadDataEndian(&self->targetCombatStrength, 4);
     stream->LoadDataEndian(&self->averageTargetCombatStrength, 4);
     AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->combatMusicUpdateTimer), stream);

@@ -329,9 +329,9 @@ bool ExtraDataList::IsInRunOnceDayPackageList(TESPackage* key /* src: GUESS (med
     ExtraRunOncePacks* extraNode = (ExtraRunOncePacks*)self->GetExtraByType(0x1b);  // src: GUESS (medium)
     if (extraNode != 0) {
         // walk the cell list; each cell holds a record pointer at +0 and next cell at +8
-        for (Struct_1401650a0* cell = (Struct_1401650a0*)extraNode->packages; cell != 0 && cell->unk00 != nullptr;
+        for (Struct_1401650a0* cell = (Struct_1401650a0*)extraNode->packages; cell != 0 && cell->item != nullptr;
              cell = cell->unk08) {  // src: GUESS (medium)
-            if (*(long long*)cell->unk00 == (long long)key) return true;
+            if (*(long long*)cell->item == (long long)key) return true;
         }
     }
     return false;

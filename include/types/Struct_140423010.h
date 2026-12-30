@@ -11,11 +11,11 @@
 
 struct Struct_140423010 {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t refCountAndState;                // 0C  std::uint32_t  // src: GUESS (confidence: medium) (high bits hold the load state tested before use)
     unsigned char _pad_10[0x18];
     void* unk28;                              // 28
 };
 
 static_assert(sizeof(Struct_140423010) == 0x30, "Struct_140423010 layout");
-static_assert(offsetof(Struct_140423010, unk0C) == 0x0C, "Struct_140423010 layout");
+static_assert(offsetof(Struct_140423010, refCountAndState) == 0x0C, "Struct_140423010 layout");
 static_assert(offsetof(Struct_140423010, unk28) == 0x28, "Struct_140423010 layout");

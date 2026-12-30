@@ -26,7 +26,7 @@ extern "C" __int64 sub_140ea3a10(s64 unusedArg /* src: GUESS (low) */, s64 a2, u
     if (result == 0) {
         Struct_140ea3a10* activeEntry = (Struct_140ea3a10*)getDeviceByDeviceId(deviceId);
         if (activeEntry) {
-            Struct_140ea3a10_v6* unk2390 = (Struct_140ea3a10_v6*)activeEntry->unk2390;
+            Struct_140ea3a10_v6* unk2390 = (Struct_140ea3a10_v6*)activeEntry->currentPacket;
             if (unk2390) {
                 unk2390->unk00 = 0;
                 unk2390->unk08 = 0;
@@ -35,12 +35,12 @@ extern "C" __int64 sub_140ea3a10(s64 unusedArg /* src: GUESS (low) */, s64 a2, u
             }
             s64 unk2398 = activeEntry->unk2398;
             if (unk2398) {
-                *(long long*)&activeEntry->unk2390 = unk2398;
+                *(long long*)&activeEntry->currentPacket = unk2398;
                 activeEntry->unk2398 = 0;
             } else {
-                activeEntry->unk2390 = 0;
+                activeEntry->currentPacket = 0;
             }
-            Struct_140ea3a10_v6* nextPacket = (Struct_140ea3a10_v6*)activeEntry->unk2390;
+            Struct_140ea3a10_v6* nextPacket = (Struct_140ea3a10_v6*)activeEntry->currentPacket;
             if (nextPacket)
                 scePad_QueueOutputReport(activeEntry->unk08, nextPacket, 0x20, (void*)sub_140ea3a10);
         }

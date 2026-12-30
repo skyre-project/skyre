@@ -1451,7 +1451,7 @@ bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
     if ((unk00 & 1) != 0) {
         if ((uint64_t)block < unk10)
             return false;
-        uint64_t unk20 = (uint64_t)object->unk20;
+        uint64_t unk20 = (uint64_t)object->storeEnd;
         if ((uint64_t)block > unk20)
             return false;
         uint64_t unk08 = block->prevFree;
@@ -1466,7 +1466,7 @@ bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
     } else {
         if ((uint64_t)block < unk10)
             return false;
-        uint64_t unk20 = (uint64_t)object->unk20;
+        uint64_t unk20 = (uint64_t)object->storeEnd;
         if ((uint64_t)block > unk20)
             return false;
         if ((unk00 & 3) != 0)
@@ -1502,7 +1502,7 @@ bool CompactingStore__Store::QNextBlockIsValid(unsigned int* apBlock /* name src
     Struct_140ce70a0* store /* src: GUESS (medium) */ = (Struct_140ce70a0*)this;
     u64 off = *apBlock & 0xFFFFFFFCu;  // src: GUESS (high) low bits of the header word are flags
     unsigned int* next = (unsigned int*)((char*)apBlock + off);  // src: GUESS (medium) next entry in the chain
-    if (next == (unsigned int*)store->unk20)  // end-of-store sentinel at +0x20
+    if (next == (unsigned int*)store->storeEnd)  // end-of-store sentinel at +0x20
         return true;
     bool result = CompactingStore_Store_QBlockIsValid(store, next);  // src: GUESS (medium) result of the callee check
     if (result)

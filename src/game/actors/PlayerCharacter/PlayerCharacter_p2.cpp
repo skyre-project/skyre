@@ -1254,9 +1254,9 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
                         g_RemoveFromGlobalSimpleList_data = 0;
                         break;
                     }
-                    g_RemoveFromGlobalSimpleList_ptr = headNext->unk08;
+                    g_RemoveFromGlobalSimpleList_ptr = headNext->next;
                     g_RemoveFromGlobalSimpleList_data = headNext->unk00;
-                    headNext->unk08 = 0;
+                    headNext->next = 0;
                     BSSimpleList_Clear_7f6b0((long long*)headNext, nullptr, nullptr);
                     toFree = headNext;
                 } else {
@@ -2569,8 +2569,8 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     uint8_t tagB18 = 0xFF;
     Struct_14074cec0* ptrB18 = (Struct_14074cec0*)this->resistArrestCrime;
     if (ptrB18) {
-        tagB18 = ptrB18->unk04;
-        uint16_t resB18 = ProcessLists_GetCrimeIndex(ProcessLists_pInstance, ptrB18->unk04, ptrB18);
+        tagB18 = ptrB18->crimeType;
+        uint16_t resB18 = ProcessLists_GetCrimeIndex(ProcessLists_pInstance, ptrB18->crimeType, ptrB18);
         BGSSaveGameBuffer_SaveDataEndian(buf, &tagB18, 1u, 1u, 0u);
         BGSSaveGameBuffer_SaveDataEndian(buf, &resB18, 2u, 2u, 0u);
     } else {

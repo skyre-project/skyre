@@ -13,7 +13,7 @@ extern "C" void sub_14020b8d0(unsigned long long pool /* src: GUESS (high) */, u
         BSFixedString_Release((void*)&((BSResourceCacheSlot*)obj)->payload);
         unsigned tries = 0;  // src: GUESS (medium) spin counter before yielding
         // Free-list index taken from the counter at pool+0x8000.
-        unsigned idx = _InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)pool)->unk8000, 1);  // src: GUESS (medium)
+        unsigned idx = _InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)pool)->freeSlotIndex, 1);  // src: GUESS (medium)
         unsigned long long slot = pool + (unsigned long long)idx * 8;  // src: GUESS (medium) entry address for idx
         volatile long long* p = (volatile long long*)(slot + 0x6000);  // src: GUESS (medium) publish target
         bool ok = _InterlockedCompareExchange64(p, obj, 0) == 0;  // src: GUESS (medium) CAS succeeded

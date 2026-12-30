@@ -11,8 +11,8 @@
 
 struct Struct_140e50360 {
     unsigned char _pad_0[0x18];
-    void* unk18;                              // 18
+    void* font;                               // 18  // src: GUESS (confidence: medium) (font asked for glyph indexes, ascent and descent)
 };
 
 static_assert(sizeof(Struct_140e50360) == 0x20, "Struct_140e50360 layout");
-static_assert(offsetof(Struct_140e50360, unk18) == 0x18, "Struct_140e50360 layout");
+static_assert(offsetof(Struct_140e50360, font) == 0x18, "Struct_140e50360 layout");

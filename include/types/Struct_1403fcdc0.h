@@ -10,8 +10,8 @@
 
 
 struct Struct_1403fcdc0 {
-    void* unk00;                              // 00
+    void* propertyValue;                      // 00  // src: GUESS (confidence: medium) (value of a physics object property, leads to the scene node)
 };
 
 static_assert(sizeof(Struct_1403fcdc0) == 0x8, "Struct_1403fcdc0 layout");
-static_assert(offsetof(Struct_1403fcdc0, unk00) == 0x00, "Struct_1403fcdc0 layout");
+static_assert(offsetof(Struct_1403fcdc0, propertyValue) == 0x00, "Struct_1403fcdc0 layout");

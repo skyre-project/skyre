@@ -66,9 +66,9 @@ extern "C" bool sub_140cf8350(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, v
     GFxMovieRoot_GFxValue2ASValue(self->movieRoot, arg, scratch);
     resolve = 0;
     slot2 = (Struct_1401bb0c0*)GASStringManager_CreateStringNode_09c80(ctx->unkF0->unk4F8, key);
-    ++slot2->unk10;
+    ++slot2->refCount;
     bool r = ((bool (*)(void*, void*, void*, void*, void*))(*(void***)target)[3])(target, ctx, &slot2, scratch, &resolve);
-    if (--slot2->unk10 == 0) GASStringNode_ReleaseNode(slot2);
+    if (--slot2->refCount == 0) GASStringNode_ReleaseNode(slot2);
     GASValue_dtor(scratch);
     return r;
 }

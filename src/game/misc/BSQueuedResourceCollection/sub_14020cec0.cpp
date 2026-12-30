@@ -37,8 +37,8 @@ extern "C" char DAT_14331b50c;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 extern "C" int sub_14020cec0(Struct_140197870* self, Struct_14020ca20* ppForm /* src: GUESS (medium) */, bool noPump /* src: GUESS (low) */) {
-    if (ppForm->unk00 == nullptr) return 1;
-    unsigned loadBits = ((Struct_14020cec0_unk00*)ppForm->unk00)->stateFlags & 0x70000000;  // src: GUESS (medium)  // load-state bits at form+0xC
+    if (ppForm->modelEntry == nullptr) return 1;
+    unsigned loadBits = ((Struct_14020cec0_unk00*)ppForm->modelEntry)->stateFlags & 0x70000000;  // src: GUESS (medium)  // load-state bits at form+0xC
     unsigned spinCount = 0;  // src: GUESS (high)
     int yieldBudget = 8;  // src: GUESS (medium)  // yields to the pump path before forcing a job pass
     Struct_14020cec0_tlsSlot* tlsSlot = (Struct_14020cec0_tlsSlot*)((char**)__readgsqword(0x58) + _tls_index);  // src: GUESS (medium)  // per-thread slot
@@ -47,7 +47,7 @@ extern "C" int sub_14020cec0(Struct_140197870* self, Struct_14020ca20* ppForm /*
         if (((loadBits + 0xD0000000u) & 0xEFFFFFFFu) == 0) return 0;
         if (loadBits == 0x50000000) return 1;
         if (yieldBudget == 0) {
-            BSQueuedResourceCollection_ProcessRequest(&self->entryDatabase, ppForm->unk00);
+            BSQueuedResourceCollection_ProcessRequest(&self->entryDatabase, ppForm->modelEntry);
         } else if (!noPump && BSResource_IEntryDB_bPrimaryLoadingThreadActive) {
             if (!((char (*)())(tlsSlot->threadBlock)->unk888)()) {
                 if (spinCount < 10000) {
@@ -60,6 +60,6 @@ extern "C" int sub_14020cec0(Struct_140197870* self, Struct_14020ca20* ppForm /*
             BSQueuedResourceCollection_ProcessDeferredJobs(self, 0);
             --yieldBudget;
         }
-        loadBits = ((Struct_14020cec0_unk00*)ppForm->unk00)->stateFlags & 0x70000000;
+        loadBits = ((Struct_14020cec0_unk00*)ppForm->modelEntry)->stateFlags & 0x70000000;
     }
 }

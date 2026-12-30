@@ -321,7 +321,7 @@ void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
         char* targetActor = (targetRef[0x1A] == 0x3E) ? targetRef : nullptr;  // src: GUESS (medium) (type byte check 0x3E)
         if (targetActor && contact->bodyInfoA && contact->bodyInfoB) {
             Struct_1410942c0* contactData = (Struct_1410942c0*)contact->contactData;
-            contactData->unk13 |= 8;
+            contactData->contactFlags |= 8;
         }
         unsigned* pHandle2 = (unsigned int*)self->aimTargetHandle;  // src: GUESS (medium) (handle pointer at self+0x148)
         if (pHandle2 && *pHandle2) {

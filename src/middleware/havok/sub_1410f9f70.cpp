@@ -36,7 +36,7 @@ extern "C" Struct_1410f9eb0* sub_1410f9f70(__int64* poolHead /* src: GUESS (medi
         i--;
     } while (i >= 0);
     p->unk1018 = 0;
-    *(long long*)&p->unk1000 = head;
+    *(long long*)&p->freeList = head;
     p->unk1008 = 0;
     p->unk1010 = *poolHead;
     *poolHead = (__int64)p;

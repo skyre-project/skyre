@@ -11,11 +11,11 @@
 
 struct Struct_1406d7850 {
     unsigned char _pad_0[0x8];
-    float unk08;                              // 08
+    float remainingTime;                      // 08  // src: GUESS (confidence: medium) (lowered by the frame time until it is below zero)
     unsigned char _pad_C[0x4];
     int64_t next;                             // 10  std::int64_t  // src: FO4_PDB (confidence: medium) CastPowerItem::pNext (old: unk10)
 };
 
 static_assert(sizeof(Struct_1406d7850) == 0x18, "Struct_1406d7850 layout");
-static_assert(offsetof(Struct_1406d7850, unk08) == 0x08, "Struct_1406d7850 layout");
+static_assert(offsetof(Struct_1406d7850, remainingTime) == 0x08, "Struct_1406d7850 layout");
 static_assert(offsetof(Struct_1406d7850, next) == 0x10, "Struct_1406d7850 layout");

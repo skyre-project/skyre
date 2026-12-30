@@ -28,9 +28,9 @@ struct GASMatrixObject {
     const GASMatrixObject_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded object interface through which members are set)
 };
 
 static_assert(sizeof(GASMatrixObject) == 0x28, "GASMatrixObject layout");
 static_assert(offsetof(GASMatrixObject, __vftable) == 0x00, "GASMatrixObject layout");
-static_assert(offsetof(GASMatrixObject, unk20) == 0x20, "GASMatrixObject layout");
+static_assert(offsetof(GASMatrixObject, objectInterface) == 0x20, "GASMatrixObject layout");

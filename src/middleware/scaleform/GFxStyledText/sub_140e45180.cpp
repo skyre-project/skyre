@@ -86,7 +86,7 @@ extern "C" void sub_140e45180(BSScaleformMovieLoadTask* self /* src: GUESS (medi
         Struct_140d8e400* h28 = src->imageDesc;  // src: GUESS (medium)
         Struct_140d8e400* t28 = h28;  // src: GUESS (low)
         if (h28) {
-            *(volatile int*)&h28->unk08 = *(volatile int*)&h28->unk08 + 1;
+            *(volatile int*)&h28->refCount = *(volatile int*)&h28->refCount + 1;
             t28 = src->imageDesc;
         }
         d.h28 = t28;

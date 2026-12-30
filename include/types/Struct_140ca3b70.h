@@ -20,7 +20,7 @@ struct Struct_140ca3b70 {
     unsigned char _pad_48[0x8];
     void* unk50;                              // 50
     unsigned char _pad_58[0x8];
-    uint32_t unk60;                           // 60
+    uint32_t vertexCount;                     // 60  // src: GUESS (confidence: medium) (limits the number of vertices copied from the source buffer)
     unsigned char _pad_64[0x4];
 };
 
@@ -30,4 +30,4 @@ static_assert(offsetof(Struct_140ca3b70, unk20) == 0x20, "Struct_140ca3b70 layou
 static_assert(offsetof(Struct_140ca3b70, unk30) == 0x30, "Struct_140ca3b70 layout");
 static_assert(offsetof(Struct_140ca3b70, unk40) == 0x40, "Struct_140ca3b70 layout");
 static_assert(offsetof(Struct_140ca3b70, unk50) == 0x50, "Struct_140ca3b70 layout");
-static_assert(offsetof(Struct_140ca3b70, unk60) == 0x60, "Struct_140ca3b70 layout");
+static_assert(offsetof(Struct_140ca3b70, vertexCount) == 0x60, "Struct_140ca3b70 layout");

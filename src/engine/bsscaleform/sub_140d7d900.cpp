@@ -54,7 +54,7 @@ extern "C" void sub_140d7d900(Struct_140d7d900_self* self /* src: GUESS (medium)
     u64* keyCopy = key;  // src: GUESS (medium)
     Struct_140d5d610* table = (Struct_140d5d610*)&self->nameTable;  // src: GUESS (medium)
     long long index = HashSetBase_FindIndex(table, &keyCopy);  // src: GUESS (medium)
-    if (index >= 0 && table && ((long long)table->table) != 0 && index <= *(long long*)&((Struct_140d59ac0*)table->table)->unk08) {
+    if (index >= 0 && table && ((long long)table->table) != 0 && index <= *(long long*)&((Struct_140d59ac0*)table->table)->sizeMask) {
         // key already present: overwrite its stored dword in place
         Struct_140d59ac0* entries = (Struct_140d59ac0*)table->table;  // src: GUESS (medium)
         *(unsigned int*)&((Struct_140d7d900_entries_el*)((Struct_140d7d900_entries_h*)entries)->entries)[index].unk00 = *valueSrc;

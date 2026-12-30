@@ -93,7 +93,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medium) */, Struct_140df6e00_a3* pbindData /* src: GUESS (medium) */, GFxLoadStates* plp /* src: GUESS (medium) */, void* pbindHeap /* src: GUESS (medium) */) {
     unsigned int index = 0;
     (void)self;
-    if (plp->unk88) {
+    if (plp->substituteFontMovieCount) {
         for (;;) {
             uint64_t savedIndex = index;
             Struct_140df6e00_v10* substituteDef = (Struct_140df6e00_v10*)((char**)plp->SubstituteFontMovieDefs)[savedIndex];
@@ -114,7 +114,7 @@ extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medi
                 unk18 = unk18->next;
             }
             index++;
-            if ((uint64_t)index >= (uint64_t)plp->unk88)
+            if ((uint64_t)index >= (uint64_t)plp->substituteFontMovieCount)
                 break;
         }
     }

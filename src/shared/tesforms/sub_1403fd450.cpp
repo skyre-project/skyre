@@ -64,7 +64,7 @@ struct RefGuard {
 extern "C" unsigned int sub_1403fd450(hkpRigidBody* self /* src: GUESS (low) */, bool forceChange /* src: GUESS (low) */) {
     u64 out;  // src: GUESS (low)
     Struct_1403fcdc0* res = (Struct_1403fcdc0*)hkpWorldObject_GetProperty_47d80(&out, self, 2);  // src: GUESS (low)
-    TESObjectREFR* node = (TESObjectREFR*)(res->unk00 ? ((Struct_1403fcdc0_unk00*)res->unk00)->unk10 : nullptr);  // src: GUESS (medium)
+    TESObjectREFR* node = (TESObjectREFR*)(res->propertyValue ? ((Struct_1403fcdc0_unk00*)res->propertyValue)->unk10 : nullptr);  // src: GUESS (medium)
 
     RefGuard guard;  // src: GUESS (high)
     if (node) {

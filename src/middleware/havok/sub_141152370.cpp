@@ -44,7 +44,7 @@ extern "C" Struct_141151fd0* sub_141152370(__int64* poolHead /* src: GUESS (medi
         --remaining;
     } while (remaining >= 0);
     base->unkC18 = 0;
-    base->unkC00 = unkC00;
+    base->freeList = unkC00;
     base->unkC08 = 0;
     *(long long*)&base->unkC10 = *poolHead;
     *poolHead = (__int64)base;

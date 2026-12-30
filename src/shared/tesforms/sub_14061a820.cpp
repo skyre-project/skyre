@@ -38,9 +38,9 @@ extern "C" __int64 sub_14061a820(Struct_14061a820* self /* src: GUESS (medium) *
         *(int*)&self->unk0C -= 4;
     } else {
         // Not freeing: push node onto the pool's free list at +0x18.
-        node->unk40 = self->unk18;
+        node->unk40 = self->freeHead;
         node->childCount = 0;
-        self->unk18 = (__int64)node;
+        self->freeHead = (__int64)node;
     }
     *nodeSlot = 0;
     return 0;

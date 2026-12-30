@@ -9,6 +9,6 @@ extern "C" char desc_1419bf190[];
 extern "C" Struct_140aaf000* sub_140aaf0d0(Struct_140aaf000* self, unsigned arg) {
     char buf[0x2728];
     hkString_snprintf(buf, 0x2728, desc_1419bf190, arg);
-    hkOstream_write_hkStringBuf_const(self->unk10, buf);
+    hkOstream_write_hkStringBuf_const(self->stream, buf);
     return self;
 }

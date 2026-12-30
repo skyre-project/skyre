@@ -510,7 +510,7 @@ int GHeapAllocLite::ReallocInPlace(Struct_1411b0af0* region /* src: GUESS (low) 
         uint64_t nextStart = base + newStart;  // src: GUESS (medium)
         Struct_1411b1340* neighbor = ((Struct_1411b1340 * (*)(unsigned long long* tree /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */)) FindBestFitFreeBlock)((uint64_t*)block + 4, nextStart);  // src: GUESS (medium)
         if (neighbor && neighbor->unk40 == ((uint64_t)region) && ((unsigned long long)neighbor) == nextStart) {
-            uint64_t neighborSize = neighbor->unk48;  // src: GUESS (low)
+            uint64_t neighborSize = neighbor->unitCount;  // src: GUESS (low)
             uint64_t neighborEnd = ((unsigned long long)neighbor) + (neighborSize << (uint8_t)block->unitShift);  // src: GUESS (low)
             if (base + newEnd <= neighborEnd) {
                 block->freeUnits -= neighborSize;
@@ -552,7 +552,7 @@ long long GHeapAllocLite::VisitMem(long long memVisitor /* src: GUESS (low) */, 
 void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */, Struct_1411b1340* boundary /* src: GUESS (medium) */, size_t length /* src: GUESS (medium) */) {
     SKD_FN(1411b18a0);
     Struct_1411b0950* self = (Struct_1411b0950*)this;
-    unsigned long long nodeScale = node->unk48;  // src: GUESS (low)
+    unsigned long long nodeScale = node->unitCount;  // src: GUESS (low)
     unsigned long long shift = self->unitShift;  // src: GUESS (medium)
     unsigned long long nodeExtra = node->unk40;  // src: GUESS (low)
     unsigned long long tailSpan = (unsigned long long)(((char*)node) + ((nodeScale << shift) - (uintptr_t)boundary - length));  // src: GUESS (low)
@@ -566,7 +566,7 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
         uintptr_t bit;  // src: GUESS (low)
         Struct_1411b18a0_link* link;  // src: GUESS (low)
         char* next;  // src: GUESS (low)
-        node->unk48 = headUnits;
+        node->unitCount = headUnits;
         InsertFreeBlockIntoRadixTree(&self->unk18[0], (PatriciaTreeNode*)node);
         node->unk38 = nullptr;
         rootSlot = (char**)&self->addressTree;

@@ -433,7 +433,7 @@ char NiBSBoneLODController::BuildBoneMap(void* node__p /* src: GUESS (low) */, v
     unsigned int initialMax = *maxValue;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (high)
     // Recurse into each child and keep the largest value seen.
-    for (; i < node->unk122; ++i) {
+    for (; i < node->childCount; ++i) {
         void* child = ((void**)node->unk118)[i];  // src: GUESS (medium)
         if (child) {
             if ((*(long long (**)(void*))(*(char**)child + 0x18))(child)) {
@@ -619,7 +619,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
             MemoryManager_Instance_cbuffer.Deallocate(nameCopy, false);
         }
     }
-    if (node->unk122) {
+    if (node->childCount) {
         do {
             char** kids = (char**)node->unk118;  // src: GUESS (high)
             Struct_140fec380* child = (Struct_140fec380*)(kids[childIdx]);  // src: GUESS (high)
@@ -628,7 +628,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
                     NiBSBoneLODController_CollectMarkedBones(ctxCopy, child, boneLodTable, lodMap);
             }
             ++childIdx;
-        } while (childIdx < node->unk122);
+        } while (childIdx < node->childCount);
     }
 }
 

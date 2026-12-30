@@ -1700,7 +1700,7 @@ long long BGSSaveLoadManager::EndLoadGame() {
         updateFlag = 1;
         Struct_140372ec0* cameraBase = (Struct_140372ec0*)Main_spWorldRoot->camera;  // src: GUESS (medium) (camera member of BSSceneGraph)
         BGSTerrainManager* terrainManager = TESWorldSpace_GetTerrainManager(worldSpace);  // src: GUESS (confidence: high)
-        terrainManager->Update((float*)&cameraBase->unkA0, (unsigned int*)&updateFlag);
+        terrainManager->Update((float*)&cameraBase->positionX, (unsigned int*)&updateFlag);
     }
 
     BGSLocation* location = TESObjectREFR_GetCurrentLocation(((char*)g_pPlayer));  // src: GUESS (medium) (result of GetCurrentLocation)

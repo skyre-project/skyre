@@ -1699,7 +1699,7 @@ char TESQuest::ProcessInstanceDataList(Struct_1403d17c0* record /* src: GUESS (m
     char result = flags >> 1;  // src: GUESS (medium)
     if (flags & 2) {
         if (record->unk00)
-            record->unk10 = 0;
+            record->entryCount = 0;
     } else {
         Struct_1403cffd0_list* node = (Struct_1403cffd0_list*)&this->objectives;  // src: GUESS (medium)
         if ((&this->objectives)) {

@@ -11,7 +11,7 @@
 struct Struct_140d310b0 {
     unsigned char _pad_0[0xB8];
     void* unkB8;                              // B8
-    void* unkC0;                              // C0
+    void* playNext;                           // C0  // src: GUESS (confidence: medium) (link to the next sprite in the play list)
     unsigned char _pad_C8[0x20];
     uint32_t unkE8;                           // E8
     unsigned char _pad_EC[0x4];
@@ -19,5 +19,5 @@ struct Struct_140d310b0 {
 
 static_assert(sizeof(Struct_140d310b0) == 0xF0, "Struct_140d310b0 layout");
 static_assert(offsetof(Struct_140d310b0, unkB8) == 0xB8, "Struct_140d310b0 layout");
-static_assert(offsetof(Struct_140d310b0, unkC0) == 0xC0, "Struct_140d310b0 layout");
+static_assert(offsetof(Struct_140d310b0, playNext) == 0xC0, "Struct_140d310b0 layout");
 static_assert(offsetof(Struct_140d310b0, unkE8) == 0xE8, "Struct_140d310b0 layout");

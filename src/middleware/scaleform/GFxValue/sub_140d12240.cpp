@@ -83,7 +83,7 @@ extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(Struct_140
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContext, unsigned long long* name) {
-    Struct_140d12190* unk18 = (Struct_140d12190*)&self->unk18;
+    Struct_140d12190* unk18 = (Struct_140d12190*)&self->members;
     long long index;
     if ((unsigned char)stringContext->swfVersion > 6) {
         index = GHashSetBase_GHashNode_GASString_GASMember_findIndex(unk18, name);
@@ -114,15 +114,15 @@ extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContex
     if (unk00) {
         Struct_140d10e80* searchedNode = (Struct_140d10e80*)*name;
         unsigned long long unk08 = unk00->sizeMask;
-        unsigned long long slotIndex = (unsigned int)unk08 & searchedNode->unk14;
+        unsigned long long slotIndex = (unsigned int)unk08 & searchedNode->hashFlags;
         Struct_140d12190* unk10 = (Struct_140d12190*)&((Struct_140d12190_unk00_el*)unk00)[slotIndex].unk10[0];
         if ((unsigned long long)unk10->nextInChain != 0xFFFFFFFFFFFFFFFEULL &&
-            ((unsigned int)unk08 & unk10->name->unk14) == slotIndex) {
-            unsigned long long naturalIndex = (unsigned int)unk08 & searchedNode->unk14;
+            ((unsigned int)unk08 & unk10->name->hashFlags) == slotIndex) {
+            unsigned long long naturalIndex = (unsigned int)unk08 & searchedNode->hashFlags;
             unsigned long long previousIndex = 0xFFFFFFFFFFFFFFFFULL;
             while (1) {
                 Struct_140d10e80* entryNode = unk10->name;
-                if ((((unsigned int)unk08) & entryNode->unk14) == naturalIndex &&
+                if ((((unsigned int)unk08) & entryNode->hashFlags) == naturalIndex &&
                     ((unsigned long long)entryNode) == (unsigned long long)searchedNode)
                     break;
                 previousIndex = slotIndex;

@@ -148,7 +148,7 @@ void CombatController::UpdateCurrentCombatStyle() {
     long long newRef = Actor_GetCombatStyle(resolved);  // src: GUESS (medium)
     *(long long*)&this->combatStyle = newRef;
     // mark owner dirty when the ref actually changed
-    if (oldRef != 0 && oldRef != newRef) ((CombatInventory*)this->inventory)->unk1C4 = 1;
+    if (oldRef != 0 && oldRef != newRef) ((CombatInventory*)this->inventory)->isUpdateNeeded = 1;
 }
 
 // sub_1405629f0  name: CombatController::GetAimLocation  // src: LE_MAP (?GetAimLocation@CombatController@@QBE_NPAXAAVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

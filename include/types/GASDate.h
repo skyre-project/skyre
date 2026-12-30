@@ -40,7 +40,7 @@ struct GASDate {
     // flat union member was: const GASDate_vtbl* vtbl;                     // classhdr: vtable access
 
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface, prototype is set through it)
     unsigned char _pad_28[0x40];
     uint64_t Date;                            // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
     uint64_t Time;                            // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
@@ -55,7 +55,7 @@ struct GASDate {
 };
 
 static_assert(sizeof(GASDate) == 0x98, "GASDate layout");
-static_assert(offsetof(GASDate, unk20) == 0x20, "GASDate layout");
+static_assert(offsetof(GASDate, objectInterface) == 0x20, "GASDate layout");
 static_assert(offsetof(GASDate, Date) == 0x68, "GASDate layout");
 static_assert(offsetof(GASDate, Time) == 0x70, "GASDate layout");
 static_assert(offsetof(GASDate, JDate) == 0x78, "GASDate layout");

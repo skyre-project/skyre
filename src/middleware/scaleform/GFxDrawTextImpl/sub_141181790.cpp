@@ -144,7 +144,7 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
         return;
     }
 
-    Struct_141181790_rc* rc = (Struct_141181790_rc*)impl->unk98;  // src: GUESS (low)
+    Struct_141181790_rc* rc = (Struct_141181790_rc*)impl->renderContext;  // src: GUESS (low)
     void** renderer = (void**)rc->renderer;  // src: GUESS (medium) draw renderer
     char* stateBag = (char*)&mgr->stateBag;  // src: GUESS (low)
     RefObj* texState = (*(RefObj * (**)(void*, int))(*(char**)stateBag + 0x18))(stateBag, 0x10);  // src: GUESS (low)
@@ -258,7 +258,7 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
     if (savedCx == (void*)g_GMatrix3D_MatrixInverse_vector) {
         savedCx = nullptr;
     }
-    char* r4 = ((Struct_141181790_unk98*)impl2->unk98)->renderer;  // src: GUESS (low)
+    char* r4 = ((Struct_141181790_unk98*)impl2->renderContext)->renderer;  // src: GUESS (low)
     (*(void (**)(void*, void*))(*(char**)r4 + 0xB8))(r4, savedCx);
 
     if (texState) {

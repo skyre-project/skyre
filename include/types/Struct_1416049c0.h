@@ -11,8 +11,8 @@
 
 struct Struct_1416049c0 {
     unsigned char _pad_0[0x38];
-    void* unk38;                              // 38
+    void* callbackImpl;                       // 38  // src: GUESS (confidence: medium) (implementation of the function wrapper, destroyed and cleared)
 };
 
 static_assert(sizeof(Struct_1416049c0) == 0x40, "Struct_1416049c0 layout");
-static_assert(offsetof(Struct_1416049c0, unk38) == 0x38, "Struct_1416049c0 layout");
+static_assert(offsetof(Struct_1416049c0, callbackImpl) == 0x38, "Struct_1416049c0 layout");

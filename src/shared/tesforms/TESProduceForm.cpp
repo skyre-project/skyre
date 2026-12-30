@@ -587,7 +587,7 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR* self, NiObject* target /* sr
         Struct_1401eeb10* childSlot;  // src: GUESS (low)
         Struct_1401eeb10_firstChild* firstChild;  // src: GUESS (medium)
         if (node->children.freeIdx &&
-            (childSlot = (Struct_1401eeb10*)*(char***)&node->children.data, firstChild = (Struct_1401eeb10_firstChild*)childSlot->unk00, firstChild != 0) &&
+            (childSlot = (Struct_1401eeb10*)*(char***)&node->children.data, firstChild = (Struct_1401eeb10_firstChild*)childSlot->firstChild, firstChild != 0) &&
             ((NiAVObject*)firstChild)->GetRTTI() == (void*)NiSwitchNode_ms_RTTI) {
             if (firstChild->unk124 == 2) {
                 unsigned visibleBit = (self->formFlags >> 0xd) & 1;  // src: GUESS (medium)

@@ -226,7 +226,7 @@ extern "C" unsigned int sub_14050ebe0(Struct_14050ebe0* loader /* src: GUESS (lo
             TagScope tag1(tlsPtr, 0x57);
             StreamGuard streamBuf /* src: GUESS (medium) */ (&ptrGuard.p, 1, 0);
             int extraFlags /* src: GUESS (low) */ = info->refCount;
-            s64 formData /* src: GUESS (low) */ = (long long)info->unk00;
+            s64 formData /* src: GUESS (low) */ = (long long)info->owner;
             NewObj* obj /* src: GUESS (medium) */ = new NewObj(formData, extraFlags);
             entry->treeBlock = obj;
             BGSDistantTreeBlock_Read(obj, (NiBinaryStream*)streamBuf.buf);

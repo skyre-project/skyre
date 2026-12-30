@@ -10,10 +10,10 @@
 
 
 struct Struct_1405bc790 {
-    void* unk00;                              // 00
+    void* item;                               // 00  // src: GUESS (confidence: medium) (item of the list node, taken over from the next node)
     void* unk08;                              // 08
 };
 
 static_assert(sizeof(Struct_1405bc790) == 0x10, "Struct_1405bc790 layout");
-static_assert(offsetof(Struct_1405bc790, unk00) == 0x00, "Struct_1405bc790 layout");
+static_assert(offsetof(Struct_1405bc790, item) == 0x00, "Struct_1405bc790 layout");
 static_assert(offsetof(Struct_1405bc790, unk08) == 0x08, "Struct_1405bc790 layout");

@@ -37,5 +37,5 @@ extern "C" void sub_140d79230(Struct_140d271d0* s, Struct_140d79230* out) {
     unsigned char b2 = (((unsigned char*)s->buffer))[idx];
     s->bufferPosition = idx + 1;
     out->unk00 = b2;
-    out->unk03 = 0xff;
+    out->alpha = 0xff;
 }

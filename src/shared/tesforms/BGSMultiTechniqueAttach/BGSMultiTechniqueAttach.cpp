@@ -159,14 +159,14 @@ unsigned int BGSMultiTechniqueAttach::Detach(Struct_1401f6f50* req /* src: GUESS
     uint8_t res = 0;  // src: GUESS (medium) (detach policy result)
 
     unsigned hash1;
-    BSCRC32_CRC_8Bytes(&hash1, req->unk10);
+    BSCRC32_CRC_8Bytes(&hash1, req->attachKey);
 
     Entry* buckets = (Entry*)(this->attachObjMap.entries);  // src: GUESS (medium) (scatter table base)
     if (buckets) {
         Entry* cur = &buckets[hash1 & (this->attachObjMap.capacity - 1)];
         if (cur->next) {
             Entry* sentinel = (Entry*)(this->attachObjMap.sentinel);
-            while ((uint64_t)cur->key != req->unk10) {
+            while ((uint64_t)cur->key != req->attachKey) {
                 cur = cur->next;
                 if (cur == sentinel)
                     return (unsigned int)(unsigned char)(res);
@@ -175,7 +175,7 @@ unsigned int BGSMultiTechniqueAttach::Detach(Struct_1401f6f50* req /* src: GUESS
             res = ((unsigned char (*)(DetachPolicy*, RefArray**, char*))(*(const BGSAttachTechniquesUtil__ProcessTechniquesFunctor_vtbl**)&policy)->operator__)(&policy, &arr, (char*)req);  // class: GUESS (confidence: medium) (read, not recorded)
             if (res) {
                 unsigned hash2;
-                BSCRC32_CRC_8Bytes(&hash2, req->unk10);
+                BSCRC32_CRC_8Bytes(&hash2, req->attachKey);
                 Entry* table2 = (Entry*)(this->attachObjMap.entries);
                 if (table2) {
                     Entry* node = &table2[hash2 & (this->attachObjMap.capacity - 1)];
@@ -183,7 +183,7 @@ unsigned int BGSMultiTechniqueAttach::Detach(Struct_1401f6f50* req /* src: GUESS
                         Entry* prev = nullptr;
                         while (true) {
                             RefObj* k = node->key;
-                            if ((uint64_t)k == req->unk10) {
+                            if ((uint64_t)k == req->attachKey) {
                                 Entry* next = node->next;
                                 Entry* end = (Entry*)(this->attachObjMap.sentinel);
                                 if (next == end) {

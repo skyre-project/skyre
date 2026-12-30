@@ -53,7 +53,7 @@ extern "C" char* sub_1401124e0(char* object /* src: GUESS (low) */, Struct_14011
         const char* keyChars = (char*)key;
         if (*(size_t*)&key->unk18 >= 0x10) keyChars = *(const char**)key;
         size_t whereLength = *(size_t*)&lowerNode->keyLength;
-        size_t size = *(size_t*)&key->unk10;
+        size_t size = *(size_t*)&key->length;
         if (whereLength < size) size = whereLength;
         int order = memcmp(keyChars, unk20, size);
         if (order) {
@@ -62,7 +62,7 @@ extern "C" char* sub_1401124e0(char* object /* src: GUESS (low) */, Struct_14011
                 out->inserted = 0;
                 return (char*)out;
             }
-        } else if (*(size_t*)&key->unk10 >= whereLength) {
+        } else if (*(size_t*)&key->length >= whereLength) {
             out->lowerNode = (char*)lowerNode;
             out->inserted = 0;
             return (char*)out;

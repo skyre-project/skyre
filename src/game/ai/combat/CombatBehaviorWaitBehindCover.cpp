@@ -186,7 +186,7 @@ void CombatBehaviorWaitBehindCover::Enter() {
     Struct_1408d42a0_tlsBlock* tlsBlock = (Struct_1408d42a0_tlsBlock*)unk_tls6a0;  // src: GUESS (medium)
     Struct_14087fad0* aiState = (Struct_14087fad0*)((Struct_1408d42a0_unk158*)tlsBlock->behaviorContext)->combatController;  // src: GUESS (low)
     HandlePair hp;  // src: GUESS (medium)
-    if (aiState->unkC8) {
+    if (aiState->cacheCount) {
         hp.ptr = (char*)aiState->unkD0;
         hp.handle = 0;
     } else {

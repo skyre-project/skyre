@@ -652,5 +652,5 @@ int Crime::CalculateValueofStolenItem() {
 bool Crime::IsCrimeViolent_b7810() {
     SKD_FN(1407b7810);
     const Struct_14074cec0* self = (const Struct_14074cec0*)this;
-    return (unsigned int)((const uint32_t)self->unk04 - 3) <= 1;
+    return (unsigned int)((const uint32_t)self->crimeType - 3) <= 1;
 }

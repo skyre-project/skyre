@@ -50,10 +50,10 @@ extern "C" long long* sub_140be07d0(Struct_140be07d0_self* self, int id, long lo
         BSCRC32_CRC_8Bytes(&h, key);
         Struct_140be07d0* node = (Struct_140be07d0*)BSTScrapBlockPool_Record0x18_Allocate(self);
         long long b = ((long long*)self)[8];
-        node->unk10 = key;
+        node->key = key;
         *(long long*)((long long*)self)[10] = (long long)node;
         *(long long*)(b + (unsigned long long)(h & 0x1ff) * 8) = (long long)node;
-        node->unk08 = 0;
+        node->next = 0;
         ((long long*)self)[10] = (long long)node;
     }
     return (long long*)self;

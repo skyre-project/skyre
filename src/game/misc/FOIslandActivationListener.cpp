@@ -229,7 +229,7 @@ void FOIslandActivationListener::ProcessIslandEntities(hkpSimulationIsland* owne
         NiAVObject* ref3dRaw = 0;  // src: GUESS (medium)
         {
             Struct_1403fcdc0* r = (Struct_1403fcdc0*)hkpWorldObject_GetProperty_47d80(&lookupOut, worldObj, 2);
-            if (r->unk00) ref3dRaw = (NiAVObject*)((Struct_1403fcdc0_unk00*)r->unk00)->unk10;
+            if (r->propertyValue) ref3dRaw = (NiAVObject*)((Struct_1403fcdc0_unk00*)r->propertyValue)->unk10;
         }
         Ref ref;
         if (ref3dRaw) {
@@ -365,7 +365,7 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
             return;
         {
             Struct_1403fcdc0* slot = (Struct_1403fcdc0*)hkpWorldObject_GetProperty_47d80(&keyStorage, self, 2);
-            Struct_1403fd240_node* node = (Struct_1403fd240_node*)slot->unk00;
+            Struct_1403fd240_node* node = (Struct_1403fd240_node*)slot->propertyValue;
             if (node)
                 refNode = (Opaque_1403fd240_refNode*)node->refNode;
             else

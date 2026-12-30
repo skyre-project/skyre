@@ -11,10 +11,10 @@
 
 struct Struct_1405152e0 {
     unsigned char _pad_0[0xC];
-    int32_t unk0C;                            // 0C  std::int32_t
+    int32_t refCountAndState;                 // 0C  std::int32_t  // src: GUESS (confidence: low) (counter raised when a holder refers to the resource)
     uint64_t unk10;                           // 10  std::uint64_t
 };
 
 static_assert(sizeof(Struct_1405152e0) == 0x18, "Struct_1405152e0 layout");
-static_assert(offsetof(Struct_1405152e0, unk0C) == 0x0C, "Struct_1405152e0 layout");
+static_assert(offsetof(Struct_1405152e0, refCountAndState) == 0x0C, "Struct_1405152e0 layout");
 static_assert(offsetof(Struct_1405152e0, unk10) == 0x10, "Struct_1405152e0 layout");

@@ -39,7 +39,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (low) */, void** strings /* src: GUESS (low) */, Struct_140da9970_a3* outputRect /* src: GUESS (medium) */) {
     typedef long long (*VFn)(void*, void*, void**, char*, char*);
-    char* interfacePtr = (char*)&rectangle->unk20;
+    char* interfacePtr = (char*)&rectangle->objectInterface;
     char flag = 0;
     Struct_140da9970_h* h;
     long long result;

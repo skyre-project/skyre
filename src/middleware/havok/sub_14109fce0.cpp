@@ -36,7 +36,7 @@ extern "C" void hkConstraintCinfo_SaveBinary(void* a, void* b);  // 141091180
 
 extern "C" long long sub_14109fce0(hkHingeConstraintCinfo* self /* src: GUESS (medium) */, Struct_14109fce0_a2* stream /* src: GUESS (medium) */) {
     hkConstraintCinfo_SaveBinary(self, stream);
-    Struct_14109fce0_rdi* rdi = (Struct_14109fce0_rdi*)self->unk08;
+    Struct_14109fce0_rdi* rdi = (Struct_14109fce0_rdi*)self->constraintData;
     Struct_14109fce0_rbx* rbx = (Struct_14109fce0_rbx*)stream->outputStream;
     int componentSize = 0x40;
     int bytesWritten = ((long long (*)(char*, char*, long long, int*, int))rbx->writeFunction)((char*)rbx, (char*)&rdi->firstTransform, 0x40, &componentSize, 1);

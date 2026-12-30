@@ -169,7 +169,7 @@ extern "C" undefined8 sub_1401b3d80(Struct_1401b3d80_collector* collector /* src
                     undefined1 filterBuf[8];  // src: GUESS (low)
                     Struct_14018c870* filterInfo = (Struct_14018c870*)Actor_GetCollisionFilter(actor, filterBuf);  // src: GUESS (medium)
                     char* hp = handle.p;
-                    ushort filterFlags = filterInfo->unk02;  // src: GUESS (low)
+                    ushort filterFlags = filterInfo->collisionGroup;  // src: GUESS (low)
                     bhkRagdollPenetrationUtil_Initialize(hp, root_of(actor), filterFlags);
                 }
                 char* hp = handle.p;  // src: GUESS (medium)

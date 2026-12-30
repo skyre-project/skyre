@@ -491,7 +491,7 @@ long long* BGSProcedureEscort::InitExecState(long long** arContext /* name src: 
                     stateFlag = true;
                 state->unk35 = stateFlag;
                 result = (long long*)BGSProcedureEscort_InitFollowers((long long)this, arContext);
-                bool stageZero = state->unk20 == 0;  // src: GUESS (low) (zero-check on state+0x20)
+                bool stageZero = state->followerCount == 0;  // src: GUESS (low) (zero-check on state+0x20)
                 state->unk34 = 1;
                 if (stageZero) {
                     BGSProcessContext_SetNodeFailed((char*)arContext);
@@ -622,7 +622,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
 
     if (limitInput)
         limit = limitInput->limit;
-    int remaining /* src: GUESS (medium) */ = limit - listData->unk20;
+    int remaining /* src: GUESS (medium) */ = limit - listData->followerCount;
     unsigned int lastHandle /* src: GUESS (low) */ = BSUntypedPointerHandle_16_10_hNull;
 
     HandlePair pairBuf /* src: GUESS (low) */;
@@ -648,13 +648,13 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
                     TESForm* target /* src: GUESS (medium) */ = (TESForm*)((refr[0x1A] == 0x3E) ? refr : nullptr);
                     if (target && (target->formFlags & 0x820) == 0 && ((char*)target) != (char*)actor) {
                         unsigned int idx = 0xFFFFFFFF;
-                        unsigned int n = listData->unk20;
+                        unsigned int n = listData->followerCount;
                         unsigned int j = 0;
                         if (n) {
                             do {
                                 if (idx != 0xFFFFFFFF)
                                     break;
-                                if (((unsigned int*)(listData->unk10))[j] == handle)
+                                if (((unsigned int*)(listData->followerHandles))[j] == handle)
                                     idx = j;
                                 ++j;
                             } while (j < n);
@@ -662,7 +662,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
                         if (idx == 0xFFFFFFFF) {
                             unsigned int v46;
                             unsigned int* key /* src: GUESS (low) */ = Actor_GetActorHandle((char*)target, &v46);
-                            BSTArray_push_back_67e70((char*)&listData->unk10, key);
+                            BSTArray_push_back_67e70((char*)&listData->followerHandles, key);
                             --remaining;
                             if (refr == g_pPlayer) {
                                 lastHandle = handle;
@@ -697,7 +697,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
                 if (targetBase) {
                     unsigned int v47;
                     unsigned int* key /* src: GUESS (low) */ = Actor_GetActorHandle(targetBase, &v47);
-                    BSTArray_push_back_67e70((char*)&listData->unk10, key);
+                    BSTArray_push_back_67e70((char*)&listData->followerHandles, key);
                     unsigned int v41 = handleSingle;
                     currentProcess->SetTarget(actor, &v41);
                     if (targetBase == TESObjectREFR_pPlayerRefr) {

@@ -660,7 +660,7 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
                         chunk = self->head;
                         self->head = chunk->next;
                         opCursor = (int*)chunk->unk18;
-                        chunkLeft = chunk->unk10;
+                        chunkLeft = chunk->entryCount;
                     }
                     unsigned chunkOps = chunkLeft;
                     if (opCount < chunkLeft) chunkOps = opCount;
@@ -775,8 +775,8 @@ void BSScript__UnlinkedTypes__InstructionStream::ForEachInstruction(BSScript__Un
                                     visitor, ARRAY_ELEMENT(Struct_1414d85d0_unk18_el, chunk->unk18, innerIndex)) == 0;
                 // advance within the chunk; when it is exhausted, move to the next chunk and restart at index 0
                 unsigned int nextIdx = innerIndex + 1;  // src: GUESS (medium)
-                bool inRange = nextIdx < chunk->unk10;  // src: GUESS (medium)
-                if (nextIdx >= chunk->unk10)
+                bool inRange = nextIdx < chunk->entryCount;  // src: GUESS (medium)
+                if (nextIdx >= chunk->entryCount)
                     chunk = chunk->next;
                 innerIndex = 0;
                 if (inRange) innerIndex = nextIdx;

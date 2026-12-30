@@ -107,7 +107,7 @@ extern "C" long long sub_140d7a9d0(Struct_140d7a9d0_table* table /* src: GUESS (
     Struct_140d7a9d0* tblHdr = (Struct_140d7a9d0*)table->entries;  // src: GUESS (medium)
     long long newSize;  // src: GUESS (medium)
     if (table->entries) {
-        long long mask = tblHdr->unk08;  // src: GUESS (medium)
+        long long mask = tblHdr->sizeMask;  // src: GUESS (medium)
         if (5ULL * (unsigned long long)tblHdr->unk00 <= (unsigned long long)(4 * mask + 4))
             goto L6;
         newSize = 2 * mask + 2;
@@ -116,7 +116,7 @@ extern "C" long long sub_140d7a9d0(Struct_140d7a9d0_table* table /* src: GUESS (
     }
     BSTHashMap_Resize_84030(table, (void*)ctx, newSize, ctx);
 L6:
-    unsigned long long bucket = ((Struct_140d7a9d0*)table->entries)->unk08 & keyHash;  // src: GUESS (medium)
+    unsigned long long bucket = ((Struct_140d7a9d0*)table->entries)->sizeMask & keyHash;  // src: GUESS (medium)
     ++*(long long*)table->entries;
     char* entries = (char*)table->entries;  // src: GUESS (medium)
     long long chainNext = ((Struct_140d7a9d0_entries_el*)entries)[bucket].chainNext;  // src: GUESS (medium)

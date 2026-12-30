@@ -12,8 +12,8 @@ struct Struct_1403f7720;
 
 struct Struct_1403f7620 {
     unsigned char _pad_0[0x8];
-    Struct_1403f7720* unk08;                  // 08
+    Struct_1403f7720* zoneListHead;           // 08  // src: GUESS (confidence: medium) (first zone of the list, replaced when it is removed)
 };
 
 static_assert(sizeof(Struct_1403f7620) == 0x10, "Struct_1403f7620 layout");
-static_assert(offsetof(Struct_1403f7620, unk08) == 0x08, "Struct_1403f7620 layout");
+static_assert(offsetof(Struct_1403f7620, zoneListHead) == 0x08, "Struct_1403f7620 layout");

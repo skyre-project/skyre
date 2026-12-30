@@ -87,7 +87,7 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
         unk00->freeIndex = -1;
         Struct_140d105d0* keyString = key->name;
         unk00->name = keyString;
-        ++keyString->unk10;
+        ++keyString->refCount;
         GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)unk00)->memberValue, (char*)&key->memberValue);
         result = key->memberFlags;
         unk00->memberFlags = result;
@@ -103,7 +103,7 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
             freeEntry->nextInChain = unk10;
             Struct_140d105d0* unk18 = (Struct_140d105d0*)unk00->name;
             freeEntry->name = unk18;
-            ++unk18->unk10;
+            ++unk18->refCount;
             GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->memberValue, (char*)((Struct_140d105d0_v9_2*)unk00)->memberValue);
             freeEntry->memberFlags = unk00->memberFlags;
             result = GHashNode_GASString_GASMember_assign((char*)&unk00->name, key);
@@ -118,14 +118,14 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
             freeEntry->nextInChain = unk10;
             Struct_140d105d0* unk18 = (Struct_140d105d0*)unk00->name;
             freeEntry->name = unk18;
-            ++unk18->unk10;
+            ++unk18->refCount;
             GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->memberValue, (char*)((Struct_140d105d0_v9_2*)unk00)->memberValue);
             freeEntry->memberFlags = unk00->memberFlags;
             *chainLink = freeIndex;
             Struct_140d105d0* keyNode = key->name;
-            ++keyNode->unk10;
+            ++keyNode->refCount;
             Struct_140d105d0* oldString = (Struct_140d105d0*)unk00->name;
-            if ((oldString->unk10)-- == 1)
+            if ((oldString->refCount)-- == 1)
                 GASStringNode_ReleaseNode(oldString);
             unk00->name = keyNode;
             GASValue_assign((char*)((Struct_140d105d0_v9_2*)unk00)->memberValue, (char*)&key->memberValue);

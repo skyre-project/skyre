@@ -17,8 +17,8 @@ extern "C" int sub_140c977d0(const havok::ClosestPointInput* input, hkpGskCache*
     havok::Gsk gsk;
     gsk.doNotHandlePenetration = 0;
     gsk.featureChange = 0;
-    gsk.maxDimA = cache->unk0A & kMaxDimAMask;
-    gsk.maxDimB = cache->unk0A >> kMaxDimBShift;
+    gsk.maxDimA = cache->maxDimensions & kMaxDimAMask;
+    gsk.maxDimB = cache->maxDimensions >> kMaxDimBShift;
     gsk.dimA = cache->dimA;
     gsk.dimB = cache->dimB;
     havok::Calls(shapeA).convertVertexIdsToVerticesImpl(cache->vertices, gsk.dimA, (clib::hkVector4f*)gsk.verticesA);

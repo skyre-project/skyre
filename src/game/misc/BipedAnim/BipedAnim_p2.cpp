@@ -1696,7 +1696,7 @@ void BipedAnim::QueueBipedParts(unsigned int flags /* src: GUESS (low) queue fla
 
                     TESModel_QueueTextures(model, (char*)&texQueue, tlsValue);
                     Struct_1401a83d0* modelQueueObj = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120((char*)&modelQueue);  // src: GUESS (low)
-                    TESModelDB_TESQueuedHandles_AddRequest(modelQueueObj->unk00, slot[2], &params);
+                    TESModelDB_TESQueuedHandles_AddRequest(modelQueueObj->queuedHandles, slot[2], &params);
 
                     unsigned long long formHandle = TESBipedModelForm_GetFormAsBipedModel(slot[0]);  // src: GUESS (low)
                     if (formHandle) {
@@ -1704,7 +1704,7 @@ void BipedAnim::QueueBipedParts(unsigned int flags /* src: GUESS (low) queue fla
                         const char* path = formData->GetModel();  // src: GUESS (medium) resource path
                         if (*path) {
                             Struct_1401a83d0* queueObj = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120((char*)&modelQueue);  // src: GUESS (low)
-                            BSModelDB_QueuedHandles_AddRequest(queueObj->unk00, path, &params);
+                            BSModelDB_QueuedHandles_AddRequest(queueObj->queuedHandles, path, &params);
                         }
                     }
 
@@ -1729,7 +1729,7 @@ void BipedAnim::QueueBipedParts(unsigned int flags /* src: GUESS (low) queue fla
                             texParams[1] = 3;
                             texParams[2] = 0x1000000;
                             Struct_1401a83d0* texQueueObj = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120((char*)&modelQueue);  // src: GUESS (low)
-                            BSModelDB_QueuedHandles_AddRequest(texQueueObj->unk00, dest, texParams);
+                            BSModelDB_QueuedHandles_AddRequest(texQueueObj->queuedHandles, dest, texParams);
                         }
                     }
                 }

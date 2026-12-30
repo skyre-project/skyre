@@ -127,7 +127,7 @@ extern "C" void sub_140d87af0(GASFnCall* call /* src: GUESS (medium) */) {
     slot->type = 2;
 
     int idx = static_cast<int>(((long long)stack->pCurrent - (long long)stack->pPageStart) >> 5) + (env->unk38 << 5) - 0x20;
-    Opaque_140d87af0_pool* pool = (Opaque_140d87af0_pool*)*reinterpret_cast<char**>((char*)&env->unkF0->unk4F8);
+    Opaque_140d87af0_pool* pool = (Opaque_140d87af0_pool*)*reinterpret_cast<char**>((char*)&env->stringContext->unk4F8);
     Struct_140d87af0_onLoadStr* onLoadStr = (Struct_140d87af0_onLoadStr*)GASStringManager_CreateConstStringNode((char*)pool, "onLoad", 6, 0);
     ++onLoadStr->refCount;
 

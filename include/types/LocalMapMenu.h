@@ -19,7 +19,7 @@ struct LocalMapMenu {
     void* markerDataInterface;               // 18  // src: GUESS (confidence: medium) (GFx object interface used to set and remove elements of the marker data array)
     uint32_t markerDataType;                 // 20  // src: GUESS (confidence: medium) (GFx value type compared with array before the old elements are removed)
     unsigned char _pad_24[0x4];
-    int64_t unk28;                           // 28
+    int64_t markerDataHandle;                // 28  // src: GUESS (confidence: medium) (script array handle passed with the marker data interface)
     unsigned char _pad_30[0x303A0];
     void* mapClipInterface;                  // 303D0  // src: GUESS (confidence: medium) (GFx object interface that SetNumMarkers is invoked through)
     uint32_t mapClipType;                    // 303D8  // src: GUESS (confidence: medium) (GFx value type tested for object kinds before SetNumMarkers is invoked)

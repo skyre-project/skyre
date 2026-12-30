@@ -12,7 +12,7 @@ struct Struct_140e1f620 {
     void* unk00;                              // 00
     uint64_t unk08;                           // 08
     void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* font;                               // 18  // src: GUESS (confidence: medium) (font asked for glyph index and bounds, its name is logged)
     unsigned char _pad_20[0x8];
     uint16_t unk28;                           // 28
     uint16_t unk2A;                           // 2A
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140e1f620) == 0x58, "Struct_140e1f620 layout");
 static_assert(offsetof(Struct_140e1f620, unk00) == 0x00, "Struct_140e1f620 layout");
 static_assert(offsetof(Struct_140e1f620, unk08) == 0x08, "Struct_140e1f620 layout");
 static_assert(offsetof(Struct_140e1f620, unk10) == 0x10, "Struct_140e1f620 layout");
-static_assert(offsetof(Struct_140e1f620, unk18) == 0x18, "Struct_140e1f620 layout");
+static_assert(offsetof(Struct_140e1f620, font) == 0x18, "Struct_140e1f620 layout");
 static_assert(offsetof(Struct_140e1f620, unk28) == 0x28, "Struct_140e1f620 layout");
 static_assert(offsetof(Struct_140e1f620, unk2A) == 0x2A, "Struct_140e1f620 layout");
 static_assert(offsetof(Struct_140e1f620, unk2C) == 0x2C, "Struct_140e1f620 layout");

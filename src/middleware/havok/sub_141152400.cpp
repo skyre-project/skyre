@@ -37,7 +37,7 @@ extern "C" Struct_1411520d0* sub_141152400(__int64* blocks /* src: GUESS (low) *
         i--;
     } while (i >= 0);
     p->unk1018 = 0;
-    *(long long*)&p->unk1000 = head;
+    *(long long*)&p->freeList = head;
     p->unk1008 = 0;
     p->unk1010 = *blocks;
     *blocks = (__int64)p;

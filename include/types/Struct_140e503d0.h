@@ -12,8 +12,8 @@ struct BSScaleformLoadedMovieRecord;
 
 struct Struct_140e503d0 {
     unsigned char _pad_0[0x28];
-    BSScaleformLoadedMovieRecord* unk28;      // 28
+    BSScaleformLoadedMovieRecord* highlight;  // 28  // src: GUESS (confidence: medium) (highlighter created on demand, its flags are cleared)
 };
 
 static_assert(sizeof(Struct_140e503d0) == 0x30, "Struct_140e503d0 layout");
-static_assert(offsetof(Struct_140e503d0, unk28) == 0x28, "Struct_140e503d0 layout");
+static_assert(offsetof(Struct_140e503d0, highlight) == 0x28, "Struct_140e503d0 layout");

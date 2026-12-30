@@ -13,7 +13,7 @@ struct Struct_140d7bd60 {
     int64_t unk08;                            // 08
     unsigned char _pad_10[0x28];
     void* unk38;                              // 38
-    void* unk40;                              // 40
+    void* imageHeap;                          // 40  // src: GUESS (confidence: medium) (heap for images, created on first use)
     unsigned char _pad_48[0x10];
     float unk58;                              // 58
     float unk5C;                              // 5C
@@ -34,7 +34,7 @@ struct Struct_140d7bd60 {
 static_assert(sizeof(Struct_140d7bd60) == 0x108, "Struct_140d7bd60 layout");
 static_assert(offsetof(Struct_140d7bd60, unk08) == 0x08, "Struct_140d7bd60 layout");
 static_assert(offsetof(Struct_140d7bd60, unk38) == 0x38, "Struct_140d7bd60 layout");
-static_assert(offsetof(Struct_140d7bd60, unk40) == 0x40, "Struct_140d7bd60 layout");
+static_assert(offsetof(Struct_140d7bd60, imageHeap) == 0x40, "Struct_140d7bd60 layout");
 static_assert(offsetof(Struct_140d7bd60, unk58) == 0x58, "Struct_140d7bd60 layout");
 static_assert(offsetof(Struct_140d7bd60, unk5C) == 0x5C, "Struct_140d7bd60 layout");
 static_assert(offsetof(Struct_140d7bd60, unk60) == 0x60, "Struct_140d7bd60 layout");

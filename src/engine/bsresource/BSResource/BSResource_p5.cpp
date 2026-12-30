@@ -233,7 +233,7 @@ void BSResource::LoadDistantObjectBlock(void* unusedArg /* src: GUESS (high) */,
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         BGSDistantObjectBlock* rawMem = (BGSDistantObjectBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
         if (rawMem)
-            result = rawMem->Ctor((Opaque_140505220_terrainNode*)refs->unk00, (NiStream*)&guard.s);  // src: GUESS (low)
+            result = rawMem->Ctor((Opaque_140505220_terrainNode*)refs->owner, (NiStream*)&guard.s);  // src: GUESS (low)
         outTarget->unk28 = result;
         result->doneLoading = 1;
 

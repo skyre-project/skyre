@@ -165,8 +165,8 @@ extern "C" GASFunctionRef* sub_140db3970(GASFunctionRef* functionRef, Struct_140
     if (ctorFunctionObject) {
         GASCFunctionObject_ctor_16080((void**)ctorFunctionObject, (void**)&stringContext, (void*)GASStringCtorFunction_GlobalCtor);
         *(void**)ctorFunctionObject = DAT_141a335f0;
-        ctorFunctionObject->unk20 = DAT_141a33678;
-        GASNameFunction_AddConstMembers(&ctorFunctionObject->unk20, (long long*)&stringContext, (long long*)DAT_141a33170, 7);
+        ctorFunctionObject->objectInterface = DAT_141a33678;
+        GASNameFunction_AddConstMembers(&ctorFunctionObject->objectInterface, (long long*)&stringContext, (long long*)DAT_141a33170, 7);
     } else {
         ctorFunctionObject = 0;
     }

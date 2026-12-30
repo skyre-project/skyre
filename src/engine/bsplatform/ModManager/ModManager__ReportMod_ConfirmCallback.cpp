@@ -85,11 +85,11 @@ void ModManager__ReportMod_ConfirmCallback::Execute(char mode /* src: GUESS (med
         long long* holderData = (long long*)&holder->reportModObjectInterface;  // src: GUESS (low)
         *holderData = 0;
         holder->reportModType = this->reportModType;
-        holder->unk20 = this->unk20;
+        holder->unk20 = this->reportModValue;
         if ((this->reportModType & 0x40) != 0) {
             long long callbackObj = (long long)this->reportModObjectInterface;  // src: GUESS (medium)
             *holderData = callbackObj;
-            GFxValue_ObjectInterface_ObjectAddRef((void*)callbackObj, holderData, (int*)*(long long*)&this->unk20);
+            GFxValue_ObjectInterface_ObjectAddRef((void*)callbackObj, holderData, (int*)*(long long*)&this->reportModValue);
         }
     } else {
         holder = 0;
@@ -115,7 +115,7 @@ ModManager__ReportMod_ConfirmCallback* ModManager__ReportMod_ConfirmCallback::De
     try {
         // flag 0x40 in reportModType marks an owned reportModObjectInterface that must be released first
         if ((this->reportModType & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->reportModObjectInterface, &this->reportModObjectInterface, this->unk20);
+            GFxValue_ObjectInterface_ObjectRelease(this->reportModObjectInterface, &this->reportModObjectInterface, this->reportModValue);
             this->reportModObjectInterface = 0;
         }
         *(void**)this = IMessageBoxCallback_vftable;

@@ -43,9 +43,9 @@ extern "C" __int64 sub_140d42df0(GFxMovieRoot__ActionQueueType* self, Struct_140
     if ((unk40 & 2) == 0) {
         Struct_140d42df0* unk30 = (Struct_140d42df0*)object->function;
         if (unk30) {
-            int functionRefs = unk30->unk10;
+            int functionRefs = unk30->refCount;
             if ((functionRefs & 0x3FFFFFF) != 0) {
-                unk30->unk10 = functionRefs - 1;
+                unk30->refCount = functionRefs - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
                 unk40 = object->weakRefFlags;
             }

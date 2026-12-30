@@ -116,15 +116,15 @@ void* CombatPathT_WeightedMultiGoal_Refs::Destruct_1408eb4d0(char flags /* src: 
         *(void**)this = CombatPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_vftable;
         ((CombatPath*)this)->Stop();
         void** slot98;  // src: GUESS (low)
-        if (this->unk88) {
-            BSTArrayHeapAllocator_Deallocate((void**)(&this->unk88));
-            slot98 = (void**)(&this->unk98);
-            this->unk98 = 0;
+        if (this->destinationRefs) {
+            BSTArrayHeapAllocator_Deallocate((void**)(&this->destinationRefs));
+            slot98 = (void**)(&this->destinationRefCount);
+            this->destinationRefCount = 0;
         } else {
-            slot98 = (void**)(&this->unk98);
+            slot98 = (void**)(&this->destinationRefCount);
         }
         BSTArrayBase_dtor_e0ca0(slot98);
-        BSTArrayHeapAllocator_dtor(&this->unk88);
+        BSTArrayHeapAllocator_dtor(&this->destinationRefs);
         CombatPathT_Reset(&this->request);
         ((void (*)(void*))CombatPath_dtor_d8c20)(this);
         if (flags & 1)

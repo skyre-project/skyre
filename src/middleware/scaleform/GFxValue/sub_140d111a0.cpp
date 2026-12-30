@@ -14,7 +14,7 @@ extern "C" char DAT_141a27d30[];
 extern "C" GASObjectCtorFunction* sub_140d111a0(GASObjectCtorFunction* ctorFunction /* src: GUESS (high) */, char* str /* src: GUESS (medium) */) {
     GASCFunctionObject_ctor_16080((void**)ctorFunction, (void**)str, (void*)GASObjectProto_GlobalCtor);
     ((void**)ctorFunction)[0] = DAT_141a28010;
-    ctorFunction->unk20 = DAT_141a28098;
-    GASNameFunction_AddConstMembers(&ctorFunction->unk20, (long long*)str, (long long*)DAT_141a27d30, 7);
+    ctorFunction->objectInterface = DAT_141a28098;
+    GASNameFunction_AddConstMembers(&ctorFunction->objectInterface, (long long*)str, (long long*)DAT_141a27d30, 7);
     return ctorFunction;
 }

@@ -60,7 +60,7 @@ __forceinline void SetNum(char* obj, char* movie, const char* name, unsigned len
 }
 
 extern "C" void sub_140da38b0(GASMatrixObject* self, char* environment, float* matrix /* src: GUESS (medium) */) {
-    char* obj = (char*)&self->unk20;
+    char* obj = (char*)&self->objectInterface;
     SetNum(obj, environment, DAT_141a2b3c8, 1, matrix[0]);
     SetNum(obj, environment, DAT_141a2b3d4, 1, matrix[3]);
     SetNum(obj, environment, DAT_141a31208, 1, matrix[1]);

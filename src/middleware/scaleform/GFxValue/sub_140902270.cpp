@@ -205,7 +205,7 @@ extern "C" void sub_140902270(BarterMenu* menu /* src: GUESS (high) */) {
     BestInClassEquipment_MarkItems((char*)&vis);
 
     if (!menu->pcControlsReady) {
-        ItemList_FindSelectedItem((SearchCtx*)&menu->unk60, &menu->uiMovie, menu->itemList);
+        ItemList_FindSelectedItem((SearchCtx*)&menu->selectedItem, &menu->uiMovie, menu->itemList);
     }
 
     ItemList* h3 = menu->itemList;

@@ -388,7 +388,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
     if (newNode == nullptr) {
         return;
     }
-    Struct_140228290* head = owner->unk08;  // src: GUESS (medium)
+    Struct_140228290* head = owner->extraLists;  // src: GUESS (medium)
     bool notMerged = true;  // src: GUESS (medium)
     void** created = nullptr;  // src: GUESS (medium)
     Struct_140228290* node = nullptr;  // src: GUESS (medium)
@@ -409,7 +409,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
             node->next = nullptr;
             head = node;
         }
-        owner->unk08 = head;
+        owner->extraLists = head;
     } else if (mergeExisting) {
         while (head != nullptr && (match = (ExtraDataList*)head->item) != nullptr) {
             if (!notMerged) {
@@ -420,7 +420,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
                 short sizeB = ExtraDataList_GetCount_648f0(newNode);  // src: GUESS (low)
                 ExtraDataList_SetCount(match, (unsigned int)(unsigned short)(sizeA + sizeB));
                 if (match->_extraData.data == nullptr) {
-                    node = owner->unk08;
+                    node = owner->extraLists;
                     headNext = (Struct_140228290*)node->next;
                     cur = node;
                     prev = (void**)node;
@@ -467,7 +467,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
             return;
         }
     }
-    head = owner->unk08;
+    head = owner->extraLists;
     if (head->item != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

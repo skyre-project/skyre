@@ -87,7 +87,7 @@ struct TagScope {
 
 extern "C" void sub_14109fab0(hkHingeConstraintCinfo* self, Struct_14109fab0_data* data, Struct_14109fab0_a3* cloneOpts /* src: GUESS (medium) */) {
     TagScope tag(0x32);
-    const Struct_14109fab0_src* src = (Struct_14109fab0_src*)self->unk08;
+    const Struct_14109fab0_src* src = (Struct_14109fab0_src*)self->constraintData;
     if (!data) {
         void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
         Struct_14109fab0_mem* mem = (Struct_14109fab0_mem*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0xe0);

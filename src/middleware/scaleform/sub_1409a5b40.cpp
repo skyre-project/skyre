@@ -43,28 +43,28 @@ extern "C" uint64_t sub_1409a5b40(_A0x5c8159ce__GetMiscStatInfoFunc* self, void*
             val.p0 = nullptr;
             val.type = 4;
             val.u = v;
-            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->statList, (char*)&val);
+            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->statListOwner)->statList, (char*)&val);
         }
         if (!JournalStats_AddFavoriteName((char*)self, statName)) {
             GFxVal val;
             val.p0 = nullptr;
             val.type = 3;
             val.d = intValue;
-            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->statList, (char*)&val);
+            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->statListOwner)->statList, (char*)&val);
         }
         {
             GFxVal val;
             val.p0 = nullptr;
             val.type = 3;
             val.d = statType;
-            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->statList, (char*)&val);
+            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->statListOwner)->statList, (char*)&val);
         }
         {
             GFxVal val;
             val.p0 = nullptr;
             val.type = 2;
             val.b = boolValue;
-            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->unk08)->statList, (char*)&val);
+            GFxValueArray_PushBack((char*)((Struct_1409a5b40_unk08*)self->statListOwner)->statList, (char*)&val);
         }
     }
     return 1;

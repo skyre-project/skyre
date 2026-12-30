@@ -117,9 +117,9 @@ void BGSProcedureBase__ParameterArray::SetPointerMode(Struct_14044bcd0* context 
         self->pointerMode = 1;
         unsigned int count = self->unk10;  // src: GUESS (medium)
         if (count) {
-            char* entry = (char*)self->unk00;  // src: GUESS (medium)
-            char* end = (char*)&((unsigned long long*)self->unk00)[(unsigned long long)count];  // src: GUESS (medium)
-            if ((char*)self->unk00 != end) {
+            char* entry = (char*)self->parameters;  // src: GUESS (medium)
+            char* end = (char*)&((unsigned long long*)self->parameters)[(unsigned long long)count];  // src: GUESS (medium)
+            if ((char*)self->parameters != end) {
                 do {
                     *(void**)entry = BGSPackageDataList_GetByUID(context, *(unsigned char*)entry);
                     entry += 8;

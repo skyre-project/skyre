@@ -15,7 +15,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 extern "C" void sub_140d1cb80(GASActionBuffer* self) {
     *(void**)self = GASActionBuffer_vftable;
-    Struct_140d1c1c0* unk30 = (Struct_140d1c1c0*)self->unk30;
+    Struct_140d1c1c0* unk30 = (Struct_140d1c1c0*)self->emptyString;
     if ((unk30->unk10)-- == 1)
         GASStringNode_ReleaseNode((Obj*)unk30);
     GArrayDataCC_dtor(&self->Dictionary);

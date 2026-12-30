@@ -89,7 +89,7 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
     char* pThis = (char*)call->ThisPtr;
     GASArrayObject* arr = (GASArrayObject*)(pThis ? (pThis - 0x20) : nullptr);
 
-    int depth = ++arr->unk90;
+    int depth = ++arr->recursionDepth;
     if (depth >= 255) {
         __int64 logPtr = (long long)arr->unk68;
         GFxLogBase_GFxLog_LogScriptError(logPtr + 0x18, "256 levels of recursion is reached\n");
@@ -135,5 +135,5 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
         sub_140cfd1d0((GStringBuffer*)&buf);
     }
 
-    --arr->unk90;
+    --arr->recursionDepth;
 }

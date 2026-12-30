@@ -57,9 +57,9 @@ extern "C" GASMouseCtorFunction* sub_140dc0080(GASMouseCtorFunction* self, char 
     self->SetCursorTypeFunc_LocalFrame = 0;
     Struct_140dc0080* listenersArray = (Struct_140dc0080*)self->pListenersArray;
     if (listenersArray) {
-        int unk10 = listenersArray->unk10;
+        int unk10 = listenersArray->refCount;
         if (unk10 & 0x3ffffff) {
-            listenersArray->unk10 = unk10 - 1;
+            listenersArray->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)listenersArray);
         }
     }

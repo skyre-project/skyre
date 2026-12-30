@@ -307,7 +307,7 @@ long long CombatPathingGoalPolicySearchWander::Destruct_1408ce880() {
     long long result = 0;  // src: GUESS (medium) value of the last refcount decrement
     Struct_141202c70* subA = (Struct_141202c70*)self->losMap;  // src: GUESS (low) first refcounted sub-object
     if (subA) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&subA->unk70, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&subA->refCount, -1);
         if ((int)result == 1) {
             BSPathingLOSMap_dtor(subA);
             operator_delete_sized(subA, 0x78);  // retail frees (p, size); this was sub_1415a743c() with no arguments
@@ -345,9 +345,9 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
     Struct_141202c70* dstRc2 = (Struct_141202c70*)dst->losMap;  // src: GUESS (medium)
     if (srcRc2 != dstRc2) {
         if (srcRc2)
-            _InterlockedIncrement((volatile long*)&srcRc2->unk70);
+            _InterlockedIncrement((volatile long*)&srcRc2->refCount);
         dst->losMap = srcRc2;
-        if (dstRc2 && _InterlockedExchangeAdd((volatile long*)&dstRc2->unk70, neg) == 1) {
+        if (dstRc2 && _InterlockedExchangeAdd((volatile long*)&dstRc2->refCount, neg) == 1) {
             BSPathingLOSMap_dtor(dstRc2);
             int code = neg + 0x77;  // src: GUESS (low) (constant offset passed to callee)
             operator_delete_sized(dstRc2, code);

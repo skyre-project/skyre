@@ -47,7 +47,7 @@ extern "C" TableEntry DAT_141a33750[];
 extern "C" void** sub_140db4670(GVClass_141a33ae0* self, void** stringContext /* src: GUESS (medium) */) {
     GASCFunctionObject_ctor_16080((void**)self, stringContext, (void*)GASNumberCtorFunction_GlobalCtor);
     *(void**)self = vtbl_141a33ae0;
-    self->unk20 = vtbl_141a33b68;
+    self->objectInterface = vtbl_141a33b68;
     if (GASNumberConstTable[0].name != nullptr) {
         TableEntry* tableEntry = GASNumberConstTable;
         size_t index = 0;
@@ -66,8 +66,8 @@ extern "C" void** sub_140db4670(GVClass_141a33ae0* self, void** stringContext /*
             } while (name[position] != 0);
             Obj* constStringNode = (Obj*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, name, position, 0);
             ++constStringNode->refCount;
-            (*(void (**)(void**, void**, Obj**, char*, char*))(*(uintptr_t*)self->unk20 + 0x50))(
-                &self->unk20,
+            (*(void (**)(void**, void**, Obj**, char*, char*))(*(uintptr_t*)self->objectInterface + 0x50))(
+                &self->objectInterface,
                 stringContext,
                 &constStringNode,
                 (char*)&asVal,

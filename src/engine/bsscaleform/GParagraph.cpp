@@ -67,7 +67,7 @@ void* GParagraph::Construct_140e3b590(void* ctx__p) {
     self->unk20 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
-    self->unk38 = 0;
+    self->startIndex = 0;
     self->unk44 = 0;
     _ReadWriteBarrier();
     uint32_t id = ctx->unk28;

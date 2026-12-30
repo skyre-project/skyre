@@ -33,7 +33,7 @@ struct CtxGuard {
 extern "C" void sub_140d0da30(GASValue* propertyValue /* src: GUESS (high) */, GASEnvironment* environment /* src: GUESS (high) */, GASObjectInterface* objectInterface /* src: GUESS (high) */, GASValue* newVal /* src: GUESS (low) */) {
     if (propertyValue->T == 9 && environment) {
         Struct_140d0da30* obj = (Struct_140d0da30*)propertyValue->payload;
-        if (obj->unk38) {
+        if (obj->setterFunction) {
             *(long long*)&*(void**)&environment->Stack += 0x20;
             char* p = (char*)(void*)environment->Stack;
             unsigned char buf[32];
@@ -56,8 +56,8 @@ extern "C" void sub_140d0da30(GASValue* propertyValue /* src: GUESS (high) */, G
             g.ctx = (char*)environment;
             g.one = 1;
             g.val = (int)(rcx >> 5) + 0x20 * edx - 0x20;
-            (*(void (**)(void*, void*, void*, int))(*(char**)(r8->unk38) + 0x50))(
-                r8->unk38, &g, r8->unk40, 0);
+            (*(void (**)(void*, void*, void*, int))(*(char**)(r8->setterFunction) + 0x50))(
+                r8->setterFunction, &g, r8->unk40, 0);
             GASFnCall_dtor((char*)&g);
             unsigned char* q = (unsigned char*)(void*)environment->Stack;
             if (*q >= 5) {

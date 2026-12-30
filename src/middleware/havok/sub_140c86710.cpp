@@ -128,11 +128,11 @@ extern "C" void sub_140c86710(hkpSphereBoxAgent* agent, CdBody* a, CdBody* b, hk
         float radii = box->radius + sphere->radius;
         dist = _mm_cvtss_f32(_mm_mul_ss(lenSq, inv)) - radii;
         if (dist > input->tolerance) {
-            unsigned short id = agent->unk18;
+            unsigned short id = agent->contactPointId;
             if (id != 0xFFFF) {
                 void* mgr = (void*)agent->contactMgr;
                 (*(RemoveFn*)(*(char**)mgr + 0x28))(mgr, id, output->constraintOwner);
-                agent->unk18 = 0xFFFF;
+                agent->contactPointId = 0xFFFF;
             }
             goto done;
         }
@@ -181,11 +181,11 @@ extern "C" void sub_140c86710(hkpSphereBoxAgent* agent, CdBody* a, CdBody* b, hk
         cp->position = _mm_add_ps(_mm_mul_ps(s, cp->normal), ta[3]);
         cp->normal.m128_f32[3] = dist;
         cp->position.m128_u32[3] = 0x3F800000;
-        if (agent->unk18 == 0xFFFF) {
+        if (agent->contactPointId == 0xFFFF) {
             void* mgr = (void*)agent->contactMgr;
-            agent->unk18 = (*(AddFn*)(*(char**)mgr + 0x18))(mgr, a, b, (char*)input, (char*)output, 0, cp);
+            agent->contactPointId = (*(AddFn*)(*(char**)mgr + 0x18))(mgr, a, b, (char*)input, (char*)output, 0, cp);
         }
-        unsigned short id = agent->unk18;
+        unsigned short id = agent->contactPointId;
         if (id != 0xFFFF) {
             cp->id = id;
             *(char**)&output->firstFreeContactPoint += 0x30;

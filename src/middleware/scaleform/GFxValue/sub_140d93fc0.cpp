@@ -55,7 +55,7 @@ extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* 
     Struct_140d93fc0_v12* stringNode;
     if (wantHtml) {
         Struct_140d93fc0* unk170 = (Struct_140d93fc0*)self->styleSheetHolder;
-        if (unk170 && unk170->unk00) {
+        if (unk170 && unk170->styleSheet) {
             GASStringNode* emptyNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
                 ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->stringManager,
                 (char*)((self->originalText & 0xFFFFFFFFFFFFFFFCull) + 0xC),
@@ -78,8 +78,8 @@ extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* 
             Struct_140d9e690* text = GFxTextDocView_GetText(unk118, &textHandle);
             stringNode = (Struct_140d93fc0_v12*)GASStringManager_CreateStringNode_0a130(
                 ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->stringManager,
-                (char*)(((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
-                *(unsigned long long*)((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCLL) & 0x7FFFFFFFFFFFFFFFull);
+                (char*)(((long long)text->taggedText & 0xFFFFFFFFFFFFFFFCull) + 0xC),
+                *(unsigned long long*)((long long)text->taggedText & 0xFFFFFFFFFFFFFFFCLL) & 0x7FFFFFFFFFFFFFFFull);
             ++stringNode->refCount;
             copy = textHandle;
         }
@@ -87,8 +87,8 @@ extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* 
         Struct_140d9e690* text = GFxTextDocView_GetText((long long)self->textDocView, &textLength);
         stringNode = (Struct_140d93fc0_v12*)GASStringManager_CreateStringNode_0a130(
             ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->stringManager,
-            (char*)(((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
-            *(unsigned long long*)((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCLL) & 0x7FFFFFFFFFFFFFFFull);
+            (char*)(((long long)text->taggedText & 0xFFFFFFFFFFFFFFFCull) + 0xC),
+            *(unsigned long long*)((long long)text->taggedText & 0xFFFFFFFFFFFFFFFCLL) & 0x7FFFFFFFFFFFFFFFull);
         ++stringNode->refCount;
         copy = textLength;
     }

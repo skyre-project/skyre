@@ -11,9 +11,9 @@
 
 struct Struct_1407a3fd0 {
     void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* output;                             // 08  // src: GUESS (confidence: medium) (receives the resulting movement vector)
 };
 
 static_assert(sizeof(Struct_1407a3fd0) == 0x10, "Struct_1407a3fd0 layout");
 static_assert(offsetof(Struct_1407a3fd0, unk00) == 0x00, "Struct_1407a3fd0 layout");
-static_assert(offsetof(Struct_1407a3fd0, unk08) == 0x08, "Struct_1407a3fd0 layout");
+static_assert(offsetof(Struct_1407a3fd0, output) == 0x08, "Struct_1407a3fd0 layout");

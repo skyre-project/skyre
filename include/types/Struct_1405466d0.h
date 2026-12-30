@@ -10,8 +10,8 @@
 
 
 struct Struct_1405466d0 {
-    void* unk00;                              // 00
+    void* queuedHandles;                      // 00  // src: GUESS (confidence: medium) (passed as the queued handles object for animation projects)
 };
 
 static_assert(sizeof(Struct_1405466d0) == 0x8, "Struct_1405466d0 layout");
-static_assert(offsetof(Struct_1405466d0, unk00) == 0x00, "Struct_1405466d0 layout");
+static_assert(offsetof(Struct_1405466d0, queuedHandles) == 0x00, "Struct_1405466d0 layout");

@@ -17,7 +17,7 @@ extern "C" void** sub_140af9970(hkbAnimationBindingWithTriggers* self) {
     int lastIndex = self->unk20 - 1;
     __int64 remaining = lastIndex;
     if (lastIndex >= 0) {
-        __int64* cursor = (__int64*)(&((unsigned long long*)self->unk18)[(lastIndex + 2 * (lastIndex + 1LL))]);
+        __int64* cursor = (__int64*)(&((unsigned long long*)self->triggers)[(lastIndex + 2 * (lastIndex + 1LL))]);
         do {
             if (*cursor)
                 hkReferencedObject_RemoveReference((RefObj*)*cursor);
@@ -29,9 +29,9 @@ extern "C" void** sub_140af9970(hkbAnimationBindingWithTriggers* self) {
     int unk24 = self->unk24;
     self->unk20 = 0;
     if (unk24 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk18,
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->triggers,
                                                                                                                                           0x18 * (unk24 & 0x3FFFFFFF));
-    self->unk18 = 0;
+    self->triggers = 0;
     self->unk24 = 0x80000000;
     (*(void**)self) = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

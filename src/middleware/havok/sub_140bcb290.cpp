@@ -139,16 +139,16 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
 
     Struct_140bccd60* outputHeader = (Struct_140bccd60*)self_->generatorOutputs[0];
     int i = 0;
-    Struct_140bcab40* poseHeader = (Struct_140bcab40*)outputHeader->unk00;
+    Struct_140bcab40* poseHeader = (Struct_140bcab40*)outputHeader->header;
     if (poseHeader->trackCount > 0) {
         int64_t offset = 0;
         do {
             *(uint32_t*)&((Struct_140bcb290_v8*)((char*)poseHeader + offset))->onFraction = 0;
-            *(uint8_t*)&((Struct_140bcb290_unk00*)((char*)outputHeader->unk00 + offset))->flags &= 0xFEu;
-            poseHeader = (Struct_140bcab40*)outputHeader->unk00;
+            *(uint8_t*)&((Struct_140bcb290_unk00*)((char*)outputHeader->header + offset))->flags &= 0xFEu;
+            poseHeader = (Struct_140bcab40*)outputHeader->header;
             if ((*(uint8_t*)&((Struct_140bcb290_v8*)((char*)poseHeader + offset))->flags & 6) != 0) {
                 *(uint16_t*)&((Struct_140bcb290_v8*)((char*)poseHeader + offset))->dataCount = 0;
-                poseHeader = (Struct_140bcab40*)outputHeader->unk00;
+                poseHeader = (Struct_140bcab40*)outputHeader->header;
             }
             ++i;
             offset += 0x10;
@@ -159,7 +159,7 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
     poseHeader->boneCount = *(uint16_t*)&self_->poseBoneCount;
 
     Struct_140bcb290* g = (Struct_140bcb290*)bhkMultithreadedSystem_pInstance;
-    if (useJobs && g && g->unk28 && g->unk30) {
+    if (useJobs && g && g->jobQueue && g->threadPool) {
         hkbBehaviorGraph* v10 = self_->behaviorGraph;
         int64_t output = (int64_t)self_->generatorOutputs[0];
 

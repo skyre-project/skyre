@@ -47,8 +47,8 @@ struct HkAllocObj {
 
 extern "C" __int64 sub_141092b80(hkPrismaticConstraintCinfo* cinfo /* src: GUESS (medium) */) {
     TagScope scope(0x32);
-    if (!(void*)cinfo->unk08) {
-        *(void**)&cinfo->unk08 = new HkAllocObj();
+    if (!(void*)cinfo->constraintData) {
+        *(void**)&cinfo->constraintData = new HkAllocObj();
     }
     return 0xF0;
 }

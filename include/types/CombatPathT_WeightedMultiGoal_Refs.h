@@ -49,10 +49,10 @@ struct CombatPathT_WeightedMultiGoal_Refs : public CombatPathT {
     unsigned char _pad_64[0x14];
     uint32_t unk78;                           // 78  std::uint32_t
     unsigned char _pad_7C[0xC];
-    uint64_t unk88;                           // 88  std::uint64_t
+    uint64_t destinationRefs;                 // 88  std::uint64_t  // src: GUESS (confidence: low) (array storage inside the destination references block, freed in destructor)
     uint32_t unk90;                           // 90  std::uint32_t
     unsigned char _pad_94[0x4];
-    uint32_t unk98;                           // 98  std::uint32_t
+    uint32_t destinationRefCount;             // 98  std::uint32_t  // src: GUESS (confidence: low) (zeroed after the array storage is freed)
     unsigned char _pad_9C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -79,6 +79,6 @@ static_assert(offsetof(CombatPathT_WeightedMultiGoal_Refs, unk44) == 0x44, "Comb
 static_assert(offsetof(CombatPathT_WeightedMultiGoal_Refs, destination) == 0x58, "CombatPathT_WeightedMultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_WeightedMultiGoal_Refs, unk60) == 0x60, "CombatPathT_WeightedMultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_WeightedMultiGoal_Refs, unk78) == 0x78, "CombatPathT_WeightedMultiGoal_Refs layout");
-static_assert(offsetof(CombatPathT_WeightedMultiGoal_Refs, unk88) == 0x88, "CombatPathT_WeightedMultiGoal_Refs layout");
+static_assert(offsetof(CombatPathT_WeightedMultiGoal_Refs, destinationRefs) == 0x88, "CombatPathT_WeightedMultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_WeightedMultiGoal_Refs, unk90) == 0x90, "CombatPathT_WeightedMultiGoal_Refs layout");
-static_assert(offsetof(CombatPathT_WeightedMultiGoal_Refs, unk98) == 0x98, "CombatPathT_WeightedMultiGoal_Refs layout");
+static_assert(offsetof(CombatPathT_WeightedMultiGoal_Refs, destinationRefCount) == 0x98, "CombatPathT_WeightedMultiGoal_Refs layout");

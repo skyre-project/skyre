@@ -33,10 +33,10 @@ extern "C" void sub_140296110(Struct_140295fb0* self) {
 
     // Look up the table for this context's type; fall back to the built-in default at +0x40.
     Table* table = (Table*)GetFormTypeSlot(pLoadedReferenceCollection, self->unk00);  // src: GUESS (medium)
-    self->unk18 = table;
+    self->referenceTable = table;
     if (!table) {
         table = (Table*)(pLoadedReferenceCollection + 0x40);
-        self->unk18 = table;
+        self->referenceTable = table;
     }
 
     // Advance past empty slots (entries whose val is null) to find the first live entry.
@@ -59,7 +59,7 @@ extern "C" void sub_140296110(Struct_140295fb0* self) {
     *(Iter*)&self->unk30 = {cur, end};  // src: GUESS (confidence: low) (read off the code: member Struct_140295fb0)
 
     // Second iterator pair is stored at +0x40 with both fields set to the table end.
-    Table* table2 = (Table*)self->unk18;  // src: GUESS (medium)
+    Table* table2 = (Table*)self->referenceTable;  // src: GUESS (medium)
     Entry* entries2 = table2->entries;  // src: GUESS (medium)
     Entry* end2 = nullptr;  // src: GUESS (medium)
     if (entries2) {

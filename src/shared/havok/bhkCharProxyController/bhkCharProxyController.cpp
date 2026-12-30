@@ -633,11 +633,11 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
         ++bhkPhantom_iCount;
         *(void**)ph = vtbl_1418286a8;
         ++bhkShapePhantom_iCount;
-        ph->unk28 = 0;
+        ph->phantomFlags = 0;
         *(void**)ph = bhkCachingShapePhantom_vftable;
         ph->bhkCachingShapePhantom::Init((char*)&info);
         ++g_bhkCachingShapePhantom_count;
-        ph->unk28 = 0;
+        ph->phantomFlags = 0;
     }
 
     bhkCachingShapePhantom* old = this->cachingShapePhantom;
@@ -697,7 +697,7 @@ long long bhkCharProxyController::SetWorldImpl(bhkWorld* target /* src: GUESS (m
     if (current != (long long)target) {
         if (current) {
             // release the current handler before installing the new one
-            ahkpCharacterProxy_RemoveEntityListeners((char*)&(*(unsigned char(*)[16])(&self->unk320)));
+            ahkpCharacterProxy_RemoveEntityListeners((char*)&(*(unsigned char(*)[16])(&self->characterProxy)));
             ((bhkSerializable*)self->proxy.unk250)->RemoveFromCurrentWorld();
             Struct_141098730_newHandler* newHandler = (Struct_141098730_newHandler*)hkpCharacterProxy_GetManifoldAddress((char*)proxyBase);  // src: GUESS (low)
             newHandler->unk08 = 0;
@@ -744,8 +744,8 @@ void bhkCharProxyController::SetPositionImpl(char* pos /* src: GUESS (high) */, 
     Struct_141098800_proxyObj* proxyObj = (Struct_141098800_proxyObj*)self->proxy.unk00;  // src: GUESS (medium)
     if (!proxyObj)
         return;
-    Struct_141098800_controller* controller = (Struct_141098800_controller*)(*(void**)&self->unk320);  // src: GUESS (low)
-    ahkpWorld* ctrlSub = (ahkpWorld*)(char*)((bhkSerializable*)&(*(void**)&self->unk320))->GetWorld1();  // src: GUESS (low)
+    Struct_141098800_controller* controller = (Struct_141098800_controller*)(*(void**)&self->characterProxy);  // src: GUESS (low)
+    ahkpWorld* ctrlSub = (ahkpWorld*)(char*)((bhkSerializable*)&(*(void**)&self->characterProxy))->GetWorld1();  // src: GUESS (low)
     bhkSerializable* charObj = (bhkSerializable*)(ctrlSub ? (char*)ctrlSub->userData : 0);  // src: GUESS (low)
     ctrlFlag = 1;
     ahkpWorld* rbx;  // src: GUESS (low)
@@ -783,7 +783,7 @@ void bhkCharProxyController::GetPositionImpl(char* outPos /* src: GUESS (high) *
     char* proxyObj = ((char*)outer->proxy.unk10);  // src: GUESS (low)
     char* basePos = kVec4_Zero_copy2;  // src: GUESS (low)
     if (proxyObj) {
-        bhkSerializable* bodyRef = (bhkSerializable*)&this->unk320;  // src: GUESS (low)
+        bhkSerializable* bodyRef = (bhkSerializable*)&this->characterProxy;  // src: GUESS (low)
         ahkpWorld* orient = (ahkpWorld*)bodyRef->GetWorld1();  // src: GUESS (low)
         ahkpWorld* prevChild = 0;  // src: GUESS (low)
         bhkSerializable* shape;  // src: GUESS (low)
@@ -927,7 +927,7 @@ char bhkCharProxyController::IntegrateStepImpl() {
     int stateValue = 0xA;  // src: GUESS (low)
     if (((((Struct_141098c90_a0*)this)->unk218) >> 20) & 1) stateValue = 1;
     charProxy->stateValue = stateValue;
-    bhkSerializable* ctrlSub = (bhkSerializable*)&this->unk320;  // src: GUESS (low)
+    bhkSerializable* ctrlSub = (bhkSerializable*)&this->characterProxy;  // src: GUESS (low)
     Opaque_141098c90_ctrlSubPtr* ctrlSubPtr = (Opaque_141098c90_ctrlSubPtr*)ctrlSub->referencedObject;  // src: GUESS (low)
     char ret = 1;  // src: GUESS (medium)
     if (ctrlSubPtr) {

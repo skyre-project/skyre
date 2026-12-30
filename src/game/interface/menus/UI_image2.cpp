@@ -21,13 +21,13 @@ UI_image2* UI_image2::ctor() {
     bytes->button3 = 0;
     *(unsigned long long*)&bytes->unk88 = 0x3DCCCCCDull;
     bytes->unk50 = 6;
-    bytes->unkB0 = 0;
+    bytes->frameImage = 0;
     *(unsigned short*)&bytes->unk58 = 1;
     *(unsigned long long*)&bytes->unk5C = 0;
     bytes->unk64 = 0x3F800000u;
     bytes->unk68 = 0x3F800000u;
     *(unsigned int*)&bytes->unk78 = 0x3DCCCCCDu;
-    *(unsigned int*)&bytes->unk74 = 0x42C80000u;
+    *(unsigned int*)&bytes->topOnScreen = 0x42C80000u;
     *(unsigned int*)&bytes->unk70 = 0x3DCCCCCDu;
     *(unsigned int*)&bytes->unk6C = 0x42C80000u;
     *(unsigned int*)&bytes->unk84 = 0x42C80000u;

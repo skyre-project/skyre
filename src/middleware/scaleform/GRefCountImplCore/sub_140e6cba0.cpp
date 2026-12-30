@@ -11,7 +11,7 @@ struct Struct_140e6cba0_v2 {
 static_assert(sizeof(Struct_140e6cba0_v2) == 0x18, "Struct_140e6cba0_v2 layout");
 }
 extern "C" bool sub_140e6cba0(GImageInfo__GTexture__ChangeHandler* self) {
-    char* unk08 = (char*)self->unk08;
+    char* unk08 = (char*)self->texture;
     if (unk08) {
         Struct_140e6cba0_v2* unk18 = (Struct_140e6cba0_v2*)self->unk18;
         if (unk18) {

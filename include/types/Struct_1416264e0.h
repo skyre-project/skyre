@@ -14,7 +14,7 @@ struct Struct_1416264e0 {
     int32_t unk08;                            // 08  std::int32_t
     int32_t unk0C;                            // 0C  std::int32_t
     int32_t unk10;                            // 10  std::int32_t
-    int32_t unk14;                            // 14  std::int32_t
+    int32_t viewportHeight;                   // 14  std::int32_t  // src: GUESS (confidence: medium) (vertical positions are divided by it when drawing)
     unsigned char _pad_18[0x10];
     float unk28;                              // 28
     float unk2C;                              // 2C
@@ -24,6 +24,6 @@ static_assert(sizeof(Struct_1416264e0) == 0x30, "Struct_1416264e0 layout");
 static_assert(offsetof(Struct_1416264e0, unk08) == 0x08, "Struct_1416264e0 layout");
 static_assert(offsetof(Struct_1416264e0, unk0C) == 0x0C, "Struct_1416264e0 layout");
 static_assert(offsetof(Struct_1416264e0, unk10) == 0x10, "Struct_1416264e0 layout");
-static_assert(offsetof(Struct_1416264e0, unk14) == 0x14, "Struct_1416264e0 layout");
+static_assert(offsetof(Struct_1416264e0, viewportHeight) == 0x14, "Struct_1416264e0 layout");
 static_assert(offsetof(Struct_1416264e0, unk28) == 0x28, "Struct_1416264e0 layout");
 static_assert(offsetof(Struct_1416264e0, unk2C) == 0x2C, "Struct_1416264e0 layout");

@@ -10,8 +10,8 @@
 
 
 struct Struct_140d5f3f0 {
-    void* unk00;                              // 00
+    void* buffer;                             // 00  // src: GUESS (confidence: low) (heap memory freed just before its holder)
 };
 
 static_assert(sizeof(Struct_140d5f3f0) == 0x8, "Struct_140d5f3f0 layout");
-static_assert(offsetof(Struct_140d5f3f0, unk00) == 0x00, "Struct_140d5f3f0 layout");
+static_assert(offsetof(Struct_140d5f3f0, buffer) == 0x00, "Struct_140d5f3f0 layout");

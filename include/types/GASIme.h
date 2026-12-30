@@ -30,10 +30,10 @@ struct GASIme {
     unsigned char _pad_8[0x8];
     uint32_t RefCount;                        // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
     unsigned char _pad_14[0xC];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded object interface through which the prototype is set)
 };
 
 static_assert(sizeof(GASIme) == 0x28, "GASIme layout");
 static_assert(offsetof(GASIme, __vftable) == 0x00, "GASIme layout");
 static_assert(offsetof(GASIme, RefCount) == 0x10, "GASIme layout");
-static_assert(offsetof(GASIme, unk20) == 0x20, "GASIme layout");
+static_assert(offsetof(GASIme, objectInterface) == 0x20, "GASIme layout");

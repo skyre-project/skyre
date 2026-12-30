@@ -12,7 +12,7 @@
 struct Struct_140cdf110 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x8];
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t entryCount;                       // 10  std::int32_t  // src: GUESS (confidence: medium) (array size, lowered by the number of removed entries)
     unsigned char _pad_14[0x3C];
     char unk50;                               // 50
     unsigned char _pad_51[0x7];
@@ -20,5 +20,5 @@ struct Struct_140cdf110 {
 
 static_assert(sizeof(Struct_140cdf110) == 0x58, "Struct_140cdf110 layout");
 static_assert(offsetof(Struct_140cdf110, unk00) == 0x00, "Struct_140cdf110 layout");
-static_assert(offsetof(Struct_140cdf110, unk10) == 0x10, "Struct_140cdf110 layout");
+static_assert(offsetof(Struct_140cdf110, entryCount) == 0x10, "Struct_140cdf110 layout");
 static_assert(offsetof(Struct_140cdf110, unk50) == 0x50, "Struct_140cdf110 layout");

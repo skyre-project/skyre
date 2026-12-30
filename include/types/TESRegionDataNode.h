@@ -21,7 +21,7 @@ struct TESRegionDataNode {
     uint32_t unk24;                           // 24  std::uint32_t
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
-    int32_t unk30;                            // 30  std::int32_t
+    int32_t entryCount;                       // 30  std::int32_t  // src: GUESS (confidence: medium) (lowered by one for every entry removed until empty)
     unsigned char _pad_34[0x4];
 };
 
@@ -34,4 +34,4 @@ static_assert(offsetof(TESRegionDataNode, unk1C) == 0x1C, "TESRegionDataNode lay
 static_assert(offsetof(TESRegionDataNode, unk20) == 0x20, "TESRegionDataNode layout");
 static_assert(offsetof(TESRegionDataNode, unk24) == 0x24, "TESRegionDataNode layout");
 static_assert(offsetof(TESRegionDataNode, unk28) == 0x28, "TESRegionDataNode layout");
-static_assert(offsetof(TESRegionDataNode, unk30) == 0x30, "TESRegionDataNode layout");
+static_assert(offsetof(TESRegionDataNode, entryCount) == 0x30, "TESRegionDataNode layout");

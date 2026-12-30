@@ -23,7 +23,7 @@ struct Struct_140d31c00 {
     unsigned char _pad_70[0x28];
     void* unk98;                              // 98
     unsigned char _pad_A0[0x30];
-    void* unkD0;                              // D0
+    void* nameHandle;                         // D0  // src: GUESS (confidence: medium) (takes over the counted name handle of the old character)
 };
 
 static_assert(sizeof(Struct_140d31c00) == 0xD8, "Struct_140d31c00 layout");
@@ -37,4 +37,4 @@ static_assert(offsetof(Struct_140d31c00, unk64) == 0x64, "Struct_140d31c00 layou
 static_assert(offsetof(Struct_140d31c00, unk68) == 0x68, "Struct_140d31c00 layout");
 static_assert(offsetof(Struct_140d31c00, unk6C) == 0x6C, "Struct_140d31c00 layout");
 static_assert(offsetof(Struct_140d31c00, unk98) == 0x98, "Struct_140d31c00 layout");
-static_assert(offsetof(Struct_140d31c00, unkD0) == 0xD0, "Struct_140d31c00 layout");
+static_assert(offsetof(Struct_140d31c00, nameHandle) == 0xD0, "Struct_140d31c00 layout");

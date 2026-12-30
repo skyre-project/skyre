@@ -17,7 +17,7 @@ struct Struct_140267920 {
     unsigned char _pad_11[0x7];
     uint64_t unk18;                           // 18  std::uint64_t
     uint64_t unk20;                           // 20  std::uint64_t
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t teleportDoorCell;                // 28  std::uint64_t  // src: GUESS (confidence: medium) (cell behind the door, its owner is checked)
     uint64_t unk30;                           // 30  std::uint64_t
     uint32_t unk38;                           // 38  std::uint32_t
     unsigned char _pad_3C[0x4];
@@ -30,7 +30,7 @@ static_assert(offsetof(Struct_140267920, unk08) == 0x08, "Struct_140267920 layou
 static_assert(offsetof(Struct_140267920, unk10) == 0x10, "Struct_140267920 layout");
 static_assert(offsetof(Struct_140267920, unk18) == 0x18, "Struct_140267920 layout");
 static_assert(offsetof(Struct_140267920, unk20) == 0x20, "Struct_140267920 layout");
-static_assert(offsetof(Struct_140267920, unk28) == 0x28, "Struct_140267920 layout");
+static_assert(offsetof(Struct_140267920, teleportDoorCell) == 0x28, "Struct_140267920 layout");
 static_assert(offsetof(Struct_140267920, unk30) == 0x30, "Struct_140267920 layout");
 static_assert(offsetof(Struct_140267920, unk38) == 0x38, "Struct_140267920 layout");
 static_assert(offsetof(Struct_140267920, unk40) == 0x40, "Struct_140267920 layout");

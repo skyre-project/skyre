@@ -2059,7 +2059,7 @@ void AIProcess::KnockExplosion(long long* ref /* src: GUESS (medium) */, float* 
     root = (long long)TESObjectREFR_Get3D2((TESObjectREFR*)ref);
   if (*(long long*)((long long)this->middleHigh + 600) != 0) {
     Struct_14018c870* filterInfo = (Struct_14018c870*)((Actor*)ref)->GetCollisionFilter((unsigned*)filterOut);  // src: GUESS (medium) -- collision filter info
-    bhkRagdollPenetrationUtil_Initialize(*(long long*)((long long)this->middleHigh + 600), root, filterInfo->unk02);
+    bhkRagdollPenetrationUtil_Initialize(*(long long*)((long long)this->middleHigh + 600), root, filterInfo->collisionGroup);
   }
   Actor_SetHavokWeapon_c7cb0(ref, 0xffffffff);
   local_res8[0] = 0;
@@ -2266,7 +2266,7 @@ char AIProcess::ProcessEatOneHour_MiddleHigh(Actor* key /* src: GUESS (medium) *
     Struct_14072c6b0* data = entry->extraLists;  // src: GUESS (low)
     ExtraDataList* extra = 0;  // src: GUESS (low)
     if (data)
-      extra = (ExtraDataList*)data->unk00;
+      extra = (ExtraDataList*)data->extraList;
     // sub_1406d5550 may be Actor::ConsumeAlchemyItem; argument order as in the code
     Actor_Eat(key, (char*)entry->item, extra);
     // AIProcess::AddToProcedureIndexRunning(this, key, 1)
@@ -2459,11 +2459,11 @@ void AIProcess::SetupPhantom(Actor* actor) {
       ++*(int*)bhkPhantom_iCount;
       ((void**)phantom)[0] = vtbl_1418286a8;
       ++*(int*)bhkShapePhantom_iCount;
-      phantom->unk28 = 0;
+      phantom->phantomFlags = 0;
       ((void**)phantom)[0] = vtbl_141828848;
       phantom->Init((unsigned int*)&phantomInfo);
       ++*(int*)bhkSimpleShapePhantom_iCount;
-      phantom->unk28 = 0;
+      phantom->phantomFlags = 0;
     }
     HighProcessData* highData = this->high;  // src: GUESS (high) (process high data)
     NiRefObject* oldPhantom = highData->phantom;  // src: GUESS (medium)

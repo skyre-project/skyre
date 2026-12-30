@@ -187,12 +187,12 @@ void CombatCoverSearch::Destruct_140813af0() {
         if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
             rc->DeleteThis();
         char* c = (char*)&self->unk48;
-        if (self->unk38) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk38);
+        if (self->entries) {
+            BSTArrayHeapAllocator_Deallocate(&self->entries);
             *(int*)c = 0;
         }
         BSTArrayBase_dtor_e0ca0(c);
-        BSTArrayHeapAllocator_dtor(&self->unk38);
+        BSTArrayHeapAllocator_dtor(&self->entries);
     } catch (...) {
         throw;
     }

@@ -35,7 +35,7 @@ extern "C" unsigned int sub_1410ad2b0(bhkConvexTransformShape* self /* src: GUES
     if (refObj) {
         Struct_141090af0* inner = (Struct_141090af0*)((Struct_1410ad2b0_refObj*)refObj)->unk30;  // src: GUESS (low)
         if (inner) {
-            NiRefObject* core = (NiRefObject*)inner->unk10;  // src: GUESS (low)
+            NiRefObject* core = (NiRefObject*)inner->wrapper;  // src: GUESS (low)
             if (core) {
                 // refcount release; destroy when the last reference drops
                 if (_InterlockedExchangeAdd((volatile long*)&core->_refCount, -1) == 1)

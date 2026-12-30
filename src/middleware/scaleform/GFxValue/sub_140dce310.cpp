@@ -39,7 +39,7 @@ extern "C" void sub_140dce310(GASSharedObject* self, GASEnvironment* environment
     ++constStringNode->unk10;
     char buffer[40];
     unsigned char* objectValue = GASValue_ctor_0bb00((unsigned char*)buffer, (char*)pobj);
-    GASObject_SetMember(&self->unk20, environment, &constStringNode, objectValue, &flags);
+    GASObject_SetMember(&self->objectInterface, environment, &constStringNode, objectValue, &flags);
     Struct_140dce310_v8* dataNode = (Struct_140dce310_v8*)constStringNode;
     if ((dataNode->unk10)-- == 1)
         GASStringNode_ReleaseNode((Obj*)dataNode);

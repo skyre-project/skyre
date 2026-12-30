@@ -21,8 +21,8 @@ struct Struct_140863730 {
     unsigned char _pad_30[0x10];
     float unk40;                              // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                              // 48
-    void* unk50;                              // 50
+    void* projectileNode;                     // 48  // src: GUESS (confidence: medium) (cached scene node of the projectile)
+    void* rigidBody;                          // 50  // src: GUESS (confidence: medium) (collision body of the node, kept only when a rigid body)
     float unk58;                              // 58
     unsigned char _pad_5C[0x8];
     float unk64;                              // 64
@@ -37,7 +37,7 @@ static_assert(offsetof(Struct_140863730, unk24) == 0x24, "Struct_140863730 layou
 static_assert(offsetof(Struct_140863730, unk28) == 0x28, "Struct_140863730 layout");
 static_assert(offsetof(Struct_140863730, unk2C) == 0x2C, "Struct_140863730 layout");
 static_assert(offsetof(Struct_140863730, unk40) == 0x40, "Struct_140863730 layout");
-static_assert(offsetof(Struct_140863730, unk48) == 0x48, "Struct_140863730 layout");
-static_assert(offsetof(Struct_140863730, unk50) == 0x50, "Struct_140863730 layout");
+static_assert(offsetof(Struct_140863730, projectileNode) == 0x48, "Struct_140863730 layout");
+static_assert(offsetof(Struct_140863730, rigidBody) == 0x50, "Struct_140863730 layout");
 static_assert(offsetof(Struct_140863730, unk58) == 0x58, "Struct_140863730 layout");
 static_assert(offsetof(Struct_140863730, unk64) == 0x64, "Struct_140863730 layout");

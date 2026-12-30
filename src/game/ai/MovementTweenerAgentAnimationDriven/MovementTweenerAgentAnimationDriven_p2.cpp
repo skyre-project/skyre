@@ -89,8 +89,8 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
     SKD_FN(1407aae50);
     MovementTweenerAgentAnimationDriven* state /* src: GUESS (medium) */ = this;
     outDelta->unk00 = NiPoint3_ZERO[0];
-    outDelta->unk04 = NiPoint3_ZERO[1];
-    outDelta->unk08 = NiPoint3_ZERO[2];
+    outDelta->y = NiPoint3_ZERO[1];
+    outDelta->z = NiPoint3_ZERO[2];
     Identity((Struct_1407aae50_Identity_outDelta*)outDelta);
     char* actor = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407aae50_state_2*)state)->actorHandle, &actor);
@@ -109,11 +109,11 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
                     __m128 sc = sincosf_a8050(ang);  // src: GUESS (low)
                     float cosine = _mm_cvtss_f32(sc);  // src: GUESS (low)
                     float sine = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));  // src: GUESS (low)
-                    float y = outDelta->unk04, z = outDelta->unk08;  // src: GUESS (low)
+                    float y = outDelta->y, z = outDelta->z;  // src: GUESS (low)
                     float ny = y * sine + cosine * z;  // src: GUESS (low)
                     float nz = sine * z - y * cosine;  // src: GUESS (low)
-                    outDelta->unk04 = ny;
-                    outDelta->unk08 = nz;
+                    outDelta->y = ny;
+                    outDelta->z = nz;
                 }
             }
             if (vec[0] == NiPoint3_ZERO[0] && vec[1] == NiPoint3_ZERO[1] && vec[2] == NiPoint3_ZERO[2]) {

@@ -2820,7 +2820,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
 
     {
         Struct_1404059c0* fl = (Struct_1404059c0*)NiObjectNET_GetTypedExtraData(node3D);
-        if (fl && (fl->unk18 & 8)) {
+        if (fl && (fl->havokFlags & 8)) {
             flagged = true;
         } else {
             flagged = false;

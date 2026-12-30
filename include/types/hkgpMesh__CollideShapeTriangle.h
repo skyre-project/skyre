@@ -28,7 +28,7 @@ struct hkgpMesh__CollideShapeTriangle {
     float unk08;                              // 08
     unsigned char _pad_C[0x4];
     char* unk10;                              // 10
-    char* unk18;                              // 18
+    char* supportShape;                       // 18  // src: GUESS (confidence: medium) (shape asked for its farthest point along the plane normal)
     char* unk20;                              // 20
     uint8_t unk28;                            // 28
     uint8_t unk29;                            // 29
@@ -38,7 +38,7 @@ struct hkgpMesh__CollideShapeTriangle {
 static_assert(sizeof(hkgpMesh__CollideShapeTriangle) == 0x30, "hkgpMesh__CollideShapeTriangle layout");
 static_assert(offsetof(hkgpMesh__CollideShapeTriangle, unk08) == 0x08, "hkgpMesh__CollideShapeTriangle layout");
 static_assert(offsetof(hkgpMesh__CollideShapeTriangle, unk10) == 0x10, "hkgpMesh__CollideShapeTriangle layout");
-static_assert(offsetof(hkgpMesh__CollideShapeTriangle, unk18) == 0x18, "hkgpMesh__CollideShapeTriangle layout");
+static_assert(offsetof(hkgpMesh__CollideShapeTriangle, supportShape) == 0x18, "hkgpMesh__CollideShapeTriangle layout");
 static_assert(offsetof(hkgpMesh__CollideShapeTriangle, unk20) == 0x20, "hkgpMesh__CollideShapeTriangle layout");
 static_assert(offsetof(hkgpMesh__CollideShapeTriangle, unk28) == 0x28, "hkgpMesh__CollideShapeTriangle layout");
 static_assert(offsetof(hkgpMesh__CollideShapeTriangle, unk29) == 0x29, "hkgpMesh__CollideShapeTriangle layout");

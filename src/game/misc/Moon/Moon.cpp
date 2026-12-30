@@ -652,7 +652,7 @@ void Moon::AddRandomTexturePath(Sky* sky, Struct_14040d030* object /* src: GUESS
                 const char* texturePath = string ? string : str_Empty_19;
                 Struct_14040e8b0* lastBlock = (Struct_14040e8b0*)*(char**)&object->lastBlock;
                 Struct_14040e8b0_v9* newNode;
-                if (!lastBlock || (newNode = (Struct_14040e8b0_v9*)*(char**)&object->nextSlot, (char*)newNode == (char*)&lastBlock->unk100)) {
+                if (!lastBlock || (newNode = (Struct_14040e8b0_v9*)*(char**)&object->nextSlot, (char*)newNode == (char*)&lastBlock->nodesEnd)) {
                     newNode = (Struct_14040e8b0_v9*)*(char**)&object->freeBlocks;
                     if (newNode)
                         object->freeBlocks = newNode->nextBlock;

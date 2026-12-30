@@ -120,8 +120,8 @@ LABEL_6:
     e14 = (Struct_140e17a90_e14*)&((Struct_140e17a90_tab_el*)tab)[slotIndex];
     if (unk10 == -2) {
         e14->freeIndex = -1;
-        e14->key = *(int*)sourceEntry->unk00;
-        result = (Struct_140e17a90_result*)sourceEntry->unk08;
+        e14->key = *(int*)sourceEntry->resourceId;
+        result = (Struct_140e17a90_result*)sourceEntry->binding;
         unk00 = result->bindingType;
         e14->bindingType = unk00;
         unk08 = result->resource;
@@ -161,8 +161,8 @@ LABEL_6:
             if (!bindingType && bindingResource)
                 GFxResource_AddRef_077d0((void*)bindingResource);
             *chainLink = freeIndex;
-            e14->key = *(int*)sourceEntry->unk00;
-            sourceValue = sourceEntry->unk08;
+            e14->key = *(int*)sourceEntry->resourceId;
+            sourceValue = sourceEntry->binding;
             if (!sourceValue->handleType) {
                 newResource = (long long)sourceValue->resource;
                 if (newResource)

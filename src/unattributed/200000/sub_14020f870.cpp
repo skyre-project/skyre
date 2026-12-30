@@ -128,7 +128,7 @@ extern "C" char sub_14020f870(Struct_140210ea0* tree /* src: GUESS (medium) */, 
             if (handled) goto done;
             handled = BTree_InsertSplitCascade(tree, path, leafNode, entry, pos, parentLevel);  // src: GUESS (low)
         } else {
-            long long pool = tree->unk00;  // src: GUESS (medium)
+            long long pool = tree->nodeAllocator;  // src: GUESS (medium)
             aux = 0;
             levelSlot = 0;
             if (BTree_AllocateNodeBlock(pool, (void**)&levelSlot, &aux)) {

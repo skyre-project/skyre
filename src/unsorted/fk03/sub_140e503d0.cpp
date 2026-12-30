@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 extern "C" void sub_140e503d0(Struct_140e503d0* self) {
-    BSScaleformLoadedMovieRecord* sub = self->unk28;
+    BSScaleformLoadedMovieRecord* sub = self->highlight;
     if (sub)
         sub->flags = 0;
 }

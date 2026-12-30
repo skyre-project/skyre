@@ -12,7 +12,7 @@ extern "C" void* sub_140c5d7c0(hkDataClassDict* self, hkDataWorldDict* dataWorld
     *(long long*)&p->memSize = 0xFFFF;
     p->world = dataWorldDict;
     (*(void**)p) = hkDataClassDict_vftable;
-    hkDataWorldDict_ObjectTracker_internClassNameHandle(dataWorldDict->tracker, &p->unk18, nameHandle);
+    hkDataWorldDict_ObjectTracker_internClassNameHandle(dataWorldDict->tracker, &p->className, nameHandle);
     p->version = a4;
     p->parent = 0;
     p->enums = 0;

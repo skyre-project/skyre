@@ -11,8 +11,8 @@
 struct Struct_14042fb00;
 
 struct Struct_1404291e0 {
-    Struct_14042fb00* unk00;                  // 00
+    Struct_14042fb00* entry;                  // 00  // src: GUESS (confidence: medium) (database entry held by the handle, released when replaced)
 };
 
 static_assert(sizeof(Struct_1404291e0) == 0x8, "Struct_1404291e0 layout");
-static_assert(offsetof(Struct_1404291e0, unk00) == 0x00, "Struct_1404291e0 layout");
+static_assert(offsetof(Struct_1404291e0, entry) == 0x00, "Struct_1404291e0 layout");

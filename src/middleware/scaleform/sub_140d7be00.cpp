@@ -40,12 +40,12 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140d7be00(Struct_140d7e9d0* hashTable /* src: GUESS (high) */) {
-    Struct_140d7be00_result* result = (Struct_140d7be00_result*)hashTable->unk00;
-    if (hashTable->unk00) {
+    Struct_140d7be00_result* result = (Struct_140d7be00_result*)hashTable->table;
+    if (hashTable->table) {
         long long off = 0;
         long long n = result->sizeMask + 1;
         do {
-            char* base = (char*)hashTable->unk00;
+            char* base = (char*)hashTable->table;
             if (((Struct_140d7be00_base*)((char*)base + off))->nextIndex != -2) {
                 if (!((Struct_140d7be00_base*)((char*)base + off))->resourceKind) {
                     void* p = ((Struct_140d7be00_base*)((char*)base + off))->resource;
@@ -60,8 +60,8 @@ extern "C" long long sub_140d7be00(Struct_140d7e9d0* hashTable /* src: GUESS (hi
             off += 0x28;
             --n;
         } while (n);
-        result = (Struct_140d7be00_result*)(((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, hashTable->unk00));
-        hashTable->unk00 = 0;
+        result = (Struct_140d7be00_result*)(((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, hashTable->table));
+        hashTable->table = 0;
     }
     return (long long)result;
 }

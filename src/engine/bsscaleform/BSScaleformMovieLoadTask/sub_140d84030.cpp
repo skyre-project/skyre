@@ -129,7 +129,7 @@ extern "C" long long sub_140d84030(Struct_140d84030_table* table /* src: GUESS (
     Struct_140d7a9d0* newEntries = (Struct_140d7a9d0*)((void* (*)(void*, void*, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(  // src: GUESS (low)
         GMemory_pGlobalHeap, memCtx, 0x28 * capacity + 0x10, &allocFlags);  // src: GUESS (medium)
     newEntries->unk00 = 0;
-    newEntries->unk08 = capacity - 1;
+    newEntries->sizeMask = capacity - 1;
     // mark every slot of the new table as empty (-2)
     if (capacity) {
         unsigned long long off = 0x10;  // src: GUESS (medium)

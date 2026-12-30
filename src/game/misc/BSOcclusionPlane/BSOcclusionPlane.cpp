@@ -530,7 +530,7 @@ bool BSOcclusionPlane::CompletelyWithinFrustum(char* frustum /* src: GUESS (medi
         _mm_storeu_ps(corners + 4, cornerChunk1);
         _mm_storeu_ps(corners + 8, cornerChunk2);
     }
-    float* planes = (float*)&((Struct_140fdb980*)frustum)->unk08;  // src: GUESS (medium)
+    float* planes = (float*)&((Struct_140fdb980*)frustum)->planes;  // src: GUESS (medium)
     unsigned planeMask = ((Struct_140fe93c0_frustum*)frustum)->activePlanes;  // src: GUESS (high)
     int planeIdx = 0;  // src: GUESS (medium)
     do {

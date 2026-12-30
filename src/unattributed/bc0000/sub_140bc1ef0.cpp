@@ -35,7 +35,7 @@ struct Struct_140bc1ef0_fn {
     Struct_140bc2bb0* owner;            // 08
 };
 extern "C" bool sub_140bc1ef0(Struct_140bc0e70* srcArr /* src: GUESS (medium) */, Struct_140bc2bb0* dstArr /* src: GUESS (medium) */) {
-    unsigned int req = (unsigned int)srcArr->unk10 + dstArr->channelCount;  // total capacity needed  // src: GUESS (medium)
+    unsigned int req = (unsigned int)srcArr->entryCount + dstArr->channelCount;  // total capacity needed  // src: GUESS (medium)
     unsigned int cur = dstArr->unk10;  // src: GUESS (medium)
     if (cur < req) {
         Struct_140bc1ef0_fn allocFunc;  // src: GUESS (medium)
@@ -45,7 +45,7 @@ extern "C" bool sub_140bc1ef0(Struct_140bc0e70* srcArr /* src: GUESS (medium) */
             return false;
         }
     }
-    unsigned int count = srcArr->unk10;  // src: GUESS (medium)
+    unsigned int count = srcArr->entryCount;  // src: GUESS (medium)
     if (count != 0) {
         RefObj** it = (RefObj**)srcArr->unk00;  // src: GUESS (medium)
         RefObj** end = it + count;  // src: GUESS (medium)

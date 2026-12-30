@@ -712,7 +712,7 @@ unsigned int BSScript__Internal__VirtualMachine::SetPropertyValue_1414b2de0(unsi
 
     Struct_1414b40e0* obj = (Struct_1414b40e0*)*objVar;  // src: GUESS (medium)
     if (obj) {
-        OwnerPtr owner((Owner_1414b2de0*)obj->unk08);
+        OwnerPtr owner((Owner_1414b2de0*)obj->typeInfo);
         Rec_1414b2de0 propInfo;
         OwnerPtr outOwner;
 

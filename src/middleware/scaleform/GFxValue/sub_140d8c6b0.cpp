@@ -16,7 +16,7 @@ extern "C" char DAT_141a2efc0[];
 extern "C" void** sub_140d8c6b0(GVClass_141a2fa10* self, Opaque_140d8c6b0_a2** str /* src: GUESS (medium) */) {
     GASCFunctionObject_ctor_16080((void**)self, (void**)str, (void*)EmptyFunction_94540);
     *(void**)self = DAT_141a2fa10;
-    self->unk20 = DAT_141a2fa98;
-    GASNameFunction_AddConstMembers(&self->unk20, (long long*)str, (long long*)DAT_141a2efc0, 7);
+    self->objectInterface = DAT_141a2fa98;
+    GASNameFunction_AddConstMembers(&self->objectInterface, (long long*)str, (long long*)DAT_141a2efc0, 7);
     return (void**)self;
 }

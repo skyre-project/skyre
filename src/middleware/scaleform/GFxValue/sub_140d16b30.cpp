@@ -37,7 +37,7 @@ extern "C" long long GASObject_Finalize_GC(void* p);  // 140d125c0
 
 extern "C" long long sub_140d16b30(GASAsFunctionObject* asFunctionObject) {
     GASAsFunctionObject* self = asFunctionObject;
-    Struct_140d16b30_v2* unkC0 = (Struct_140d16b30_v2*)self->unkC0;
+    Struct_140d16b30_v2* unkC0 = (Struct_140d16b30_v2*)self->functionName;
     if (--unkC0->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)unkC0);
     GArrayDataBase_dtor_16340(&(*(unsigned char(*)[32])(&self->Args)));

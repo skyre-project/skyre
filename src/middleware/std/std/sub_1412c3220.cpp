@@ -23,7 +23,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0
 
 extern "C" void sub_1412c3220(_Ref_count_obj* self /* src: GUESS (medium) */) {
-    Struct_1412c3220_p* p = (Struct_1412c3220_p*)&self->unk10;
+    Struct_1412c3220_p* p = (Struct_1412c3220_p*)&self->payload;
     BSPlatform_BSUserContent_dtor_5d0f0((UserContent*)&self->unk78);
     if (p->entries) {
         BSTArrayHeapAllocator_Deallocate(&p->entries);

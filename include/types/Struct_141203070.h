@@ -20,7 +20,7 @@ struct Struct_141203070 {
     int64_t unk30;                            // 30  std::int64_t
     void* unk38;                              // 38
     unsigned char _pad_40[0x8];
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t navmeshCount;                    // 48  std::uint32_t  // src: GUESS (confidence: medium) (loop limit over the array of navmeshes)
     unsigned char _pad_4C[0x8];
     int32_t unk54;                            // 54  std::int32_t
     int32_t unk58;                            // 58  std::int32_t
@@ -34,6 +34,6 @@ static_assert(offsetof(Struct_141203070, unk18) == 0x18, "Struct_141203070 layou
 static_assert(offsetof(Struct_141203070, unk28) == 0x28, "Struct_141203070 layout");
 static_assert(offsetof(Struct_141203070, unk30) == 0x30, "Struct_141203070 layout");
 static_assert(offsetof(Struct_141203070, unk38) == 0x38, "Struct_141203070 layout");
-static_assert(offsetof(Struct_141203070, unk48) == 0x48, "Struct_141203070 layout");
+static_assert(offsetof(Struct_141203070, navmeshCount) == 0x48, "Struct_141203070 layout");
 static_assert(offsetof(Struct_141203070, unk54) == 0x54, "Struct_141203070 layout");
 static_assert(offsetof(Struct_141203070, unk58) == 0x58, "Struct_141203070 layout");

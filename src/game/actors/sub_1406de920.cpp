@@ -154,7 +154,7 @@ LAB_1406deb73:
         }
         SendUIMessage_SendInventoryUpdateMessage(actor, item);
     }
-    char cVar2c = ctx->unk01;
+    char cVar2c = ctx->isReequipAllowed;
     ((Struct_1406de920_ret*)(moduleTls()))->equippingSlot = 0;
     if (cVar2c != 0 && restoredItem != 0 && slotToEquip != 0) {
         BGSEquipSlot* lVar5d = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();

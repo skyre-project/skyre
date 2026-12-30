@@ -2724,7 +2724,7 @@ void TESObjectCELL::GetDataDirectionalAmbientColors(void* outColors__p, void* ou
     Struct_1402bc240* lighting;  // src: GUESS (medium) cell land lighting block
     // cellFlags bit 0 gates use of the cell's land lighting
     if ((*(uint8_t*)&this->cellFlags & 1) != 0 && (lighting = (Struct_1402bc240*)(*(TESObjectLAND**)&this->cellData)) != nullptr) {
-        if ((lighting->unk58 & 1) != 0) {
+        if ((lighting->templateInheritFlags & 1) != 0) {
             TESWeather* weather = (TESWeather*)this->lightingTemplate;  // src: GUESS (medium) sky weather pointer
             if (weather != nullptr) {
                 Sky_GetDirectionalAmbientColorsFromTemplate(g_tes->sky, weather, 0, 0.0f, outColors, outSpecColor, outFresnel);
@@ -3356,7 +3356,7 @@ void* TESObjectCELL::Pick(void* target /* src: GUESS (low) */) {
         hkpWorldObject* hkNode = (hkpWorldObject*)sub_1410488e0(target);  // src: GUESS (medium)
         if (hkNode && hkNode->userData) {
             Struct_1406cd850* entry = (Struct_1406cd850*)((Struct_1402beb40_userData*)hkNode->userData)->unk10;  // src: GUESS (low)
-            Struct_1402beb40_entryData* entryData = (Struct_1402beb40_entryData*)(entry ? (char*)&entry->unk20 : 0);  // src: GUESS (low)
+            Struct_1402beb40_entryData* entryData = (Struct_1402beb40_entryData*)(entry ? (char*)&entry->collidable : 0);  // src: GUESS (low)
             unsigned typeBits = 0;  // src: GUESS (medium)
             if (entryData) typeBits = entryData->typeBits;
             if ((typeBits & 0x7f) == 0x11) {

@@ -13,7 +13,7 @@ struct _Ref_count_obj {
     void* __vftable;                          // 00
     int32_t unk08;                            // 08  std::int32_t
     int32_t unk0C;                            // 0C  std::int32_t
-    clib::BSFixedString unk10;                // 10  BSFixedString
+    clib::BSFixedString payload;              // 10  BSFixedString  // src: GUESS (confidence: medium) (embedded content the shared pointer refers to)
     void* unk18;                              // 18
     unsigned char _pad_20[0x18];
     uint8_t unk38[16];                        // 38  std::uint8_t [0x10]
@@ -45,7 +45,7 @@ static_assert(sizeof(_Ref_count_obj) == 0x948, "_Ref_count_obj layout");
 static_assert(offsetof(_Ref_count_obj, __vftable) == 0x00, "_Ref_count_obj layout");
 static_assert(offsetof(_Ref_count_obj, unk08) == 0x08, "_Ref_count_obj layout");
 static_assert(offsetof(_Ref_count_obj, unk0C) == 0x0C, "_Ref_count_obj layout");
-static_assert(offsetof(_Ref_count_obj, unk10) == 0x10, "_Ref_count_obj layout");
+static_assert(offsetof(_Ref_count_obj, payload) == 0x10, "_Ref_count_obj layout");
 static_assert(offsetof(_Ref_count_obj, unk18) == 0x18, "_Ref_count_obj layout");
 static_assert(offsetof(_Ref_count_obj, unk38) == 0x38, "_Ref_count_obj layout");
 static_assert(offsetof(_Ref_count_obj, unk48) == 0x48, "_Ref_count_obj layout");

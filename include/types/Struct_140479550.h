@@ -10,10 +10,10 @@
 
 
 struct Struct_140479550 {
-    void* unk00;                              // 00
+    void* processParams;                      // 00  // src: GUESS (confidence: medium) (parameter block that starts with the actor)
     void* unk08;                              // 08
 };
 
 static_assert(sizeof(Struct_140479550) == 0x10, "Struct_140479550 layout");
-static_assert(offsetof(Struct_140479550, unk00) == 0x00, "Struct_140479550 layout");
+static_assert(offsetof(Struct_140479550, processParams) == 0x00, "Struct_140479550 layout");
 static_assert(offsetof(Struct_140479550, unk08) == 0x08, "Struct_140479550 layout");

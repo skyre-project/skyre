@@ -11,7 +11,7 @@
 
 struct Struct_140342c80 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* scriptName;                         // 10  // src: GUESS (confidence: medium) (text whose length is measured and used as the name)
     uint16_t unk18;                           // 18  std::uint16_t
     unsigned char _pad_1A[0x16];
     void* output;                             // 30  // src: FO4_PDB (confidence: medium) ScriptCompileData::pOutput (old: unk30)
@@ -21,7 +21,7 @@ struct Struct_140342c80 {
 };
 
 static_assert(sizeof(Struct_140342c80) == 0x50, "Struct_140342c80 layout");
-static_assert(offsetof(Struct_140342c80, unk10) == 0x10, "Struct_140342c80 layout");
+static_assert(offsetof(Struct_140342c80, scriptName) == 0x10, "Struct_140342c80 layout");
 static_assert(offsetof(Struct_140342c80, unk18) == 0x18, "Struct_140342c80 layout");
 static_assert(offsetof(Struct_140342c80, output) == 0x30, "Struct_140342c80 layout");
 static_assert(offsetof(Struct_140342c80, unk3C) == 0x3C, "Struct_140342c80 layout");

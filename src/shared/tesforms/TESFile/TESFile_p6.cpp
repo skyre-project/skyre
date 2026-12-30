@@ -22,9 +22,9 @@ void TESFile::CloseGroup() {
         if (listHead == 0) {
             this->grouplist = nullptr;
         } else {
-            this->grouplistNext = (long long)listHead->unk08;
+            this->grouplistNext = (long long)listHead->next;
             *(long long*)&this->grouplist = (long long)listHead->unk00;
-            listHead->unk08 = 0;
+            listHead->next = 0;
             ClearLinkedNodeChain_d13a0(listHead, 0, 0);
             operator_delete_sized(listHead, 0x10);
         }

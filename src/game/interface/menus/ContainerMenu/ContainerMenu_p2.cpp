@@ -1396,7 +1396,7 @@ void ContainerMenu::EquipItem(FxDelegateArgs* self /* src: GUESS (low) */) {
     Struct_140911310* target;  // src: GUESS (medium)
     Struct_140901360* resolved;  // src: GUESS (low)
     if (menu && (resolved = (Struct_140901360*)((long long (*)(ItemList* a))ItemList_GetSelectedItem)(menu->itemList)) != 0)
-        target = resolved->unk08;
+        target = resolved->inventoryEntry;
     else
         target = 0;
     if (!target)
@@ -1719,9 +1719,9 @@ void ContainerMenu::UpdateItem3D() {
     Struct_140901360* loadedItem = (Struct_140901360*)((long long (*)(ItemList* p))ItemList_GetSelectedItem)((ItemList*)owner->unk48);  // src: GUESS (medium) lookup result from owner+0x48
     if (!loadedItem)
         return;
-    if (!loadedItem->unk08)
+    if (!loadedItem->inventoryEntry)
         return;
-    Inventory3DManager_LoadInventoryItem_3ddd0(g_pInventory3DManager, (InventoryEntryData*)loadedItem->unk08);  // retail rdx = v2->+8
+    Inventory3DManager_LoadInventoryItem_3ddd0(g_pInventory3DManager, (InventoryEntryData*)loadedItem->inventoryEntry);  // retail rdx = v2->+8
 }
 
 // sub_140912a80  name: ContainerMenu::RefreshItemList  // src: GUESS (confidence: medium) (rebuilds item list from player and container, sorts by sortType, invokes InvalidateListData on movie)

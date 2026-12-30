@@ -1662,7 +1662,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
             hy = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
         }
         unsigned meshIdx = 0;
-        if (area->unk48) {
+        if (area->navmeshCount) {
             do {
                 BSNavmesh* mesh = (BSNavmesh*)((char**)area->unk38)[meshIdx];
                 if (mesh) {
@@ -1823,7 +1823,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                 Release((char*)mesh);
                 ++meshIdx;
                 area = *areaRef;
-            } while (meshIdx < area->unk48);
+            } while (meshIdx < area->navmeshCount);
         }
         result = true;
     }
@@ -2045,7 +2045,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                         }
                     }
                 } else {
-                    unsigned oldCount = solution->unkA0;  // src: GUESS (medium) (piece count before ((Pathing*)this) append)
+                    unsigned oldCount = solution->nodeCount;  // src: GUESS (medium) (piece count before ((Pathing*)this) append)
                     char* pieceArr = (char*)&solution->unk90;  // src: GUESS (medium) (piece array base, solution+0x90)
                     unsigned cap = solution->unk98;
                     bool fail = false;
@@ -2053,7 +2053,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                         void* f[2];
                         f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                         f[1] = pieceArr;
-                        unsigned char ok = BSTArrayBase_SetAllocSize(&solution->unkA0, f, cap, pieceCount + oldCount, 0x48);
+                        unsigned char ok = BSTArrayBase_SetAllocSize(&solution->nodeCount, f, cap, pieceCount + oldCount, 0x48);
                         f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (!ok)
                             fail = true;
@@ -2068,7 +2068,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                                 void* f[2];
                                 f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                                 f[1] = pieceArr;
-                                unsigned r = BSTArrayBase_AddUninitialized(&solution->unkA0, f, solution->unk98, 0x48);
+                                unsigned r = BSTArrayBase_AddUninitialized(&solution->nodeCount, f, solution->unk98, 0x48);
                                 f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                                 if (r != 0xFFFFFFFFu)
                                     BSPathingNode_ctor_03c80((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[r], src);
@@ -2076,7 +2076,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                             } while ((char*)src != end);
                         }
                     }
-                    unsigned last = solution->unkA0 - 1;
+                    unsigned last = solution->nodeCount - 1;
                     BSPathingNode_SetActionAtNode((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[oldCount], arr1.data + o + 0x20);
                     if (keepGoing)
                         BSPathingNode_SetActionAtNode((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[last], arr1.data + o + 0x48);

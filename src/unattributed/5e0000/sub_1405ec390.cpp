@@ -32,7 +32,7 @@ extern "C" void sub_1405ec390(Struct_1405ec390_list* list /* src: GUESS (medium)
             LinkedNodeListEntry* next = (LinkedNodeListEntry*)list->next;  // src: GUESS (medium)
             if (next) {
                 list->next = next->next;
-                list->dialogueItem = next->unk00;
+                list->dialogueItem = next->item;
                 next->next = 0;
                 sub_1403f0b00(next, 0, 0);
                 operator_delete_sized(next, 0x10);

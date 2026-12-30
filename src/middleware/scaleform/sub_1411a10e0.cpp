@@ -14,7 +14,7 @@ extern "C" void sub_1411a10e0(Struct_1411a10e0* png, Opaque_1411a10e0_msg* msg) 
     } else {
         png_format_buffer(png, buf, msg);
         int i = 0;
-        if ((png->unk150 & 0xc0000) != 0 && buf[0] == '#') {
+        if ((png->pngFlags & 0xc0000) != 0 && buf[0] == '#') {
             i = 1;
             s64 k = 1;
             do {

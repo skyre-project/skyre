@@ -2726,11 +2726,11 @@ char* SkyrimVM::Construct() {
     *(uint64_t*)&((SkyrimVM*)self)->queuedOnUpdateEventLock = 0;
     sub_1409ebfe0((char*)&self->queuedOnUpdateEvents, 0);
     sub_1409ebfe0((char*)&self->queuedOnUpdateGameEvents, 0);
-    this->unk760 = 0;
+    this->hasUpdated = 0;
     *(uint64_t*)&((SkyrimVM*)self)->registeredSleepEventsLock = 0;
     *(uint64_t*)&((SkyrimVM*)self)->registeredSleepEvents.capacity = 0;
     this->registeredSleepEvents.good = 0;
-    (*(clib::BSTScatterTable*)&this->unk760).entries = g_SkyrimVM_ctor_data;
+    (*(clib::BSTScatterTable*)&this->hasUpdated).entries = g_SkyrimVM_ctor_data;
     (*(clib::BSTScatterTable*)&this->registeredSleepEvents.entries).pad00 = 0;
     self->registeredStatsEventsLock = 0;
     *(uint64_t*)&((SkyrimVM*)self)->registeredStatsEvents.capacity = 0;
@@ -3443,7 +3443,7 @@ __forceinline void Send(SkyrimVM* vm, const UpdatePointer& event, void* name) {
 unsigned SkyrimVM::Update(float budget) {
     SKD_FN(1409d7450);
     using namespace vm_update;
-    this->unk760 = true;
+    this->hasUpdated = true;
     const float kPartOfBudget = 0.89999998f, kLeastTime = 0.1f;
     if (!(budget > 0.0f)) budget = fUpdateBudgetMS_Papyrus * kPartOfBudget;
     const long long end = BSPrecisionTimer_GetTimer() + (long long)(BSPrecisionTimer_fFrequencyMS * budget);
@@ -3600,7 +3600,7 @@ void SkyrimVM::UnregisterForSleep(unsigned long long eventKey /* src: GUESS (med
                     break;
                 }
                 entry = entry->next;
-            } while (entry != (HashEntry*)(*(clib::BSTScatterTable*)&this->unk760).entries);
+            } while (entry != (HashEntry*)(*(clib::BSTScatterTable*)&this->hasUpdated).entries);
         }
     }
 }

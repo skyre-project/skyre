@@ -11,7 +11,7 @@
 
 struct Struct_1401806a0 {
     unsigned char _pad_0[0x10];
-    uint16_t unk10;                           // 10  std::uint16_t
+    uint16_t dismemberedLimbsMask;            // 10  std::uint16_t  // src: GUESS (confidence: medium) (one bit per limb, set when the limb comes off)
     unsigned char _pad_12[0x2];
     int32_t unk14;                            // 14  std::int32_t
     int64_t unk18;                            // 18  std::int64_t
@@ -24,7 +24,7 @@ struct Struct_1401806a0 {
 };
 
 static_assert(sizeof(Struct_1401806a0) == 0x40, "Struct_1401806a0 layout");
-static_assert(offsetof(Struct_1401806a0, unk10) == 0x10, "Struct_1401806a0 layout");
+static_assert(offsetof(Struct_1401806a0, dismemberedLimbsMask) == 0x10, "Struct_1401806a0 layout");
 static_assert(offsetof(Struct_1401806a0, unk14) == 0x14, "Struct_1401806a0 layout");
 static_assert(offsetof(Struct_1401806a0, unk18) == 0x18, "Struct_1401806a0 layout");
 static_assert(offsetof(Struct_1401806a0, unk20) == 0x20, "Struct_1401806a0 layout");

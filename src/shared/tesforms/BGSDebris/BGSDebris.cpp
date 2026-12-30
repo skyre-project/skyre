@@ -435,7 +435,7 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
                 desc[1] = 3;
                 desc[2] = 0x1010001;
                 // lazily create the holder's resource on first use
-                if (holder->unk08 == nullptr) {
+                if (holder->queuedHandles == nullptr) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     char* fresh = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium)
@@ -451,11 +451,11 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
                     } else {
                         res = 0;
                     }
-                    Struct_14025f830_old* old = (Struct_14025f830_old*)holder->unk08;  // src: GUESS (medium)
+                    Struct_14025f830_old* old = (Struct_14025f830_old*)holder->queuedHandles;  // src: GUESS (medium)
                     if ((char*)res != (char*)old) {
                         if (res)
                             _InterlockedIncrement((volatile long*)&res->refCount);
-                        holder->unk08 = res;
+                        holder->queuedHandles = res;
                         if (old) {
                             // drop the previous reference; destroy when it was the last one
                             if (_InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
@@ -463,7 +463,7 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
                         }
                     }
                 }
-                ret = (void**)BSModelDB_QueuedHandles_AddRequest(holder->unk08, entry->modelPath, desc);  // src: GUESS (low)
+                ret = (void**)BSModelDB_QueuedHandles_AddRequest(holder->queuedHandles, entry->modelPath, desc);  // src: GUESS (low)
             }
             node = (Struct_14025f830_node*)node->next;
         } while (node);

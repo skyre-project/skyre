@@ -11,7 +11,7 @@ struct Scaleform__Render__Text__LineBuffer__Line {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t memSize;                        // 00  // src: FO4_PDB (confidence: high) Line::MemSize (flag bits tested in Release in both games)
-    uint32_t unk04;                          // 04
+    uint32_t textPosition;                   // 04  // src: GUESS (confidence: low) (start field of the long line form, zeroed on release)
     unsigned char _pad_8[0x14];
     uint8_t data8GlyphsCount;                // 1C  // src: FO4_PDB (confidence: high) Line::Data8.GlyphsCount (glyph count of the short form, chosen when the top bit is set)
 };

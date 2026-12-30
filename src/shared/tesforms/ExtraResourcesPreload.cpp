@@ -69,18 +69,18 @@ void** ExtraResourcesPreload::Destruct() {
 ExtraResourcesPreload* ExtraResourcesPreload::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14018f850);
     *(void**)this = ExtraResourcesPreload_vftable;
-    RefObj* refCounted = (RefObj*)this->unk10;  // src: GUESS (medium)
+    RefObj* refCounted = (RefObj*)this->queuedHandles;  // src: GUESS (medium)
     if (refCounted) {
         ((void (*)(long long, RefObj*, unsigned long long))BSTaskManager_CancelTask)(pIOManager, refCounted, 0ull);
-        refCounted = (RefObj*)this->unk10;
+        refCounted = (RefObj*)this->queuedHandles;
         if (refCounted) {
             // drop the held reference; destroy the object when the count hits zero
-            this->unk10 = nullptr;
+            this->queuedHandles = nullptr;
             if (_InterlockedExchangeAdd(&refCounted->rc, -1) == 1)
                 ((PolymorphicObject*)refCounted)->DeletingDtor(1);
         }
     }
-    refCounted = (RefObj*)this->unk10;
+    refCounted = (RefObj*)this->queuedHandles;
     if (refCounted && _InterlockedExchangeAdd(&refCounted->rc, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     *(void**)this = BSExtraData_vftable;

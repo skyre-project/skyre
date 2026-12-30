@@ -41,13 +41,13 @@ extern "C" void sub_1411a24b0(Struct_1411a24b0* pngStruct /* src: GUESS (medium)
     if (combo_bad) png_error((long long)pngStruct, "Invalid color type/bit depth combination in IHDR");
     if (1 < interlace) png_error((long long)pngStruct, "Unknown interlace method in IHDR");
     if (compression != 0) png_error((long long)pngStruct, "Unknown compression method in IHDR");
-    if ((pngStruct->unk14C & 0x1000) != 0 && pngStruct->unk410 != 0)
+    if ((pngStruct->modeFlags & 0x1000) != 0 && pngStruct->unk410 != 0)
         png_warning_a16f0((long long)pngStruct, "MNG features are not allowed in a PNG datastream");
     if (filter != 0) {
         if (((*(unsigned char*)&pngStruct->unk410 & 4) == 0) || (filter != 0x40) ||
-            ((pngStruct->unk14C & 0x1000) != 0 || ((colorType - 2) & 0xfffffffbu) != 0))
+            ((pngStruct->modeFlags & 0x1000) != 0 || ((colorType - 2) & 0xfffffffbu) != 0))
             png_error((long long)pngStruct, "Unknown filter method in IHDR");
-        if ((pngStruct->unk14C & 0x1000) != 0) png_warning_a16f0((long long)pngStruct, "Invalid filter method in IHDR");
+        if ((pngStruct->modeFlags & 0x1000) != 0) png_warning_a16f0((long long)pngStruct, "Invalid filter method in IHDR");
     }
     infoStruct->compression = compression;
     infoStruct->filter = filter;

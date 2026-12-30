@@ -18,8 +18,8 @@ extern "C" void std_Insert_string(void* a, void* b, unsigned long long c);  // 1
 
 extern "C" void sub_140a935a0(Struct_140a92fa0* self /* src: GUESS (medium) */) {
     if (self->unk60) {
-        Struct_140a935a0_v1* unk28 = (Struct_140a935a0_v1*)&self->unk28;
-        void* stream = std_write_78a60(self->unk08, 0xA);
+        Struct_140a935a0_v1* unk28 = (Struct_140a935a0_v1*)&self->indentText;
+        void* stream = std_write_78a60(self->outputStream, 0xA);
         unsigned long long unk10 = unk28->unk10;
         if (unk28->unk18 >= 0x10)
             unk28 = (Struct_140a935a0_v1*)unk28->next;

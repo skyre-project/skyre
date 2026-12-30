@@ -1406,8 +1406,8 @@ void TESObjectREFR::UpdateSoundCallBack() {
         DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)MenuTopic_GetCurrentResponse(((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk38);
         if (soundNode) {
             const char* name = str_Empty_19;
-            if (soundNode->unk00)
-                name = (const char*)soundNode->unk00;
+            if (soundNode->response)
+                name = (const char*)soundNode->response;
             SubtitleManager_ShowSubtitle(SubtitleManager_pInstance, this, name, 1);
         }
     }

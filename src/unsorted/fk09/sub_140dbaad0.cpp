@@ -58,7 +58,7 @@ extern "C" void sub_140dbaad0(Struct_140db9d40* call /* src: GUESS (medium) */) 
         Val* firstSlot = (Val*)GASFnCall_Arg(call, 0);
         int month = GASValue_ToNumber(firstSlot, (GASEnvironment*)call->unk30);
         GASDateProto_DateGetDate(call);
-        int curDay = GASValue_ToNumber(call->unk08, (GASEnvironment*)call->unk30);
+        int curDay = GASValue_ToNumber(call->result, (GASEnvironment*)call->unk30);
 
         GASDate* d = obj ? &obj->d : (GASDate*)0x20;
         int prevDays = 0;
@@ -78,7 +78,7 @@ extern "C" void sub_140dbaad0(Struct_140db9d40* call /* src: GUESS (medium) */) 
         d->day = newDay;
         d->time += 86400000LL * (int64_t)(newDay - oldDay);
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)call->unk08;
+        Struct_140d0cd70* res = (Struct_140d0cd70*)call->result;
         GASValue_DropRefs(res);
         res->valueType = 0;
     }

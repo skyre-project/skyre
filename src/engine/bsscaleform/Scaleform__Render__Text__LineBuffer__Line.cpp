@@ -23,12 +23,12 @@ unsigned int Scaleform__Render__Text__LineBuffer__Line::Release() {
         if (neg) {
             slotKey = self->data8GlyphsCount;
         } else {
-            slotKey = self->unk04;
+            slotKey = self->textPosition;
         }
         if (neg) {
             slotIndex = self->data8GlyphsCount;
         } else {
-            slotIndex = self->unk04;
+            slotIndex = self->textPosition;
         }
         unsigned long long base = (unsigned long long)((char*)self + (neg ? 0x25 : 0x31));  // src: GUESS (medium)
         void* table = (void*)((base + 8ULL * (unsigned long long)slotIndex) & ~7ULL);  // src: GUESS (low)
@@ -36,7 +36,7 @@ unsigned int Scaleform__Render__Text__LineBuffer__Line::Release() {
         GFxTextLineBuffer_ReleasePartOfLine(slot, slotKey, table);
         result = self->memSize >> 0x1F;
         if ((int)self->memSize >= 0) {
-            self->unk04 = 0;
+            self->textPosition = 0;
         } else {
             self->data8GlyphsCount = 0;
         }

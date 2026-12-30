@@ -5,10 +5,10 @@
 #include "skd_ints.h"
 
 extern "C" int64_t sub_140ab59a0(Struct_140ab59a0* self) {
-    int64_t last = self->unk0C;
+    int64_t last = self->hashMask;
     int32_t count = 0;
     if (last >= 0) {
-        int64_t* p = (int64_t*)self->unk00;
+        int64_t* p = (int64_t*)self->entries;
         for (s64 i = 0; i <= last; ++i) {
             if (*p != -1)
                 break;

@@ -387,7 +387,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                 goto48 = true;
             } else {
                 char* v25pp;
-                if ((signed char)character->unk96 >= 0)
+                if ((signed char)character->characterFlags >= 0)
                     v25pp = (char*)((Struct_140d5b9b0_unk258*)self->ASEnvironment_StringContext_pContext)->emptyString;
                 else
                     v25pp = (char*)GFxASCharacter_GetOriginalName((char*)character);
@@ -395,7 +395,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                 int unk10 = object->refCount;
                 object->refCount = unk10 + 1;
                 bool to28 = false, to45 = false;
-                if ((signed char)character->unk96 >= 0) {
+                if ((signed char)character->characterFlags >= 0) {
                     to28 = true;
                 } else if (*(unsigned*)&((Struct_140d5b9b0_name*)(*(char**)name))->length) {
                     if ((char*)object != *(char**)name)
@@ -431,7 +431,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                         ((Struct_140d5b9b0_node*)node)->ratio = position->ratio;
                         ((Struct_140d5b9b0_node*)node)->placeFlags = unk5F;
                         ((Struct_140d5b9b0_node*)node)->unk4C = position->unk4C;
-                        if (((character->unk96 >> 7) & 1) && (unk5F & 0x20) == 0 && character->unkF8) node[0x5F] = unk5F | 0x20;
+                        if (((character->characterFlags >> 7) & 1) && (unk5F & 0x20) == 0 && character->unkF8) node[0x5F] = unk5F | 0x20;
                         if ((signed char)unk5F >= 0 && ((unsigned (*)(void*))VT(character, 0x28))(character)) {
                             node[0x5F] |= 0x80;
                             node[0x5E] = 0;

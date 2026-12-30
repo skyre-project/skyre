@@ -280,7 +280,7 @@ extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateM
 
     if ((int32_t)hkbStateMachine_getStateIndex(stateMachine, startState, 0) >= 0) {
         Opaque_140be4d00_v14* unk00 = (Opaque_140be4d00_v14*)unk58->eventIDMap.unk00;
-        Struct_140be4d00_v15* eventMap = (Struct_140be4d00_v15*)((Struct_140be3ac0_unk08*)context->unk08)->unkB8;
+        Struct_140be4d00_v15* eventMap = (Struct_140be4d00_v15*)((Struct_140be3ac0_unk08*)context->parentOverride)->unkB8;
         if (eventMap && eventID >= 0) {
             eventID = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&eventMap->eventMapping, (int64_t)(eventID + 1), ~0ULL);
         }

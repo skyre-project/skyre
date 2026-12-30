@@ -22,9 +22,9 @@ struct GVClass_141a2d400 {
     const GVClass_141a2d400_vtbl* vtbl;
     };
     unsigned char _pad_8[0x10];
-    void* unk18;                              // 18
+    void* acquireInterface;                   // 18  // src: GUESS (confidence: medium) (embedded second base used to acquire the semaphore)
 };
 
 static_assert(sizeof(GVClass_141a2d400) == 0x20, "GVClass_141a2d400 layout");
 static_assert(offsetof(GVClass_141a2d400, __vftable) == 0x00, "GVClass_141a2d400 layout");
-static_assert(offsetof(GVClass_141a2d400, unk18) == 0x18, "GVClass_141a2d400 layout");
+static_assert(offsetof(GVClass_141a2d400, acquireInterface) == 0x18, "GVClass_141a2d400 layout");

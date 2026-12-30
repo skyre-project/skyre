@@ -74,7 +74,7 @@ struct GASArrayObject {
     uint8_t unk74;                            // 74
     unsigned char _pad_75[0x3];
     unsigned char _pad_78[0x18];
-    int32_t unk90;                            // 90
+    int32_t recursionDepth;                   // 90  // src: GUESS (confidence: medium) (raised on entry, an error is logged at the limit)
     unsigned char _pad_94[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -88,4 +88,4 @@ static_assert(offsetof(GASArrayObject, pWatchpoints) == 0x58, "GASArrayObject la
 static_assert(offsetof(GASArrayObject, unk74) == 0x74, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, unk20) == 0x20, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, unk68) == 0x68, "GASArrayObject layout");
-static_assert(offsetof(GASArrayObject, unk90) == 0x90, "GASArrayObject layout");
+static_assert(offsetof(GASArrayObject, recursionDepth) == 0x90, "GASArrayObject layout");

@@ -44,14 +44,14 @@ extern "C" void** sub_140d1c690(GASExecutionContext__WithStackHolder* self, void
                 stackArray->elementCount = (void*)unk08;
                 memcpy(destination, unk00, 0x10 * unk08);
             }
-            self->unk08 = stackArray;
+            self->withStack = stackArray;
             return (void**)self;
         } else {
-            self->unk08 = 0;
+            self->withStack = 0;
             return (void**)self;
         }
     } else {
-        self->unk08 = 0;
+        self->withStack = 0;
         return (void**)self;
     }
 }

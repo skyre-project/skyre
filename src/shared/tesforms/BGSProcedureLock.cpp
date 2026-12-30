@@ -124,11 +124,11 @@ unsigned int BGSProcedureLock::InitExecState(void* arContext /* name src: FO4_PD
 long long BGSProcedureLock::Process(Struct_140476b10* arContext /* name src: FO4_PDB */) {
     SKD_FN(140476b10);
     Struct_140476cf0* holder = (Struct_140476cf0*)arContext->execState;  // src: GUESS (low)
-    IAIWorldLocation* holderChild = holder->unk08;  // src: GUESS (low)
+    IAIWorldLocation* holderChild = holder->location;  // src: GUESS (low)
     if (holderChild && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)holderChild)->IsValid)(holderChild))
         return BGSProcedureLockUnlockExecState_Process(holder, arContext);
     long long result = ((long long (*)(void*, void*))(*(const BGSProcedureLock_vtbl**)this)->InitExecState)(this, arContext);  // src: GUESS (medium)
-    IAIWorldLocation* holderChildAgain = holder->unk08;  // src: GUESS (low)
+    IAIWorldLocation* holderChildAgain = holder->location;  // src: GUESS (low)
     if (holderChildAgain) {
         result = ((long long (*)(void*))(*(IAIWorldLocation_vtbl**)holderChildAgain)->IsValid)(holderChildAgain);
         if ((unsigned char)result)

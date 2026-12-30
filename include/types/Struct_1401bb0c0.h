@@ -12,10 +12,10 @@
 struct Struct_1401bb0c0 {
     char unk00;                               // 00
     unsigned char _pad_1[0xF];
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t refCount;                         // 10  std::int32_t  // src: GUESS (confidence: medium) (raised around the call, string node is released at zero)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1401bb0c0) == 0x18, "Struct_1401bb0c0 layout");
 static_assert(offsetof(Struct_1401bb0c0, unk00) == 0x00, "Struct_1401bb0c0 layout");
-static_assert(offsetof(Struct_1401bb0c0, unk10) == 0x10, "Struct_1401bb0c0 layout");
+static_assert(offsetof(Struct_1401bb0c0, refCount) == 0x10, "Struct_1401bb0c0 layout");

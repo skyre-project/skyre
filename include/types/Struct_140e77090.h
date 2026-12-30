@@ -14,7 +14,7 @@ struct Struct_140e77090 {
     uint64_t unk08;                           // 08  std::uint64_t
     unsigned char _pad_10[0x20];
     uint8_t unk30;                            // 30  std::uint8_t
-    uint8_t unk31;                            // 31  std::uint8_t
+    uint8_t underlineState;                   // 31  std::uint8_t  // src: GUESS (confidence: medium) (cached answer whether an underline highlight exists, zero means unchecked)
     unsigned char _pad_32[0x6];
 };
 
@@ -22,4 +22,4 @@ static_assert(sizeof(Struct_140e77090) == 0x38, "Struct_140e77090 layout");
 static_assert(offsetof(Struct_140e77090, unk00) == 0x00, "Struct_140e77090 layout");
 static_assert(offsetof(Struct_140e77090, unk08) == 0x08, "Struct_140e77090 layout");
 static_assert(offsetof(Struct_140e77090, unk30) == 0x30, "Struct_140e77090 layout");
-static_assert(offsetof(Struct_140e77090, unk31) == 0x31, "Struct_140e77090 layout");
+static_assert(offsetof(Struct_140e77090, underlineState) == 0x31, "Struct_140e77090 layout");

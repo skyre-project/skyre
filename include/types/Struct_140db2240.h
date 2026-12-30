@@ -10,8 +10,8 @@
 
 
 struct Struct_140db2240 {
-    void* unk00;                              // 00
+    void* stringNode;                         // 00  // src: GUESS (confidence: medium) (counted text node stored in the result value)
 };
 
 static_assert(sizeof(Struct_140db2240) == 0x8, "Struct_140db2240 layout");
-static_assert(offsetof(Struct_140db2240, unk00) == 0x00, "Struct_140db2240 layout");
+static_assert(offsetof(Struct_140db2240, stringNode) == 0x00, "Struct_140db2240 layout");

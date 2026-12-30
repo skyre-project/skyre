@@ -16,7 +16,7 @@ struct Struct_140ea11b0 {
     float unk14;                              // 14
     unsigned char _pad_18[0x20];
     uint8_t unk38;                            // 38
-    uint8_t unk39;                            // 39
+    uint8_t designSize;                       // 39  // src: GUESS (confidence: low) (glyph size the outline is made for, scale is divided by it)
     unsigned char _pad_3A[0x6];
 };
 
@@ -27,4 +27,4 @@ static_assert(offsetof(Struct_140ea11b0, unk0C) == 0x0C, "Struct_140ea11b0 layou
 static_assert(offsetof(Struct_140ea11b0, unk10) == 0x10, "Struct_140ea11b0 layout");
 static_assert(offsetof(Struct_140ea11b0, unk14) == 0x14, "Struct_140ea11b0 layout");
 static_assert(offsetof(Struct_140ea11b0, unk38) == 0x38, "Struct_140ea11b0 layout");
-static_assert(offsetof(Struct_140ea11b0, unk39) == 0x39, "Struct_140ea11b0 layout");
+static_assert(offsetof(Struct_140ea11b0, designSize) == 0x39, "Struct_140ea11b0 layout");

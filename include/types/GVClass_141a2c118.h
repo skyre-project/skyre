@@ -28,7 +28,7 @@ struct GVClass_141a2c118 {
     const GVClass_141a2c118_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface asked for members)
     unsigned char _pad_28[0x40];
     void* unk68;                              // 68
     unsigned char _pad_70[0x8];
@@ -37,6 +37,6 @@ struct GVClass_141a2c118 {
 
 static_assert(sizeof(GVClass_141a2c118) == 0x80, "GVClass_141a2c118 layout");
 static_assert(offsetof(GVClass_141a2c118, __vftable) == 0x00, "GVClass_141a2c118 layout");
-static_assert(offsetof(GVClass_141a2c118, unk20) == 0x20, "GVClass_141a2c118 layout");
+static_assert(offsetof(GVClass_141a2c118, objectInterface) == 0x20, "GVClass_141a2c118 layout");
 static_assert(offsetof(GVClass_141a2c118, unk68) == 0x68, "GVClass_141a2c118 layout");
 static_assert(offsetof(GVClass_141a2c118, unk78) == 0x78, "GVClass_141a2c118 layout");

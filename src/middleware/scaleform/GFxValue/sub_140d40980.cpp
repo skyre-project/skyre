@@ -36,9 +36,9 @@ extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char flags /*
     if ((ownFlags & 2) == 0) {
         Struct_140d42df0* p = (Struct_140d42df0*)self->function;
         if (p) {
-            unsigned int v = p->unk10;
+            unsigned int v = p->refCount;
             if ((v & 0x3ffffff) != 0) {
-                p->unk10 = v - 1;
+                p->refCount = v - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                 ownFlags = self->weakRefFlags;
             }

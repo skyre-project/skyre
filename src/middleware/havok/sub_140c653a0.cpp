@@ -43,7 +43,7 @@ extern "C" int sub_140c653a0(hkDataClassNative* self /* src: GUESS (medium) */, 
     out->name = (unsigned long long)classMember->name;
     out->ownerClass = self;
     if ((classMember->flags & 0x400) == 0 ||
-        ((Struct_140c653a0_a1_unk18*)self->unk18)->includeIgnored) {
+        ((Struct_140c653a0_a1_unk18*)self->classRegistry)->includeIgnored) {
         unsigned int type = classMember->type;
         unsigned int subtype = classMember->subtype;
         int tupleSize = hkClassMember_getCstyleArraySize((char*)classMember);
@@ -55,12 +55,12 @@ extern "C" int sub_140c653a0(hkDataClassNative* self /* src: GUESS (medium) */, 
             if (defaultAttribute) {
                 char buf[0x28];
                 hkClassMemberAccessor_ctor_b0160(buf, defaultAttribute, str_typeName);
-                char* o = (char*)(Struct_140c653a0_a1_unk18*)self->unk18;
+                char* o = (char*)(Struct_140c653a0_a1_unk18*)self->classRegistry;
                 char* vt = *(char**)o;
                 char* p = hkClassMemberAccessor_asCstring(buf, 0);
                 unk18 = (*(unsigned long long (**)(char*, unsigned long long))(vt + 0x48))(o, *(unsigned long long*)p);
             } else {
-                char* o = (char*)(Struct_140c653a0_a1_unk18*)self->unk18;
+                char* o = (char*)(Struct_140c653a0_a1_unk18*)self->classRegistry;
                 char* vt = *(char**)o;
                 unsigned long long p = hkClassMember_getClass((char*)classMember);
                 unsigned long long q = hkClass_getName((char*)p);

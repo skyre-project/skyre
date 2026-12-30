@@ -41,7 +41,7 @@ extern "C" GFxScale9GridInfo* sub_140ded7a0(GFxScale9GridInfo* self, const void*
         --remaining;
     } while (remaining);
     self->ImgAdjustments = 0;
-    self->unk170 = 0;
+    self->imgAdjustmentCount = 0;
     self->unk178 = 0;
     __m128i v = _mm_loadu_si128((const __m128i*)scale9Grid);
     _mm_storeu_si128((__m128i*)((Struct_140ded7a0_a1*)self)->unk10, v);

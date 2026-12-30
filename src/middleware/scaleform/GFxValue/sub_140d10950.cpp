@@ -145,10 +145,10 @@ L6:
     __int64 unk10 = unk00->freeIndex;
     if (unk10 == (__int64)-2) {
         unk00->freeIndex = -1;
-        Struct_140d10950_obj* obj = (Struct_140d10950_obj*)*(long long*)pair->unk00;
+        Struct_140d10950_obj* obj = (Struct_140d10950_obj*)*(long long*)pair->name;
         unk00->name = (char*)obj;
         ++obj->refCount;
-        char* src = (char*)pair->unk08;
+        char* src = (char*)pair->memberValue;
         GASValue_ctor_0b700((char*)&unk00->memberValue, src);
         result = (unsigned char)src[1];
         ((char*)unk00)[0x21] = result;
@@ -181,13 +181,13 @@ L6:
             GASValue_ctor_0b700((char*)&freeEntry->memberValue, (char*)&unk00->memberValue);
             freeEntry->memberFlags = ((char*)unk00)[0x21];
             *chainLink = freeIndex;
-            Struct_140d10950_o2* o2 = (Struct_140d10950_o2*)*(long long*)pair->unk00;
+            Struct_140d10950_o2* o2 = (Struct_140d10950_o2*)*(long long*)pair->name;
             ++o2->refCount;
             Struct_140d10950_old* old = (Struct_140d10950_old*)unk00->name;
             if ((old->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)old);
             unk00->name = (char*)o2;
-            unsigned char* src = (unsigned char*)pair->unk08;
+            unsigned char* src = (unsigned char*)pair->memberValue;
             GASValue_assign((unsigned char*)&unk00->memberValue, src);
             result = src[1];
             ((char*)unk00)[0x21] = result;

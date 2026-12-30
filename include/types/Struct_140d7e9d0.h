@@ -10,8 +10,8 @@
 
 
 struct Struct_140d7e9d0 {
-    void* unk00;                              // 00
+    void* table;                              // 00  // src: GUESS (confidence: medium) (storage of the hash table, created on the first insert)
 };
 
 static_assert(sizeof(Struct_140d7e9d0) == 0x8, "Struct_140d7e9d0 layout");
-static_assert(offsetof(Struct_140d7e9d0, unk00) == 0x00, "Struct_140d7e9d0 layout");
+static_assert(offsetof(Struct_140d7e9d0, table) == 0x00, "Struct_140d7e9d0 layout");

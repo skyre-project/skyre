@@ -15,11 +15,11 @@ struct Struct_1408514f0 {
     void* unk18;                              // 18
     unsigned char _pad_20[0x8];
     uint64_t unk28;                           // 28  std::uint64_t
-    void* unk30;                              // 30
+    void* entries;                            // 30  // src: GUESS (confidence: low) (array storage freed and cleared together with its size)
 };
 
 static_assert(sizeof(Struct_1408514f0) == 0x38, "Struct_1408514f0 layout");
 static_assert(offsetof(Struct_1408514f0, unk14) == 0x14, "Struct_1408514f0 layout");
 static_assert(offsetof(Struct_1408514f0, unk18) == 0x18, "Struct_1408514f0 layout");
 static_assert(offsetof(Struct_1408514f0, unk28) == 0x28, "Struct_1408514f0 layout");
-static_assert(offsetof(Struct_1408514f0, unk30) == 0x30, "Struct_1408514f0 layout");
+static_assert(offsetof(Struct_1408514f0, entries) == 0x30, "Struct_1408514f0 layout");

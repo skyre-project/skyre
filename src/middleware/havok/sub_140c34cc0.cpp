@@ -145,9 +145,9 @@ extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */,
         *(long long*)&memoryRouter->stack.cur = newCurrent;
     unsigned long long bFromA[8];
     hkTransform_setInverse(bFromA, &self->unk30);
-    int numShapeKeys = hkBvTreeAgent3_calcAabbAndQueryTree((unsigned long long)self->unk00, (unsigned long long)self->unk08, bFromA, &self->unk80,
+    int numShapeKeys = hkBvTreeAgent3_calcAabbAndQueryTree((unsigned long long)self->unk00, (unsigned long long)self->bodyB, bFromA, &self->unk80,
                                                            (unsigned long long)self->unk18, 0, current, 0x800);
-    hkpShape* Q = *(hkpShape**)self->unk08;
+    hkpShape* Q = *(hkpShape**)self->bodyB;
     long long containerB = (long long)Q->getContainer();
     Struct_140c34cc0_v16* monitorStream = (Struct_140c34cc0_v16*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34cc0_v17* timerCommand = (Struct_140c34cc0_v17*)monitorStream->timerCommand;

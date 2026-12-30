@@ -470,7 +470,7 @@ bool BSOcclusionBox::WithinFrustum(NiCamera* obj /* src: GUESS (medium) */, char
     // target rejects the box centre: no visibility
     if (tgt->GetWithinPoint(&obj->world.translate) != 0) return false;
     unsigned bit = 1;  // src: GUESS (medium)
-    float* p = (float*)&((Struct_140fdb980*)fr)->unk08;  // src: GUESS (low)
+    float* p = (float*)&((Struct_140fdb980*)fr)->planes;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
     do {
         if (!ok) return ok;

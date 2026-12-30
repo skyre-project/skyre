@@ -279,7 +279,7 @@ void* TESRegionPointList::Destruct_1402599f0() {
     TESRegionDataNode* nodeList /* src: GUESS (medium) */ = (TESRegionDataNode*)this;
     TESRegionDataNode* base = nodeList;  // src: GUESS (medium)
     int count;  // src: GUESS (low)
-    if ((unsigned int)base->unk30 != 0) {
+    if ((unsigned int)base->entryCount != 0) {
         do {
             Opaque_1402599f0_pendingData* pendingData = (Opaque_1402599f0_pendingData*)base->data;  // src: GUESS (low)
             TESRegionDataNode* node = base->next;  // src: GUESS (medium)
@@ -293,15 +293,15 @@ void* TESRegionPointList::Destruct_1402599f0() {
             } else {
                 base->data = 0;
             }
-            count = base->unk30 - 1;
-            base->unk30 = count;
+            count = base->entryCount - 1;
+            base->entryCount = count;
             if (pendingData && base->unk18) {
                 operator_delete_sized(pendingData, 0x8);
-                count = base->unk30;
+                count = base->entryCount;
             }
         } while (count);
     }
-    base->unk30 = 0;
+    base->entryCount = 0;
     // empty-list bounds: min = +FLT_MAX (0x7F7FFFFF), max = -FLT_MAX (0xFF7FFFFF)
     base->unk20 = 0x7F7FFFFFu;
     base->unk1C = 0x7F7FFFFFu;

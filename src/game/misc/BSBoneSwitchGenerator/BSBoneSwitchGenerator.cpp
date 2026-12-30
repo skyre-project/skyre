@@ -166,7 +166,7 @@ long long BSBoneSwitchGenerator::getChildren(Opaque_140bb3280_context* context /
     SKD_FN(140bb3280);
     // Slot 0x08 yields the number of records needed.
     int count = ((int (*)(void*))(*(const BSBoneSwitchGenerator_vtbl**)this)->getMaxNumChildren)(this);  // src: GUESS (medium)
-    Struct_140bb3280_obj* obj = (Struct_140bb3280_obj*)arrayRef->unk00;  // src: GUESS (medium)
+    Struct_140bb3280_obj* obj = (Struct_140bb3280_obj*)arrayRef->childArray;  // src: GUESS (medium)
     int size = count;  // src: GUESS (medium)
     int cap = obj->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium)
     if (cap < count) {
@@ -180,7 +180,7 @@ long long BSBoneSwitchGenerator::getChildren(Opaque_140bb3280_context* context /
     long long ret = 0;
     s64 index = 0;  // src: GUESS (medium)
     if (headRecord) {
-        char* dst = *(char**)arrayRef->unk00;  // src: GUESS (low)
+        char* dst = *(char**)arrayRef->childArray;  // src: GUESS (low)
         ret = 1;
         *(char**)dst = headRecord;
         ((Struct_140bb3280_dst*)dst)->isActive = 0;
@@ -191,7 +191,7 @@ long long BSBoneSwitchGenerator::getChildren(Opaque_140bb3280_context* context /
         long long byteOffset = (long long)(unsigned int)ret << 4;  // src: GUESS (medium)
         do {
             byteOffset += 0x10;
-            char* dst = *(char**)arrayRef->unk00;  // src: GUESS (low)
+            char* dst = *(char**)arrayRef->childArray;  // src: GUESS (low)
             Struct_140bb3280_srcRecord* srcRecord = (Struct_140bb3280_srcRecord*)((char**)this->childrenAData)[index++];  // src: GUESS (medium)
             ret = srcRecord->generator;
             ((Struct_140bb3280_dst_b*)((char*)dst + byteOffset))[-1].generator = ret;

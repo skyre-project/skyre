@@ -281,7 +281,7 @@ bool DoorTeleportData::Compare(void* b__p) {
     SKD_FN(140191fe0);
     const DoorTeleportData* a = (const DoorTeleportData*)this;
     const DoorTeleportData* b = (const DoorTeleportData*)b__p;
-    if ((const int)a->unk00 != (const int)b->unk00)
+    if ((const int)a->linkedDoor != (const int)b->linkedDoor)
         return true;
     for (int off = 4; off <= 0x18; off += 4) {
         float x = *(const float*)((const char*)b + off);

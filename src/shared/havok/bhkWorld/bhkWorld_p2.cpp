@@ -237,10 +237,10 @@ void bhkWorld::Add(hkpWorldObject* entity /* src: GUESS (medium) */) {
         if (target) {
             bhkPhantom* targetData = (bhkPhantom*)target->userData;  // src: GUESS (medium)
             if (targetData) {
-                unsigned char targetFlags = targetData->unk28;  // src: GUESS (medium)
+                unsigned char targetFlags = targetData->phantomFlags;  // src: GUESS (medium)
                 if ((targetFlags & 0x30) == 0) {
                     if (self_->addBatchDepth > 0) {
-                        targetData->unk28 = targetFlags | 0x10;
+                        targetData->phantomFlags = targetFlags | 0x10;
                         entity->AddReference();
                         Struct_141049c00_pending* pending = (Struct_141049c00_pending*)&this->pendingAddPhantoms;  // src: GUESS (medium)
                         unsigned int slot;  // src: GUESS (medium)

@@ -2901,7 +2901,7 @@ __int64 TESWorldSpace::BuildMapMarkerList(char* other /* src: GUESS (medium) */,
             Struct_140310ea0* entry = (Struct_140310ea0*)*listIt;  // src: GUESS (medium) (current list entry)
             if (entry) {
                 __int64 entryParent = entry->unk158;  // src: GUESS (medium) (parent of entry)
-                if (entryParent && ((char)entry->unkA2 & 4) == 0)
+                if (entryParent && ((char)entry->parentUseFlags & 4) == 0)
                     entryParent = 0;
                 if (entryParent == (__int64)node) {
                     Opaque_140310ea0_entryChild* entryChild = (Opaque_140310ea0_entryChild*)entry->unk88;  // src: GUESS (medium) (+0x88 child of entry)

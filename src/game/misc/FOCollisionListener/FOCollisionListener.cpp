@@ -87,7 +87,7 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
     this->bhkBackfaceContactListener::contactPointCallback(contactEvent, a3);
 
     Struct_1410942c0* body = (Struct_1410942c0*)*(void**)&((Struct_1403fcbb0*)contactEvent)->unk30;  // src: GUESS (low)
-    if ((body->unk13 & 8) != 0)
+    if ((body->contactFlags & 8) != 0)
         return;
 
     float* cachedDist = (float*)((Struct_1403fcbb0*)contactEvent)->unk40;  // src: GUESS (low)

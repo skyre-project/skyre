@@ -13,7 +13,7 @@ struct Struct_14106d290 {
     unsigned char _pad_0[0x10];
     void* unk10;                              // 10
     unsigned char _pad_18[0x8];
-    void* unk20;                              // 20
+    void* constraints;                        // 20  // src: GUESS (confidence: low) (pointer array of the ragdoll whose first entry is used)
     int32_t unk28;                            // 28  std::int32_t
     unsigned char _pad_2C[0x14];
     void* unk40;                              // 40
@@ -21,6 +21,6 @@ struct Struct_14106d290 {
 
 static_assert(sizeof(Struct_14106d290) == 0x48, "Struct_14106d290 layout");
 static_assert(offsetof(Struct_14106d290, unk10) == 0x10, "Struct_14106d290 layout");
-static_assert(offsetof(Struct_14106d290, unk20) == 0x20, "Struct_14106d290 layout");
+static_assert(offsetof(Struct_14106d290, constraints) == 0x20, "Struct_14106d290 layout");
 static_assert(offsetof(Struct_14106d290, unk28) == 0x28, "Struct_14106d290 layout");
 static_assert(offsetof(Struct_14106d290, unk40) == 0x40, "Struct_14106d290 layout");

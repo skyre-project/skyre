@@ -169,11 +169,11 @@ void ProcessLists::UpdateMiddleHighList(Struct_14077c280* budget /* src: GUESS (
             }
         }
         if (budget) {
-            unsigned int c = budget->unk10 + 1;  // src: GUESS (medium)
-            budget->unk10 = c;
+            unsigned int c = budget->iterationCount + 1;  // src: GUESS (medium)
+            budget->iterationCount = c;
             // Check the time budget every 10 iterations.
             if (c >= 0xAu) {
-                budget->unk10 = 0;
+                budget->iterationCount = 0;
                 if (BSPrecisionTimer_GetTimer() - *(long long*)budget > *(long long*)&budget->unk08) {
                     *abortFlag = 1;
                 }

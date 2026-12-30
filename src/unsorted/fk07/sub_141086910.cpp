@@ -19,7 +19,7 @@ struct SubTable {
 }
 
 extern "C" uint32_t sub_141086910(hkPackedNiTriStripsShape* lookupOwner /* src: GUESS (low) */, uint32_t tagValue /* src: GUESS (low) */) {
-    SubTable* tbl = (SubTable*)lookupOwner->unk78;
+    SubTable* tbl = (SubTable*)lookupOwner->meshData;
     uint32_t idx = tagValue >> 24;
     if (idx >= tbl->count)
         return 0;

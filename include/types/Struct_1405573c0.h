@@ -10,10 +10,10 @@
 
 
 struct Struct_1405573c0 {
-    void* unk00;                              // 00
+    void* body;                               // 00  // src: GUESS (confidence: medium) (physics object used for the camera pick, null means no pick)
     void* unk08;                              // 08
 };
 
 static_assert(sizeof(Struct_1405573c0) == 0x10, "Struct_1405573c0 layout");
-static_assert(offsetof(Struct_1405573c0, unk00) == 0x00, "Struct_1405573c0 layout");
+static_assert(offsetof(Struct_1405573c0, body) == 0x00, "Struct_1405573c0 layout");
 static_assert(offsetof(Struct_1405573c0, unk08) == 0x08, "Struct_1405573c0 layout");

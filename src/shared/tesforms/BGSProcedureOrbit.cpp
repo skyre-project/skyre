@@ -232,7 +232,7 @@ struct FloatParameter {
     float value;
 };
 __forceinline float Parameter(BGSProcedureOrbit* orbit, unsigned index, Struct_140477f70* context, float otherwise) {
-    void* const packageData = ((Struct_140478170_Parameter_unk00*)context->unk00)->unk10;
+    void* const packageData = ((Struct_140478170_Parameter_unk00*)context->actorSlot)->unk10;
     const FloatParameter* const parameter = (FloatParameter*)((void* (*)(void* self, unsigned index, void* packageData))BGSProcedureBase_ParameterArray_GetParam)(&((BGSProcedureBase*)orbit)->parameters, index, packageData);
     return parameter ? parameter->value : otherwise;
 }
@@ -580,7 +580,7 @@ void BGSProcedureOrbit::InitSDM() {
 // locals: src: GUESS (confidence: high) (named from their use)
 void BGSProcedureOrbit::ProcessHigh(Struct_140477f70* context /* src: GUESS (high) */) {
     SKD_FN(140478170);
-    Actor* const actor = *(Actor**)context->unk00;
+    Actor* const actor = *(Actor**)context->actorSlot;
     PathRequestRecord* const state = (PathRequestRecord*)context->unk08;
     if (!actor->currentProcess) return;
     this->InitExecState();
@@ -610,7 +610,7 @@ void BGSProcedureOrbit::ProcessHigh(Struct_140477f70* context /* src: GUESS (hig
 // Reconstruct sub_1404786a0: updates/spawns an effect object with refcounted smart pointers and TLS alloc tag scope
 void BGSProcedureOrbit::ProcessLow(Struct_140477f70* ctx /* src: GUESS (low) */) {
     SKD_FN(1404786a0);
-    Actor* actor = (Actor*)(*(char**)ctx->unk00);  // src: GUESS (high) passed to Actor::CombatStateActiveChange
+    Actor* actor = (Actor*)(*(char**)ctx->actorSlot);  // src: GUESS (high) passed to Actor::CombatStateActiveChange
     PathRequestRecord* request = (PathRequestRecord*)ctx->unk08;  // src: GUESS (medium) holds effect slot at +0x10 and target at +0x8
 
     if (actor->currentProcess == nullptr) {
@@ -654,8 +654,8 @@ void BGSProcedureOrbit::ProcessLow(Struct_140477f70* ctx /* src: GUESS (low) */)
 
     TagScope tag(0x4E);
     char* paramBase = (char*)&((BGSProcedureBase*)this)->parameters;  // src: GUESS (low) base of a parameter table
-    Struct_1404786a0_param1* param2 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 2, ((Struct_1404786a0_unk00*)ctx->unk00)->parameterContext);  // src: GUESS (medium) lookup type 2
-    Struct_1404786a0_param1* param1 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 1, ((Struct_1404786a0_unk00*)ctx->unk00)->parameterContext);  // src: GUESS (medium) lookup type 1
+    Struct_1404786a0_param1* param2 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 2, ((Struct_1404786a0_unk00*)ctx->actorSlot)->parameterContext);  // src: GUESS (medium) lookup type 2
+    Struct_1404786a0_param1* param1 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 1, ((Struct_1404786a0_unk00*)ctx->actorSlot)->parameterContext);  // src: GUESS (medium) lookup type 1
 
     float param2Value = param2 ? param2->unk10 : kFloat_3500;  // src: GUESS (medium)
     float param1Value = param1 ? param1->unk10 : kFloat_3000;  // src: GUESS (medium)
@@ -672,7 +672,7 @@ void BGSProcedureOrbit::ProcessLow(Struct_140477f70* ctx /* src: GUESS (low) */)
         pos.z = curPos->z;
 
         float randVal = BSRandom_Float(minVal, maxVal);  // src: GUESS (medium) random value in range
-        Struct_1404786a0_param1* param3 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 3, ((Struct_1404786a0_unk00*)ctx->unk00)->parameterContext);  // src: GUESS (medium) lookup type 3
+        Struct_1404786a0_param1* param3 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 3, ((Struct_1404786a0_unk00*)ctx->actorSlot)->parameterContext);  // src: GUESS (medium) lookup type 3
         float param3Value = param3 ? param3->unk10 : kFloat_1000;  // src: GUESS (medium)
         pos.z += param3Value;
 

@@ -1241,7 +1241,7 @@ __int64 CombatGroup::CombatGroup_FindFirstRefInRadius(TESObjectREFR* player /* s
 
     unsigned* playerPos = player->GetWorldLocation(selfPos);  // src: GUESS (medium)
     float radiusSq = radius * radius;  // src: GUESS (high)
-    count = searchList->unk30;
+    count = searchList->memberCount;
     if (!count)
         return 0;
     index = 0;
@@ -1249,7 +1249,7 @@ __int64 CombatGroup::CombatGroup_FindFirstRefInRadius(TESObjectREFR* player /* s
     for (;;) {
         bool found = false;
         {
-            unsigned handleKey = *(unsigned*)((char*)searchList->unk20 + offset);  // src: GUESS (medium)
+            unsigned handleKey = *(unsigned*)((char*)searchList->memberHandles + offset);  // src: GUESS (medium)
             foundRef = 0;
             ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleKey, &foundRef);  // src: GUESS (low)
             Character* candidate = (Character*)foundRef;  // src: GUESS (medium) [retyped candidate -> Character: GUESS (confidence: medium), read off the code]
@@ -1442,7 +1442,7 @@ Struct_14081f450* CombatGroup::FailedToInvestigateSearchDoor(TESObjectREFR* ref 
     Struct_14081f450* found = ((Struct_14081f450 * (*)(char* self, TESObjectREFR* ref)) CombatGroup_GetCombatSearchDoor)(self, ref);  // src: GUESS (medium) retail forwards rcx/rdx
     if (found) {
         ++found->unk08;
-        found->unk0A = 0;
+        found->isReserved = 0;
     }
     return found;  // src: GUESS (low)
 }

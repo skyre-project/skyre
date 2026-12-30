@@ -12,7 +12,7 @@
 struct Struct_1401b35b0 {
     unsigned char _pad_0[0x20];
     uint64_t unk20;                           // 20  std::uint64_t
-    uint32_t unk28;                           // 28  std::uint32_t
+    uint32_t refCount;                        // 28  std::uint32_t  // src: GUESS (confidence: medium) (raised while the reference is held, tested when lowered)
     unsigned char _pad_2C[0x14];
     uint64_t unk40;                           // 40  std::uint64_t
     unsigned char _pad_48[0xC];
@@ -23,7 +23,7 @@ struct Struct_1401b35b0 {
 
 static_assert(sizeof(Struct_1401b35b0) == 0x60, "Struct_1401b35b0 layout");
 static_assert(offsetof(Struct_1401b35b0, unk20) == 0x20, "Struct_1401b35b0 layout");
-static_assert(offsetof(Struct_1401b35b0, unk28) == 0x28, "Struct_1401b35b0 layout");
+static_assert(offsetof(Struct_1401b35b0, refCount) == 0x28, "Struct_1401b35b0 layout");
 static_assert(offsetof(Struct_1401b35b0, unk40) == 0x40, "Struct_1401b35b0 layout");
 static_assert(offsetof(Struct_1401b35b0, unk54) == 0x54, "Struct_1401b35b0 layout");
 static_assert(offsetof(Struct_1401b35b0, unk58) == 0x58, "Struct_1401b35b0 layout");

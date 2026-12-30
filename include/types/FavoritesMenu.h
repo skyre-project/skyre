@@ -46,7 +46,7 @@ struct FavoritesMenu : public IMenu, public MenuEventHandler {
     clib::GFxValue root;                      // 40  GFxValue
     clib::BSTArray<void> favorites;           // 58  BSTArray<Entry>
     uint8_t unk70;                            // 70  std::uint8_t
-    uint8_t unk71;                            // 71  std::uint8_t
+    uint8_t isRefreshPending;                 // 71  std::uint8_t  // src: GUESS (confidence: low) (set after unfavoriting, blocks input until the list is refreshed)
     bool pcControlsReady;                     // 72
     bool isVampire;                           // 73
     uint32_t pad74;                           // 74  std::uint32_t
@@ -84,7 +84,7 @@ static_assert(offsetof(FavoritesMenu, pad0E) == 0x3E, "FavoritesMenu layout");
 static_assert(offsetof(FavoritesMenu, root) == 0x40, "FavoritesMenu layout");
 static_assert(offsetof(FavoritesMenu, favorites) == 0x58, "FavoritesMenu layout");
 static_assert(offsetof(FavoritesMenu, unk70) == 0x70, "FavoritesMenu layout");
-static_assert(offsetof(FavoritesMenu, unk71) == 0x71, "FavoritesMenu layout");
+static_assert(offsetof(FavoritesMenu, isRefreshPending) == 0x71, "FavoritesMenu layout");
 static_assert(offsetof(FavoritesMenu, pcControlsReady) == 0x72, "FavoritesMenu layout");
 static_assert(offsetof(FavoritesMenu, isVampire) == 0x73, "FavoritesMenu layout");
 static_assert(offsetof(FavoritesMenu, pad74) == 0x74, "FavoritesMenu layout");

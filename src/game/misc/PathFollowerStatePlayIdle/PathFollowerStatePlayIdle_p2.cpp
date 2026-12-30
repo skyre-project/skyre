@@ -73,7 +73,7 @@ struct NiTransformBuf {
 
 // idle data: refcount dword at +0, strings/object at +0xe8, nullsub at +4, size 0xf8
 __forceinline long long destroyIdle(char* p) {
-    BSFixedString_Release((clib::BSFixedString*)&((Struct_141245760*)p)->unkE8);
+    BSFixedString_Release((clib::BSFixedString*)&((Struct_141245760*)p)->idleName);
     // sub_141218890(p + 4) is a nullsub (ret) (src: GUESS (low))
     return operator_delete_sized(p, 0xf8);
 }
@@ -129,7 +129,7 @@ long long PathFollowerStatePlayIdle::Update_141245800(void* ctx__p, void** newId
                 sub_141218e70((char*)((Struct_141245800_idle_2*)idle)->position, pos);
         }
         char* idle = (char*)this->idleData;  // src: GUESS (medium)
-        ret = ((long long (*)(char*, char*, char*, long long))(*(const IMovementSelectIdle_vtbl**)found)->PlayIdle)(found, (char*)&((Struct_141245760*)idle)->unkE8, idle + 4, extra);
+        ret = ((long long (*)(char*, char*, char*, long long))(*(const IMovementSelectIdle_vtbl**)found)->PlayIdle)(found, (char*)&((Struct_141245760*)idle)->idleName, idle + 4, extra);
         this->state = 1;
     } else {
         char* idle = (char*)this->idleData;  // src: GUESS (medium)

@@ -98,7 +98,7 @@ extern "C" bool sub_141234f40(void* queryRoot /* src: GUESS (low) */,
         if ((*(bool (**)(void*, OutStruct*, long long*, void**))(*(char**)handler + 0x8))(handler, &out, (long long*)cdata, obj50.data)) {
             res = MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(ctx, obj50.data, obj20.data) != 0;
             if (res) {
-                (*(void (**)(void*, char**, char*, char*))(*(char**)handler + 0x18))(handler, obj20.str, obj20.data, (char*)&idleBase->unk28);
+                (*(void (**)(void*, char**, char*, char*))(*(char**)handler + 0x18))(handler, obj20.str, obj20.data, (char*)&idleBase->idleResult);
             } else {
                 (*(void (**)(void*))(*(char**)handler + 0x20))(handler);
             }

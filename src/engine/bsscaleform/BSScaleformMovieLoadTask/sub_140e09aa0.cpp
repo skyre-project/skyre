@@ -191,7 +191,7 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
                 FontHandle fh;
                 fh.type = 0;
                 fh.ptr = nullptr;
-                GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)owner->unk38, (char*)&fh, &tempId);
+                GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)owner->loadTaskData, (char*)&fh, &tempId);
                 Opaque_140e09aa0_fontPtr* newPtr = (Opaque_140e09aa0_fontPtr*)fh.ptr;
                 if (!fh.type && newPtr) {
                     GFxResource_AddRef_077d0(newPtr);

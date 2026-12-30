@@ -307,7 +307,7 @@ void BSTempEffectDebris::InitHavok(Actor* tagStr /* src: GUESS (low) */) {
                 if (filter) {
                     char outKey[8];  // src: GUESS (low)
                     Struct_14018c870* info = (Struct_14018c870*)filter->GetCollisionFilter((unsigned*)outKey);  // src: GUESS (low)
-                    bhkWorld_SetCollisionGroup(childRef, info->unk02, 1, 1);
+                    bhkWorld_SetCollisionGroup(childRef, info->collisionGroup, 1, 1);
                 }
             }
             manager->InitHavok(childRef, (NiAVObject*)target);

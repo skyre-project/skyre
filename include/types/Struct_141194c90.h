@@ -10,8 +10,8 @@
 
 struct Struct_141194c90 {
     uint64_t unk00;                           // 00
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* systemAllocator;                    // 08  // src: GUESS (confidence: medium) (asked for raw system memory with size and alignment)
+    void* bookkeeper;                         // 10  // src: GUESS (confidence: medium) (passed as the bookkeeper that allocates the segment node)
     unsigned char _pad_18[0x6D8];
     uint64_t unk6F0;                          // 6F0
     unsigned char _pad_6F8[0x18];
@@ -26,8 +26,8 @@ struct Struct_141194c90 {
 
 static_assert(sizeof(Struct_141194c90) == 0x750, "Struct_141194c90 layout");
 static_assert(offsetof(Struct_141194c90, unk00) == 0x00, "Struct_141194c90 layout");
-static_assert(offsetof(Struct_141194c90, unk08) == 0x08, "Struct_141194c90 layout");
-static_assert(offsetof(Struct_141194c90, unk10) == 0x10, "Struct_141194c90 layout");
+static_assert(offsetof(Struct_141194c90, systemAllocator) == 0x08, "Struct_141194c90 layout");
+static_assert(offsetof(Struct_141194c90, bookkeeper) == 0x10, "Struct_141194c90 layout");
 static_assert(offsetof(Struct_141194c90, unk6F0) == 0x6F0, "Struct_141194c90 layout");
 static_assert(offsetof(Struct_141194c90, unk710) == 0x710, "Struct_141194c90 layout");
 static_assert(offsetof(Struct_141194c90, unk718) == 0x718, "Struct_141194c90 layout");

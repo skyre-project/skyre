@@ -1340,10 +1340,10 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
             Struct_1401b6a70* newNode = 0;  // src: GUESS (medium)
             if (node != 0) {
                 *(long long*)&node->unk00 = *(long long*)&regionList->_listHead;
-                node->unk08 = 0;
+                node->next = 0;
                 newNode = node;
             }
-            newNode->unk08 = regionList->next;
+            newNode->next = regionList->next;
             regionList->next = newNode;
         }
         *(char**)&regionList->_listHead = (char*)form;

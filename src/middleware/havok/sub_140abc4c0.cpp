@@ -30,13 +30,13 @@ extern "C" char* sub_140abc4c0(Struct_140abc190* self, char* out /* src: GUESS (
                 break;
             for (;;) {
                 unk10 = unk18->unk10;
-                if (unk00 >= unk10 && unk00 < unk10 + self->unk08 * unk18->unk18)
+                if (unk00 >= unk10 && unk00 < unk10 + self->elementSize * unk18->unk18)
                     break;
                 unk18 = (Struct_140abc4c0_v6*)unk18->next;
                 if (!unk18)
                     goto fail;
             }
-            if ((unk00 - unk10) % self->unk08)
+            if ((unk00 - unk10) % self->elementSize)
                 break;
             unk00 = *(unsigned long long*)unk00;
             if (!unk00)

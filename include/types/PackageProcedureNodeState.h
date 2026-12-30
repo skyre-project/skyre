@@ -18,7 +18,7 @@ struct PackageProcedureNodeState {
     uint32_t targetHandle;                    // 18  std::uint32_t  // src: GUESS (confidence: medium) (resolved ref; the package is interrupted when that ref goes away)
     unsigned char _pad_1C[0x8];
     uint32_t stateId;                         // 24  std::uint32_t  // src: GUESS (confidence: medium) +0x24 (old: unk24)
-    uint16_t unk28;                           // 28  std::uint16_t
+    uint16_t procedureFlags;                  // 28  std::uint16_t  // src: GUESS (confidence: medium) (bits cleared on creation and tested for the current package)
     unsigned char _pad_2A[0x1];
     uint8_t stateFlags;                       // 2B  std::uint8_t  // src: GUESS (confidence: medium) +0x2B (old: unk2B)
     unsigned char _pad_2C[0x4];
@@ -29,5 +29,5 @@ static_assert(offsetof(PackageProcedureNodeState, package) == 0x08, "PackageProc
 static_assert(offsetof(PackageProcedureNodeState, ownerNode) == 0x10, "PackageProcedureNodeState layout");
 static_assert(offsetof(PackageProcedureNodeState, targetHandle) == 0x18, "PackageProcedureNodeState layout");
 static_assert(offsetof(PackageProcedureNodeState, stateId) == 0x24, "PackageProcedureNodeState layout");
-static_assert(offsetof(PackageProcedureNodeState, unk28) == 0x28, "PackageProcedureNodeState layout");
+static_assert(offsetof(PackageProcedureNodeState, procedureFlags) == 0x28, "PackageProcedureNodeState layout");
 static_assert(offsetof(PackageProcedureNodeState, stateFlags) == 0x2B, "PackageProcedureNodeState layout");

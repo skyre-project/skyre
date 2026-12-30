@@ -798,7 +798,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         }
 
         int idx_900 = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
-        uint64_t tex_a70 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[(int64_t)idx_900].shaderView;  // src: GUESS (low)
+        uint64_t tex_a70 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->renderTargets)[(int64_t)idx_900].shaderView;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != tex_a70) {
             g_BSGraphics_Renderer_Init_07b70_ptr_2 = tex_a70;
             g_BSGraphics_Renderer_Init_07b70_index |= 2u;
@@ -915,7 +915,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, targetSlot, 3, 1);
 
     unsigned int indexMask = g_BSGraphics_Renderer_Init_07b70_index;
-    uint64_t tex0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[stageIndex].shaderView;  // src: GUESS (low)
+    uint64_t tex0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->renderTargets)[stageIndex].shaderView;  // src: GUESS (low)
     if (g_BSGraphics_Renderer_Init_07b70_ptr != tex0) {
         g_BSGraphics_Renderer_Init_07b70_ptr = tex0;
         indexMask |= 1u;
@@ -939,7 +939,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     }
 
     int idx_900 = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
-    uint64_t tex3 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[(int64_t)idx_900].shaderView;  // src: GUESS (low)
+    uint64_t tex3 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->renderTargets)[(int64_t)idx_900].shaderView;  // src: GUESS (low)
     unsigned int indexFlagsLate = g_BSGraphics_Renderer_Init_07b70_index;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != tex3) {
         g_BSGraphics_Renderer_Init_07b70_ptr_4 = tex3;

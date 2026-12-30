@@ -9,7 +9,7 @@
 
 
 struct Struct_140d64eb0 {
-    void* unk00;                              // 00
+    void* nextFree;                           // 00  // src: GUESS (confidence: medium) (link to the next element in the free list)
     void* unk08;                              // 08
     int32_t unk10;                            // 10
     int32_t unk14;                            // 14
@@ -28,7 +28,7 @@ struct Struct_140d64eb0 {
 };
 
 static_assert(sizeof(Struct_140d64eb0) == 0x1458, "Struct_140d64eb0 layout");
-static_assert(offsetof(Struct_140d64eb0, unk00) == 0x00, "Struct_140d64eb0 layout");
+static_assert(offsetof(Struct_140d64eb0, nextFree) == 0x00, "Struct_140d64eb0 layout");
 static_assert(offsetof(Struct_140d64eb0, unk08) == 0x08, "Struct_140d64eb0 layout");
 static_assert(offsetof(Struct_140d64eb0, unk10) == 0x10, "Struct_140d64eb0 layout");
 static_assert(offsetof(Struct_140d64eb0, unk14) == 0x14, "Struct_140d64eb0 layout");

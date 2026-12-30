@@ -35,9 +35,9 @@ struct GVClass_141a2ddb8 {
     const GVClass_141a2ddb8_vtbl* vtbl;
     };
     unsigned char _pad_8[0x38];
-    void* unk40;                              // 40
+    void* loadTaskData;                       // 40  // src: GUESS (confidence: medium) (load task data with load state and named frames)
 };
 
 static_assert(sizeof(GVClass_141a2ddb8) == 0x48, "GVClass_141a2ddb8 layout");
 static_assert(offsetof(GVClass_141a2ddb8, __vftable) == 0x00, "GVClass_141a2ddb8 layout");
-static_assert(offsetof(GVClass_141a2ddb8, unk40) == 0x40, "GVClass_141a2ddb8 layout");
+static_assert(offsetof(GVClass_141a2ddb8, loadTaskData) == 0x40, "GVClass_141a2ddb8 layout");

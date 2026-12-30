@@ -196,7 +196,7 @@ unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
         return (unsigned int)(bool)(true);
 
     Struct_140882580* tlsObj = (Struct_140882580*)ptr_tls6a0;
-    CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->unk158)->unk20;  // src: GUESS (low)
+    CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->combatThread)->unk20;  // src: GUESS (low)
 
     HandleEntry firstEntry;
     if (ctx1->useActorPointers) {
@@ -218,7 +218,7 @@ unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
         firstGuard.ptr = firstEntry.ptr;
     }
 
-    CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->unk158)->unk20;  // src: GUESS (low)
+    CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->combatThread)->unk20;  // src: GUESS (low)
 
     HandleEntry secondEntry;
     if (ctx2->useActorPointers) {
@@ -253,7 +253,7 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
     volatile long** targetRc = (volatile long**)&self->targetLocation;  // src: GUESS (medium) // refcounted target at +8
     if (*targetRc) {
         Struct_140882580* tlsData = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium) // TLS base pointer
-        CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->unk158)->unk20;  // src: GUESS (low) // context object from TLS chain
+        CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->combatThread)->unk20;  // src: GUESS (low) // context object from TLS chain
 
         HandlePair firstPair;  // src: GUESS (medium) // first handle/pointer pair from ctx1
         if (ctx1->useActorPointers) {
@@ -268,7 +268,7 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
         Actor* ptr1 = (Actor*)(g1_holder.ptr);  // src: GUESS (medium) // resolved first actor
 
         tlsData = (Struct_140882580*)ptr_tls6a0;
-        CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->unk158)->unk20;  // src: GUESS (low) // context object from TLS chain
+        CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->combatThread)->unk20;  // src: GUESS (low) // context object from TLS chain
 
         HandlePair secondPair;  // src: GUESS (medium) // second handle/pointer pair from ctx2
         if (ctx2->useActorPointers) {

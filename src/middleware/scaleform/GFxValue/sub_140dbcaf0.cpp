@@ -22,7 +22,7 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" GASDate* sub_140dbcaf0(GASDate* self, Struct_140dbcaf0* environment) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = GASDate_vftable;
-    self->unk20 = GASDate_vftable_GASObjectInterface;
+    self->objectInterface = GASDate_vftable_GASObjectInterface;
     self->Date = 0;
     self->Time = 0;
     self->JDate = 0;
@@ -30,6 +30,6 @@ extern "C" GASDate* sub_140dbcaf0(GASDate* self, Struct_140dbcaf0* environment) 
     self->LTime = 0;
     self->LJDate = 0;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)environment->unkF0, 0x14);
-    (*(void (**)(void*, void*, void*))((Struct_140dbcaf0_unk20*)self->unk20)->unk68)(&self->unk20, &environment->unkF0, (void*)prototype);
+    (*(void (**)(void*, void*, void*))((Struct_140dbcaf0_unk20*)self->objectInterface)->unk68)(&self->objectInterface, &environment->unkF0, (void*)prototype);
     return self;
 }

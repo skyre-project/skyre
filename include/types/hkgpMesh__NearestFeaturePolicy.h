@@ -27,7 +27,7 @@ struct hkgpMesh__NearestFeaturePolicy {
 
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x10];                // 10
-    float unk20;                              // 20
+    float nearestDistanceSquared;             // 20  // src: GUESS (confidence: medium) (smallest squared distance so far, replaced by a smaller one)
     unsigned char _pad_24[0xC];
     unsigned char unk30[0x10];                // 30
     unsigned char unk40[0x10];                // 40
@@ -36,7 +36,7 @@ struct hkgpMesh__NearestFeaturePolicy {
 
 static_assert(sizeof(hkgpMesh__NearestFeaturePolicy) == 0x58, "hkgpMesh__NearestFeaturePolicy layout");
 static_assert(offsetof(hkgpMesh__NearestFeaturePolicy, unk10) == 0x10, "hkgpMesh__NearestFeaturePolicy layout");
-static_assert(offsetof(hkgpMesh__NearestFeaturePolicy, unk20) == 0x20, "hkgpMesh__NearestFeaturePolicy layout");
+static_assert(offsetof(hkgpMesh__NearestFeaturePolicy, nearestDistanceSquared) == 0x20, "hkgpMesh__NearestFeaturePolicy layout");
 static_assert(offsetof(hkgpMesh__NearestFeaturePolicy, unk30) == 0x30, "hkgpMesh__NearestFeaturePolicy layout");
 static_assert(offsetof(hkgpMesh__NearestFeaturePolicy, unk40) == 0x40, "hkgpMesh__NearestFeaturePolicy layout");
 static_assert(offsetof(hkgpMesh__NearestFeaturePolicy, unk50) == 0x50, "hkgpMesh__NearestFeaturePolicy layout");

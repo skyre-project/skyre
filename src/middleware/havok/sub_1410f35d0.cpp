@@ -40,7 +40,7 @@ extern "C" char* sub_1410f35d0(hkgpConvexHull* self, int idx) {
         char buffer[512];
         hkErrStream_ctor(errorStream, buffer, 0x200);
         void* messageStream = hkOstream_write_char_const((char*)errorStream, "No index available (");
-        char* numberStream = hkOstream_write_unsigned_int((char*)messageStream, (unsigned int)data->unk1C0);
+        char* numberStream = hkOstream_write_unsigned_int((char*)messageStream, (unsigned int)data->instanceId);
         hkOstream_write_char_const(numberStream, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         void* obj = hkSingleton_hkError_s_instance;
         if (((ReportFn)((*(char**)obj)[0x18 / sizeof(char*)] == 0 ? 0 : 0)) == 0) {}

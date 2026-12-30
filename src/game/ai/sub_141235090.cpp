@@ -95,7 +95,7 @@ extern "C" bool sub_141235090(float* origin /* src: GUESS (medium) */,
         if (((IMovementSelectIdle*)evaluator)->SelectIdle(&out, cd, obj60.data)) {
             sub_141218bc0(obj10.data, obj60.data, dirB, dirA);
             res = true;
-            ((void (*)(void*, char**, char*, char*))(*(const IMovementSelectIdle_vtbl**)evaluator)->PlayIdle)(evaluator, obj10.str, obj10.data, (char*)&globals->unk28);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, char**, char*, char*))(*(const IMovementSelectIdle_vtbl**)evaluator)->PlayIdle)(evaluator, obj10.str, obj10.data, (char*)&globals->idleResult);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 

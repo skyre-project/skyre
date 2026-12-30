@@ -11,9 +11,9 @@
 
 struct Struct_140d0d4c0 {
     unsigned char _pad_0[0x10];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t refCount;                        // 10  std::uint32_t  // src: GUESS (confidence: medium) (raised by one under a mask when a value refers to it)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140d0d4c0) == 0x18, "Struct_140d0d4c0 layout");
-static_assert(offsetof(Struct_140d0d4c0, unk10) == 0x10, "Struct_140d0d4c0 layout");
+static_assert(offsetof(Struct_140d0d4c0, refCount) == 0x10, "Struct_140d0d4c0 layout");

@@ -10,10 +10,10 @@
 
 
 struct Struct_1406dd100 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t item;                             // 00  std::int64_t  // src: GUESS (confidence: medium) (form of the inventory entry that is equipped)
     int64_t unk08;                            // 08  std::int64_t
 };
 
 static_assert(sizeof(Struct_1406dd100) == 0x10, "Struct_1406dd100 layout");
-static_assert(offsetof(Struct_1406dd100, unk00) == 0x00, "Struct_1406dd100 layout");
+static_assert(offsetof(Struct_1406dd100, item) == 0x00, "Struct_1406dd100 layout");
 static_assert(offsetof(Struct_1406dd100, unk08) == 0x08, "Struct_1406dd100 layout");

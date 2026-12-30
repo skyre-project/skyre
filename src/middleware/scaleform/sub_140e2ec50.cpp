@@ -114,10 +114,10 @@ extern "C" unsigned int sub_140e2ec50(GFxFontLib* self, GFxFontLib__FontResult* 
     long long pdata[2];
     long long tempLoader[4];
     long long pfileOpener, zlib, pjpeg;
-    if (!impl->unk08)
+    if (!impl->movieDefCount)
         return (unsigned int)(bool)(false);
     while (!isFound) {
-        pmd = (Struct_140e2ec50_v12*)((long long*)impl->unk00)[index];
+        pmd = (Struct_140e2ec50_v12*)((long long*)impl->movieDefs)[index];
         GFxMovieDataDef_LoadTaskData_WaitForLoadFinish(pmd->loadData);
         Struct_140e2ec50_v15* fontEntry = (Struct_140e2ec50_v15*)*(long long*)&((GFxMovieDataDef__LoadTaskData*)pmd->loadData)->BindData_pFonts;
         if (fontEntry) {
@@ -145,7 +145,7 @@ extern "C" unsigned int sub_140e2ec50(GFxFontLib* self, GFxFontLib__FontResult* 
     next:
         ++index;
         impl = (Struct_140e2e950*)self->pImpl;
-        if ((unsigned long long)index >= impl->unk08) {
+        if ((unsigned long long)index >= impl->movieDefCount) {
             if (!isFound)
                 return (unsigned int)(bool)(false);
             break;

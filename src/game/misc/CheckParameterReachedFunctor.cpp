@@ -48,13 +48,13 @@ CheckParameterReachedFunctor* CheckParameterReachedFunctor::Construct() {
 bool CheckParameterReachedFunctor::IsEndReached(Struct_1411cc740* ctx /* src: GUESS (low) */) {
     SKD_FN(1411cc740);
     float value = this->parameter;  // src: GUESS (medium)
-    bool reached = !(value > ctx->unk40);  // src: GUESS (medium)
+    bool reached = !(value > ctx->currentParameter);  // src: GUESS (medium)
     if (reached || ((IMovementState*)(ctx->unk28))->DoGetMovementSpeed() >= 5.0f) {
         return reached;  // src: GUESS (low)
     }
     float lowered = this->parameter - 0.1f;  // src: GUESS (medium)
-    bool inside = !(lowered > ctx->unk40);  // src: GUESS (medium)
-    if (lowered > ctx->unk40) {
+    bool inside = !(lowered > ctx->currentParameter);  // src: GUESS (medium)
+    if (lowered > ctx->currentParameter) {
         Struct_1411cc740_center* center = (Struct_1411cc740_center*)ctx->unk38;  // src: GUESS (low)
         MovementAgentPathFollowerStandard* handle = (MovementAgentPathFollowerStandard*)ctx->path;  // src: GUESS (low)
         float probe[3];  // src: GUESS (medium)

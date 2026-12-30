@@ -161,7 +161,7 @@ extern "C" bool sub_140be9b10(Struct_140be9b10* self) {
     bool done = true;  // src: GUESS (medium) becomes false if any id stays unresolved
     u32 had = self->unk30;  // src: GUESS (medium) entry count before this pass
     EntryPtr cur;
-    for (u32 i = 0; i < self->unk18;) {  // src: GUESS (high) pending index
+    for (u32 i = 0; i < self->idCount;) {  // src: GUESS (high) pending index
         u32* id = (u32*)&((Struct_14020bd20_a0*)self->unk08)[(u64)i];
         char* found = Find(id);  // src: GUESS (medium) entry resolved for this id
         if (found != cur.p) {
@@ -183,12 +183,12 @@ extern "C" bool sub_140be9b10(Struct_140be9b10* self) {
                 (*(char***)&arr->entries)[slot] = cur.p;
                 cur.p = 0;
             }
-            u32 size = self->unk18;  // src: GUESS (medium) pending count
+            u32 size = self->idCount;  // src: GUESS (medium) pending count
             u32 rest = size - i - 1;  // src: GUESS (medium) ids after the current one
             u32 cnt = 1;  // src: GUESS (medium) number of elements to move
             if (rest < cnt) cnt = rest;
-            BSTArrayBase_MoveItems(&self->unk18, ((void*)self->unk08), i, size - cnt, cnt, 0xc);
-            --self->unk18;
+            BSTArrayBase_MoveItems(&self->idCount, ((void*)self->unk08), i, size - cnt, cnt, 0xc);
+            --self->idCount;
         }
     }
     if (done) {

@@ -50,7 +50,7 @@ struct GFxScale9GridInfo {
     void* unk90;                              // 90
     unsigned char _pad_98[0xD0];
     void* ImgAdjustments;                     // 168  // src: SCALEFORM_SDK +0x168 (old: unk168)
-    void* unk170;                             // 170
+    void* imgAdjustmentCount;                 // 170  // src: GUESS (confidence: medium) (size of the array of image adjustments)
     uint64_t unk178;                          // 178
 
     // ---- class methods (classhdr.py) ----
@@ -81,5 +81,5 @@ static_assert(offsetof(GFxScale9GridInfo, ResultingGrid) == 0x68, "GFxScale9Grid
 static_assert(offsetof(GFxScale9GridInfo, ResultingGrid_Right) == 0x70, "GFxScale9GridInfo layout");
 static_assert(offsetof(GFxScale9GridInfo, unk90) == 0x90, "GFxScale9GridInfo layout");
 static_assert(offsetof(GFxScale9GridInfo, ImgAdjustments) == 0x168, "GFxScale9GridInfo layout");
-static_assert(offsetof(GFxScale9GridInfo, unk170) == 0x170, "GFxScale9GridInfo layout");
+static_assert(offsetof(GFxScale9GridInfo, imgAdjustmentCount) == 0x170, "GFxScale9GridInfo layout");
 static_assert(offsetof(GFxScale9GridInfo, unk178) == 0x178, "GFxScale9GridInfo layout");

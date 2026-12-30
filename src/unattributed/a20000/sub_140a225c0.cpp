@@ -51,17 +51,17 @@ extern "C" void sub_140a225c0(TeleportTravelState* state /* src: GUESS (low) */,
                               int mode /* src: GUESS (medium) */,
                               int code /* src: GUESS (low) */,
                               BSScript__Internal__VirtualMachine* newRef /* src: GUESS (medium) */) {
-    BSScript__Internal__VirtualMachine* oldRef = (BSScript__Internal__VirtualMachine*)state->unk18;  // src: GUESS (medium)
+    BSScript__Internal__VirtualMachine* oldRef = (BSScript__Internal__VirtualMachine*)state->virtualMachine;  // src: GUESS (medium)
     if (newRef != oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
-        state->unk18 = newRef;
+        state->virtualMachine = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((void (*)(void*, int))(*(BSScript__Internal__VirtualMachine_vtbl**)oldRef)->__vecDelDtor)(oldRef, 1);
     }
     state->startTime = BSPrecisionTimer_GetTimer();
     state->unk10 = _mm_cvttss_si64(_mm_setzero_ps());
-    if (state->unk18) {
+    if (state->virtualMachine) {
         state->isTeleporting = 1;
         state->stackID = code;
         BSTEventSource_BGSActorCellEvent_RegisterSink(&g_pPlayer->sinks, state);
@@ -99,7 +99,7 @@ extern "C" void sub_140a225c0(TeleportTravelState* state /* src: GUESS (low) */,
                 } else {
                     char buf[128] /* name src: FO4_PDB */;  // name was: msgBuf (GUESS medium)
                     crt_sprintf_s_18990(buf, 0x80, str_LatentPlayerMoverCouldNotFindDestination, *key);
-                    BSScript__Internal__VirtualMachine* msgTarget = (BSScript__Internal__VirtualMachine*)state->unk18;  // src: GUESS (medium)
+                    BSScript__Internal__VirtualMachine* msgTarget = (BSScript__Internal__VirtualMachine*)state->virtualMachine;  // src: GUESS (medium)
                     msgTarget->PostErrorToLogger_2(buf, state->stackID, 2);
                     state->isTeleporting = 0;
                 }

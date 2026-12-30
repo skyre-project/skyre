@@ -71,13 +71,13 @@ char* CombatPathingGoalPolicyFlank::sub_14089c9f0(Struct_140860ba0* other /* src
     SKD_FN(14089c9f0);
     CombatPathingGoalPolicyFlank* self /* src: GUESS (medium) */ = this;
     sub_140860ba0((BSTArrayAllocatorFunctor*)self, other);  // src: GUESS (low)
-    NiRefObject* oldPtr = (NiRefObject*)self->unk30;  // src: GUESS (medium)
+    NiRefObject* oldPtr = (NiRefObject*)self->flankingData;  // src: GUESS (medium)
     volatile Struct_14089c9f0_newPtr* newPtr = (Struct_14089c9f0_newPtr*)other->unk30;  // src: GUESS (medium)
     if ((volatile long*)oldPtr != &newPtr->unk00) {
         // Take a reference on the new target before dropping the old one.
         if (newPtr)
             _InterlockedIncrement((volatile long*)&newPtr->unk08);
-        *(volatile long**)&self->unk30 = &newPtr->unk00;
+        *(volatile long**)&self->flankingData = &newPtr->unk00;
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
@@ -115,5 +115,5 @@ void CombatPathingGoalPolicyFlank::SaveGame(BGSSaveGameBuffer* stream /* src: GU
     CombatPathingGoalPolicyFlank* self /* src: GUESS (medium) */ = this;
     // Base save first, then the sub-object at +0x30 is saved through the same stream.
     CombatPathingGoalPolicyFindTargetLocation_SaveGame(self, stream);
-    CombatObject_Save(stream, self->unk30);
+    CombatObject_Save(stream, self->flankingData);
 }

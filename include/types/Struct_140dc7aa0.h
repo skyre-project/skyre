@@ -12,12 +12,12 @@
 struct Struct_140dc7aa0 {
     unsigned char _pad_0[0x8];
     Struct_140dc7aa0* unk08;                  // 08
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t refCountAndFlags;                // 10  std::uint32_t  // src: GUESS (confidence: medium) (count is lowered, a high bit marks it as collector root)
     unsigned char _pad_14[0x4];
     Struct_140dc7aa0* unk18;                  // 18
 };
 
 static_assert(sizeof(Struct_140dc7aa0) == 0x20, "Struct_140dc7aa0 layout");
 static_assert(offsetof(Struct_140dc7aa0, unk08) == 0x08, "Struct_140dc7aa0 layout");
-static_assert(offsetof(Struct_140dc7aa0, unk10) == 0x10, "Struct_140dc7aa0 layout");
+static_assert(offsetof(Struct_140dc7aa0, refCountAndFlags) == 0x10, "Struct_140dc7aa0 layout");
 static_assert(offsetof(Struct_140dc7aa0, unk18) == 0x18, "Struct_140dc7aa0 layout");

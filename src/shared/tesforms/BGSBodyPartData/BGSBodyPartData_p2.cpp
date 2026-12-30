@@ -465,13 +465,13 @@ void BGSBodyPartData::CollectFlaggedParts(Struct_14038bca0* list__p) {
         do {
             Struct_14038bca0_part* part = (Struct_14038bca0_part*)*slot;  // src: GUESS (medium)
             if (part && (part->flags & 2) != 0) {
-                if (list->unk00) {
+                if (list->item) {
                     // One-time init of the MM heap before the first node allocation.
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     long long* node = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                     if (node) {
-                        *node = list->unk00;
+                        *node = list->item;
                         node[1] = 0;
                     } else {
                         node = nullptr;
@@ -479,7 +479,7 @@ void BGSBodyPartData::CollectFlaggedParts(Struct_14038bca0* list__p) {
                     node[1] = list->unk08;
                     list->unk08 = (long long)node;
                 }
-                list->unk00 = (long long)part;
+                list->item = (long long)part;
             }
             ++slot;
             --remaining;

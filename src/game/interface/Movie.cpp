@@ -220,26 +220,26 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
             Struct_1411b2050_bink* bink = (Struct_1411b2050_bink*)movie->binkHandle;  // src: GUESS (medium) Bink handle
             BinkDoFrame(bink);
             for (;;) {
-                unsigned tileIdx = player->unk0C;  // src: GUESS (medium) current tile index
+                unsigned tileIdx = player->currentTileIndex;  // src: GUESS (medium) current tile index
                 if (tileIdx >= player->unk18) break;
                 Mapped mapped;  // src: GUESS (medium) D3D11 mapped subresource
                 void** tex = (void**)player->unk38;
                 if (!BSGraphics_MapBuffer(BSGraphics_gRenderer, tex[tileIdx], 4, &mapped)) break;
                 unsigned tileW = player->unk24;  // src: GUESS (low) tile width
                 unsigned cols = (tileW != 0) + player->unk1C;  // src: GUESS (low) column count
-                unsigned tileRow = player->unk0C / cols;  // src: GUESS (low) tile row
-                unsigned tileCol = player->unk0C % cols;  // src: GUESS (low) tile column
+                unsigned tileRow = player->currentTileIndex / cols;  // src: GUESS (low) tile row
+                unsigned tileCol = player->currentTileIndex % cols;  // src: GUESS (low) tile column
                 unsigned tileH = player->unk34;  // src: GUESS (low) tile height
                 unsigned srcX = tileCol * tileH;  // src: GUESS (low) source X in video
                 unsigned srcY = tileRow * tileH;  // src: GUESS (low) source Y in video
                 if (tileCol < player->unk1C) tileW = player->unk34;
                 if (tileRow >= player->unk20) tileH = player->unk28;
-                ++player->unk0C;
+                ++player->currentTileIndex;
                 copyOk = BinkCopyToBufferRect(bink, mapped.pData, mapped.rowPitch, bink->unk04, 0, 0,
                                               srcX, srcY, tileW, tileH, 0x80003);
-                sub_14100e460(BSGraphics_gRenderer, ((void**)player->unk38)[player->unk0C - 1]);
+                sub_14100e460(BSGraphics_gRenderer, ((void**)player->unk38)[player->currentTileIndex - 1]);
             }
-            player->unk0C = 0;
+            player->currentTileIndex = 0;
             if (copyOk) ++((*(int*)&movie->copiedFrameCount));
             BinkNextFrame(movie->binkHandle);
             ++((*(int*)&movie->decodedFrameCount));

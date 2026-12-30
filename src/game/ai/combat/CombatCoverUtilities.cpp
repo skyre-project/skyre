@@ -192,7 +192,7 @@ bool CombatCoverUtilities::CheckCoverSafe(Struct_140815060* self /* src: GUESS (
     SKD_FN(140815060);
     bool result = true;  // src: GUESS (medium)
     // Range check first; the handle path only runs when the flag at +0x94 bit 1 is set.
-    if (!CombatCoverEdge_CheckCover(&self->unk10[0], &self->unk6C, ctx))
+    if (!CombatCoverEdge_CheckCover(&self->unk10[0], &self->locationX, ctx))
         return false;
     if ((((self->unk94) >> 1) & 1) != 0) {
         int handleId = self->unk68;  // src: GUESS (medium)
@@ -205,7 +205,7 @@ bool CombatCoverUtilities::CheckCoverSafe(Struct_140815060* self /* src: GUESS (
                 scale = Actor_GetSneakHeight((Actor*)target, false);
             else
                 scale = Actor_GetHeight((Actor*)target);
-            result = sub_140815cc0(&self->unk10[0], &self->unk6C, ctx, scale);
+            result = sub_140815cc0(&self->unk10[0], &self->locationX, ctx, scale);
         }
     }
     return result;

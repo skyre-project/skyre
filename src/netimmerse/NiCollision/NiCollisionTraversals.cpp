@@ -621,7 +621,7 @@ unsigned char NiCollisionTraversals::TestCollisions(float timeStep /* src: GUESS
         Struct_140f20e00* shapeB = (Struct_140f20e00*)collB->shapeB;  // src: GUESS (medium)
         if (shapeB) {
             // shape type 3 short-circuits to a hit without the detailed test
-            if (shapeA->unk34 == 3 || shapeB->unk34 == 3) {
+            if (shapeA->collisionType == 3 || shapeB->collisionType == 3) {
                 hit = 1;
             } else if (NiCollision_ProcessCollisionPair(timeStep, refA, refB, &hit) == 1)  // src: GUESS (low)
             {
@@ -647,8 +647,8 @@ int NiCollisionTraversals::TestCollisions_140f20ec0(float fTime /* src: GUESS (m
     Struct_140f20e00* shapeB = (Struct_140f20e00*)*(char**)((char*)objB->collisionTarget + 0x40);  // src: GUESS (medium)
     if (!shapeB)
         return NiCollisionTraversals_TestCollisionDataAndCollisions(fTime, objA, objB, outFlag);
-    int typeA = shapeA->unk34;  // src: GUESS (medium)
-    int typeB = shapeB->unk34;  // src: GUESS (medium)
+    int typeA = shapeA->collisionType;  // src: GUESS (medium)
+    int typeB = shapeB->collisionType;  // src: GUESS (medium)
     outFlag->hasCollision = 0;
     if (typeA == 3 || typeB == 3) {
         outFlag->hasCollision = 1;
@@ -1027,7 +1027,7 @@ unsigned char NiCollisionTraversals::Test_OBBvsABV(float fTime /* src: GUESS (me
     CollisionBvhNode* bodyA = refA->bvhRoot;  // src: GUESS (medium)
     Struct_140f22760* bodyB = 0;  // src: GUESS (medium)
     // both sub-objects must be populated (+0x60) to take the fast path
-    if (bodyA->worldVertices && (bodyB = refB->shape, bodyB->unk60)) {
+    if (bodyA->worldVertices && (bodyB = refB->shape, bodyB->worldVertices)) {
         ((void (*)(void*))NiCollisionData_UpdateWorldVertices)(bodyA);
         ((void (*)(void*))NiCollisionData_UpdateWorldVertices)(bodyB);
         reinterpret_cast<void (*)(void*, unsigned)>(NiCollisionData_CreateOBB)(bodyA, paramsA->unk1C);

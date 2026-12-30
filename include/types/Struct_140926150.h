@@ -12,9 +12,9 @@ struct Struct_140228290;
 
 struct Struct_140926150 {
     void* unk00;                              // 00
-    Struct_140228290* unk08;                  // 08
+    Struct_140228290* extraLists;             // 08  // src: GUESS (confidence: medium) (list of extra data the new entry is put in front of)
 };
 
 static_assert(sizeof(Struct_140926150) == 0x10, "Struct_140926150 layout");
 static_assert(offsetof(Struct_140926150, unk00) == 0x00, "Struct_140926150 layout");
-static_assert(offsetof(Struct_140926150, unk08) == 0x08, "Struct_140926150 layout");
+static_assert(offsetof(Struct_140926150, extraLists) == 0x08, "Struct_140926150 layout");

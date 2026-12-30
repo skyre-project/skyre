@@ -36,10 +36,10 @@ extern "C" char* sub_140da4f00(void* self, GASEnvironment* environment) {
     if (result) {
         GASObject_ctor_10f50((void**)colorTransform, environment);
         *(void**)colorTransform = GASColorTransformObject_vftable;
-        colorTransform->unk20 = GASColorTransformObject_vftable_GASObjectInterface;
+        colorTransform->objectInterface = GASColorTransformObject_vftable_GASObjectInterface;
         GRenderer_Cxform_ctor((char*)((Struct_140da4f00_v4*)colorTransform)->unk68);
         char* ref = (char*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x10);
-        GASObject_Set_proto(&colorTransform->unk20, (long long*)&environment->StringContext_pContext, ref);
+        GASObject_Set_proto(&colorTransform->objectInterface, (long long*)&environment->StringContext_pContext, ref);
         return (char*)colorTransform;
     }
     return result;

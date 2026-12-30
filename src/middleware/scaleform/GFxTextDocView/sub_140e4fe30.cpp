@@ -36,7 +36,7 @@ extern "C" char* sub_140e4fe30(GFxTextDocView* self /* src: GUESS (high) */, uns
         BSScaleformMovieLoadSubTask* obj;  // src: GUESS (medium)
         if (newObj) {
             sub_140e75ec0((char*)newObj);
-            GFxDrawingContext_ctor(&newObj->unk38);
+            GFxDrawingContext_ctor(&newObj->drawingContext);
             newObj->rangeStart = 0xBF800000u;
             newObj->flags = 0;
             newObj->rangeEnd = 0xBF800000u;

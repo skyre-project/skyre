@@ -42,7 +42,7 @@ struct GASSharedObject {
     // flat union member was: const GASSharedObject_vtbl* vtbl;             // classhdr: vtable access
 
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded object interface through which members are read and set)
     unsigned char _pad_28[0x40];
     uint64_t Name;                            // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
     uint64_t LocalPath;                       // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
@@ -52,6 +52,6 @@ struct GASSharedObject {
 };
 
 static_assert(sizeof(GASSharedObject) == 0x78, "GASSharedObject layout");
-static_assert(offsetof(GASSharedObject, unk20) == 0x20, "GASSharedObject layout");
+static_assert(offsetof(GASSharedObject, objectInterface) == 0x20, "GASSharedObject layout");
 static_assert(offsetof(GASSharedObject, Name) == 0x68, "GASSharedObject layout");
 static_assert(offsetof(GASSharedObject, LocalPath) == 0x70, "GASSharedObject layout");

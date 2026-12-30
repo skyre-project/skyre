@@ -22,9 +22,9 @@ extern "C" char DAT_1420cdda0[];
 extern "C" void** sub_140da7eb0(GASRectangleObject* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, environment);
     *(void**)self = DAT_141a31950;
-    self->unk20 = DAT_141a31998;
+    self->objectInterface = DAT_141a31998;
     Opaque_140da7eb0_v4* protoObj = (Opaque_140da7eb0_v4*)(GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0xf));
-    GASObject_Set_proto(&self->unk20, (long long*)&environment->StringContext_pContext, (char*)protoObj);
+    GASObject_Set_proto(&self->objectInterface, (long long*)&environment->StringContext_pContext, (char*)protoObj);
     GASRectangleObject_SetProperties_a9970(self, (char*)&environment->StringContext_pContext, DAT_1420cdda0);
     return (void**)self;
 }

@@ -3277,7 +3277,7 @@ unsigned int BSScript__Internal__VirtualMachine::GetPropertyValue_1414b3300(void
     bool ok = false;  // src: GUESS (medium) result of property get
     Struct_1414b40e0* object = (Struct_1414b40e0*)*objSlot;  // src: GUESS (medium) bound script object
     if (object) {
-        TypePtr typeInfo((Owner*)object->unk08);  // src: GUESS (medium) object's type info
+        TypePtr typeInfo((Owner*)object->typeInfo);  // src: GUESS (medium) object's type info
         PropInfo prop;  // src: GUESS (medium) resolved property record
         TypePtr outType(nullptr);  // src: GUESS (low) output type slot
         if (BSScript_Internal_VirtualMachine_GetProperty(this, &typeInfo.p, propName, &outType.p, (Rec*)&prop)) {

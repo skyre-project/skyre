@@ -1360,17 +1360,17 @@ void TESObjectREFR::GatherHavokSaveData(Struct_1402e1700* out__p) {
         ctx.cnt = 0;
         bhkWorld_DoObjectRec(cellData, (long long)&ctx, (void*)TESObjectREFR_GatherHavokSaveDataForCollisionObject);
         if (out->unk04 != 0) {
-            unsigned char flags = out->unk00;  // src: GUESS (medium)
+            unsigned char flags = out->saveFlags;  // src: GUESS (medium)
             if (out->unk08 == 0)
                 flags |= 1;
             else
                 flags |= 4;
-            out->unk00 = flags;
+            out->saveFlags = flags;
         }
-        if (out->unk0C != 0 || ctx.cnt != 0) out->unk00 |= 4;
+        if (out->unk0C != 0 || ctx.cnt != 0) out->saveFlags |= 4;
         TESObjectREFR* actor = nullptr;  // src: GUESS (medium)
         if (this->formType == 0x3E) actor = this;
-        if (actor && Actor_GetCharController(actor)) out->unk00 |= 0x10;
+        if (actor && Actor_GetCharController(actor)) out->saveFlags |= 0x10;
     }
 }
 

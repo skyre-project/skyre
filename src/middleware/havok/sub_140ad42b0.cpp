@@ -166,7 +166,7 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* self /* src: GUESS (medium) */, 
     }
     scale *= mul;
 
-    Struct_140ad42b0_sub50* sub50 = (Struct_140ad42b0_sub50*)*(char**)&((Struct_140ad5030*)(*context))->unk50;
+    Struct_140ad42b0_sub50* sub50 = (Struct_140ad42b0_sub50*)*(char**)&((Struct_140ad5030*)(*context))->characterSetup;
     Struct_140ad42b0_sub40* sub40 = sub50->characterData;
     DataDesc* desc = (DataDesc*)sub40->description;
     int64_t count = desc->count;
@@ -194,7 +194,7 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* self /* src: GUESS (medium) */, 
                 cinfo.vec_20 = offsetVec;
                 cinfo.vec_30 = *hkbContext_getWorldUpWS(context);
                 Struct_140ad5030* r = (Struct_140ad5030*)*context;
-                Struct_140ad42b0_s50* s50 = (Struct_140ad42b0_s50*)r->unk50;
+                Struct_140ad42b0_s50* s50 = (Struct_140ad42b0_s50*)r->characterSetup;
                 Struct_140ad42b0_s40* s40 = s50->characterData;
                 cinfo.vec_40 = *(__m128*)&s40->modelUpAxis;
                 cinfo.field_50 = desc->f28;

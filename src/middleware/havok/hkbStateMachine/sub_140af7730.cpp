@@ -260,5 +260,5 @@ extern "C" void sub_140af7730(hkbStateMachine* self, int idx, Struct_140c40020* 
     }
     self->activeTransitions.size = newCount;
     *(unsigned char*)&self->stateOrTransitionChanged = 1;
-    graph->unk12E = 1;
+    graph->hasStateChanged = 1;
 }

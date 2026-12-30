@@ -14,7 +14,7 @@ extern "C" Struct_1410f34f0* sub_1410f9ab0(Struct_1410f34f0* self /* src: GUESS 
     self->unk10 = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
     self->unk20 = 0;
     self->unk28 = 0;
-    self->unk30 = 0;
+    self->vertexCount = 0;
     self->unk38 = 0;
     self->unk40 = 0;
     self->unk48 = 0;
@@ -27,7 +27,7 @@ extern "C" Struct_1410f34f0* sub_1410f9ab0(Struct_1410f34f0* self /* src: GUESS 
     self->unk70 = 0;
     self->unk78 = 0;
     self->unk7C = 0x80000000u;
-    self->unk1C0 = _InterlockedExchangeAdd(&DAT_14333acf8, 1);
+    self->instanceId = _InterlockedExchangeAdd(&DAT_14333acf8, 1);
     hkgpConvexHullImpl_reset(self, 0);
     return self;
 }

@@ -19,7 +19,7 @@ extern "C" unsigned int sub_140d14290(GASObject* self, void* stringContext, void
     unsigned char result;
     if (((unsigned char (*)(GASObject*, void*, void*, unsigned short*))self->vtbl->Unk_05)(self, stringContext, name, &propFlags)) {
         ((unsigned char*)&propFlags)[1] = flags;
-        GASStringHash_GASMember_Set((char*)&self->unk18, name, &propFlags);
+        GASStringHash_GASMember_Set((char*)&self->members, name, &propFlags);
         result = 1;
     } else {
         result = 0;

@@ -228,13 +228,13 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
             ActorAmmoRecord* rec = (ActorAmmoRecord*)AllocN(0x18);  // src: GUESS (low)
             outEntry = rec;
             if (rec) {
-                rec->unk00 = 0;
+                rec->ammo = 0;
                 rec->unk08 = 0;
-                rec->unk10 = 0;
+                rec->countDelta = 0;
             }
         }
         if (entry) {
-            outEntry->unk00 = entry->item;
+            outEntry->ammo = entry->item;
             Struct_1402355e0_src* srcHead = (Struct_1402355e0_src*)entry->extraLists;
             if (srcHead && srcHead->head) {
                 InventoryChanges* dst = (InventoryChanges*)AllocN(0x10);
@@ -258,16 +258,16 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                     }
                     *(void**)&dst->entryList = first;
                 }
-                outEntry->unk10 = entry->countDelta;
+                outEntry->countDelta = entry->countDelta;
             }
         } else if (bestAmmo) {
-            outEntry->unk00 = bestAmmo;
+            outEntry->ammo = bestAmmo;
             TESObjectREFR* countOwnerRef = inventory->owner;
             char* countContainer = countOwnerRef ? (char*)countOwnerRef->GetContainer() : nullptr;
             int cnt = TESContainer_GetObjectCount(countContainer, bestAmmo);
             if (cnt < 0)
                 cnt = -cnt;
-            outEntry->unk10 = cnt;
+            outEntry->countDelta = cnt;
         }
     }
     core1_tlsAllocTag = savedTag;

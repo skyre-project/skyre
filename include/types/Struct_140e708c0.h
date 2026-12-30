@@ -11,7 +11,7 @@
 struct Struct_140e6f050;
 
 struct Struct_140e708c0 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t next;                             // 00  std::int64_t  // src: GUESS (confidence: medium) (first link of the ring that new batches are put behind)
     int64_t unk08;                            // 08  std::int64_t
     Struct_140e6f050* unk10;                  // 10
     void* unk18;                              // 18
@@ -20,7 +20,7 @@ struct Struct_140e708c0 {
 };
 
 static_assert(sizeof(Struct_140e708c0) == 0xFE8, "Struct_140e708c0 layout");
-static_assert(offsetof(Struct_140e708c0, unk00) == 0x00, "Struct_140e708c0 layout");
+static_assert(offsetof(Struct_140e708c0, next) == 0x00, "Struct_140e708c0 layout");
 static_assert(offsetof(Struct_140e708c0, unk08) == 0x08, "Struct_140e708c0 layout");
 static_assert(offsetof(Struct_140e708c0, unk10) == 0x10, "Struct_140e708c0 layout");
 static_assert(offsetof(Struct_140e708c0, unk18) == 0x18, "Struct_140e708c0 layout");

@@ -11,11 +11,11 @@
 
 struct Struct_140131480 {
     void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* end;                                // 08  // src: GUESS (confidence: medium) (new element is built there, then it is advanced)
     uint64_t unk10;                           // 10  std::uint64_t
 };
 
 static_assert(sizeof(Struct_140131480) == 0x18, "Struct_140131480 layout");
 static_assert(offsetof(Struct_140131480, unk00) == 0x00, "Struct_140131480 layout");
-static_assert(offsetof(Struct_140131480, unk08) == 0x08, "Struct_140131480 layout");
+static_assert(offsetof(Struct_140131480, end) == 0x08, "Struct_140131480 layout");
 static_assert(offsetof(Struct_140131480, unk10) == 0x10, "Struct_140131480 layout");

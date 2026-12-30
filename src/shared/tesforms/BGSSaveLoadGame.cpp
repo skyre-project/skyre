@@ -1000,7 +1000,7 @@ unsigned BGSSaveLoadGame::CheckInitialData(NiBinaryStream* readCtx /* src: GUESS
             ReferenceInitialData_GetOriginalLocationCellAndWorld((char*)&locInfo, (void**)&slotOut.p, (void**)&slot35.p);
             if (slotOut.p && TES_IsCellLoaded(g_tes, (TESObjectCELL*)slotOut.p, 0)) {
                 BGSConstructFormsInAllFilesMap_AddReference_fb910((char*)&this->reconstructFormsMap, slotOut.p, formId, 0);
-                rec->unk20 |= 0xa;
+                rec->recordFlags |= 0xa;
             }
             BGSSaveLoadFormIDMap_Swap((char*)saveCtx, (char*)&this->formIDMap);
             return consumed;  // src: GUESS (low)
@@ -1059,14 +1059,14 @@ unsigned BGSSaveLoadGame::CheckInitialData(NiBinaryStream* readCtx /* src: GUESS
                     if (created)
                         rec->form = created;
                     else
-                        rec->unk20 |= 1;
+                        rec->recordFlags |= 1;
                 } else if (refKind == 6 && !form) {
                     ReferenceInitialData_GetOriginalLocationCellAndWorld((char*)&locInfo, (void**)&slot35.p, (void**)&slot37.p);
                     if (slot35.p)
                         BGSConstructFormsInAllFilesMap_AddReference_fb910((char*)&this->reconstructFormsMap, slot35.p, formId, 0);
                     else
                         BGSConstructFormsInAllFilesMap_AddReference_fba60((char*)&this->reconstructFormsMap, slot37.p, locInfo.fc, locInfo.f10, formId, 0);
-                    rec->unk20 |= 0xa;
+                    rec->recordFlags |= 0xa;
                 }
                 return consumed;  // src: GUESS (low)
             }
@@ -1079,7 +1079,7 @@ unsigned BGSSaveLoadGame::CheckInitialData(NiBinaryStream* readCtx /* src: GUESS
             SaveGameWarning(
                 "CELLS: Worldspace or Cell %08X could not be found while loading a %s reference.  Its loading will be skipped.",
                 locInfo.cell, refKind == 5 ? "created" : "moved");
-            rec->unk20 |= 1;
+            rec->recordFlags |= 1;
             skipQueue = true;
         } else {
             BGSSaveLoadReferencesMap_AddReference((char*)&this->references, locInfo.cell, formId, locInfo.pos);

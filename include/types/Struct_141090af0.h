@@ -11,10 +11,10 @@
 
 struct Struct_141090af0 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* wrapper;                            // 10  // src: GUESS (confidence: medium) (engine object belonging to the physics shape, linked and saved)
     void* unk18;                              // 18
 };
 
 static_assert(sizeof(Struct_141090af0) == 0x20, "Struct_141090af0 layout");
-static_assert(offsetof(Struct_141090af0, unk10) == 0x10, "Struct_141090af0 layout");
+static_assert(offsetof(Struct_141090af0, wrapper) == 0x10, "Struct_141090af0 layout");
 static_assert(offsetof(Struct_141090af0, unk18) == 0x18, "Struct_141090af0 layout");

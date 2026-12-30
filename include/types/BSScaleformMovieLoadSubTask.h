@@ -13,7 +13,7 @@
 struct BSScaleformMovieLoadSubTask {
     void* unk00;                              // 00
     unsigned char _pad_8[0x30];
-    void* unk38;                              // 38
+    void* drawingContext;                     // 38  // src: GUESS (confidence: medium) (embedded drawing context built and destroyed with the highlighter)
     unsigned char _pad_40[0x8];
     void* unk48;                              // 48
     unsigned char _pad_50[0x20];
@@ -29,7 +29,7 @@ struct BSScaleformMovieLoadSubTask {
 
 static_assert(sizeof(BSScaleformMovieLoadSubTask) == 0x108, "BSScaleformMovieLoadSubTask layout");
 static_assert(offsetof(BSScaleformMovieLoadSubTask, unk00) == 0x00, "BSScaleformMovieLoadSubTask layout");
-static_assert(offsetof(BSScaleformMovieLoadSubTask, unk38) == 0x38, "BSScaleformMovieLoadSubTask layout");
+static_assert(offsetof(BSScaleformMovieLoadSubTask, drawingContext) == 0x38, "BSScaleformMovieLoadSubTask layout");
 static_assert(offsetof(BSScaleformMovieLoadSubTask, unk48) == 0x48, "BSScaleformMovieLoadSubTask layout");
 static_assert(offsetof(BSScaleformMovieLoadSubTask, unk70) == 0x70, "BSScaleformMovieLoadSubTask layout");
 static_assert(offsetof(BSScaleformMovieLoadSubTask, unk98) == 0x98, "BSScaleformMovieLoadSubTask layout");

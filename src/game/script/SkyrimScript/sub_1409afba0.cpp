@@ -72,7 +72,7 @@ extern "C" void sub_1409afba0(Struct_1409af850* self /* src: GUESS (high) */) {
     Entry* entries = (Entry*)self->unk40;  // src: GUESS (medium) (entry array base)
     uint32_t cap;  // src: GUESS (medium) (remaining entry count)
     if (entries) {
-        cap = self->unk24;
+        cap = self->capacity;
         if (cap) {
             do {
                 --cap;
@@ -88,10 +88,10 @@ extern "C" void sub_1409afba0(Struct_1409af850* self /* src: GUESS (high) */) {
                 }
                 ++entries;
             } while (cap);
-            cap = self->unk24;
+            cap = self->capacity;
         }
     } else {
-        self->unk24 = 0;
+        self->capacity = 0;
         cap = 0;
     }
     self->unk28 = cap;

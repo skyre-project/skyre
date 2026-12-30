@@ -36,9 +36,9 @@ struct GASSelectionCtorFunction {
     const GASSelectionCtorFunction_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded object interface that gets the constant members)
 };
 
 static_assert(sizeof(GASSelectionCtorFunction) == 0x28, "GASSelectionCtorFunction layout");
 static_assert(offsetof(GASSelectionCtorFunction, __vftable) == 0x00, "GASSelectionCtorFunction layout");
-static_assert(offsetof(GASSelectionCtorFunction, unk20) == 0x20, "GASSelectionCtorFunction layout");
+static_assert(offsetof(GASSelectionCtorFunction, objectInterface) == 0x20, "GASSelectionCtorFunction layout");

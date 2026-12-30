@@ -42,7 +42,7 @@ struct GFxDrawingContext {
     unsigned char _pad_58[0x5];
     char PathPacker_NewShape;                 // 5D  // src: SCALEFORM_SDK +0x5D (old: unk5D)
     unsigned char _pad_5E[0x2];
-    unsigned char unk60[0x8];                 // 60
+    unsigned char fillStyle[0x8];             // 60  // src: GUESS (confidence: medium) (embedded fill style built, set and destroyed)
     int32_t FillStyle_RawColor;               // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
     unsigned char _pad_6C[0x2C];
     void* LineStyle;                          // 98  // src: SCALEFORM_SDK +0x98 (old: unk98)
@@ -75,5 +75,5 @@ static_assert(offsetof(GFxDrawingContext, LineStyle) == 0x98, "GFxDrawingContext
 static_assert(offsetof(GFxDrawingContext, NewShapeFlag) == 0xB8, "GFxDrawingContext layout");
 static_assert(offsetof(GFxDrawingContext, FreshLineStyle) == 0xB9, "GFxDrawingContext layout");
 static_assert(offsetof(GFxDrawingContext, PathPacker_Fill1) == 0x1C, "GFxDrawingContext layout");
-static_assert(offsetof(GFxDrawingContext, unk60) == 0x60, "GFxDrawingContext layout");
+static_assert(offsetof(GFxDrawingContext, fillStyle) == 0x60, "GFxDrawingContext layout");
 static_assert(offsetof(GFxDrawingContext, FillStyle_RawColor) == 0x68, "GFxDrawingContext layout");

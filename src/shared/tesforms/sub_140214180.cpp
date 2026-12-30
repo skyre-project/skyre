@@ -31,7 +31,7 @@ extern "C" __int64 sub_140214180(Struct_140214180* self, NiNode* rootNode /* src
     // one-time init hook, gated by allowInit and global flags
     if (allowInit && g_TESForm_InitDataBlockAndDispatch_flag_2[0] && !g_Static_Shutdown_BSTArrayBase)
         BGSSceneInfo_CollectAddonNodeData(self);
-    self->unk08 = 0;
+    self->stats = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
@@ -39,7 +39,7 @@ extern "C" __int64 sub_140214180(Struct_140214180* self, NiNode* rootNode /* src
     self->unk30 = 0;
     self->unk38 = 0;
     self->unk40 = 0;
-    __int64 dispatchResult = BGSSceneInfo_CollectObjectData(self, (long long*)rootNode, (char*)&*(long long*)&self->unk08, flags, 0);  // src: GUESS (low)
+    __int64 dispatchResult = BGSSceneInfo_CollectObjectData(self, (long long*)rootNode, (char*)&*(long long*)&self->stats, flags, 0);  // src: GUESS (low)
     // release path only when the global flag is set
     if (g_TESForm_InitDataBlockAndDispatch_flag[0]) {
         char* mgr = sub_1402165f0();  // src: GUESS (medium)

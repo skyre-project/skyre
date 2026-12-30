@@ -211,7 +211,7 @@ void BSiStateTaggingGenerator::getChildren(Opaque_140bb56a0_context* context /* 
     SKD_FN(140bb56a0);
     if (this->defaultGenerator) {
         // arrSlot holds a pointer to the array object; grow it when empty
-        Struct_140bb56a0_arrObj* arrObj = (Struct_140bb56a0_arrObj*)arrSlot->unk00;  // src: GUESS (medium)
+        Struct_140bb56a0_arrObj* arrObj = (Struct_140bb56a0_arrObj*)arrSlot->childArray;  // src: GUESS (medium)
         unsigned elemCount = arrObj->unk0C & 0x3fffffff;  // src: GUESS (medium)
         if (elemCount < 1) {
             unsigned doubled = elemCount + elemCount;  // src: GUESS (medium)
@@ -219,8 +219,8 @@ void BSiStateTaggingGenerator::getChildren(Opaque_140bb56a0_context* context /* 
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arrObj, newCapacity, 0x10);
         }
         arrObj->unk08 = 1;
-        *(void**)(*(char**)(arrSlot->unk00)) = this->defaultGenerator;
-        ((Struct_140bb56a0_unk00*)(*(char**)(arrSlot->unk00)))->unk0A = 1;
+        *(void**)(*(char**)(arrSlot->childArray)) = this->defaultGenerator;
+        ((Struct_140bb56a0_unk00*)(*(char**)(arrSlot->childArray)))->unk0A = 1;
         arrSlot->unk0A = 1;
     }
 }

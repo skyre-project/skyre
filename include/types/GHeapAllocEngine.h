@@ -26,7 +26,7 @@ struct GHeapAllocEngine {
     unsigned char _pad_40[0x610];
     uint64_t Allocator_Bin_FreeBlocks;        // 650  // src: SCALEFORM_SDK +0x650 (old: unk650)
     void* SegmentList;                        // 658  // src: SCALEFORM_SDK +0x658 (old: unk658)
-    void* unk660;                             // 660
+    void* firstSegment;                       // 660  // src: GUESS (confidence: medium) (start of the loop over the segment list)
     void* unk668;                             // 668
     void* unk670;                             // 670
     void* unk678;                             // 678
@@ -74,7 +74,7 @@ static_assert(offsetof(GHeapAllocEngine, Allocator_MinAlignShift) == 0x28, "GHea
 static_assert(offsetof(GHeapAllocEngine, Allocator_Bin_ListBin1_Mask) == 0x38, "GHeapAllocEngine layout");
 static_assert(offsetof(GHeapAllocEngine, Allocator_Bin_FreeBlocks) == 0x650, "GHeapAllocEngine layout");
 static_assert(offsetof(GHeapAllocEngine, SegmentList) == 0x658, "GHeapAllocEngine layout");
-static_assert(offsetof(GHeapAllocEngine, unk660) == 0x660, "GHeapAllocEngine layout");
+static_assert(offsetof(GHeapAllocEngine, firstSegment) == 0x660, "GHeapAllocEngine layout");
 static_assert(offsetof(GHeapAllocEngine, unk668) == 0x668, "GHeapAllocEngine layout");
 static_assert(offsetof(GHeapAllocEngine, unk670) == 0x670, "GHeapAllocEngine layout");
 static_assert(offsetof(GHeapAllocEngine, unk678) == 0x678, "GHeapAllocEngine layout");

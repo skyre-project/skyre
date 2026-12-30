@@ -17,7 +17,7 @@ extern "C" void* sub_140d928b0(Struct_140d911e0* owner /* src: GUESS (medium) */
     long long lookupIndex = FindNearestRangeIndex(owner, index);  // src: GUESS (low)
     result->unk00 = owner;
     if (lookupIndex >= 0) {
-        unsigned long long count = (unsigned long long)owner->unk08;  // src: GUESS (medium)
+        unsigned long long count = (unsigned long long)owner->rangeCount;  // src: GUESS (medium)
         if ((unsigned long long)lookupIndex < count)
             result->lookupIndex = (unsigned long long)lookupIndex;
         else

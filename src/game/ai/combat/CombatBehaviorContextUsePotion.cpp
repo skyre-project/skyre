@@ -56,6 +56,6 @@ Struct_1408d0b00* CombatBehaviorContextUsePotion::Construct_1408d7c70(Struct_140
     Struct_1408d0b00* self /* src: GUESS (medium) */ = (Struct_1408d0b00*)this;
     CombatBehaviorContextMagic_ctor(self, (CombatInventoryItemMagicT*)src);  // src: GUESS (low)
     // copy the source's slot 2 into self's slot 4 after InitState
-    self->unk20 = src->unk10;
+    self->unk20 = src->item;
     return self;  // src: GUESS (low)
 }

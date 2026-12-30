@@ -211,11 +211,11 @@ extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium
         col_group = info_out & 0xFFFF0000;
     } else {
         Struct_1405cc430* col_mgr = (Struct_1405cc430*)bhkCollisionFilter_pInstance;
-        uint32_t next_id = (uint16_t)(col_mgr->unk4C + 1);
-        col_mgr->unk4C = next_id;
+        uint32_t next_id = (uint16_t)(col_mgr->lastCollisionGroup + 1);
+        col_mgr->lastCollisionGroup = next_id;
         if (next_id == 0) {
             next_id = 10;
-            col_mgr->unk4C = 10;
+            col_mgr->lastCollisionGroup = 10;
         }
         col_group = next_id << 16;
     }

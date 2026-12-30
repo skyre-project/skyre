@@ -39,10 +39,10 @@ extern "C" long long sub_1410b6460(hkBallSocketChainCinfo* self /* src: GUESS (m
     int componentSize;
 
     (*(void (**)(void*))((char*)((*(Struct_1410b6460_unk00**)self))->unk20))((void*)self);
-    ReadVector4ArrayEndianAware(stream, (void*)&self->unk38);
+    ReadVector4ArrayEndianAware(stream, (void*)&self->pivots);
     unk08 = (hkpBallSocketChainData*)(long long)self->unk08;
     for (i = 0; i < self->unk40; i += 2)
-        hkpBallSocketChainData_addConstraintInfoInBodySpace(unk08, (void*)&((Struct_1410b6460_a2_el*)self->unk38)[i], (void*)&((Struct_1410b6460_a2_el*)self->unk38)[(i + 1)]);
+        hkpBallSocketChainData_addConstraintInfoInBodySpace(unk08, (void*)&((Struct_1410b6460_a2_el*)self->pivots)[i], (void*)&((Struct_1410b6460_a2_el*)self->pivots)[(i + 1)]);
     text = stream->iStr;
     componentSize = 4;
     bytesRead = (((int (*)(void*, void*, int, int*, int))text->_readFn))(text, (void*)&unk08->damping, 4, &componentSize, 1);

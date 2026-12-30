@@ -14,12 +14,12 @@ struct RelRef {  // src: GUESS (medium)
 }
 extern "C" volatile long** sub_140ee9eb0(Struct_140ee9eb0* slotArray /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     // Bounds check against the element count at +0x14.
-    if (index < slotArray->unk14) {
-        volatile long* refObj = ((volatile long**)slotArray->unk08)[(size_t)index];  // src: GUESS (medium)
+    if (index < slotArray->entryCount) {
+        volatile long* refObj = ((volatile long**)slotArray->entries)[(size_t)index];  // src: GUESS (medium)
         if (refObj) {
             _InterlockedIncrement(refObj + 2);
         }
-        volatile long** slot = &((volatile long**)slotArray->unk08)[(size_t)index];  // src: GUESS (medium)
+        volatile long** slot = &((volatile long**)slotArray->entries)[(size_t)index];  // src: GUESS (medium)
         NiRefObject* oldObj = (NiRefObject*)*slot;  // src: GUESS (medium)
         if (oldObj) {
             *slot = 0;
@@ -30,9 +30,9 @@ extern "C" volatile long** sub_140ee9eb0(Struct_140ee9eb0* slotArray /* src: GUE
             --slotArray->unk18;
         }
         // Shrink the count if the removed slot was the last one.
-        unsigned int newCount = slotArray->unk14 - 1;  // src: GUESS (medium)
+        unsigned int newCount = slotArray->entryCount - 1;  // src: GUESS (medium)
         if (index == newCount) {
-            slotArray->unk14 = newCount;
+            slotArray->entryCount = newCount;
         }
         *outRef = refObj;
         if (refObj) {

@@ -15,9 +15,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GVClass_141a2d440* sub_140d74fe0(GVClass_141a2d440* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     ((void**)self)[0] = GSemaphoreWaitableIncrement_vftable;
-    self->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
+    self->acquireInterface = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
     Scaleform_Waitable_RemoveWaitHandler(self->unk20, (void*)sub_140d75f10, self);
-    self->unk18 = GAcquireInterface_vftable;
+    self->acquireInterface = GAcquireInterface_vftable;
     GWaitable_dtor(self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

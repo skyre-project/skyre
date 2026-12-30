@@ -73,7 +73,7 @@ void TESWeather::MakeDefault() {
     *(uint32_t*)&this->fogData.nightMax = 0x3F800000;
     *(uint32_t*)&this->fogData.dayMax = 0x3F800000;
     this->unk708 = 0x846C66;
-    this->unk698 = 0x846C66;
+    this->skyUpperSunriseColor = 0x846C66;
     this->unk70C = 0x71533E;
     this->unk69C = 0x71533E;
     this->unk710 = 0x846D66;

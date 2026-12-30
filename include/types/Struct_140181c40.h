@@ -11,9 +11,9 @@
 
 struct Struct_140181c40 {
     void* unk00;                              // 00
-    Struct_140181c40* unk08;                  // 08
+    Struct_140181c40* next;                   // 08  // src: GUESS (confidence: medium) (link followed while walking the list of crimes)
 };
 
 static_assert(sizeof(Struct_140181c40) == 0x10, "Struct_140181c40 layout");
 static_assert(offsetof(Struct_140181c40, unk00) == 0x00, "Struct_140181c40 layout");
-static_assert(offsetof(Struct_140181c40, unk08) == 0x08, "Struct_140181c40 layout");
+static_assert(offsetof(Struct_140181c40, next) == 0x08, "Struct_140181c40 layout");

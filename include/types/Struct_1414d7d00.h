@@ -12,12 +12,12 @@
 struct Struct_1414d7d00 {
     unsigned char _pad_0[0x8];
     Struct_1414d7d00* next;                   // 08  // src: FO4_PDB (confidence: medium) BSScript::UnlinkedTypes::InstructionStream::ArgumentSeqElem::pNext (old: unk08)
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t entryCount;                      // 10  std::uint32_t  // src: GUESS (confidence: medium) (number of instructions in this chunk of the list)
     unsigned char _pad_14[0x4];
     void* unk18;                              // 18
 };
 
 static_assert(sizeof(Struct_1414d7d00) == 0x20, "Struct_1414d7d00 layout");
 static_assert(offsetof(Struct_1414d7d00, next) == 0x08, "Struct_1414d7d00 layout");
-static_assert(offsetof(Struct_1414d7d00, unk10) == 0x10, "Struct_1414d7d00 layout");
+static_assert(offsetof(Struct_1414d7d00, entryCount) == 0x10, "Struct_1414d7d00 layout");
 static_assert(offsetof(Struct_1414d7d00, unk18) == 0x18, "Struct_1414d7d00 layout");

@@ -355,7 +355,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Construct(
     *(char**)&this->pendingObstacles = newChild;
     if (oldChild && _InterlockedExchangeAdd((volatile long*)oldChild, -1) == 1) {
       BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)oldChild)->location));
-      BSTArray_dtor_12bf0(&oldChild->unk08);
+      BSTArray_dtor_12bf0(&oldChild->obstacleCapacity);
       CALL(operator_delete_sized(oldChild, 0x2F8));
     }
   }
@@ -382,7 +382,7 @@ void MovementPlannerAgentNavmeshBounds::Destruct() {
     Struct_14122d340* sharedB = this->pendingObstacles;  // src: GUESS (low)
     if (sharedB && _InterlockedExchangeAdd((volatile long*)sharedB, -1) == 1) {
         BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)sharedB)->location));
-        BSTArray_dtor_12bf0(&sharedB->unk08);
+        BSTArray_dtor_12bf0(&sharedB->obstacleCapacity);
         operator_delete_sized(sharedB, 0x2f8);
     }
     IPipelineStageInterface_dtor(&this->__vftable_IMovementPathManagerAgent_);
@@ -660,7 +660,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Destruct_1
     Struct_14122d340* refObjB /* src: GUESS (low) */ = this->pendingObstacles;
     if (refObjB && _InterlockedExchangeAdd((volatile long*)refObjB, -1) == 1) {
         BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)refObjB)->location));
-        BSTArray_dtor_12bf0(&refObjB->unk08);
+        BSTArray_dtor_12bf0(&refObjB->obstacleCapacity);
         operator_delete_sized(refObjB, 0x2f8);
     }
     IPipelineStageInterface_dtor((void**)&this->__vftable_IMovementPathManagerAgent_);

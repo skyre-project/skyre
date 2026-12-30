@@ -47,7 +47,7 @@ struct hkbClosestLocalFrameCollector : public hkLocalFrameCollector {
     unsigned char _pad_72[0x6];
     float unk78;                              // 78
     unsigned char _pad_7C[0x4];
-    void* unk80;                              // 80
+    void* namePattern;                        // 80  // src: GUESS (confidence: medium) (text with optional wildcard compared with the frame name)
     int64_t unk88;                            // 88
 };
 
@@ -64,5 +64,5 @@ static_assert(offsetof(hkbClosestLocalFrameCollector, unk60) == 0x60, "hkbCloses
 static_assert(offsetof(hkbClosestLocalFrameCollector, unk68) == 0x68, "hkbClosestLocalFrameCollector layout");
 static_assert(offsetof(hkbClosestLocalFrameCollector, unk70) == 0x70, "hkbClosestLocalFrameCollector layout");
 static_assert(offsetof(hkbClosestLocalFrameCollector, unk78) == 0x78, "hkbClosestLocalFrameCollector layout");
-static_assert(offsetof(hkbClosestLocalFrameCollector, unk80) == 0x80, "hkbClosestLocalFrameCollector layout");
+static_assert(offsetof(hkbClosestLocalFrameCollector, namePattern) == 0x80, "hkbClosestLocalFrameCollector layout");
 static_assert(offsetof(hkbClosestLocalFrameCollector, unk88) == 0x88, "hkbClosestLocalFrameCollector layout");

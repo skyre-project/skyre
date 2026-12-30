@@ -125,7 +125,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
     // global cache: release its array entries, then the array itself
     Struct_1408514f0* cache = (Struct_1408514f0*)CombatMagicEffectDataManager_pInstance;  // src: GUESS (medium)
     if (cache) {
-        Struct_1408514f0_arr* arr = (Struct_1408514f0_arr*)cache->unk30;  // src: GUESS (medium)
+        Struct_1408514f0_arr* arr = (Struct_1408514f0_arr*)cache->entries;  // src: GUESS (medium)
         if (arr) {
             unsigned remaining = cache->unk14;  // src: GUESS (medium)
             if (remaining) {
@@ -137,12 +137,12 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
                     }
                     ++arr;
                 } while (remaining);
-                arr = (Struct_1408514f0_arr*)cache->unk30;
+                arr = (Struct_1408514f0_arr*)cache->entries;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
-            cache->unk30 = 0;
+            cache->entries = 0;
         }
         cache->unk14 = 0;
         cache->unk18 = 0;

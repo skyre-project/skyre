@@ -257,7 +257,7 @@ void LocalMapMenu::ResetMarkers() {
     }
 
     if ((menu->markerDataType & 0x8F) == 7) {
-        GFxValue_ObjectInterface_RemoveElements(menu->markerDataInterface, (char*)menu->unk28, 0, -1);
+        GFxValue_ObjectInterface_RemoveElements(menu->markerDataInterface, (char*)menu->markerDataHandle, 0, -1);
     }
 
     if (!menu->isLocalMapShown)
@@ -533,7 +533,7 @@ after_markers:
 
     if ((menu->markerDataType & 0x8F) == 7) {
         unsigned int total = menu->markerCount;
-        GFxValue_ObjectInterface_SetArraySize((long long)menu->markerDataInterface, menu->unk28, total * 3);
+        GFxValue_ObjectInterface_SetArraySize((long long)menu->markerDataInterface, menu->markerDataHandle, total * 3);
         unsigned int i = 0;
         if (menu->markerCount) {
             unsigned int slotIdx = 2;
@@ -546,7 +546,7 @@ after_markers:
                 vName.unk0 = nullptr;
                 vName.type = 4;
                 vName.str = nameStr;
-                GFxValue_ObjectInterface_SetElement((long long*)menu->markerDataInterface, menu->unk28, slotIdx - 2, (__int64)&vName);
+                GFxValue_ObjectInterface_SetElement((long long*)menu->markerDataInterface, menu->markerDataHandle, slotIdx - 2, (__int64)&vName);
                 if (vName.type & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(vName.unk0, (char*)&vName, (int*)vName.raw);
                 }
@@ -556,7 +556,7 @@ after_markers:
                 vType.unk0 = nullptr;
                 vType.type = 3;
                 vType.num = mType;
-                GFxValue_ObjectInterface_SetElement((long long*)menu->markerDataInterface, menu->unk28, slotIdx - 1, (__int64)&vType);
+                GFxValue_ObjectInterface_SetElement((long long*)menu->markerDataInterface, menu->markerDataHandle, slotIdx - 1, (__int64)&vType);
                 if (vType.type & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(vType.unk0, (char*)&vType, (int*)vType.raw);
                 }
@@ -566,7 +566,7 @@ after_markers:
                 vFlag.unk0 = nullptr;
                 vFlag.type = 2;
                 vFlag.b = flag;
-                GFxValue_ObjectInterface_SetElement((long long*)menu->markerDataInterface, menu->unk28, slotIdx, (__int64)&vFlag);
+                GFxValue_ObjectInterface_SetElement((long long*)menu->markerDataInterface, menu->markerDataHandle, slotIdx, (__int64)&vFlag);
                 if (vFlag.type & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(vFlag.unk0, (char*)&vFlag, (int*)vFlag.raw);
                 }

@@ -7,12 +7,12 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 // Clamped element move on a count-bearing array object, then decrement of its count field.
 extern "C" void sub_1409cc8b0(Struct_1409cc8b0* arr /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     // Count field lives at +0x10; the data pointer is the first qword.
-    int usedCount = arr->unk10;  // src: GUESS (medium)
+    int usedCount = arr->entryCount;  // src: GUESS (medium)
     unsigned int tail = (unsigned int)usedCount - (unsigned int)index - count;  // src: GUESS (medium)
     unsigned int moveCount = count;  // src: GUESS (medium)
     // Clamp so the move never reads past the end of the used range.
     if (tail < count)
         moveCount = tail;
-    BSTArrayBase_MoveItems(&arr->unk10, (char*)arr->unk00, index, usedCount - (int)moveCount, moveCount, 8);
-    arr->unk10 -= (int)count;
+    BSTArrayBase_MoveItems(&arr->entryCount, (char*)arr->unk00, index, usedCount - (int)moveCount, moveCount, 8);
+    arr->entryCount -= (int)count;
 }

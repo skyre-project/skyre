@@ -6,6 +6,6 @@
 // Struct_1405068c0_a0: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1405068c0_a0 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* next;                         // 18  // src: GUESS (confidence: medium) (link followed and cleared while walking the list)
     void* unk20;                        // 20
 };

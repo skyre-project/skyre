@@ -66,9 +66,9 @@ extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags 
         Opaque_141180c10_field368* field368 = (Opaque_141180c10_field368*)loader->unk368;  // src: GUESS (low)
         if (field368)
             RefCountImpl_Release(field368);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_141180c10_uintptr_t*)(loader->unk348 & ~(uintptr_t)3))->unk08[0], -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_141180c10_uintptr_t*)(loader->taggedText & ~(uintptr_t)3))->unk08[0], -1) == 1) {
             void* heap = *(void**)GMemory_pGlobalHeap;  // src: GUESS (low) global allocator
-            ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, (void*)((uintptr_t)loader->unk348 & ~(uintptr_t)3));
+            ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, (void*)((uintptr_t)loader->taggedText & ~(uintptr_t)3));
         }
         Opaque_141180c10_field328* field328 = (Opaque_141180c10_field328*)loader->unk328;  // src: GUESS (low)
         if (field328)

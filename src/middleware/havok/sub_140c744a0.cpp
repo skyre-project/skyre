@@ -15,13 +15,13 @@ extern "C" unsigned long long sub_140c744a0(hkVersionPatchManager__UidFromClassV
     long long savedVer = ver;
     hkVersionPatchManager__UidFromClassVersion* self = object;
     void* key = hkVersionPatchManager_UidFromClassVersion_cache(object, name, ver);
-    unsigned int uidHigh = hkCachedHashMap_getOrInsert_b5a20(object, key, self->unk20);
-    if (uidHigh == self->unk20) {
-        if (self->unk20 == (self->unk24 & 0x3fffffff))
+    unsigned int uidHigh = hkCachedHashMap_getOrInsert_b5a20(object, key, self->uidCount);
+    if (uidHigh == self->uidCount) {
+        if (self->uidCount == (self->unk24 & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &self->unk18, 8);
         void** arr = (void**)self->unk18;
-        arr[(long long)self->unk20] = key;
-        ++self->unk20;
+        arr[(long long)self->uidCount] = key;
+        ++self->uidCount;
     }
     return (unsigned long long)uidHigh | ((unsigned long long)savedVer << 32);
 }

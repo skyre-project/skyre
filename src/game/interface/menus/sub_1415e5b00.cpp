@@ -40,7 +40,7 @@ extern "C" bool sub_1415e5b00(Struct_1415e56b0* self, int target /* src: GUESS (
     unsigned int sizerIdx;  // src: GUESS (medium) (out index from sub_1415e56b0 "I")
     if (!I_bottomBar_FindNthVisibleChild(self, target, &childIdx, &sizerIdx))
         return 0;
-    Struct_1415e5b00_sizerObj* sizerObj = (Struct_1415e5b00_sizerObj*)((char**)self->unk78)[(unsigned long long)sizerIdx];  // src: GUESS (medium)
+    Struct_1415e5b00_sizerObj* sizerObj = (Struct_1415e5b00_sizerObj*)((char**)self->sizers)[(unsigned long long)sizerIdx];  // src: GUESS (medium)
     if (sizerObj->unk00 == (void*)Sizing_mpBoxSizer_vftable) {
         // Sizer-type object: child list is at +0x58..+0x60; out-of-range index clears the null slot
         char* childList = (char*)sizerObj->childList;  // src: GUESS (medium)

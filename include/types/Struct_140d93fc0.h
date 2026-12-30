@@ -10,8 +10,8 @@
 
 
 struct Struct_140d93fc0 {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t styleSheet;                      // 00  std::uint64_t  // src: GUESS (confidence: medium) (style sheet object holding the text style manager)
 };
 
 static_assert(sizeof(Struct_140d93fc0) == 0x8, "Struct_140d93fc0 layout");
-static_assert(offsetof(Struct_140d93fc0, unk00) == 0x00, "Struct_140d93fc0 layout");
+static_assert(offsetof(Struct_140d93fc0, styleSheet) == 0x00, "Struct_140d93fc0 layout");

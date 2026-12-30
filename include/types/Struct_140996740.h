@@ -11,9 +11,9 @@
 
 struct Struct_140996740 {
     unsigned char _pad_0[0x18];
-    float unk18;                              // 18
+    float northRotation;                      // 18  // src: GUESS (confidence: medium) (angle in degrees that turns the world map view)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_140996740) == 0x20, "Struct_140996740 layout");
-static_assert(offsetof(Struct_140996740, unk18) == 0x18, "Struct_140996740 layout");
+static_assert(offsetof(Struct_140996740, northRotation) == 0x18, "Struct_140996740 layout");

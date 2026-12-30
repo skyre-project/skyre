@@ -14,7 +14,7 @@ struct LOCALNAMESPACE__hkNativeResource {
     void* unk00;                             // 00
     unsigned char _pad_8[0x8];
     void* dataData;                          // 10  // src: FO4_PDB (confidence: high) hkNativeResource::m_data.m_data (buffer passed to unload in callDestructors in both games)
-    int32_t unk18;                           // 18
+    int32_t dataSize;                        // 18  // src: GUESS (confidence: medium) (size passed with the buffer when it is unloaded)
     int32_t unk1C;                           // 1C
     void* contents;                          // 20  // src: FO4_PDB (confidence: medium) (LOCALNAMESPACE::hkNativeResource::m_contents)
     void* contentsTypeName;                  // 28  // src: FO4_PDB (confidence: high) hkNativeResource::m_contentsTypeName (cleared right after the contents in callDestructors in both games)

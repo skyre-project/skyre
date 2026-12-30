@@ -13,7 +13,7 @@ struct BGSChargenUtils__UndoData {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x20];               // 08
     unsigned char unk28[0x10];               // 28
-    int64_t unk38;                           // 38
+    int64_t entries;                         // 38  // src: GUESS (confidence: low) (array storage freed in the destructor)
     unsigned char _pad_40[0x8];
     uint32_t unk48;                          // 48
 };

@@ -5,7 +5,7 @@
 #include "types/hkpConstraintOwner.h"
 
 extern "C" long long sub_140c87240(hkpSphereBoxAgent* self, hkpConstraintOwner* constraintOwner) {
-    unsigned short w = self->unk18;
+    unsigned short w = self->contactPointId;
     if (w != 0xFFFF) {
         hkpContactMgr* obj = (hkpContactMgr*)self->contactMgr;
         ((void (*)(hkpContactMgr*, unsigned, void*))(*(const hkpContactMgr_vtbl**)obj)->removeContactPointImpl)(obj, w, constraintOwner);

@@ -211,10 +211,10 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
                                             BSStr* fmtStr;
                                             if (dot) {
                                                 FixedStr dotStr(dot);
-                                                fmtStr = (BSStr*)&ctx->unk10;
+                                                fmtStr = (BSStr*)&ctx->resultText;
                                                 Calendar_GetTimeDateStringForValue(&dotStr, val, fmtStr);
                                             } else {
-                                                fmtStr = (BSStr*)&ctx->unk10;
+                                                fmtStr = (BSStr*)&ctx->resultText;
                                                 const char* fmt = (((Struct_140399d40_form*)form)->unk30 == 'f') ? "%.02f" : "%.0f";
                                                 FormatString_27190(fmtStr, fmt, (double)val);
                                             }

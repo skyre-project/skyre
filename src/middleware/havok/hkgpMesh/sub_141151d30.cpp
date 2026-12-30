@@ -61,11 +61,11 @@ extern "C" float sub_141151d30(hkgpMesh__NearestFeaturePolicy* s, Struct_141151d
                                                                                     &unk20->vertexB->unk20,
                                                                                     &unk20->vertexC->unk20,
                                                                                     &normalOut, &baryOut);
-    if (distanceSquared < s->unk20) {
-        s->unk20 = distanceSquared;
+    if (distanceSquared < s->nearestDistanceSquared) {
+        s->nearestDistanceSquared = distanceSquared;
         (*(__m128*)&s->unk30) = normalOut;
         (*(__m128*)&s->unk40) = baryOut;
         s->unk50 = (char*)unk20;
     }
-    return s->unk20;
+    return s->nearestDistanceSquared;
 }

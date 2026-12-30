@@ -9,5 +9,5 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" long long sub_140dc6440(GASSelection* self, GASEnvironment* environment) {
     char* rdi = (char*)&environment->StringContext_pContext;
     unsigned long long prototype = GASGlobalContext_GetPrototype(*(char**)rdi, 0x15);
-    return (*(long long (**)(char*, char*, unsigned long long))((char*)self->unk20 + 0x68))((char*)(char**)&self->unk20, rdi, prototype);
+    return (*(long long (**)(char*, char*, unsigned long long))((char*)self->objectInterface + 0x68))((char*)(char**)&self->objectInterface, rdi, prototype);
 }

@@ -56,9 +56,9 @@ char SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::WriteFlagIfMatching
         if (((Struct_140a23420_stream*)stream)->useStreamBuffer && ((Struct_140a23420_stream*)stream)->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1ull)) {
                 Struct_140a23420* buffer = (Struct_140a23420*)*(char**)&((Struct_140a23420_stream*)stream)->streamBuffer;  // src: GUESS (medium) (context field at +0x10 holds the write buffer)
-                Struct_140a43b40* dst = buffer->unk10;  // src: GUESS (medium) (write cursor inside the buffer)
+                Struct_140a43b40* dst = buffer->writePosition;  // src: GUESS (medium) (write cursor inside the buffer)
                 dst->unk00 = flag;
-                (*(char**)&buffer->unk10)++;
+                (*(char**)&buffer->writePosition)++;
                 return 1;
             }
         } else if (!((BSStorage*)stream)->Write(1, (const void*)&flag)) {

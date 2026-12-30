@@ -81,10 +81,10 @@ extern "C" bool sub_1413e8b80(
     unsigned err = bnet_Json_CollectElements_4(reader->root, node, &vec);
     if (err == 0) {
         uint64_t cap;
-        if ((int64_t)target->unk00 == (int64_t)target->unk08) {
+        if ((int64_t)target->elements == (int64_t)target->unk08) {
             cap = 4;
         } else {
-            cap = ((int64_t)target->unk10 - (int64_t)target->unk00) / 0x5A8;
+            cap = ((int64_t)target->unk10 - (int64_t)target->elements) / 0x5A8;
         }
         u64 needed = vec.count;
         if (needed > cap) {

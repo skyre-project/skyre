@@ -21,7 +21,7 @@ extern "C" void sub_140c23fc0(const __m128* posA, const __m128* posB, float maxE
     float e0 = ((float*)&out[0])[3];
     float e1 = ((float*)&out[3])[3];
     float e2 = ((float*)&out[6])[3];
-    float limit = maxErr * in->unk20;
+    float limit = maxErr * in->tau;
     __m128 ev = _mm_setr_ps(e0, e1, e2, 0.0f);
     __m128 sq = _mm_mul_ps(ev, ev);
     float l2 = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0xaa)) +
@@ -40,7 +40,7 @@ extern "C" void sub_140c23fc0(const __m128* posA, const __m128* posB, float maxE
         __m128* row = out + 1;
         for (int i = 3; i; --i, ++axis, row += 3) {
             float damping = *(const float*)&in->unk24;
-            float tau = *(const float*)&in->unk20;
+            float tau = *(const float*)&in->tau;
             row[-1] = *axis;
             __m128 rB = _mm_sub_ps(pB, accB[7]);
             __m128 rA = _mm_sub_ps(pA, accA[7]);

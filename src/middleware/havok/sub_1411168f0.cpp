@@ -9,7 +9,7 @@ extern "C" char DAT_141864da0[];
 
 extern "C" float* sub_1411168f0(hkpMoppShapeMediator* self, __m128* direction /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, unsigned int* idxRecs /* src: GUESS (medium) */, int primCount /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, float* maxOut /* src: GUESS (medium) */) {
     char buf[0x230];
-    char* obj = (char*)self->unk10;
+    char* obj = (char*)self->shapeContainer;
     char* p = (char*)(*(void* (**)(void*, unsigned int, void*))(*(char**)obj + 0x28))(obj, *idxRecs, buf);
     float firstMaximum;
     float firstMinimum;
@@ -25,7 +25,7 @@ extern "C" float* sub_1411168f0(hkpMoppShapeMediator* self, __m128* direction /*
         unsigned int* q = idxRecs + 5;
         int n = primCount - 1;
         do {
-            char* o = (char*)self->unk10;
+            char* o = (char*)self->shapeContainer;
             char* r = (char*)(*(void* (**)(void*, unsigned int, void*))(*(char**)o + 0x28))(o, *q, buf);
             float minimum;
             float maximum;

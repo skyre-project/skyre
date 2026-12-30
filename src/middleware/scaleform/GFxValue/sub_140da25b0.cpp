@@ -15,9 +15,9 @@ extern "C" void** sub_140da25b0(GASMatrixObject* self, GASEnvironment* environme
     void* v[3];
     GASObject_ctor_10f50((void**)self, (char*)environment);
     ((void**)self)[0] = GASMatrixObject_vftable;
-    self->unk20 = GASMatrixObject_vftable_GASObjectInterface;
+    self->objectInterface = GASMatrixObject_vftable_GASObjectInterface;
     char* protoObj = (char*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0xd);
-    GASObject_Set_proto(&self->unk20, (long long*)&environment->StringContext_pContext, protoObj);
+    GASObject_Set_proto(&self->objectInterface, (long long*)&environment->StringContext_pContext, protoObj);
     GFxMatrix2D_SetIdentity(v);
     GASMatrixObject_SetMatrix((void**)self, (char*)environment, v);
     return (void**)self;

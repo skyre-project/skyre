@@ -221,12 +221,12 @@ char BSFaceGenAnimationData::Update(float delta /* src: GUESS (low) */) {
     if (!state)
         return 0;
     // flag check on state dword at +0xC; rejects inactive state
-    if ((((state->unk0C) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu)
+    if ((((state->refCountAndState) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu)
         return 0;
     Struct_140423010* state2 = (Struct_140423010*)*(char* volatile*)(&this->dialogueData);  // src: GUESS (medium)
     if (!state2)
         return 0;
-    if ((((state2->unk0C) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu)
+    if ((((state2->refCountAndState) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu)
         return 0;
     // target object at +0x28 of the state; must be non-null with nonzero first dword
     Struct_140423010_target* target = (Struct_140423010_target*)*(char**)(*(char* volatile*)(&this->dialogueData) + 0x28);  // src: GUESS (medium)
@@ -247,12 +247,12 @@ char BSFaceGenAnimationData::Update_1404230e0(float t /* src: GUESS (medium) */,
         return 0;
     if (this->dialogueData == nullptr)
         return 0;
-    if ((((this->dialogueData->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu)
+    if ((((this->dialogueData->refCountAndState) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu)
         return 0;
     // Gate is repeated verbatim in the original code; kept as-is.
     if (this->dialogueData == nullptr)
         return 0;
-    if ((((this->dialogueData->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu)
+    if ((((this->dialogueData->refCountAndState) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu)
         return 0;
     float animTime = t + this->modifier1.timer;  // src: GUESS (low)
     result = LipSynchAnim_SampleFrame(this->dialogueData->unk28, animTime, this->modifier1.values, extra);

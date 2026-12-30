@@ -12,10 +12,10 @@
 struct Struct_140546ee0 {
     uint64_t unk00;                           // 00  std::uint64_t
     uint64_t unk08;                           // 08  std::uint64_t
-    int64_t unk10;                            // 10  std::int64_t
+    int64_t name;                             // 10  std::int64_t  // src: GUESS (confidence: low) (string built from the resource name and released with the entry)
 };
 
 static_assert(sizeof(Struct_140546ee0) == 0x18, "Struct_140546ee0 layout");
 static_assert(offsetof(Struct_140546ee0, unk00) == 0x00, "Struct_140546ee0 layout");
 static_assert(offsetof(Struct_140546ee0, unk08) == 0x08, "Struct_140546ee0 layout");
-static_assert(offsetof(Struct_140546ee0, unk10) == 0x10, "Struct_140546ee0 layout");
+static_assert(offsetof(Struct_140546ee0, name) == 0x10, "Struct_140546ee0 layout");

@@ -68,7 +68,7 @@ extern "C" void sub_1415eeeb0(Struct_1415eeeb0* self, Struct_1415f8750* replacem
             do {
                 Struct_1415eeeb0_rec* rec = (Struct_1415eeeb0_rec*)((long long**)list)[idx];  // src: GUESS (medium)
                 if (rec->replacement) {
-                    char* name = (char*)replacement->unk80;  // src: GUESS (medium)
+                    char* name = (char*)replacement->name;  // src: GUESS (medium)
                     const char* nameStr = str_Empty_19;  // src: GUESS (low)
                     struct {
                         const char* a;

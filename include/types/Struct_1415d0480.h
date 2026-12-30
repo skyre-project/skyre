@@ -13,7 +13,7 @@ struct Struct_1415d0480 {
     uint64_t unk00;                           // 00  std::uint64_t
     unsigned char _pad_8[0x10];
     uint64_t unk18;                           // 18  std::uint64_t
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t entries;                         // 20  std::uint64_t  // src: GUESS (confidence: medium) (start of the pointer array searched by name)
     void* unk28;                              // 28
     uint64_t unk30;                           // 30  std::uint64_t
     unsigned char _pad_38[0x20];
@@ -25,7 +25,7 @@ struct Struct_1415d0480 {
 static_assert(sizeof(Struct_1415d0480) == 0x68, "Struct_1415d0480 layout");
 static_assert(offsetof(Struct_1415d0480, unk00) == 0x00, "Struct_1415d0480 layout");
 static_assert(offsetof(Struct_1415d0480, unk18) == 0x18, "Struct_1415d0480 layout");
-static_assert(offsetof(Struct_1415d0480, unk20) == 0x20, "Struct_1415d0480 layout");
+static_assert(offsetof(Struct_1415d0480, entries) == 0x20, "Struct_1415d0480 layout");
 static_assert(offsetof(Struct_1415d0480, unk28) == 0x28, "Struct_1415d0480 layout");
 static_assert(offsetof(Struct_1415d0480, unk30) == 0x30, "Struct_1415d0480 layout");
 static_assert(offsetof(Struct_1415d0480, unk58) == 0x58, "Struct_1415d0480 layout");

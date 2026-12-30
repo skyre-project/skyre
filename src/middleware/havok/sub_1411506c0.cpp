@@ -112,11 +112,11 @@ extern "C" void sub_1411506c0(void** poolBlocks /* src: GUESS (low) */, const Ed
         found = &((Entry*)insBucket->data)[insBucket->size - 1];
         void** poolPtr = &poolBlocks[1];
         Struct_1411506c0* pool = (Struct_1411506c0*)*poolPtr;
-        if (!pool || !pool->unk600)
+        if (!pool || !pool->freeList)
             pool = hkGeometryProcessing_PoolAllocator_allocateNewPool_522e0(poolPtr);
 
-        Struct_1411522e0* node = (Struct_1411522e0*)pool->unk600;
-        pool->unk600 = node->unk00;
+        Struct_1411522e0* node = (Struct_1411522e0*)pool->freeList;
+        pool->freeList = node->unk00;
         node->unk20 = pool;
         ++*(int32_t*)&pool->unk618;
         *(void**)&node->unk00 = ((Struct_1411506c0_node*)node)->unk10;

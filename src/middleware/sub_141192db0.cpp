@@ -13,7 +13,7 @@ extern "C" Struct_141192db0* sub_141192db0(GHeapBookkeeper* self, unsigned long 
     Struct_141192db0* address = (Struct_141192db0*)(*(void* (**)(void*, unsigned long long, int))(*(char**)self->pSysAlloc + 0x20))(self->pSysAlloc, size, 0x1000);
     if (!address)
         return 0;
-    *(unsigned long long*)&address->unk10 = size;
+    *(unsigned long long*)&address->segmentSize = size;
     address->unk18 = 8;
     address->unk1C = 0xc;
     ((void**)address)[4] = 0;
@@ -28,11 +28,11 @@ extern "C" Struct_141192db0* sub_141192db0(GHeapBookkeeper* self, unsigned long 
     unsigned long long headerSize = (4 * ((((size + (unsigned long long)self->Allocator_MinAlignMask) >> (unsigned long long)self->Allocator_MinAlignShift) + 0x1f) >> 5) + 0x5f) & 0xFFFFFFFFFFFFFFE0ULL;
     ((void**)address)[7] = (char*)address + headerSize;
     ((void**)address)[6] = (void*)(size - headerSize);
-    void* unk18 = self->unk18;
+    void* unk18 = self->lastSegment;
     ((void**)address)[0] = &self->SegmentList;
     ((void**)address)[1] = unk18;
-    *(void**)self->unk18 = address;
-    self->unk18 = address;
+    *(void**)self->lastSegment = address;
+    self->lastSegment = address;
     GHeapAllocBitSet1_InitSegment(&self->Allocator_MinAlignShift, address);
     self->Footprint += (unsigned long long)((void**)address)[2];
     return address;

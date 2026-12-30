@@ -263,7 +263,7 @@ void UI_bannerEntry::Render() {
     float vx = x / (float)viewport->unk10;  // src: GUESS (low)
     mat.tx = vx + vx;
 
-    float vy = y / (float)viewport->unk14;  // src: GUESS (low)
+    float vy = y / (float)viewport->viewportHeight;  // src: GUESS (low)
     mat.ty = (1.0f - (vy + vy)) - 1.0f;
 
     FlushRenderState();

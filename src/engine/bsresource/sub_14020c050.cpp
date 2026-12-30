@@ -70,7 +70,7 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_
                     obj->openContext = 0;
                     if (blockAddr && blockAddr >= poolBase && blockAddr < poolBase + 0x6000) {
                         BSFixedString_Release((void*)&((BSResourceOpenContext*)blockAddr)->blockData);
-                        unsigned long long ringSlot = poolBase + 8ull * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)poolBase)->unk8000, 1);  // src: GUESS (medium)
+                        unsigned long long ringSlot = poolBase + 8ull * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)poolBase)->freeSlotIndex, 1);  // src: GUESS (medium)
                         while (_InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)ringSlot)->freeBlocks, blockAddr, 0)) {
                             unsigned long sleepMs;  // src: GUESS (medium)
                             if (retries >= 10000) {

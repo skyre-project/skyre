@@ -152,14 +152,14 @@ extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium)
                 if ((unsigned)typeBits == 1) {
                     variantPayloadPointer = (BSScriptPoolEntry*)BSScript_Variable_AsObjectReference(cursor);
                     scriptPoolEntry = variantPayloadPointer;
-                    if (variantPayloadPointer->unk00 != (unsigned long long)target) {
+                    if (variantPayloadPointer->firstKey != (unsigned long long)target) {
                         if (!depth)
                             goto L50;
-                        unk00 = variantPayloadPointer->unk00;
+                        unk00 = variantPayloadPointer->firstKey;
                         if (sub_141490200(ctx, &unk00))
                             goto L50;
                         sub_141490080(ctx, &unk00);
-                        referencesCount = sub_14148f100((unsigned long long*)scriptPoolEntry->unk00, target, ctx, depth - 1);
+                        referencesCount = sub_14148f100((unsigned long long*)scriptPoolEntry->firstKey, target, ctx, depth - 1);
                         matches += referencesCount;
                         goto L50;
                     }

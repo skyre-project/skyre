@@ -10,8 +10,8 @@
 
 
 struct Struct_1406385f0 {
-    void* unk00;                              // 00
+    void* buffer;                             // 00  // src: GUESS (confidence: medium) (allocated memory the saved bytes are written to)
 };
 
 static_assert(sizeof(Struct_1406385f0) == 0x8, "Struct_1406385f0 layout");
-static_assert(offsetof(Struct_1406385f0, unk00) == 0x00, "Struct_1406385f0 layout");
+static_assert(offsetof(Struct_1406385f0, buffer) == 0x00, "Struct_1406385f0 layout");

@@ -11,9 +11,9 @@
 struct LightFlickerState;
 
 struct Struct_14015f7f0 {
-    LightFlickerState* unk00;                 // 00
+    LightFlickerState* flickerState;          // 00  // src: GUESS (confidence: medium) (flicker state of the light with its fade value)
     unsigned char _pad_8[0x8];
 };
 
 static_assert(sizeof(Struct_14015f7f0) == 0x10, "Struct_14015f7f0 layout");
-static_assert(offsetof(Struct_14015f7f0, unk00) == 0x00, "Struct_14015f7f0 layout");
+static_assert(offsetof(Struct_14015f7f0, flickerState) == 0x00, "Struct_14015f7f0 layout");

@@ -60,9 +60,9 @@ extern "C" unsigned char sub_140a82110(Struct_140a88ca0* self /* src: GUESS (med
         unsigned unk08 = o->typeFlags;
         o->typeFlags = unk08 ^ ((negative ^ unk08) & 0x100);
         g.v13 = negative ^ ((negative ^ unk08) & 0x100);
-        long long startOffset = object->start - (long long)self->unk70;
+        long long startOffset = object->start - (long long)self->documentBegin;
         *(long long*)(GetLastSegmentedElement(self) + 0x18) = startOffset;
-        long long endOffset = object->end - (long long)self->unk70;
+        long long endOffset = object->end - (long long)self->documentBegin;
         *(long long*)(GetLastSegmentedElement(self) + 0x20) = endOffset;
         result = 1;
     }

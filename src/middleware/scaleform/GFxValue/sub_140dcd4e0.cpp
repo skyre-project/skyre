@@ -38,7 +38,7 @@ extern "C" long long sub_140dcd4e0(GASSharedObject* self, GASEnvironment* enviro
     buffer[0] = 0;
     Struct_140dcd4e0_v12* constStringNode = (Struct_140dcd4e0_v12*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, "data", 4, 0);
     ++constStringNode->unk10;
-    GASObjectInterface_GetMember((char*)&self->unk20, (char*)environment);
+    GASObjectInterface_GetMember((char*)&self->objectInterface, (char*)environment);
     if ((constStringNode->unk10)-- == 1)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     Struct_140dcd4e0_v6* dataObject = (Struct_140dcd4e0_v6*)GASValue_ToObject(buffer, (long long*)environment);

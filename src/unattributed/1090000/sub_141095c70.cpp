@@ -33,7 +33,7 @@ extern "C" void HavokThread_dtor(void* p);  // 1410a0ea0
 // Hash-table lookup keyed by *key; swaps the refcounted value held in *slot.
 extern "C" bool sub_141095c70(Struct_141095c70_self* self /* src: GUESS (medium) */, Struct_141095c70* key /* src: GUESS (medium) */, volatile long** slot /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (high)
-    BSCRC32_CRC_8Bytes(&hash, key->unk00);
+    BSCRC32_CRC_8Bytes(&hash, key->threadId);
     char* bucketTable = (char*)self->bucketTable;  // src: GUESS (medium)
     if (bucketTable) {
         unsigned long long bucketMask = (unsigned)(self->capacity - 1);  // src: GUESS (medium)
@@ -41,7 +41,7 @@ extern "C" bool sub_141095c70(Struct_141095c70_self* self /* src: GUESS (medium)
         Struct_141095c70_bucketNode* bucketNode = &((Struct_141095c70_bucketNode*)bucketTable)[bucketIndex];  // src: GUESS (medium)
         if (bucketNode->next != 0) {
             // Walk the chain until the node with a matching key; stop at the chain end.
-            while (bucketNode->key != key->unk00) {
+            while (bucketNode->key != key->threadId) {
                 bucketNode = (Struct_141095c70_bucketNode*)bucketNode->next;
                 if ((char*)bucketNode == (char*)self->sentinel)
                     return false;

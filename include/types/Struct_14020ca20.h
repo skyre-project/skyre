@@ -10,8 +10,8 @@
 
 
 struct Struct_14020ca20 {
-    void* unk00;                              // 00
+    void* modelEntry;                         // 00  // src: GUESS (confidence: medium) (model database entry, released when replaced)
 };
 
 static_assert(sizeof(Struct_14020ca20) == 0x8, "Struct_14020ca20 layout");
-static_assert(offsetof(Struct_14020ca20, unk00) == 0x00, "Struct_14020ca20 layout");
+static_assert(offsetof(Struct_14020ca20, modelEntry) == 0x00, "Struct_14020ca20 layout");

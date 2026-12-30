@@ -31,7 +31,7 @@ struct GASObject {
     void* pRCC;                               // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     uint32_t RefCount;                        // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];                 // 18
+    unsigned char members[0x8];               // 18  // src: GUESS (confidence: medium) (hash table of the object's members by name)
     void* objectInterfaceVtable;              // 20  // src: GUESS (confidence: medium) (its slot at 0x50 sets the textFieldWidth member on the embedded subobject)
     GASObjectInterface__UserDataHolder* pUserDataHolder; // 28  // src: SCALEFORM_SDK (type)
     GASObject* pProto;                        // 30  // src: SCALEFORM_SDK (type)
@@ -58,4 +58,4 @@ static_assert(offsetof(GASObject, ResolveHandler_LocalFrame) == 0x48, "GASObject
 static_assert(offsetof(GASObject, ResolveHandler_Flags) == 0x50, "GASObject layout");
 static_assert(offsetof(GASObject, pWatchpoints) == 0x58, "GASObject layout");
 static_assert(offsetof(GASObject, ArePropertiesSet) == 0x60, "GASObject layout");
-static_assert(offsetof(GASObject, unk18) == 0x18, "GASObject layout");
+static_assert(offsetof(GASObject, members) == 0x18, "GASObject layout");

@@ -1246,7 +1246,7 @@ float TESObjectCELL::GetDataFogFarPlane() {
     Struct_1402bc240* land = (Struct_1402bc240*)(*(TESObjectLAND**)&this->cellData);  // src: GUESS (medium) cellLand, no TESObjectLAND header
     if (!land)
         return 0.0f;
-    if (land->unk58 & 0x10) {
+    if (land->templateInheritFlags & 0x10) {
         BGSLightingTemplate* overrideObj = this->lightingTemplate;  // src: GUESS (low) unk138 holds an override object pointer
         if (overrideObj)
             return BGSLightingTemplate_GetFogFar(overrideObj);
@@ -1262,7 +1262,7 @@ float TESObjectCELL::GetDataClipDist() {
     if (!(*(unsigned char*)&this->cellFlags & 1)) return 0.0f;
     Struct_1402bc240* target = (Struct_1402bc240*)*(char**)&this->cellData;  // src: GUESS (medium) (object at +0x68, read for its +0x58 flag)
     if (!target) return 0.0f;
-    if ((signed char)target->unk58 < 0) {
+    if ((signed char)target->templateInheritFlags < 0) {
         BGSLightingTemplate* alt = this->lightingTemplate;  // src: GUESS (medium) (secondary object, preferred when flag bit 7 is set)
         if (alt) return (alt->data).clipDist;
     }

@@ -15,7 +15,7 @@ struct Struct_140ece880 {
     uint32_t unk1C;                           // 1C  std::uint32_t
     uint32_t unk20;                           // 20  std::uint32_t
     unsigned char _pad_24[0x4];
-    void* unk28;                              // 28
+    void* endMarker;                          // 28  // src: GUESS (confidence: medium) (a chain ends when the entry equals this address)
     unsigned char _pad_30[0xC00];
     void* unkC30;                             // C30
 };
@@ -24,5 +24,5 @@ static_assert(sizeof(Struct_140ece880) == 0xC38, "Struct_140ece880 layout");
 static_assert(offsetof(Struct_140ece880, unk04) == 0x04, "Struct_140ece880 layout");
 static_assert(offsetof(Struct_140ece880, unk1C) == 0x1C, "Struct_140ece880 layout");
 static_assert(offsetof(Struct_140ece880, unk20) == 0x20, "Struct_140ece880 layout");
-static_assert(offsetof(Struct_140ece880, unk28) == 0x28, "Struct_140ece880 layout");
+static_assert(offsetof(Struct_140ece880, endMarker) == 0x28, "Struct_140ece880 layout");
 static_assert(offsetof(Struct_140ece880, unkC30) == 0xC30, "Struct_140ece880 layout");

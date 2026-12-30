@@ -11,9 +11,9 @@
 
 struct Struct_140913eb0 {
     void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* owner;                              // 08  // src: GUESS (confidence: medium) (reference owning the inventory changes, its handle is taken)
 };
 
 static_assert(sizeof(Struct_140913eb0) == 0x10, "Struct_140913eb0 layout");
 static_assert(offsetof(Struct_140913eb0, unk00) == 0x00, "Struct_140913eb0 layout");
-static_assert(offsetof(Struct_140913eb0, unk08) == 0x08, "Struct_140913eb0 layout");
+static_assert(offsetof(Struct_140913eb0, owner) == 0x08, "Struct_140913eb0 layout");

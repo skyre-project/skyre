@@ -32,7 +32,7 @@ extern "C" unsigned long long sub_1410f34f0(hkgpConvexHull* self) {
     char buffer[520];
     hkErrStream_ctor(errorStream, buffer, 0x200);
     void* messageStream = ((void* (*)(void*, char*))hkOstream_write_char_const)(errorStream, str_NoIndexAvailable);
-    char* numberStream = hkOstream_write_unsigned_int((char*)messageStream, data->unk1C0);
+    char* numberStream = hkOstream_write_unsigned_int((char*)messageStream, data->instanceId);
     hkOstream_write_char_const(numberStream, str_hkgpConvexHullBuildIndicesNeedToBeCalled);
     if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x79f9d886, buffer, str_PP4OtherDevRelClientsBethesdaTESV20102, 0x167))
         __debugbreak();

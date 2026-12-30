@@ -10,10 +10,10 @@
 
 
 struct Struct_140494aa0 {
-    void* unk00;                              // 00
+    void* processParams;                      // 00  // src: GUESS (confidence: medium) (parameter block with the actor and the process level)
     void* unk08;                              // 08
 };
 
 static_assert(sizeof(Struct_140494aa0) == 0x10, "Struct_140494aa0 layout");
-static_assert(offsetof(Struct_140494aa0, unk00) == 0x00, "Struct_140494aa0 layout");
+static_assert(offsetof(Struct_140494aa0, processParams) == 0x00, "Struct_140494aa0 layout");
 static_assert(offsetof(Struct_140494aa0, unk08) == 0x08, "Struct_140494aa0 layout");

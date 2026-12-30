@@ -40,7 +40,7 @@ extern "C" char sub_140d96270(GFxEditTextCharacter* self, int scrollDelta /* src
     if (!(((unsigned char)*(char*)&self->textFieldFlags >> 7) & 1))
         return 0;
     Struct_140d96270* unk118 = (Struct_140d96270*)self->textDocView;
-    Struct_140d96270_v4* unk180 = (Struct_140d96270_v4*)unk118->unk180;
+    Struct_140d96270_v4* unk180 = (Struct_140d96270_v4*)unk118->editor;
     if (unk180)
         unk180 = (Struct_140d96270_v4*)(unk180->unk88 >> 1);
     else

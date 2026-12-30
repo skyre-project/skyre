@@ -11,9 +11,9 @@
 
 struct Struct_1402c5890 {
     unsigned char _pad_0[0x10];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t entryCount;                      // 10  std::uint32_t  // src: GUESS (confidence: medium) (loop limit over the array, nothing done when zero)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1402c5890) == 0x18, "Struct_1402c5890 layout");
-static_assert(offsetof(Struct_1402c5890, unk10) == 0x10, "Struct_1402c5890 layout");
+static_assert(offsetof(Struct_1402c5890, entryCount) == 0x10, "Struct_1402c5890 layout");

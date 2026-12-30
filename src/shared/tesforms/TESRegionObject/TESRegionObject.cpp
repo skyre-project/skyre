@@ -373,7 +373,7 @@ TESRegionObject* TESRegionObject::Construct_140257590(TESRegionObject* parent /*
     }
     this->children = (TESRegionObjectList*)node;
     this->parent = parent;
-    Struct_140257590_link* link = (Struct_140257590_link*)&node->unk08;  // src: GUESS (medium)
+    Struct_140257590_link* link = (Struct_140257590_link*)&node->childListHead;  // src: GUESS (medium)
     if (!node)
         link = 0;
     if (parent) {
@@ -466,7 +466,7 @@ L16:
     }
     this->children = (TESRegionObjectList*)list;
     this->parent = (TESRegionObject*)parent;
-    Struct_140257590_link* cur = (Struct_140257590_link*)(list ? (char*)&list->unk08 : 0);  // src: GUESS (medium)
+    Struct_140257590_link* cur = (Struct_140257590_link*)(list ? (char*)&list->childListHead : 0);  // src: GUESS (medium)
     if (parent) {
         unsigned char parentMax = ((Struct_140257730_parent*)parent)->minSlopeDegrees;  // src: GUESS (low)
         if (this->data.minSlopeDegrees < parentMax)
@@ -537,7 +537,7 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
     }
     this->children = (TESRegionObjectList*)childList;
     this->parent = (TESRegionObject*)parentRegion;
-    walk = (Struct_140257590_link*)(childList ? (char*)&childList->unk08 : 0);
+    walk = (Struct_140257590_link*)(childList ? (char*)&childList->childListHead : 0);
 
     // Inherit the parent's flag bounds when a parent region is given.
     if (parentRegion) {

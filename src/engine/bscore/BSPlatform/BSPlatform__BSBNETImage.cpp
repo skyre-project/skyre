@@ -17,7 +17,7 @@ BSPlatform__BSBNETImage* BSPlatform__BSBNETImage::Ctor() {
     // vtable pointer at offset 0
     *(void**)p = BSPlatform_BSBNETImage_vftable;
     p->unk20 = 0;
-    p->unk28 = 0;
+    p->sharedOwner = 0;
     self->Reset();
     return self;
 }
@@ -29,7 +29,7 @@ __int64 BSPlatform__BSBNETImage::Destruct_1412ea830() {
     *(void**)this = BSPlatform_BSBNETImage_vftable;
     __int64 ret = this->Reset();  // src: GUESS (low) (return of base dtor, passed through)
     // refcounted member at +0x28; released below
-    NiRefObject* refObj = (NiRefObject*)this->unk28;  // src: GUESS (medium) (refcounted member at +0x28)
+    NiRefObject* refObj = (NiRefObject*)this->sharedOwner;  // src: GUESS (medium) (refcounted member at +0x28)
     if (refObj) {
         // refcount at +8 decremented; the last ref triggers destroy and free
         ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);
@@ -71,7 +71,7 @@ BSPlatform__BSBNETImage* BSPlatform__BSBNETImage::Destruct_1412ebf10(char freeFl
     *(char**)self = BSPlatform_BSBNETImage_vftable;
     self->Reset();
     // Held reference at +0x28; released with two refcounts (strong at +8, weak at +0xc).
-    NiRefObject* ownedObj = (NiRefObject*)this->unk28;  // src: GUESS (medium)
+    NiRefObject* ownedObj = (NiRefObject*)this->sharedOwner;  // src: GUESS (medium)
     if (ownedObj) {
         if (_InterlockedExchangeAdd((volatile long*)&ownedObj->_refCount, -1) == 1) {
             ((void (*)(void*))(*(const NiRefObject_vtbl**)ownedObj)->__vecDelDtor)(ownedObj);

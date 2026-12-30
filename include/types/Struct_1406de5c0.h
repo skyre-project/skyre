@@ -11,9 +11,9 @@
 
 struct Struct_1406de5c0 {
     unsigned char _pad_0[0x1];
-    char unk01;                               // 01
+    char isReequipAllowed;                    // 01  // src: GUESS (confidence: low) (must be set before the previous hand items are equipped again)
     unsigned char _pad_2[0x6];
 };
 
 static_assert(sizeof(Struct_1406de5c0) == 0x8, "Struct_1406de5c0 layout");
-static_assert(offsetof(Struct_1406de5c0, unk01) == 0x01, "Struct_1406de5c0 layout");
+static_assert(offsetof(Struct_1406de5c0, isReequipAllowed) == 0x01, "Struct_1406de5c0 layout");

@@ -338,7 +338,7 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
     Struct_1405574f0_hitOut* hitOut /* src: GUESS (medium) */ = (Struct_1405574f0_hitOut*)hitOut__p;
     Struct_1405574f0_nearestOut* nearestOut /* src: GUESS (medium) */ = (Struct_1405574f0_nearestOut*)nearestOut__p;
     int mode = ((Struct_1405574f0_VATS_pInstance*)(*(char**)VATS_pInstance))->mode;
-    bhkRefObject* body = (bhkRefObject*)(collidableRef->unk00);
+    bhkRefObject* body = (bhkRefObject*)(collidableRef->body);
     if (!body) return false;
 
     float scale = *(float*)kFloat_0p0142875;
@@ -386,7 +386,7 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
         ent = 0;
         in.ent = 0;
     }
-    Struct_1405574f0_o2* pickObject = (Struct_1405574f0_o2*)*(char**)&((bhkRefObject*)collidableRef->unk00)->referencedObject;
+    Struct_1405574f0_o2* pickObject = (Struct_1405574f0_o2*)*(char**)&((bhkRefObject*)collidableRef->body)->referencedObject;
     char* coll = pickObject ? (char*)&pickObject->collidable : 0;
     ahkpWorld* world = (ahkpWorld*)owner->GetWorld1();
     hkpWorld_LinearCast(world, coll, &in, &col, &col);
@@ -551,7 +551,7 @@ bool CameraCaster::KeepOutOfCharacter(Actor* actor /* src: GUESS (medium) */, fl
     alignas(16) float outPos[4];
     probeObj->GetPositionImpl(outPos, 0);
 
-    bhkRefObject* target = (bhkRefObject*)(refHolder->unk00);  // src: GUESS (medium)
+    bhkRefObject* target = (bhkRefObject*)(refHolder->body);  // src: GUESS (medium)
     char* partnerRef = nullptr;  // src: GUESS (low)
 
     CollisionInput input;

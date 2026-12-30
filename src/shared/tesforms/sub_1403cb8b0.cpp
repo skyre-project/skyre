@@ -27,7 +27,7 @@ struct AllocFunctor19b {
 extern "C" int sub_1403cb8b0(long long* ctx /* src: GUESS (high) */, BGSHeadPart* node /* src: GUESS (high) */) {
     if (node == 0) return 1;
     unsigned id = node->type;  // src: GUESS (medium) node id
-    unsigned bits = *(unsigned*)((Struct_1403cb8b0*)ctx)->unk08;  // src: GUESS (medium) visited mask
+    unsigned bits = *(unsigned*)((Struct_1403cb8b0*)ctx)->usedTypesMask;  // src: GUESS (medium) visited mask
     char predicate = BGSHeadPart_GetMustHeadPartBeUnique(id);  // src: GUESS (medium) filter result
     // already visited and filter passes: nothing to do for this node
     if (((bits >> (id & 0x1f)) & 1) != 0 && predicate != 0) return 1;
@@ -54,10 +54,10 @@ extern "C" int sub_1403cb8b0(long long* ctx /* src: GUESS (high) */, BGSHeadPart
         } catch (...) { throw; }
         if (newIdx != 0xffffffffu) ((char**)workArr->entries)[(unsigned long long)newIdx] = (char*)node;
     }
-    *(unsigned*)((Struct_1403cb8b0*)ctx)->unk08 = *(unsigned*)((Struct_1403cb8b0*)ctx)->unk08 | (1u << (node->type & 0x1f));  // mark node visited
+    *(unsigned*)((Struct_1403cb8b0*)ctx)->usedTypesMask = *(unsigned*)((Struct_1403cb8b0*)ctx)->usedTypesMask | (1u << (node->type & 0x1f));  // mark node visited
     long long childCtx[2];  // src: GUESS (medium) context copy passed to children
     childCtx[0] = ctx[0];
-    childCtx[1] = ((Struct_1403cb8b0*)ctx)->unk08;
+    childCtx[1] = ((Struct_1403cb8b0*)ctx)->usedTypesMask;
     if (node->extraParts.size != 0) {
         char** child = (char**)node->extraParts.data;  // src: GUESS (medium) child array begin
         char** childEnd = child + node->extraParts.size;  // src: GUESS (medium) child array end

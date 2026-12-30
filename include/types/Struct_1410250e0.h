@@ -11,7 +11,7 @@
 
 struct Struct_1410250e0 {
     uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t height;                          // 08  std::uint64_t  // src: GUESS (confidence: medium) (image rows, multiplied by the row size to get the data size)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
     uint64_t unk18;                           // 18  std::uint64_t
@@ -21,7 +21,7 @@ struct Struct_1410250e0 {
 
 static_assert(sizeof(Struct_1410250e0) == 0x30, "Struct_1410250e0 layout");
 static_assert(offsetof(Struct_1410250e0, unk00) == 0x00, "Struct_1410250e0 layout");
-static_assert(offsetof(Struct_1410250e0, unk08) == 0x08, "Struct_1410250e0 layout");
+static_assert(offsetof(Struct_1410250e0, height) == 0x08, "Struct_1410250e0 layout");
 static_assert(offsetof(Struct_1410250e0, unk10) == 0x10, "Struct_1410250e0 layout");
 static_assert(offsetof(Struct_1410250e0, unk18) == 0x18, "Struct_1410250e0 layout");
 static_assert(offsetof(Struct_1410250e0, unk28) == 0x28, "Struct_1410250e0 layout");

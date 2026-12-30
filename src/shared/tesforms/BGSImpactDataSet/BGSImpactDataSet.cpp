@@ -464,9 +464,9 @@ void BGSImpactDataSet::QueueModelsImpl(Struct_14031e890* queuedModels /* src: GU
         char* const model = (char*)static_cast<TESModel*>(impact);
         if ((unsigned int)BSFixedString_length((char**)&((TESModel*)model)->model.data) && !modelsDone.Contains(impact)) {
             TESModel_QueueChildData(model, queueContext, priority);
-            if (!queuedModels->unk08) queuedModels->unk08 = NewHandles(queuedModels);
+            if (!queuedModels->queuedHandles) queuedModels->queuedHandles = NewHandles(queuedModels);
             unsigned int request[3] = {1, 3, 0x01010001};  // src: GUESS (low) (what they are: kept as retail has them)
-            TESModelDB_TESQueuedHandles_AddRequest(queuedModels->unk08, model, request);
+            TESModelDB_TESQueuedHandles_AddRequest(queuedModels->queuedHandles, model, request);
             modelsDone.Add(impact);
         }
         void* const textures = impact->decalTextureSet;

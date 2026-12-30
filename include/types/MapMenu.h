@@ -68,7 +68,7 @@ struct MapMenu : public IMenu, public BSTEventSinkT<MenuOpenCloseEvent>, public 
     int32_t selectedMarker;                   // 30558  std::int32_t
     clib::NiPoint3 cameraPickOrigin;          // 3055C  NiPoint3
     clib::NiPoint3 cameraPickDirection;       // 30568  NiPoint3
-    clib::BSSoundHandle unk30574;             // 30574  BSSoundHandle
+    clib::BSSoundHandle loopSoundHandle;      // 30574  BSSoundHandle  // src: GUESS (confidence: medium) (sound handle of the map loop, faded in when the menu opens)
     uint64_t markerPickCountdown;             // 30580  std::uint64_t  // src: GUESS (confidence: medium) (set to 5 on a marker click, counted down by ExecutePick before placing)
     uint32_t unk30588;                        // 30588  std::uint32_t
     bool controlsReady;                       // 3058C
@@ -128,7 +128,7 @@ static_assert(offsetof(MapMenu, mapMovie) == 0x30540, "MapMenu layout");
 static_assert(offsetof(MapMenu, selectedMarker) == 0x30558, "MapMenu layout");
 static_assert(offsetof(MapMenu, cameraPickOrigin) == 0x3055C, "MapMenu layout");
 static_assert(offsetof(MapMenu, cameraPickDirection) == 0x30568, "MapMenu layout");
-static_assert(offsetof(MapMenu, unk30574) == 0x30574, "MapMenu layout");
+static_assert(offsetof(MapMenu, loopSoundHandle) == 0x30574, "MapMenu layout");
 static_assert(offsetof(MapMenu, markerPickCountdown) == 0x30580, "MapMenu layout");
 static_assert(offsetof(MapMenu, unk30588) == 0x30588, "MapMenu layout");
 static_assert(offsetof(MapMenu, controlsReady) == 0x3058C, "MapMenu layout");

@@ -642,11 +642,11 @@ void BarrierProjectile::InitHavok() {
                     ++bhkPhantom_iCount;
                     *(char**)ph = vtbl_1418286a8;  // bhkShapePhantom
                     ++bhkShapePhantom_iCount;
-                    ph->unk28 = 0;
+                    ph->phantomFlags = 0;
                     *(char**)ph = vtbl_141828848;  // bhkSimpleShapePhantom
                     ph->Init((unsigned int*)&cinfo);
                     ++bhkSimpleShapePhantom_iCount;
-                    ph->unk28 = 0;
+                    ph->phantomFlags = 0;
                 } else {
                     ph = 0;
                 }

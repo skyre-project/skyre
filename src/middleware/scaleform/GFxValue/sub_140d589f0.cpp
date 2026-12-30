@@ -63,7 +63,7 @@ extern "C" void sub_140d589f0(GASFnCall* object /* src: GUESS (low) */) {
                 char* matrixArgument = GASFnCall_Arg((char*)object, 1);
                 GASMatrixObject* matrixObject = (GASMatrixObject*)GASValue_ToObject(matrixArgument, (char*)(void*)object->Env);
                 if (matrixObject) {
-                    char* sub10 = (char*)&matrixObject->unk20;
+                    char* sub10 = (char*)&matrixObject->objectInterface;
                     if ((*(unsigned int (**)(void*))(*(char**)sub10 + 0x10))(sub10) == 0xF) {
                         float* matrixTwips = GASMatrixObject_GetMatrixTwips((char*)matrixObject, tmp, (char*)(void*)object->Env);
                         mat.m[0] = matrixTwips[0];

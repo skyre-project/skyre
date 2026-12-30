@@ -219,7 +219,7 @@ unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) 
     if (((char*)form) != (char*)otherForm)
         return BGSConstructFormsMap_AddForm((char*)node2, otherForm, variantIndex, flags);
     unsigned result = flags | 1u;
-    *(unsigned*)&node2->unk30 |= result;
+    *(unsigned*)&node2->constructFlags |= result;
     return result;
 }
 

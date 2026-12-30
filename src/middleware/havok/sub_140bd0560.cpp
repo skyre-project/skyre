@@ -36,7 +36,7 @@ extern "C" unsigned char sub_140bd0560(BShkbAnimationGraph* self_, char* nameOut
         BSCRC32_CRC_8Bytes(&hash, g_striState);
         char* unk98 = (char*)projectDBData->unk98;
         if (unk98) {
-            unsigned long long idx = (unsigned long long)(projectDBData->unk7C - 1) & (unsigned long long)hash;
+            unsigned long long idx = (unsigned long long)(projectDBData->variableIndexMapCapacity - 1) & (unsigned long long)hash;
             Struct_140bd0560_v10* unk10 = &((Struct_140bd0560_v10*)unk98)[idx];
             if (unk10->next) {
                 unsigned long long key = g_striState;

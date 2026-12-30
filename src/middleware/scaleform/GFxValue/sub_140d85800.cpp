@@ -37,7 +37,7 @@ extern "C" GVClass_141a2e370* sub_140d85800(char* a1, GASEnvironment* environmen
         GASObject_ctor_10f50(v, environment);
         *(char**)v = GASMovieClipLoader_vftable;
         v->objectInterfaceVtable = GASMovieClipLoader_vftable_GASObjectInterface;
-        v->unk68 = 0;
+        v->progressByPath = 0;
         unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x1d);
         (*(void (**)(char*, char*, unsigned long long))((Struct_140d85800_unk20*)v->objectInterfaceVtable)->unk68)((char*)&v->objectInterfaceVtable, (char*)&environment->StringContext_pContext, r);
         GASAsBroadcaster_InitializeInstance_b95c0((char*)&environment->StringContext_pContext, (char*)&v->objectInterfaceVtable);

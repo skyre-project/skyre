@@ -12,7 +12,7 @@ extern "C" long long sub_1406023b0(Struct_140600d60* self /* src: GUESS (medium)
                 if (matchIdx != 0xFFFFFFFF) break;
                 matchIdx = i;
                 unsigned long long entryOff = (unsigned long long)i * 0x70ULL;  // src: GUESS (medium)
-                ret = self->unk08;
+                ret = self->entries;
                 i++;
                 if (*(long long*)(entryOff + ret) != key)
                     matchIdx = 0xFFFFFFFF;
@@ -22,11 +22,11 @@ extern "C" long long sub_1406023b0(Struct_140600d60* self /* src: GUESS (medium)
             return ret;  // src: GUESS (low)
         unsigned long long matchOff = (unsigned long long)matchIdx * 0x70ULL;  // src: GUESS (medium)
         unsigned long long slotOff = (unsigned long long)slot * 0x38ULL;  // src: GUESS (medium)
-        char* slotArr = *(char**)(matchOff + self->unk08 + 0x50);  // src: GUESS (medium)
+        char* slotArr = *(char**)(matchOff + self->entries + 0x50);  // src: GUESS (medium)
         *(unsigned int*)(slotArr + slotOff + 4) = recA[0];
         *(unsigned int*)(slotArr + slotOff + 8) = recA[1];
         *(unsigned int*)(slotArr + slotOff + 0xC) = recA[2];
-        char* slotArr2 = *(char**)(matchOff + self->unk08 + 0x50);  // src: GUESS (medium)
+        char* slotArr2 = *(char**)(matchOff + self->entries + 0x50);  // src: GUESS (medium)
         *(unsigned int*)(slotArr2 + slotOff + 0x10) = recB[0];
         *(unsigned int*)(slotArr2 + slotOff + 0x14) = recB[1];
         ret = (unsigned int)recB[2];

@@ -11,8 +11,8 @@
 
 struct Struct_140aaf000 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* stream;                             // 10  // src: GUESS (confidence: medium) (text is written through it)
 };
 
 static_assert(sizeof(Struct_140aaf000) == 0x18, "Struct_140aaf000 layout");
-static_assert(offsetof(Struct_140aaf000, unk10) == 0x10, "Struct_140aaf000 layout");
+static_assert(offsetof(Struct_140aaf000, stream) == 0x10, "Struct_140aaf000 layout");

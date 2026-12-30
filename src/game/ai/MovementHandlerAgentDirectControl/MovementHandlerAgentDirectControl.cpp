@@ -272,7 +272,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
             this->movementDirectionEulerZ = timeLeft - dt;
         }
         RampValueAndDecrementTimer_NiPoint3(&self->rotationSpeed, &self->targetRotationSpeed, &self->rotationSpeedTimeLeft, dt);
-        Struct_1407a2bc0_out* out = (Struct_1407a2bc0_out*)io->unk08;  // src: GUESS (medium)
+        Struct_1407a2bc0_out* out = (Struct_1407a2bc0_out*)io->output;  // src: GUESS (medium)
         out->unk00 = this->_refCount;
         out->rotationY = self->rotationY;
         out->rotationZ = (*(unsigned*)&this->movementState);
@@ -286,10 +286,10 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
         dir[1] = dir[1] * scale;
         dir[2] = dir[2] * scale;
         float dot = MovementUtils_DenormalizeRotationSpeed(dir, outRecord);  // src: GUESS (low)
-        ((Struct_1407a2bc0_unk08*)io->unk08)->speed = dot;
+        ((Struct_1407a2bc0_unk08*)io->output)->speed = dot;
         int i = 0;
         do {
-            char* outBase = (char*)io->unk08;  // src: GUESS (low)
+            char* outBase = (char*)io->output;  // src: GUESS (low)
             float val = sub_14120f6f0(((float*)(((char*)self) + 0x18))[i], outRecord);  // src: GUESS (low)
             *(float*)(outBase + i * 4 + 0x10) = val;
             i++;

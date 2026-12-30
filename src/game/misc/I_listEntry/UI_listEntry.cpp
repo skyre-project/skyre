@@ -340,7 +340,7 @@ void UI_listEntry::Render() {
     mat[4] = posScaled + 0.80000001f;
 
     float tx = ((scale * this->centerX) * ctx->unk2C) / width;  // src: GUESS (low)
-    float ty = ((scale + scale) * this->centerY) / (float)ctx->unk14;  // src: GUESS (low)
+    float ty = ((scale + scale) * this->centerY) / (float)ctx->viewportHeight;  // src: GUESS (low)
 
     mat[2] = ((tx + tx) - 0.19999999f) + posScaled;
     mat[5] = ((1.0f - ty) + negScaled) - 0.80000001f;

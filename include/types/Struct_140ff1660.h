@@ -13,11 +13,11 @@ struct Struct_140ff1660 {
     void* unk00;                              // 00
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t markerCount;                     // 10  std::uint32_t  // src: GUESS (confidence: medium) (size of the furniture marker array, set on resize)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140ff1660) == 0x18, "Struct_140ff1660 layout");
 static_assert(offsetof(Struct_140ff1660, unk00) == 0x00, "Struct_140ff1660 layout");
 static_assert(offsetof(Struct_140ff1660, unk08) == 0x08, "Struct_140ff1660 layout");
-static_assert(offsetof(Struct_140ff1660, unk10) == 0x10, "Struct_140ff1660 layout");
+static_assert(offsetof(Struct_140ff1660, markerCount) == 0x10, "Struct_140ff1660 layout");

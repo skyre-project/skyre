@@ -808,7 +808,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
                 unsigned spinCount = 0;  // src: GUESS (medium) (spin iterations before sleep)
                 entry->loadJob = 0;
                 if (pendingNode && pendingNode >= poolBase && pendingNode < (unsigned long long)mgr + 0x2168) {
-                    ((void (*)(void* ptr /* src: GUESS (low) */))BSFixedString_Release)((void*)&((Struct_140428120*)pendingNode)->unk08);
+                    ((void (*)(void* ptr /* src: GUESS (low) */))BSFixedString_Release)((void*)&((Struct_140428120*)pendingNode)->name);
                     unsigned long long slot = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&mgr->recycleIndex, 1);  // src: GUESS (medium) (per-thread slot in pool)
                     while (_InterlockedCompareExchange64((volatile long long*)&((Struct_14042eb70_poolBase*)slot)->recycleRing[0], pendingNode, 0)) {
                         unsigned long sleepMs;  // src: GUESS (medium) (backoff delay)
@@ -840,7 +840,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
     }
     Struct_140428120* node = (Struct_140428120*)entry->loadJob;  // src: GUESS (medium) (node detached for release)
     entry->loadJob = 0;
-    int needsRelease = sub_14042e7c0(mgr, entry, node->unk08, node, flags);  // src: GUESS (medium) (nonzero means deferred release)
+    int needsRelease = sub_14042e7c0(mgr, entry, node->name, node, flags);  // src: GUESS (medium) (nonzero means deferred release)
     BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(&mgr->requestPool, (unsigned long long)node);
     if (needsRelease) {
         long curState = entry->stateAndRefCount;  // src: GUESS (low)

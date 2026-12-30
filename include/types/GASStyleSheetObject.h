@@ -28,9 +28,9 @@ struct GASStyleSheetObject {
     const GASStyleSheetObject_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface, set in the constructor)
 };
 
 static_assert(sizeof(GASStyleSheetObject) == 0x28, "GASStyleSheetObject layout");
 static_assert(offsetof(GASStyleSheetObject, __vftable) == 0x00, "GASStyleSheetObject layout");
-static_assert(offsetof(GASStyleSheetObject, unk20) == 0x20, "GASStyleSheetObject layout");
+static_assert(offsetof(GASStyleSheetObject, objectInterface) == 0x20, "GASStyleSheetObject layout");

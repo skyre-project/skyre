@@ -34,12 +34,12 @@ static_assert(sizeof(Struct_140d7bcc0_result) == 0x10, "Struct_140d7bcc0_result 
 extern "C" void* DAT_143275ae0;
 
 extern "C" long long sub_140d7bcc0(Struct_140d83840* holder /* src: GUESS (low) */) {
-    Struct_140d7bcc0_result* result = (Struct_140d7bcc0_result*)holder->unk00;
+    Struct_140d7bcc0_result* result = (Struct_140d7bcc0_result*)holder->table;
     if (result) {
         long long off = 0;
         long long n = result->sizeMask + 1;
         do {
-            long long base = (long long)holder->unk00;
+            long long base = (long long)holder->table;
             if (((Struct_140d7bcc0_base*)((char*)base + off))->nextIndex != -2) {
                 long long p = ((Struct_140d7bcc0_base*)((char*)base + off))->name & ~3LL;
                 if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d7bcc0_140d7bcc0*)p)->refCount[0], -1) == 1) {
@@ -52,8 +52,8 @@ extern "C" long long sub_140d7bcc0(Struct_140d83840* holder /* src: GUESS (low) 
             --n;
         } while (n);
         void* g = GMemory_pGlobalHeap;
-        result = (Struct_140d7bcc0_result*)(*(long long (**)(void*, long long))(*(char**)g + 0x60))(g, (long long)holder->unk00);
-        holder->unk00 = 0;
+        result = (Struct_140d7bcc0_result*)(*(long long (**)(void*, long long))(*(char**)g + 0x60))(g, (long long)holder->table);
+        holder->table = 0;
     }
     return (long long)result;
 }

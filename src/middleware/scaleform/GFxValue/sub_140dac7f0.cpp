@@ -15,7 +15,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __int64 sub_140dac7f0(Struct_140d125c0* self) {
     Struct_140d5f3f0* unkB0 = self->unkB0;
     if (unkB0) {
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unkB0->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unkB0->buffer);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unkB0);
     }
     Opaque_140dac7f0_v3** unk68 = (Opaque_140dac7f0_v3**)self->unk68;

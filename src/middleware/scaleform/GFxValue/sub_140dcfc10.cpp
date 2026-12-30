@@ -18,9 +18,9 @@ extern "C" void GFxStaticTextSnapshotData_ctor(void* self);  // 140e07fb0
 extern "C" void** sub_140dcfc10(GASStyleSheetObject* self, GASEnvironment* ctx) {
     GASObject_ctor_10f50((void**)self, ctx);
     ((void**)self)[0] = GASTextSnapshotObject_vftable;
-    self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;
+    self->objectInterface = GASTextSnapshotObject_vftable_GASObjectInterface;
     GFxStaticTextSnapshotData_ctor((void**)self + 0xD);
     Opaque_140dcfc10_v* v = (Opaque_140dcfc10_v*)(GASGlobalContext_GetPrototype((char*)(*(int64_t*)&ctx->StringContext_pContext), 0x2b));
-    GASObject_Set_proto(&self->unk20, (long long*)&ctx->StringContext_pContext, (char*)v);
+    GASObject_Set_proto(&self->objectInterface, (long long*)&ctx->StringContext_pContext, (char*)v);
     return (void**)self;
 }

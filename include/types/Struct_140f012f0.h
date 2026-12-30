@@ -13,11 +13,11 @@ struct Struct_140f012f0 {
     int64_t unk00;                            // 00  std::int64_t
     int32_t unk08;                            // 08  std::int32_t
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t streamFlags;                     // 10  std::uint32_t  // src: GUESS (confidence: medium) (lowest bit chooses between the read and write call)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140f012f0) == 0x18, "Struct_140f012f0 layout");
 static_assert(offsetof(Struct_140f012f0, unk00) == 0x00, "Struct_140f012f0 layout");
 static_assert(offsetof(Struct_140f012f0, unk08) == 0x08, "Struct_140f012f0 layout");
-static_assert(offsetof(Struct_140f012f0, unk10) == 0x10, "Struct_140f012f0 layout");
+static_assert(offsetof(Struct_140f012f0, streamFlags) == 0x10, "Struct_140f012f0 layout");

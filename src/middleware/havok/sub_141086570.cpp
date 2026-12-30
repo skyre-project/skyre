@@ -41,7 +41,7 @@ __forceinline unsigned int PrefixWeight(const Struct_141086570_weight* weights, 
 }  // namespace
 
 extern "C" unsigned int sub_141086570(hkPackedNiTriStripsShape* owner /* src: GUESS (confidence: high) */, unsigned int packed /* src: GUESS (confidence: high) (low 24 bits index, high byte sub-index) */) {
-    const Struct_141086570_table* table = (Struct_141086570_table*)owner->unk78;
+    const Struct_141086570_table* table = (Struct_141086570_table*)owner->meshData;
     const unsigned int index = (packed & 0xFFFFFF) + 1;
     unsigned int sub = packed >> 24;
     if (index >= table->count)

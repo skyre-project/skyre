@@ -13,7 +13,7 @@ extern "C" unsigned long long sub_140e48890(GFxHashTableRef* table /* src: GUESS
     Struct_140e503e0* p = table->buckets;
     if (!p)
         return (unsigned long long)GFxHashTable_Resize(table, heap, 8);
-    unsigned long long cap = p->unk08;
+    unsigned long long cap = p->sizeMask;
     unsigned long long count = p->unk00;
     if (count * 5 <= cap * 4 + 4)
         return count;

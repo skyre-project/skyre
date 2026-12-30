@@ -19,7 +19,7 @@ struct PngTime {
 
 extern "C" void sub_1411aa8b0(Struct_141196a30* png /* src: GUESS (high) */, Struct_1411a9910* info /* src: GUESS (medium) */, unsigned length /* src: GUESS (high) */) {
     if (*(unsigned char*)&png->flags & 1) {
-        if (info && (info->unk08 & 0x200)) {
+        if (info && (info->validChunks & 0x200)) {
             png_warning_a16f0((PngReadContext*)png, "Duplicate tIME chunk");
             png_crc_finish(png, length);
             return;

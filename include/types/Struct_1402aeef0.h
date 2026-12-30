@@ -26,7 +26,7 @@ struct Struct_1402aeef0 {
     float unk34;                              // 34
     float unk38;                              // 38
     uint32_t vertidx;                         // 3C  std::uint32_t  // src: FO4_PDB (confidence: high) COORD_DATA::iVertidx (old: unk3C)
-    int32_t unk40;                            // 40  std::int32_t
+    int32_t firstVertexIndex;                 // 40  std::int32_t  // src: GUESS (confidence: medium) (vertex of the triangle used to read normal and position)
     int32_t unk44;                            // 44  std::int32_t
     int32_t unk48;                            // 48  std::int32_t
     uint8_t unk4C;                            // 4C  std::uint8_t
@@ -51,7 +51,7 @@ static_assert(offsetof(Struct_1402aeef0, unk30) == 0x30, "Struct_1402aeef0 layou
 static_assert(offsetof(Struct_1402aeef0, unk34) == 0x34, "Struct_1402aeef0 layout");
 static_assert(offsetof(Struct_1402aeef0, unk38) == 0x38, "Struct_1402aeef0 layout");
 static_assert(offsetof(Struct_1402aeef0, vertidx) == 0x3C, "Struct_1402aeef0 layout");
-static_assert(offsetof(Struct_1402aeef0, unk40) == 0x40, "Struct_1402aeef0 layout");
+static_assert(offsetof(Struct_1402aeef0, firstVertexIndex) == 0x40, "Struct_1402aeef0 layout");
 static_assert(offsetof(Struct_1402aeef0, unk44) == 0x44, "Struct_1402aeef0 layout");
 static_assert(offsetof(Struct_1402aeef0, unk48) == 0x48, "Struct_1402aeef0 layout");
 static_assert(offsetof(Struct_1402aeef0, unk4C) == 0x4C, "Struct_1402aeef0 layout");

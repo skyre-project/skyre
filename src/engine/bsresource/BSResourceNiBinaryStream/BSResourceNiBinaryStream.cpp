@@ -609,7 +609,7 @@ long long BSResourceNiBinaryStream::ReadBytes(ptrdiff_t size /* src: GUESS (low)
         *(long long*)&this->streamPos += outCount;
     } else {
         Struct_140f012f0* stream = (Struct_140f012f0*)this->stream;
-        if ((*(char*)&stream->unk10 & 1) != 0) {
+        if ((*(char*)&stream->streamFlags & 1) != 0) {
             (*(void (**)(void*, long long, unsigned int, long long*))((Struct_140f01980_unk00*)stream->unk00)->unk38)(stream, size, flags, &outCount);
             produced = outCount;
         }

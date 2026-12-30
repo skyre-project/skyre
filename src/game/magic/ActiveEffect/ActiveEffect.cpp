@@ -1124,16 +1124,16 @@ long long ActiveEffect::FinishLoadActiveEffectList(BGSLoadGameBuffer* self /* sr
 void ActiveEffect::RevertActiveEffectList(BGSLoadGameBuffer* self /* src: GUESS (low) */, Struct_1405bc790* listHead /* src: GUESS (medium) */) {
     SKD_FN(1405bc790);
     // vfunc slot 0x58 = index 0x0B, Revert(self, buf) in ActiveEffect_vtbl
-    for (ActiveEffect* item = reinterpret_cast<ActiveEffect*>((char*)listHead->unk00); item != nullptr;  // src: GUESS (medium)
-         item = reinterpret_cast<ActiveEffect*>((char*)listHead->unk00)) {
+    for (ActiveEffect* item = reinterpret_cast<ActiveEffect*>((char*)listHead->item); item != nullptr;  // src: GUESS (medium)
+         item = reinterpret_cast<ActiveEffect*>((char*)listHead->item)) {
         item->Revert(self);
         ListNode* nextNode = reinterpret_cast<ListNode*>((char*)listHead->unk08);  // src: GUESS (medium)
         if (nextNode) {
             listHead->unk08 = nextNode->next;
-            listHead->unk00 = nextNode->item;
+            listHead->item = nextNode->item;
             delete nextNode;
         } else {
-            listHead->unk00 = nullptr;
+            listHead->item = nullptr;
         }
         TaskQueueInterface_QueueDeleteActiveEffect(TaskQueueInterface_pInstance, item);
     }

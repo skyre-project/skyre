@@ -254,7 +254,7 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
             char* map = (char*)((Struct_1402d94b0_owner_2*)owner)->emittanceLightMap;
             unsigned lookupKey = key;
             unsigned idx = ((HashFn)((const NiTMapBase_vtbl*)(vt(map)))->KeyToHashIndex)(map, &lookupKey);  // class: GUESS (confidence: medium) (read, not recorded)
-            char* bucket = (char*)&((Struct_1402d94b0_unk80_el*)owner->unkA0)[(unsigned long long)idx];
+            char* bucket = (char*)&((Struct_1402d94b0_unk80_el*)owner->emittanceLightMapBuckets)[(unsigned long long)idx];
             Struct_1402d94b0_node* node = (Struct_1402d94b0_node*)*(char***)bucket;
             for (; node; node = (Struct_1402d94b0_node*)*(char**)node) {
                 unsigned nk = node->key;
@@ -268,8 +268,8 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
                 char** n = (char**)((AllocFn)((const NiTMapBase_vtbl*)(vt(map)))->NewItem)(map);  // class: GUESS (confidence: medium) (read, not recorded)
                 unsigned insertKey = key;
                 ((CtorFn)((const NiTMapBase_vtbl*)(vt(map)))->SetValue)(map, n, &insertKey, object3D);  // class: GUESS (confidence: medium) (read, not recorded)
-                *n = ((Struct_1402d94b0_unk80_el*)owner->unkA0)[(unsigned long long)idx].firstNode;
-                *(char***)&((Struct_1402d94b0_unk80_el*)owner->unkA0)[(unsigned long long)idx].firstNode = n;
+                *n = ((Struct_1402d94b0_unk80_el*)owner->emittanceLightMapBuckets)[(unsigned long long)idx].firstNode;
+                *(char***)&((Struct_1402d94b0_unk80_el*)owner->emittanceLightMapBuckets)[(unsigned long long)idx].firstNode = n;
                 ++owner->unkA8;
             }
         } else {
@@ -300,7 +300,7 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
                     typedef char (*EqPFn)(char* map, char* a, void* b);
                     typedef void (*CtorPFn)(char* map, void* node, char* key, void* val);
                     unsigned idx = ((HashPFn)((const NiTMapBase_vtbl*)(vt(map)))->KeyToHashIndex)(map, (char*)parent);  // class: GUESS (confidence: medium) (read, not recorded)
-                    char* bucket = (char*)&((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->unk80)))[(unsigned long long)idx];
+                    char* bucket = (char*)&((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->emittanceSourceMapBuckets)))[(unsigned long long)idx];
                     Struct_1402d94b0_node* node = (Struct_1402d94b0_node*)*(char***)bucket;
                     for (; node; node = (Struct_1402d94b0_node*)*(char**)node) {
                         if (((EqPFn)((const NiTMapBase_vtbl*)(vt(map)))->IsKeysEqual)(map, (char*)parent, ((Struct_1402d94b0_node_v*)node)->key)) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -312,8 +312,8 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
                         char** n = (char**)((AllocFn)((const NiTMapBase_vtbl*)(vt(map)))->NewItem)(map);  // class: GUESS (confidence: medium) (read, not recorded)
                         unsigned insertKey = key;
                         ((CtorPFn)((const NiTMapBase_vtbl*)(vt(map)))->SetValue)(map, n, (char*)parent, &insertKey);  // class: GUESS (confidence: medium) (read, not recorded)
-                        *n = ((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->unk80)))[(unsigned long long)idx].firstNode;
-                        *(char***)&((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->unk80)))[(unsigned long long)idx].firstNode = n;
+                        *n = ((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->emittanceSourceMapBuckets)))[(unsigned long long)idx].firstNode;
+                        *(char***)&((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->emittanceSourceMapBuckets)))[(unsigned long long)idx].firstNode = n;
                         ++owner->unk88;
                     }
                 }

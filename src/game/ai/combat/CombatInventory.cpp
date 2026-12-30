@@ -2008,7 +2008,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medi
     saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maximumOffensiveRange), 4u);
     saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maximumOptimalOffensiveRange), 4u);
     saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->minimumRange), 4u);
-    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->unk1C4), 1u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->isUpdateNeeded), 1u);
     saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->itemRestrictions), 4u);
     AITimer_SaveGame(&((CombatInventory*)this)->updateTimer.startTime, saveBuffer);
 
@@ -2437,10 +2437,10 @@ void CombatInventory::UpdateInventory() {
             if (((unsigned char (*)(CombatInventory* inventory, uint64_t a2))CombatInventory_AddItem_26ba0)(j, (uint64_t)entry->object)) {
                 int count = InventoryEntryData_GetCountDelta((char*)entry);
                 Struct_140825f10_form* form = (Struct_140825f10_form*)entry->object;
-                if (entry->unk08) {
+                if (entry->extraLists) {
                     if (form->formType == 0x29 && form->weaponType == 8) {
                         float maxTime = MagicItem_CalculateTotalGoldValue((void**)form->enchantment, nullptr);
-                        for (Struct_1408272b0* m = (Struct_1408272b0*)entry->unk08; m; m = (Struct_1408272b0*)m->unk08) {
+                        for (Struct_1408272b0* m = (Struct_1408272b0*)entry->extraLists; m; m = (Struct_1408272b0*)m->extraLists) {
                             if (!m->object)
                                 break;
                             float t = ExtraDataList_GetCurrentCharge(m->object);
@@ -2819,11 +2819,11 @@ __int64 CombatInventory::StoreItemData(Struct_1408272b0* ctx /* src: GUESS (low)
     CombatInventory* self /* src: GUESS (medium) */ = this;
     int adjusted = ((unsigned int (*)(void* a))InventoryEntryData_GetCountDelta)(ctx);  // src: GUESS (medium)
     Struct_140827300_base* base = (Struct_140827300_base*)ctx->object;  // src: GUESS (medium)
-    if (ctx->unk08) {
+    if (ctx->extraLists) {
         // Only applies to one form type/subtype; the threshold comes from the item's gold value.
         if (base->formType == 0x29 && base->weaponType == 8) {
             float threshold = ((float (*)(MagicItem* self, Actor* p))MagicItem_CalculateTotalGoldValue)((MagicItem*)base->enchantment, 0);  // src: GUESS (medium)
-            Struct_140827300_node* node = (Struct_140827300_node*)ctx->unk08;  // src: GUESS (medium)
+            Struct_140827300_node* node = (Struct_140827300_node*)ctx->extraLists;  // src: GUESS (medium)
             while (node) {
                 if (!node->extraList)
                     break;

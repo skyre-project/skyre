@@ -47,7 +47,7 @@ extern "C" unsigned char sub_1401650a0(long long holder /* src: GUESS (medium) (
     if (record) {
         Struct_1401650a0* node = (Struct_1401650a0*)record->packages;  // src: GUESS (medium) (list head)
         while (node) {
-            Struct_1401650a0_entry* entry = (Struct_1401650a0_entry*)node->unk00;  // src: GUESS (medium) (list entry payload)
+            Struct_1401650a0_entry* entry = (Struct_1401650a0_entry*)node->item;  // src: GUESS (medium) (list entry payload)
             if (!entry)
                 break;
             if (entry->unk00 == wantedKey) {

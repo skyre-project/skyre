@@ -24,7 +24,7 @@ struct Json__FastWriter {
 
     // flat union member was: const Json__FastWriter_vtbl* vtbl;            // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* outputText;                         // 08  // src: GUESS (confidence: medium) (string cleared before writing, holds the written text)
     unsigned char _pad_10[0x8];
     uint64_t unk18;                           // 18  std::uint64_t
     uint64_t unk20;                           // 20  std::uint64_t
@@ -34,7 +34,7 @@ struct Json__FastWriter {
 };
 
 static_assert(sizeof(Json__FastWriter) == 0x30, "Json__FastWriter layout");
-static_assert(offsetof(Json__FastWriter, unk08) == 0x08, "Json__FastWriter layout");
+static_assert(offsetof(Json__FastWriter, outputText) == 0x08, "Json__FastWriter layout");
 static_assert(offsetof(Json__FastWriter, unk18) == 0x18, "Json__FastWriter layout");
 static_assert(offsetof(Json__FastWriter, unk20) == 0x20, "Json__FastWriter layout");
 static_assert(offsetof(Json__FastWriter, omitEndingLineFeed_) == 0x2A, "Json__FastWriter layout");

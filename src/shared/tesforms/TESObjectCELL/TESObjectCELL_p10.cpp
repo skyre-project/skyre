@@ -196,7 +196,7 @@ struct NavMeshPointer {
 __forceinline void LoadNavMeshes(TESObjectCELL* cell, BGSLoadGameBuffer* buffer) {
     const Struct_1402c5890* const& meshes = *(const Struct_1402c5890* const*)&cell->navMeshes;
     if (!meshes) return;
-    for (unsigned i = 0; i < meshes->unk10; ++i) {
+    for (unsigned i = 0; i < meshes->entryCount; ++i) {
         NavMeshPointer mesh;
         {
             NavMeshPointer found;

@@ -10,8 +10,8 @@
 
 
 struct Struct_140992b80 {
-    void* unk00;                              // 00
+    void* next;                               // 00  // src: GUESS (confidence: medium) (list is empty when it points back to the node)
 };
 
 static_assert(sizeof(Struct_140992b80) == 0x8, "Struct_140992b80 layout");
-static_assert(offsetof(Struct_140992b80, unk00) == 0x00, "Struct_140992b80 layout");
+static_assert(offsetof(Struct_140992b80, next) == 0x00, "Struct_140992b80 layout");

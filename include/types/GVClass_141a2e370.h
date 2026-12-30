@@ -30,8 +30,8 @@ struct GVClass_141a2e370_vtbl {
 static_assert(sizeof(GVClass_141a2e370_vtbl) == 0x70, "GVClass_141a2e370 vtable");
 
 struct GVClass_141a2e370 : public GASObject {
-    uint64_t unk68;                           // 68
+    uint64_t progressByPath;                  // 68  // src: GUESS (confidence: medium) (hash table from file path to bytes loaded and total)
 };
 
 static_assert(sizeof(GVClass_141a2e370) == 0x70, "GVClass_141a2e370 layout");
-static_assert(offsetof(GVClass_141a2e370, unk68) == 0x68, "GVClass_141a2e370 layout");
+static_assert(offsetof(GVClass_141a2e370, progressByPath) == 0x68, "GVClass_141a2e370 layout");

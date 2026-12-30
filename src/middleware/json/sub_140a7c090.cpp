@@ -22,16 +22,16 @@ extern "C" void sub_140a7c090(Struct_140a7c090* self) {
         } while (unk20);
         self->unk18 = 0;
     }
-    unsigned long long unk10 = self->unk10;
+    unsigned long long unk10 = self->blockCount;
     while (unk10) {
         --unk10;
-        long long ptrSlot = ((long long*)self->unk08)[unk10];
+        long long ptrSlot = ((long long*)self->blocks)[unk10];
         if (ptrSlot)
             ((FreeFn)operator_delete_sized)((void*)ptrSlot, 16);
     }
-    long long unk08 = self->unk08;
+    long long unk08 = self->blocks;
     if (unk08) {
-        unsigned long long sz = (unsigned long long)self->unk10 << 3;
+        unsigned long long sz = (unsigned long long)self->blockCount << 3;
         if (sz >= 0x1000) {
             if ((unsigned long long)(unk08 - *(long long*)(unk08 - 8) - 8) > 0x1f)
                 _invalid_parameter_noinfo_noreturn();
@@ -40,8 +40,8 @@ extern "C" void sub_140a7c090(Struct_140a7c090* self) {
         }
         ((FreeFn)operator_delete_sized)((void*)unk08, sz);
     }
-    self->unk10 = 0;
-    self->unk08 = 0;
+    self->blockCount = 0;
+    self->blocks = 0;
     ((FreeFn)operator_delete_sized)((void*)self->unk00, 16);
     self->unk00 = 0;
 }

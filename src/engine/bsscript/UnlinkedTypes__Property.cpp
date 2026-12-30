@@ -49,8 +49,8 @@ static __forceinline void FreeFunction(char* fn /* src: GUESS (medium) */) {
 char* UnlinkedTypes__Property::Destruct_1414dc9a0(char flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1414dc9a0);
     UnlinkedTypes__Property* self /* src: GUESS (high) */ = this;
-    BSFixedString_assign_b11e0(&self->unk20, GetEmptyUserEvent());  // src: GUESS (low)
-    BSFixedString_assign_b11e0(&self->unk08, &self->unk20);  // src: GUESS (low)
+    BSFixedString_assign_b11e0(&self->autoVar, GetEmptyUserEvent());  // src: GUESS (low)
+    BSFixedString_assign_b11e0(&self->unk08, &self->autoVar);  // src: GUESS (low)
     BSFixedString_assign_b11e0(&self->unk28, InputEvent_QUserEvent_7eed0());  // src: GUESS (low)
     self->unk30 = 0;
     Opaque_1414dc9a0_getter* getter = (Opaque_1414dc9a0_getter*)self->unk10;  // src: GUESS (high)
@@ -60,7 +60,7 @@ char* UnlinkedTypes__Property::Destruct_1414dc9a0(char flags /* src: GUESS (high
     self->unk18 = 0;
     self->unk10 = 0;
     BSFixedString_Release(&self->unk28);  // src: GUESS (low)
-    BSFixedString_Release(&self->unk20);  // src: GUESS (low)
+    BSFixedString_Release(&self->autoVar);  // src: GUESS (low)
     BSFixedString_Release(&self->unk08);  // src: GUESS (low)
     if (flags & 1) {
         if (flags & 4)

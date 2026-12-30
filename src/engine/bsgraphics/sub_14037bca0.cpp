@@ -56,8 +56,8 @@ extern "C" char sub_14037bca0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         }
         if (tagBuf[0] == str_Empty_19) {
             Struct_14037bca0* p = (Struct_14037bca0*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISDebugSnow);  // src: GUESS (low) (pointer held in state block)
-            if (p->unk08) {
-                p->unk08 = 0;
+            if (p->isEnabled) {
+                p->isEnabled = 0;
             }
             ImageSpaceManager_pInstance->debugDisplayTarget = -1;
         }

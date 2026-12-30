@@ -171,8 +171,8 @@ __forceinline __m128 ClosestPointOnA(const havok::Gsk& gsk, __m128 normal) {
 __forceinline void LoadCache(havok::Gsk* gsk, const hkpAgent3ProcessInput& agent, const hkpGskCache* cache) {
     gsk->dimA = cache->dimA;
     gsk->dimB = cache->dimB;
-    gsk->maxDimA = cache->unk0A & 0xF;
-    gsk->maxDimB = cache->unk0A >> 4;
+    gsk->maxDimA = cache->maxDimensions & 0xF;
+    gsk->maxDimB = cache->maxDimensions >> 4;
     gsk->doNotHandlePenetration = 0;
     gsk->featureChange = 0;
     havok::Calls(ShapeOf(agent.bodyA)).convertVertexIdsToVerticesImpl(cache->vertices, gsk->dimA, (clib::hkVector4f*)gsk->verticesA);

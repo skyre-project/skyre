@@ -45,10 +45,10 @@ extern "C" UIMessageQueueNode* sub_1409928f0(Struct_140992a70* list /* src: GUES
             _InterlockedIncrement((volatile long*)((Struct_1409928f0_refA*)refA)->unk28);
         Script_CompileAndRun(cur->payload, cur->compiler, 1u, (TESForm*)refA);
         if (refA && ((_InterlockedExchangeAdd((volatile long*)((Struct_1409928f0_refA*)refA)->unk28, -1) - 1) & 0x3FF) == 0)
-            ((Script*)&refA->unk20)->InitializeDataComponent();  // src: GUESS (confidence: medium) (read off the code: vcall Script)
+            ((Script*)&refA->handleRefCounted)->InitializeDataComponent();  // src: GUESS (confidence: medium) (read off the code: vcall Script)
         Struct_1409928f0* refB = cur->next;  // src: GUESS (low)
         if (refB) {
-            Struct_1409928f0_holder* holder = (Struct_1409928f0_holder*)&refB->unk20;  // src: GUESS (low)
+            Struct_1409928f0_holder* holder = (Struct_1409928f0_holder*)&refB->handleRefCounted;  // src: GUESS (low)
             if (((_InterlockedExchangeAdd((volatile long*)&holder->unk08, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)holder)->DeleteThis();
         }

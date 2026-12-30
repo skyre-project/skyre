@@ -64,7 +64,7 @@ extern "C" void sub_1415ee690(Opaque_1415d2bb0_owner* unused /* src: GUESS (low)
     UI_ScrollingList* widget = (UI_ScrollingList*)new Widget((void*)uiManager->rootNode, (char*)name);  // src: GUESS (medium) (new scrolling list)
     if (*(void**)widget != (void*)vtbl_141b5b570) ((void (*)(void*))(*(void***)widget)[0x78 / 8])(widget);
     Struct_1415ee690* rootNode = (Struct_1415ee690*)uiManager->rootNode;  // src: GUESS (medium) (manager root)
-    if ((int)rootNode->unkF0 == 0) {
+    if ((int)rootNode->childCount == 0) {
         ((char*)widget)[0x98] = 0;
         void** vtable = *(void***)widget;  // src: GUESS (medium) (object vtable)
         void (*setFloatFn)(void*, float) = (void (*)(void*, float))vtable[0xb0 / 8];  // src: GUESS (low) (vfn 0xb0 float setter)
@@ -96,6 +96,6 @@ extern "C" void sub_1415ee690(Opaque_1415d2bb0_owner* unused /* src: GUESS (low)
     Functor functor;  // src: GUESS (medium) (heap-allocator functor for child array)
     functor.vt = vtbl_1417e16e8;
     functor.owner = childArray;
-    unsigned insertIndex = BSTArrayBase_AddUninitialized(&rootNode->unkF0, &functor, rootNode->unkE8, 8);  // src: GUESS (medium) (index returned by array append)
+    unsigned insertIndex = BSTArrayBase_AddUninitialized(&rootNode->childCount, &functor, rootNode->unkE8, 8);  // src: GUESS (medium) (index returned by array append)
     if (insertIndex != 0xFFFFFFFFu) (*(void***)childArray)[insertIndex] = widget;
 }

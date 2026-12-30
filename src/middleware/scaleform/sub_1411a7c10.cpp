@@ -24,7 +24,7 @@ extern "C" int sub_1411a7c10(Struct_1411a10e0* self, unsigned int n) {
     }
     if (png_crc_error(self) != 0) {
         unsigned char b = self->unk24C & 0x20;
-        unsigned int f = self->unk150;
+        unsigned int f = self->pngFlags;
         bool use1080 = b ? ((f & 0x200) != 0) : ((f & 0x400) == 0);
         if (use1080)
             png_chunk_warning((char*)self, str_CRCError);

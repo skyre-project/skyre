@@ -26,12 +26,12 @@ struct LOADED_CELL_DATA {
     unsigned char _pad_70[0x8];
     uint32_t unk78;                           // 78  std::uint32_t
     unsigned char _pad_7C[0x4];
-    void* unk80;                              // 80
+    void* emittanceSourceMapBuckets;          // 80  // src: GUESS (confidence: medium) (bucket array of the emittance source map, indexed by the key hash)
     int unk88;                          // 88
     unsigned char _pad_8C[0xC];
     uint32_t unk98;                           // 98  std::uint32_t
     unsigned char _pad_9C[0x4];
-    void* unkA0;                              // A0
+    void* emittanceLightMapBuckets;           // A0  // src: GUESS (confidence: medium) (bucket array of the emittance light map, indexed by the key hash)
     int unkA8;                          // A8
     unsigned char _pad_AC[0x4];
     uint8_t multiboundRefMap[8];              // B0  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MultiboundRefMap (hash map walked in AttachMultiBoundNodes and FreeLoadedData in both games)
@@ -70,9 +70,9 @@ static_assert(offsetof(LOADED_CELL_DATA, animatedRefs.size) == 0x50, "LOADED_CEL
 static_assert(offsetof(LOADED_CELL_DATA, flickeringLightRefs) == 0x58, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, flickeringLightRefs.size) == 0x68, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk78) == 0x78, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, unk80) == 0x80, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, emittanceSourceMapBuckets) == 0x80, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk98) == 0x98, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, unkA0) == 0xA0, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, emittanceLightMapBuckets) == 0xA0, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, multiboundRefMap) == 0xB0, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, multiboundRefMapSize) == 0xB8, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, multiboundRefMapTable) == 0xC0, "LOADED_CELL_DATA layout");

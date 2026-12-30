@@ -50,7 +50,7 @@ extern "C" long long* sub_140e733b0(Struct_140e6ed20* table /* src: GUESS (mediu
     typedef long long* (*PageAlloc)(void* self, long long heap, unsigned long long size, int* f);
     Struct_140e6e920* newTable = (Struct_140e6e920*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, heapOwner, (cap << 6) + 0x10, &flags);
     newTable->unk00 = 0;
-    newTable->unk08 = cap - 1;
+    newTable->sizeMask = cap - 1;
     {
         Ent* ents = (Ent*)((Struct_140e733b0_v24*)newTable)->unk10;
         for (unsigned long long i = 0; i < cap; ++i) ents[i].next = -2;
@@ -65,7 +65,7 @@ extern "C" long long* sub_140e733b0(Struct_140e6ed20* table /* src: GUESS (mediu
                 unsigned long long h = (unsigned long long)*(unsigned int*)&old->d[1] ^ (key >> 6);
                 h ^= key;
                 BSTHashMap_GrowIfNeeded_6e3c0((long long**)&newTable, heapOwner);
-                unsigned long long idx = h & (unsigned long long)newTable->unk08;
+                unsigned long long idx = h & (unsigned long long)newTable->sizeMask;
                 ++*(unsigned long long*)&newTable->unk00;
                 Ent* ents = (Ent*)((Struct_140e733b0_v24*)newTable)->unk10;
                 Ent* e = &ents[idx];
@@ -74,7 +74,7 @@ extern "C" long long* sub_140e733b0(Struct_140e6ed20* table /* src: GUESS (mediu
                     e->next = -1;
                     CopyData(e, old);
                 } else {
-                    unsigned long long mask = newTable->unk08;
+                    unsigned long long mask = newTable->sizeMask;
                     unsigned long long fr = idx;
                     do {
                         fr = (fr + 1) & mask;

@@ -149,7 +149,7 @@ extern "C" bool sub_140372ec0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     } else {
         // Zero sizes clear the portal graph's entry list.
         Struct_1401a9f10* portalGraph = (Struct_1401a9f10*)*(char**)&g_pMainShadowSceneNode->portalGraph;
-        ListNode* cur = (ListNode*)portalGraph->unk10;
+        ListNode* cur = (ListNode*)portalGraph->roomsHead;
         while (cur) {
             ListNode* victim = cur;
             cur = cur->next;
@@ -157,7 +157,7 @@ extern "C" bool sub_140372ec0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             delete victim;
         }
         portalGraph->unk20 = 0;
-        portalGraph->unk10 = nullptr;
+        portalGraph->roomsHead = nullptr;
         portalGraph->unk18 = nullptr;
     }
     return true;

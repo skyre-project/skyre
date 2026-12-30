@@ -13,7 +13,7 @@ extern "C" char DAT_141864da0[];
 extern "C" float* sub_141116760(hkpMoppShapeMediator* self, __m128* direction, __int64 directionIndex, float* primitiveArray, int numPrimitives, float* absMinOut, float* absMaxOut) {
     __m128 negDir;
     char shapeBuffer[560];
-    void* obj = self->unk10;
+    void* obj = self->shapeContainer;
     void* r = (*(void* (**)(void*, unsigned int, void*))(*(char**)obj + 0x28))(obj, *(unsigned int*)primitiveArray, shapeBuffer);
     float curX8;
     float firstMinimum;
@@ -35,7 +35,7 @@ extern "C" float* sub_141116760(hkpMoppShapeMediator* self, __m128* direction, _
         int remaining = numPrimitives - 1;
         do {
             unsigned int id = *((unsigned int*)((char*)cursor - 0xc));
-            void* obj2 = self->unk10;
+            void* obj2 = self->shapeContainer;
             void* r2 = (*(void* (**)(void*, unsigned int, void*))(*(char**)obj2 + 0x28))(obj2, id, shapeBuffer);
             float minimum;
             float maximum;

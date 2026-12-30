@@ -81,8 +81,8 @@ extern "C" long long sub_140db2240(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     if (resultValue->T >= 5) GASValue_DropRefs(resultValue);
     resultValue->T = 5;
-    Struct_140db2240_result* result = (Struct_140db2240_result*)substring->unk00;
-    resultValue->payload = substring->unk00;
+    Struct_140db2240_result* result = (Struct_140db2240_result*)substring->stringNode;
+    resultValue->payload = substring->stringNode;
     ++result->unk10;
     Struct_140db2240_v18* v18 = (Struct_140db2240_v18*)substringHolder;
     if ((v18->unk10)-- == 1)

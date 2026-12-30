@@ -12,7 +12,7 @@
 struct Struct_140be1770 {
     unsigned char _pad_0[0x10];
     void* unk10;                              // 10
-    int32_t unk18;                            // 18  std::int32_t
+    int32_t entryCount;                       // 18  std::int32_t  // src: GUESS (confidence: medium) (loop limit, nothing is done when it is zero)
     unsigned char _pad_1C[0x14];
     void* unk30;                              // 30
     int32_t unk38;                            // 38  std::int32_t
@@ -22,7 +22,7 @@ struct Struct_140be1770 {
 
 static_assert(sizeof(Struct_140be1770) == 0x48, "Struct_140be1770 layout");
 static_assert(offsetof(Struct_140be1770, unk10) == 0x10, "Struct_140be1770 layout");
-static_assert(offsetof(Struct_140be1770, unk18) == 0x18, "Struct_140be1770 layout");
+static_assert(offsetof(Struct_140be1770, entryCount) == 0x18, "Struct_140be1770 layout");
 static_assert(offsetof(Struct_140be1770, unk30) == 0x30, "Struct_140be1770 layout");
 static_assert(offsetof(Struct_140be1770, unk38) == 0x38, "Struct_140be1770 layout");
 static_assert(offsetof(Struct_140be1770, unk40) == 0x40, "Struct_140be1770 layout");

@@ -11,7 +11,7 @@
 
 struct Struct_140261290 {
     unsigned char _pad_0[0xCC];
-    float unkCC;                              // CC
+    float damage;                             // CC  // src: GUESS (confidence: medium) (compared with the limit for dangerous explosion damage)
     float unkD0;                              // D0
     unsigned char _pad_D4[0x8];
     char unkDC;                               // DC
@@ -19,6 +19,6 @@ struct Struct_140261290 {
 };
 
 static_assert(sizeof(Struct_140261290) == 0xE0, "Struct_140261290 layout");
-static_assert(offsetof(Struct_140261290, unkCC) == 0xCC, "Struct_140261290 layout");
+static_assert(offsetof(Struct_140261290, damage) == 0xCC, "Struct_140261290 layout");
 static_assert(offsetof(Struct_140261290, unkD0) == 0xD0, "Struct_140261290 layout");
 static_assert(offsetof(Struct_140261290, unkDC) == 0xDC, "Struct_140261290 layout");

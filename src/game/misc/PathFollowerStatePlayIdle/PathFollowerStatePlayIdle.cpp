@@ -174,7 +174,7 @@ __int64 PathFollowerStatePlayIdle::SaveGame(PathingStreamSaveGame* saveStream /*
     visitor->DoWrite_A(payload != 0);
     if (payload) {
         Tmp t;
-        BSFixedString_ctor_b1040(&t.v, (void* const*)&payload->unkE8);
+        BSFixedString_ctor_b1040(&t.v, (void* const*)&payload->idleName);
         (*(void (**)(void*, void*))(*(char**)visitor))(visitor, &t);
     }
     return visitor->DoWrite_4(this->state);
@@ -195,7 +195,7 @@ void PathFollowerStatePlayIdle::LoadGame(PathingStreamLoadGame* reader /* src: G
             StrObj loadedString;
             ((void (*)(void*, char**))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead)(reader, &loadedString.p);
             StrObj copiedString((void* const*)&loadedString.p);
-            BSFixedString_assign_b11e0((char**)&strOwner->unkE8, &copiedString.p);
+            BSFixedString_assign_b11e0((char**)&strOwner->idleName, &copiedString.p);
         }
     }
     unsigned int val;  // src: GUESS (medium) value read from the stream

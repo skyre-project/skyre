@@ -212,7 +212,7 @@ L43yes: {
     return 1;
 }
 L43no:
-    if (((Struct_140ddcc60_unkF0*)environment->unkF0)->gfxExtensions == 1 && !crt_strcmp(**(const char***)name, "numControllers")) {
+    if (((Struct_140ddcc60_unkF0*)environment->globalContext)->gfxExtensions == 1 && !crt_strcmp(**(const char***)name, "numControllers")) {
         char* o = (char*)GASEnvironment_GetMovieRoot((char*)environment);
         var.type = 4;
         var.v.i = (*(Vf1d8*)(*(char**)o + 0x1D8))(o);

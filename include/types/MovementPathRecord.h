@@ -17,7 +17,7 @@ struct MovementPathRecord {
     uint32_t unk88;                           // 88  std::uint32_t
     int32_t lastLoadedVirtualNodeIndex;       // 8C  std::int32_t  // src: GUESS (confidence: medium) (end of the detailed part; compared with the virtual node count minus one)
     clib::BSTArray<void> pathNodes;           // 90  BSTArray  // src: GUESS (confidence: high) (array indexed by node index up to the count; elements passed to BSPathingNode functions) // size: src: GUESS (confidence: high) (Bounds indices into the node array at 0x90; minus one gives the last node, 0 means empty) (old: goalIndex)
-    char unkA8;                               // A8
+    char isIncomplete;                        // A8  // src: GUESS (confidence: medium) (set when building the path fails, last node is then no goal)
     char unkA9;                               // A9
     unsigned char _pad_AA[0x6];
 };
@@ -28,5 +28,5 @@ static_assert(offsetof(MovementPathRecord, unk88) == 0x88, "MovementPathRecord l
 static_assert(offsetof(MovementPathRecord, lastLoadedVirtualNodeIndex) == 0x8C, "MovementPathRecord layout");
 static_assert(offsetof(MovementPathRecord, pathNodes) == 0x90, "MovementPathRecord layout");
 static_assert(offsetof(MovementPathRecord, pathNodes.size) == 0xA0, "MovementPathRecord layout");
-static_assert(offsetof(MovementPathRecord, unkA8) == 0xA8, "MovementPathRecord layout");
+static_assert(offsetof(MovementPathRecord, isIncomplete) == 0xA8, "MovementPathRecord layout");
 static_assert(offsetof(MovementPathRecord, unkA9) == 0xA9, "MovementPathRecord layout");

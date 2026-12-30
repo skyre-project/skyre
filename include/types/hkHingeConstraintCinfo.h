@@ -35,8 +35,8 @@ struct hkHingeConstraintCinfo : public hkConstraintCinfo {
 
     // flat union member was: const hkHingeConstraintCinfo_vtbl* vtbl;      // classhdr: vtable access
 
-    char* unk08;                              // 08
+    char* constraintData;                     // 08  // src: GUESS (confidence: medium) (constraint data loaded, saved and used as copy source)
 };
 
 static_assert(sizeof(hkHingeConstraintCinfo) == 0x10, "hkHingeConstraintCinfo layout");
-static_assert(offsetof(hkHingeConstraintCinfo, unk08) == 0x08, "hkHingeConstraintCinfo layout");
+static_assert(offsetof(hkHingeConstraintCinfo, constraintData) == 0x08, "hkHingeConstraintCinfo layout");

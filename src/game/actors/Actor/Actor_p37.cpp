@@ -292,7 +292,7 @@ void Actor::InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (hig
     PackageProcedureNodeState* procFlags = AIProcess_GetActorPackage(this->currentProcess);  // src: GUESS (low) process flag block
     if (procFlags && procedure) {
         TESPackage_SetScriptPackage(procedure, true);
-        uint16_t flags = procFlags->unk28;
+        uint16_t flags = procFlags->procedureFlags;
         volatile uint16_t m;
         m = 0xFFFE;
         flags &= m;
@@ -312,7 +312,7 @@ void Actor::InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (hig
         flags &= m;
         m = 0xFDFF;
         flags &= m;
-        procFlags->unk28 = flags;
+        procFlags->procedureFlags = flags;
         procedure->combatStyle = 0;
     }
 }

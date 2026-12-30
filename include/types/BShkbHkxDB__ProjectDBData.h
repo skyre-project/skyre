@@ -51,7 +51,7 @@ struct BShkbHkxDB__ProjectDBData : public BShkbHkxDB__DBData {
     unsigned char _pad_6C[0x4];
     uint8_t nameToVariableID[8];              // 70  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) ProjectDBData::mNameToVariableID (fourth value handed out by BeginInit, in the FO4 order of the maps)
     uint8_t variableIndexMap[4];              // 78  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (map looked up by variable name to get its index, used when saving variables)
-    uint32_t unk7C;                           // 7C  std::uint32_t
+    uint32_t variableIndexMapCapacity;        // 7C  std::uint32_t  // src: GUESS (confidence: medium) (minus one masks the hash in the variable index map)
     unsigned char _pad_80[0x4];
     uint32_t unk84;                           // 84  std::uint32_t
     uint64_t unk88;                           // 88  std::uint64_t
@@ -108,7 +108,7 @@ static_assert(offsetof(BShkbHkxDB__ProjectDBData, annotatedSlotWords) == 0x60, "
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, annotatedSlotWordCount) == 0x68, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, nameToVariableID) == 0x70, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, variableIndexMap) == 0x78, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk7C) == 0x7C, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, variableIndexMapCapacity) == 0x7C, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk84) == 0x84, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk88) == 0x88, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk98) == 0x98, "BShkbHkxDB__ProjectDBData layout");

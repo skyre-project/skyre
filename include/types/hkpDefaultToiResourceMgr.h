@@ -41,12 +41,12 @@ struct hkpDefaultToiResourceMgr : public hkpToiResourceMgr {
 
     // flat union member was: const hkpDefaultToiResourceMgr_vtbl* vtbl;    // classhdr: vtable access
 
-    int32_t unk10;                            // 10
+    int32_t allocatedSize;                    // 10  // src: GUESS (confidence: medium) (size of the buffer handed out, used again when it is freed)
     int32_t unk14;                            // 14
 };
 
 static_assert(sizeof(hkpDefaultToiResourceMgr) == 0x18, "hkpDefaultToiResourceMgr layout");
 static_assert(offsetof(hkpDefaultToiResourceMgr, memSizeAndFlags) == 0x08, "hkpDefaultToiResourceMgr layout");
 static_assert(offsetof(hkpDefaultToiResourceMgr, referenceCount) == 0x0A, "hkpDefaultToiResourceMgr layout");
-static_assert(offsetof(hkpDefaultToiResourceMgr, unk10) == 0x10, "hkpDefaultToiResourceMgr layout");
+static_assert(offsetof(hkpDefaultToiResourceMgr, allocatedSize) == 0x10, "hkpDefaultToiResourceMgr layout");
 static_assert(offsetof(hkpDefaultToiResourceMgr, unk14) == 0x14, "hkpDefaultToiResourceMgr layout");

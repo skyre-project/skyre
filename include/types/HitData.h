@@ -39,7 +39,7 @@ struct HitData {
     float resistedPhysicalDamage;             // 60
     float resistedTypedDamage;                // 64
     float stagger;                            // 68
-    float unk6C;                              // 6C
+    float skillLevel;                         // 6C  // src: GUESS (confidence: low) (divided by ten to get a level index for critical hits)
     float sneakAttackBonus;                   // 70
     float bonusHealthDamageMult;              // 74
     float pushBack;                           // 78
@@ -89,7 +89,7 @@ static_assert(offsetof(HitData, percentBlocked) == 0x5C, "HitData layout");
 static_assert(offsetof(HitData, resistedPhysicalDamage) == 0x60, "HitData layout");
 static_assert(offsetof(HitData, resistedTypedDamage) == 0x64, "HitData layout");
 static_assert(offsetof(HitData, stagger) == 0x68, "HitData layout");
-static_assert(offsetof(HitData, unk6C) == 0x6C, "HitData layout");
+static_assert(offsetof(HitData, skillLevel) == 0x6C, "HitData layout");
 static_assert(offsetof(HitData, sneakAttackBonus) == 0x70, "HitData layout");
 static_assert(offsetof(HitData, bonusHealthDamageMult) == 0x74, "HitData layout");
 static_assert(offsetof(HitData, pushBack) == 0x78, "HitData layout");

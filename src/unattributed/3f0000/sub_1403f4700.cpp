@@ -7,8 +7,8 @@ extern "C" void sub_1403f4700(Struct_1403f3300** head /* src: GUESS (medium) */,
     if (tail) {
         Struct_1403f3300* cur;  // src: GUESS (medium)
         // Walk the next links (node+0x40) to the last node.
-        for (cur = tail->unk40; cur; cur = cur->unk40) tail = cur;
-        *(char**)&tail->unk40 = node;
+        for (cur = tail->next; cur; cur = cur->next) tail = cur;
+        *(char**)&tail->next = node;
     } else {
         *(char**)head = node;
     }

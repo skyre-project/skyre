@@ -363,7 +363,7 @@ long long BSOffsetAnimationGenerator::CreateInstance() {
 void** BSOffsetAnimationGenerator::getChildren(Opaque_140bb4a30_otherRef* otherRef /* src: GUESS (low) */, Struct_140bb4a30* arrHolder /* src: GUESS (medium) */) {
     SKD_FN(140bb4a30);
     int count = sub_140bb5530((char*)this, (char*)otherRef);  // src: GUESS (medium)
-    Struct_140bb4a30_q* arr = (Struct_140bb4a30_q*)arrHolder->unk00;  // src: GUESS (medium)
+    Struct_140bb4a30_q* arr = (Struct_140bb4a30_q*)arrHolder->children;  // src: GUESS (medium)
     int countCopy = count;  // src: GUESS (medium)
     int capacity = arr->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium)
     if (capacity < count) {
@@ -374,19 +374,19 @@ void** BSOffsetAnimationGenerator::getChildren(Opaque_140bb4a30_otherRef* otherR
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, newCap, 0x10);
     }
     arr->count = countCopy;
-    Struct_140bb4a30_q* q = (Struct_140bb4a30_q*)arrHolder->unk00;  // src: GUESS (low)
+    Struct_140bb4a30_q* q = (Struct_140bb4a30_q*)arrHolder->children;  // src: GUESS (low)
     Struct_140bb4a30_m2* firstChild = (Struct_140bb4a30_m2*)q->firstChild;  // src: GUESS (low)
     firstChild->defaultGenerator = this->defaultGenerator;
-    q = (Struct_140bb4a30_q*)arrHolder->unk00;
+    q = (Struct_140bb4a30_q*)arrHolder->children;
     q->firstChild->unk0A = 1;
     arrHolder->unk0A = 1;
     if (countCopy > 1) {
-        q = (Struct_140bb4a30_q*)arrHolder->unk00;
+        q = (Struct_140bb4a30_q*)arrHolder->children;
         q->firstChild->unk10 = this->offsetClipGenerator;
-        q = (Struct_140bb4a30_q*)arrHolder->unk00;
+        q = (Struct_140bb4a30_q*)arrHolder->children;
         q->firstChild->unk1A = 0;
     }
-    return (void**)arrHolder->unk00;
+    return (void**)arrHolder->children;
 }
 
 // sub_140bb4ae0  name: BSOffsetAnimationGenerator::isValid  // src: LE_MAP (?isValid@BSOffsetAnimationGenerator@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of BSOffsetAnimationGenerator)

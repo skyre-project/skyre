@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_141609e00_out) == 0x18, "Struct_141609e00_out layout
 // sub_141609e40: UI element render dispatch (clipped/unclipped/textured quad)
 void UI_image2::Render() {
     SKD_FN(141609e40);
-    if (this->unkB0 && this->visible) {
+    if (this->frameImage && this->visible) {
         BeginMenuDisplay();
 
         TransformBlock tf;  // src: GUESS (medium) transform block passed to renderer
@@ -123,13 +123,13 @@ void UI_image2::Render() {
             bottomEdge += node->offsetY;
         }
 
-        Struct_141609e40_target* target = (Struct_141609e40_target*)this->unkB0;  // src: GUESS (low) render target object
+        Struct_141609e40_target* target = (Struct_141609e40_target*)this->frameImage;  // src: GUESS (low) render target object
         if (this->unk59) {
             float sliceRight = this->unk78;
             float sliceTop = this->unk6C;
             float sliceLeft = this->unk70;
             if (this->unk58) {
-                float sliceBottom = this->unk74;
+                float sliceBottom = this->topOnScreen;
                 target->leftEdge = leftEdge;
                 target->topEdge = topEdge;
                 target->rightEdge = rightEdge;
@@ -140,7 +140,7 @@ void UI_image2::Render() {
                 float bottomInTexture = this->unk88;
                 float rightOnScreen = this->unk7C;
                 float rightInTexture = this->unk80;
-                float sliceBottom = this->unk74;
+                float sliceBottom = this->topOnScreen;
                 target->leftEdge = leftEdge;
                 target->topEdge = topEdge;
                 target->rightEdge = rightEdge;

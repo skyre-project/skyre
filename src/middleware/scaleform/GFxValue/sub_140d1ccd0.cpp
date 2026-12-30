@@ -27,12 +27,12 @@ extern "C" void** sub_140d1ccd0(Struct_140d1ccd0_a1* self /* src: GUESS (medium)
     self->unk08 = object->unk08;
     Struct_140d1ccd0* unk10 = (Struct_140d1ccd0*)object->heldObject;
     if (unk10)
-        unk10->unk10 = (unk10->unk10 + 1) & 0x8fffffffu;
+        unk10->refCount = (unk10->refCount + 1) & 0x8fffffffu;
     Struct_140d1ccd0* oldObject = (Struct_140d1ccd0*)self->heldObject;
     if (oldObject) {
-        unsigned refCountBits = oldObject->unk10;
+        unsigned refCountBits = oldObject->refCount;
         if (refCountBits & 0x3ffffffu) {
-            oldObject->unk10 = refCountBits - 1;
+            oldObject->refCount = refCountBits - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)oldObject);
         }
     }

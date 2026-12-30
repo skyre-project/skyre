@@ -10,12 +10,12 @@
 
 
 struct Struct_140463800 {
-    void* unk00;                              // 00
+    void* actor;                              // 00  // src: GUESS (confidence: medium) (actor the procedure is run for)
     unsigned char _pad_8[0x18];
     uint8_t unk20;                            // 20  std::uint8_t
     unsigned char _pad_21[0x7];
 };
 
 static_assert(sizeof(Struct_140463800) == 0x28, "Struct_140463800 layout");
-static_assert(offsetof(Struct_140463800, unk00) == 0x00, "Struct_140463800 layout");
+static_assert(offsetof(Struct_140463800, actor) == 0x00, "Struct_140463800 layout");
 static_assert(offsetof(Struct_140463800, unk20) == 0x20, "Struct_140463800 layout");

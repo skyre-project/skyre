@@ -17,6 +17,6 @@ struct CombatPathingGoalPolicyFlank {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x30];
-    void* unk30;                             // 30
+    void* flankingData;                      // 30  // src: GUESS (confidence: low) (counted combat object, copied with the policy and saved)
 };
-static_assert(offsetof(CombatPathingGoalPolicyFlank, unk30) == 0x30, "CombatPathingGoalPolicyFlank layout");
+static_assert(offsetof(CombatPathingGoalPolicyFlank, flankingData) == 0x30, "CombatPathingGoalPolicyFlank layout");

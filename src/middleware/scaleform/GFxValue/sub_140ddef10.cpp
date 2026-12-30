@@ -153,7 +153,7 @@ extern "C" void sub_140ddef10(GASFnCall* fnCall /* src: GUESS (low) */) {
         if (mem) {
             GASBitmapFilterObject_ctor((char*)mem, (char*)fnCall->Env, 0, 2);
             *(void**)mem = vtbl_141a39dd8;
-            mem->unk20 = vtbl_141a39e20;
+            mem->objectInterface = vtbl_141a39e20;
             filter = (Struct_140ddef10_filter*)mem;
         } else {
             filter = nullptr;

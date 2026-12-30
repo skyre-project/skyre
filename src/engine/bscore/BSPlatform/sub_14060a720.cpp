@@ -52,8 +52,8 @@ extern "C" long long sub_14060a720(InstalledContent* owner /* src: GUESS (medium
     char tmp[40];  // src: GUESS (medium) parse buffer for entry+0x10
     BSPlatform_ContentId_ContentId_Copy(tmp, (char**)entry + 2);
     if (!BSPlatform_ContentId_IsSet_AndRelease(tmp)) return InstalledContent_LoadDataFile(owner, entry);
-    if (FileFinder_Exist(FileFinder_pFinder, (char*)entry->unk00, 0, 1, -1)) {
-        TESFile* rec = g_pTESDataHandler->GetListFile((char*)entry->unk00);  // src: GUESS (medium) registered archive record
+    if (FileFinder_Exist(FileFinder_pFinder, (char*)entry->fileName, 0, 1, -1)) {
+        TESFile* rec = g_pTESDataHandler->GetListFile((char*)entry->fileName);  // src: GUESS (medium) registered archive record
         if (rec) {
             TESFile_SetChecked(rec, 0);
             rec->CloseTES(true);
@@ -62,7 +62,7 @@ extern "C" long long sub_14060a720(InstalledContent* owner /* src: GUESS (medium
         code = BSResource_DeleteFile(entry->unk08);
     }
     char name[272];  // src: GUESS (medium) archive file name split from path
-    _splitpath_s((char*)entry->unk00, nullptr, 0, nullptr, 0, name, 0x104, nullptr, 0);
+    _splitpath_s((char*)entry->fileName, nullptr, 0, nullptr, 0, name, 0x104, nullptr, 0);
     Str sbsaPath;  // src: GUESS (medium) "<name>.bsa" temp
     FormatString_27190(&sbsaPath, str_SBsa, name);
     sub_14060b4f0(sbsaPath.c());

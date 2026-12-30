@@ -34,7 +34,7 @@ struct GImage {
     uint32_t DataSize;                        // 28
     uint32_t MipMapCount;                     // 2C
     unsigned char ColorMap[0x8];                      // 30
-    void* unk38;                              // 38
+    void* colorMapSize;                       // 38  // src: GUESS (confidence: medium) (number of colours copied from one colour map to the other)
     void* unk40;                              // 40
 
     // ---- class methods (classhdr.py) ----
@@ -51,5 +51,5 @@ static_assert(offsetof(GImage, pData) == 0x20, "GImage layout");
 static_assert(offsetof(GImage, DataSize) == 0x28, "GImage layout");
 static_assert(offsetof(GImage, MipMapCount) == 0x2C, "GImage layout");
 static_assert(offsetof(GImage, ColorMap) == 0x30, "GImage layout");
-static_assert(offsetof(GImage, unk38) == 0x38, "GImage layout");
+static_assert(offsetof(GImage, colorMapSize) == 0x38, "GImage layout");
 static_assert(offsetof(GImage, unk40) == 0x40, "GImage layout");

@@ -14,7 +14,7 @@ extern "C" void sub_1411991e0(long long* pngPtr /* src: GUESS (medium) */, long 
     long long unk420 = 0;
     if (pngPtr) {
         object = (Struct_1411991e0*)*pngPtr;
-        unk430 = object->unk430;
+        unk430 = object->freeFunction;
         unk420 = object->unk420;
     }
     if (infoPtr) {

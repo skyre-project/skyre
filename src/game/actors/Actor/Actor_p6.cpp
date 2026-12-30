@@ -688,7 +688,7 @@ char* Actor::ObjectHit() {
             uint32_t materialID = 0;
 
             Struct_1406cd850* hkpShape = (Struct_1406cd850*)Wrapper->hkpShape;
-            Struct_1406cd850_collPtr* collPtr = (Struct_1406cd850_collPtr*)(hkpShape ? (char*)&hkpShape->unk20 : nullptr);
+            Struct_1406cd850_collPtr* collPtr = (Struct_1406cd850_collPtr*)(hkpShape ? (char*)&hkpShape->collidable : nullptr);
             uint32_t layer = 0;
             if (hkpShape && collPtr) {
                 layer = collPtr->collisionFilter & 0x7F;
@@ -696,8 +696,8 @@ char* Actor::ObjectHit() {
 
             if (layer == 0x11) {
                 materialID = g_tes->GetLandMaterialType(hitPos);
-            } else if (hkpShape && (&hkpShape->unk20)) {
-                Struct_1406cd850_cdShape* collShape = (Struct_1406cd850_cdShape*)hkpShape->unk20;
+            } else if (hkpShape && (&hkpShape->collidable)) {
+                Struct_1406cd850_cdShape* collShape = (Struct_1406cd850_cdShape*)hkpShape->collidable;
                 if (collShape) {
                     Struct_1406cd850_s1* shapeInfo = (Struct_1406cd850_s1*)collShape->shapeInfo;
                     if (shapeInfo) {
@@ -727,7 +727,7 @@ char* Actor::ObjectHit() {
             }
 
             Struct_1406cd850* hkpShape2 = (Struct_1406cd850*)Wrapper->hkpShape;
-            Struct_1406cd850_collPtr2* collPtr2 = (Struct_1406cd850_collPtr2*)(hkpShape2 ? (char*)&hkpShape2->unk20 : nullptr);
+            Struct_1406cd850_collPtr2* collPtr2 = (Struct_1406cd850_collPtr2*)(hkpShape2 ? (char*)&hkpShape2->collidable : nullptr);
             uint32_t layer2 = 0;
             if (hkpShape2 && collPtr2) {
                 layer2 = collPtr2->collisionFilter & 0x7F;

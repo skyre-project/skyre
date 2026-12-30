@@ -10,7 +10,7 @@
 
 
 struct Struct_140210ea0 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t nodeAllocator;                    // 00  std::int64_t  // src: GUESS (confidence: medium) (passed to the function that allocates tree nodes)
     int64_t unk08;                            // 08  std::int64_t
     unsigned char _pad_10[0x8];
     int32_t unk18;                            // 18  std::int32_t
@@ -18,7 +18,7 @@ struct Struct_140210ea0 {
 };
 
 static_assert(sizeof(Struct_140210ea0) == 0x20, "Struct_140210ea0 layout");
-static_assert(offsetof(Struct_140210ea0, unk00) == 0x00, "Struct_140210ea0 layout");
+static_assert(offsetof(Struct_140210ea0, nodeAllocator) == 0x00, "Struct_140210ea0 layout");
 static_assert(offsetof(Struct_140210ea0, unk08) == 0x08, "Struct_140210ea0 layout");
 static_assert(offsetof(Struct_140210ea0, unk18) == 0x18, "Struct_140210ea0 layout");
 static_assert(offsetof(Struct_140210ea0, unk1C) == 0x1C, "Struct_140210ea0 layout");

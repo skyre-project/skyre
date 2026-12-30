@@ -22,7 +22,7 @@ struct Struct_1405f7250 {
     void* unk30;                              // 30
     int64_t unk38;                            // 38  std::int64_t
     int64_t unk40;                            // 40  std::int64_t
-    Struct_1405f7250* unk48;                  // 48
+    Struct_1405f7250* next;                   // 48  // src: GUESS (confidence: medium) (followed to the list tail where the new node is linked)
 };
 
 static_assert(sizeof(Struct_1405f7250) == 0x50, "Struct_1405f7250 layout");
@@ -35,4 +35,4 @@ static_assert(offsetof(Struct_1405f7250, unk28) == 0x28, "Struct_1405f7250 layou
 static_assert(offsetof(Struct_1405f7250, unk30) == 0x30, "Struct_1405f7250 layout");
 static_assert(offsetof(Struct_1405f7250, unk38) == 0x38, "Struct_1405f7250 layout");
 static_assert(offsetof(Struct_1405f7250, unk40) == 0x40, "Struct_1405f7250 layout");
-static_assert(offsetof(Struct_1405f7250, unk48) == 0x48, "Struct_1405f7250 layout");
+static_assert(offsetof(Struct_1405f7250, next) == 0x48, "Struct_1405f7250 layout");

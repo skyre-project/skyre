@@ -477,7 +477,7 @@ char BSPathingSolution::FindTangentAndAccelerationOnPath(float progress /* src: 
         Struct_MovementAgentPathFollowerStandard_unk90_el* node = &nodes[(uintptr_t)(unsigned)segment];
         Struct_MovementAgentPathFollowerStandard_unk90_el* nextNode = &nodes[(uintptr_t)(unsigned)(segment + 1)];
         // Two adjacent 0x48-byte records bracket the progress segment.
-        BSPathingSpline_SetKeys((float*)&keys, (float*)node, (float*)node->unk38, (float*)nextNode, (float*)nextNode->unk38);
+        BSPathingSpline_SetKeys((float*)&keys, (float*)node, (float*)node->tangent, (float*)nextNode, (float*)nextNode->tangent);
         CubicSegment_EvaluateDerivatives((float*)&keys, progress - (float)segment, outA, outB);
         return 1;
     }
@@ -960,7 +960,7 @@ int BSPathingSolution::GetVirtualPathingNodeIndex(char* record /* src: GUESS (me
 void* BSPathingSolution::GetLastNode_1411c7090() {
     SKD_FN(1411c7090);
     Struct_1411c7090* solution = (Struct_1411c7090*)this;
-    unsigned int count = solution->unkA0;
+    unsigned int count = solution->nodeCount;
     if (!count)
         return 0;
     return ((Struct_1411c7090_unk90_el*)solution->unk90)[count - 1].unk00;

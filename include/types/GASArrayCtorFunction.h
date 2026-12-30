@@ -38,7 +38,7 @@ struct GASArrayCtorFunction {
     void* pRCC;                               // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     void* RefCount;                           // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
     unsigned char _pad_18[0x8];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface, set in the constructor)
     unsigned char _pad_28[0x8];
     void* pProto;                             // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
     int32_t Members;                          // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
@@ -47,7 +47,7 @@ struct GASArrayCtorFunction {
 
 static_assert(sizeof(GASArrayCtorFunction) == 0x40, "GASArrayCtorFunction layout");
 static_assert(offsetof(GASArrayCtorFunction, __vftable) == 0x00, "GASArrayCtorFunction layout");
-static_assert(offsetof(GASArrayCtorFunction, unk20) == 0x20, "GASArrayCtorFunction layout");
+static_assert(offsetof(GASArrayCtorFunction, objectInterface) == 0x20, "GASArrayCtorFunction layout");
 static_assert(offsetof(GASArrayCtorFunction, pRCC) == 0x08, "GASArrayCtorFunction layout");
 static_assert(offsetof(GASArrayCtorFunction, RefCount) == 0x10, "GASArrayCtorFunction layout");
 static_assert(offsetof(GASArrayCtorFunction, pProto) == 0x30, "GASArrayCtorFunction layout");

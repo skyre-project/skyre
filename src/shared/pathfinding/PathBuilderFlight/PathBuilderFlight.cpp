@@ -539,7 +539,7 @@ void PathBuilderFlight::SmoothPositions(void* builder__p, void* pts__p) {
     if (count <= 2) return;
     Struct_140501d90* builderObj = (Struct_140501d90*)builder->builderObj;  // src: GUESS (medium)
     // the destination is stored in the builder as one point (0x58..0x60)
-    const Point_140501d90 goal = *(Point_140501d90*)&builderObj->unk58;
+    const Point_140501d90 goal = *(Point_140501d90*)&builderObj->destinationX;
     // only smooth when the destination is below the start height (0x18)
     if (!(goal.z < builderObj->unk18)) return;
     // walk from the end back to the second point
@@ -576,12 +576,12 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
 
     Struct_140501d90* state = (Struct_140501d90*)*pathState;  // src: GUESS (low)
     float stepHeight = state->unkC0;  // src: GUESS (medium)
-    float startZ = state->unk60;  // src: GUESS (medium)
+    float startZ = state->destinationZ;  // src: GUESS (medium)
 
     float point[3];  // src: GUESS (medium)
-    point[0] = state->unk58;
+    point[0] = state->destinationX;
     point[1] = state->unk5C;
-    point[2] = state->unk60;
+    point[2] = state->destinationZ;
 
     float zLimit = kFloat_NegMax;  // src: GUESS (low)
 
@@ -617,7 +617,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
     unsigned* pathLocation = BSPathingLocation_ctor_b6810(pathLocStorage, (unsigned*)point, (char**)pathCtxSlot);  // src: GUESS (medium)
     Struct_140501d90* state2 = (Struct_140501d90*)*pathState;  // src: GUESS (low)
     char savedFlag = state2->unk83;  // src: GUESS (low)
-    BSPathingLocation_assign((Rec*)&state2->unk58, (const Rec*)pathLocation);  // src: GUESS (low)
+    BSPathingLocation_assign((Rec*)&state2->destinationX, (const Rec*)pathLocation);  // src: GUESS (low)
     state2->unk83 = savedFlag;
     BSPathingLocation_dtor_b6ab0(pathLocStorage);
 
@@ -716,7 +716,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
     }
 
     Struct_140501d90* stateEnd = (Struct_140501d90*)*pathState;  // src: GUESS (low)
-    bool withinStep = fabsf(stateEnd->unk60 - startZ) <= stateEnd->unk8C;  // src: GUESS (low)
+    bool withinStep = fabsf(stateEnd->destinationZ - startZ) <= stateEnd->unk8C;  // src: GUESS (low)
     return withinStep;  // src: GUESS (low)
 }
 

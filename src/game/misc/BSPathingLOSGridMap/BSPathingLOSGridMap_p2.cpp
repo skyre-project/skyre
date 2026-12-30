@@ -429,7 +429,7 @@ char BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap(Struct_141203070** losMapHo
     LockGuard lock((char*)&this->lock._writerThread);
     unsigned int i = 0;
     Struct_141203070* rec = *losMapHolder;  // src: GUESS (low) record held in *losMapHolder
-    if (rec->unk48 > 0) {
+    if (rec->navmeshCount > 0) {
         do {
             char* raw = (char*)((unsigned long long*)rec->unk38)[i];
             RefPtr item(raw);
@@ -469,7 +469,7 @@ char BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap(Struct_141203070** losMapHo
             BSPathingLOSGrid_SetSeenTrianglesFromLOSMap(reinterpret_cast<char*>(gridVal), (char**)losMapHolder);
             ++i;
             rec = *losMapHolder;
-        } while (i < rec->unk48);
+        } while (i < rec->navmeshCount);
     }
 
     int seenCount = rec->unk54;

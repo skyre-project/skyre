@@ -38,7 +38,7 @@ extern "C" void sub_140ecbc60(Struct_140ecbc60_dst* dst /* src: GUESS (medium) *
     unsigned* child;  // src: GUESS (low)
     if (split_idx < 0x3f) {
         // split point lies in the left half: copy the upper 0x1f8 bytes of the node into dst
-        crt_memcpy_s_0c240(dst, 0x1f8, &node->unk1F8, 0x1f8);
+        crt_memcpy_s_0c240(dst, 0x1f8, &node->upperEntries, 0x1f8);
         if (0x3f - split_idx != 0) {
             unsigned long long tail_bytes = (0x3f - split_idx) * 8;  // src: GUESS (medium)
             char* tail_src = (char*)&((long long*)node)[(unsigned long long)split_idx];  // src: GUESS (medium)
@@ -54,11 +54,11 @@ extern "C" void sub_140ecbc60(Struct_140ecbc60_dst* dst /* src: GUESS (medium) *
         ((long long*)node)[(unsigned long long)split_idx] = (long long)*key;
         node->unk3FC = 0x80000040;
         dst->entryCount = 0x8000003f;
-        child = (unsigned int*)node->unk1F8;
+        child = (unsigned int*)node->upperEntries;
     } else {
         // split point lies in the right half: the new key goes into dst instead
         unsigned right_count = split_idx - 0x3f;  // src: GUESS (medium)
-        if (right_count != 0) crt_memcpy_s_0c240(dst, right_count * 8, &node->unk1F8, right_count * 8);
+        if (right_count != 0) crt_memcpy_s_0c240(dst, right_count * 8, &node->upperEntries, right_count * 8);
         ((long long*)dst)[(unsigned long long)right_count] = (long long)*key;
         if (0x3f - right_count != 0) {
             int move_bytes = (0x3f - right_count) * 8;  // src: GUESS (medium)

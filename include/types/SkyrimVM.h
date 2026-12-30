@@ -242,7 +242,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     uint32_t pad072C;                         // 72C  std::uint32_t
     clib::BSTArray<void*> queuedOnUpdateEvents; // 730  BSTArray<BSTSmartPointer<UpdateDataEvent>>
     clib::BSTArray<void*> queuedOnUpdateGameEvents; // 748  BSTArray<BSTSmartPointer<UpdateDataEvent>>
-    uint8_t unk760;                           // 760  std::uint8_t
+    uint8_t hasUpdated;                       // 760  std::uint8_t  // src: GUESS (confidence: low) (cleared in the constructor, set at the start of every update)
     unsigned char _pad_761[0x3];
     clib::BSSpinLock registeredSleepEventsLock; // 764  mutable BSSpinLock
     uint32_t pad076C;                         // 76C  std::uint32_t
@@ -512,7 +512,7 @@ static_assert(offsetof(SkyrimVM, queuedOnUpdateEventLock) == 0x724, "SkyrimVM la
 static_assert(offsetof(SkyrimVM, pad072C) == 0x72C, "SkyrimVM layout");
 static_assert(offsetof(SkyrimVM, queuedOnUpdateEvents) == 0x730, "SkyrimVM layout");
 static_assert(offsetof(SkyrimVM, queuedOnUpdateGameEvents) == 0x748, "SkyrimVM layout");
-static_assert(offsetof(SkyrimVM, unk760) == 0x760, "SkyrimVM layout");
+static_assert(offsetof(SkyrimVM, hasUpdated) == 0x760, "SkyrimVM layout");
 static_assert(offsetof(SkyrimVM, registeredSleepEventsLock) == 0x764, "SkyrimVM layout");
 static_assert(offsetof(SkyrimVM, pad076C) == 0x76C, "SkyrimVM layout");
 static_assert(offsetof(SkyrimVM, registeredSleepEvents) == 0x770, "SkyrimVM layout");

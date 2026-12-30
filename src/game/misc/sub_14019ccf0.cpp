@@ -2,5 +2,5 @@
 #include "types/SynchronizedPriorityQueue.h"
 
 extern "C" unsigned int sub_14019ccf0(SynchronizedPriorityQueue* self) {
-    return self->unk14;
+    return self->entryCount;
 }

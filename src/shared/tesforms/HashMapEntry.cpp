@@ -12,16 +12,16 @@ __int64 HashMapEntry::HashEntry_CopyKeyAndAddRef(HashMapEntry* pendingOwner /* s
     SKD_FN(1401c7b40);
     __int64 retval;  // src: GUESS (low)
     BSFixedString_ctor_b1040(this, (void*)src);
-    retval = (__int64)srcRef->unk00;
-    *(void**)&this->unk08 = srcRef->unk00;
-    Struct_1401c7b40* refObj = (Struct_1401c7b40*)srcRef->unk00;  // src: GUESS (medium)
+    retval = (__int64)srcRef->mappedItem;
+    *(void**)&this->mappedItem = srcRef->mappedItem;
+    Struct_1401c7b40* refObj = (Struct_1401c7b40*)srcRef->mappedItem;  // src: GUESS (medium)
     if (refObj) {
         // Atomically add 0x1000 to the count at +0x10, retrying until no concurrent change.
-        unsigned int count = refObj->unk10;  // src: GUESS (medium)
+        unsigned int count = refObj->refCount;  // src: GUESS (medium)
         unsigned int prevCount;  // src: GUESS (high)
         do {
             prevCount = count;
-            count = _InterlockedCompareExchange((volatile long*)&refObj->unk10, count + 0x1000, count);
+            count = _InterlockedCompareExchange((volatile long*)&refObj->refCount, count + 0x1000, count);
         } while (count != prevCount);
         retval = count;
     }

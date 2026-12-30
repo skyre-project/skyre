@@ -35,7 +35,7 @@ extern "C" Struct_141112f80* sub_141113040(long long* poolHead /* src: GUESS (me
         --remaining;
     } while (remaining >= 0);
     obj->unkE18 = 0;
-    obj->unkE00 = unkE00;
+    obj->freeList = unkE00;
     obj->unkE08 = 0;
     *(long long*)&obj->unkE10 = *poolHead;
     *poolHead = (long long)obj;

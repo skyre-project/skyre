@@ -10,10 +10,10 @@
 
 
 struct Struct_14122b6a0 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* input;                              // 00  // src: GUESS (confidence: medium) (read as the input block with the time step)
+    void* output;                             // 08  // src: GUESS (confidence: medium) (receives the resulting angular velocity)
 };
 
 static_assert(sizeof(Struct_14122b6a0) == 0x10, "Struct_14122b6a0 layout");
-static_assert(offsetof(Struct_14122b6a0, unk00) == 0x00, "Struct_14122b6a0 layout");
-static_assert(offsetof(Struct_14122b6a0, unk08) == 0x08, "Struct_14122b6a0 layout");
+static_assert(offsetof(Struct_14122b6a0, input) == 0x00, "Struct_14122b6a0 layout");
+static_assert(offsetof(Struct_14122b6a0, output) == 0x08, "Struct_14122b6a0 layout");

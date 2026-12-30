@@ -526,7 +526,7 @@ namespace {
 // the first node of the list whose key is the given one, or null when there is none
 Struct_1403f7720* FindZoneNode_1403f7620(Struct_1403f7720* node, CollidableRefRecord* key) {
     while (node && node->unk18 != key)
-        node = node->unk10;
+        node = node->next;
     return node;
 }
 }
@@ -638,27 +638,27 @@ long long BGSZoneTargetListener::RemoveTargetFromZone_1403f7720(void* node__p, u
         }
     LABEL_15:
         if (!child->targetList) {
-            char* ownerListHead = (char*)owner->unk08;  // src: GUESS (medium)
+            char* ownerListHead = (char*)owner->zoneListHead;  // src: GUESS (medium)
             if ((char*)child == ownerListHead) {
                 ownerListHead = (char*)child->ownerListHead;
             } else {
-                Struct_1403f7720* ownerPrevNode = owner->unk08;  // src: GUESS (medium)
+                Struct_1403f7720* ownerPrevNode = owner->zoneListHead;  // src: GUESS (medium)
                 if (ownerListHead) {
                     Struct_1403f7720_ownerNextNode* ownerNextNode;  // src: GUESS (medium)
                     for (;;) {
-                        ownerNextNode = (Struct_1403f7720_ownerNextNode*)ownerPrevNode->unk10;
+                        ownerNextNode = (Struct_1403f7720_ownerNextNode*)ownerPrevNode->next;
                         if ((char*)child == (char*)ownerNextNode)
                             break;
-                        ownerPrevNode = ownerPrevNode->unk10;
+                        ownerPrevNode = ownerPrevNode->next;
                         if (!ownerNextNode)
                             goto LABEL_23;
                     }
                     // unlink child from the owner list
-                    *(char**)&ownerPrevNode->unk10 = ownerNextNode->next;
+                    *(char**)&ownerPrevNode->next = ownerNextNode->next;
                 }
             }
         LABEL_23:
-            *(char**)&owner->unk08 = ownerListHead;
+            *(char**)&owner->zoneListHead = ownerListHead;
             // release the owner-list node via its vtable
             return (*(long long (**)(void*, int))(child->unk00))(child, 1);
         }

@@ -81,7 +81,7 @@ struct BSGraphics__Renderer {
     int unk6C;                          // 6C
     void* swapChain;                         // 70  // src: GUESS (confidence: high) (SetFullscreenState of the swap chain is called on it)
     unsigned char _pad_78[0x9F8];
-    unsigned char unkA70[0x8A0];        // A70  src: SHAPE (its address only)
+    unsigned char renderTargets[0x8A0]; // A70  src: SHAPE (its address only)  // src: GUESS (confidence: low) (array indexed by render target number, yields shader views)
     unsigned char unk1310[0x90];        // 1310  src: SHAPE (its address only)
     unsigned char unk13A0[0x270];       // 13A0  src: SHAPE (its address only)
     unsigned char unk1610[0xC0];        // 1610  src: SHAPE (its address only)

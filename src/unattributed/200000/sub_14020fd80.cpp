@@ -64,7 +64,7 @@ extern "C" char sub_14020fd80(Struct_140210ea0* tree /* src: GUESS (medium) */, 
     s64 leafAux = 0;  // src: GUESS (medium)
     Struct_140210ea0* treeRef = tree;  // src: GUESS (medium)
     long long newLeaf = 0;  // src: GUESS (medium)
-    if (BTree_AllocateNodeBlock(tree->unk00, (void**)&newLeaf, &leafAux)) {
+    if (BTree_AllocateNodeBlock(tree->nodeAllocator, (void**)&newLeaf, &leafAux)) {
         unsigned lvl = level;  // src: GUESS (medium)
         int needRoot = 1;  // src: GUESS (medium)
         long long sepAux = leafAux;  // src: GUESS (medium)
@@ -100,7 +100,7 @@ extern "C" char sub_14020fd80(Struct_140210ea0* tree /* src: GUESS (medium) */, 
                 treeRef = tree;
             }
             rightLeaf = 0;
-            if (!BTree_AllocateNodeBlock(treeRef->unk00, (void**)&rightLeaf, &leafAux)) goto l6;
+            if (!BTree_AllocateNodeBlock(treeRef->nodeAllocator, (void**)&rightLeaf, &leafAux)) goto l6;
             BTree_SplitInnerNode((void*)rightLeaf, node, &sepKey, sepAux, nodeIdx);
             sepAux = leafAux;
             resume = lvl;

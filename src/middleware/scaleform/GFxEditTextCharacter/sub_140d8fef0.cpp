@@ -91,7 +91,7 @@ extern "C" void sub_140d8fef0(GFxEditTextCharacter* self /* src: GUESS (medium) 
             GParagraph_GetIterator(entry, iter.pad0);
             if (iter.index < (unsigned long long)iter.container[1]) {
                 do {
-                    long long curPos = entry->unk38 + GFxTextParagraph_FormatRunIterator_times(iter.pad0)[1];
+                    long long curPos = entry->startIndex + GFxTextParagraph_FormatRunIterator_times(iter.pad0)[1];
                     GFxTextSpanRecord* item = (GFxTextSpanRecord*)GFxTextParagraph_FormatRunIterator_times(iter.pad0)[3];
                     if ((item->spanFlags & 0x100) != 0 &&
                         GString_GetLength(&item->stringHandle)) {

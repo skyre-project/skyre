@@ -28,7 +28,7 @@ struct ModManager__DeleteLibraryModConfirmCallback : public IMessageBoxCallback 
 
     // flat union member was: const ModManager__DeleteLibraryModConfirmCallback_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* objectInterface;                    // 10  // src: GUESS (confidence: medium) (interface of the held movie value, used to release it)
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
     void* unk20;                              // 20
@@ -40,6 +40,6 @@ struct ModManager__DeleteLibraryModConfirmCallback : public IMessageBoxCallback 
 static_assert(sizeof(ModManager__DeleteLibraryModConfirmCallback) == 0x28, "ModManager__DeleteLibraryModConfirmCallback layout");
 static_assert(offsetof(ModManager__DeleteLibraryModConfirmCallback, _refCount) == 0x08, "ModManager__DeleteLibraryModConfirmCallback layout");
 static_assert(offsetof(ModManager__DeleteLibraryModConfirmCallback, pad0C) == 0x0C, "ModManager__DeleteLibraryModConfirmCallback layout");
-static_assert(offsetof(ModManager__DeleteLibraryModConfirmCallback, unk10) == 0x10, "ModManager__DeleteLibraryModConfirmCallback layout");
+static_assert(offsetof(ModManager__DeleteLibraryModConfirmCallback, objectInterface) == 0x10, "ModManager__DeleteLibraryModConfirmCallback layout");
 static_assert(offsetof(ModManager__DeleteLibraryModConfirmCallback, unk18) == 0x18, "ModManager__DeleteLibraryModConfirmCallback layout");
 static_assert(offsetof(ModManager__DeleteLibraryModConfirmCallback, unk20) == 0x20, "ModManager__DeleteLibraryModConfirmCallback layout");

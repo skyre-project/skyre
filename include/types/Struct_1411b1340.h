@@ -15,7 +15,7 @@ struct Struct_1411b1340 {
     void* unk30;                              // 30
     void* unk38;                              // 38
     uint64_t unk40;                           // 40  std::uint64_t
-    uint64_t unk48;                           // 48  std::uint64_t
+    uint64_t unitCount;                       // 48  std::uint64_t  // src: GUESS (confidence: medium) (size of the free block in heap units)
 };
 
 static_assert(sizeof(Struct_1411b1340) == 0x50, "Struct_1411b1340 layout");
@@ -23,4 +23,4 @@ static_assert(offsetof(Struct_1411b1340, unk28) == 0x28, "Struct_1411b1340 layou
 static_assert(offsetof(Struct_1411b1340, unk30) == 0x30, "Struct_1411b1340 layout");
 static_assert(offsetof(Struct_1411b1340, unk38) == 0x38, "Struct_1411b1340 layout");
 static_assert(offsetof(Struct_1411b1340, unk40) == 0x40, "Struct_1411b1340 layout");
-static_assert(offsetof(Struct_1411b1340, unk48) == 0x48, "Struct_1411b1340 layout");
+static_assert(offsetof(Struct_1411b1340, unitCount) == 0x48, "Struct_1411b1340 layout");

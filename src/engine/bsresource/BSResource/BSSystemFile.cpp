@@ -243,11 +243,11 @@ int BSSystemFile::DoTruncate(ptrdiff_t delta) {
 int BSSystemFile::DoRead(void* buf /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, Struct_140ec0590* out /* src: GUESS (medium) */) {
     SKD_FN(140ec0590);
     Struct_140ec0590_self* self = (Struct_140ec0590_self*)this;
-    out->unk00 = 0;
+    out->bytesRead = 0;
     if (self->unk00 >= 0) {  // state word at offset 0; negative means async
         DWORD got = 0;  // src: GUESS (high)
         if (!ReadFile((HANDLE)self->fileHandle, buf, size, &got, nullptr)) return BSTranslateFileError(GetLastError());
-        out->unk00 = got;
+        out->bytesRead = got;
         return 0;
     }
     return 7;

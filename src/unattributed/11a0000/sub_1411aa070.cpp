@@ -25,7 +25,7 @@ extern "C" void sub_1411aa070(Struct_141196a30* png_ptr /* src: GUESS (medium) *
             png_crc_finish(png_ptr, ulen);
             return;
         }
-        if (info_ptr != 0 && (info_ptr->unk08 & 0x4000) != 0) {
+        if (info_ptr != 0 && (info_ptr->validChunks & 0x4000) != 0) {
             png_warning_a16f0((PngReadContext*)png_ptr, "Duplicate sCAL chunk");
             png_crc_finish(png_ptr, ulen);
             return;

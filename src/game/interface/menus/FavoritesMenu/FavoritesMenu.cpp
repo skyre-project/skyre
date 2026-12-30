@@ -438,7 +438,7 @@ int FavoritesMenu::ProcessMessage_14092c8f0(UIMessage* message /* src: GUESS (me
         }
         break;
     case 7:
-        if (!this->unk71) {
+        if (!this->isRefreshPending) {
             Struct_14092c8f0_info* info = (Struct_14092c8f0_info*)*(char**)&message->data;  // src: GUESS (low)
             if (info) {
                 UserEvents* globals = g_pUserEvents;  // src: GUESS (low)

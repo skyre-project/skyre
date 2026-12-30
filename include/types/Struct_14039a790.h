@@ -11,9 +11,9 @@
 
 struct Struct_14039a790 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* entries;                            // 08  // src: GUESS (confidence: medium) (array of eight byte records walked in a loop)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t entryCount;                      // 18  std::uint32_t  // src: GUESS (confidence: medium) (number of records in the array)
     unsigned char _pad_1C[0x4];
     void* unk20;                              // 20
     unsigned char _pad_28[0x8];
@@ -22,7 +22,7 @@ struct Struct_14039a790 {
 };
 
 static_assert(sizeof(Struct_14039a790) == 0x38, "Struct_14039a790 layout");
-static_assert(offsetof(Struct_14039a790, unk08) == 0x08, "Struct_14039a790 layout");
-static_assert(offsetof(Struct_14039a790, unk18) == 0x18, "Struct_14039a790 layout");
+static_assert(offsetof(Struct_14039a790, entries) == 0x08, "Struct_14039a790 layout");
+static_assert(offsetof(Struct_14039a790, entryCount) == 0x18, "Struct_14039a790 layout");
 static_assert(offsetof(Struct_14039a790, unk20) == 0x20, "Struct_14039a790 layout");
 static_assert(offsetof(Struct_14039a790, unk30) == 0x30, "Struct_14039a790 layout");

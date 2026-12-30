@@ -14,7 +14,7 @@ extern "C" void sub_14117b390(Struct_14117acc0* container /* src: GUESS (low) */
         return;
     }
     // slot 0 is the slot count, slot 1 the use count; grow once slots * 5 exceeds (use + 1) * 4
-    unsigned long long next = header->unk08 + 1;  // src: GUESS (medium) slot 1 of header plus one
+    unsigned long long next = header->sizeMask + 1;  // src: GUESS (medium) slot 1 of header plus one
     if (header->unk00 * 5 > next * 4)  // src: GUESS (medium) slot 0 of header
         BSScaleformImageLoader_LoadProtocolImage(container, otherContainer, next * 2);
 }

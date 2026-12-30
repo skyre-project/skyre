@@ -75,7 +75,7 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
 extern "C" void sub_1402420e0(ListenerSet* self, Opaque_140227e30_obj* item /* src: GUESS (medium) */) {
     if (!item) return;
     LockGuard g((char*)((Struct_1402420e0_self_2*)self)->unk48);  // src: GUESS (medium)
-    if (self->unk50) {
+    if (self->isNotifying) {
         // iterating: defer the removal until the iteration finishes
         Arr* pending_remove = (Arr*)((Struct_1402420e0_self_2*)self)->unk30;  // src: GUESS (medium)
         if (Find(pending_remove, item) == 0xFFFFFFFFu) BSTArray_PushBackPtr_40830(pending_remove, &item);

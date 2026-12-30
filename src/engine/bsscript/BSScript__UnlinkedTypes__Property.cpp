@@ -109,7 +109,7 @@ void BSScript__UnlinkedTypes__Property::Clear() {
     BSFixedString_assign_b11e0(&self->autoVar[0], GetEmptyUserEvent());
     BSFixedString_assign_b11e0(&self->type[0], &self->autoVar[0]);
     BSFixedString_assign_b11e0(&self->docString[0], InputEvent_QUserEvent_7eed0());
-    self->unk30 = 0;
+    self->userFlags = 0;
     char* getter = (char*)self->getFunction;  // src: GUESS (medium)
     if (getter) FreeFn(getter);
     char* setter = (char*)self->setFunction;  // src: GUESS (medium)
@@ -160,9 +160,9 @@ unsigned BSScript__UnlinkedTypes__Property::Swap(Struct_1414db3c0* rhs /* src: G
     }
 
     // userFlags at +0x30 are swapped, and the lhs value is returned
-    unsigned rhsFlags = rhs->unk30;  // src: GUESS (medium) userFlags at +0x30
+    unsigned rhsFlags = rhs->userFlags;  // src: GUESS (medium) userFlags at +0x30
     unsigned lhsFlags = lhs->userFlags;  // src: GUESS (medium) userFlags at +0x30
-    rhs->unk30 = lhsFlags;
+    rhs->userFlags = lhsFlags;
     lhs->userFlags = rhsFlags;
     return lhsFlags;  // src: GUESS (low) lhs userFlags returned
 }

@@ -38,7 +38,7 @@ extern "C" GASActionBuffer* sub_140d1c1c0(GASActionBuffer* self, void** stringCo
     self->unk20 = 0;
     self->unk28 = 0;
     Struct_140d1c1c0_v7* unk10 = (Struct_140d1c1c0_v7*)globalContext->unk10;
-    self->unk30 = unk10;
+    self->emptyString = unk10;
     ++unk10->unk10;
     self->DeclDictProcessedAt = -1;
     return self;

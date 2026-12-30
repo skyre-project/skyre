@@ -13,7 +13,7 @@ struct Struct_141124a70 {
     char unk00;                               // 00
     unsigned char _pad_1[0xF];
     int64_t unk10;                            // 10  std::int64_t
-    void* unk18;                              // 18
+    void* openJobCount;                       // 18  // src: GUESS (confidence: medium) (points to the counter of open jobs, lowered at the end)
     void* unk20;                              // 20
     int64_t unk28;                            // 28  std::int64_t
     int64_t unk30;                            // 30  std::int64_t
@@ -42,7 +42,7 @@ struct Struct_141124a70 {
 static_assert(sizeof(Struct_141124a70) == 0xC0, "Struct_141124a70 layout");
 static_assert(offsetof(Struct_141124a70, unk00) == 0x00, "Struct_141124a70 layout");
 static_assert(offsetof(Struct_141124a70, unk10) == 0x10, "Struct_141124a70 layout");
-static_assert(offsetof(Struct_141124a70, unk18) == 0x18, "Struct_141124a70 layout");
+static_assert(offsetof(Struct_141124a70, openJobCount) == 0x18, "Struct_141124a70 layout");
 static_assert(offsetof(Struct_141124a70, unk20) == 0x20, "Struct_141124a70 layout");
 static_assert(offsetof(Struct_141124a70, unk28) == 0x28, "Struct_141124a70 layout");
 static_assert(offsetof(Struct_141124a70, unk30) == 0x30, "Struct_141124a70 layout");

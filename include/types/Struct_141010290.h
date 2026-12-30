@@ -13,7 +13,7 @@ struct Struct_141010290 {
     unsigned char _pad_0[0x8];
     void* unk08;                              // 08
     unsigned char _pad_10[0x20];
-    void* unk30;                              // 30
+    void* constantBuffer;                     // 30  // src: GUESS (confidence: medium) (buffer mapped, filled and bound for the pixel shader)
     void* unk38;                              // 38
     unsigned char _pad_40[0x8];
     uint8_t unk48;                            // 48  std::uint8_t
@@ -22,6 +22,6 @@ struct Struct_141010290 {
 
 static_assert(sizeof(Struct_141010290) == 0x50, "Struct_141010290 layout");
 static_assert(offsetof(Struct_141010290, unk08) == 0x08, "Struct_141010290 layout");
-static_assert(offsetof(Struct_141010290, unk30) == 0x30, "Struct_141010290 layout");
+static_assert(offsetof(Struct_141010290, constantBuffer) == 0x30, "Struct_141010290 layout");
 static_assert(offsetof(Struct_141010290, unk38) == 0x38, "Struct_141010290 layout");
 static_assert(offsetof(Struct_141010290, unk48) == 0x48, "Struct_141010290 layout");

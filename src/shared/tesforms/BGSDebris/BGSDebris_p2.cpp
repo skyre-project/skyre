@@ -385,7 +385,7 @@ void* BGSDebris::AddDebrisData(char flags /* src: GUESS (medium) */, const char*
 char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) {
     SKD_FN(14025fae0);
     if (!node) return 0;
-    if (!node->unk00) return 0;
+    if (!node->sortKey) return 0;
     unsigned char* name = (unsigned char*)node->fileName;  // src: GUESS (medium) key string
     if (!name) return 0;
     u64 len = -1;  // src: GUESS (medium) key length
@@ -405,8 +405,8 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
                 cur->existing = node;
                 goto L39;
             }
-            if (node->unk00 > existing->unk00) goto L25;
-            if (node->unk00 >= existing->unk00) {
+            if (node->sortKey > existing->sortKey) goto L25;
+            if (node->sortKey >= existing->sortKey) {
                 int cmp = 0;  // src: GUESS (medium) string compare result
                 unsigned char c = 0;  // src: GUESS (medium) current char
                 unsigned char* p = (unsigned char*)node->fileName;  // src: GUESS (medium) walk pointer

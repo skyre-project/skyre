@@ -132,7 +132,7 @@ extern "C" __int64 sub_141443fe0(Struct_141443fe0_a1* client /* src: GUESS (medi
         ++cur;
     }
 
-    Record rec(((int)reply->unk0C), (int)reply->unk10, tmp.buf, tmp.len);
+    Record rec(((int)reply->status), (int)reply->errorCode, tmp.buf, tmp.len);
 
     Struct_141443a50* dst = (Struct_141443a50*)client->unk23028;
     dst->unk98 = rec.f0;
@@ -150,6 +150,6 @@ extern "C" __int64 sub_141443fe0(Struct_141443fe0_a1* client /* src: GUESS (medi
 
     Struct_141443fe0_vtbl* vtbl = (Struct_141443fe0_vtbl*)*(void***)client;
     __int64 r = ((__int64 (*)(void*, unsigned int, unsigned int))vtbl->unk28)(
-        client, reply->unk0C, reply->unk10);
+        client, reply->status, reply->errorCode);
     return ((__int64 (*)(void*, __int64))vtbl->unk30)(client, r);
 }

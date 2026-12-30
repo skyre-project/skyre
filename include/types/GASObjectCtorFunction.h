@@ -36,9 +36,9 @@ struct GASObjectCtorFunction {
     const GASObjectCtorFunction_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface, constant members are added to it)
 };
 
 static_assert(sizeof(GASObjectCtorFunction) == 0x28, "GASObjectCtorFunction layout");
 static_assert(offsetof(GASObjectCtorFunction, __vftable) == 0x00, "GASObjectCtorFunction layout");
-static_assert(offsetof(GASObjectCtorFunction, unk20) == 0x20, "GASObjectCtorFunction layout");
+static_assert(offsetof(GASObjectCtorFunction, objectInterface) == 0x20, "GASObjectCtorFunction layout");

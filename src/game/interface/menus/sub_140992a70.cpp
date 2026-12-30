@@ -57,12 +57,12 @@ struct LockGuard {
 extern "C" UIMessageQueueNode* sub_140992a70(Struct_140992a70* messageQueue /* src: GUESS (medium) */) {
     LockGuard guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard.p, messageQueue);
-    Struct_140992b80* head = messageQueue->unk08;  // src: GUESS (medium)
+    Struct_140992b80* head = messageQueue->head;  // src: GUESS (medium)
     UIMessageQueueNode* payload;  // src: GUESS (medium)
-    if (!head || (char*)head->unk00 == (char*)head) {
+    if (!head || (char*)head->next == (char*)head) {
         payload = 0;
     } else {
-        Struct_140992a70_node* node = (Struct_140992a70_node*)head->unk00;  // src: GUESS (medium)
+        Struct_140992a70_node* node = (Struct_140992a70_node*)head->next;  // src: GUESS (medium)
         payload = (UIMessageQueueNode*)node->unk10;
         char* prev = (char*)node->prev;  // src: GUESS (medium)
         Struct_140992a70_next* next = (Struct_140992a70_next*)node->next;  // src: GUESS (medium)

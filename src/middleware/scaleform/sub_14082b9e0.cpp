@@ -18,10 +18,10 @@ extern "C" char* sub_14082b9e0(GatherSpellsFunctor* self, char flags) {
         char* spellArray;
         if (self->unk10) {
             BSScrapArrayAllocator_Deallocate((ScrapArray*)&self->unk08);
-            spellArray = (char*)&self->unk20;
-            self->unk20 = 0;
+            spellArray = (char*)&self->spellCount;
+            self->spellCount = 0;
         } else {
-            spellArray = (char*)&self->unk20;
+            spellArray = (char*)&self->spellCount;
         }
         ((void (*)(char*))BSTArrayBase_dtor_e0ca0)(spellArray);
         *(char**)self = Actor_ForEachSpellVisitor_vftable;

@@ -13,10 +13,10 @@ extern "C" void sub_140b61e10(Struct_1410d4ee0* dirtyTable /* src: GUESS (medium
     *(unsigned char*)&entry->unk32 &= 0xF3u;
     EnterCriticalSection((LPCRITICAL_SECTION)dirtyTable->unk138);
     if (entry->unk2E == 0xFFFF) {
-        entry->unk2E = *(unsigned short*)&dirtyTable->unk68;
-        if (dirtyTable->unk68 == (dirtyTable->unk6C & 0x3FFFFFFF))
+        entry->unk2E = *(unsigned short*)&dirtyTable->dirtyEntryCount;
+        if (dirtyTable->dirtyEntryCount == (dirtyTable->unk6C & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&dirtyTable->unk60, 8);
-        ((void**)dirtyTable->unk60)[(dirtyTable->unk68)++] = entry;
+        ((void**)dirtyTable->unk60)[(dirtyTable->dirtyEntryCount)++] = entry;
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)dirtyTable->unk138);
 }

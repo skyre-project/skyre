@@ -32,7 +32,7 @@ extern "C" void sub_1411a32b0(char* png, Struct_1411a32b0* info, void* purpose, 
       } else {
         memcpy(p, units, n);
         long long arr = (long long)png_malloc_warn(png, nparams * 8 + 8);
-        info->unkD0 = arr;
+        info->calibrationParams = arr;
         if (arr == 0) {
           png_warning_a16f0(png, "Insufficient memory for pCAL params.");
         } else {
@@ -46,8 +46,8 @@ extern "C" void sub_1411a32b0(char* png, Struct_1411a32b0* info, void* purpose, 
               do { l2 = l2 + 1; } while (*(char*)(*(long long*)(off + params) + l2) != '\0');
               n = (int)l2 + 1;
               void* q = png_malloc_warn(png, n);
-              *(void**)(off + (long long)info->unkD0) = q;
-              p = *(void**)(off + (long long)info->unkD0);
+              *(void**)(off + (long long)info->calibrationParams) = q;
+              p = *(void**)(off + (long long)info->calibrationParams);
               if (p == 0) {
                 png_warning_a16f0(png, "Insufficient memory for pCAL parameter.");
                 return;
@@ -57,7 +57,7 @@ extern "C" void sub_1411a32b0(char* png, Struct_1411a32b0* info, void* purpose, 
               off = off + 8;
             } while (i < nparams);
           }
-          info->unk08 = info->unk08 | 0x400;
+          info->validChunks = info->validChunks | 0x400;
           info->unkDC = info->unkDC | 0x80;
         }
       }

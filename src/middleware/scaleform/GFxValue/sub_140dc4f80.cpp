@@ -100,7 +100,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140dc4f80(GASFnCall* fnCall) {
     Struct_140d18bb0* resultHolder = (Struct_140d18bb0*)(*(int64_t*)&fnCall->Result);
     GASValue_DropRefs((unsigned char*)resultHolder);
-    resultHolder->unk00 = 1;
+    resultHolder->valueType = 1;
     GASEnvironment* environment = (GASEnvironment*)(*(void**)&fnCall->Env);
     if (!environment)
         return;

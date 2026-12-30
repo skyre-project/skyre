@@ -85,7 +85,7 @@ unsigned BSSystemDir::NextEntry(bool* done /* src: GUESS (medium) (no more files
     Struct_140ec0af0* self = (Struct_140ec0af0*)this;
     HANDLE h = (HANDLE)self->handle_;  // src: GUESS (high) (enumerator handle at +0)
     if (!h) {
-        HANDLE findHandle = FindFirstFileA((LPCSTR)&self->unk148[0], (LPWIN32_FIND_DATAA)&self->findData_[0]);  // src: GUESS (high) (FindFirstFileA result)
+        HANDLE findHandle = FindFirstFileA((LPCSTR)&self->searchPattern[0], (LPWIN32_FIND_DATAA)&self->findData_[0]);  // src: GUESS (high) (FindFirstFileA result)
         *(HANDLE*)&self->handle_ = findHandle;
         unsigned status = 7;  // src: GUESS (high) (7 = failure)
         if (findHandle != INVALID_HANDLE_VALUE) status = 0;
@@ -106,8 +106,8 @@ int BSSystemDir::DoOpen(const char* path) {
     SKD_FN(140ec0db0);
     Struct_140ec0af0* self = (Struct_140ec0af0*)this;
     if (!path) return 4;
-    strcpy_s((char*)&self->unk148[0], 0x104, path);
-    strcat_s((char*)&self->unk148[0], 0x104, "\\*");
+    strcpy_s((char*)&self->searchPattern[0], 0x104, path);
+    strcat_s((char*)&self->searchPattern[0], 0x104, "\\*");
     self->handle_ = 0;
     self->lastError = 0;
     return 0;

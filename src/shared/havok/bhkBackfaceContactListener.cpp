@@ -112,7 +112,7 @@ __int64 bhkBackfaceContactListener::contactPointCallback(void** pair /* src: GUE
 L7: {
     // Success path: set the 0x08 flag bit in the object at pair[6].
     Struct_1410942c0* target = (Struct_1410942c0*)((Struct_1410942c0_a1*)pair)->contactProperties;  // src: GUESS (medium)
-    target->unk13 |= 8;
+    target->contactFlags |= 8;
     return (__int64)target;
 }
 }

@@ -21,7 +21,7 @@ struct Struct_140dee560 {
     float unk70;                              // 70
     float unk74;                              // 74
     unsigned char _pad_78[0xF0];
-    void* unk168;                             // 168
+    void* imgAdjustments;                     // 168  // src: GUESS (confidence: medium) (array resized to one entry per fill style)
     int64_t unk170;                           // 170
 };
 
@@ -35,5 +35,5 @@ static_assert(offsetof(Struct_140dee560, unk68) == 0x68, "Struct_140dee560 layou
 static_assert(offsetof(Struct_140dee560, unk6C) == 0x6C, "Struct_140dee560 layout");
 static_assert(offsetof(Struct_140dee560, unk70) == 0x70, "Struct_140dee560 layout");
 static_assert(offsetof(Struct_140dee560, unk74) == 0x74, "Struct_140dee560 layout");
-static_assert(offsetof(Struct_140dee560, unk168) == 0x168, "Struct_140dee560 layout");
+static_assert(offsetof(Struct_140dee560, imgAdjustments) == 0x168, "Struct_140dee560 layout");
 static_assert(offsetof(Struct_140dee560, unk170) == 0x170, "Struct_140dee560 layout");

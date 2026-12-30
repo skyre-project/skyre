@@ -29,7 +29,7 @@ struct GASActionBuffer {
     uint64_t Dictionary;                      // 18  // src: SCALEFORM_SDK +0x18 (old: unk18)
     uint64_t unk20;                           // 20
     uint64_t unk28;                           // 28
-    void* unk30;                              // 30
+    void* emptyString;                        // 30  // src: GUESS (confidence: low) (counted string taken from the global context, released at the end)
     int32_t DeclDictProcessedAt;              // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
     unsigned char _pad_3C[0x4];
 };
@@ -41,5 +41,5 @@ static_assert(offsetof(GASActionBuffer, pBufferData) == 0x10, "GASActionBuffer l
 static_assert(offsetof(GASActionBuffer, Dictionary) == 0x18, "GASActionBuffer layout");
 static_assert(offsetof(GASActionBuffer, unk20) == 0x20, "GASActionBuffer layout");
 static_assert(offsetof(GASActionBuffer, unk28) == 0x28, "GASActionBuffer layout");
-static_assert(offsetof(GASActionBuffer, unk30) == 0x30, "GASActionBuffer layout");
+static_assert(offsetof(GASActionBuffer, emptyString) == 0x30, "GASActionBuffer layout");
 static_assert(offsetof(GASActionBuffer, DeclDictProcessedAt) == 0x38, "GASActionBuffer layout");

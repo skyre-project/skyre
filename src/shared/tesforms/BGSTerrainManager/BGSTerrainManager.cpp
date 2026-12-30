@@ -746,7 +746,7 @@ void BGSTerrainManager::Update(float* pos /* src: GUESS (low) */, unsigned int* 
                 char** arr60 = (char**)self_->updateNodes.data;  // src: GUESS (low) (ring list of pending nodes)
                 Struct_140518930* item = (Struct_140518930*)arr60[idx];  // src: GUESS (low) (node at ring index)
                 BGSTerrainNode_CheckIntersectsLoadedRange(item);
-                unsigned char b5 = (item->unk40 >> 15) & 1;  // src: GUESS (low) (flag bit 15 of item)
+                unsigned char b5 = (item->nodeFlags >> 15) & 1;  // src: GUESS (low) (flag bit 15 of item)
                 BGSTerrainManager_RunUpdate(mgr, item, pos, ctx, b5);
                 if (++(self_->nextUpdateNode) >= self_->updateNodes.size) {
                     self_->nextUpdateNode = 0;

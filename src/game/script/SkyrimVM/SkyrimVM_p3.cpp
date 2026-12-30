@@ -1834,7 +1834,7 @@ void SkyrimVM::RegisterEventKey(long long key /* src: GUESS (medium) */) {
         uint32_t mask = this->registeredSleepEvents.capacity - 1;  // src: GUESS (medium)
         HashEntry* entry = &table[hash & mask];  // src: GUESS (medium)
         if (entry->next != nullptr) {
-            HashEntry* sentinel = (HashEntry*)(*(clib::BSTScatterTable*)&this->unk760).entries;  // src: GUESS (medium)
+            HashEntry* sentinel = (HashEntry*)(*(clib::BSTScatterTable*)&this->hasUpdated).entries;  // src: GUESS (medium)
             while (entry->key != (uint64_t)key) {
                 entry = entry->next;
                 if (entry == sentinel)

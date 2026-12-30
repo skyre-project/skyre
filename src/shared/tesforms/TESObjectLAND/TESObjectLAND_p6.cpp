@@ -548,7 +548,7 @@ bool TESObjectLAND::GetLandNormal(Struct_1402aeef0* cellRec /* src: GUESS (low) 
         fVar18 = 0.0f;
     } else {
         long long rowOffset = (long long)quadIndex * 0x121;
-        long long entryIndex = (long long)cellRec->unk40 + rowOffset;
+        long long entryIndex = (long long)cellRec->firstVertexIndex + rowOffset;
         sampleX = (float)(int)((signed char*)g)[entryIndex * 3 + 0x3ad4];
         fVar24 = (float)(int)((signed char*)g)[entryIndex * 3 + 0x3ad5];
         fVar15 = (float)(int)((signed char*)g)[entryIndex * 3 + 0x3ad6];
@@ -638,12 +638,12 @@ bool TESObjectLAND::GetLandNormal(Struct_1402aeef0* cellRec /* src: GUESS (low) 
     // Tangent deltas: A - B from +0x40 / +0x44 samples, and C - D from +0x40 / +0x48 samples.
     float A[3] = {0.0f, 0.0f, 0.0f}, B[3] = {0.0f, 0.0f, 0.0f};
     float C[3] = {0.0f, 0.0f, 0.0f}, D[3] = {0.0f, 0.0f, 0.0f};
-    this->GetVertex(quadIndex, cellRec->unk40, A);
+    this->GetVertex(quadIndex, cellRec->firstVertexIndex, A);
     this->GetVertex(quadIndex, cellRec->unk44, B);
     float dx = A[0] - B[0];
     float dy = A[1] - B[1];
     float dz = A[2] - B[2];
-    this->GetVertex(quadIndex, cellRec->unk40, C);
+    this->GetVertex(quadIndex, cellRec->firstVertexIndex, C);
     this->GetVertex(quadIndex, cellRec->unk48, D);
     float cx = C[0] - D[0];
     float cy = C[1] - D[1];

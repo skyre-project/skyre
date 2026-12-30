@@ -11,9 +11,9 @@
 
 struct Struct_140650a90 {
     unsigned char _pad_0[0x9];
-    char unk09;                               // 09
+    char isPaused;                            // 09  // src: GUESS (confidence: low) (set when waiting or moving the player starts, cleared at the end)
     unsigned char _pad_A[0x6];
 };
 
 static_assert(sizeof(Struct_140650a90) == 0x10, "Struct_140650a90 layout");
-static_assert(offsetof(Struct_140650a90, unk09) == 0x09, "Struct_140650a90 layout");
+static_assert(offsetof(Struct_140650a90, isPaused) == 0x09, "Struct_140650a90 layout");

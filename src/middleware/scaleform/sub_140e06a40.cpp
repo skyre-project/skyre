@@ -17,7 +17,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void** sub_140e06a40(GFxDrawingContext* self, unsigned int flags) {
     *(void**)self = GFxDrawingContext_vftable;
     GFxLineStyle_dtor(&self->LineStyle);
-    GFxFillStyle_dtor(&self->unk60);
+    GFxFillStyle_dtor(&self->fillStyle);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk38);
     void* shapes = self->Shapes;
     if (shapes)

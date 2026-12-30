@@ -18,7 +18,7 @@ extern "C" BSScaleformMovieLoadRecord* sub_140e4dcf0(GFxTextDocView* self /* src
         BSScaleformMovieLoadSubTask* obj = (BSScaleformMovieLoadSubTask*)allocated;  // src: GUESS (medium) new object, NULL on allocation failure
         if (allocated) {
             sub_140e75ec0(allocated);  // src: GUESS (low)
-            GFxDrawingContext_ctor(&obj->unk38);
+            GFxDrawingContext_ctor(&obj->drawingContext);
             obj->rangeStart = 0xBF800000;  // -1.0f
             obj->flags = 0;
             obj->rangeEnd = 0xBF800000;  // -1.0f

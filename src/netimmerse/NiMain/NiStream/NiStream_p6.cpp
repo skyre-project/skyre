@@ -77,7 +77,7 @@ unsigned int NiStream::InitBackgroundLoadThread() {
         self->unk2F8 = loadProc;
     }
     workerRec = (Struct_140ee8320_workerRec*)sub_140eafeb0((char*)loadProc, 0xffffffffu);
-    self->unk2F0 = workerRec;
+    self->loadThread = workerRec;
     params[0] = 4;
     params[1] = 0xc;
     if (SetThreadAffinityFromConfig((NiThread*)workerRec, params)) {
@@ -87,7 +87,7 @@ unsigned int NiStream::InitBackgroundLoadThread() {
     {
         char* namePtr = (char*)&self->unk108;  // src: GUESS (medium)
         if (*namePtr) {
-            NiThread* worker = (NiThread*)self->unk2F0;  // src: GUESS (medium)
+            NiThread* worker = (NiThread*)self->loadThread;  // src: GUESS (medium)
             crt_NiFree((char*)worker->pcName);
             if (*namePtr) {
                 unsigned long long len = -1;  // src: GUESS (medium)
@@ -108,8 +108,8 @@ unsigned int NiStream::InitBackgroundLoadThread() {
             }
         }
     }
-    ((void (*)(char*, unsigned))NiThread_SetPriority_Thunk)((char*)self->unk2F0, self->unk300);
-    unsigned int result = NiThread_Resume_Thunk(self->unk2F0);  // src: GUESS (medium)
+    ((void (*)(char*, unsigned))NiThread_SetPriority_Thunk)((char*)self->loadThread, self->unk300);
+    unsigned int result = NiThread_Resume_Thunk(self->loadThread);  // src: GUESS (medium)
     self->unk2D8 = 1;
     return result;
 }

@@ -19,10 +19,10 @@ extern "C" void GHashSetBase_RemoveAlt(void*, void*);  // 140d064a0
 extern "C" void GEvent_SetEvent(void*);  // 140d76740
 extern "C" void sub_140d079d0(GFxResourceLib__ResourceSlot* self, void* arg) {
     GFxResourceWeakLib* owner = self->pLib;
-    EnterCriticalSection(&owner->unk18);
+    EnterCriticalSection(&owner->lock);
     self->State = 2;
     BSFixedString_Set(&self->ErrorMessage, arg);
     GHashSetBase_RemoveAlt(&self->pLib->unk40, &self->Key_pKeyInterface);
     GEvent_SetEvent(((Struct_140d079d0_unk10*)self)->unk40);
-    LeaveCriticalSection(&owner->unk18);
+    LeaveCriticalSection(&owner->lock);
 }

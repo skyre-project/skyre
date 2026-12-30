@@ -10,7 +10,7 @@
 
 struct Struct_140d51380 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* heap;                               // 10  // src: GUESS (confidence: medium) (memory heap the movie root is allocated from)
     unsigned char _pad_18[0x8];
     uint64_t unk20;                           // 20
     unsigned char _pad_28[0x10];
@@ -21,7 +21,7 @@ struct Struct_140d51380 {
 };
 
 static_assert(sizeof(Struct_140d51380) == 0x58, "Struct_140d51380 layout");
-static_assert(offsetof(Struct_140d51380, unk10) == 0x10, "Struct_140d51380 layout");
+static_assert(offsetof(Struct_140d51380, heap) == 0x10, "Struct_140d51380 layout");
 static_assert(offsetof(Struct_140d51380, unk20) == 0x20, "Struct_140d51380 layout");
 static_assert(offsetof(Struct_140d51380, unk38) == 0x38, "Struct_140d51380 layout");
 static_assert(offsetof(Struct_140d51380, unk48) == 0x48, "Struct_140d51380 layout");

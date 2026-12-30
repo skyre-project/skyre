@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_140a7e130(Json__CharReaderBuilder* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = Json_CharReaderBuilder_vftable;
-    Json_Value_dtor((char*)&self->unk08);
+    Json_Value_dtor((char*)&self->settings);
     *(void**)self = Json_CharReader_Factory_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x30);

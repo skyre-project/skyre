@@ -26,9 +26,9 @@ extern "C" bool sub_140d52920(GFxMouseState* state /* src: GUESS (low) */, GFxAS
     if (r)
         rel(r);
     state->PrevTopmostEntity = state->TopmostEntity;
-    unsigned char t = state->unk2C;
+    unsigned char t = state->buttonBits;
     unsigned char c = (unsigned char)((((unsigned char)(t + t)) ^ t) & 2) ^ t;
-    state->unk2C = c;
+    state->buttonBits = c;
     void* weakProxy;
     if (topmostCharacter) {
         weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy(topmostCharacter);
@@ -42,8 +42,8 @@ extern "C" bool sub_140d52920(GFxMouseState* state /* src: GUESS (low) */, GFxAS
         weakProxy = 0;
     }
     state->TopmostEntity = weakProxy;
-    state->unk2C &= 0xfe;
+    state->buttonBits &= 0xfe;
     bool z = (topmostCharacter == 0);
-    state->unk2C |= (unsigned char)z;
+    state->buttonBits |= (unsigned char)z;
     return z;
 }

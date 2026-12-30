@@ -85,7 +85,7 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
         entry->unk10 = a4;
         entry->unk14 = logLevel ? logLevel : 1;
         entry->unk18 = 0;
-        entry->unk20 = 0;
+        entry->bufferStart = 0;
         u64 allocSize = bufferSize;  // src: GUESS (medium) scratch byte count
         entry->unk28 = bufferSize;
         entry->unk30 = 0;
@@ -96,7 +96,7 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Opaque_140ff9ac0_scratch* scratch = (Opaque_140ff9ac0_scratch*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) scratch buffer
-            entry->unk20 = scratch;
+            entry->bufferStart = scratch;
             entry->unk30 = scratch;
         }
         strcpy_s(dest, 0x104u, BSUtilities_pPersonalPath);
@@ -147,7 +147,7 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
         BSFixedString_MoveAssign(&*(long long*)&entry->unk08, joined);  // src: GUESS (low)
         BSFixedString_Release(&tmpStr);
         BSLog_CycleLog(entry);  // src: GUESS (low)
-        if (entry->unk20) {
+        if (entry->bufferStart) {
             Struct_140ff9ac0_registry* registry = (Struct_140ff9ac0_registry*)LogWriteThread_ctor();  // src: GUESS (medium) global registry object
             LockHold hold;
             hold.p = 0;

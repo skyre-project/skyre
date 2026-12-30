@@ -34,7 +34,7 @@ extern "C" void sub_140da8cf0(GASRectangleObject* self, GASEnvironment* env /* s
     char vals[4][32];  // retail: one array (x, y, width, height), destroyed back to front
     Obj* constStringNode;
     unsigned long long numberBits;
-    char* unk20 = (char*)&self->unk20;
+    char* unk20 = (char*)&self->objectInterface;
     vals[0][0] = 0;
     vals[1][0] = 0;
     vals[2][0] = 0;

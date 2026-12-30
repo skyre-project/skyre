@@ -4,11 +4,11 @@
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_14064ce40(Struct_14064ce40* list /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
-    int total = list->unk10;  // src: GUESS (medium) — count field at +0x10
+    int total = list->entryCount;  // src: GUESS (medium) — count field at +0x10
     unsigned int removeCount = count;  // src: GUESS (medium) — clamped to the tail after index
     unsigned int remaining = total - index - count;  // src: GUESS (medium)
     if (remaining < count)
         removeCount = remaining;
-    BSTArrayBase_MoveItems(&list->unk10, (char*)list->unk00, index, total - (int)removeCount, removeCount, 8);
-    list->unk10 -= count;
+    BSTArrayBase_MoveItems(&list->entryCount, (char*)list->unk00, index, total - (int)removeCount, removeCount, 8);
+    list->entryCount -= count;
 }

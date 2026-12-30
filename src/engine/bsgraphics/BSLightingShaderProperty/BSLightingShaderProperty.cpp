@@ -802,7 +802,7 @@ __forceinline float MaterialAlpha(const BSShaderProperty* property) {
 
 __forceinline bool HasBlockOutTexture(const BSShaderProperty* property) {
     const auto* effect = reinterpret_cast<const Struct_1414e7640*>(property->effectData);
-    return effect && effect->unk20;
+    return effect && effect->effectTexture;
 }
 
 __forceinline BSShaderLightData* LightData(const BSShaderProperty* property) {
@@ -1124,7 +1124,7 @@ __forceinline void AddEffectPasses(PassWriter* writer, BSGeometry* geometry, con
     pass->accumulationHint = lighting.fade >= 1.0f ? kGroupOverlays : kGroupBlended;
     SetNoLights(pass);
 
-    if (!effect->unk20)
+    if (!effect->effectTexture)
         return;
     // With a texture that blocks out parts, the object is drawn only where the depth pass below leaves it.
     for (BSRenderPass* other = Head(writer->passes); other; other = other->next) {

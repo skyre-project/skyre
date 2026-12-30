@@ -12,9 +12,9 @@
 struct Struct_140bd6210 {
     uint64_t unk00;                           // 00  std::uint64_t
     unsigned char _pad_8[0x98];
-    Struct_140bd6210* unkA0;                  // A0
+    Struct_140bd6210* next;                   // A0  // src: GUESS (confidence: medium) (chain link of the hash table entry)
 };
 
 static_assert(sizeof(Struct_140bd6210) == 0xA8, "Struct_140bd6210 layout");
 static_assert(offsetof(Struct_140bd6210, unk00) == 0x00, "Struct_140bd6210 layout");
-static_assert(offsetof(Struct_140bd6210, unkA0) == 0xA0, "Struct_140bd6210 layout");
+static_assert(offsetof(Struct_140bd6210, next) == 0xA0, "Struct_140bd6210 layout");

@@ -27,7 +27,7 @@ extern "C" char sub_14104d3a0(NiNode* target /* src: GUESS (medium) */, int form
     if (!skipCheck) {
         // look up the entry and require flag bit 2 set
         Struct_1404059c0* entry = (Struct_1404059c0*)NiObjectNET_GetTypedExtraData(target);  // src: GUESS (medium)
-        if (!entry || ((char)entry->unk18 & 2) == 0)
+        if (!entry || ((char)entry->havokFlags & 2) == 0)
             return 0;
     }
     Rec rec;  // src: GUESS (medium)

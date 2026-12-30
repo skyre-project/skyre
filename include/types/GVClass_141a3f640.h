@@ -32,11 +32,11 @@ struct GVClass_141a3f640 {
     unsigned char _pad_28[0x40];
     void* unk68;                              // 68
     unsigned char _pad_70[0x18];
-    void* unk88;                              // 88
+    void* prototypeBase;                      // 88  // src: GUESS (confidence: medium) (embedded prototype base destroyed in the destructor)
 };
 
 static_assert(sizeof(GVClass_141a3f640) == 0x90, "GVClass_141a3f640 layout");
 static_assert(offsetof(GVClass_141a3f640, __vftable) == 0x00, "GVClass_141a3f640 layout");
 static_assert(offsetof(GVClass_141a3f640, unk20) == 0x20, "GVClass_141a3f640 layout");
 static_assert(offsetof(GVClass_141a3f640, unk68) == 0x68, "GVClass_141a3f640 layout");
-static_assert(offsetof(GVClass_141a3f640, unk88) == 0x88, "GVClass_141a3f640 layout");
+static_assert(offsetof(GVClass_141a3f640, prototypeBase) == 0x88, "GVClass_141a3f640 layout");

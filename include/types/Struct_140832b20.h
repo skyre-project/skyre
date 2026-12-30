@@ -14,7 +14,7 @@ struct Struct_140832b20 {
     uint32_t unk28;                           // 28  std::uint32_t
     uint32_t unk2C;                           // 2C  std::uint32_t
     unsigned char _pad_30[0x98];
-    int32_t unkC8;                            // C8  std::int32_t
+    int32_t cacheCount;                       // C8  std::int32_t  // src: GUESS (confidence: medium) (while above zero the cached actor is used instead of the handle)
     unsigned char _pad_CC[0x4];
     void* unkD0;                              // D0
     void* unkD8;                              // D8
@@ -23,6 +23,6 @@ struct Struct_140832b20 {
 static_assert(sizeof(Struct_140832b20) == 0xE0, "Struct_140832b20 layout");
 static_assert(offsetof(Struct_140832b20, unk28) == 0x28, "Struct_140832b20 layout");
 static_assert(offsetof(Struct_140832b20, unk2C) == 0x2C, "Struct_140832b20 layout");
-static_assert(offsetof(Struct_140832b20, unkC8) == 0xC8, "Struct_140832b20 layout");
+static_assert(offsetof(Struct_140832b20, cacheCount) == 0xC8, "Struct_140832b20 layout");
 static_assert(offsetof(Struct_140832b20, unkD0) == 0xD0, "Struct_140832b20 layout");
 static_assert(offsetof(Struct_140832b20, unkD8) == 0xD8, "Struct_140832b20 layout");

@@ -10,7 +10,7 @@
 
 
 struct Struct_140c6f7e0 {
-    void* unk00;                              // 00
+    void* resolvedHandle;                     // 00  // src: GUESS (confidence: low) (set once from the handle, a second time is refused)
     uint64_t unk08;                           // 08  std::uint64_t
     uint32_t unk10;                           // 10  std::uint32_t
     uint32_t unk14;                           // 14  std::uint32_t
@@ -20,7 +20,7 @@ struct Struct_140c6f7e0 {
 };
 
 static_assert(sizeof(Struct_140c6f7e0) == 0x28, "Struct_140c6f7e0 layout");
-static_assert(offsetof(Struct_140c6f7e0, unk00) == 0x00, "Struct_140c6f7e0 layout");
+static_assert(offsetof(Struct_140c6f7e0, resolvedHandle) == 0x00, "Struct_140c6f7e0 layout");
 static_assert(offsetof(Struct_140c6f7e0, unk08) == 0x08, "Struct_140c6f7e0 layout");
 static_assert(offsetof(Struct_140c6f7e0, unk10) == 0x10, "Struct_140c6f7e0 layout");
 static_assert(offsetof(Struct_140c6f7e0, unk14) == 0x14, "Struct_140c6f7e0 layout");

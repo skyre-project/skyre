@@ -26,11 +26,11 @@ extern "C" int sub_14057b180(Struct_140579950* self /* src: GUESS (medium) */, s
         g_ModManager_LoadPNGIntoScaleformTexture_ptr = str_OutputBufferLimit;
         return 0;
     }
-    int used = (int)writePos - *(int*)&self->unk20;  // src: GUESS (medium)
-    int capacity = *(int*)&self->unk28 - *(int*)&self->unk20;  // src: GUESS (medium)
+    int used = (int)writePos - *(int*)&self->bufferStart;  // src: GUESS (medium)
+    int capacity = *(int*)&self->unk28 - *(int*)&self->bufferStart;  // src: GUESS (medium)
     // Double capacity until the pending write fits.
     for (; used + need > capacity; capacity *= 2);
-    Opaque_14057b180_newData* oldData = (Opaque_14057b180_newData*)*(char**)&self->unk20;  // src: GUESS (medium)
+    Opaque_14057b180_newData* oldData = (Opaque_14057b180_newData*)*(char**)&self->bufferStart;  // src: GUESS (medium)
     // Lazily initialise the heap manager once (state 2 means ready).
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -39,7 +39,7 @@ extern "C" int sub_14057b180(Struct_140579950* self /* src: GUESS (medium) */, s
     if (newData) {
         self->unk18 = (__int64)newData + (__int64)used;
         self->unk28 = (__int64)capacity + (__int64)newData;
-        *(void**)&self->unk20 = newData;
+        *(void**)&self->bufferStart = newData;
         return 1;
     }
     g_ModManager_LoadPNGIntoScaleformTexture_ptr = str_outofmem;

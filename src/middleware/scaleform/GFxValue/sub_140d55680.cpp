@@ -86,10 +86,10 @@ extern "C" void* sub_140d55680(Struct_140d45060* hashOwner /* src: GUESS (medium
     }
 
     long long i = 0;
-    if (hashOwner->unk00) {
-        long long cnt = ((Struct_140d55680_unk00*)hashOwner->unk00)->sizeMask + 1;
+    if (hashOwner->table) {
+        long long cnt = ((Struct_140d55680_unk00*)hashOwner->table)->sizeMask + 1;
         do {
-            char* old = (char*)hashOwner->unk00;
+            char* old = (char*)hashOwner->table;
             if (((Struct_140d55680_old*)((char*)old + i))->nextIndex != -2) {
                 Struct_140d55680_e* e = (Struct_140d55680_e*)(old + i);
                 GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add((void**)&nt, pmemAddr, &e->name, e->name->unk14);
@@ -101,8 +101,8 @@ extern "C" void* sub_140d55680(Struct_140d45060* hashOwner /* src: GUESS (medium
             i += 0x18;
         } while (--cnt);
         GMemoryHeap* m = GMemory_pGlobalHeap;
-        m->vtbl->Free(m, hashOwner->unk00);
+        m->vtbl->Free(m, hashOwner->table);
     }
-    hashOwner->unk00 = nt;
+    hashOwner->table = nt;
     return nt;
 }

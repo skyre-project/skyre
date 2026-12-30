@@ -7,7 +7,7 @@ extern "C" void sub_140557e40(void* p /* src: GUESS (low) */, float scale /* src
 
 extern "C" Struct_1405573c0* sub_1405573c0(Struct_1405573c0* buf /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     try {
-        buf->unk00 = 0;
+        buf->body = 0;
         buf->unk08 = 0;
         sub_140557e40(buf, scale);  // src: GUESS (low)
     } catch (...) {

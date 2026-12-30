@@ -76,9 +76,9 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
     long long len = -1;
     do { ++len; } while (name[len] != 0);
     slot2 = (Struct_1401bb0c0*)GASStringManager_CreateConstStringNode(reg->stringManager, name, len, 0);
-    ++slot2->unk10;
+    ++slot2->refCount;
     char ok = ((char (*)(void*, void*, void*, void*))(*(void***)target)[0x58 / 8])(target, &ctx->reg, &slot2, s1);
-    if (--slot2->unk10 == 0) GASStringNode_ReleaseNode(slot2);
+    if (--slot2->refCount == 0) GASStringNode_ReleaseNode(slot2);
     unsigned char result;
     if (!ok) {
         result = 0;

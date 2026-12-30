@@ -73,7 +73,7 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
 extern "C" void sub_140ed3730(ListenerSet* self /* src: GUESS (medium) */, Opaque_140ed3730_p* p /* src: GUESS (medium) (listener to remove) */) {
     if (!p) return;
     LockGuard g((char*)((Struct_140ed3730_self_2*)self)->unk48);  // src: GUESS (high) (guard for the lock at +0x48)
-    if (self->unk50) {
+    if (self->isNotifying) {
         Arr* q = (Arr*)((Struct_140ed3730_self_2*)self)->unk30;  // src: GUESS (medium) (pending-remove list)
         if (Find(q, p) == 0xFFFFFFFFu) BSTArray_PushBack_d0dc0(q, &p);
     } else {

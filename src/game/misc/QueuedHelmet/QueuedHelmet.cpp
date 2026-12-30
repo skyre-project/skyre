@@ -104,7 +104,7 @@ QueuedHelmet* QueuedHelmet::Construct(volatile signed __int32** sharedRef /* src
     if (*sharedRef)
         _InterlockedIncrement((long volatile*)*sharedRef);
     // two sub-collections of 42 entries, 8 bytes each
-    EHVectorConstructorIterator(&this->unk310[0], 8, 0x2A, sub_14019a080, ReleaseRefObject_9ae90);
+    EHVectorConstructorIterator(&this->partModelHandles[0], 8, 0x2A, sub_14019a080, ReleaseRefObject_9ae90);
     EHVectorConstructorIterator(&this->clonedPartNodes[0], 8, 0x2A, NiPointer_ctor_7b050, ReleaseRefCountedPtr_473f0);
     this->actorHandle = 0;
     // copy a value from the shared object's +0x2770 field when it is present
@@ -121,7 +121,7 @@ void* QueuedHelmet::Destruct() {
     this->postFlushNotifyVtable = QueuedHelmet_vftable_BSResource_IEntryDB_PostFlushNotify;
     // destroy both element arrays (0x2A entries of 8 bytes each)
     CRT_EHVectorDestructorIterator(&this->clonedPartNodes[0], 8, 0x2A, ReleaseRefCountedPtr_473f0);
-    CRT_EHVectorDestructorIterator(&this->unk310[0], 8, 0x2A, ReleaseRefObject_9ae90);
+    CRT_EHVectorDestructorIterator(&this->partModelHandles[0], 8, 0x2A, ReleaseRefObject_9ae90);
     BipedAnim* refObj = this->bipedAnim;  // src: GUESS (medium)
     // drop the last reference; free when the count goes 1 -> 0
     if (refObj && _InterlockedExchangeAdd((volatile long*)refObj, -1) == 1) {
@@ -318,7 +318,7 @@ QueuedHelmet* QueuedHelmet::DeletingDtor(unsigned int freeFlag /* src: GUESS (me
     this->postFlushNotifyVtable = QueuedHelmet_vftable_BSResource_IEntryDB_PostFlushNotify;
     // destroy the two embedded arrays of 0x2A elements
     CRT_EHVectorDestructorIterator(&this->clonedPartNodes[0], 8, 0x2A, ReleaseRefCountedPtr_473f0);
-    CRT_EHVectorDestructorIterator(&this->unk310[0], 8, 0x2A, ReleaseRefObject_9ae90);
+    CRT_EHVectorDestructorIterator(&this->partModelHandles[0], 8, 0x2A, ReleaseRefObject_9ae90);
     // release the refcounted pointer at +0x308; free it when the count drops to zero
     volatile long* refCounted /* src: GUESS (medium) */ = (volatile long*)this->bipedAnim;
     if (refCounted && _InterlockedExchangeAdd(refCounted, -1) == 1) {
@@ -338,7 +338,7 @@ QueuedHelmet* QueuedHelmet::DeletingDtor(unsigned int freeFlag /* src: GUESS (me
 // sub_140192880: iterate 42 table slots at +0x310 (non-null -> sub_14021bfa0), then call sub_140196d50 with int at +0x5b0.
 void QueuedHelmet::PostProcess() {
     SKD_FN(140192880);
-    long long* table = (long long*)&this->unk310[0];  // src: GUESS (medium)
+    long long* table = (long long*)&this->partModelHandles[0];  // src: GUESS (medium)
     int i;  // src: GUESS (medium) slot index
     for (i = 0; i < 0x2A; ++i) {
         // second array of 42 entries follows the first, at +0x150 bytes

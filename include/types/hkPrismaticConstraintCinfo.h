@@ -35,8 +35,8 @@ struct hkPrismaticConstraintCinfo : public hkConstraintCinfo {
 
     // flat union member was: const hkPrismaticConstraintCinfo_vtbl* vtbl;  // classhdr: vtable access
 
-    char* unk08;                              // 08
+    char* constraintData;                     // 08  // src: GUESS (confidence: medium) (constraint data created on demand and used as copy source)
 };
 
 static_assert(sizeof(hkPrismaticConstraintCinfo) == 0x10, "hkPrismaticConstraintCinfo layout");
-static_assert(offsetof(hkPrismaticConstraintCinfo, unk08) == 0x08, "hkPrismaticConstraintCinfo layout");
+static_assert(offsetof(hkPrismaticConstraintCinfo, constraintData) == 0x08, "hkPrismaticConstraintCinfo layout");

@@ -653,7 +653,7 @@ BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::De
 void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS (high) */) {
     SKD_FN(140463800);
     Struct_140463800* procContext = (Struct_140463800*)*ctx;  // src: GUESS (low) holder read from procedure context
-    Actor* actor = (Actor*)(procContext->unk00);  // src: GUESS (medium) actor object
+    Actor* actor = (Actor*)(procContext->actor);  // src: GUESS (medium) actor object
     if (!actor->currentProcess)
         return;
 

@@ -12,7 +12,7 @@ struct IAIWorldLocation;
 
 struct Struct_140476cf0 {
     unsigned char _pad_0[0x8];
-    IAIWorldLocation* unk08;                  // 08  (run time: IAIWorldLocation)
+    IAIWorldLocation* location;               // 08  (run time: IAIWorldLocation)  // src: GUESS (confidence: medium) (world location checked for validity before processing)
     uint8_t unk10;                            // 10  std::uint8_t
     uint8_t unk11;                            // 11  std::uint8_t
     uint8_t unk12;                            // 12  std::uint8_t
@@ -20,7 +20,7 @@ struct Struct_140476cf0 {
 };
 
 static_assert(sizeof(Struct_140476cf0) == 0x18, "Struct_140476cf0 layout");
-static_assert(offsetof(Struct_140476cf0, unk08) == 0x08, "Struct_140476cf0 layout");
+static_assert(offsetof(Struct_140476cf0, location) == 0x08, "Struct_140476cf0 layout");
 static_assert(offsetof(Struct_140476cf0, unk10) == 0x10, "Struct_140476cf0 layout");
 static_assert(offsetof(Struct_140476cf0, unk11) == 0x11, "Struct_140476cf0 layout");
 static_assert(offsetof(Struct_140476cf0, unk12) == 0x12, "Struct_140476cf0 layout");

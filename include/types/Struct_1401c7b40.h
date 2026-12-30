@@ -11,9 +11,9 @@
 
 struct Struct_1401c7b40 {
     unsigned char _pad_0[0x10];
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t refCount;                         // 10  std::int32_t  // src: GUESS (confidence: medium) (raised by one in an atomic loop when the value is copied)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1401c7b40) == 0x18, "Struct_1401c7b40 layout");
-static_assert(offsetof(Struct_1401c7b40, unk10) == 0x10, "Struct_1401c7b40 layout");
+static_assert(offsetof(Struct_1401c7b40, refCount) == 0x10, "Struct_1401c7b40 layout");

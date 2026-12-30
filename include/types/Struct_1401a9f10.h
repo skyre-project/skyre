@@ -12,7 +12,7 @@ struct Struct_141514ce0;
 
 struct Struct_1401a9f10 {
     unsigned char _pad_0[0x10];
-    Struct_141514ce0* unk10;                  // 10
+    Struct_141514ce0* roomsHead;              // 10  // src: GUESS (confidence: medium) (first node of the portal graph's room list)
     void* unk18;                              // 18
     uint32_t unk20;                           // 20  std::uint32_t
     unsigned char _pad_24[0x1C];
@@ -23,7 +23,7 @@ struct Struct_1401a9f10 {
 };
 
 static_assert(sizeof(Struct_1401a9f10) == 0x58, "Struct_1401a9f10 layout");
-static_assert(offsetof(Struct_1401a9f10, unk10) == 0x10, "Struct_1401a9f10 layout");
+static_assert(offsetof(Struct_1401a9f10, roomsHead) == 0x10, "Struct_1401a9f10 layout");
 static_assert(offsetof(Struct_1401a9f10, unk18) == 0x18, "Struct_1401a9f10 layout");
 static_assert(offsetof(Struct_1401a9f10, unk20) == 0x20, "Struct_1401a9f10 layout");
 static_assert(offsetof(Struct_1401a9f10, unk40) == 0x40, "Struct_1401a9f10 layout");

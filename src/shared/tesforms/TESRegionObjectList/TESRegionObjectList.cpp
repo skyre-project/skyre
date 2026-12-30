@@ -290,7 +290,7 @@ Struct_140258710* TESRegionObjectList::Construct_140258710(bool ownsFlag /* src:
     SKD_FN(140258710);
     Struct_140258710* self = (Struct_140258710*)this;
     TESRegionObjectList* p = (TESRegionObjectList*)self;
-    self->unk08 = 0;
+    self->childListHead = 0;
     self->unk10 = 0;
     *(void**)p = vtbl_14180a4a8;
     self->unk18 = ownsFlag;

@@ -62,7 +62,7 @@ struct BGSMoviePlayer : public MoviePlayer {
     uint8_t pad51;                            // B1  std::uint8_t
     uint16_t pad52_B2;                        // B2  std::uint16_t
     uint32_t pad54_B4;                        // B4  std::uint32_t
-    uint8_t unkB8;                            // B8  std::uint8_t
+    uint8_t isActivatePressed;                // B8  std::uint8_t  // src: GUESS (confidence: medium) (set when the activate button goes down, allows skipping the movie)
     uint8_t padB9;                            // B9  std::uint8_t
     uint16_t padBA;                           // BA  std::uint16_t
     uint32_t padBC;                           // BC  std::uint32_t
@@ -109,7 +109,7 @@ static_assert(offsetof(BGSMoviePlayer, notifying) == 0xB0, "BGSMoviePlayer layou
 static_assert(offsetof(BGSMoviePlayer, pad51) == 0xB1, "BGSMoviePlayer layout");
 static_assert(offsetof(BGSMoviePlayer, pad52_B2) == 0xB2, "BGSMoviePlayer layout");
 static_assert(offsetof(BGSMoviePlayer, pad54_B4) == 0xB4, "BGSMoviePlayer layout");
-static_assert(offsetof(BGSMoviePlayer, unkB8) == 0xB8, "BGSMoviePlayer layout");
+static_assert(offsetof(BGSMoviePlayer, isActivatePressed) == 0xB8, "BGSMoviePlayer layout");
 static_assert(offsetof(BGSMoviePlayer, padB9) == 0xB9, "BGSMoviePlayer layout");
 static_assert(offsetof(BGSMoviePlayer, padBA) == 0xBA, "BGSMoviePlayer layout");
 static_assert(offsetof(BGSMoviePlayer, padBC) == 0xBC, "BGSMoviePlayer layout");

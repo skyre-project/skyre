@@ -30,7 +30,7 @@ extern "C" char* sub_140e17fb0(GFxFontResource* self, GFxFontData* pfont, void* 
     self->pFont = 0;
     self->pTGData = 0;
     self->pBinding = binding;
-    GFxResourceKey_ctor_06980((char*)&self->unk30);
+    GFxResourceKey_ctor_06980((char*)&self->resourceKey);
     if (pfont)
         RefCountImpl_AddRef(pfont);
     void* unk18 = self->pFont;

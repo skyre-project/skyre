@@ -1218,10 +1218,10 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
 __int64 CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_14089d110* stack /* src: GUESS (medium) */) {
     SKD_FN(14089d110);
     // Top-of-stack offset; the 16-byte value sits just below it
-    unsigned int valueOffset = stack->unk0C - 0x10;  // src: GUESS (high)
+    unsigned int valueOffset = stack->stackSize - 0x10;  // src: GUESS (high)
     __int64 buffer = stack->unk00;  // src: GUESS (medium)
     __m128i value = *(__m128i*)(buffer + valueOffset);  // src: GUESS (high)
-    stack->unk0C = valueOffset;
+    stack->stackSize = valueOffset;
     // The refcounted pointer sits 8 bytes below the value
     unsigned int refOffset = valueOffset - 8;  // src: GUESS (high)
     volatile long* refObj = *(volatile long**)(buffer + refOffset);  // src: GUESS (medium)
@@ -1232,7 +1232,7 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_14089d110* stack /*
         if ((unsigned int)retval == 1)
             retval = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
     }
-    stack->unk0C -= 8;
+    stack->stackSize -= 8;
     // Popped value is written to stack+0x128 (the stack buffer's value slot)
     *(__m128i*)((Struct_14055f9e0_buffer*)stack)->unk128 = value;
     return retval;  // src: GUESS (low)
@@ -1913,10 +1913,10 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
 long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_1408d6db0* stack /* src: GUESS (medium) */) {
     SKD_FN(1408d6db0);
     (void)((char*)this);
-    unsigned int size = stack->unk0C - 0x10;  // src: GUESS (medium)
+    unsigned int size = stack->stackSize - 0x10;  // src: GUESS (medium)
     char* base = (char*)stack->unk00;  // src: GUESS (medium)
     Pair popped = *(Pair*)(base + size);  // src: GUESS (medium)
-    stack->unk0C = size;
+    stack->stackSize = size;
     Pair slot = *(Pair*)((Struct_14055f9e0_buffer*)stack)->unk128;  // src: GUESS (medium)
     long long* flagPtr;  // src: GUESS (low)
     if (slot.lo)
@@ -1925,7 +1925,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_1408d6db0* stack 
         flagPtr = nullptr;
     if (*flagPtr) {
         CombatBehaviorThread_SetStatus(*(char**)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x6a0), nullptr);
-        size = stack->unk0C;
+        size = stack->stackSize;
         base = (char*)stack->unk00;
     }
     long long result = (unsigned int)(size - 8);  // src: GUESS (low)
@@ -1935,7 +1935,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_1408d6db0* stack 
         if ((int)result == 1)
             result = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refEntry)->DeleteThis)(refEntry);
     }
-    stack->unk0C -= 8;
+    stack->stackSize -= 8;
     *(Pair*)((Struct_14055f9e0_buffer*)stack)->unk128 = popped;
     return result;
 }

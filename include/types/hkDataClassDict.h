@@ -52,7 +52,7 @@ struct hkDataClassDict : public hkDataClassImpl {
     // flat union member was: const hkDataClassDict_vtbl* vtbl;             // classhdr: vtable access
 
     void* world;                              // 10  // src: FO4_PDB (confidence: high) hkDataClassDict::m_world (set from the world argument of the constructor)
-    unsigned char unk18[0x8];                 // 18
+    unsigned char className[0x8];             // 18  // src: GUESS (confidence: medium) (name handle set from the constructor's name argument)
     int32_t version;                          // 20  // src: FO4_PDB (confidence: high) hkDataClassDict::m_version (set from the version argument of the constructor)
     unsigned char _pad_24[0x4];
     int64_t parent;                           // 28  // src: FO4_PDB (confidence: high) hkDataClassDict::m_parent (cleared pointer in a run of members that all agree in order and type)
@@ -76,7 +76,7 @@ static_assert(offsetof(hkDataClassDict, memSize) == 0x08, "hkDataClassDict layou
 static_assert(offsetof(hkDataClassDict, externalCount) == 0x0A, "hkDataClassDict layout");
 static_assert(offsetof(hkDataClassDict, count) == 0x0C, "hkDataClassDict layout");
 static_assert(offsetof(hkDataClassDict, world) == 0x10, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk18) == 0x18, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, className) == 0x18, "hkDataClassDict layout");
 static_assert(offsetof(hkDataClassDict, version) == 0x20, "hkDataClassDict layout");
 static_assert(offsetof(hkDataClassDict, parent) == 0x28, "hkDataClassDict layout");
 static_assert(offsetof(hkDataClassDict, enums) == 0x30, "hkDataClassDict layout");

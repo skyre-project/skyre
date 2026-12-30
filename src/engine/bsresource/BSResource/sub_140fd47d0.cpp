@@ -23,7 +23,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void sub_140fd47d0(unsigned long long base /* src: GUESS (high) */, unsigned long long item /* src: GUESS (high) */) {
     if (item != 0 && item >= base && item < base + 0x4000) {
-        BSFixedString_Release((void*)&((Struct_140428120*)item)->unk08);
+        BSFixedString_Release((void*)&((Struct_140428120*)item)->name);
         unsigned tries = 0;  // src: GUESS (high)
         unsigned ticket = _InterlockedExchangeAdd((long*)&((Struct_140fd47d0_a0*)base)->unk6000[0], 1);  // src: GUESS (high)
         unsigned long long slot = base + (unsigned long long)ticket * 8;  // src: GUESS (high)

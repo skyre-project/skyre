@@ -20,7 +20,7 @@ extern "C" void BSFixedString_Release(void);  // 140eb1100
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14133bf30(_Ref_count_obj* p) {
-    Struct_14133bf30_rbx* rbx = (Struct_14133bf30_rbx*)&p->unk10;
+    Struct_14133bf30_rbx* rbx = (Struct_14133bf30_rbx*)&p->payload;
     BSTArray_dtor_85690(&rbx->unk6C8);
     bnet_SearchParams_dtor(&rbx->unk48);
     char* heldRef = rbx->ref;

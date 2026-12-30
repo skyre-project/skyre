@@ -17,18 +17,18 @@ extern "C" void crt_memcpy_s_0c240(void* dst /* src: GUESS (high) */, unsigned l
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void sub_1405ff910(Struct_1405ff910* self /* src: GUESS (medium) */, const Opaque_1405ff910_src* src /* src: GUESS (medium) */, size_t count /* src: GUESS (high) */) {
-    char* heapBuf = (char*)self->unk60;  // src: GUESS (medium)
+    char* heapBuf = (char*)self->buffer;  // src: GUESS (medium)
     if (heapBuf) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(heapBuf, false);
-        self->unk60 = 0;
+        self->buffer = 0;
     }
     if (count) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* newBuf = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, count, 0, false);  // src: GUESS (medium)
-        self->unk60 = newBuf;
+        self->buffer = newBuf;
         crt_memcpy_s_0c240(newBuf, count, src, count);
         self->unk68 = count;
     }

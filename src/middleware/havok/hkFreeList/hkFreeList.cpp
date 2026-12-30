@@ -88,7 +88,7 @@ uint64_t hkFreeList::_calcNumFreeElements() {
         ++count;
     }
 
-    count += (*(uint64_t*)((uintptr_t)self + 0x48) - *(uint64_t*)((uintptr_t)self + 0x40)) / self->unk08;
+    count += (*(uint64_t*)((uintptr_t)self + 0x48) - *(uint64_t*)((uintptr_t)self + 0x40)) / self->elementSize;
 
     for (Struct_140abc130_blk* blk = (Struct_140abc130_blk*)self->unk20; blk; blk = (Struct_140abc130_blk*)blk->unk00) {
         count += blk->unk18;

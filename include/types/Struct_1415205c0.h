@@ -20,7 +20,7 @@ struct Struct_1415205c0 {
     unsigned char _pad_34[0x4];
     int64_t unk38;                            // 38  std::int64_t
     unsigned char _pad_40[0x8];
-    int32_t unk48;                            // 48  std::int32_t
+    int32_t remainingCount;                   // 48  std::int32_t  // src: GUESS (confidence: medium) (starts at the array size, lowered while elements are drawn)
     unsigned char _pad_4C[0x4];
 };
 
@@ -31,4 +31,4 @@ static_assert(offsetof(Struct_1415205c0, unk20) == 0x20, "Struct_1415205c0 layou
 static_assert(offsetof(Struct_1415205c0, unk28) == 0x28, "Struct_1415205c0 layout");
 static_assert(offsetof(Struct_1415205c0, unk30) == 0x30, "Struct_1415205c0 layout");
 static_assert(offsetof(Struct_1415205c0, unk38) == 0x38, "Struct_1415205c0 layout");
-static_assert(offsetof(Struct_1415205c0, unk48) == 0x48, "Struct_1415205c0 layout");
+static_assert(offsetof(Struct_1415205c0, remainingCount) == 0x48, "Struct_1415205c0 layout");

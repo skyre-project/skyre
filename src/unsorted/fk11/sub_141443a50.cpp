@@ -134,8 +134,8 @@ extern "C" void** sub_141443a50(Struct_141443a50_a1* handler /* src: GUESS (low)
     Struct_141443a50_a2* respNode = output;
     JSONParser_EmitStringToken(handler, reply);
     long long status = bnet_CommerceResultFromHttpStatus(
-        reply->unk0C,
-        reply->unk10,
+        reply->status,
+        reply->errorCode,
         reply->unk1E30);
 
     if (bnet_HttpResponse_HasError((char*)reply)) {

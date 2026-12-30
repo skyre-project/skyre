@@ -11,7 +11,7 @@
 
 struct Struct_14074cec0 {
     int32_t unk00;                            // 00  std::int32_t
-    uint32_t unk04;                           // 04  std::uint32_t
+    uint32_t crimeType;                       // 04  std::uint32_t  // src: GUESS (confidence: medium) (kind of crime, two kinds count as violent)
     int32_t unk08;                            // 08  std::int32_t
     uint32_t unk0C;                           // 0C  std::uint32_t
     char unk10;                               // 10
@@ -25,7 +25,7 @@ struct Struct_14074cec0 {
 
 static_assert(sizeof(Struct_14074cec0) == 0x68, "Struct_14074cec0 layout");
 static_assert(offsetof(Struct_14074cec0, unk00) == 0x00, "Struct_14074cec0 layout");
-static_assert(offsetof(Struct_14074cec0, unk04) == 0x04, "Struct_14074cec0 layout");
+static_assert(offsetof(Struct_14074cec0, crimeType) == 0x04, "Struct_14074cec0 layout");
 static_assert(offsetof(Struct_14074cec0, unk08) == 0x08, "Struct_14074cec0 layout");
 static_assert(offsetof(Struct_14074cec0, unk0C) == 0x0C, "Struct_14074cec0 layout");
 static_assert(offsetof(Struct_14074cec0, unk10) == 0x10, "Struct_14074cec0 layout");

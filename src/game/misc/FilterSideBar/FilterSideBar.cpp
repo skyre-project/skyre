@@ -671,8 +671,8 @@ long long FilterSideBar::InitSideBar() {
 
     Sizing_mpSizer_DeleteAllChildren((char*)this->bottomBar);
     subList = (Struct_1415fc130*)*(long long***)&((Struct_14161d870_unk58*)this->bottomBar)->sizers;
-    firstObj = subList->unk00;
-    firstVtbl = (Struct_141611f30*)*(long long*)subList->unk00;
+    firstObj = subList->firstSizer;
+    firstVtbl = (Struct_141611f30*)*(long long*)subList->firstSizer;
     firstVfn98 = (void (*)(void*, long long))firstVtbl->unk98;
     if ((char*)firstVtbl == Sizing_mpBoxSizer_vftable)
         (((void (*)(void*, float, float, int, int, int))firstVtbl->unk70))(firstObj, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)

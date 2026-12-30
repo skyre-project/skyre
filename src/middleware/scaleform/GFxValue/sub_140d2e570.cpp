@@ -96,7 +96,7 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
         if ((varname->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)varname);
         if (!unk18) {
-            unk08 = self->unk08;
+            unk08 = self->originalTarget;
             ppnewTarget = unk08;
             goto L19;
         }
@@ -124,7 +124,7 @@ L19:
         unkE8 = unk08;
         environment->Target = (GFxASCharacter*)unk08;
     } else {
-        unkE8 = self->unk08;
+        unkE8 = self->originalTarget;
         *(char*)&environment->environmentFlags |= 2u;
         environment->Target = (GFxASCharacter*)unkE8;
     }

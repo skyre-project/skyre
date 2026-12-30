@@ -2483,8 +2483,8 @@ void BSResource::FlushDeferredEntries(void* queue__p, void* ctx__p, void* flushA
         MergeSortLinkedList_068c0(bucket, &list, flushArg__p);
         Struct_1405068c0_a0* node = (Struct_1405068c0_a0*)list;
         while (node) {
-            Struct_1405068c0_a0* nextNode = (Struct_1405068c0_a0*)node->unk18;
-            node->unk18 = 0;
+            Struct_1405068c0_a0* nextNode = (Struct_1405068c0_a0*)node->next;
+            node->next = 0;
             BSResourceEntry_Release(ctx->unk00, (void**)node);
             BSResource__IEntryDB__NotifyLoadDone* sub = (BSResource__IEntryDB__NotifyLoadDone*)ctx->unk08;
             if (sub)
@@ -2729,7 +2729,7 @@ void BSResource::ReleaseEntry(Struct_14051b2f0* entry /* src: GUESS (high) (entr
     if (!entry)
         return;
     Struct_140509980_owner* owner = (Struct_140509980_owner*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium) (global manager object read once up front)
-    volatile long* refcount = (volatile long*)&entry->unk0C;  // src: GUESS (high) (refcount at +0xc per comment)
+    volatile long* refcount = (volatile long*)&entry->refCountAndState;  // src: GUESS (high) (refcount at +0xc per comment)
     long state = *refcount;  // src: GUESS (medium) (packed refcount and state word)
     for (;;) {
         long prevState = state;  // src: GUESS (medium) (snapshot used for the final compare-exchange check)
@@ -3160,7 +3160,7 @@ void BSResource::ClearEntryArray_14051e180(Struct_14051e180* self /* src: GUESS 
         Struct_14051e180_entries* entries = (Struct_14051e180_entries*)base->unk28;  // src: GUESS (medium) 0x18-stride entry array
         int count;  // src: GUESS (medium) live entry count at +0xC
         if (entries) {
-            count = base->unk0C;
+            count = base->capacity;
             if (count) {
                 char* entry = (char*)&entries->unk10;  // src: GUESS (medium) first entry's pointer field
                 do {
@@ -3175,10 +3175,10 @@ void BSResource::ClearEntryArray_14051e180(Struct_14051e180* self /* src: GUESS 
                     }
                     entry += 0x18;
                 } while (count);
-                count = base->unk0C;
+                count = base->capacity;
             }
         } else {
-            base->unk0C = 0;
+            base->capacity = 0;
             count = 0;
         }
         base->unk10 = count;

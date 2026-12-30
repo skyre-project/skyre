@@ -23,7 +23,7 @@ long long BSShaderProperty::SetEffectShaderData(volatile long* newEffectData /* 
             Struct_1414e7640* effectDataObj = (Struct_1414e7640*)this->effectData;  // src: GUESS (medium)
             if (effectDataObj) {
                 // each sub-object is a refcounted pointer; release it when its count hits zero
-                NiRefObject* subObj20 = (NiRefObject*)effectDataObj->unk20;  // src: GUESS (low)
+                NiRefObject* subObj20 = (NiRefObject*)effectDataObj->effectTexture;  // src: GUESS (low)
                 if (subObj20 && _InterlockedExchangeAdd((volatile long*)&subObj20->_refCount, -1) == 1)
                     subObj20->DeleteThis();
                 NiRefObject* subObj18 = (NiRefObject*)effectDataObj->unk18;  // src: GUESS (low)

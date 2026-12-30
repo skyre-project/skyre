@@ -123,7 +123,7 @@ void* BSResource___A0x30629cf1__AsyncArchiveStream::Clone(void* out /* src: GUES
 unsigned BSResource___A0x30629cf1__AsyncArchiveStream::ReadAsync(unsigned long long buf /* src: GUESS (medium) destination buffer */, size_t size /* src: GUESS (medium) bytes to read */, size_t offset /* src: GUESS (medium) read offset before rebasing */) {
     SKD_FN(140ecba30);
     Struct_140ecb950* inner = (Struct_140ecb950*)this->sourceStream;  // src: GUESS (medium) wrapped stream object
-    if (inner->unk10 & 1) return 8;
+    if (inner->stateFlags & 1) return 8;
     unsigned result = ((unsigned int (*)(void*, unsigned long long, unsigned long long, unsigned long long))(*(const BSResource__AsyncStream_vtbl**)inner)->DoStartPacketAlignedBufferedRead)(inner, buf, size, offset + this->startOffset);
     // Remember the destination buffer only when the inner read succeeded.
     if (result == 0) *(unsigned long long*)&this->pendingReadResult = buf;

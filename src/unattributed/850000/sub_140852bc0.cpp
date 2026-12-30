@@ -32,7 +32,7 @@ extern "C" float DAT_1420a45e0;
 extern "C" char sub_140852bc0(Opaque_140852bc0_ctx* ctx /* src: GUESS (low) */, Opaque_140852bc0_a2* a2 /* src: GUESS (low) */, Struct_140261290* self /* src: GUESS (medium) */, const float* srcPos /* src: GUESS (medium) */, float scale /* src: GUESS (low) */) {
     uint32_t arg5;  // src: GUESS (low)
     float radius = BGSExplosion_GetOuterRadius((BGSExplosion*)self);  // src: GUESS (low)
-    float value = self->unkCC;  // src: GUESS (medium)
+    float value = self->damage;  // src: GUESS (medium)
     float limit = fDangerousProjectileExplosionDamage;  // src: GUESS (low)
     if (value >= limit) {
         float dist = CombatFormulas_CalcExplosionPower(radius, value, limit);  // src: GUESS (medium)

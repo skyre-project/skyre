@@ -109,12 +109,12 @@ float* MovementHandlerAgentAngleController::UpdateSmallDelta(Struct_14122b000* i
     float clampedRate = state[0x1F];  // src: GUESS (low)
     if (!(turnCmd > clampedRate))
         clampedRate = maxss(-clampedRate, turnCmd);
-    float* out = (float*)io->unk08;  // src: GUESS (medium)
+    float* out = (float*)io->output;  // src: GUESS (medium)
     out[6] = clampedRate;
     float angleScale = MovementUtils_ComputeRotationFromDelta(headingBuf[0], state[0x14], state[0x1B]);  // src: GUESS (low)
-    out = (float*)io->unk08;
+    out = (float*)io->output;
     out[4] = angleScale;
-    out = (float*)io->unk08;
+    out = (float*)io->output;
     out[5] = 0.0f;
     return out;
 }

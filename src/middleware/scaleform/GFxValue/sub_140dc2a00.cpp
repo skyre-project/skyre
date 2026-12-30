@@ -13,7 +13,7 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 
 extern "C" void* sub_140dc2a00(void* a1, GASEnvironment* environment /* src: GUESS (high) */) {
     Struct_140d16ab0* p = (Struct_140d16ab0*)(*(int64_t*)&environment->StringContext_pContext);
-    void* obj = p->unk520;
+    void* obj = p->heap;
     void** r = (void**)(*(void* (**)(void*, int, int))(*(char**)obj + 0x50))(obj, 0x68, 0);
     if (r) {
         GASObject_ctor_10f50(r, environment);

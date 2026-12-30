@@ -62,13 +62,13 @@ __forceinline void release_slot(char* p) {
 extern "C" Struct_140d361d0* sub_140d361d0(Struct_140d31c00* self, GFxASCharacter* poldChar) {
     int* nameHandle = (int*)poldChar->pNameHandle;
     if (nameHandle) ++*nameHandle;
-    Opaque_140d361d0_v5* unkD0 = (Opaque_140d361d0_v5*)self->unkD0;
+    Opaque_140d361d0_v5* unkD0 = (Opaque_140d361d0_v5*)self->nameHandle;
     if (unkD0) release_slot((char*)unkD0);
-    self->unkD0 = poldChar->pNameHandle;
+    self->nameHandle = poldChar->pNameHandle;
     Opaque_140d361d0_v10* reloadedNameHandle = (Opaque_140d361d0_v10*)poldChar->pNameHandle;
     if (reloadedNameHandle) release_slot((char*)reloadedNameHandle);
     poldChar->pNameHandle = 0;
-    Struct_140d361d0* result = (Struct_140d361d0*)self->unkD0;
+    Struct_140d361d0* result = (Struct_140d361d0*)self->nameHandle;
     if (result) result->unk08 = self;
     return result;
 }

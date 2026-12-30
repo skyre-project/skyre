@@ -23,9 +23,9 @@ extern "C" GASNumberObject* sub_140db4820(GASNumberObject* self, GASEnvironment*
     GASObject_ctor_10f50((void**)self, (char*)environment);
     self->Value = value;
     *(void**)self = GASNumberObject_vftable;
-    self->unk20 = GASNumberObject_vftable_GASObjectInterface;
+    self->objectInterface = GASNumberObject_vftable_GASObjectInterface;
     GStringLH_ctor_fd1b0(&self->StringValue);
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 4);
-    (*(void (**)(void*, void*, unsigned long long))((Struct_140db4820_unk20*)self->unk20)->unk68)(&self->unk20, &environment->StringContext_pContext, prototype);
+    (*(void (**)(void*, void*, unsigned long long))((Struct_140db4820_unk20*)self->objectInterface)->unk68)(&self->objectInterface, &environment->StringContext_pContext, prototype);
     return self;
 }

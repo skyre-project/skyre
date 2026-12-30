@@ -268,7 +268,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
         (*(void**)block) = NullMovementSelectIdleResult_vftable;
     else
         block = 0;
-    self->unk28 = (NullMovementSelectIdleResult*)block;
+    self->idleResult = (NullMovementSelectIdleResult*)block;
     if (block)
         ((IMovementPlayIdleResult*)block)->SelectIdleResultIncRef();
 

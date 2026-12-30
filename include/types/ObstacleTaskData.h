@@ -37,9 +37,9 @@ struct ObstacleTaskData : public BSWin32TaskletData {
     void* newNavMesh;                         // 38  // src: FO4_PDB (confidence: medium) ObstacleTaskData::spNewNavMesh (old: unk38)
     clib::BSTArray<void> operations;          // 40  BSTArray<void>  // src: FO4_PDB (confidence: high) ObstacleTaskData::Operations (array filled by AddOperation and run by Process in both games)
     clib::BSTArray<void> portalSwaps;         // 58  BSTArray<void>  // src: GUESS (confidence: medium) (TaskPortalSwap output of BSNavmesh AddObstacle and RemoveObstacle)
-    void* unk70;                              // 70
+    void* obstacles;                          // 70  // src: GUESS (confidence: low) (records with navmesh info, matched into the obstacle table)
     unsigned char _pad_78[0x8];
-    uint32_t unk80;                           // 80  std::uint32_t
+    uint32_t obstacleCount;                   // 80  std::uint32_t  // src: GUESS (confidence: low) (loop limit over those records)
     unsigned char _pad_84[0x4];
     uint8_t unk88;                            // 88  std::uint8_t
     unsigned char _pad_89[0x7];
@@ -71,6 +71,6 @@ static_assert(offsetof(ObstacleTaskData, srcMesh) == 0x30, "ObstacleTaskData lay
 static_assert(offsetof(ObstacleTaskData, newNavMesh) == 0x38, "ObstacleTaskData layout");
 static_assert(offsetof(ObstacleTaskData, operations) == 0x40, "ObstacleTaskData layout");
 static_assert(offsetof(ObstacleTaskData, portalSwaps) == 0x58, "ObstacleTaskData layout");
-static_assert(offsetof(ObstacleTaskData, unk70) == 0x70, "ObstacleTaskData layout");
-static_assert(offsetof(ObstacleTaskData, unk80) == 0x80, "ObstacleTaskData layout");
+static_assert(offsetof(ObstacleTaskData, obstacles) == 0x70, "ObstacleTaskData layout");
+static_assert(offsetof(ObstacleTaskData, obstacleCount) == 0x80, "ObstacleTaskData layout");
 static_assert(offsetof(ObstacleTaskData, unk88) == 0x88, "ObstacleTaskData layout");

@@ -37,7 +37,7 @@ struct AStarSearch {
     uint32_t allocatedNodeCount;              // 38  std::uint32_t  // src: GUESS (confidence: high) (node pool count: raised on each node allocation, counted down when the pool resets)
     unsigned char _pad_3C[0x4];
     void* unk40;                              // 40
-    unsigned char unk48[0x4];                 // 48
+    unsigned char nodeMap[0x4];               // 48  // src: GUESS (confidence: medium) (embedded hash table of search nodes, cleared in the destructor)
     uint32_t nodeMapCapacity;                 // 4C  std::uint32_t  // src: FO4_PDB +0x4C (old: unk4C)
     int32_t nodeMapFree;                      // 50  std::int32_t  // src: FO4_PDB +0x50 (old: unk50)
     uint32_t nodeMapGood;                     // 54  std::uint32_t  // src: GUESS (confidence: medium) (set to the free count when the node map is reset, next to capacity and free)

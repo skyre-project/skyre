@@ -30,7 +30,7 @@ struct ExtraResourcesPreload : public BSExtraData {
 
     // flat union member was: const ExtraResourcesPreload_vtbl* vtbl;       // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* queuedHandles;                      // 10  // src: GUESS (confidence: low) (counted collection of preloaded resources released in the destructor)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140184d90
@@ -40,4 +40,4 @@ struct ExtraResourcesPreload : public BSExtraData {
 
 static_assert(sizeof(ExtraResourcesPreload) == 0x18, "ExtraResourcesPreload layout");
 static_assert(offsetof(ExtraResourcesPreload, next) == 0x08, "ExtraResourcesPreload layout");
-static_assert(offsetof(ExtraResourcesPreload, unk10) == 0x10, "ExtraResourcesPreload layout");
+static_assert(offsetof(ExtraResourcesPreload, queuedHandles) == 0x10, "ExtraResourcesPreload layout");

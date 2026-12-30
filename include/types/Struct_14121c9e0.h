@@ -21,7 +21,7 @@ struct Struct_14121c9e0 {
     MovementArbitrationMaxWeightPoint* unk10; // 10  (retail code: MovementArbitrationMaxWeightPoint)
     MovementArbitrationMaxWeightParameters* unk18; // 18  (retail code: MovementArbitrationMaxWeightParameters)
     MovementMessageBlocked* unk20;            // 20  (retail code: MovementMessageBlocked)
-    NullMovementSelectIdleResult* unk28;      // 28  (retail code: NullMovementSelectIdleResult)
+    NullMovementSelectIdleResult* idleResult; // 28  (retail code: NullMovementSelectIdleResult)  // src: GUESS (confidence: medium) (counted default result object, passed when an idle is played)
     void* unk30;                              // 30
 };
 
@@ -31,5 +31,5 @@ static_assert(offsetof(Struct_14121c9e0, unk08) == 0x08, "Struct_14121c9e0 layou
 static_assert(offsetof(Struct_14121c9e0, unk10) == 0x10, "Struct_14121c9e0 layout");
 static_assert(offsetof(Struct_14121c9e0, unk18) == 0x18, "Struct_14121c9e0 layout");
 static_assert(offsetof(Struct_14121c9e0, unk20) == 0x20, "Struct_14121c9e0 layout");
-static_assert(offsetof(Struct_14121c9e0, unk28) == 0x28, "Struct_14121c9e0 layout");
+static_assert(offsetof(Struct_14121c9e0, idleResult) == 0x28, "Struct_14121c9e0 layout");
 static_assert(offsetof(Struct_14121c9e0, unk30) == 0x30, "Struct_14121c9e0 layout");

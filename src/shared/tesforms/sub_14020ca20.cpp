@@ -93,9 +93,9 @@ extern "C" int sub_14020ca20(
     int ret;  // src: GUESS (medium)
     int status = 0;  // src: GUESS (medium)
     ret = sub_14020cc50(self, (char*)entry, &status);
-    Struct_140152b50* old = (Struct_140152b50*)owner->unk00;  // src: GUESS (medium) [retyped old -> Struct_140152b50: GUESS (confidence: low), read off the code]
+    Struct_140152b50* old = (Struct_140152b50*)owner->modelEntry;  // src: GUESS (medium) [retyped old -> Struct_140152b50: GUESS (confidence: low), read off the code]
     if ((char*)entry != (char*)old) {
-        owner->unk00 = entry;
+        owner->modelEntry = entry;
         BSModelDB_ReleaseEntry(old);
     }
     if (status != 1) return ret;

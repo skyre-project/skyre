@@ -35,10 +35,10 @@ extern "C" void* sub_140c5e580(hkDataClassDict* self, char flags) {
             (*(void (**)(void*, int))(r->unk00))(r, 1);
     }
     p->parent = 0;
-    char* q = (char*)*(void**)&p->unk18;
+    char* q = (char*)*(void**)&p->className;
     if (q)
         hkReferencedObject_RemoveReference((RefObj*)q);
-    *(void**)&p->unk18 = 0;
+    *(void**)&p->className = 0;
     (*(void**)p) = hkDataRefCounted_vftable;
     if (!(flags & 1))
         return self;

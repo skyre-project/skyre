@@ -4,12 +4,12 @@
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_140772620(Struct_140772620* self /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
-    int elemCount = self->unk10;  // src: GUESS (medium) element count stored at +0x10
+    int elemCount = self->entryCount;  // src: GUESS (medium) element count stored at +0x10
     unsigned int clampedCount = count;  // src: GUESS (medium) count limited to the remaining elements
     unsigned int remaining = (unsigned int)elemCount - (unsigned int)index - count;  // src: GUESS (medium)
     if (remaining < count)
         clampedCount = remaining;
     // MoveElements (sub_140ce0980): shift the trailing 8-byte elements down over the removed range
-    BSTArrayBase_MoveItems(&self->unk10, self->unk00, index, elemCount - (int)clampedCount, clampedCount, 8);
-    *(unsigned int*)&self->unk10 -= count;
+    BSTArrayBase_MoveItems(&self->entryCount, self->unk00, index, elemCount - (int)clampedCount, clampedCount, 8);
+    *(unsigned int*)&self->entryCount -= count;
 }

@@ -76,8 +76,8 @@ extern "C" void sub_14106cfb0(Struct_14106cfb0* self /* src: GUESS (high) */, ch
             if (ragdollData) {
                 int count = ragdollData->unk28;  // src: GUESS (medium)
                 Opaque_14106cfb0_refObject* refObject;  // src: GUESS (low)
-                if (count && *(char**)(ragdollData->unk20))
-                    refObject = (Opaque_14106cfb0_refObject*)*(char**)(*(char**)(ragdollData->unk20) + 0x10);
+                if (count && *(char**)(ragdollData->constraints))
+                    refObject = (Opaque_14106cfb0_refObject*)*(char**)(*(char**)(ragdollData->constraints) + 0x10);
                 else
                     refObject = 0;
                 Struct_14106cfb0_container* container = (Struct_14106cfb0_container*)ragdollData->unk10;  // src: GUESS (low)
@@ -90,7 +90,7 @@ extern "C" void sub_14106cfb0(Struct_14106cfb0* self /* src: GUESS (high) */, ch
                                 if (count > 0) {
                                     intptr_t offset = 0;  // src: GUESS (medium)
                                     do {
-                                        hkpConstraintInstance* constraint = (hkpConstraintInstance*)*(char**)((char*)ragdollData->unk20 + offset);  // src: GUESS (medium)
+                                        hkpConstraintInstance* constraint = (hkpConstraintInstance*)*(char**)((char*)ragdollData->constraints + offset);  // src: GUESS (medium)
                                         if (!constraint->owner)
                                             physicsSystem->Add(constraint);  // bhkWorld::Add
                                         ++i;

@@ -131,7 +131,7 @@ extern "C" void sub_140da1610(GASFnCall* fnCall /* src: GUESS (low) */) {
         return;
     }
 
-    void* vtbl_obj = &pt_obj->unk20;
+    void* vtbl_obj = &pt_obj->objectInterface;
     int obj_type = (*reinterpret_cast<int (**)(void*)>(*reinterpret_cast<uintptr_t*>(vtbl_obj) + 0x10))(vtbl_obj);
     if (obj_type != 0x10) {
         return;

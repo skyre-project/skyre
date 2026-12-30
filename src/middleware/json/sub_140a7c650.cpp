@@ -8,7 +8,7 @@ extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 
 extern "C" void* sub_140a7c650(Json__CharReaderBuilder* self) {
     *(void**)self = Json_CharReaderBuilder_vftable;
-    Json_Value_dtor((char*)&self->unk08);
+    Json_Value_dtor((char*)&self->settings);
     *(void**)self = Json_CharReader_Factory_vftable;
     return Json_CharReader_Factory_vftable;
 }

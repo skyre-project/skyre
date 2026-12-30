@@ -336,7 +336,7 @@ extern "C" long long sub_140d66250(GASMovieClipObject* self, void** stringContex
         v41_ff_t& memberValue = *reinterpret_cast<v41_ff_t*>(v41_ff + 0x0);
         memberValue.type = 0;
         typedef unsigned char (*EvFn)(char*, void**, long long*, MemVal*);
-        if (!(*(EvFn*)((Struct_140d66250_unk20*)(Struct_140d66250_a1_unk20*)self->unk20)->unk58)((char*)(Struct_140d66250_a1_unk20**)&self->unk20, stringContext, (long long*)name, &memberValue)) {
+        if (!(*(EvFn*)((Struct_140d66250_unk20*)(Struct_140d66250_a1_unk20*)self->objectInterface)->unk58)((char*)(Struct_140d66250_a1_unk20**)&self->objectInterface, stringContext, (long long*)name, &memberValue)) {
             short mouseEventMask = GASMovieClipObject_GetButtonEventNameMask(stringContext, name);
             if (mouseEventMask)
                 self->ButtonEventMask |= mouseEventMask;

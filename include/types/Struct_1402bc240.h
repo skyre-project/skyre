@@ -25,7 +25,7 @@ struct Struct_1402bc240 {
     unsigned char _pad_4C[0x4];
     float unk50;                              // 50
     float unk54;                              // 54
-    uint8_t unk58;                            // 58  std::uint8_t
+    uint8_t templateInheritFlags;             // 58  std::uint8_t  // src: GUESS (confidence: medium) (bits telling which lighting values come from the lighting template)
     unsigned char _pad_59[0x3];
     uint32_t unk5C;                           // 5C  std::uint32_t
 };
@@ -43,5 +43,5 @@ static_assert(offsetof(Struct_1402bc240, unk44) == 0x44, "Struct_1402bc240 layou
 static_assert(offsetof(Struct_1402bc240, unk48) == 0x48, "Struct_1402bc240 layout");
 static_assert(offsetof(Struct_1402bc240, unk50) == 0x50, "Struct_1402bc240 layout");
 static_assert(offsetof(Struct_1402bc240, unk54) == 0x54, "Struct_1402bc240 layout");
-static_assert(offsetof(Struct_1402bc240, unk58) == 0x58, "Struct_1402bc240 layout");
+static_assert(offsetof(Struct_1402bc240, templateInheritFlags) == 0x58, "Struct_1402bc240 layout");
 static_assert(offsetof(Struct_1402bc240, unk5C) == 0x5C, "Struct_1402bc240 layout");

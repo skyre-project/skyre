@@ -14,7 +14,7 @@ struct GFxMouseState {
     void* PrevTopmostEntity;                  // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     void* ActiveEntity;                       // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
     unsigned char _pad_18[0x14];
-    uint8_t unk2C;                            // 2C
+    uint8_t buttonBits;                       // 2C  // src: GUESS (confidence: low) (bits holding the current and the previous state)
     unsigned char _pad_2D[0x3];
 };
 
@@ -22,4 +22,4 @@ static_assert(sizeof(GFxMouseState) == 0x30, "GFxMouseState layout");
 static_assert(offsetof(GFxMouseState, TopmostEntity) == 0x00, "GFxMouseState layout");
 static_assert(offsetof(GFxMouseState, PrevTopmostEntity) == 0x08, "GFxMouseState layout");
 static_assert(offsetof(GFxMouseState, ActiveEntity) == 0x10, "GFxMouseState layout");
-static_assert(offsetof(GFxMouseState, unk2C) == 0x2C, "GFxMouseState layout");
+static_assert(offsetof(GFxMouseState, buttonBits) == 0x2C, "GFxMouseState layout");

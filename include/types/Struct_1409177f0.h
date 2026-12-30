@@ -10,7 +10,7 @@
 
 struct Struct_1409177f0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* entries;                            // 08  // src: GUESS (confidence: medium) (storage of the sorted array searched and inserted into)
     uint32_t unk10;                           // 10
     unsigned char _pad_14[0x4];
     uint32_t unk18;                           // 18
@@ -18,6 +18,6 @@ struct Struct_1409177f0 {
 };
 
 static_assert(sizeof(Struct_1409177f0) == 0x20, "Struct_1409177f0 layout");
-static_assert(offsetof(Struct_1409177f0, unk08) == 0x08, "Struct_1409177f0 layout");
+static_assert(offsetof(Struct_1409177f0, entries) == 0x08, "Struct_1409177f0 layout");
 static_assert(offsetof(Struct_1409177f0, unk10) == 0x10, "Struct_1409177f0 layout");
 static_assert(offsetof(Struct_1409177f0, unk18) == 0x18, "Struct_1409177f0 layout");

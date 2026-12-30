@@ -10,8 +10,8 @@
 
 
 struct Struct_1401c5de0 {
-    void* unk00;                              // 00
+    void* mappedItem;                         // 00  // src: GUESS (confidence: medium) (counted object copied into the hash entry)
 };
 
 static_assert(sizeof(Struct_1401c5de0) == 0x8, "Struct_1401c5de0 layout");
-static_assert(offsetof(Struct_1401c5de0, unk00) == 0x00, "Struct_1401c5de0 layout");
+static_assert(offsetof(Struct_1401c5de0, mappedItem) == 0x00, "Struct_1401c5de0 layout");

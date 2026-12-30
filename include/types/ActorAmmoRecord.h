@@ -11,13 +11,13 @@
 
 
 struct ActorAmmoRecord {
-    void* unk00;                              // 00
+    void* ammo;                               // 00  // src: GUESS (confidence: low) (first part of the record for the best ammo found)
     void* unk08;                              // 08
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t countDelta;                      // 10  std::uint32_t  // src: GUESS (confidence: low) (record has the shape of an inventory entry with count)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(ActorAmmoRecord) == 0x18, "ActorAmmoRecord layout");
-static_assert(offsetof(ActorAmmoRecord, unk00) == 0x00, "ActorAmmoRecord layout");
+static_assert(offsetof(ActorAmmoRecord, ammo) == 0x00, "ActorAmmoRecord layout");
 static_assert(offsetof(ActorAmmoRecord, unk08) == 0x08, "ActorAmmoRecord layout");
-static_assert(offsetof(ActorAmmoRecord, unk10) == 0x10, "ActorAmmoRecord layout");
+static_assert(offsetof(ActorAmmoRecord, countDelta) == 0x10, "ActorAmmoRecord layout");

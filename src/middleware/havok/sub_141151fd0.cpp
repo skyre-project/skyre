@@ -47,10 +47,10 @@ extern "C" void* sub_141151fd0(Struct_141151fd0_p1* object /* src: GUESS (low) *
     Struct_141151fd0_p1* poolRoot = object;
     Struct_141151fd0_p2* nodeSrc = init;
     Struct_141151fd0* unk00 = (Struct_141151fd0*)poolRoot->pool;
-    if (!unk00 || !unk00->unkC00)
+    if (!unk00 || !unk00->freeList)
         unk00 = hkGeometryProcessing_PoolAllocator_allocateNewPool_52370(object);
-    Struct_141152370* unkC00 = (Struct_141152370*)unk00->unkC00;
-    unk00->unkC00 = unkC00->unk00;
+    Struct_141152370* unkC00 = (Struct_141152370*)unk00->freeList;
+    unk00->freeList = unkC00->unk00;
     unkC00->unk50 = unk00;
     ++unk00->unkC18;
     unkC00->unk10 = nodeSrc->unk10;

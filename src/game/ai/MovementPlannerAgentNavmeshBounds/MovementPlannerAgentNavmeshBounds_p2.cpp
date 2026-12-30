@@ -170,7 +170,7 @@ char MovementPlannerAgentNavmeshBounds::RequestObstacleSet(Opaque_14122de40_src_
     *(uint32_t*)&((Struct_14122d340*)(*(void**)&this->pendingObstacles))->result = 0xFFFFFFFFu;
 
     Struct_14122d340* sub = (Struct_14122d340*)(*(void**)&this->pendingObstacles);
-    int flag = sub->unk08;
+    int flag = sub->obstacleCapacity;
     char* dataPtr = (char*)&sub->unk10;
     char* checkPtr = dataPtr;
     if (flag >= 0) {
@@ -189,7 +189,7 @@ char MovementPlannerAgentNavmeshBounds::RequestObstacleSet(Opaque_14122de40_src_
                 --rem;
             } while (rem);
         }
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&sub->unk08);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&sub->obstacleCapacity);
         sub->unk2B0 = 0;
     }
 

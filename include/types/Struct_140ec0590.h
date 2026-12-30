@@ -10,8 +10,8 @@
 
 
 struct Struct_140ec0590 {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t bytesRead;                       // 00  std::uint64_t  // src: GUESS (confidence: medium) (receives how many bytes the read delivered)
 };
 
 static_assert(sizeof(Struct_140ec0590) == 0x8, "Struct_140ec0590 layout");
-static_assert(offsetof(Struct_140ec0590, unk00) == 0x00, "Struct_140ec0590 layout");
+static_assert(offsetof(Struct_140ec0590, bytesRead) == 0x00, "Struct_140ec0590 layout");

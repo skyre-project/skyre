@@ -142,12 +142,12 @@ extern "C" void sub_1415efe80(void* a1, float deltaTime /* src: GUESS (low) */) 
 
     Struct_1415efe80* timerObj = (Struct_1415efe80*)(*(char**)&mgr->splashMenu);
     if (timerObj) {
-        float accumulated = deltaTime + timerObj->unk314;
+        float accumulated = deltaTime + timerObj->frameTimer;
         timerObj->unk318 = deltaTime + timerObj->unk318;
-        timerObj->unk314 = accumulated;
+        timerObj->frameTimer = accumulated;
         if (accumulated > kFloat_0p06666667) {
             uint32_t idx = ++timerObj->unk310;
-            *(uint32_t*)&timerObj->unk314 = 0;
+            *(uint32_t*)&timerObj->frameTimer = 0;
             if (idx >= g_MemoryManager_Shutdown_bb9b0_count) {
                 idx = 0;
             }

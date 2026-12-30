@@ -155,7 +155,7 @@ extern "C" void sub_1406de5c0(Struct_1406de5c0* request /* src: GUESS (low) */,
             UIUtils_PlayMenuSound_920a0("UIMagicSelect");
     }
 
-    char flagByte = request->unk01;  // src: GUESS (low)
+    char flagByte = request->isReequipAllowed;  // src: GUESS (low)
     *(long long*)(moduleTls() + 0x680) = 0;
     if (flagByte != 0 && extra != 0 && chosen != 0) {
         long long slotB = BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (low)

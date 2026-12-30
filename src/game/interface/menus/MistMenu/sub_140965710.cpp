@@ -110,7 +110,7 @@ extern "C" MistMenu* sub_140965710(char resetMenu /* src: GUESS (medium) */) {
         if (MistMenu_pMenu) {
             // cached handle at MistMenu+0xC0; re-queue the mesh when it is missing or not in the expected state
             Struct_140965490* handle = (Struct_140965490*)MistMenu_pMenu->loadScreenModelHandle.entry;  // src: GUESS (low)
-            if (!handle || ((((handle->unk0C) & 0x70000000) - 0x30000000) & 0xEFFFFFFF) != 0) {
+            if (!handle || ((((handle->refCountAndState) & 0x70000000) - 0x30000000) & 0xEFFFFFFF) != 0) {
                 if (g_tes) {
                     buf1[0] = 0;
                     buf1[1] = 3;

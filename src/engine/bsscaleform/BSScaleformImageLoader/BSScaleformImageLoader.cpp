@@ -544,7 +544,7 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
         }
         if (table_slot->table) {
             long long entry_off = 0;  // src: GUESS (medium) (byte offset of entry, stride 0x28)
-            long long remaining = ((Struct_14117ae60*)table_slot->table)->unk08 + 1;  // src: GUESS (medium)
+            long long remaining = ((Struct_14117ae60*)table_slot->table)->sizeMask + 1;  // src: GUESS (medium)
             do {
                 char* base = (char*)table_slot->table;  // src: GUESS (medium)
                 if (((Struct_14117b660_base*)((char*)base + entry_off))->nextInChain != -2) {

@@ -104,7 +104,7 @@ ScaleformFontRecord* GFxFontManager::CreateFontHandleFromName(const char* fontNa
                     AddSearchInfo_fa560(log, msgText);
                     sub_140cfd1d0((GStringBuffer*)&msg);
                 } else {
-                    GHashSetBase_GFxFontHandle_Add(&((Struct_140dfb620*)this)->unk10, &((Struct_140dfb620*)this)->unk10, &newFont);
+                    GHashSetBase_GFxFontHandle_Add(&((Struct_140dfb620*)this)->fontHandles, &((Struct_140dfb620*)this)->fontHandles, &newFont);
                 }
                 if (--sourceFont->refCount == 0) {
                     GFxFontHandle_dtor(sourceFont);
@@ -143,7 +143,7 @@ ScaleformFontRecord* GFxFontManager::CreateFontHandleFromName(const char* fontNa
             }
             newFont = (long long)font;
             if (!log)
-                GHashSetBase_GFxFontHandle_Add(&((Struct_140dfb620*)this)->unk10, &((Struct_140dfb620*)this)->unk10, &newFont);
+                GHashSetBase_GFxFontHandle_Add(&((Struct_140dfb620*)this)->fontHandles, &((Struct_140dfb620*)this)->fontHandles, &newFont);
             if (!font)
                 AddSearchInfo_fa560(log, "Font not found.");
         } else {

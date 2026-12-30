@@ -25,7 +25,7 @@ extern "C" GASObject* sub_140de3520(GASBevelFilterCtorFunction* a1, GASEnvironme
     if (r) {
         GASBitmapFilterObject_ctor(r, environment, 3, 6);
         *(void**)p = GASBevelFilterObject_vftable;
-        p->unk20 = GASBevelFilterObject_vftable_GASObjectInterface;
+        p->objectInterface = GASBevelFilterObject_vftable_GASObjectInterface;
         return (GASObject*)p;
     }
     return (GASObject*)r;

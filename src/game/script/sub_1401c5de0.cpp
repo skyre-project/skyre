@@ -57,7 +57,7 @@ retry:
         // Occupied home bucket: walk the chain looking for an existing key match.
         do {
             if (node->key == *key) {
-                BSTSmartPointer_assign_c6ab0(&node->unk08, val);
+                BSTSmartPointer_assign_c6ab0(&node->mappedItem, val);
                 return 1;
             }
             node = node->next;
@@ -98,15 +98,15 @@ retry:
     } else {
         Opaque_1401c5de0_oldHead* oldHead = (Opaque_1401c5de0_oldHead*)*(void***)&self->sentinel;  // src: GUESS (medium) (previous list head saved before reuse)
         BSFixedString_ctor_b1040(bucket, key);
-        *(void**)&bucket->unk08 = val->valObj;
+        *(void**)&bucket->mappedItem = val->valObj;
         Struct_1401c7b40* valObj = (Struct_1401c7b40*)val->valObj;  // src: GUESS (medium) (value object whose refcount is bumped)
         if (valObj) {
             // Lock-free refcount increment (+0x1000) via compare-exchange loop.
-            int refCount = valObj->unk10;  // src: GUESS (medium) (refcount field at +0x10)
+            int refCount = valObj->refCount;  // src: GUESS (medium) (refcount field at +0x10)
             int expected;  // src: GUESS (medium) (CAS expected value)
             do {
                 expected = refCount;
-                refCount = _InterlockedCompareExchange((volatile long*)&valObj->unk10, refCount + 0x1000, refCount);
+                refCount = _InterlockedCompareExchange((volatile long*)&valObj->refCount, refCount + 0x1000, refCount);
             } while (refCount != expected);
         }
         *(void**)&bucket->next = oldHead;

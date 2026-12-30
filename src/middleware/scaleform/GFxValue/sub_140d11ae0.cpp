@@ -29,13 +29,13 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d11ae0(Struct_140d11ae0_a1* self /* src: GUESS (medium) */, Struct_140d11ae0* object /* src: GUESS (low) */) {
-    Struct_140d10950* unk00 = (Struct_140d10950*)*(long long*)object->unk00;
+    Struct_140d10950* unk00 = (Struct_140d10950*)*(long long*)object->name;
     ++unk00->unk10;
     Struct_140d10950* oldName = (Struct_140d10950*)self->name;
     if (--oldName->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)oldName);
     self->name = unk00;
-    Struct_140d11ae0_v7* unk08 = (Struct_140d11ae0_v7*)object->unk08;
+    Struct_140d11ae0_v7* unk08 = (Struct_140d11ae0_v7*)object->memberValue;
     GASValue_assign((unsigned char*)&self->unk08, (unsigned char*)unk08);
     unsigned char r = unk08->unk01;
     self->unk09 = r;

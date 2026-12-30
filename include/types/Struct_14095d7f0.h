@@ -11,8 +11,8 @@
 
 struct Struct_14095d7f0 {
     unsigned char _pad_0[0x40];
-    void* unk40;                              // 40
+    void* callback;                           // 40  // src: GUESS (confidence: medium) (counted callback object set on the message box)
 };
 
 static_assert(sizeof(Struct_14095d7f0) == 0x48, "Struct_14095d7f0 layout");
-static_assert(offsetof(Struct_14095d7f0, unk40) == 0x40, "Struct_14095d7f0 layout");
+static_assert(offsetof(Struct_14095d7f0, callback) == 0x40, "Struct_14095d7f0 layout");

@@ -9,8 +9,8 @@ extern "C" long long sub_141025b60(Struct_1410256b0* self /* src: GUESS (medium)
     if (!entry)
         return 0x80004003;
     for (u64 index = 0; index < self->unk08; ++index) {  // src: GUESS (medium)
-        DirectX_CopyScanline(entry, self->unk18, entry, self->unk18, self->unk10, 1);
-        entry += self->unk18;
+        DirectX_CopyScanline(entry, self->rowPitch, entry, self->rowPitch, self->unk10, 1);
+        entry += self->rowPitch;
     }
     return 0;
 }

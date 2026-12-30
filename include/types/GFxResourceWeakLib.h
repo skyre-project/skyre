@@ -25,7 +25,7 @@ struct GFxResourceWeakLib {
     };
     unsigned char _pad_8[0x8];
     GFxResourceLib* pStrongLib;               // 10  // src: SCALEFORM_SDK (type)
-    unsigned char unk18[0x8];                 // 18
+    unsigned char lock[0x8];                  // 18  // src: GUESS (confidence: medium) (critical section entered around every access)
     unsigned char _pad_20[0x20];
     unsigned char unk40[0x8];                 // 40
     void* pImageHeap;                         // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
@@ -34,6 +34,6 @@ struct GFxResourceWeakLib {
 static_assert(sizeof(GFxResourceWeakLib) == 0x50, "GFxResourceWeakLib layout");
 static_assert(offsetof(GFxResourceWeakLib, __vftable) == 0x00, "GFxResourceWeakLib layout");
 static_assert(offsetof(GFxResourceWeakLib, pStrongLib) == 0x10, "GFxResourceWeakLib layout");
-static_assert(offsetof(GFxResourceWeakLib, unk18) == 0x18, "GFxResourceWeakLib layout");
+static_assert(offsetof(GFxResourceWeakLib, lock) == 0x18, "GFxResourceWeakLib layout");
 static_assert(offsetof(GFxResourceWeakLib, unk40) == 0x40, "GFxResourceWeakLib layout");
 static_assert(offsetof(GFxResourceWeakLib, pImageHeap) == 0x48, "GFxResourceWeakLib layout");

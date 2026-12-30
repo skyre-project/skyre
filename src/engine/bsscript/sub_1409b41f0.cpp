@@ -55,7 +55,7 @@ extern "C" bool sub_1409b41f0(Struct_1409b40a0* self /* src: GUESS (medium) */, 
     char** srcA;  // src: GUESS (medium) (value written to outFirst)
     char** srcB;  // src: GUESS (medium) (value written to outSecond)
     Struct_1409b41f0_foundRef* foundRef = 0;  // src: GUESS (medium) (ref-counted entry, released at end)
-    unsigned* lock = &self->unkA0;  // src: GUESS (high) (spin lock at +0xA0)
+    unsigned* lock = &self->lock;  // src: GUESS (high) (spin lock at +0xA0)
     unsigned hash;  // src: GUESS (medium) (bucket hash of key)
     Struct_1409b41f0_bucket* bucket;  // src: GUESS (medium) (current bucket entry)
     bool atEnd;  // src: GUESS (medium) (chain end reached)

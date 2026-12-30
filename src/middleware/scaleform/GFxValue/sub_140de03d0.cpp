@@ -11,6 +11,6 @@ extern "C" char DAT_141a3a290[];
 extern "C" GVClass_141a3a248* sub_140de03d0(GVClass_141a3a248* self, Opaque_140de03d0_a2* environment /* src: GUESS (medium) */) {
     GASBitmapFilterObject_ctor(self, environment, 2, 2);
     *(void**)self = GASGlowFilterObject_vftable;
-    self->unk20 = GASGlowFilterObject_vftable_GASObjectInterface;
+    self->objectInterface = GASGlowFilterObject_vftable_GASObjectInterface;
     return self;
 }

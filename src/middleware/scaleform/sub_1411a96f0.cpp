@@ -43,7 +43,7 @@ extern "C" void sub_1411a96f0(Struct_141196a30* png, Struct_1411a2fc0* info, uns
         if ((flags & 2) != 0)
             png_warning_a16f0(png, "Out of place iCCP chunk");
     }
-    if (info != 0 && (info->unk08 & 0x1000) != 0) {
+    if (info != 0 && (info->validChunks & 0x1000) != 0) {
         png_warning_a16f0(png, "Duplicate iCCP chunk");
         png_crc_finish(png, len64);
         return;

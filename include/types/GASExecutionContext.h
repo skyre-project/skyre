@@ -17,7 +17,7 @@ struct GASExecutionContext {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     void* environment;                        // 00  // src: GUESS (confidence: high) (used as the GASEnvironment whose stack and target are read)
-    void* unk08;                              // 08
+    void* originalTarget;                     // 08  // src: GUESS (confidence: low) (becomes the new target when the target name is empty)
     void* actionData;                         // 10  // src: GUESS (confidence: high) (byte array from which action codes and their operands are read)
     unsigned char _pad_18[0xC];
     uint32_t nextPC;                          // 24  // src: GUESS (confidence: medium) (read position advanced past actions that are skipped)
@@ -34,7 +34,7 @@ struct GASExecutionContext {
 
 static_assert(sizeof(GASExecutionContext) == 0x68, "GASExecutionContext layout");
 static_assert(offsetof(GASExecutionContext, environment) == 0x00, "GASExecutionContext layout");
-static_assert(offsetof(GASExecutionContext, unk08) == 0x08, "GASExecutionContext layout");
+static_assert(offsetof(GASExecutionContext, originalTarget) == 0x08, "GASExecutionContext layout");
 static_assert(offsetof(GASExecutionContext, actionData) == 0x10, "GASExecutionContext layout");
 static_assert(offsetof(GASExecutionContext, nextPC) == 0x24, "GASExecutionContext layout");
 static_assert(offsetof(GASExecutionContext, unk28) == 0x28, "GASExecutionContext layout");

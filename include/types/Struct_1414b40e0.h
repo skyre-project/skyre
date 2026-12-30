@@ -11,8 +11,8 @@
 
 struct Struct_1414b40e0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* typeInfo;                           // 08  // src: GUESS (confidence: medium) (counted type information of the script object, used to find properties)
 };
 
 static_assert(sizeof(Struct_1414b40e0) == 0x10, "Struct_1414b40e0 layout");
-static_assert(offsetof(Struct_1414b40e0, unk08) == 0x08, "Struct_1414b40e0 layout");
+static_assert(offsetof(Struct_1414b40e0, typeInfo) == 0x08, "Struct_1414b40e0 layout");

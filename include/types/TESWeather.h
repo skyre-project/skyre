@@ -105,7 +105,7 @@ struct TESWeather : public TESForm {
     uint32_t cloudLayerDisabledBits;          // 660  std::uint32_t
     clib::TESWeather__Data data;              // 664  Data
     clib::TESWeather__FogData fogData;        // 678  FogData
-    uint32_t unk698;                          // 698  std::uint32_t
+    uint32_t skyUpperSunriseColor;            // 698  std::uint32_t  // src: GUESS (confidence: medium) (first colour of the table: colour 0 is upper sky, time 0 sunrise)
     uint32_t unk69C;                          // 69C  std::uint32_t
     uint32_t unk6A0;                          // 6A0  std::uint32_t
     uint32_t unk6A4;                          // 6A4  std::uint32_t
@@ -191,7 +191,7 @@ static_assert(offsetof(TESWeather, cloudLayerSpeedX) == 0x240, "TESWeather layou
 static_assert(offsetof(TESWeather, cloudLayerDisabledBits) == 0x660, "TESWeather layout");
 static_assert(offsetof(TESWeather, data) == 0x664, "TESWeather layout");
 static_assert(offsetof(TESWeather, fogData) == 0x678, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk698) == 0x698, "TESWeather layout");
+static_assert(offsetof(TESWeather, skyUpperSunriseColor) == 0x698, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk69C) == 0x69C, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk6A0) == 0x6A0, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk6A4) == 0x6A4, "TESWeather layout");

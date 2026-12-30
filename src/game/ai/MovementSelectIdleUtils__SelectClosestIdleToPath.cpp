@@ -82,7 +82,7 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
     for (unsigned int i = 0; i < count; ++i) {
         IMovementQueryPathFollowing* obj10 = this->pathFollowingInterface;
         size_t offset = (size_t)i * 0x68;
-        char* base = (char*)itemList->unk08;
+        char* base = (char*)itemList->entries;
         float vx = *(float*)(base + offset + 0x0);
         float vy = ((Struct_141235c30_base*)((char*)base + offset))->translationY;
         float vz = ((Struct_141235c30_base*)((char*)base + offset))->translationZ;
@@ -112,7 +112,7 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
             }
 
             IMovementSelectIdle* obj18 = this->selectIdle;
-            Opaque_141235c30_itemPtr* itemPtr = (Opaque_141235c30_itemPtr*)((char*)itemList->unk08 + offset);
+            Opaque_141235c30_itemPtr* itemPtr = (Opaque_141235c30_itemPtr*)((char*)itemList->entries + offset);
             Vec3 checkVec;
             checkVec.x = NiPoint3_ZERO;
             checkVec.y = g_HighProcessData_ctor_float;
@@ -120,7 +120,7 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
 
             if (((bool (*)(void*, char*, Vec3*))(*(IMovementSelectIdle_vtbl**)obj18)->GetAnimationAverageRotationSpeed)(obj18, (char*)itemPtr, &checkVec)) {
                 if (checkVec.z * angle >= 0.0f) {
-                    char* base2 = (char*)itemList->unk08;
+                    char* base2 = (char*)itemList->entries;
                     float localX = *(float*)(base2 + offset + 0x0);
                     float localY = ((Struct_141235c30_base2*)((char*)base2 + offset))->translationY;
                     float localZ = ((Struct_141235c30_base2*)((char*)base2 + offset))->translationZ;

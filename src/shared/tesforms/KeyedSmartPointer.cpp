@@ -28,16 +28,16 @@ void* KeyedSmartPointer::Construct_1411f52d0(void* src__p) {
     SKD_FN(1411f52d0);
     KeyedSmartPointer* self /* src: GUESS (medium) */ = this;
     KeyedSmartPointer* src /* src: GUESS (medium) */ = (KeyedSmartPointer*)src__p;
-    self->unk08 = 0;
+    self->target = 0;
     self->unk00 = src->unk00;
-    Struct_1411f52d0_newRef* newRef = (Struct_1411f52d0_newRef*)src->unk08;  // src: GUESS (medium)
+    Struct_1411f52d0_newRef* newRef = (Struct_1411f52d0_newRef*)src->target;  // src: GUESS (medium)
     _ReadWriteBarrier();
-    void* oldRef = self->unk08;  // src: GUESS (medium)
+    void* oldRef = self->target;  // src: GUESS (medium)
     if (newRef != oldRef) {
         // take a reference on the new pointee before dropping the old one
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->unk28);
-        self->unk08 = newRef;
+        self->target = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)((Struct_1411f52d0_oldRef*)oldRef)->unk28, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }

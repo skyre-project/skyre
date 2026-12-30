@@ -11,7 +11,7 @@ extern "C" long long sub_1411c4bc0(s64* objSlot /* src: GUESS (medium) */) {
     Struct_141202c70* obj = (Struct_141202c70*)(*objSlot);  // src: GUESS (medium)
     long refCountBefore = 0;  // src: GUESS (high)
     if (obj) {
-        refCountBefore = _InterlockedExchangeAdd((volatile long*)&obj->unk70, -1);
+        refCountBefore = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
         if (refCountBefore == 1) {
             BSPathingLOSMap_dtor(obj);
             return ((long long (*)(void*, unsigned))operator_delete_sized)(obj, 0x78);

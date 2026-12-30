@@ -48,16 +48,16 @@ extern "C" GFxValueTaggedSlot* sub_140d0d4c0(GASValue* self, GFxValueTaggedSlot*
         Struct_140d0d4c0* object = (Struct_140d0d4c0*)GASGlobalContext_ResolveFunctionName(globalContext, (void**)&functionName);
         Struct_140d0d4c0* functionObject = object;
         if (object)
-            object->unk10 = (object->unk10 + 1) & 0x8fffffff;
+            object->refCount = (object->refCount + 1) & 0x8fffffff;
         valueTaggedSlot->type = 0;
         *(void**)&valueTaggedSlot->objectInterface = object;
         if (object)
-            object->unk10 = (object->unk10 + 1) & 0x8fffffff;
+            object->refCount = (object->refCount + 1) & 0x8fffffff;
         *(void**)&valueTaggedSlot->value = 0;
         if (object) {
-            unsigned unk10 = object->unk10;
+            unsigned unk10 = object->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                functionObject->unk10 = unk10 - 1;
+                functionObject->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)functionObject);
             }
         }

@@ -31,19 +31,19 @@ extern "C" char sub_140d0fdd0(Struct_140d0fdd0* self, GRefCountCollector_323* po
                 char** base = *(char***)(self->childObjects);
                 Struct_140d0faf0* e = (Struct_140d0faf0*)base[i];
                 if (e) {
-                    if ((--e->unk10 & 0x3FFFFFF) != 0) {
+                    if ((--e->refCountAndFlags & 0x3FFFFFF) != 0) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(pool, (char*)e);
-                        unsigned int f = e->unk10 | 0x4000000u;
-                        e->unk10 = f;
+                        unsigned int f = e->refCountAndFlags | 0x4000000u;
+                        e->refCountAndFlags = f;
                         if (((f >> 0x1B) & 1) == 0) {
                             e->unk18 = (char*)((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev;
                             e->unk08 = (char*)pool->pLastPtr->pNext;
                             *(char**)&((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev = (char*)e;
                             *(char**)&pool->pLastPtr->pNext = (char*)e;
                             pool->pLastPtr = (GRefCountBaseGC_323*)e;
-                            e->unk10 |= 0x8000000u;
+                            e->refCountAndFlags |= 0x8000000u;
                         }
                     }
                 }

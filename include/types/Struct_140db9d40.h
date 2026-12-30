@@ -11,7 +11,7 @@
 
 struct Struct_140db9d40 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* result;                             // 08  // src: GUESS (confidence: medium) (value slot that receives the result of the call)
     void* unk10;                              // 10
     unsigned char _pad_18[0x18];
     void* unk30;                              // 30
@@ -20,7 +20,7 @@ struct Struct_140db9d40 {
 };
 
 static_assert(sizeof(Struct_140db9d40) == 0x40, "Struct_140db9d40 layout");
-static_assert(offsetof(Struct_140db9d40, unk08) == 0x08, "Struct_140db9d40 layout");
+static_assert(offsetof(Struct_140db9d40, result) == 0x08, "Struct_140db9d40 layout");
 static_assert(offsetof(Struct_140db9d40, unk10) == 0x10, "Struct_140db9d40 layout");
 static_assert(offsetof(Struct_140db9d40, unk30) == 0x30, "Struct_140db9d40 layout");
 static_assert(offsetof(Struct_140db9d40, unk38) == 0x38, "Struct_140db9d40 layout");

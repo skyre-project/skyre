@@ -11,6 +11,6 @@ extern "C" Struct_140d3aaa0* sub_140d3aaa0(void** self, int depth, bool* pisMark
     if (r->unk24 != depth)
         return 0;
     if (pisMarkedForRemove)
-        *pisMarkedForRemove = ((r->unk96) >> 6) & 1;
+        *pisMarkedForRemove = ((r->characterFlags) >> 6) & 1;
     return r;
 }

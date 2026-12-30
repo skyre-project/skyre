@@ -14,10 +14,10 @@ extern "C" char vtbl_1419c0800[];  // hkbNode::vftable
 extern "C" void* sub_140adbd30(hkbNode* self, Struct_140adbd30* node /* name src: FO4_PDB */) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = vtbl_1419c07d8;
-    if (node->unk10 != 0)
-        hkReferencedObject_AddReference(node->unk10);
+    if (node->variableBindingSet != 0)
+        hkReferencedObject_AddReference(node->variableBindingSet);
     _ReadWriteBarrier();
-    ((void**)self)[2] = node->unk10;
+    ((void**)self)[2] = node->variableBindingSet;
     ((void**)self)[3] = 0;
     self->cachedBindables.size = 0;
     self->cachedBindables.capacityAndFlags = 0x80000000u;

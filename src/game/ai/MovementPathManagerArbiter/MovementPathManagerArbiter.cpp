@@ -781,7 +781,7 @@ MovementPathManagerArbiter* MovementPathManagerArbiter::Construct() {
             if (allocated) {
                 refObj = (Struct_1411d31c0*)allocated;
                 refObj->unk00 = 0;
-                refObj->unk08 = 0x80000000u;
+                refObj->messages = 0x80000000u;
                 BSTArrayBase_ctor((char*)((Struct_1411d31c0_refObj*)refObj)->unk20);
                 refObj->unk28 = 0;
             } else {
@@ -1324,7 +1324,7 @@ long long MovementPathManagerArbiter::LoadGame(PathingStreamLoadGame* visitor /*
                 _InterlockedIncrement((volatile long*)nodeRef);
             *(char**)&this->messageQueue = (char*)nodeRef;
             if (oldNode && _InterlockedExchangeAdd((volatile long*)oldNode, -1) == 1) {
-                ReleaseRefCountedArrayElements((int*)&oldNode->unk08);
+                ReleaseRefCountedArrayElements((int*)&oldNode->messages);
                 operator_delete_sized((void*)oldNode, 0x30);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
         }

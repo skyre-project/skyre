@@ -50,7 +50,7 @@ struct CombatPathT_Generic_Flank_Flank_Ref : public CombatPathT {
     unsigned char _pad_5C[0x4];
     uint64_t targetLocationSearch;            // 60  std::uint64_t  // src: GUESS (confidence: medium) (the flank path gets its CombatTargetLocationSearch in this goal slot)
     uint64_t unk68;                           // 68  std::uint64_t
-    uint64_t unk70;                           // 70  std::uint64_t
+    uint64_t flankingData;                    // 70  std::uint64_t  // src: GUESS (confidence: low) (counted combat object of the goal policy, saved after it)
     uint64_t searchPolicy;                    // 78  std::uint64_t  // src: GUESS (confidence: medium) (saved by CombatPathingSearchPolicyStandard_SaveGame and copied into the request)
     unsigned char _pad_80[0x8];
     uint64_t searchPolicyTargetSearch;        // 88  std::uint64_t  // src: GUESS (confidence: medium) (cost settings put the target location search here, inside the search policy)
@@ -92,7 +92,7 @@ static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk54) == 0x54, "Com
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk58) == 0x58, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, targetLocationSearch) == 0x60, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk68) == 0x68, "CombatPathT_Generic_Flank_Flank_Ref layout");
-static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk70) == 0x70, "CombatPathT_Generic_Flank_Flank_Ref layout");
+static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, flankingData) == 0x70, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, searchPolicy) == 0x78, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, searchPolicyTargetSearch) == 0x88, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, searchPolicyFlankingData) == 0x90, "CombatPathT_Generic_Flank_Flank_Ref layout");

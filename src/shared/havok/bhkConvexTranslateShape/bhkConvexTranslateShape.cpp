@@ -544,7 +544,7 @@ char bhkConvexTranslateShape::TestPoint(float* point /* src: GUESS (low) */) {
             // +0x30 of the referenced object holds the next link in the chain
             Struct_141090af0* holder = (Struct_141090af0*)((Struct_1410ad740_refObj*)refObj)->refInner;  // src: GUESS (low)
             if (holder) {
-                char* target = (char*)holder->unk10;  // src: GUESS (low)
+                char* target = (char*)holder->wrapper;  // src: GUESS (low)
                 if (target)
                     return (*(char (**)(void*, float*))(*(char**)target + 0x1A8))(target, point);
             }

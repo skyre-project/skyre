@@ -223,5 +223,5 @@ extern "C" void sub_140a6a3a0(Struct_140a67f20* self /* src: GUESS (low) */, con
     list = (InputArray*)tmpA3;
     Rec* copyA3 = (Rec*)Rec_ctor_e7ac0(tmpA3, otherRec);  // src: GUESS (medium) (copy of otherRec)
     Rec* copyA2 = (Rec*)BSPlatform_ContentId_ContentId_Copy(tmpA2, srcRec);  // src: GUESS (medium) (copy of srcRec)
-    sub_140a6cb50(self->unk08, copyA2, copyA3, (const char*)ctx, &arrGuard.arr, (void*)totalSize, flag);
+    sub_140a6cb50(self->contentProvider, copyA2, copyA3, (const char*)ctx, &arrGuard.arr, (void*)totalSize, flag);
 }

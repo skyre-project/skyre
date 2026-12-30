@@ -61,7 +61,7 @@ unsigned int BGSQueuedObjectInitialLoad::IsQueuedObjectTypeValid() {
     SKD_FN(14051b430);
     Struct_14051b430* obj = this->newBlock;  // src: GUESS (medium) object pointer held at +0x18
     if (!obj) return 0;
-    uint32_t flags = obj->unk0C;  // src: GUESS (medium) flags word at +0xC
+    uint32_t flags = obj->refCountAndState;  // src: GUESS (medium) flags word at +0xC
     return (unsigned int)(unsigned char)((((flags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0);
 }
 
@@ -95,8 +95,8 @@ void BGSQueuedObjectInitialLoad::Perform() {
     BGSDistantObjectBlock_Attach(((Struct_14051b460_loadState*)this->node->loadState)->unk28);
 
     Struct_14051c5b0* block = this->node->resultNode;
-    while (block && ((const BlockBits*)&block->unk40)->Is20()) {
-        ((BlockBits*)&block->unk40)->Set40();
+    while (block && ((const BlockBits*)&block->nodeFlags)->Is20()) {
+        ((BlockBits*)&block->nodeFlags)->Set40();
         block = (Struct_14051c5b0*)block->unk38;
     }
 }
@@ -108,13 +108,13 @@ BGSQueuedObjectInitialLoad* BGSQueuedObjectInitialLoad::DeletingDtor(unsigned in
     Struct_14051b430* refHolder = this->newBlock;  // src: GUESS (medium) (refcounted member at +0x18)
     if (refHolder) {
         Struct_14051c240_manager* manager = (Struct_14051c240_manager*)*(char**)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium) (global manager pointer)
-        long current = refHolder->unk0C;  // src: GUESS (medium) (refcount field at +0xC)
+        long current = refHolder->refCountAndState;  // src: GUESS (medium) (refcount field at +0xC)
         bool done;
         do {
             const long expected = current;
             if (expected == 0x30000001) {
                 // the last holder takes the record over to the queue with a locked compare-exchange
-                current = _InterlockedCompareExchange((volatile long*)&refHolder->unk0C, 0x40000000, expected);
+                current = _InterlockedCompareExchange((volatile long*)&refHolder->refCountAndState, 0x40000000, expected);
                 if (current == expected) {
                     char* queue = (char*)&manager->unk1F8;
                     unsigned int order = *(unsigned int*)(queue + 0x30);
@@ -124,7 +124,7 @@ BGSQueuedObjectInitialLoad* BGSQueuedObjectInitialLoad::DeletingDtor(unsigned in
                 done = false;
             } else {
                 // drop one holder with a locked compare-exchange shared across threads
-                current = _InterlockedCompareExchange((volatile long*)&refHolder->unk0C, expected - 1, expected);
+                current = _InterlockedCompareExchange((volatile long*)&refHolder->refCountAndState, expected - 1, expected);
                 done = current == expected;
             }
         } while (!done);
@@ -141,7 +141,7 @@ unsigned int BGSQueuedObjectInitialLoad::AreAllEntriesFlagged() {
     SKD_FN(14051c5b0);
     BGSQueuedObjectLoadEntry* owner = this->node;  // src: GUESS (low) holder reached through node
     Struct_14051c5b0* secondary = owner->resultNode;  // src: GUESS (medium) secondary record per the header comment
-    if (secondary && ((Flags*)&secondary->unk40)->b7) return 0;
+    if (secondary && ((Flags*)&secondary->nodeFlags)->b7) return 0;
     char* entries = (char*)owner->owner;  // src: GUESS (medium) base of four 0x50-byte entries
     for (uint32_t i = 0; i < 4; i++) {
         if (!entries) continue;

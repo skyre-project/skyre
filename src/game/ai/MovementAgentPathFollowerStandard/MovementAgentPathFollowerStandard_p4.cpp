@@ -434,7 +434,7 @@ char MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(Struct_1411d1ff
             if (pathIndex) {
                 pathNode = (Struct_1411d1ff0_pathNode*)&((Struct_1411d1ff0_unk90_el*)pathData->pathNodes.data)[(unsigned long long)(unsigned)(pathIndex - 1)];
                 // a door on the way; with unkA8 set any point will do
-                if (pathNode && (pathData->unkA8 != 0 || (pathData->lastLoadedVirtualNodeIndex != pathData->virtualNodeCount - 1 && BSPathingNode_IsTeleportDoorNode((char*)pathNode))))
+                if (pathNode && (pathData->isIncomplete != 0 || (pathData->lastLoadedVirtualNodeIndex != pathData->virtualNodeCount - 1 && BSPathingNode_IsTeleportDoorNode((char*)pathNode))))
                     found = true;
             }
         }
@@ -446,12 +446,12 @@ char MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(Struct_1411d1ff
         if (BSPathingNode_IsTeleportDoorNode((char*)pathNode)) {
             target = pathNode->teleportDoorInfo;
         }
-        if (target && target != 0 && ((BSPathingDoor*)target->pathingDoor)->GetThisSideHeading(&out->unk10)) {
-            angle = out->unk10 + 3.1415927f;
+        if (target && target != 0 && ((BSPathingDoor*)target->pathingDoor)->GetThisSideHeading(&out->heading)) {
+            angle = out->heading + 3.1415927f;
         } else {
             angle = ((float (*)(char*))MovementUtils_ComputeHeadingFromVector)((char*)&pathNode->direction);
         }
-        out->unk10 = angle;
+        out->heading = angle;
         out->unk14 = kFloat_0p01745329 * fTeleportNodeAngleTolerance_Pathfinding;
         *(float*)&out->unk04 = *(float*)NiPoint3_ZERO;
         *(float*)&out->unk08 = *(float*)&((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->y;

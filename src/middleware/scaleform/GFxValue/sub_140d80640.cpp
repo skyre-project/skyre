@@ -36,7 +36,7 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 
 extern "C" char sub_140d80640(GVClass_141a2ddb8* self, GFxTimelineDef__Frame* out, int idx) {
-    Struct_140d80640* p = (Struct_140d80640*)self->unk40;
+    Struct_140d80640* p = (Struct_140d80640*)self->loadTaskData;
     EnterCriticalSection(((Struct_140d80640_p*)p)->unk178);
     if ((unsigned long long)(unsigned int)idx < p->unk1C0) {
         Struct_140d80640_e* e = &((Struct_140d80640_e*)p->unk1B8)[(long long)idx];

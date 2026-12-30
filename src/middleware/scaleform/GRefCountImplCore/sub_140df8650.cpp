@@ -37,7 +37,7 @@ extern "C" void sub_140df8650(Struct_140df8650* self, Struct_140df8650_a2* pimpo
     self->unk344 += 1;
     if (!self->unk368)
         self->unk368 = pimportData;
-    Struct_140df8650_v2* unk38 = (Struct_140df8650_v2*)self->unk38;
+    Struct_140df8650_v2* unk38 = (Struct_140df8650_v2*)self->loadTaskData;
     if (!unk38->firstImport) {
         unk38->firstImport = pimportData;
         unk38->lastImport = pimportData;

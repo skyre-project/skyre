@@ -131,7 +131,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
         RefCountImpl_AddRef(memContext);
     *(unsigned long long*)&self->MemContext = (unsigned long long)memContext;
     self->NumAdvancesSinceCollection = 0;
-    *(unsigned long long*)&self->pHeap = (unsigned long long)memContext->unk10;
+    *(unsigned long long*)&self->pHeap = (unsigned long long)memContext->heap;
     self->MovieLevels = 0;
     self->MovieLevels_Size = 0;
     self->MovieLevels_Policy_Capacity = 0;
@@ -226,7 +226,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unk24EC) = 0;
     (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unk24F4) = 0;
     (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unk24FC) = 0;
-    unsigned long long unk10 = (unsigned long long)memContext->unk10;
+    unsigned long long unk10 = (unsigned long long)memContext->heap;
     self->unk2518 = 0;
     self->unk2520 = 0;
     self->ActionQueue = 0;

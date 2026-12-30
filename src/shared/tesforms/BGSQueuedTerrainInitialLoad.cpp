@@ -90,7 +90,7 @@ unsigned int BGSQueuedTerrainInitialLoad::IsTargetFlagStateSet() {
     if (!obj)
         return 0;
     // flags bits 28..30 are masked, offset by 0xd0000000, and checked against the 0xefffffff mask
-    return (unsigned int)(unsigned char)((((obj->unk0C & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0);
+    return (unsigned int)(unsigned char)((((obj->refCountAndState & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0);
 }
 
 // sub_14051ada0  name: BGSQueuedTerrainInitialLoad::Perform  // src: LE_MAP (?Perform@BGSQueuedTerrainInitialLoad@@UAEXXZ, matched by vtable slot 0x2 of BGSQueuedTerrainInitialLoad)
@@ -131,12 +131,12 @@ struct RefHandle_14051c3e0 {
         if (!held)
             return;
         Struct_14051c3e0_manager* const manager = (Struct_14051c3e0_manager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (low)
-        long current = (long)held->unk0C;  // src: GUESS (medium)
+        long current = (long)held->refCountAndState;  // src: GUESS (medium)
         bool done;
         do {
             const long expected = current;
             if (expected == 0x30000001) {
-                current = _InterlockedCompareExchange((volatile long*)&held->unk0C, 0x40000000, expected);
+                current = _InterlockedCompareExchange((volatile long*)&held->refCountAndState, 0x40000000, expected);
                 if (current == expected) {
                     Struct_14051c3e0_queue* queue = &manager->unk1F8;
                     BSResource_EntryQueue_Push_14ca0((char*)queue, (char*)held, queue->count + 1);
@@ -144,7 +144,7 @@ struct RefHandle_14051c3e0 {
                 }
                 done = false;
             } else {
-                current = _InterlockedCompareExchange((volatile long*)&held->unk0C, expected - 1, expected);
+                current = _InterlockedCompareExchange((volatile long*)&held->refCountAndState, expected - 1, expected);
                 done = current == expected;
             }
         } while (!done);

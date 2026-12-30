@@ -59,8 +59,8 @@ extern "C" void sub_140913eb0(void* ctx /* src: GUESS (low) */, Struct_140913eb0
         ll* entry;  // src: GUESS (high) current entry from sub_140238940
         unsigned i;  // src: GUESS (high) index passed to sub_140238940
 
-        if (changes->unk08) {
-            idSource = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)changes->unk08, &countOut);
+        if (changes->owner) {
+            idSource = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)changes->owner, &countOut);
         } else {
             idSource = BSUntypedPointerHandle_16_10_hNull;
         }

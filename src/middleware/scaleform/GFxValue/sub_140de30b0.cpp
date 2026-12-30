@@ -11,6 +11,6 @@ extern "C" void GASBitmapFilterObject_ctor(void* self, void* environment, int fi
 extern "C" GVClass_141a3aaa8* sub_140de30b0(GVClass_141a3aaa8* bevelObject /* src: GUESS (medium) */, Opaque_140de30b0_a2* environment /* src: GUESS (medium) */) {
     GASBitmapFilterObject_ctor(bevelObject, environment, 3, 6);
     *(void**)bevelObject = GASBevelFilterObject_vftable;
-    bevelObject->unk20 = GASBevelFilterObject_vftable_GASObjectInterface;
+    bevelObject->objectInterface = GASBevelFilterObject_vftable_GASObjectInterface;
     return bevelObject;
 }

@@ -158,7 +158,7 @@ inline void assignTF(TF& L, const char* sArg) {
     L.o2b = s->urlHeap;
     Struct_140d8e400* p28 = (Struct_140d8e400*)(const long long)s->imageDesc;
     if (p28)
-        ++p28->unk08;
+        ++p28->refCount;
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
     L.p28 = (const long long)s->imageDesc;

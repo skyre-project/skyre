@@ -26,7 +26,7 @@ struct Struct_140813880 {
     uint32_t unk2C;                           // 2C  std::uint32_t
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t entries;                         // 38  std::uint64_t  // src: GUESS (confidence: low) (array storage freed in the destructor)
     unsigned char _pad_40[0x8];
     uint32_t unk48;                           // 48  std::uint32_t
     unsigned char _pad_4C[0x4];
@@ -48,6 +48,6 @@ static_assert(offsetof(Struct_140813880, unk24) == 0x24, "Struct_140813880 layou
 static_assert(offsetof(Struct_140813880, unk28) == 0x28, "Struct_140813880 layout");
 static_assert(offsetof(Struct_140813880, unk2C) == 0x2C, "Struct_140813880 layout");
 static_assert(offsetof(Struct_140813880, unk30) == 0x30, "Struct_140813880 layout");
-static_assert(offsetof(Struct_140813880, unk38) == 0x38, "Struct_140813880 layout");
+static_assert(offsetof(Struct_140813880, entries) == 0x38, "Struct_140813880 layout");
 static_assert(offsetof(Struct_140813880, unk48) == 0x48, "Struct_140813880 layout");
 static_assert(offsetof(Struct_140813880, unk50) == 0x50, "Struct_140813880 layout");

@@ -68,7 +68,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Construct(unsigned int cou
     SKD_FN(14019a090);
     (*(void**)this) = vtbl_1417eef28;
     TagScope outer(4);  // src: GUESS (low)
-    this->unk14 = 0;
+    this->entryCount = 0;
     this->queueCount = count;
     *(u64*)&this->queues = (u64)MMAlloc(arrBytes8(count));
     if (this->queueCount != 0) {

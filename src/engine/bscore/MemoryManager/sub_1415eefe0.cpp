@@ -87,7 +87,7 @@ extern "C" void sub_1415eefe0(Opaque_1415eefe0_self* self /* src: GUESS (high) *
     Vec v;  // src: GUESS (medium)
     Widget** end = v.end;  // src: GUESS (medium)
     Widget** last = v.last;  // src: GUESS (medium)
-    for (unsigned i = 0; i < list->unkF0; ++i) {  // src: GUESS (high)
+    for (unsigned i = 0; i < list->childCount; ++i) {  // src: GUESS (high)
         Widget** src = &((Widget**)list->unkE0)[i];  // src: GUESS (medium)
         if (end == last) {
             std_vector_Emplace_reallocate_36360(&v, last, src);

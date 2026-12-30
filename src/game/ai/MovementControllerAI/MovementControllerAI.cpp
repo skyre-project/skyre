@@ -1260,8 +1260,8 @@ bool MovementControllerAI::BuildDescriptionDeltas(char* a2__p /* src: GUESS (med
         ok = matchLoop((char*)self, (char*)savedA2__p, offsetof(MovementControllerNPC, agentCapacity), offsetof(TwoLists, second), offsetof(TwoLists, secondCount), &secondHandles, (ScrapArr*)secondPairs, (ScrapArr*)secondTaggedPairs);
         if (ok) {
             spill((char*)self, offsetof(MovementControllerNPC, agentCapacity), &secondHandles, (ScrapArr*)secondUnmatched, (ScrapArr*)secondUnmatchedKeys);
-            ok = ((ScrapArr*)secondTaggedPairs)->count + ((ScrapArr*)secondPairs)->count == savedA2__p->unk518 &&
-                 ((ScrapArr*)firstTaggedPairs)->count + ((ScrapArr*)firstPairs)->count == savedA2__p->unk108;
+            ok = ((ScrapArr*)secondTaggedPairs)->count + ((ScrapArr*)secondPairs)->count == savedA2__p->agentCount &&
+                 ((ScrapArr*)firstTaggedPairs)->count + ((ScrapArr*)firstPairs)->count == savedA2__p->arbiterCount;
         }
     }
 
@@ -1636,7 +1636,7 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
             ((MovementAgent*)obj)->RegisterWithController((void*)this);
         }
 
-        ScrapArray arr9(other->unk108, 8u);
+        ScrapArray arr9(other->arbiterCount, 8u);
         BSTArrayBase_AppendArray(&arr7, &arr9);
         BSTArrayBase_AppendArray(&arr3, &arr9);
 
@@ -1652,7 +1652,7 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
             }
         }
 
-        ScrapArray arr10(other->unk518, 8u);
+        ScrapArray arr10(other->agentCount, 8u);
 
         {
             unsigned int req = arr10.base.size + arr8.base.size;
@@ -1832,13 +1832,13 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
         }
         char dest2[320];
         dest2[0] = 0;
-        for (unsigned int i = 0; i < other->unk108; ++i) {
+        for (unsigned int i = 0; i < other->arbiterCount; ++i) {
             strcat_s(dest2, 0x104u, "\t");
             uintptr_t base = get_a2_8((uintptr_t)other);
             strcat_s(dest2, 0x104u, ((Struct_141214580_base_el*)base)[i].typeName);
             strcat_s(dest2, 0x104u, "\n");
         }
-        for (unsigned int i = 0; i < other->unk518; ++i) {
+        for (unsigned int i = 0; i < other->agentCount; ++i) {
             strcat_s(dest2, 0x104u, "\t");
             uintptr_t base = get_a2_118((uintptr_t)other);
             strcat_s(dest2, 0x104u, ((Struct_141214580_base_el*)base)[i].typeName);

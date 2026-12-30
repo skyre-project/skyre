@@ -102,7 +102,7 @@ extern "C" unsigned sub_140546ee0(Struct_140546ee0_owner* owner /* src: GUESS (m
     Struct_140546ee0* workBlock = job->pendingRequest;  // src: GUESS (high)
     unsigned spinCount = 0;  // src: GUESS (medium)
     job->pendingRequest = 0;
-    long long wbSubtype = workBlock->unk10;  // src: GUESS (low)
+    long long wbSubtype = workBlock->name;  // src: GUESS (low)
     unsigned isDone = 1;  // src: GUESS (medium)
     long long resObj = 0;  // src: GUESS (medium)
     if (phase == 0x10000000) {

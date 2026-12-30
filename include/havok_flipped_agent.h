@@ -27,7 +27,7 @@ template <class T> __forceinline void Swap(T& a, T& b) {
 // The vertices of body A come first, then those of body B.
 __forceinline void Flip(hkpGskCache& cache) {
     Swap(cache.dimA, cache.dimB);
-    cache.unk0A = (unsigned char)((cache.unk0A << 4) | (cache.unk0A >> 4));  // two numbers of four bits
+    cache.maxDimensions = (unsigned char)((cache.maxDimensions << 4) | (cache.maxDimensions >> 4));  // two numbers of four bits
     Swap(cache.vertices[0], cache.vertices[cache.dimA + cache.dimB - 1]);
     if ((cache.dimA & cache.dimB) == 2) Swap(cache.vertices[1], cache.vertices[2]);  // two of each
 }

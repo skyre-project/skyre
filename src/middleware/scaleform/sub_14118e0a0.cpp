@@ -256,7 +256,7 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
 
     Struct_14118daa0* rt = (Struct_14118daa0*)renderer->renderTarget;
     char* ctx1 = (char*)renderer->deviceContext;
-    ((void (*)(char*, uint32_t, char*, void*))(*(ID3D11DeviceContext_vtbl**)ctx1)->OMSetRenderTargets)(ctx1, 1, (char*)&rt->unk50, rt->unk58);
+    ((void (*)(char*, uint32_t, char*, void*))(*(ID3D11DeviceContext_vtbl**)ctx1)->OMSetRenderTargets)(ctx1, 1, (char*)&rt->renderTargetView, rt->unk58);
 
     char* ctx2 = (char*)renderer->deviceContext;
     ((void (*)(char*, void*, void*))(*(ID3D11DeviceContext_vtbl**)ctx2)->OMSetDepthStencilState)(ctx2, renderer->noMaskStencilState, nullptr);
@@ -274,7 +274,7 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
     char* ctx4 = (char*)renderer->deviceContext;
     Struct_14118daa0* rt2 = (Struct_14118daa0*)renderer->renderTarget;
     __m128 clearZero = _mm_setzero_ps();
-    ((void (*)(char*, void*, __m128*))(*(ID3D11DeviceContext_vtbl**)ctx4)->ClearRenderTargetView)(ctx4, rt2->unk50, &clearZero);
+    ((void (*)(char*, void*, __m128*))(*(ID3D11DeviceContext_vtbl**)ctx4)->ClearRenderTargetView)(ctx4, rt2->renderTargetView, &clearZero);
 
     void* depthView = ((Struct_14118e0a0_unk740*)renderer->renderTarget)->depthStencilView;
     if (depthView) {

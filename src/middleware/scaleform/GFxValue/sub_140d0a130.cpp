@@ -68,14 +68,14 @@ extern "C" void** sub_140d0a130(GASStringManager* self /* src: GUESS (medium) */
     unsigned uVar1 = GString_BernsteinHashFunctionCIS(str, len, 0x1505);
     Struct_140d09ca0* tbl = (Struct_140d09ca0*)self->StringSet;
     if (tbl != 0) {
-        unsigned long long idx = tbl->unk08 & (unsigned long long)(uVar1 & 0xffffff);
+        unsigned long long idx = tbl->sizeMask & (unsigned long long)(uVar1 & 0xffffff);
         Struct_140cf4d20* slot = (Struct_140cf4d20*)&((Struct_140d091b0_unk10_el*)tbl)[(idx + 1)];
         if ((unsigned long long)slot->chars != 0xfffffffffffffffeULL &&
-            ((unsigned long long)*(unsigned*)&slot->unk08->unk14 & tbl->unk08) == idx) {
+            ((unsigned long long)*(unsigned*)&slot->unk08->unk14 & tbl->sizeMask) == idx) {
             unsigned long long cur = idx;
             Struct_140cf4d20* ent;
             while (ent = slot->unk08,
-                   ((unsigned long long)ent->unk14 & tbl->unk08) != idx ||
+                   ((unsigned long long)ent->unk14 & tbl->sizeMask) != idx ||
                        ent->unk18 != (unsigned)len ||
                        strncmp((char*)ent->chars, str, len) != 0) {
                 cur = (unsigned long long)slot->chars;

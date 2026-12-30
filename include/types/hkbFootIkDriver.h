@@ -29,14 +29,14 @@ struct hkbFootIkDriver : public hkReferencedObject {
 
     // flat union member was: const hkbFootIkDriver_vtbl* vtbl;             // classhdr: vtable access
 
-    void* unk10;                              // 10
-    int32_t unk18;                            // 18
+    void* entries;                            // 10  // src: GUESS (confidence: low) (array storage freed in destructor, next to its capacity)
+    int32_t entryCount;                       // 18  // src: GUESS (confidence: medium) (count zeroed before the array storage is freed)
     int32_t unk1C;                            // 1C
 };
 
 static_assert(sizeof(hkbFootIkDriver) == 0x20, "hkbFootIkDriver layout");
 static_assert(offsetof(hkbFootIkDriver, memSizeAndFlags) == 0x08, "hkbFootIkDriver layout");
 static_assert(offsetof(hkbFootIkDriver, referenceCount) == 0x0A, "hkbFootIkDriver layout");
-static_assert(offsetof(hkbFootIkDriver, unk10) == 0x10, "hkbFootIkDriver layout");
-static_assert(offsetof(hkbFootIkDriver, unk18) == 0x18, "hkbFootIkDriver layout");
+static_assert(offsetof(hkbFootIkDriver, entries) == 0x10, "hkbFootIkDriver layout");
+static_assert(offsetof(hkbFootIkDriver, entryCount) == 0x18, "hkbFootIkDriver layout");
 static_assert(offsetof(hkbFootIkDriver, unk1C) == 0x1C, "hkbFootIkDriver layout");

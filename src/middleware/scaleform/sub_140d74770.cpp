@@ -19,7 +19,7 @@ extern "C" char vtbl_141a2d3d8[];
 extern "C" GVClass_141a2d3c0* sub_140d74770(GVClass_141a2d3c0* self, unsigned char a, unsigned char b) {
     GWaitable_ctor(self, b);
     *(void**)self = vtbl_141a2d3c0;
-    self->unk18 = vtbl_141a2d3d8;
+    self->acquireInterface = vtbl_141a2d3d8;
     GMutex_ctor(((Struct_140d74770_self*)self)->unk28, true, 0);
     GWaitCondition_ctor(((Struct_140d74770_self*)self)->unk50);
     self->unk20 = a;

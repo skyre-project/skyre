@@ -113,12 +113,12 @@ long long CombatPathT_MultiGoal_Refs::Destruct_1408eb050(char freeFlags /* src: 
     SKD_FN(1408eb050);
     (*(void**)this) = CombatPathT_CombatPathRequestMultiGoal_CombatPathDestinationRefs_vftable;
     ((CombatPath*)this)->Stop();
-    if (this->unk78) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk78);
+    if (this->destinationRefs) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->destinationRefs);
         this->unk88 = 0;
     }
     BSTArrayBase_dtor_e0ca0(&this->unk88);
-    BSTArrayHeapAllocator_dtor(&this->unk78);
+    BSTArrayHeapAllocator_dtor(&this->destinationRefs);
     char* sharedObj = (char*)this->request;  // src: GUESS (medium)
     // refcounted release; last reference runs the object's deleting dtor
     if (sharedObj && _InterlockedExchangeAdd((volatile long*)(sharedObj + 8), -1) == 1)

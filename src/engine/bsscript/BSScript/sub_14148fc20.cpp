@@ -28,10 +28,10 @@ extern "C" __int64 sub_14148fc20(Struct_14148fc20* self /* src: GUESS (low) */, 
             ret = 0;
         } else {
             // push node onto the free list at ctx+0x18
-            *(unsigned long long*)&node->next = self->unk18;
+            *(unsigned long long*)&node->next = self->freeHead;
             ret = 0;
             node->childCount = 0;
-            self->unk18 = (unsigned __int64)node;
+            self->freeHead = (unsigned __int64)node;
         }
         *slot = 0;
     } else {

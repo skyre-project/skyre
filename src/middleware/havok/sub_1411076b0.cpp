@@ -20,7 +20,7 @@ struct hkpToiEvent;  // src: HAVOK_SDK (no layout known, the code only passes it
 extern "C" unsigned long DAT_14325a844;
 
 extern "C" long long sub_1411076b0(hkpDefaultToiResourceMgr* self, hkpToiEvent* event, long long otherEvents, Struct_1411076b0_a4* resources) {
-    unsigned int unk10 = self->unk10;
+    unsigned int unk10 = self->allocatedSize;
     void* unk18 = resources->unk18;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->solver;

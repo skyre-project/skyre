@@ -11,12 +11,12 @@
 
 struct Struct_1415e56b0 {
     unsigned char _pad_0[0x78];
-    void* unk78;                              // 78
+    void* sizers;                             // 78  // src: GUESS (confidence: medium) (array of box sizers indexed by sizer index)
     unsigned char _pad_80[0x8];
     uint32_t unk88;                           // 88  std::uint32_t
     unsigned char _pad_8C[0x4];
 };
 
 static_assert(sizeof(Struct_1415e56b0) == 0x90, "Struct_1415e56b0 layout");
-static_assert(offsetof(Struct_1415e56b0, unk78) == 0x78, "Struct_1415e56b0 layout");
+static_assert(offsetof(Struct_1415e56b0, sizers) == 0x78, "Struct_1415e56b0 layout");
 static_assert(offsetof(Struct_1415e56b0, unk88) == 0x88, "Struct_1415e56b0 layout");

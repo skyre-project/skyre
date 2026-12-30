@@ -330,7 +330,7 @@ void Clouds::CollectTexturePaths(Sky* sky /* src: GUESS (high) */, Struct_14040d
                         Struct_14040e8b0* head = (Struct_14040e8b0*)*(char**)&outList->lastBlock;  // src: GUESS (low) list head
                         void** tail = (void**)&outList->nextSlot;  // src: GUESS (low) list tail slot
                         Struct_14040d030_node* node;  // src: GUESS (low) list node
-                        if (!head || (node = (Struct_14040d030_node*)*tail, (char*)*tail == (char*)&head->unk100)) {
+                        if (!head || (node = (Struct_14040d030_node*)*tail, (char*)*tail == (char*)&head->nodesEnd)) {
                             node = (Struct_14040d030_node*)*(char**)&outList->freeBlocks;
                             if (node)
                                 outList->freeBlocks = node->next;

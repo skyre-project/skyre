@@ -10,7 +10,7 @@ struct Opaque_140d45060_a2;
 extern "C" void* GHashSetBase_setRawCapacity_55680(void* hashOwner, void* pmemAddr, unsigned long long bucketCount);  // 140d55680
 
 extern "C" void* sub_140d45060(Struct_140d45060* table /* src: GUESS (medium) */, Opaque_140d45060_a2* pmemAddr /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: table -> Struct_140d45060)
-    Struct_140d45370* p = (Struct_140d45370*)table->unk00;
+    Struct_140d45370* p = (Struct_140d45370*)table->table;
     if (!p)
         return GHashSetBase_setRawCapacity_55680(table, pmemAddr, 8);
 

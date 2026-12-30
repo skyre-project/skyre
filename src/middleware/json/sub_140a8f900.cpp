@@ -125,7 +125,7 @@ extern "C" bool sub_140a8f900(Json__CharReaderBuilder* builder /* src: GUESS (me
 
     StringSet setObj;
 
-    long long** memberPtr = reinterpret_cast<long long**>((char*)&builder->unk08);
+    long long** memberPtr = reinterpret_cast<long long**>((char*)&builder->settings);
     StringVec vecObj;
     Json_Value_getMemberNames(reinterpret_cast<char*>(memberPtr), reinterpret_cast<unsigned long long*>(&vecObj));
 

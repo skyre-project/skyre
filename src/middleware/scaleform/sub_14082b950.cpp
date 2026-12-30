@@ -20,7 +20,7 @@ extern "C" __int64 sub_14082b950(GatherSpellsFunctor* self, SpellItem* spellRef 
         ScrapAllocFunctor f;
         f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         f.base = (char*)&self->unk08;
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&self->unk20, (IAllocatorFunctor*)&f,
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&self->spellCount, (IAllocatorFunctor*)&f,
                                                      self->unk18, 8);
         ((__int64*)self->unk10)[idx] = (__int64)spellRef;
     } catch (...) {

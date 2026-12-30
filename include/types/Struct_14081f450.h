@@ -13,11 +13,11 @@ struct Struct_14081f450 {
     unsigned char _pad_0[0x8];
     uint8_t unk08;                            // 08  std::uint8_t
     char unk09;                               // 09
-    char unk0A;                               // 0A
+    char isReserved;                          // 0A  // src: GUESS (confidence: medium) (set when the search door is reserved, cleared on failure)
     unsigned char _pad_B[0x5];
 };
 
 static_assert(sizeof(Struct_14081f450) == 0x10, "Struct_14081f450 layout");
 static_assert(offsetof(Struct_14081f450, unk08) == 0x08, "Struct_14081f450 layout");
 static_assert(offsetof(Struct_14081f450, unk09) == 0x09, "Struct_14081f450 layout");
-static_assert(offsetof(Struct_14081f450, unk0A) == 0x0A, "Struct_14081f450 layout");
+static_assert(offsetof(Struct_14081f450, isReserved) == 0x0A, "Struct_14081f450 layout");

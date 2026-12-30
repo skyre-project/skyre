@@ -9,7 +9,7 @@ extern "C" void GHeapAllocEngine_freeSegmentTiny(char* a, Struct_1411a5ba0* b); 
 
 extern "C" long long sub_1411943e0(Struct_141193720* self) {
     Struct_141193f40* unk730 = self->cachedSegment;
-    if (unk730 && !unk730->unk20) {
+    if (unk730 && !unk730->useCount) {
         sub_1411a6da0((char*)&self->bitSetShift, (char*)unk730);
         GHeapAllocEngine_freeSegment(self, self->cachedSegment);
     }

@@ -45,7 +45,7 @@ extern "C" int sub_1409927c0(Struct_140992a70* list /* src: GUESS (medium) */, S
     Struct_1409927c0_guardPtr* guard;  // src: GUESS (medium) (BSAutoLock object, lock is list+0)
     BSAutoLock_BSSpinLock_ctor(&guard, list);
     Struct_1409927c0_node* node;  // src: GUESS (medium) (newly allocated list node)
-    void** head = (void**)&list->unk08;  // src: GUESS (high) (list head at +0x8 per header comment)
+    void** head = (void**)&list->head;  // src: GUESS (high) (list head at +0x8 per header comment)
     int status;  // src: GUESS (medium) (return value)
     if (*head) goto L6;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

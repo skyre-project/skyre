@@ -94,7 +94,7 @@ extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, u
     hkbStateMachine_endTransition(self, self->activeTransitions.size - 1, context);
     self->delayedTransitions.size = 0;
     *(uint8_t*)&self->stateOrTransitionChanged = 1;
-    stateData->unk12E = ((char)stateData->unk12E != 0) | 1;
+    stateData->hasStateChanged = ((char)stateData->hasStateChanged != 0) | 1;
     context->transitionFlags = 1;
     hkbStateMachine_setStateInternal((char*)self, stateId, clearStateHistory, (void**)context, false);
     self->setSyncVariable((long long*)context, stateId);

@@ -38,7 +38,7 @@ struct Rec {
 
 __forceinline void emit(char* a1, char* s) {
     Rec g(s);
-    GFxValueArray_PushBack((char*)((_A0x5c8159ce__GetMiscStatInfoFunc*)a1)->unk08 + 8, (char*)&g);
+    GFxValueArray_PushBack((char*)((_A0x5c8159ce__GetMiscStatInfoFunc*)a1)->statListOwner + 8, (char*)&g);
 }
 }
 

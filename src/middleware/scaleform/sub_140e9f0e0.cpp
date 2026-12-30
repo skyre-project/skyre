@@ -39,7 +39,7 @@ extern "C" GFxGlyphNode* sub_140e9f0e0(Struct_140ea0760* self, GRenderer* ren, G
     Struct_140e9ef80* result = glyphTable->unk00;
     if (!result)
         return GFxGlyphRasterCache_rasterizeAndPack(self, ren, glyphParam, canUseRaster, shape, subpixelSize, log);
-    Struct_140e9f0e0* unk10 = (Struct_140e9f0e0*)result->unk10;
+    Struct_140e9f0e0* unk10 = (Struct_140e9f0e0*)result->textureSlot;
     ((Struct_140e9f0e0_unk00*)unk10->next)->prev = unk10->prev;
     *(void**)unk10->prev = unk10->next;
     unk10->next = self->slotList;

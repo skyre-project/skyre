@@ -49,7 +49,7 @@ struct GFxLoadStates {
     char ThreadedLoading;                     // 78  // src: SCALEFORM_SDK +0x78 (old: unk78)
     unsigned char _pad_79[0x7];
     void* SubstituteFontMovieDefs;            // 80  // src: SCALEFORM_SDK +0x80 (old: unk80)
-    void* unk88;                              // 88
+    void* substituteFontMovieCount;           // 88  // src: GUESS (confidence: medium) (size of the array of movies with substitute fonts)
     int64_t unk90;                            // 90
 };
 
@@ -71,5 +71,5 @@ static_assert(offsetof(GFxLoadStates, pLoaderImpl) == 0x68, "GFxLoadStates layou
 static_assert(offsetof(GFxLoadStates, RelativePath) == 0x70, "GFxLoadStates layout");
 static_assert(offsetof(GFxLoadStates, ThreadedLoading) == 0x78, "GFxLoadStates layout");
 static_assert(offsetof(GFxLoadStates, SubstituteFontMovieDefs) == 0x80, "GFxLoadStates layout");
-static_assert(offsetof(GFxLoadStates, unk88) == 0x88, "GFxLoadStates layout");
+static_assert(offsetof(GFxLoadStates, substituteFontMovieCount) == 0x88, "GFxLoadStates layout");
 static_assert(offsetof(GFxLoadStates, unk90) == 0x90, "GFxLoadStates layout");
