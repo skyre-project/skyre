@@ -5,10 +5,10 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141b5ba50[];
 extern "C" void sub_141611810(SearchPage* self /* src: GUESS (high) */) {
-    if (self->unkE0) {
-        bool toggled = self->unkE1 == 0;  // src: GUESS (medium)
-        self->unkE1 = toggled;
-        char* child = (char*)self->unkD8;  // src: GUESS (medium)
+    if (self->hasMissingContent) {
+        bool toggled = self->isMissingContentShown == 0;  // src: GUESS (medium)
+        self->isMissingContentShown = toggled;
+        char* child = (char*)self->missingContentPanel;  // src: GUESS (medium)
         if (*(char**)child == MissingContent_vftable)
             child[8] = toggled;
         else

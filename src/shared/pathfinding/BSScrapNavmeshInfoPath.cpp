@@ -26,10 +26,10 @@ Struct_14036d610* BSScrapNavmeshInfoPath::Construct_1411b8d60() {
     SKD_FN(1411b8d60);
     Struct_14036d610* self = (Struct_14036d610*)this;
   self->unk00 = 0;
-  self->unk08 = 0;
-  self->unk10 = 0;
-  EH(BSTArrayBase_ctor((char*)&self->unk18));
-  char* block1 = (char*)&self->unk20;  // src: GUESS (medium) second block at +0x20
+  self->navmeshInfos = 0;
+  self->navmeshInfoCapacity = 0;
+  EH(BSTArrayBase_ctor((char*)&self->navmeshInfoCount));
+  char* block1 = (char*)&self->portalArray;  // src: GUESS (medium) second block at +0x20
   ((Struct_1411b8d60_block1*)block1)->allocator = 0;
   ((Struct_1411b8d60_block1*)block1)->entries = 0;
   ((Struct_1411b8d60_block1*)block1)->capacity = 0;
@@ -37,7 +37,7 @@ Struct_14036d610* BSScrapNavmeshInfoPath::Construct_1411b8d60() {
   Functor firstAlloc;  // src: GUESS (low) functor for first scrap array, owner = self
   firstAlloc.vt = vtbl_1417efb40;
   firstAlloc.owner = self;
-  EH(BSTArrayBase_SetAllocSize((char*)&self->unk18, &firstAlloc, self->unk10, 0x20, 8));
+  EH(BSTArrayBase_SetAllocSize((char*)&self->navmeshInfoCount, &firstAlloc, self->navmeshInfoCapacity, 0x20, 8));
   Functor secondAlloc;  // src: GUESS (low) functor for second scrap array, owner = block1
   secondAlloc.vt = vtbl_1417efb40;
   secondAlloc.owner = block1;

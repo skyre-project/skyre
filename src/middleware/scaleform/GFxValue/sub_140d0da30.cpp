@@ -32,7 +32,7 @@ struct CtxGuard {
 
 extern "C" void sub_140d0da30(GASValue* propertyValue /* src: GUESS (high) */, GASEnvironment* environment /* src: GUESS (high) */, GASObjectInterface* objectInterface /* src: GUESS (high) */, GASValue* newVal /* src: GUESS (low) */) {
     if (propertyValue->T == 9 && environment) {
-        Struct_140d0da30* obj = (Struct_140d0da30*)propertyValue->unk08;
+        Struct_140d0da30* obj = (Struct_140d0da30*)propertyValue->payload;
         if (obj->unk38) {
             *(long long*)&*(void**)&environment->Stack += 0x20;
             char* p = (char*)(void*)environment->Stack;
@@ -44,7 +44,7 @@ extern "C" void sub_140d0da30(GASValue* propertyValue /* src: GUESS (high) */, G
             }
             GASValue_ctor_0b700(p, (char*)newVal);
             int edx = environment->Stack_Pages_Size;
-            Struct_140d0da30* r8 = (Struct_140d0da30*)propertyValue->unk08;
+            Struct_140d0da30* r8 = (Struct_140d0da30*)propertyValue->payload;
             long long rcx = (long long)(void*)environment->Stack - (long long)(uint64_t)environment->Stack_pPageStart;
             CtxGuard g;
             g.vt = GASFnCall_vftable;

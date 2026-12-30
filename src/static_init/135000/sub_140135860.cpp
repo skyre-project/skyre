@@ -28,17 +28,17 @@ extern "C" long long sub_140135860(UI_homePage* uiHomePage, char flags /* src: G
     }
     BSTArrayBase_dtor_e0ca0((char*)&p->unkF0);
     BSTArrayHeapAllocator_dtor((char*)&p->unkE0);
-    unsigned long long storageBuffer = *(unsigned long long*)&self_->unk98;
+    unsigned long long storageBuffer = *(unsigned long long*)&self_->emptyListsBegin;
     if (storageBuffer) {
-        if (((self_->unkA8 - storageBuffer) & 0xFFFFFFFFFFFFFFFCULL) >= 0x1000) {
+        if (((self_->emptyListsCapacityEnd - storageBuffer) & 0xFFFFFFFFFFFFFFFCULL) >= 0x1000) {
             if ((storageBuffer - *(unsigned long long*)(storageBuffer - 8) - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
             storageBuffer = *(unsigned long long*)(storageBuffer - 8);
         }
         ((void (*)(void*))operator_delete_sized)((void*)storageBuffer);
-        *(unsigned long long*)&self_->unk98 = 0;
-        self_->unkA0 = 0;
-        self_->unkA8 = 0;
+        *(unsigned long long*)&self_->emptyListsBegin = 0;
+        self_->emptyListsEnd = 0;
+        self_->emptyListsCapacityEnd = 0;
     }
     UI_element_dtor((long long*)p);
     if (flags & 1)

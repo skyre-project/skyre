@@ -60,17 +60,17 @@ extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS 
     if (!unk3E8)
         unk3E8 = (Struct_140d271d0*)&loadProcess->stream;
     float gridRect[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    unsigned unk4C = unk3E8->unk4C;
-    int bytesLeft = unk3E8->unk50 - (int)unk4C;
-    unk3E8->unk29 = 0;
+    unsigned unk4C = unk3E8->bufferPosition;
+    int bytesLeft = unk3E8->bufferedSize - (int)unk4C;
+    unk3E8->unusedBitCount = 0;
     if (bytesLeft < 2) {
         GFxStream_PopulateBuffer(unk3E8, 2);
-        unk4C = unk3E8->unk4C;
+        unk4C = unk3E8->bufferPosition;
     }
-    char* unk60 = (char*)unk3E8->unk60;
+    char* unk60 = (char*)unk3E8->buffer;
     int highByte = (int)((unsigned char)unk60[unk4C + 1]) << 8;
     int lowByte = (unsigned char)unk60[unk4C];
-    unk3E8->unk4C = unk4C + 2;
+    unk3E8->bufferPosition = unk4C + 2;
     int characterId = lowByte | highByte;
     GFxStream_ReadRect(unk3E8, gridRect);
     if (GFxStream_IsVerboseParse((char*)unk3E8)) {

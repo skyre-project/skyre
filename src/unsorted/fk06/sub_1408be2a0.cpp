@@ -253,7 +253,7 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* search /* src: GUESS (low) *
             CombatNavmeshSearchT* adjMesh = (CombatNavmeshSearchT*)adjEdge.mesh;
             uint16_t adjTri = adjEdge.tri;
             if (prevMesh != adjMesh || (uint16_t)prevTri != adjTri) {
-                uint16_t* triPtr = (uint16_t*)((Struct_1408be2a0_unk28_el*)adjMesh->unk28)[adjTri].vertexIndices;
+                uint16_t* triPtr = (uint16_t*)((Struct_1408be2a0_unk28_el*)adjMesh->triangles)[adjTri].vertexIndices;
                 float* verts = (float*)adjMesh->unk10;
                 size_t firstOffset = 3ULL * triPtr[0];
                 size_t secondOffset = 3ULL * triPtr[1];

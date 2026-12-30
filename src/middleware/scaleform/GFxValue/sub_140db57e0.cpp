@@ -41,7 +41,7 @@ extern "C" void sub_140db57e0(GASFnCall* fnCall) {
     if (resultValue->T >= 5u)
         GASValue_DropRefs((unsigned char*)fnCall->Result);
     resultValue->T = 5;
-    *(long long*)&resultValue->unk08 = (long long)unk08;
+    *(long long*)&resultValue->payload = (long long)unk08;
     ++unk08->unk10;
     Obj* resultNode = (Obj*)unk08;
     if (--unk08->unk10 == 0)

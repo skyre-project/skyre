@@ -144,12 +144,12 @@ void MovementControllerNPC::ProcessMessages() {
             for (unsigned long long k = n; k; --k, ++od) release(*od);
             this->messagesA.size = 0;
         }
-        BSTArray_CopyTo_992d0(&this->unk170, &locs);
-        LocEntry* ld = (LocEntry*)this->unk170;  // src: GUESS (medium) (pending location array)
+        BSTArray_CopyTo_992d0(&this->warpMessages, &locs);
+        LocEntry* ld = (LocEntry*)this->warpMessages;  // src: GUESS (medium) (pending location array)
         if (ld) {
-            unsigned n = this->unk180;  // src: GUESS (medium) (count of pending locations)
+            unsigned n = this->warpMessageCount;  // src: GUESS (medium) (count of pending locations)
             for (unsigned long long k = n; k; --k, ++ld) BSPathingLocation_dtor_b6ab0(ld);
-            this->unk180 = 0;
+            this->warpMessageCount = 0;
         }
     }
     if (this->actorPtr) {

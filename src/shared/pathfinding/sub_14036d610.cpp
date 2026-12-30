@@ -15,11 +15,11 @@ struct MemG {
 };
 }
 extern "C" void sub_14036d610(Struct_14036d610* self) {
-    MemG arrayGuard = {(char*)&self->unk18};  // src: GUESS (low) guard that frees the array at +0x18 on exit
+    MemG arrayGuard = {(char*)&self->navmeshInfoCount};  // src: GUESS (low) guard that frees the array at +0x18 on exit
     {
-        unsigned* count = &self->unk38;  // src: GUESS (medium) element count of the array at +0x28
+        unsigned* count = &self->portalCount;  // src: GUESS (medium) element count of the array at +0x28
         MemG countGuard = {count};  // src: GUESS (low) guard for the count member
-        long long* elements = (long long*)self->unk28;  // src: GUESS (medium) element buffer
+        long long* elements = (long long*)self->portals;  // src: GUESS (medium) element buffer
         if (elements) {
             if (*count != 0) {
                 unsigned long long remaining = *count;  // src: GUESS (medium) elements left to release
@@ -34,12 +34,12 @@ extern "C" void sub_14036d610(Struct_14036d610* self) {
                     remaining = remaining - 1;
                 } while (remaining != 0);
             }
-            BSScrapArrayAllocator_Deallocate(&self->unk20);
+            BSScrapArrayAllocator_Deallocate(&self->portalArray);
             *count = 0;
         }
     }
-    if (self->unk08 != 0) {
+    if (self->navmeshInfos != 0) {
         BSScrapArrayAllocator_Deallocate(self);
-        self->unk18 = 0;
+        self->navmeshInfoCount = 0;
     }
 }

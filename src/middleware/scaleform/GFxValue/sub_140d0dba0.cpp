@@ -58,7 +58,7 @@ extern "C" long long sub_140d0dba0(GASValue* self, GASEnvironment* environment, 
     GASValue_DropRefs(self);
     Struct_140d0dba0_result* result = (Struct_140d0dba0_result*)joinedNode;
     self->T = 5;
-    self->unk08 = result;
+    self->payload = result;
     ++result->unk10;
     if (--joinedNode->unk10 == 0)
         return ((long long (*)(Obj*))GASStringNode_ReleaseNode)((Obj*)joinedNode);

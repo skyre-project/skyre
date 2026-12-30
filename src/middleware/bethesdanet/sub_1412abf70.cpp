@@ -3,15 +3,15 @@
 #include "types/Struct_1412817b0.h"
 extern "C" long long sub_1412abf70(Struct_1412817b0* p) {
     try {
-        void (*f)(void*) = *(void (**)(void*))(&p->unk88);
+        void (*f)(void*) = *(void (**)(void*))(&p->answerDeleter);
         if (f)
-            f(p->unk80);
-        p->unk80 = 0;
-        long long (*g)(void*) = *(long long (**)(void*))(&p->unk10);
+            f(p->answer);
+        p->answer = 0;
+        long long (*g)(void*) = *(long long (**)(void*))(&p->functionDeleter);
         long long r = 0;
         if (g)
-            r = g(p->unk08);
-        p->unk08 = 0;
+            r = g(p->function);
+        p->function = 0;
         return r;
     } catch (...) {
         throw;

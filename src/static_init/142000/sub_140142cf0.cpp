@@ -10,9 +10,9 @@ extern "C" char DAT_141b5b570[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140142cf0(UI_ScrollingList* self, char freeFlag /* src: GUESS (medium) */) {
   *(void**)self = (void*)UI_ScrollingList_vftable;
-  char* entriesBuf = (char*)self->unkA0;
+  char* entriesBuf = (char*)self->entriesBegin;
   if (entriesBuf) {
-    unsigned long long d = ((unsigned long long)self->unkB0 - (unsigned long long)entriesBuf) & ~7ULL;
+    unsigned long long d = ((unsigned long long)self->entriesCapacityEnd - (unsigned long long)entriesBuf) & ~7ULL;
     if (d >= 0x1000) {
       unsigned long long h = *(unsigned long long*)(entriesBuf - 8);
       if ((unsigned long long)(entriesBuf - h - 8) > 0x1F)
@@ -20,9 +20,9 @@ extern "C" void* sub_140142cf0(UI_ScrollingList* self, char freeFlag /* src: GUE
       entriesBuf = (char*)h;
     }
     ((void (*)(void*))operator_delete_sized)(entriesBuf);
-    self->unkA0 = 0;
-    self->unkA8 = 0;
-    self->unkB0 = 0;
+    self->entriesBegin = 0;
+    self->entriesEnd = 0;
+    self->entriesCapacityEnd = 0;
   }
   self->UI_element::Destruct();
   if (freeFlag & 1)

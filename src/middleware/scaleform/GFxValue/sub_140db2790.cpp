@@ -45,7 +45,7 @@ extern "C" Struct_140d0cbf0* sub_140db2790(GASFnCall* fnCall) {
         GASValue_DropRefs(resultValue);
     resultValue->T = 5;
     Struct_140d0cbf0* result = (Struct_140d0cbf0*)*lowercaseText;
-    resultValue->unk08 = result;
+    resultValue->payload = result;
     ++result->unk10;
     Obj* lowerNode = (Obj*)lowerHolder;
     if ((lowerHolder->unk10)-- == 1)

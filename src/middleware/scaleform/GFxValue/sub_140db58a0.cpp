@@ -23,6 +23,6 @@ extern "C" void sub_140db58a0(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->T = 2;
-    *(char*)&resultValue->unk08 = unk08;
+    *(char*)&resultValue->payload = unk08;
     GASValue_dtor(buffer);
 }

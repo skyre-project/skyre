@@ -17,9 +17,9 @@ extern "C" void* ByteBuffer_ReserveAdvance(void* self, void* out, unsigned int n
 extern "C" void* sub_14055ebd0(Struct_14055ebd0* owner /* src: GUESS (low) */, Opaque_14055ebd0_src* src /* src: GUESS (medium) */) {
     char slotBuf[24];  // src: GUESS (medium) scratch buffer for the resolver
     Struct_14055f110* slot = (Struct_14055f110*)ByteBuffer_ReserveAdvance(owner, slotBuf, 0x10);  // src: GUESS (medium)
-    void* base = slot->unk00;  // src: GUESS (medium)
+    void* base = slot->buffer;  // src: GUESS (medium)
     if (base) {
-        Opaque_14055ebd0_dest* dest = (Opaque_14055ebd0_dest*)((char*)*(void**)base + slot->unk08);  // src: GUESS (medium)
+        Opaque_14055ebd0_dest* dest = (Opaque_14055ebd0_dest*)((char*)*(void**)base + slot->offset);  // src: GUESS (medium)
         _mm_storeu_ps((float*)dest, _mm_loadu_ps((const float*)src));
         return dest;  // src: GUESS (low)
     }

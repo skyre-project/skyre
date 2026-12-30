@@ -20,7 +20,7 @@ extern "C" void sub_140dba430(GASFnCall* fnCall) {
         double milliseconds = *(long long*)timePtr;
         if ((unsigned char)(char)resultValue->T >= 5)
             GASValue_DropRefs((unsigned char*)resultValue);
-        *(double*)&resultValue->unk08 = milliseconds;
+        *(double*)&resultValue->payload = milliseconds;
         resultValue->T = 3;
     } else {
         return GASFnCall_ThisPtrError((char*)fnCall, str_Date, 0, 0);

@@ -19,33 +19,33 @@ extern "C" void* crt_memcpy(void*, const void*, unsigned __int64);  // 1415a97ec
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14118b5d0(GVClass_141ab7768* self /* src: GUESS (medium) */, int startVertex /* src: GUESS (medium) */, int lastIndex /* src: GUESS (medium) */) {
     unsigned one = 1;
-    if (self->unkC0 && self->unk6A0) {
-        if (self->unkC8 != one) {
-            self->unkC8 = one;
-            ((void (*)(void*, void*))(*(ID3D11DeviceContext_vtbl**)self->unk498)->IASetInputLayout)(self->unk498, self->unkF0);
+    if (self->isInitialized && self->vertexData) {
+        if (self->inputLayoutIndex != one) {
+            self->inputLayoutIndex = one;
+            ((void (*)(void*, void*))(*(ID3D11DeviceContext_vtbl**)self->deviceContext)->IASetInputLayout)(self->deviceContext, self->basicInputLayout);
         }
-        unsigned unk618 = self->unk618 ? 7u : one;
-        if ((unsigned int)self->unkCC != unk618) {
-            void* unk498 = self->unk498;
-            self->unkCC = unk618;
+        unsigned unk618 = self->worldMatrix ? 7u : one;
+        if ((unsigned int)self->vertexShaderIndex != unk618) {
+            void* unk498 = self->deviceContext;
+            self->vertexShaderIndex = unk618;
             ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)unk498)->VSSetShader)(unk498, ((void**)((Struct_14118b5d0_self_h*)self)->unk148)[(unsigned long long)unk618], 0, 0);
         }
         GRendererD3D1x_FillStyle_Apply(&self->unk858, self);
-        GRendererD3D1xImpl_ApplyMatrix(self, &self->unk51C);
-        ((void (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)self->unk498)->UpdateSubresource)(self->unk498, self->unk1B8, 0, 0, &self->unk1C0, 0, 0);
+        GRendererD3D1xImpl_ApplyMatrix(self, &self->currentMatrix);
+        ((void (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)self->deviceContext)->UpdateSubresource)(self->deviceContext, self->vertexConstantBuffer, 0, 0, &self->vertexConstants, 0, 0);
         unsigned count = lastIndex + 1;
-        void* p = D3D1xRenderer_LockVertices(&self->unk688, count, self->unk6B4);
+        void* p = D3D1xRenderer_LockVertices(&self->primitiveDevice, count, self->vertexSize);
         if (p) {
             crt_memcpy(p,
-                       (const char*)self->unk6A0 + (unsigned)(startVertex * (int)self->unk6B4),
-                       count * self->unk6B4);
-            (*(void (**)(void*, void*, int))(*(char**)self->unk690 + 0x78))(self->unk690, self->unk6C8, 0);
-            (*(void (**)(void*, int, int, void*, void*, void*))(*(char**)self->unk690 + 0x90))(
-                self->unk690, 0, 1, &self->unk6C8, &self->unk6F8, &self->unk6EC);
-            ((void (*)(void*, int))(*(ID3D11DeviceContext_vtbl**)self->unk498)->IASetPrimitiveTopology)(self->unk498, 3);
-            ((void (*)(void*, unsigned, unsigned))(*(ID3D11DeviceContext_vtbl**)self->unk498)->Draw)(self->unk498, count, self->unk6F0);
+                       (const char*)self->vertexData + (unsigned)(startVertex * (int)self->vertexSize),
+                       count * self->vertexSize);
+            (*(void (**)(void*, void*, int))(*(char**)self->primitiveContext + 0x78))(self->primitiveContext, self->vertexBuffer, 0);
+            (*(void (**)(void*, int, int, void*, void*, void*))(*(char**)self->primitiveContext + 0x90))(
+                self->primitiveContext, 0, 1, &self->vertexBuffer, &self->vertexBufferStride, &self->vertexBufferOffset);
+            ((void (*)(void*, int))(*(ID3D11DeviceContext_vtbl**)self->deviceContext)->IASetPrimitiveTopology)(self->deviceContext, 3);
+            ((void (*)(void*, unsigned, unsigned))(*(ID3D11DeviceContext_vtbl**)self->deviceContext)->Draw)(self->deviceContext, count, self->startVertex);
             self->unk66C += lastIndex;
-            ++self->unk670;
+            ++self->drawCount;
         }
     }
 }

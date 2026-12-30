@@ -10,12 +10,12 @@ extern "C" void hkpMoppCodeGenerator_addCommand16(void*, unsigned, unsigned);  /
 extern "C" long long sub_14112e380(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, unsigned offset /* src: GUESS (medium) */, short count /* src: GUESS (medium) */) {
     char highByte = count >> 8;
     hkpMoppCodeGenerator* unk20 = (hkpMoppCodeGenerator*)(char*)self->unk20;
-    *(char*)((char*)unk20->unk18 - (int)(unk20->unk14)++ + unk20->unk10 - 1) = count;
-    if (unk20->unk14 >= unk20->unk10)
+    *(char*)((char*)unk20->codeBuffer - (int)(unk20->codeSize)++ + unk20->bufferSize - 1) = count;
+    if (unk20->codeSize >= unk20->bufferSize)
         hkpMoppCodeGenerator_resize(unk20);
     hkpMoppCodeGenerator* object = (hkpMoppCodeGenerator*)(char*)self->unk20;
-    *(char*)((char*)object->unk18 - (int)(object->unk14)++ + object->unk10 - 1) = highByte;
-    if (object->unk14 >= object->unk10)
+    *(char*)((char*)object->codeBuffer - (int)(object->codeSize)++ + object->bufferSize - 1) = highByte;
+    if (object->codeSize >= object->bufferSize)
         hkpMoppCodeGenerator_resize(object);
     hkpMoppCodeGenerator_addCommand16((char*)self->unk20, 0xD, offset);
     return 5;

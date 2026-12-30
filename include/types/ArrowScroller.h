@@ -75,7 +75,7 @@ static_assert(offsetof(ArrowScroller, left) == 0x0C, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, top) == 0x10, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, right) == 0x14, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, bottom) == 0x18, "ArrowScroller layout");
-static_assert(offsetof(ArrowScroller, unk20) == 0x20, "ArrowScroller layout");
+static_assert(offsetof(ArrowScroller, viewport) == 0x20, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, unk28) == 0x28, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, button3) == 0x30, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, childrenBegin) == 0x38, "ArrowScroller layout");

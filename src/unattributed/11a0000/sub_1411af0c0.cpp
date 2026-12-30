@@ -36,7 +36,7 @@ extern "C" void sub_1411af0c0(Struct_141196a30* png_ptr /* src: GUESS (high) */,
         if (color_type == 3)
             max_bits = 8;
         else
-            max_bits = png_ptr->unk258;
+            max_bits = png_ptr->bitDepth;
 
         if (sbit->red == 0 || sbit->red > max_bits ||
             sbit->green == 0 || sbit->green > max_bits ||
@@ -49,7 +49,7 @@ extern "C" void sub_1411af0c0(Struct_141196a30* png_ptr /* src: GUESS (high) */,
         buf[2] = sbit->blue;
         size = 3;
     } else {
-        if (sbit->gray == 0 || sbit->gray > png_ptr->unk258) {
+        if (sbit->gray == 0 || sbit->gray > png_ptr->bitDepth) {
             png_warning_a16f0((PngReadContext*)png_ptr, "Invalid sBIT depth specified");
             return;
         }
@@ -58,7 +58,7 @@ extern "C" void sub_1411af0c0(Struct_141196a30* png_ptr /* src: GUESS (high) */,
     }
 
     if (color_type & 4) {
-        if (sbit->alpha == 0 || sbit->alpha > png_ptr->unk258) {
+        if (sbit->alpha == 0 || sbit->alpha > png_ptr->bitDepth) {
             png_warning_a16f0((PngReadContext*)png_ptr, "Invalid sBIT depth specified");
             return;
         }
@@ -77,7 +77,7 @@ extern "C" void sub_1411af0c0(Struct_141196a30* png_ptr /* src: GUESS (high) */,
             png_write_data_a1850((char*)png_ptr, buf, size);
         }
         uint8_t crc_buf[4];  // src: GUESS (medium)
-        png_save_uint_32(crc_buf, png_ptr->unk238);
+        png_save_uint_32(crc_buf, png_ptr->crc);
         png_write_data_a1850((char*)png_ptr, crc_buf, 4);
     }
 }

@@ -10,11 +10,11 @@ extern "C" void operator_delete_sized(void* self, unsigned size);  // 1415a743c
 extern "C" void* sub_14135d770(Struct_141328320* self, char flags) {
     try {
         self->unk00 = bnet_Mods_ListCollectionRequest_Base_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (fn)
-            fn(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            fn(self->callback);
+        self->callback = 0;
+        bnet_TextBuffers_Clear((void**)&self->jsonWriter);
         bnet_Request_dtor_283c0((char*)self);
         if (flags & 1)
             operator_delete_sized(self, 0x23040);

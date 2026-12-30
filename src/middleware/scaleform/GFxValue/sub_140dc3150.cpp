@@ -91,7 +91,7 @@ extern "C" char sub_140dc3150(GASFnCall* fnCall) {
                     ((long long (*)(void*))GASValue_DropRefs)(resultValue);
                 resultValue->T = 5;
                 Struct_140dc3150_v15* unk18 = characterHandle->targetPath;
-                resultValue->unk08 = unk18;
+                resultValue->payload = unk18;
                 ++unk18->refCount;
                 return GRefCountNTSImpl_Release(unk08);
             } else {

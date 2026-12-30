@@ -192,7 +192,7 @@ __forceinline void PlaceElements(const Struct_14160f530_line& line) {
         const float left = line.unk04[0];
         const UI_Text* first = line.unk28.first[0];  // retail measures the first one for all of them
         Size size;
-        MeasureTextExtent(g_pGFxDrawTextManager, &size, ui::ShownText(first), first->right - first->left, &first->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, &size, ui::ShownText(first), first->right - first->left, &first->textColor);
         const float rect[4] = {left, top, right, size.height + top};
         ui::Slots(line.unk28.first[i])->SetRect(rect);
     }

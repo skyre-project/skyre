@@ -75,9 +75,9 @@ __forceinline msvc::String TextBeforeCursor(const Struct_141610fb0_field* field)
 
 // One line, as it is, in letters of size 60.
 __forceinline void SetStyle(UI_Text* label) {
-    if (label->unkE0) {
+    if (label->isUpperCase) {
         ui::DropLayout(label);
-        label->unkE0 = 0;
+        label->isUpperCase = 0;
     }
     if (label->unkBA) {
         ui::DropLayout(label);
@@ -101,7 +101,7 @@ extern "C" int sub_141610fb0(const Struct_141610fb0_field* field /* src: GUESS (
     SetStyle(label);
 
     float size[2];  // src: GUESS (high)
-    MeasureTextExtent(g_pGFxDrawTextManager, size, ui::ShownText(label), label->right - label->left, &label->unk98);
+    MeasureTextExtent(g_pGFxDrawTextManager, size, ui::ShownText(label), label->right - label->left, &label->textColor);
     const int x = (int)size[0];  // src: GUESS (high)
     label->Destruct_1415f4d50();
     if (before.capacity >= 16)

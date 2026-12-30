@@ -9,8 +9,8 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void sub_140cbfef0(hkPackfileData* self, char* classReg) {
     if (classReg)
         hkReferencedObject_AddReference(classReg);
-    RefObj* v = (RefObj*)self->unk48;
+    RefObj* v = (RefObj*)self->classNameRegistry;
     if (v)
         hkReferencedObject_RemoveReference(v);
-    self->unk48 = classReg;
+    self->classNameRegistry = classReg;
 }

@@ -7,9 +7,9 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" int GFxGlyphRasterCache_ComputeUsedArea(void*);  // 140e9ee40
 
 extern "C" int sub_140e6ecd0(GFxFontCacheManagerImpl* self) {
-    char* cs = (char*)&self->unkEB0;
+    char* cs = (char*)&self->lock;
     EnterCriticalSection(cs);
-    int r = GFxGlyphRasterCache_ComputeUsedArea(&self->unk90);
+    int r = GFxGlyphRasterCache_ComputeUsedArea(&self->glyphRasterCache);
     LeaveCriticalSection(cs);
     return r;
 }

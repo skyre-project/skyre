@@ -42,12 +42,12 @@ extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** sessi
     Struct_14134dc00* self = (Struct_14134dc00*)object;
     bnet_Request_ctor_d39a0(object, 1, DAT_1420d6110, 0, 0, 0);
     self->unk00 = bnet_Account_QueryByEmailRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = ownedSlot[0];
-    self->unk23030 = ownedSlot[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = ownedSlot[0];
+    self->callbackDeleter = ownedSlot[1];
     ownedSlot[0] = 0;
     ownedSlot[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_bd880(object);
     const wchar_t* contentType = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&contentType);

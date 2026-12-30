@@ -105,7 +105,7 @@ extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* o
         return 1;
     }
     case 0x1c:
-        bl = (unsigned char)(self->unk348 >> 5) & 1;
+        bl = (unsigned char)(self->frameFlags >> 5) & 1;
         goto flag;
     case 0x21:
         bl = self->FocusEnabled;
@@ -174,7 +174,7 @@ extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* o
         Struct_140d62090_m* m = (Struct_140d62090_m*)getMovie((char*)self);
         if (m->globalContext->unk558 != 1)
             return 0;
-        bl = (unsigned char)(self->unkE8 >> 0xb) & 1;
+        bl = (unsigned char)(self->stateFlags >> 0xb) & 1;
     flag:
         GASValue_DropRefs(out);
         out[0] = 2;

@@ -12,10 +12,10 @@ extern "C" char DAT_141a2c6b8[];
 extern "C" GVClass_141a2c670* sub_140d6aa50(GVClass_141a2c670* self, long long* ctx, char* ref) {
     GASObject_ctor_10ff0((Obj*)self, (void**)ctx);
     *(void**)self = GASArrayObject_vftable;
-    self->unk68 = 0;
+    self->log = 0;
     self->unk20 = GASArrayObject_vftable_GASObjectInterface;
-    self->unk70 = 0;
-    self->unk78 = 0;
+    self->elements = 0;
+    self->elementCount = 0;
     self->unk80 = 0;
     GStringLH_ctor_fd1b0(&self->unk88);
     self->unk90 = 0;

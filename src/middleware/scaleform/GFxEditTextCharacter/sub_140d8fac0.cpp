@@ -52,7 +52,7 @@ extern "C" long long GRefCountNTSImpl_Release(char* a);  // 140cf3270
 extern "C" char DAT_141a273a8[];
 
 extern "C" long long sub_140d8fac0(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
-    Struct_140d8fac0_current* current = (Struct_140d8fac0_current*)self->unk118;  // src: GUESS (low)
+    Struct_140d8fac0_current* current = (Struct_140d8fac0_current*)self->textDocView;  // src: GUESS (low)
     Struct_140d8fac0_loader* loader = (Struct_140d8fac0_loader*)current->loader;  // src: GUESS (low)
     if (loader) {
         Struct_140d8fac0_refObj* refObj = (Struct_140d8fac0_refObj*)loader->unk28;  // src: GUESS (low)

@@ -262,7 +262,7 @@ float ItemChange::GetItemBaseCharge() {
     InventoryEntryData* self = (InventoryEntryData*)this;
     // args[0] is the form, args[1] points at a slot whose first value is passed as b
     Struct_140228200* entry = (Struct_140228200*)((void**)self)[1];  // src: GUESS (low)
-    BaseExtraList* enchantment = (BaseExtraList*)(entry ? entry->unk00 : 0);  // src: GUESS (low)
+    BaseExtraList* enchantment = (BaseExtraList*)(entry ? entry->extraList : 0);  // src: GUESS (low)
     return (float)(unsigned short)((unsigned (*)(void* form, BaseExtraList* b))TESEnchantableForm_GetFormBaseCharge)(((void**)self)[0], enchantment);
 }
 
@@ -272,7 +272,7 @@ TESForm* ItemChange::GetItemOwnership() {
     InventoryEntryData* self = (InventoryEntryData*)this;
     Struct_140228200* head = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) list head node
     if (head) {
-        TESObjectREFR* item = (TESObjectREFR*)(head->unk00);  // src: GUESS (medium) first list element
+        TESObjectREFR* item = (TESObjectREFR*)(head->extraList);  // src: GUESS (medium) first list element
         if (item) {
             if (((ExtraDataList*)item)->GetOwner()) return ((ExtraDataList*)item)->GetOwner();
         }
@@ -317,10 +317,10 @@ unsigned char ItemChange::IsMatchingQuestItem(long long owner /* src: GUESS (low
         }
 
         s64 savedBuf = anchor.buf;  // src: GUESS (low) (scratch buffer pointer, checked at the end)
-        for (Struct_140228200* node = (Struct_140228200*)self->extraLists; node; node = node->unk08) {
-            if (!node->unk00)
+        for (Struct_140228200* node = (Struct_140228200*)self->extraLists; node; node = node->next) {
+            if (!node->extraList)
                 break;
-            ExtraAliasInstanceArray* obj = (ExtraAliasInstanceArray*)ExtraDataList_GetExtraAliasInstanceArray((long long)node->unk00);
+            ExtraAliasInstanceArray* obj = (ExtraAliasInstanceArray*)ExtraDataList_GetExtraAliasInstanceArray((long long)node->extraList);
             savedBuf = anchor.buf;
             if (obj && obj->aliases.size) {
                 long long arr = (long long)obj->aliases.data;
@@ -373,8 +373,8 @@ void ItemChange::InitLoadGame(Struct_140178f70* obj /* src: GUESS (low) */) {
     InventoryEntryData* self = (InventoryEntryData*)this;
     Struct_140228200* entry = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) list head at +8
     while (entry) {
-        if (entry->unk00) ExtraDataList_InitLoadGame(entry->unk00, obj);
-        entry = entry->unk08;
+        if (entry->extraList) ExtraDataList_InitLoadGame(entry->extraList, obj);
+        entry = entry->next;
     }
 }
 

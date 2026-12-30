@@ -71,12 +71,12 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUESS (low) */, long long* groupName /* src: GUESS (medium) */, SP* callback /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(result, 10, str_ugcmodsV1PartnerVerifiedCreator, 1, 0, 0);
     result->unk00 = bnet_Mods_VerifiedCreatorCheckRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&result->unk21FB8);
-    result->unk23028 = callback->p;
-    result->unk23030 = callback->c;
+    JsonWriter_ctor_ffec0(&result->jsonWriter);
+    result->callback = callback->p;
+    result->callbackDeleter = callback->c;
     callback->p = 0;
     callback->c = 0;
-    result->unk23038 = 0;
+    result->error = 0;
     bnet_Request_AddAgentHeader_71570((char*)result);
     void* acceptType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)result, wstr_Accept, &acceptType);
@@ -92,8 +92,8 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     bnet_Request_AddSessionToken((Client*)result, tmp, 0);
     bnet_Request_AddHeader_d4050(result, str_ApplicationJson);
     if (bnet_IsNullOrEmpty((char*)*groupName)) {
-        *(long long*)&result->unk23038 = 0x1000000000001LL;
-        Struct_141371210_rbx* rbx = (Struct_141371210_rbx*)result->unk23028;
+        *(long long*)&result->error = 0x1000000000001LL;
+        Struct_141371210_rbx* rbx = (Struct_141371210_rbx*)result->callback;
         if (rbx->errorLength == 0) {
             *(void**)&rbx->errorLength = 0;
             ((char*)rbx)[0x2b8] = 0;
@@ -101,11 +101,11 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
             FixedString_Append_8baf0((char*)&rbx->errorText, str_InvalidProductGroup, n);
         }
     } else {
-        JsonWriter_BeginObject((char*)&result->unk21FB8);
-        JsonWriter_BeginObject_Named((char*)&result->unk21FB8, str_application);
-        JsonWriter_WriteTextMember(&result->unk21FB8, str_productGroup, (void*)*groupName);
-        JsonWriter_EndObject((Q*)&result->unk21FB8);
-        JsonWriter_EndObject((Q*)&result->unk21FB8);
+        JsonWriter_BeginObject((char*)&result->jsonWriter);
+        JsonWriter_BeginObject_Named((char*)&result->jsonWriter, str_application);
+        JsonWriter_WriteTextMember(&result->jsonWriter, str_productGroup, (void*)*groupName);
+        JsonWriter_EndObject((Q*)&result->jsonWriter);
+        JsonWriter_EndObject((Q*)&result->jsonWriter);
     }
     Struct_141371210_v11* controlBlock = (Struct_141371210_v11*)object->c;
     if (controlBlock) {

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141184550_target) == 0x1C7, "Struct_141184550_target
 
 extern "C" void sub_141184550(GFxDrawTextImpl* task /* src: GUESS (high) */,
                               unsigned char enable /* src: GUESS (medium) (true sets the bit, false clears it) */) {
-    Struct_141184550_target* target = (Struct_141184550_target*)task->unk18;
+    Struct_141184550_target* target = (Struct_141184550_target*)task->docView;
     if (enable)
         target->unk1C6 |= 0x04;
     else

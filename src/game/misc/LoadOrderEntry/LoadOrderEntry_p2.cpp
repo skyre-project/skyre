@@ -130,14 +130,14 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     vecTmp = _mm_load_si128((const __m128i*)kVec4_0_0_1_1);
     this->Construct(parent, 0, (const float*)&vecTmp);
     *(char**)this = LoadOrderEntry_vftable;
-    this->unkB0 = 0;
+    this->highlightTexture = 0;
     this->unkB8 = 0;
     this->unkC0 = 0;
     this->unkC8 = 0;
     *(unsigned int*)&this->unkD0 = 0;
     sub_1416007d0(this);
-    *(char**)&this->unkA0 = data;
-    this->unkA8 = 0;
+    *(char**)&this->content = data;
+    this->ownsContent = 0;
 
     char* nameChars = (char*)nameSrc;  // src: GUESS (medium) inline or heap chars of name
     if (((Struct_141601360_nameSrc*)nameSrc)->capacity >= 0x10)
@@ -168,20 +168,20 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     *(u64*)&this->left = 0;
     this->right = 1855.0f;
     this->bottom = 260.0f;
-    this->unk98 = 0;
+    this->isHighlighted = 0;
 
     _mm_storeu_si128((__m128i*)&barText.size, _mm_load_si128((const __m128i*)kInt4_0_0_f_0));
     barText.inl[0] = 0;
-    int versionVal = *(int*)&this->unkA0->unkB0;  // src: GUESS (medium) version as int
+    int versionVal = *(int*)&this->content->unkB0;  // src: GUESS (medium) version as int
     float versionF = versionVal;  // src: GUESS (medium) version as float
     MemoryStats_FormatSize(&barText, versionF * 0.0009765625f, versionF * 9.5367432e-07f, versionF * 9.3132257e-10f,
                            (double)versionVal * 9.094947017729282e-13, versionVal);
 
-    Struct_1415fff20* labelChars = this->unkA0;  // src: GUESS (medium) label characters
+    Struct_1415fff20* labelChars = this->content;  // src: GUESS (medium) label characters
     if ((u64)labelChars->unk18 >= 0x10)
         labelChars = labelChars->unk00;
-    UIComponent_SetLabelText((char*)this->unk58, (char*)labelChars);
-    UI_Text_SetText((char*)this->unk60, &barText);
+    UIComponent_SetLabelText((char*)this->titleText, (char*)labelChars);
+    UI_Text_SetText((char*)this->sizeText, &barText);
 
     _mm_storeu_si128((__m128i*)&joined.size, _mm_load_si128((const __m128i*)kInt4_0_0_f_0));
     joined.inl[0] = 0;
@@ -196,12 +196,12 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     while (suffix[suffixLen]);
     std_string_append_14530((u64*)&joined, suffix, suffixLen);
     std_string_append_14530((u64*)&joined, str_Char29, 1);
-    UI_Text_SetText((char*)this->unk68, &joined);
+    UI_Text_SetText((char*)this->versionText, &joined);
 
-    Struct_141601360_subLabelChars* subLabelChars = (Struct_141601360_subLabelChars*)&this->unkA0->unk20;  // src: GUESS (medium) sub-label chars
+    Struct_141601360_subLabelChars* subLabelChars = (Struct_141601360_subLabelChars*)&this->content->unk20;  // src: GUESS (medium) sub-label chars
     if ((u64)subLabelChars->capacity >= 0x10)
         subLabelChars = subLabelChars->next;
-    UIComponent_SetLabelText((char*)this->unk70, (char*)subLabelChars);
+    UIComponent_SetLabelText((char*)this->descriptionText, (char*)subLabelChars);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -210,13 +210,13 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
         bar1->Construct(this);
         *(char**)bar1 = UI_image3_vftable;
     }
-    this->unk90 = bar1;
+    this->highlightImage = bar1;
 
     UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (medium) list node search
     while (node && node->id != 0xC)
         node = node->next;
     u64 nodeVal = node ? (u64)node->data : 0;  // src: GUESS (medium) rect source value
-    *(u64*)&bar1->unkB0 = nodeVal;
+    *(u64*)&bar1->picture = nodeVal;
 
     float barY = 50.0f;  // src: GUESS (medium) bar Y
     float rectX = 50.0f;  // src: GUESS (medium) rect X
@@ -230,20 +230,20 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     *(float*)((char*)&vecTmp + 0xc) = rectY;
     bar1->vf8(&vecTmp);
 
-    ((Struct_141601360_unk90*)this->unk90)->unk59 = 1;
-    UI_image* bar1Cur = (UI_image*)this->unk90;  // src: GUESS (medium) first bar
-    *(unsigned int*)&bar1Cur->unk70 = 0x3E99999A;
-    *(unsigned int*)&bar1Cur->unk78 = 0x3E99999A;
-    *(unsigned int*)&bar1Cur->unk80 = 0x3E99999A;
-    *(unsigned int*)&bar1Cur->unk88 = 0x3E99999A;
-    bar1Cur = (UI_image*)this->unk90;
-    *(unsigned int*)&bar1Cur->unk6C = 0x41A00000;
-    *(unsigned int*)&bar1Cur->unk74 = 0x41A00000;
-    *(unsigned int*)&bar1Cur->unk7C = 0x41A00000;
-    *(unsigned int*)&bar1Cur->unk84 = 0x41A00000;
+    ((Struct_141601360_unk90*)this->highlightImage)->unk59 = 1;
+    UI_image* bar1Cur = (UI_image*)this->highlightImage;  // src: GUESS (medium) first bar
+    *(unsigned int*)&bar1Cur->leftBorderInPicture = 0x3E99999A;
+    *(unsigned int*)&bar1Cur->topBorderInPicture = 0x3E99999A;
+    *(unsigned int*)&bar1Cur->rightBorderInPicture = 0x3E99999A;
+    *(unsigned int*)&bar1Cur->bottomBorderInPicture = 0x3E99999A;
+    bar1Cur = (UI_image*)this->highlightImage;
+    *(unsigned int*)&bar1Cur->leftBorder = 0x41A00000;
+    *(unsigned int*)&bar1Cur->topBorder = 0x41A00000;
+    *(unsigned int*)&bar1Cur->rightBorder = 0x41A00000;
+    *(unsigned int*)&bar1Cur->bottomBorder = 0x41A00000;
 
     vecTmp = _mm_load_si128((const __m128i*)kVec4_0_0_1855_260);
-    UI_image3* bar1Cur2 = (UI_image3*)this->unk90;  // src: GUESS (medium) first bar
+    UI_image3* bar1Cur2 = (UI_image3*)this->highlightImage;  // src: GUESS (medium) first bar
     if (*(char**)bar1Cur2 == UI_image3_vftable) {
         *(u64*)&bar1Cur2->left = 0;
         bar1Cur2->right = 1855.0f;
@@ -259,11 +259,11 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
         bar2->Construct(this);
         *(char**)bar2 = UI_image3_vftable;
     }
-    this->unk78 = bar2;
+    this->previewImage = bar2;
 
-    UIImageTextureSlot* bar2Src = (UIImageTextureSlot*)RecordCache_GetTexture(((Struct_141601360_unkA0*)this->unkA0)->textureKey);  // src: GUESS (medium) rect source
-    UI_image* bar2Cur = this->unk78;  // src: GUESS (medium) second bar
-    bar2Cur->unkB0 = bar2Src;
+    UIImageTextureSlot* bar2Src = (UIImageTextureSlot*)RecordCache_GetTexture(((Struct_141601360_unkA0*)this->content)->textureKey);  // src: GUESS (medium) rect source
+    UI_image* bar2Cur = this->previewImage;  // src: GUESS (medium) second bar
+    bar2Cur->picture = bar2Src;
     float barH = 50.0f;  // src: GUESS (medium) bar height
     if (bar2Src) {
         barH = bar2Src->height;
@@ -275,7 +275,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     bar2Cur->vf8(&vecTmp);
 
     vecTmp = _mm_load_si128((const __m128i*)kVec4_5_0_467_260);
-    UI_image* bar2Cur2 = this->unk78;  // src: GUESS (medium) second bar
+    UI_image* bar2Cur2 = this->previewImage;  // src: GUESS (medium) second bar
     if (*(char**)bar2Cur2 == UI_image3_vftable) {
         *(u64*)&bar2Cur2->left = 0x40A00000;
         bar2Cur2->right = 467.0f;

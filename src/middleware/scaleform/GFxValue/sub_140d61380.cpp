@@ -231,7 +231,7 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
             if (resultSlot->T >= 5u)
                 GASValue_DropRefs(resultSlot);
             resultSlot->T = 5;
-            resultSlot->unk08 = s;
+            resultSlot->payload = s;
             int rc = s->refCount;
             s->refCount = rc;
             if (!rc)

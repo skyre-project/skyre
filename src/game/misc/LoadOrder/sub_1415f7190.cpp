@@ -5,10 +5,10 @@
 extern "C" long long ScrollBar_ScrollToNextStep(void* p);  // 1415ea640
 
 extern "C" long long sub_1415f7190(LoadOrder* self /* src: GUESS (high) */) {
-    unsigned int state = (unsigned int)self->unk70;  // src: GUESS (medium) dispatch selector, unk70 as unsigned
+    unsigned int state = (unsigned int)self->focusedPart;  // src: GUESS (medium) dispatch selector, unk70 as unsigned
     if (state == 1)
-        return ScrollBar_ScrollToNextStep(self->unk98);
-    if (self->unk88)
+        return ScrollBar_ScrollToNextStep(self->descriptionBox);
+    if (self->isMovingEntry)
         return self->loadOrderBox->MoveSelectedEntryDown();
     if (!state) {
         self->loadOrderBox->MoveFocusNext();

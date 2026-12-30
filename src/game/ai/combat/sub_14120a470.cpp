@@ -16,8 +16,8 @@ extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* se
 extern "C" long long sub_14120a470(BSPathingRequest* self, Struct_141204a20* container /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */) {
     if (container->lastLoadedVirtualNodeIndex != (int)index)
         return 0;
-    char* recordBase = (char*)&container->unk10;  // src: GUESS (low)
-    if (container->unk08 >= 0)
+    char* recordBase = (char*)&container->virtualNodes;  // src: GUESS (low)
+    if (container->virtualNodeCapacity >= 0)
         recordBase = *(char**)recordBase;
     float* record = (float*)&((Struct_1408e0290_a1_el*)recordBase)[(unsigned long long)index];  // src: GUESS (medium)
     float dx = pos[0] - record[0];  // src: GUESS (medium)

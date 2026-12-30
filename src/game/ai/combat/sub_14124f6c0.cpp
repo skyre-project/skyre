@@ -47,8 +47,8 @@ extern "C" bool sub_14124f6c0(Struct_14124b080* ctx /* src: GUESS (low) */, unsi
     centroid[1] = ((vB[1] + vA[1]) + vC[1]) * 0.33333001f;
     centroid[2] = ((vB[2] + vA[2]) + vC[2]) * 0.33333001f;
     dz = 0.0f;
-    for (unsigned r = 0; r < ctx->unk20; ++r) {  // src: GUESS (medium) record loop index
-        unsigned short* entry = (((unsigned short**)ctx->unk10))[r];  // src: GUESS (medium) record index entry
+    for (unsigned r = 0; r < ctx->cutVertexCount; ++r) {  // src: GUESS (medium) record loop index
+        unsigned short* entry = (((unsigned short**)ctx->cutVertices))[r];  // src: GUESS (medium) record index entry
         float* recVerts = (float*)ctx->navmesh->vertices.data;  // src: GUESS (medium) vertex array base
         unsigned vk = *entry;  // src: GUESS (medium) vertex index of record
         recPos[0] = recVerts[3 * vk];
@@ -58,12 +58,12 @@ extern "C" bool sub_14124f6c0(Struct_14124b080* ctx /* src: GUESS (low) */, unsi
             continue;  // skip the triangle's own vertices
         if (!BSNavmeshMath_IsPointInsideTriangle(vA, vB, vC, recPos, &dz, 3.4028234663852886e+38f, 3.4028234663852886e+38f))
             continue;
-        Struct_14124f6c0_bounds* bounds = (Struct_14124f6c0_bounds*)ctx->unk48;  // src: GUESS (medium) bounds record of the navmesh
+        Struct_14124f6c0_bounds* bounds = (Struct_14124f6c0_bounds*)ctx->obstacleData;  // src: GUESS (medium) bounds record of the navmesh
         float recZ = recPos[2] + dz;  // src: GUESS (medium) record height after offset
         if (recZ > fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding + bounds->unk90)
             continue;
         if (recZ >= bounds->unk84 - fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding)
             return false;
     }
-    return !IsPointInBox(centroid, &ctx->unk48, fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding, fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding);
+    return !IsPointInBox(centroid, &ctx->obstacleData, fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding, fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding);
 }

@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_1412ac3d0_a1) == 0x18, "Struct_1412ac3d0_a1 layout")
 
 extern "C" void* sub_1412ac3d0(Struct_141299bd0* self) {
     try {
-        void (*function)(void*) = *(void (**)(void*))(&self->unk88);
+        void (*function)(void*) = *(void (**)(void*))(&self->releaseFunction);
         if (function)
-            function(self->unk80);
-        self->unk80 = 0;
+            function(self->releaseArgument);
+        self->releaseArgument = 0;
         void* (*r)(void*) = *(void* (**)(void*))((Struct_1412ac3d0_a1*)self)->unk10;
         void* result = (void*)r;
         if (r)

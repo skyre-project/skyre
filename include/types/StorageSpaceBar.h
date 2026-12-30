@@ -83,7 +83,7 @@ static_assert(offsetof(StorageSpaceBar, left) == 0x0C, "StorageSpaceBar layout")
 static_assert(offsetof(StorageSpaceBar, top) == 0x10, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, right) == 0x14, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, bottom) == 0x18, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unk20) == 0x20, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, viewport) == 0x20, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, unk28) == 0x28, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, button3) == 0x30, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, childrenBegin) == 0x38, "StorageSpaceBar layout");

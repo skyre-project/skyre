@@ -420,22 +420,22 @@ char LoadOrder::QueryPoint(float* pt /* src: GUESS (medium) */, void* outRecord 
     if (*pt <= this->right && *pt >= this->left) {
         py = pt[1];
         if (py <= this->bottom && py >= this->top) {
-            if (this->unk88) {
-                UI_bottomBar* obj = this->unkA8;  // src: GUESS (low)
+            if (this->isMovingEntry) {
+                UI_bottomBar* obj = this->movingBottomBar;  // src: GUESS (low)
                 if (((char (*)(void*))(*(UI_bottomBar_vtbl**)obj)->vf4)(obj))
                     return 1;
             } else {
-                void* obj = this->unk58;  // src: GUESS (low)
+                void* obj = this->bottomBar;  // src: GUESS (low)
                 if (((char (*)(void*))(*(UI_bottomBar_vtbl**)obj)->vf4)(obj)) {
                     out->unk10 = 1;
                     return 1;
                 }
             }
             if (!this->loadOrderBox->HitTest(pt, (Struct_1415def90*)outRecord)) {
-                if (this->unk88)
+                if (this->isMovingEntry)
                     goto LABEL_15;
                 {
-                    DescriptionBox* obj = this->unk98;  // src: GUESS (low)
+                    DescriptionBox* obj = this->descriptionBox;  // src: GUESS (low)
                     if (obj->vf4(pt, outRecord)) {
                         out->unk10 = 3;
                         return 1;
@@ -463,14 +463,14 @@ char LoadOrder::QueryPoint(float* pt /* src: GUESS (medium) */, void* outRecord 
 // sub_1415f6730: UI menu input/event handler (processes button flags and scroll ticks)
 void LoadOrder::ProcessInput(Struct_1415f6730* inputState /* src: GUESS (medium) */) {
     SKD_FN(1415f6730);
-    if (!*(bool*)&this->unk88) {
+    if (!*(bool*)&this->isMovingEntry) {
         if (consumeFlag((char*)inputState, 0x18C)) {
             this->ToggleModEnabled();
         }
         if (consumeFlag((char*)inputState, 0x178)) {
             LoadOrder_ApplyIfChanged(this);
             playSound(3, "UIMenuCancel");
-            int** items = (int**)this->unk60;  // src: GUESS (low)
+            int** items = (int**)this->pageHost;  // src: GUESS (low)
             s64 count = items[1] - items[0];  // src: GUESS (low) [retyped count -> s64: GUESS (confidence: low), read off the code]
             int val = (count > 1) ? items[0][count - 2] : 0;  // src: GUESS (low)
             UIPageManager_NavigateToPage_ee420((const void**)items, val, 0, 1);
@@ -485,9 +485,9 @@ void LoadOrder::ProcessInput(Struct_1415f6730* inputState /* src: GUESS (medium)
             LoadOrderMenu_ShowDeleteConfirmPrompt(this);
         }
         if (consumeFlag((char*)inputState, 0x114)) {
-            UI_bottomBar_SetButtonsEnabled((char*)this->unk58, 0);
+            UI_bottomBar_SetButtonsEnabled((char*)this->bottomBar, 0);
             LoadOrder_ApplyIfChanged(this);
-            UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 7, 0, 0);
+            UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 7, 0, 0);
             playSound(3, "UIMenuOK");
         }
         if (consumeFlag((char*)inputState, 0x128)) {
@@ -498,30 +498,30 @@ void LoadOrder::ProcessInput(Struct_1415f6730* inputState /* src: GUESS (medium)
             playSound(3, "UIMenuOK");
         }
         if (consumeFlag((char*)inputState, 0x1DC)) {
-            UI_bottomBar_SetButtonsEnabled((char*)this->unk58, 0);
+            UI_bottomBar_SetButtonsEnabled((char*)this->bottomBar, 0);
             LoadOrder_ApplyIfChanged(this);
-            UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 8, 0, 0);
+            UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 8, 0, 0);
             playSound(3, "UIMenuOK");
         }
     } else {
         if (consumeFlag((char*)inputState, 0x178)) {
-            *(bool*)&this->unk88 = false;
+            *(bool*)&this->isMovingEntry = false;
             LoadOrder_RefreshList(this);
             playSound(3, "UIMenuCancel");
         }
     }
 
     if (consumeFlag((char*)inputState, 0xEC) && (this->loadOrderBox->selectedIndex) != 0) {
-        *(bool*)&this->unk88 = !*(bool*)&this->unk88;
+        *(bool*)&this->isMovingEntry = !*(bool*)&this->isMovingEntry;
         playSound(3, "UIMenuOK");
     }
 
     if (consumeFlag((char*)inputState, 0x60)) {
         if (consumeFlag((char*)inputState, 0x1F0)) {
-            I_detailsPage_StepToPrevIndex(this->unk98);
-        } else if (*(bool*)&this->unk88) {
+            I_detailsPage_StepToPrevIndex(this->descriptionBox);
+        } else if (*(bool*)&this->isMovingEntry) {
             this->loadOrderBox->SwapLastTwoEntries();
-        } else if (this->unk70 == 0) {
+        } else if (this->focusedPart == 0) {
             this->loadOrderBox->UpdateFocusIndex();
             this->RefreshModStateTags();
         }
@@ -529,20 +529,20 @@ void LoadOrder::ProcessInput(Struct_1415f6730* inputState /* src: GUESS (medium)
 
     if (consumeFlag((char*)inputState, 0x74)) {
         if (consumeFlag((char*)inputState, 0x1F0)) {
-            ScrollBar_StepForward(this->unk98);
-        } else if (*(bool*)&this->unk88) {
+            ScrollBar_StepForward(this->descriptionBox);
+        } else if (*(bool*)&this->isMovingEntry) {
             this->loadOrderBox->MoveSelectedEntryDown();
-        } else if (this->unk70 == 0) {
+        } else if (this->focusedPart == 0) {
             this->loadOrderBox->MoveFocusNext();
             this->RefreshModStateTags();
         }
     }
 
     while (inputState->unk08 > 0) {
-        int mode = this->unk70;
+        int mode = this->focusedPart;
         if (mode == 1) {
-            DescriptionBox_ScrollUp(this->unk98);
-        } else if (*(bool*)&this->unk88) {
+            DescriptionBox_ScrollUp(this->descriptionBox);
+        } else if (*(bool*)&this->isMovingEntry) {
             this->loadOrderBox->SwapLastTwoEntries();
         } else if (mode == 0) {
             this->loadOrderBox->UpdateFocusIndex();
@@ -552,11 +552,11 @@ void LoadOrder::ProcessInput(Struct_1415f6730* inputState /* src: GUESS (medium)
     }
 
     if (inputState->unk0C > 0) {
-        int mode = this->unk70;
+        int mode = this->focusedPart;
         if (mode == 1) {
-            ScrollBar_ScrollToNextStep(this->unk98);
+            ScrollBar_ScrollToNextStep(this->descriptionBox);
             --inputState->unk0C;
-        } else if (*(bool*)&this->unk88) {
+        } else if (*(bool*)&this->isMovingEntry) {
             this->loadOrderBox->MoveSelectedEntryDown();
             --inputState->unk0C;
         } else {
@@ -573,7 +573,7 @@ void LoadOrder::ProcessInput(Struct_1415f6730* inputState /* src: GUESS (medium)
 // sub_1415f6ab0: flush/refresh LoadOrder indicator sub-objects, format indicator text, tail-call vfunc on +0x58.
 long long LoadOrder::RefreshIndicators() {
     SKD_FN(1415f6ab0);
-    LoadOrder_SSB* indicator = this->unkA0;  // src: GUESS (low)
+    LoadOrder_SSB* indicator = this->storageBar;  // src: GUESS (low)
     UI_element* obj;  // src: GUESS (low)
     if (*(char**)indicator == LoadOrder_SSB_vftable) {
         // wrapper type: flush its three sub-objects, then use the inner one
@@ -586,15 +586,15 @@ long long LoadOrder::RefreshIndicators() {
     }
     obj->vf2();
     vcall2(this->loadOrderBox);
-    vcall2(this->unk98);
+    vcall2(this->descriptionBox);
     const char* fmt = (const char*)StringInternMap_GetOrInsert(str_LoadOrderEnabledIndicator);  // src: GUESS (medium)
-    int flags = this->unk80;  // src: GUESS (low)
+    int flags = this->modCount;  // src: GUESS (low)
     char Buffer[136];  // src: GUESS (medium) (formatted indicator text)
-    crt_sprintf_s_18990(Buffer, 0x80, fmt, this->unk84, flags);
-    UIComponent_SetLabelText((char*)this->unk78, Buffer);
-    vcall2(this->unk78);
-    vcall2(this->unkA8);
-    char* tail = (char*)this->unk58;  // src: GUESS (low)
+    crt_sprintf_s_18990(Buffer, 0x80, fmt, this->enabledModCount, flags);
+    UIComponent_SetLabelText((char*)this->enabledCountText, Buffer);
+    vcall2(this->enabledCountText);
+    vcall2(this->movingBottomBar);
+    char* tail = (char*)this->bottomBar;  // src: GUESS (low)
     return (*(long long (**)(void*))(*(char**)tail + 0x10))(tail);
 }
 
@@ -619,35 +619,35 @@ __int64 LoadOrder::UpdateBottomBar(float timeDelta /* src: GUESS (low) */) {
             byteOffset += 8;
         } while (index < entryCount);
     }
-    LoadOrder_SSB* counterWidget = this->unkA0;  // src: GUESS (low)
-    this->unk84 = flaggedCount;
-    this->unk80 = (int)(flagTable->entries.size) - 1;
+    LoadOrder_SSB* counterWidget = this->storageBar;  // src: GUESS (low)
+    this->enabledModCount = flaggedCount;
+    this->modCount = (int)(flagTable->entries.size) - 1;
     ((void (*)(void*, float))(*(LoadOrder_SSB_vtbl**)counterWidget)->vf3)(counterWidget, timeDelta);
     UI_bottomBar* activeChild;  // src: GUESS (medium)
-    if (this->unk88) {
-        activeChild = this->unkA8;
+    if (this->isMovingEntry) {
+        activeChild = this->movingBottomBar;
     } else {
-        MenuPageHost* listB = this->unk60;  // src: GUESS (low)
+        MenuPageHost* listB = this->pageHost;  // src: GUESS (low)
         if (((unsigned long long)listB->entriesEnd - (unsigned long long)listB->unk90) >> 3)
             lastEntry = (Opaque_1415f6b90_lastEntry*)*(char**)((char*)listB->entriesEnd - 8);
-        UI_bottomBar_SetButtonsEnabled((char*)this->unk58, lastEntry == 0);
-        activeChild = (UI_bottomBar*)this->unk58;
+        UI_bottomBar_SetButtonsEnabled((char*)this->bottomBar, lastEntry == 0);
+        activeChild = (UI_bottomBar*)this->bottomBar;
     }
     // retail: movaps xmm1,xmm6 (xmm6 = the float parameter timeDelta)
     ((void (*)(void*, float))(*(UI_bottomBar_vtbl**)activeChild)->vf3)(activeChild, timeDelta);
-    UI_bottomBar* childA8 = this->unkA8;  // src: GUESS (low)
-    unsigned char flagValue = this->unk88;  // src: GUESS (medium)
+    UI_bottomBar* childA8 = this->movingBottomBar;  // src: GUESS (low)
+    unsigned char flagValue = this->isMovingEntry;  // src: GUESS (medium)
     if (*(char**)childA8 == UI_bottomBar_vftable)
         childA8->visible = (char)flagValue;
     else
         ((void (*)(void*, unsigned char))(*(UI_bottomBar_vtbl**)childA8)->vf5)(childA8, flagValue);
-    char* childAt58 = (char*)this->unk58;  // src: GUESS (low)
-    unsigned char inverseFlag = (this->unk88 == 0);  // src: GUESS (medium)
+    char* childAt58 = (char*)this->bottomBar;  // src: GUESS (low)
+    unsigned char inverseFlag = (this->isMovingEntry == 0);  // src: GUESS (medium)
     if (*(char**)childAt58 == UI_bottomBar_vftable)
         childAt58[8] = inverseFlag;
     else
         (*(void (**)(void*, unsigned char))(*(char**)childAt58 + 0x28))(childAt58, inverseFlag);
-    DescriptionBox* childUnk98 = this->unk98;  // src: GUESS (low)
+    DescriptionBox* childUnk98 = this->descriptionBox;  // src: GUESS (low)
     return ((__int64 (*)(void*, float))(*(DescriptionBox_vtbl**)childUnk98)->vf3)(childUnk98, timeDelta);
 }
 
@@ -656,7 +656,7 @@ __int64 LoadOrder::UpdateBottomBar(float timeDelta /* src: GUESS (low) */) {
 void LoadOrder::Destruct() {
     SKD_FN(1415f7a00);
     (*(void**)this) = LoadOrder_vftable;
-    Sizing_mpSizer_DeleteAllChildren((char*)this->unk58);
+    Sizing_mpSizer_DeleteAllChildren((char*)this->bottomBar);
     long long* entries = (long long*)(*(void**)&this->unkB0);  // src: GUESS (medium)
     if (entries) {
         uint32_t count = this->unkB0.size;  // src: GUESS (medium)
@@ -674,7 +674,7 @@ void LoadOrder::Destruct() {
         this->unkB0.size = 0;
     }
     ReleaseEntryArray_0bf00(&this->unkB0);
-    void** unk78Obj = (void**)this->unk78;  // src: GUESS (low)
+    void** unk78Obj = (void**)this->enabledCountText;  // src: GUESS (low)
     if (unk78Obj)
         ((PolymorphicObject*)unk78Obj)->DeletingDtor(1);
     this->UI_element::Destruct();
@@ -699,8 +699,8 @@ LoadOrder* LoadOrder::Construct() {
     BaseGuard bg((char*)this, (const float*)&u.rect);
 
     *(void***)this = vtbl_141b5a138;
-    this->unk60 = nullptr;
-    this->unk70 = 0;
+    this->pageHost = nullptr;
+    this->focusedPart = 0;
 
     UI_Text3* mem78 = (UI_Text3*)AllocMM(0xF8);  // src: GUESS (medium)
     spillSlot = mem78;
@@ -711,17 +711,17 @@ LoadOrder* LoadOrder::Construct() {
     } else {
         obj78 = nullptr;
     }
-    this->unk78 = obj78;
+    this->enabledCountText = obj78;
 
-    if ((int)obj78->unk9C != 1) {
+    if ((int)obj78->alignment != 1) {
         DebugText* priorText = obj78->debugText;  // src: GUESS (low)
         if (priorText)
             GRefCountNTSImpl_Release(priorText);
         obj78->debugText = nullptr;
-        obj78->unk9C = 1;
+        obj78->alignment = 1;
     }
 
-    obj78 = this->unk78;
+    obj78 = this->enabledCountText;
     if (obj78->fontSize != kFloat_57) {
         DebugText* priorText = obj78->debugText;
         if (priorText)
@@ -730,35 +730,35 @@ LoadOrder* LoadOrder::Construct() {
         obj78->fontSize = 57.0f;
     }
 
-    obj78 = this->unk78;
-    if ((char)obj78->unkE0 != 0) {
+    obj78 = this->enabledCountText;
+    if ((char)obj78->isUpperCase != 0) {
         DebugText* priorText = obj78->debugText;
         if (priorText)
             GRefCountNTSImpl_Release(priorText);
         obj78->debugText = nullptr;
-        obj78->unkE0 = 0;
+        obj78->isUpperCase = 0;
     }
 
-    obj78 = this->unk78;
+    obj78 = this->enabledCountText;
     u.rect.v = kVec4_1420_1730_1920_1820;
     obj78->vf8(&u.rect);
 
-    *(short*)&this->unk88 = 0;
+    *(short*)&this->isMovingEntry = 0;
 
     UI_element* vec = (UI_element*)&this->unkB0;  // src: GUESS (medium)
     spillSlot = vec;
     BSTArrayHeapAllocator_ctor((char*)vec);
     BSTArrayBase_ctor((char*)&vec->top);
 
-    *(void**)&this->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
+    *(void**)&this->viewport = g_MenuManager_UpdateViewportLayout_vector_4;
 
     UI_bottomBar* mem58 = (UI_bottomBar*)AllocMM(0x90);  // src: GUESS (low)
     spillSlot = mem58;
-    this->unk58 = mem58 ? mem58->Construct(this) : nullptr;
+    this->bottomBar = mem58 ? mem58->Construct(this) : nullptr;
 
     UI_bottomBar* memA8 = (UI_bottomBar*)AllocMM(0x90);  // src: GUESS (low)
     spillSlot = memA8;
-    this->unkA8 = memA8 ? memA8->Construct(this) : nullptr;
+    this->movingBottomBar = memA8 ? memA8->Construct(this) : nullptr;
 
     Bar* memA0 = (Bar*)AllocMM(0xD8);  // src: GUESS (low)
     spillSlot = (UI_element*)memA0;
@@ -768,7 +768,7 @@ LoadOrder* LoadOrder::Construct() {
     } else {
         memA0 = nullptr;
     }
-    *(Bar**)&this->unkA0 = memA0;
+    *(Bar**)&this->storageBar = memA0;
     *(void**)&this->unk90 = nullptr;
 
     int& prioSlot = *(int*)&spillSlot;  // src: GUESS (low)
@@ -830,8 +830,8 @@ void LoadOrder::ApplyIfChanged() {
 // "No content found." placeholder, and sync the scrollbar to the selection.
 void LoadOrder::RefreshList() {
     SKD_FN(1415f8a10);
-    this->unk70 = 0;
-    Struct_1415f8a10_textFmt* textFmt = (Struct_1415f8a10_textFmt*)this->unk98;  // src: GUESS (medium) text format block
+    this->focusedPart = 0;
+    Struct_1415f8a10_textFmt* textFmt = (Struct_1415f8a10_textFmt*)this->descriptionBox;  // src: GUESS (medium) text format block
     float old = textFmt->fadeAlpha;
     textFmt->fadeAlpha = 0.6f;  // 0.6f
     textFmt->previousAlpha = old;
@@ -844,10 +844,10 @@ void LoadOrder::RefreshList() {
     this->bottom = layoutHeight;
     Triple items;  // src: GUESS (medium) item card / description args
     Entries entries;  // src: GUESS (high) entry vector (0x170-byte entries)
-    this->unk80 = entries.last - entries.first;
+    this->modCount = entries.last - entries.first;
     int selectedIndex = 0;  // src: GUESS (medium) selected index out-param
     LoadOrderBox_SetMods(this->loadOrderBox, std_vector_0x170_CopyCtor(&items, &entries), &selectedIndex);
-    this->unk84 = selectedIndex;
+    this->enabledModCount = selectedIndex;
     LoadOrderBox* list = this->loadOrderBox;  // src: GUESS (medium) list component
     Struct_1415f8a10_cur* cur = (Struct_1415f8a10_cur*)((char**)list->entries.data)[list->selectedIndex];  // src: GUESS (medium) selected entry
     LoadOrder_SSB* sb;  // src: GUESS (medium) scrollbar
@@ -861,9 +861,9 @@ void LoadOrder::RefreshList() {
             items.b = nullptr;
             items.c = nullptr;
         }
-        DescriptionBox_SetContent(this->unk98, Str_1415f8a10(((Item*)cur)->GetName()), &items, true,
+        DescriptionBox_SetContent(this->descriptionBox, Str_1415f8a10(((Item*)cur)->GetName()), &items, true,
                                   cur->card->unkD5);
-        sb = this->unkA0;
+        sb = this->storageBar;
         long long pos = cur->card->unkB0;  // src: GUESS (low) scroll position
         sb->unk88 = pos;
         more = (unsigned long long)pos < (unsigned long long)sb->unk90;
@@ -871,8 +871,8 @@ void LoadOrder::RefreshList() {
         items.a = nullptr;
         items.b = nullptr;
         items.c = nullptr;
-        DescriptionBox_SetContent(this->unk98, Str_1415f8a10(((const char* (*)(const char*))StringInternMap_GetOrInsert)(str_NoContentFound)), &items, true, false);
-        sb = this->unkA0;
+        DescriptionBox_SetContent(this->descriptionBox, Str_1415f8a10(((const char* (*)(const char*))StringInternMap_GetOrInsert)(str_NoContentFound)), &items, true, false);
+        sb = this->storageBar;
         sb->unk88 = 0;
         more = 0 < (unsigned long long)sb->unk90;
     }

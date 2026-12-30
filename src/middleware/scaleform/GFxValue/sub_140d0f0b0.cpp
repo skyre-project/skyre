@@ -68,7 +68,7 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
     GASValue* result = self->Result;
     GASValue_DropRefs((unsigned char*)result);
     result->T = 2;
-    *(unsigned char*)&result->unk08 = 0;
+    *(unsigned char*)&result->payload = 0;
     int nArgs = self->NArgs;
     GASEnvironment* environment = self->Env;
     if (nArgs >= 2) {
@@ -85,7 +85,7 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
             unsigned char unk08 = wasRegistered;
             GASValue_DropRefs((unsigned char*)registerResult);
             registerResult->T = 2;
-            *(unsigned char*)&registerResult->unk08 = unk08;
+            *(unsigned char*)&registerResult->payload = unk08;
             if ((pr.c & 2) == 0) {
                 Struct_140d0f0b0_v22* releasedFunction = (Struct_140d0f0b0_v22*)pr.a;
                 if (releasedFunction) {
@@ -116,7 +116,7 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
                 unsigned char unk08 = wasUnregistered;
                 GASValue_DropRefs((unsigned char*)unregisterResult);
                 unregisterResult->T = 2;
-                *(unsigned char*)&unregisterResult->unk08 = unk08;
+                *(unsigned char*)&unregisterResult->payload = unk08;
             } else {
                 char* classArgument = GASFnCall_Arg((char*)self, 1);
                 long long classText;

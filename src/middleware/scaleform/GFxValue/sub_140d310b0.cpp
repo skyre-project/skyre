@@ -16,7 +16,7 @@ __forceinline bool test_bit4(uint16_t v) {
 }
 
 extern "C" void sub_140d310b0(GFxSprite* sprite /* src: GUESS (high) */, GFxMovieRoot* movieRoot /* src: GUESS (high) */) {
-    if (test_bit19(sprite->unkE8))
+    if (test_bit19(sprite->stateFlags))
         return;
     if (test_bit19(movieRoot->Flags))
         return;
@@ -40,7 +40,7 @@ extern "C" void sub_140d310b0(GFxSprite* sprite /* src: GUESS (high) */, GFxMovi
         if (cur) {
             sprite->pPlayNextOpt = cur->unkC0;
             cur->unkC0 = sprite;
-            sprite->unkE8 |= 0x80000u;
+            sprite->stateFlags |= 0x80000u;
             movieRoot->Flags |= 0x400u;
             return;
         }
@@ -48,6 +48,6 @@ extern "C" void sub_140d310b0(GFxSprite* sprite /* src: GUESS (high) */, GFxMovi
 
     sprite->pPlayNextOpt = movieRoot->pPlayListOptHead;
     *(void**)&movieRoot->pPlayListOptHead = sprite;
-    sprite->unkE8 |= 0x80000u;
+    sprite->stateFlags |= 0x80000u;
     movieRoot->Flags |= 0x400u;
 }

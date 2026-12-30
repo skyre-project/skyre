@@ -34,7 +34,7 @@ extern "C" void sub_1411a9550(Struct_141196a30* png, PngInfoStruct* info, unsign
     }
     unsigned long long n = len >> 1;
     unsigned cnt = n;
-    if (cnt == png->unk248 && cnt < 0x101) {
+    if (cnt == png->paletteCount && cnt < 0x101) {
         if (cnt != 0) {
             unsigned short* p = hist;
             do {

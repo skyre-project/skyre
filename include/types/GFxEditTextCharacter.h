@@ -136,56 +136,56 @@ struct GFxEditTextCharacter_vtbl {
 static_assert(sizeof(GFxEditTextCharacter_vtbl) == 0x3B0, "GFxEditTextCharacter vtable");
 
 struct GFxEditTextCharacter : public GVClass_141a29f00 {
-    void* unk110;                             // 110
-    void* unk118;                             // 118
-    GFxResourceBinding* unk120;               // 120
+    void* textDefinition;                     // 110  // src: GUESS (confidence: medium) (definition with font id, edit flags and initial text, from the constructor)
+    void* textDocView;                        // 118  // src: GUESS (confidence: medium) (text document view, used for text, html, selection and drawing)
+    GFxResourceBinding* resourceBinding;      // 120  // src: GUESS (confidence: medium) (table from which the font resource is looked up)
     int32_t unk128;                           // 128
     uint32_t unk12C;                          // 12C
     uint32_t unk130;                          // 130
     unsigned char _pad_134[0x4];
-    void* unk138;                             // 138
-    char unk140;                              // 140
+    void* variableName;                       // 138  // src: GUESS (confidence: medium) (name of the script variable the text is tied to)
+    char variableValue;                       // 140  // src: GUESS (confidence: medium) (last known value of the variable, compared with the new one)
     unsigned char _pad_141[0x7];
     void* unk148;                             // 148
     unsigned char _pad_150[0x10];
-    uint16_t unk160;                          // 160
+    uint16_t textFieldFlags;                  // 160  // src: GUESS (confidence: medium) (single bits for html, link cursor, changed geometry and so on)
     unsigned char _pad_162[0x6];
-    uint64_t unk168;                          // 168
-    void* unk170;                             // 170
+    uint64_t originalText;                    // 168  // src: GUESS (confidence: medium) (keeps the text as it was set, used to set it again)
+    void* styleSheetHolder;                   // 170  // src: GUESS (confidence: medium) (holds the style sheet and the address zones of the text)
     char unk178;                              // 178
     unsigned char _pad_179[0x7];
-    void* unk180;                             // 180
+    void* documentListener;                   // 180  // src: GUESS (confidence: medium) (embedded listener object the text layout calls back)
     int32_t unk188;                           // 188
     unsigned char _pad_18C[0x4];
-    uint8_t unk190;                           // 190
+    uint8_t listenerEventMask;                // 190  // src: GUESS (confidence: low) (bits of the listener, one set only when a translator exists)
     unsigned char _pad_191[0x7];
-    void* unk198;                             // 198
-    void* unk1A0;                             // 1A0
-    GASTextFieldObject* unk1A8;               // 1A8
-    int32_t unk1B0;                           // 1B0
+    void* shadowStyle;                        // 198  // src: GUESS (confidence: medium) (shadow colour and offsets, text is drawn once per offset)
+    void* allowedCharRanges;                  // 1A0  // src: GUESS (confidence: medium) (character ranges built from the restrict pattern, checked for typed characters)
+    GASTextFieldObject* textFieldObject;      // 1A8  // src: GUESS (confidence: medium) (stores the script object created for the text field)
+    int32_t focusedController;                // 1B0  // src: GUESS (confidence: medium) (index of the controller with the focus, minus one for none)
     unsigned char _pad_1B4[0x4];
-    void* unk1B8;                             // 1B8
+    void* imageDescById;                      // 1B8  // src: GUESS (confidence: medium) (hash table of image descriptions by id, freed and cleared)
 };
 
 static_assert(sizeof(GFxEditTextCharacter) == 0x1C0, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk110) == 0x110, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk118) == 0x118, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk120) == 0x120, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, textDefinition) == 0x110, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, textDocView) == 0x118, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, resourceBinding) == 0x120, "GFxEditTextCharacter layout");
 static_assert(offsetof(GFxEditTextCharacter, unk128) == 0x128, "GFxEditTextCharacter layout");
 static_assert(offsetof(GFxEditTextCharacter, unk12C) == 0x12C, "GFxEditTextCharacter layout");
 static_assert(offsetof(GFxEditTextCharacter, unk130) == 0x130, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk138) == 0x138, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk140) == 0x140, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, variableName) == 0x138, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, variableValue) == 0x140, "GFxEditTextCharacter layout");
 static_assert(offsetof(GFxEditTextCharacter, unk148) == 0x148, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk160) == 0x160, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk168) == 0x168, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk170) == 0x170, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, textFieldFlags) == 0x160, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, originalText) == 0x168, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, styleSheetHolder) == 0x170, "GFxEditTextCharacter layout");
 static_assert(offsetof(GFxEditTextCharacter, unk178) == 0x178, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk180) == 0x180, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, documentListener) == 0x180, "GFxEditTextCharacter layout");
 static_assert(offsetof(GFxEditTextCharacter, unk188) == 0x188, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk190) == 0x190, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk198) == 0x198, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk1A0) == 0x1A0, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk1A8) == 0x1A8, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk1B0) == 0x1B0, "GFxEditTextCharacter layout");
-static_assert(offsetof(GFxEditTextCharacter, unk1B8) == 0x1B8, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, listenerEventMask) == 0x190, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, shadowStyle) == 0x198, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, allowedCharRanges) == 0x1A0, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, textFieldObject) == 0x1A8, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, focusedController) == 0x1B0, "GFxEditTextCharacter layout");
+static_assert(offsetof(GFxEditTextCharacter, imageDescById) == 0x1B8, "GFxEditTextCharacter layout");

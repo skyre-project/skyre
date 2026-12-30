@@ -78,7 +78,7 @@ extern "C" void sub_1406498c0(Struct_140648d70* self /* src: GUESS (medium) */, 
         BSPlatform_InvokeCompletionCallback(self, code);
         return;
     }
-    self->unkD4 = 0;
+    self->detailRequestCount = 0;
     unsigned int recordCount = list->recordCount;  // src: GUESS (medium)
     if (recordCount) {
         Struct_1406498c0_recordBegin* recordBegin = (Struct_1406498c0_recordBegin*)list->recordBegin;  // src: GUESS (medium)
@@ -100,7 +100,7 @@ extern "C" void sub_1406498c0(Struct_140648d70* self /* src: GUESS (medium) */, 
                         sub_140ce82f0(nameStr.buf, nameStr2.buf);
                     }
                 }
-                ++self->unkD4;
+                ++self->detailRequestCount;
                 void* fn[8];  // src: GUESS (low) request object, slot 7 points back to itself
                 fn[0] = vtbl_14190de08;
                 fn[1] = self;
@@ -117,7 +117,7 @@ extern "C" void sub_1406498c0(Struct_140648d70* self /* src: GUESS (medium) */, 
             }
         }
     }
-    if (self->unkD4 == 0) {
+    if (self->detailRequestCount == 0) {
         BSPlatform_InvokeCompletionCallback(self, 0);
     }
 }

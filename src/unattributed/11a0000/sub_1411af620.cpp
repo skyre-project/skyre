@@ -19,7 +19,7 @@ extern "C" long long sub_1411af620(Struct_141196a30* self /* src: GUESS (medium)
         ((void (*)(char*, const void*, unsigned))png_calculate_crc)((char*)self, "sRGB", 4);
         ((void (*)(char*, const void*, unsigned))png_calculate_crc)((char*)self, &intentByte, 1);
         png_write_data_a1850((char*)self, &intentByte, 1);
-        unsigned value = self->unk238;  // src: GUESS (low) field at 0x238 read as big-endian
+        unsigned value = self->crc;  // src: GUESS (low) field at 0x238 read as big-endian
         unsigned char bytes[4];  // src: GUESS (medium) big-endian serialization buffer
         bytes[0] = value >> 24;
         bytes[1] = value >> 16;

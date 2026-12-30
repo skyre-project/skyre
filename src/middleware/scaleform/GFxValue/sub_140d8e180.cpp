@@ -63,7 +63,7 @@ __forceinline void mmfree(void* p) {
 
 // teardown of object at a1: reset vtables, release owned members, tail-call base dtor
 extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
-    void* unk1B8 = self->unk1B8;
+    void* unk1B8 = self->imageDescById;
     *(void**)self = DAT_141a2fd20;
     self->__vftable_GFxLogBase = DAT_141a300d0;
     self->unk98 = DAT_141a300e0;
@@ -71,10 +71,10 @@ extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
         GHashSetBase_dtor_8e070(unk1B8);
         mmfree(unk1B8);
     }
-    void* unk118 = self->unk118;
-    self->unk1B8 = 0;
+    void* unk118 = self->textDocView;
+    self->imageDescById = 0;
     GFxTextDocView_Close(unk118);
-    Struct_140d8e180* unk198 = (Struct_140d8e180*)self->unk198;
+    Struct_140d8e180* unk198 = (Struct_140d8e180*)self->shadowStyle;
     if (unk198) {
         mmfree(unk198->unk28);
         mmfree(unk198->unk10);
@@ -83,12 +83,12 @@ extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
             GASStringNode_ReleaseNode((Obj*)unk08);
         mmfree(unk198);
     }
-    char* unk1A0 = (char*)self->unk1A0;
+    char* unk1A0 = (char*)self->allowedCharRanges;
     if (unk1A0) {
         mmfree(*(void**)unk1A0);
         mmfree(unk1A0);
     }
-    Struct_140d8e180_v8* unk1A8 = (Struct_140d8e180_v8*)self->unk1A8;
+    Struct_140d8e180_v8* unk1A8 = (Struct_140d8e180_v8*)self->textFieldObject;
     if (unk1A8) {
         int unk10 = unk1A8->refCount;
         if (unk10 & 0x3ffffff) {
@@ -96,16 +96,16 @@ extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
             GRefCountBaseGC_323_ReleaseInternal((char*)unk1A8);
         }
     }
-    GRefCountImplCore_dtor_f3100(&self->unk180);
-    GAutoPtr_GFxEditTextCharacter_CSSHolder_dtor(&self->unk170);
-    Struct_140d8e180_p* p = (Struct_140d8e180_p*)((uintptr_t)self->unk168 & ~(uintptr_t)3);
+    GRefCountImplCore_dtor_f3100(&self->documentListener);
+    GAutoPtr_GFxEditTextCharacter_CSSHolder_dtor(&self->styleSheetHolder);
+    Struct_140d8e180_p* p = (Struct_140d8e180_p*)((uintptr_t)self->originalText & ~(uintptr_t)3);
     if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)
         mmfree(p);
-    GASValue_dtor(&self->unk140);
-    GASStringNode* unk138 = (GASStringNode*)self->unk138;
+    GASValue_dtor(&self->variableValue);
+    GASStringNode* unk138 = (GASStringNode*)self->variableName;
     if (--unk138->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)unk138);
-    void* documentView = self->unk118;
+    void* documentView = self->textDocView;
     if (documentView)
         GRefCountNTSImpl_Release(documentView);
     return GFxASCharacter_dtor(self);

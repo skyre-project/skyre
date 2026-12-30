@@ -78,7 +78,7 @@ extern "C" void sub_140db29b0(Struct_140db29b0_a1* object /* src: GUESS (low) */
     if (unk08->T >= 5)
         GASValue_DropRefs(unk08);
     unk08->T = 5;
-    unk08->unk08 = stringNode;
+    unk08->payload = stringNode;
     int unk10 = stringNode->RefCount;
     stringNode->RefCount = unk10;
     if (!unk10)

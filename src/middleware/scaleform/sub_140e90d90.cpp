@@ -17,7 +17,7 @@ extern "C" long long GTessellator_buildEdgeList(long long* self, unsigned start,
 
 namespace {
 inline float Y(char* a1, int i) {
-    char** pages = *(char***)&((Struct_140e8db10*)a1)->unk70;
+    char** pages = *(char***)&((Struct_140e8db10*)a1)->vertexPages;
     return ((Struct_Y_i_el*)(pages[(unsigned long long)(long long)i >> 10]))[(i & 0x3FF)].unk04;
 }
 }  // namespace

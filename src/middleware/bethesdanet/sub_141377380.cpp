@@ -15,10 +15,10 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 extern "C" void* sub_141377380(Struct_14134b2f0* self, long long a2, int port /* src: GUESS (low) */, long long path /* src: GUESS (medium) */, int a5, void* callbackRef /* src: GUESS (low) */, char a7, char a8, char a9) {
     bnet_Request_ctor_d3800(self, (void*)a2, port, (void*)path, a5, a7, a8, a9);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
-    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
+    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->jsonWriter));
     unsigned long long* src = (unsigned long long*)callbackRef;
-    (self->unk23028) = src[0];
-    (self->unk23030) = src[1];
+    (self->callback) = src[0];
+    (self->callbackControl) = src[1];
     src[0] = 0;
     src[1] = 0;
     (self->unk23038) = 0;

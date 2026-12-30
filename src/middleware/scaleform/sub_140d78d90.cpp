@@ -13,7 +13,7 @@ extern "C" float DAT_1419f6890;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140d78d90(Struct_140d271d0* self, GMatrix2D* matrix2D) {
-    self->unk29 = 0;
+    self->unusedBitCount = 0;
     GFxMatrix2D_SetIdentity(matrix2D);
     if (GFxStream_ReadUInt1(self)) {
         unsigned bitcount = GFxStream_ReadUInt(self, 5);

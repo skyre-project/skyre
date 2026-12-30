@@ -12,11 +12,11 @@ extern "C" char DAT_141af6960[];
 extern "C" void sub_141360f60(Struct_14134b620* self /* src: GUESS (medium) */) {
     try {
         self->unk00 = bnet_Mods_DownloadCollectionRequest_Base_vftable;
-        void (*releaseFn)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*releaseFn)(void*) = *(void (**)(void*))(&self->releaseFunction);
         if (releaseFn)
-            releaseFn(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            releaseFn(self->ownedResource);
+        self->ownedResource = 0;
+        bnet_TextBuffers_Clear((void**)&self->textBuffers);
     } catch (...) {
         throw;
     }

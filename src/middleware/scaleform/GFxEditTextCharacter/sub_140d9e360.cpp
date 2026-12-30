@@ -78,7 +78,7 @@ __forceinline void DestroyStyleEntry(StyleEntry& s /* src: GUESS (medium) */) {
 }  // namespace
 
 extern "C" void sub_140d9e360(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
-    RunArray* arr = (RunArray*)self->unk170;  // src: GUESS (medium)
+    RunArray* arr = (RunArray*)self->styleSheetHolder;  // src: GUESS (medium)
     if (!arr)
         return;
 
@@ -89,10 +89,10 @@ extern "C" void sub_140d9e360(GFxEditTextCharacter* self /* src: GUESS (medium) 
     unsigned long long i = 0;  // src: GUESS (medium)
     unsigned long long n = count;  // src: GUESS (low)
     do {
-        RunArray* curArr = (RunArray*)self->unk170;  // src: GUESS (medium)
+        RunArray* curArr = (RunArray*)self->styleSheetHolder;  // src: GUESS (medium)
         if (curArr->owner) {
             long long sA = GFxTextStyleManager_GetStyle_35360(curArr->owner + 0x68, 0, "a", ~0ULL);  // src: GUESS (medium)
-            long long sLink = GFxTextStyleManager_GetStyle_35360((((RunArray*)self->unk170))->owner + 0x68, 0, "a:link", ~0ULL);  // src: GUESS (medium)
+            long long sLink = GFxTextStyleManager_GetStyle_35360((((RunArray*)self->styleSheetHolder))->owner + 0x68, 0, "a:link", ~0ULL);  // src: GUESS (medium)
 
             void* heap = GMemory_pGlobalHeap;  // src: GUESS (medium)
             void* initStr = ((GMemoryHeap*)heap)->vtbl->GetAllocHeap((GMemoryHeap*)heap, (char*)self);  // src: GUESS (medium)
@@ -122,13 +122,13 @@ extern "C" void sub_140d9e360(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 DestroyStyleEntry(tmpLink);
             }
 
-            RunElem* elems = (((RunArray*)self->unk170))->data;  // src: GUESS (medium)
+            RunElem* elems = (((RunArray*)self->styleSheetHolder))->data;  // src: GUESS (medium)
             long long start = elems[i].start;  // src: GUESS (medium)
             long long end = start + elems[i].length;  // src: GUESS (medium)
-            GFxTextDocView_SetTextFormat((char*)self->unk118, &style, start, end);
+            GFxTextDocView_SetTextFormat((char*)self->textDocView, &style, start, end);
 
-            Struct_140d96270* doc = (Struct_140d96270*)self->unk118;  // src: GUESS (medium)
-            RunElem* elemsAfter = (((RunArray*)self->unk170))->data;  // src: GUESS (medium)
+            Struct_140d96270* doc = (Struct_140d96270*)self->textDocView;  // src: GUESS (medium)
+            RunElem* elemsAfter = (((RunArray*)self->styleSheetHolder))->data;  // src: GUESS (medium)
             char* newData = Create_3dac0((char*)doc->unk10, start, end);  // src: GUESS (medium)
             void* oldData = elemsAfter[i].data;  // src: GUESS (medium)
             if (oldData)

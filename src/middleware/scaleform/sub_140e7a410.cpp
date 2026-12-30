@@ -49,44 +49,44 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 namespace {
 
 __forceinline unsigned char ReadU8(char* s) {
-    unsigned int pos = *(unsigned int*)&((Struct_140d271d0*)s)->unk4C;
-    int avail = *(int*)&((Struct_140d271d0*)s)->unk50 - (int)pos;
-    *(unsigned char*)&((Struct_140d271d0*)s)->unk29 = 0;
+    unsigned int pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
+    int avail = *(int*)&((Struct_140d271d0*)s)->bufferedSize - (int)pos;
+    *(unsigned char*)&((Struct_140d271d0*)s)->unusedBitCount = 0;
     if (avail < 1) {
         GFxStream_PopulateBuffer1(s);
-        pos = *(unsigned int*)&((Struct_140d271d0*)s)->unk4C;
+        pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
     }
-    unsigned char val = *(unsigned char*)(*(char**)&((Struct_140d271d0*)s)->unk60 + pos);
-    *(unsigned int*)&((Struct_140d271d0*)s)->unk4C = pos + 1;
+    unsigned char val = *(unsigned char*)(*(char**)&((Struct_140d271d0*)s)->buffer + pos);
+    *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition = pos + 1;
     return val;
 }
 
 __forceinline short ReadS16(char* s) {
-    unsigned int pos = *(unsigned int*)&((Struct_140d271d0*)s)->unk4C;
-    int avail = *(int*)&((Struct_140d271d0*)s)->unk50 - (int)pos;
-    *(unsigned char*)&((Struct_140d271d0*)s)->unk29 = 0;
+    unsigned int pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
+    int avail = *(int*)&((Struct_140d271d0*)s)->bufferedSize - (int)pos;
+    *(unsigned char*)&((Struct_140d271d0*)s)->unusedBitCount = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(s, 2);
-        pos = *(unsigned int*)&((Struct_140d271d0*)s)->unk4C;
+        pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
     }
-    unsigned char* buf = *(unsigned char**)&((Struct_140d271d0*)s)->unk60;
+    unsigned char* buf = *(unsigned char**)&((Struct_140d271d0*)s)->buffer;
     unsigned short hi = buf[pos + 1];
     unsigned short lo = buf[pos];
-    *(unsigned int*)&((Struct_140d271d0*)s)->unk4C = pos + 2;
+    *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition = pos + 2;
     return (hi << 8) | lo;
 }
 
 __forceinline unsigned int ReadU16(char* s) {
-    unsigned int pos = *(unsigned int*)&((Struct_140d271d0*)s)->unk4C;
-    int avail = *(int*)&((Struct_140d271d0*)s)->unk50 - (int)pos;
-    *(unsigned char*)&((Struct_140d271d0*)s)->unk29 = 0;
+    unsigned int pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
+    int avail = *(int*)&((Struct_140d271d0*)s)->bufferedSize - (int)pos;
+    *(unsigned char*)&((Struct_140d271d0*)s)->unusedBitCount = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(s, 2);
-        pos = *(unsigned int*)&((Struct_140d271d0*)s)->unk4C;
+        pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
     }
-    unsigned char* buf = *(unsigned char**)&((Struct_140d271d0*)s)->unk60;
+    unsigned char* buf = *(unsigned char**)&((Struct_140d271d0*)s)->buffer;
     unsigned int val = ((unsigned int)buf[pos + 1] << 8) | (unsigned int)buf[pos];
-    *(unsigned int*)&((Struct_140d271d0*)s)->unk4C = pos + 2;
+    *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition = pos + 2;
     return val;
 }
 

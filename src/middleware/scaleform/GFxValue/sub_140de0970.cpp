@@ -29,7 +29,7 @@ extern "C" char sub_140de0970(GVClass_141a3a290* filterBase /* src: GUESS (mediu
         float val = alpha ? ((float)alpha / kFloat_255) : 0.0f;
         if (*(unsigned char*)valueSlot >= 5u)
             GASValue_DropRefs((unsigned char*)valueSlot);
-        *(double*)&valueSlot->unk08 = val;
+        *(double*)&valueSlot->payload = val;
         *(unsigned char*)valueSlot = 3;
         return 1;
     }
@@ -38,7 +38,7 @@ extern "C" char sub_140de0970(GVClass_141a3a290* filterBase /* src: GUESS (mediu
         if (*(unsigned char*)valueSlot >= 5u)
             GASValue_DropRefs((unsigned char*)valueSlot);
         *(unsigned char*)valueSlot = 3;
-        *(double*)&valueSlot->unk08 = val;
+        *(double*)&valueSlot->payload = val;
         return 1;
     }
     if (strcmp(name, "blurY") == 0) {
@@ -50,7 +50,7 @@ extern "C" char sub_140de0970(GVClass_141a3a290* filterBase /* src: GUESS (mediu
         if (*(unsigned char*)valueSlot >= 5u)
             GASValue_DropRefs((unsigned char*)valueSlot);
         *(unsigned char*)valueSlot = 4;
-        *(uint32_t*)(double*)&valueSlot->unk08 = col & 0xFFFFFFu;
+        *(uint32_t*)(double*)&valueSlot->payload = col & 0xFFFFFFu;
         return 1;
     }
     if (strcmp(name, "inner") == 0) {
@@ -72,7 +72,7 @@ extern "C" char sub_140de0970(GVClass_141a3a290* filterBase /* src: GUESS (mediu
         if (*(unsigned char*)valueSlot >= 5u)
             GASValue_DropRefs((unsigned char*)valueSlot);
         *(unsigned char*)valueSlot = 4;
-        *(uint32_t*)(double*)&valueSlot->unk08 = q;
+        *(uint32_t*)(double*)&valueSlot->payload = q;
         return 1;
     }
     if (strcmp(name, "strength") == 0) {

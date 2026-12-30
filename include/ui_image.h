@@ -41,7 +41,7 @@ template <class Element> __forceinline void SetRect(Element* element, float left
 
 // The image takes the size of its picture.
 __forceinline void SetPicture(UI_image* image, UIImageTextureSlot* picture) {
-    image->unkB0 = picture;
+    image->picture = picture;
     float width = 50.0f;
     float height = 50.0f;
     if (picture) {

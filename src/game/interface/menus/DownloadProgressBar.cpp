@@ -147,7 +147,7 @@ void DownloadProgressBar::Init() {
 
     Struct_1415c39c0_slotA* slotB = (Struct_1415c39c0_slotA*)find(0x25);  // src: GUESS (low)
     UI_image* ctlB = this->unk60;  // src: GUESS (medium)
-    *(unsigned char**)&ctlB->unkB0 = (unsigned char*)slotB;
+    *(unsigned char**)&ctlB->picture = (unsigned char*)slotB;
     float pyB = zero;  // src: GUESS (low)
     if (slotB) {
         pyB = slotB->pyB;

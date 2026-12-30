@@ -7,12 +7,12 @@ extern "C" __int64 hkpMoppCodeGenerator_resize(void* self);  // 14112b220
 
 extern "C" __int64 sub_14112ecf0(hkpMoppCodeGenerator* self, char code /* src: GUESS (low) */, char dataByte /* src: GUESS (medium) */) {
     hkpMoppCodeGenerator* p = self;
-    *(char*)((char*)(p->unk18) + (long long)p->unk10 - (long long)(p->unk14)++ - 1) = dataByte;
-    if (p->unk14 >= p->unk10)
+    *(char*)((char*)(p->codeBuffer) + (long long)p->bufferSize - (long long)(p->codeSize)++ - 1) = dataByte;
+    if (p->codeSize >= p->bufferSize)
         hkpMoppCodeGenerator_resize(self);
-    *(char*)((char*)(p->unk18) + (long long)p->unk10 - (long long)(p->unk14)++ - 1) = code;
-    long long result = (unsigned int)p->unk14;
-    if ((int)result >= p->unk10)
+    *(char*)((char*)(p->codeBuffer) + (long long)p->bufferSize - (long long)(p->codeSize)++ - 1) = code;
+    long long result = (unsigned int)p->codeSize;
+    if ((int)result >= p->bufferSize)
         return hkpMoppCodeGenerator_resize(self);
     return result;
 }

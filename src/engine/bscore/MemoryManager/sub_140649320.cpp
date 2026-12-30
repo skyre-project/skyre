@@ -92,22 +92,22 @@ extern "C" unsigned int sub_140649320(Struct_140648d70* self /* src: GUESS (high
 
     *outActiveCount = 0;
     *outProgress = 0;
-    unsigned int count = self->unkE8;  // src: GUESS (low)
+    unsigned int count = self->entryCount;  // src: GUESS (low)
     for (unsigned int entryIndex = 0; entryIndex < count; ++entryIndex) {  // src: GUESS (high)
         uint64_t off = (uint64_t)entryIndex << 7;  // src: GUESS (medium)
-        Entry* entries = (Entry*)self->unkD8;  // src: GUESS (medium)
+        Entry* entries = (Entry*)self->entries;  // src: GUESS (medium)
         Entry* e = (Entry*)((char*)entries + off);  // src: GUESS (medium)
         if (e->done == 0) {
             ++(*outActiveCount);
-            Entry* candidate = (Entry*)((char*)self->unkD8 + off);  // src: GUESS (medium)
+            Entry* candidate = (Entry*)((char*)self->entries + off);  // src: GUESS (medium)
             if (candidate->handle != ~0ULL) {
                 const char* src = candidate->name;
                 const char* s = str_Empty_19;  // src: GUESS (medium)
                 if (src)
                     s = src;
                 BSString_Set_0d710(str, s, 0);
-                *outProgress = self->unkD0;
-                Entry* current = (Entry*)((char*)self->unkD8 + off);  // src: GUESS (medium)
+                *outProgress = self->highestProgress;
+                Entry* current = (Entry*)((char*)self->entries + off);  // src: GUESS (medium)
                 unsigned int pct = 0;  // src: GUESS (medium)
                 if (current->done != 0) {
                     pct = 100;
@@ -130,14 +130,14 @@ extern "C" unsigned int sub_140649320(Struct_140648d70* self /* src: GUESS (high
                 unsigned int finalPct = 100;  // src: GUESS (medium)
                 if (clamped < 100)
                     finalPct = clamped;
-                if (finalPct > self->unkD0) {
-                    self->unkD0 = finalPct;
+                if (finalPct > self->highestProgress) {
+                    self->highestProgress = finalPct;
                     *outProgress = finalPct;
                 }
                 status = 0;
             }
         }
-        count = self->unkE8;
+        count = self->entryCount;
     }
     return status;  // src: GUESS (low)
 }

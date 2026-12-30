@@ -745,8 +745,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextRa
 
     state = _mm_loadu_si128((const __m128i*)((Struct_14055f9e0_buffer*)buffer)->unk128);
     result = (Struct_14055f110*)ByteBuffer_ReserveAdvance(buffer, (void**)&reserved, 16);
-    if (result->unk00)
-        dst = *(char**)result->unk00 + result->unk08;
+    if (result->buffer)
+        dst = *(char**)result->buffer + result->offset;
     _mm_storeu_si128((__m128i*)dst, state);
     _mm_storeu_si128((__m128i*)((Struct_14055f9e0_buffer*)buffer)->unk128, slot);
     return (void**)result;
@@ -814,7 +814,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcq
                 unsigned newOffset;  // src: GUESS (medium) (offset returned by allocator)
                 Struct_14055f110 outRecord;  // src: GUESS (medium) (out buffer for sub_14055f110) [retyped outRecord -> Struct_14055f110: GUESS (confidence: low), read off the code]
                 ByteBuffer_ReserveAdvance(&slotMap->storage, (void**)&outRecord, 8);  // sub_14055f110 writes {ptr; u32 @+8} (0xc)
-                newOffset = outRecord.unk08;  // retail reads the offset the callee stores at +8
+                newOffset = outRecord.offset;  // retail reads the offset the callee stores at +8
                 offset = newOffset;
                 *(long long*)((char*)slotMap->storage + newOffset) = 0;
                 unsigned insertIdx = offset;  // src: GUESS (low) (index passed to insert)
@@ -886,8 +886,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextAc
     }
     savedSlot = *(OW*)((Struct_14055f9e0_buffer*)record)->unk128;
     slot = (Struct_14055f110*)ByteBuffer_ReserveAdvance(record, (void**)outBuf, 0x10);  // src: GUESS (low)
-    if (slot->unk00)
-        slotData = (char*)(*(unsigned long long*)slot->unk00 + (unsigned)slot->unk08);
+    if (slot->buffer)
+        slotData = (char*)(*(unsigned long long*)slot->buffer + (unsigned)slot->offset);
     *(OW*)slotData = savedSlot;
     *(OW*)((Struct_14055f9e0_buffer*)record)->unk128 = recHdr;
     return (void**)slot;  // src: GUESS (low)
@@ -953,8 +953,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorEquipCont
     OW_14087d5e0 saved = *(OW_14087d5e0*)((Struct_14055f9e0_buffer*)obj)->unk128;  // src: GUESS (medium) block to swap in
     unsigned char resBuf[24];  // src: GUESS (low) scratch for lookup
     Struct_14055f110* slot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)obj, (void**)resBuf, 0x10);  // src: GUESS (medium)
-    if (slot->unk00)
-        dst = (OW_14087d5e0*)((char*)slot->unk00 + slot->unk08);
+    if (slot->buffer)
+        dst = (OW_14087d5e0*)((char*)slot->buffer + slot->offset);
     *dst = saved;
     *(OW_14087d5e0*)((Struct_14055f9e0_buffer*)obj)->unk128 = *(OW_14087d5e0*)&rec;
     return (void**)slot;  // src: GUESS (low)
@@ -1001,8 +1001,8 @@ void* CombatBehaviorTreeCreateContextNodeBase::LoadGame(char* self /* src: GUESS
     ByteBuffer_ReserveAdvance((void**)self, (void**)&swapTmp, 1);
     savedSlot = _mm_loadu_si128((__m128i*)(self + 0x128));
     Struct_14055f110* resolved = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)outBuf, 0x10);  // src: GUESS (medium)
-    if (resolved->unk00)
-        outPtr = (Opaque_14087f730_outPtr*)(*(char**)resolved->unk00 + resolved->unk08);
+    if (resolved->buffer)
+        outPtr = (Opaque_14087f730_outPtr*)(*(char**)resolved->buffer + resolved->offset);
     else
         outPtr = nullptr;
     _mm_storeu_si128((__m128i*)outPtr, savedSlot);
@@ -1059,8 +1059,8 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame(__int64 thread /* src:
     saved = _mm_loadu_si128((__m128i*)&self->unk128);
     Struct_14055f110* result = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)thread, (void**)buf, 0x10);  // src: GUESS (medium)
     char* dst = 0;  // src: GUESS (medium)
-    if (result->unk00)
-        dst = *(char**)result->unk00 + result->unk08;
+    if (result->buffer)
+        dst = *(char**)result->buffer + result->offset;
     _mm_storeu_si128((__m128i*)dst, saved);
     _mm_storeu_si128((__m128i*)&self->unk128, ref.x);
     return (__int64)result;
@@ -1134,8 +1134,8 @@ long long CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContex
     }
     savedValue.x = *(__m128*)((Struct_14055f9e0_buffer*)self)->unk128;
     Struct_14055f110* ret = (Struct_14055f110*)ByteBuffer_ReserveAdvance(self, (void**)&outBuf, 0x10);  // src: GUESS (medium)
-    if (ret->unk00)
-        dest = (char*)(*(uintptr_t*)ret->unk00) + ret->unk08;
+    if (ret->buffer)
+        dest = (char*)(*(uintptr_t*)ret->buffer) + ret->offset;
     *(__m128*)dest = savedValue.x;
     *(__m128*)((Struct_14055f9e0_buffer*)self)->unk128 = entry.x;
     return (long long)ret;
@@ -1193,8 +1193,8 @@ void* CombatBehaviorTreeCreateContextNodeBase::LoadGame(void* self /* src: GUESS
     memcpy(value, (char*)self + 0x128, sizeof(value));
     Struct_14055f110* handle = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)buffer, 0x10);  // src: GUESS (low) returned handle
     char* dest;  // src: GUESS (medium) destination address for the store
-    if (handle->unk00)
-        dest = (char*)*(void**)(handle->unk00) + handle->unk08;
+    if (handle->buffer)
+        dest = (char*)*(void**)(handle->buffer) + handle->offset;
     else
         dest = 0;
     memcpy(dest, value, sizeof(value));
@@ -1267,9 +1267,9 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextFl
 
     savedBlock = _mm_loadu_si128((__m128i*)((Struct_14055f9e0_buffer*)slotHolder)->unk128);
     resolvedDst = (Struct_14055f110*)ByteBuffer_ReserveAdvance(slotHolder, (void**)outBuf, 0x10);  // src: GUESS (low)
-    Struct_14055ebd0* base = (Struct_14055ebd0*)resolvedDst->unk00;  // src: GUESS (medium) base of second resolved target
+    Struct_14055ebd0* base = (Struct_14055ebd0*)resolvedDst->buffer;  // src: GUESS (medium) base of second resolved target
     if (base)
-        dstBlock = (Opaque_14089de90_dstBlock*)((char*)base->unk00 + resolvedDst->unk08);
+        dstBlock = (Opaque_14089de90_dstBlock*)((char*)base->unk00 + resolvedDst->offset);
     _mm_storeu_si128((__m128i*)dstBlock, savedBlock);
     _mm_storeu_si128((__m128i*)((Struct_14055f9e0_buffer*)slotHolder)->unk128, resolved);
     return (void**)resolvedDst;  // src: GUESS (low)
@@ -1401,9 +1401,9 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextFl
     }
     savedRef = *(Ref*)((Struct_14055f9e0_buffer*)owner)->unk128;
     out = (Struct_14055f110*)ByteBuffer_ReserveAdvance(owner, (void**)buf, 0x10);
-    if (out->unk00) {
-        Struct_14055ebd0* p = (Struct_14055ebd0*)out->unk00;
-        target = (void**)((char*)p->unk00 + out->unk08);
+    if (out->buffer) {
+        Struct_14055ebd0* p = (Struct_14055ebd0*)out->buffer;
+        target = (void**)((char*)p->unk00 + out->offset);
     }
     *(Ref*)target = savedRef;
     *(Ref*)((Struct_14055f9e0_buffer*)owner)->unk128 = refA;
@@ -1444,9 +1444,9 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextHi
     }
     savedHandle = *(__m128i*)((Struct_14055f9e0_buffer*)self)->unk128;
     resultSlot = (Struct_14055f110*)ByteBuffer_ReserveAdvance(self, (void**)outBuf, 0x10);  // src: GUESS (low)
-    if (resultSlot->unk00) {
-        void* inner = resultSlot->unk00;  // src: GUESS (low)
-        dest = (__m128i*)((char*)*(void**)inner + resultSlot->unk08);
+    if (resultSlot->buffer) {
+        void* inner = resultSlot->buffer;  // src: GUESS (low)
+        dest = (__m128i*)((char*)*(void**)inner + resultSlot->offset);
     }
     *dest = savedHandle;
     *(__m128i*)((Struct_14055f9e0_buffer*)self)->unk128 = handle;
@@ -1516,8 +1516,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextMa
     __m128i swapBuf = _mm_loadu_si128((__m128i*)(self + 0x128));  // src: GUESS (medium) 16-byte slot at +0x128
     Struct_14055f110* lookup = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)&outSlot, 0x10);  // src: GUESS (medium) returned slot handle
     Opaque_1408b7300_dest* dest = 0;  // src: GUESS (low) store target inside lookup
-    if (lookup->unk00)
-        dest = (Opaque_1408b7300_dest*)((char*)(*(long long*)(lookup->unk00)) + lookup->unk08);
+    if (lookup->buffer)
+        dest = (Opaque_1408b7300_dest*)((char*)(*(long long*)(lookup->buffer)) + lookup->offset);
     _mm_storeu_si128((__m128i*)dest, swapBuf);
     _mm_storeu_si128((__m128i*)(self + 0x128), _mm_loadu_si128((__m128i*)&outRec));
     return (void**)lookup;  // src: GUESS (low)
@@ -1658,8 +1658,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextMe
     Handle16 chainHandle;  // src: GUESS (medium)
     Struct_14055f110* res = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)allocator, (void**)&chainHandle, 0x10);  // src: GUESS (medium)
     float* dst = nullptr;  // src: GUESS (medium)
-    if (res->unk00) {
-        dst = (float*)(*(char**)res->unk00 + res->unk08);
+    if (res->buffer) {
+        dst = (float*)(*(char**)res->buffer + res->offset);
     }
     _mm_storeu_ps(dst, prev);
     _mm_storeu_ps((float*)(allocator + 0x128), _mm_loadu_ps((const float*)&allocHandle));
@@ -1752,8 +1752,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextRa
 
     __m128i savedRecord = _mm_loadu_si128((__m128i*)((Struct_14055f9e0_buffer*)owner)->unk128);  // src: GUESS (low)
     resolved = (Struct_14055f110*)ByteBuffer_ReserveAdvance(owner, (void**)scratch, 0x10);  // src: GUESS (low)
-    if (resolved->unk00)
-        dst = (__m128i*)((char*)*(void**)(resolved->unk00) + resolved->unk08);
+    if (resolved->buffer)
+        dst = (__m128i*)((char*)*(void**)(resolved->buffer) + resolved->offset);
     _mm_storeu_si128(dst, savedRecord);
     _mm_storeu_si128((__m128i*)((Struct_14055f9e0_buffer*)owner)->unk128, _mm_loadu_si128((__m128i*)&slot));
     return (void**)resolved;  // src: GUESS (low)
@@ -1794,8 +1794,8 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextS
     savedBlock = _mm_loadu_ps(&((Struct_1408d0130_buf*)buf)->unk128);
     slot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)buf, (void**)slotBuf, 16);
     dstBlock = nullptr;
-    if (slot->unk00)
-        dstBlock = (Opaque_1408d0130_dstBlock*)(*(char**)(slot->unk00) + slot->unk08);
+    if (slot->buffer)
+        dstBlock = (Opaque_1408d0130_dstBlock*)(*(char**)(slot->buffer) + slot->offset);
     _mm_storeu_ps((float*)dstBlock, savedBlock);
     _mm_storeu_ps(&((Struct_1408d0130_buf*)buf)->unk128, _mm_loadu_ps((float*)&outRec));
     return (__int64)slot;
@@ -1880,8 +1880,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextSh
     target->unk20 = RTDynamicCast_a97da(formObj, 0, TESForm_TypeDescriptor, TESShout_TypeDescriptor, 0);
     saved = _mm_loadu_si128((__m128i*)(node + 0x128));
     Struct_14055f110* found = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)node, (void**)buf, 0x10);  // src: GUESS (medium)
-    if (found->unk00)
-        dst = *(char**)found->unk00 + found->unk08;
+    if (found->buffer)
+        dst = *(char**)found->buffer + found->offset;
     // swap the 16-byte slot at +0x128 with the lookup result
     _mm_storeu_si128((__m128i*)dst, saved);
     _mm_storeu_si128((__m128i*)(node + 0x128), slot);
@@ -1964,8 +1964,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextCo
     }
     saved.x = _mm_loadu_si128((__m128i*)((Struct_14055f9e0_buffer*)self)->unk128);
     Struct_14055f110* ret = (Struct_14055f110*)ByteBuffer_ReserveAdvance(self, (void**)buf, 0x10);  // src: GUESS (medium) (lookup result, returned)
-    if (ret->unk00)
-        dst = (void**)((char*)ret->unk00 + ret->unk08);
+    if (ret->buffer)
+        dst = (void**)((char*)ret->buffer + ret->offset);
     _mm_storeu_si128((__m128i*)dst, saved.x);
     _mm_storeu_si128((__m128i*)((Struct_14055f9e0_buffer*)self)->unk128, slot.x);
     return (void**)ret;  // src: GUESS (low)
@@ -2021,8 +2021,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextUs
     entry->unk20 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, AlchemyItem_TypeDescriptor, 0);  // src: GUESS (low)
     saved = _mm_loadu_si128((__m128i*)(self + 0x128));
     Struct_14055f110* slotRef = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)scratch, 0x10);  // src: GUESS (medium)
-    if (slotRef->unk00)
-        dst = *(char**)slotRef->unk00 + slotRef->unk08;
+    if (slotRef->buffer)
+        dst = *(char**)slotRef->buffer + slotRef->offset;
     _mm_storeu_si128((__m128i*)dst, saved);
     _mm_storeu_si128((__m128i*)(self + 0x128), slotA);
     return (void**)slotRef;  // src: GUESS (low)

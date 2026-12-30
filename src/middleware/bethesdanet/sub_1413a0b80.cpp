@@ -45,12 +45,12 @@ extern "C" void JsonWriter_WritePriceId_a1220(void* self, void* body);  // 1413a
 extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, SP* callback /* src: GUESS (low) */) {
     bnet_Request_ctor_d39a0(self, 0x13, str_mtxPurchase, 1, 0, 0);
     self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = callback->p;
-    self->unk23030 = callback->rc;
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = callback->p;
+    self->callbackDeleter = callback->rc;
     callback->p = 0;
     callback->rc = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_73540(self);
     void* acceptType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
@@ -83,9 +83,9 @@ extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS 
     copy.rc = rc;
     bnet_Request_AddPersistentUserIdHeader(self, &copy);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WritePriceId_a1220(&self->unk21FB8, priceId);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WritePriceId_a1220(&self->jsonWriter, priceId);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
 
     volatile long* controlBlock = (volatile long*)object->rc;
     if (controlBlock) {

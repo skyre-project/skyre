@@ -981,19 +981,19 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             InventoryEntryData* entry = (InventoryEntryData*)(mem2 ? InventoryEntryData_ctor(mem2, item, 1) : 0);
             Struct_140228200* list = (Struct_140228200*)entry->extraLists;
             if (xlist) {
-                if (list->unk00) {
+                if (list->extraList) {
                     HeapInit();
                     char** node = (char**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
                     if (node) {
-                        node[0] = (char*)list->unk00;
+                        node[0] = (char*)list->extraList;
                         node[1] = 0;
                     } else {
                         node = 0;
                     }
-                    node[1] = (char*)list->unk08;
-                    *(char**)&list->unk08 = (char*)node;
+                    node[1] = (char*)list->next;
+                    *(char**)&list->next = (char*)node;
                 }
-                list->unk00 = xlist;
+                list->extraList = xlist;
             }
             char* proc = actor->proc;
             Opaque_140669920_hand* hand = (Opaque_140669920_hand*)((void* (*)(char*))VF((char*)actor, SlotOf(Actor, Get3D2)))((char*)actor);  // class: GUESS (confidence: medium) (read, not recorded)

@@ -92,13 +92,13 @@ struct Func {
 }  // namespace
 
 extern "C" unsigned int sub_140649030(Struct_140648d70* self /* src: GUESS (medium) */, Func onCallbackA /* src: GUESS (medium) */, Func onCallbackB /* src: GUESS (medium) */) {
-    unsigned int entryCount = self->unkE8;  // src: GUESS (medium)
+    unsigned int entryCount = self->entryCount;  // src: GUESS (medium)
     if (entryCount == 0) {
         return 3;
     }
 
     unsigned int i = 0;
-    char* entries = (char*)self->unkD8;  // src: GUESS (medium)
+    char* entries = (char*)self->entries;  // src: GUESS (medium)
     do {
         // each 0x80-byte entry must have its +0x60 field set to -1 before the callbacks are installed
         if (*(uint64_t*)(((uint64_t)i << 7) + entries + 0x60) != 0xFFFFFFFFFFFFFFFFULL) {
@@ -107,8 +107,8 @@ extern "C" unsigned int sub_140649030(Struct_140648d70* self /* src: GUESS (medi
         ++i;
     } while (i < entryCount);
 
-    ((Func*)&self->unk48[0])->Assign1(onCallbackA);
-    ((Func*)&self->unk88[0])->Assign2(onCallbackB);
+    ((Func*)&self->completionCallbackStorage[0])->Assign1(onCallbackA);
+    ((Func*)&self->entryCallbackStorage[0])->Assign2(onCallbackB);
 
     return sub_14064a270(self, 0);
 }

@@ -49,7 +49,7 @@ struct Edges {  // BSTArray<Edge*>
     unsigned int unk14;
     unsigned int size;
 };
-static_assert(offsetof(Struct_14124b080, unk28) - offsetof(Struct_14124b080, unk20) == offsetof(Edges, data), "retail layout");
+static_assert(offsetof(Struct_14124b080, edges) - offsetof(Struct_14124b080, cutVertexCount) == offsetof(Edges, data), "retail layout");
 
 struct Triangle {  // BSNavmeshTriangle
     unsigned short vertices[3];
@@ -128,7 +128,7 @@ __forceinline Edge* FindClosingEdge(Struct_14124b080* self, const Edges& edges, 
 
 extern "C" bool sub_14124e590(Struct_14124b080* self) {
     using namespace open_edge_triangles;
-    const Edges& edges = *(const Edges*)&self->unk20;
+    const Edges& edges = *(const Edges*)&self->cutVertexCount;
     bool isAnyAdded = false;
     for (unsigned i = 0; i < edges.size; ++i) {
         Edge* const edge1 = edges.data[i];

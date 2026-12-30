@@ -86,12 +86,12 @@ __forceinline Struct_141625dc0_rect& Visible(UI_listEntry* entry) { return (Stru
 __forceinline float MiddleX(const UI_listEntry* entry) { return (entry->right + entry->left) * 0.5f; }
 
 __forceinline void PlaceCenter(UI_listEntry* entry, float highlight) {
-    entry->unk80 = MiddleX(entry);
-    entry->unk84 = (entry->bottom + entry->top) * 0.5f - highlight * 50.0f;
+    entry->centerX = MiddleX(entry);
+    entry->centerY = (entry->bottom + entry->top) * 0.5f - highlight * 50.0f;
     if (MiddleX(entry) < 700.0f)
-        entry->unk80 += highlight * 130.0f;
+        entry->centerX += highlight * 130.0f;
     if (MiddleX(entry) > 3140.0f)
-        entry->unk80 -= highlight * 180.0f;
+        entry->centerX -= highlight * 180.0f;
 }
 
 __forceinline void PlaceRects(UI_listEntry* entry, float width, float height) {
@@ -101,16 +101,16 @@ __forceinline void PlaceRects(UI_listEntry* entry, float width, float height) {
     tile.unk04 = height * -0.5f;
     tile.unk0C = height * 0.5f;
 
-    entry->top = entry->unk84 + tile.unk04;
-    entry->left = entry->unk80 + tile.unk00;
-    entry->bottom = entry->unk84 + tile.unk0C;
-    entry->right = entry->unk80 + tile.unk08;
+    entry->top = entry->centerY + tile.unk04;
+    entry->left = entry->centerX + tile.unk00;
+    entry->bottom = entry->centerY + tile.unk0C;
+    entry->right = entry->centerX + tile.unk08;
 
     Struct_141625dc0_rect& visible = Visible(entry);
-    visible.unk00 = tile.unk00 + entry->unk80 - 20.0f;
-    visible.unk08 = entry->unk80 + tile.unk08 + 20.0f;
-    visible.unk04 = entry->unk84 + tile.unk04 - 20.0f;
-    visible.unk0C = entry->unk84 + tile.unk0C + 20.0f;
+    visible.unk00 = tile.unk00 + entry->centerX - 20.0f;
+    visible.unk08 = entry->centerX + tile.unk08 + 20.0f;
+    visible.unk04 = entry->centerY + tile.unk04 - 20.0f;
+    visible.unk0C = entry->centerY + tile.unk0C + 20.0f;
 }
 
 __forceinline bool IsInWindow(const Struct_141625dc0_rect& rect) {
@@ -141,8 +141,8 @@ long long ViewAllEntry::sub_141625bc0() {
             result = g_MenuManager_UpdateViewportLayout_vector_5 + g_MenuManager_UpdateViewportLayout_index;
             if ((float)(int)result * kFloat_2p5 >= this->unk70 &&
                 (float)g_MenuManager_UpdateViewportLayout_index <= this->unk78) {
-                float scaledX = this->unk10C * kFloat_0p3;  // src: GUESS (low)
-                float scaledY = this->unk10C * kFloat_Neg0p3;  // src: GUESS (low)
+                float scaledX = this->highlight * kFloat_0p3;  // src: GUESS (low)
+                float scaledY = this->highlight * kFloat_Neg0p3;  // src: GUESS (low)
                 float bounds[6];  // src: GUESS (medium)
                 float k = g_MenuManager_UpdateViewportLayout_float;  // src: GUESS (low)
                 bounds[1] = 0.0f;
@@ -150,18 +150,18 @@ long long ViewAllEntry::sub_141625bc0() {
                 float t = scaledX + kFloat_0p8_copy2;  // src: GUESS (low)
                 bounds[0] = t;
                 bounds[4] = t;
-                float halfSpanX = (float)((float)(k * this->unk80) * g_MenuManager_UpdateViewportLayout_float_2)  // src: GUESS (low)
+                float halfSpanX = (float)((float)(k * this->centerX) * g_MenuManager_UpdateViewportLayout_float_2)  // src: GUESS (low)
                                   / (float)g_MenuManager_UpdateViewportLayout_vector_5;  // src: GUESS (low)
-                float halfSpanY = (float)((float)(k + k) * this->unk84)  // src: GUESS (low)
+                float halfSpanY = (float)((float)(k + k) * this->centerY)  // src: GUESS (low)
                                   / (float)g_MenuManager_UpdateViewportLayout_int_3;  // src: GUESS (low)
                 bounds[2] = (float)((float)(halfSpanX + halfSpanX) - kFloat_0p2_copy2) + scaledX;
                 bounds[5] = (float)((float)(kFloat_1_copy10 - halfSpanY) + scaledY) - kFloat_0p8_copy2;
 
                 flush_pending_state();
                 (*(void (**)(void*, float*))(*(char**)g_pGRenderer + 0x78))(g_pGRenderer, bounds);
-                this->unkB0->vf2();
-                this->unkE0->vf2();
-                (*(void (**)(void*))(*(char**)this->unk90 + 0x10))(this->unk90);
+                this->textPanel->vf2();
+                this->glowImage->vf2();
+                (*(void (**)(void*))(*(char**)this->titleText + 0x10))(this->titleText);
                 flush_pending_state();
                 return (*(long long (**)(void*, void*))(*(char**)g_pGRenderer + 0x78))(
                     g_pGRenderer, g_MapMenu_GetVisibleRect_vector);
@@ -188,12 +188,12 @@ long long ViewAllEntry::sub_1416262c0(UI_Text* self__p /* src: GUESS (medium) */
     __m128 vecValue = _mm_loadu_ps((const float*)vec);  // src: GUESS (medium)
     s64 resultVal = ((long long (*)(void*, void*))(*(UI_Text_vtbl**)self)->vf8)(self, &vecValue);  // src: GUESS (low)
     // An index change likewise releases the +0xD8 object before storing the new index.
-    if ((int)self->unk9C != newIndex) {
+    if ((int)self->alignment != newIndex) {
         DebugText* oldRelease2 = self->debugText;  // src: GUESS (medium)
         if (oldRelease2)
             GRefCountNTSImpl_Release(oldRelease2);
         self->debugText = 0;
-        self->unk9C = newIndex;
+        self->alignment = newIndex;
     }
     return resultVal;
 }
@@ -206,8 +206,8 @@ unsigned int* ViewAllEntry::RefreshViewAllEntry() {
     __m128 entryState = *(const __m128*)kVec4_Neg300_Neg90_500_400;  // src: GUESS (low) state value passed by pointer
     unsigned long long* internedName = StringInternMap_GetOrInsert(str_ViewAll);  // src: GUESS (medium) StringInternMap_GetOrInsert result
     (*(void (**)(void*, void*, void*, int, void*, int))vt->unk80)(
-        this, this->unk90, internedName, 0x5d, &entryState, 0);
-    Struct_141626380* subObj = this->unk90;  // src: GUESS (medium) sub-object at +0x90
+        this, this->titleText, internedName, 0x5d, &entryState, 0);
+    Struct_141626380* subObj = this->titleText;  // src: GUESS (medium) sub-object at +0x90
     if (subObj->unkBA != 1) {
         // Release any pending handle before resetting the sub-object's state.
         void* pendingHandle = subObj->unkD8;  // src: GUESS (medium) pending handle
@@ -216,11 +216,11 @@ unsigned int* ViewAllEntry::RefreshViewAllEntry() {
         subObj->unkD8 = 0;
         *(unsigned short*)&subObj->unkB9 = 0x101;
     }
-    UI_image* subResult = this->unkE0;  // src: GUESS (medium) object at +0xe0 receiving float fields
-    *(unsigned int*)&subResult->unk6C = 0x41a00000;  // 20.0f
-    *(unsigned int*)&subResult->unk74 = 0x41a00000;  // 20.0f
-    *(unsigned int*)&subResult->unk7C = 0x41a00000;  // 20.0f
-    *(unsigned int*)&subResult->unk84 = 0x41a00000;  // 20.0f
+    UI_image* subResult = this->glowImage;  // src: GUESS (medium) object at +0xe0 receiving float fields
+    *(unsigned int*)&subResult->leftBorder = 0x41a00000;  // 20.0f
+    *(unsigned int*)&subResult->topBorder = 0x41a00000;  // 20.0f
+    *(unsigned int*)&subResult->rightBorder = 0x41a00000;  // 20.0f
+    *(unsigned int*)&subResult->bottomBorder = 0x41a00000;  // 20.0f
     return (unsigned int*)subResult;  // src: GUESS (low)
 }
 
@@ -231,13 +231,13 @@ ViewAllEntry* ViewAllEntry::Construct(Opaque_141626460_arg* arg /* src: GUESS (l
     ViewAllEntry* self /* src: GUESS (high) */ = this;
     ViewAllEntry* entry = self;  // src: GUESS (low) byte view of self for field offsets
     UI_listEntry_ctor(self, arg, 0);  // src: GUESS (low) base class init
-    entry->unk50 = 4;
+    entry->kind = 4;
     *(void**)entry = ViewAllEntry_vftable;  // vtable pointer at offset 0
     entry->unk148 = 0;
-    entry->unk88 = 0x44610000;
-    entry->unk8C = 0x43fd0000;
-    float savedValue = entry->unk128;  // src: GUESS (medium) old value at +0x128, restored at +0x12c
-    *(unsigned int*)&entry->unk128 = 0;
+    entry->pictureWidth = 0x44610000;
+    entry->pictureHeight = 0x43fd0000;
+    float savedValue = entry->glow;  // src: GUESS (medium) old value at +0x128, restored at +0x12c
+    *(unsigned int*)&entry->glow = 0;
     entry->unk130 = 0;
     *(unsigned long long*)&entry->unk13C = 0;
     entry->unk12C = savedValue;
@@ -250,27 +250,27 @@ ViewAllEntry* ViewAllEntry::Construct(Opaque_141626460_arg* arg /* src: GUESS (l
 // it moves inwards; the glow behind it shows once it is nearly all the way up. Outside the window it is not laid out.
 void ViewAllEntry::Update_141625dc0(float seconds /* src: GUESS (high) */) {
     SKD_FN(141625dc0);
-    AnimatedFloat_Update(&ui::TweenAt(&((UI_listEntry*)this)->unk10C), seconds);
-    AnimatedFloat_Update(&ui::TweenAt(&((UI_listEntry*)this)->unk128), seconds);
+    AnimatedFloat_Update(&ui::TweenAt(&((UI_listEntry*)this)->highlight), seconds);
+    AnimatedFloat_Update(&ui::TweenAt(&((UI_listEntry*)this)->glow), seconds);
 
-    const float highlight = ((UI_listEntry*)this)->unk10C;  // src: GUESS (high)
+    const float highlight = ((UI_listEntry*)this)->highlight;  // src: GUESS (high)
     PlaceCenter(((UI_listEntry*)this), highlight);
-    const float height = (float&)((UI_listEntry*)this)->unk8C + 160.0f;  // src: GUESS (high)
-    PlaceRects(((UI_listEntry*)this), (float&)((UI_listEntry*)this)->unk88, height);
+    const float height = (float&)((UI_listEntry*)this)->pictureHeight + 160.0f;  // src: GUESS (high)
+    PlaceRects(((UI_listEntry*)this), (float&)((UI_listEntry*)this)->pictureWidth, height);
     if (!IsInWindow(Visible(((UI_listEntry*)this))))
         return;
 
     const float left = Tile(((UI_listEntry*)this)).unk00;  // src: GUESS (high)
     const float top = Tile(((UI_listEntry*)this)).unk04;  // src: GUESS (high)
     const float right = Tile(((UI_listEntry*)this)).unk08;  // src: GUESS (high)
-    SetRect(((UI_listEntry*)this)->unkB0, left, top, right, top + height);
+    SetRect(((UI_listEntry*)this)->textPanel, left, top, right, top + height);
 
     const bool raised = highlight > kRaised;  // src: GUESS (medium)
     if (raised) {
-        (float&)((UI_listEntry*)this)->unkE0->unk9C = Clamp01(((UI_listEntry*)this)->unk128);
+        (float&)((UI_listEntry*)this)->glowImage->alpha = Clamp01(((UI_listEntry*)this)->glow);
         const Struct_141625dc0_rect tile = Tile(((UI_listEntry*)this));  // src: GUESS (medium)
-        ui::Slots(((UI_listEntry*)this)->unkE0)->SetRect(&tile.unk00);
+        ui::Slots(((UI_listEntry*)this)->glowImage)->SetRect(&tile.unk00);
     }
-    ui::Slots(((UI_listEntry*)this)->unkE0)->Show(raised);
-    SetRect(((UI_listEntry*)this)->unk90, left + 8.0f, top + 5.0f, right - 88.0f, top + 170.0f);
+    ui::Slots(((UI_listEntry*)this)->glowImage)->Show(raised);
+    SetRect(((UI_listEntry*)this)->titleText, left + 8.0f, top + 5.0f, right - 88.0f, top + 170.0f);
 }

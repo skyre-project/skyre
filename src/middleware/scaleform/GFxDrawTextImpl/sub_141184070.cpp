@@ -62,7 +62,7 @@ struct Struct_140e0b610;
 
 // sub_141184070: sets font style flags on text format range and cleans up temporary format structs
 extern "C" void sub_141184070(GFxDrawTextImpl* self, int mode /* src: GUESS (medium) */, u64 key /* src: GUESS (low) */, s64 adj /* src: GUESS (low) */) {
-    Opaque_141184070_textArg* textArg = (Opaque_141184070_textArg*)(((self->unk60)));  // src: GUESS (low)
+    Opaque_141184070_textArg* textArg = (Opaque_141184070_textArg*)(((self->heap)));  // src: GUESS (low)
     TextFmt_141184070 styleFmt;  // src: GUESS (medium)
     styleFmt.f0 = 1;
     GFxValue_ctor_fcc30(&styleFmt.s1, textArg);
@@ -89,8 +89,8 @@ extern "C" void sub_141184070(GFxDrawTextImpl* self, int mode /* src: GUESS (med
         GFxTextFormat_SetItalic((char*)&styleFmt, 1);
     }
 
-    GFxTextDocView_SetTextFormat((char*)((self->unk18)), (char*)&styleFmt, key, adj);
-    BSScaleformTextFieldData* owner = (BSScaleformTextFieldData*)((self->unk18));  // src: GUESS (low)
+    GFxTextDocView_SetTextFormat((char*)((self->docView)), (char*)&styleFmt, key, adj);
+    BSScaleformTextFieldData* owner = (BSScaleformTextFieldData*)((self->docView));  // src: GUESS (low)
     Struct_141183570* ownerChild = owner->owner;  // src: GUESS (low)
     TextFmt_141184070 tempFmt;  // src: GUESS (low)
     unsigned int* resultPtr = GFxTextFormat_Merge(ownerChild->unk38, (unsigned int*)&tempFmt, (long long)&styleFmt);  // src: GUESS (low)

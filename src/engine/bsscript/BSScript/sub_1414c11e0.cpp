@@ -283,11 +283,11 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                     }
                 }
                 Struct_14149c7d0* stackData = (Struct_14149c7d0*)(sp.p);  // src: GUESS (medium)
-                if (stackData->unk88 || !stackData->unk58)
+                if (stackData->tasklet || !stackData->frameCount)
                     break;
 
             remove_stack:
-                Struct_1414c11e0_entryNode* entryNode = (Struct_1414c11e0_entryNode*)*(char**)&stackData->unk60;  // src: GUESS (medium)
+                Struct_1414c11e0_entryNode* entryNode = (Struct_1414c11e0_entryNode*)*(char**)&stackData->topFrame;  // src: GUESS (medium)
                 while (entryNode) {
                     Opaque_1414c11e0_obj* obj = (Opaque_1414c11e0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->variable);  // src: GUESS (low)
                     if (obj)

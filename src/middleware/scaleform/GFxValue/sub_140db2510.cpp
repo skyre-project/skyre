@@ -88,7 +88,7 @@ extern "C" long long sub_140db2510(void** object /* src: GUESS (low) */) {
     if (unk08->T >= 5) GASValue_DropRefs(unk08);
     unk08->T = 5;
     Struct_140db2510_result* result = (Struct_140db2510_result*)substringText->unk00;
-    unk08->unk08 = result;
+    unk08->payload = result;
     ++result->refCount;
     Struct_140db2510_v13* substringHolder = (Struct_140db2510_v13*)substringNode;
     if (--substringHolder->refCount == 0)

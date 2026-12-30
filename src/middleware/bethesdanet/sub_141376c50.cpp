@@ -46,12 +46,12 @@ extern "C" void* sub_141376c50(Struct_14134dc00* self, Struct_141376c50_a2* obje
         bnet_Request_ctor_d3800(self, object->host, object->port, object->path,
                                 object->unk00, false, hasLargeHeaders, true);
         self->unk00 = bnet_HttpRequest_void_t_vftable;
-        JsonWriter_ctor_ffec0(&self->unk21FB8);
-        self->unk23028 = callbackRef[0];
-        self->unk23030 = callbackRef[1];
+        JsonWriter_ctor_ffec0(&self->jsonWriter);
+        self->callback = callbackRef[0];
+        self->callbackDeleter = callbackRef[1];
         callbackRef[0] = 0;
         callbackRef[1] = 0;
-        self->unk23038 = 0;
+        self->error = 0;
         void* acceptType = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
         self->unk00 = DAT_141afba30;

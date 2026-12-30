@@ -23,7 +23,7 @@ extern "C" char* DAT_143273940[];
 extern "C" void sub_140cd3120(Struct_140ccdc90* msg /* src: GUESS (high) */) {
     Struct_140cd3120_pendingEntry* pendingEntry = (Struct_140cd3120_pendingEntry*)g_BSAudioManager_data[0];  // src: GUESS (medium)
     while (pendingEntry) {
-        if (pendingEntry->soundID == msg->unk04 && pendingEntry->messageType == msg->unk00) {
+        if (pendingEntry->soundID == msg->soundId && pendingEntry->messageType == msg->messageType) {
             // type 0x12 with sub-type 0x1a is remapped to 0x1a; other matches are cleared
             if (pendingEntry->messageType != 0x12 || pendingEntry->subType != 0x1A)
                 pendingEntry->messageType = 0;

@@ -164,11 +164,11 @@ void BSAudioManager::ComposeMessage(int kind /* src: GUESS (medium) */, int valu
     node[0] = kind;
     node[1] = valueA;
     node[2] = valueB;
-    ((Struct_140ccdc90*)node)->unk10 = payload;  // src: GUESS (confidence: low) (read off the code: member Struct_140ccdc90)
-    ((Struct_140ccdc90*)node)->unk18 = *payloadRef;
+    ((Struct_140ccdc90*)node)->payload = payload;  // src: GUESS (confidence: low) (read off the code: member Struct_140ccdc90)
+    ((Struct_140ccdc90*)node)->sharedPayload = *payloadRef;
     NiAVObject* ref = *payloadRef;  // src: COMMONLIB (a_spData)
     if (ref) _InterlockedIncrement((volatile long*)&ref->_refCount);
-    ((Struct_140ccdc90*)node)->unk18 = ref;
+    ((Struct_140ccdc90*)node)->sharedPayload = ref;
     node[0xc] = 0;
     node[0xd] = 0;
     node[0xe] = 0;

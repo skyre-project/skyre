@@ -28,7 +28,7 @@ extern "C" int sub_140dba4b0(void* object /* src: GUESS (low) */) {
         double minutes = *offsetPtr / -60000;
         if ((unsigned char)(char)resultValue->T >= 5)
             GASValue_DropRefs((unsigned char*)resultValue);
-        *(double*)&resultValue->unk08 = minutes;
+        *(double*)&resultValue->payload = minutes;
         resultValue->T = 3;
     } else {
         return ((char (*)(char*, char*))GASFnCall_ThisPtrError)((char*)object, "Date");

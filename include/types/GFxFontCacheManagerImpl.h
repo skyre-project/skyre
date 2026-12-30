@@ -29,14 +29,14 @@ struct GFxFontCacheManagerImpl {
     int32_t LockedFrame;                      // 50  // src: SCALEFORM_SDK +0x50 (old: unk50)
     unsigned char _pad_54[0x4];
     void* BatchPackageStorage;                // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
-    int64_t unk60;                            // 60
-    uint32_t unk68;                           // 68
+    int64_t batchPackagePage;                 // 60  // src: GUESS (confidence: medium) (newest storage page that batch packages are taken from)
+    uint32_t batchPackagePageUsed;            // 68  // src: GUESS (confidence: medium) (used entries of the page, set to full at start)
     unsigned char _pad_6C[0x4];
-    int64_t unk70;                            // 70
+    int64_t freeBatchPackages;                // 70  // src: GUESS (confidence: medium) (free list of batch packages, taken first)
     int64_t unk78;                            // 78
     void* BatchPackageQueue;                  // 80  // src: SCALEFORM_SDK +0x80 (old: unk80)
-    void* unk88;                              // 88
-    unsigned char unk90[0x8];                 // 90
+    void* batchPackageQueueFirst;             // 88  // src: GUESS (confidence: medium) (first node when walking the batch package queue)
+    unsigned char glyphRasterCache[0x8];      // 90  // src: GUESS (confidence: medium) (embedded raster cache passed to its functions)
     uint32_t Cache_MaxNumTextures;            // 98  // src: SCALEFORM_SDK +0x98 (old: unk98)
     uint32_t Cache_MaxSlotHeight;             // 9C  // src: SCALEFORM_SDK +0x9C (old: unk9C)
     uint32_t Cache_SlotPadding;               // A0  // src: SCALEFORM_SDK +0xA0 (old: unkA0)
@@ -45,13 +45,13 @@ struct GFxFontCacheManagerImpl {
     unsigned char _pad_AC[0xC74];
     void* KnownFonts;                         // D20  // src: SCALEFORM_SDK +0xD20 (old: unkD20)
     void* VectorGlyphShapeStorage;            // D28  // src: SCALEFORM_SDK +0xD28 (old: unkD28)
-    void* unkD30;                             // D30
-    uint32_t unkD38;                          // D38
+    void* glyphShapePage;                     // D30  // src: GUESS (confidence: medium) (newest storage page that glyph shapes are taken from)
+    uint32_t glyphShapePageUsed;              // D38  // src: GUESS (confidence: medium) (used entries of the page, set to full at start)
     unsigned char _pad_D3C[0x4];
-    void* unkD40;                             // D40
+    void* freeGlyphShapes;                    // D40  // src: GUESS (confidence: medium) (free list of glyph shape nodes, taken first)
     int64_t unkD48;                           // D48
     int64_t VectorGlyphShapeList;             // D50  // src: SCALEFORM_SDK +0xD50 (old: unkD50)
-    void* unkD58;                             // D58
+    void* glyphShapeListFirst;                // D58  // src: GUESS (confidence: medium) (first node when walking the glyph shape list)
     void* VectorGlyphCache;                   // D60  // src: SCALEFORM_SDK +0xD60 (old: unkD60)
     float Stroker_Width;                      // D68  // src: SCALEFORM_SDK +0xD68 (old: unkD68)
     float Stroker_WidthAbs;                   // D6C  // src: SCALEFORM_SDK +0xD6C (old: unkD6C)
@@ -106,11 +106,11 @@ struct GFxFontCacheManagerImpl {
     float FauxBoldRatio;                      // E90  // src: SCALEFORM_SDK +0xE90 (old: unkE90)
     float OutlineRatio;                       // E94  // src: SCALEFORM_SDK +0xE94 (old: unkE94)
     uint32_t ItalicMtx_M_;                    // E98  // src: SCALEFORM_SDK +0xE98 (old: unkE98)
-    float unkE9C;                             // E9C
+    float italicSkewX;                        // E9C  // src: GUESS (confidence: medium) (tangent of the negative italic angle in the italic matrix)
     uint32_t unkEA0;                          // EA0
-    float unkEA4;                             // EA4
-    int64_t unkEA8;                           // EA8
-    unsigned char unkEB0[0x8];                // EB0
+    float italicSkewY;                        // EA4  // src: GUESS (confidence: medium) (tangent of zero, other skew entry of the italic matrix)
+    int64_t italicScaleY;                     // EA8  // src: GUESS (confidence: low) (always one, scale entry of the italic matrix)
+    unsigned char lock[0x8];                  // EB0  // src: GUESS (confidence: medium) (critical section entered around cache work)
 };
 
 static_assert(sizeof(GFxFontCacheManagerImpl) == 0xEB8, "GFxFontCacheManagerImpl layout");
@@ -128,20 +128,20 @@ static_assert(offsetof(GFxFontCacheManagerImpl, VectorCacheWarning) == 0x4A, "GF
 static_assert(offsetof(GFxFontCacheManagerImpl, NumLockedFrames) == 0x4C, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, LockedFrame) == 0x50, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, BatchPackageStorage) == 0x58, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unk60) == 0x60, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unk68) == 0x68, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unk70) == 0x70, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, batchPackagePage) == 0x60, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, batchPackagePageUsed) == 0x68, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, freeBatchPackages) == 0x70, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, unk78) == 0x78, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, BatchPackageQueue) == 0x80, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unk88) == 0x88, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, batchPackageQueueFirst) == 0x88, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, KnownFonts) == 0xD20, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, VectorGlyphShapeStorage) == 0xD28, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unkD30) == 0xD30, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unkD38) == 0xD38, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unkD40) == 0xD40, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, glyphShapePage) == 0xD30, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, glyphShapePageUsed) == 0xD38, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, freeGlyphShapes) == 0xD40, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, unkD48) == 0xD48, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, VectorGlyphShapeList) == 0xD50, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unkD58) == 0xD58, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, glyphShapeListFirst) == 0xD58, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, VectorGlyphCache) == 0xD60, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, Stroker_Width) == 0xD68, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, Stroker_WidthAbs) == 0xD6C, "GFxFontCacheManagerImpl layout");
@@ -191,15 +191,15 @@ static_assert(offsetof(GFxFontCacheManagerImpl, FauxItalicAngle) == 0xE8C, "GFxF
 static_assert(offsetof(GFxFontCacheManagerImpl, FauxBoldRatio) == 0xE90, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, OutlineRatio) == 0xE94, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, ItalicMtx_M_) == 0xE98, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unkE9C) == 0xE9C, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, italicSkewX) == 0xE9C, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, unkEA0) == 0xEA0, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unkEA4) == 0xEA4, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unkEA8) == 0xEA8, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, italicSkewY) == 0xEA4, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, italicScaleY) == 0xEA8, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, RasterCacheWarning) == 0x49, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unk90) == 0x90, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, glyphRasterCache) == 0x90, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, Cache_MaxNumTextures) == 0x98, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, Cache_MaxSlotHeight) == 0x9C, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, Cache_SlotPadding) == 0xA0, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, Cache_ScaleU) == 0xA4, "GFxFontCacheManagerImpl layout");
 static_assert(offsetof(GFxFontCacheManagerImpl, Cache_ScaleV) == 0xA8, "GFxFontCacheManagerImpl layout");
-static_assert(offsetof(GFxFontCacheManagerImpl, unkEB0) == 0xEB0, "GFxFontCacheManagerImpl layout");
+static_assert(offsetof(GFxFontCacheManagerImpl, lock) == 0xEB0, "GFxFontCacheManagerImpl layout");

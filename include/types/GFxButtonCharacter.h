@@ -107,22 +107,22 @@ struct GFxButtonCharacter_vtbl {
 static_assert(sizeof(GFxButtonCharacter_vtbl) == 0x2D0, "GFxButtonCharacter vtable");
 
 struct GFxButtonCharacter : public GVClass_141a29f00 {
-    void* unk110;                             // 110
-    void* unk118;                             // 118
-    void* unk120;                             // 120
-    uint64_t unk128;                          // 128
+    void* buttonDef;                          // 110  // src: GUESS (confidence: medium) (definition with the button records, given at construction)
+    void* scaleGrid;                          // 118  // src: GUESS (confidence: medium) (optional rectangle for the scaling grid)
+    void* recordCharacters;                   // 120  // src: GUESS (confidence: medium) (array with one child character per button record)
+    uint64_t recordCharacterCount;            // 128  // src: GUESS (confidence: medium) (loop limit over the child characters)
     unsigned char _pad_130[0x8];
     uint64_t unk138;                          // 138
-    uint32_t unk140;                          // 140
+    uint32_t mouseState;                      // 140  // src: GUESS (confidence: medium) (up, down or over; selects which records are shown)
     unsigned char _pad_144[0x4];
-    GVClass_141a38d00* unk148;                // 148
+    GVClass_141a38d00* scriptObject;          // 148  // src: GUESS (confidence: medium) (script object of the button, made on first use)
 };
 
 static_assert(sizeof(GFxButtonCharacter) == 0x150, "GFxButtonCharacter layout");
-static_assert(offsetof(GFxButtonCharacter, unk110) == 0x110, "GFxButtonCharacter layout");
-static_assert(offsetof(GFxButtonCharacter, unk118) == 0x118, "GFxButtonCharacter layout");
-static_assert(offsetof(GFxButtonCharacter, unk120) == 0x120, "GFxButtonCharacter layout");
-static_assert(offsetof(GFxButtonCharacter, unk128) == 0x128, "GFxButtonCharacter layout");
+static_assert(offsetof(GFxButtonCharacter, buttonDef) == 0x110, "GFxButtonCharacter layout");
+static_assert(offsetof(GFxButtonCharacter, scaleGrid) == 0x118, "GFxButtonCharacter layout");
+static_assert(offsetof(GFxButtonCharacter, recordCharacters) == 0x120, "GFxButtonCharacter layout");
+static_assert(offsetof(GFxButtonCharacter, recordCharacterCount) == 0x128, "GFxButtonCharacter layout");
 static_assert(offsetof(GFxButtonCharacter, unk138) == 0x138, "GFxButtonCharacter layout");
-static_assert(offsetof(GFxButtonCharacter, unk140) == 0x140, "GFxButtonCharacter layout");
-static_assert(offsetof(GFxButtonCharacter, unk148) == 0x148, "GFxButtonCharacter layout");
+static_assert(offsetof(GFxButtonCharacter, mouseState) == 0x140, "GFxButtonCharacter layout");
+static_assert(offsetof(GFxButtonCharacter, scriptObject) == 0x148, "GFxButtonCharacter layout");

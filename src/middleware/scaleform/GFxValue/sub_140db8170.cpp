@@ -92,6 +92,6 @@ extern "C" void sub_140db8170(GASFnCall* self /* src: GUESS (medium) */) {
         GASValue* result = self->Result;
         GASValue_DropRefs((unsigned char*)result);
         result->T = 2;
-        *(unsigned char*)&result->unk08 = 1;
+        *(unsigned char*)&result->payload = 1;
     }
 }

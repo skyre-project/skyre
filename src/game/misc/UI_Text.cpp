@@ -139,7 +139,7 @@ long long UI_Text::sub_1415f46f0() {
     if (this->debugText != nullptr) {
         if (this->visible != 0) {
             // queue deferred request (MemoryManager::QueueDeferredRequest), then display-state reset
-            PushMenuViewport((void*)this->unk20);
+            PushMenuViewport((void*)this->viewport);
             GFxDrawTextManager_SetDisplayState();
             (*(void (**)(void*))(*(char**)this->debugText + 0x110))(this->debugText);
             // finalize via MemoryManager::ProcessPendingOperations
@@ -154,12 +154,12 @@ long long UI_Text::sub_1415f46f0() {
 void UI_Text::sub_1415f4760() {
     SKD_FN(1415f4760);
     if (this->unk68) {
-        Struct_1415f4760_strField* strField = (Struct_1415f4760_strField*)&this->unk78;  // src: GUESS (medium) (string-like field at +0x78, fallback +0x58)
-        if (!this->unkE0)
-            strField = (Struct_1415f4760_strField*)&this->unk58;
+        Struct_1415f4760_strField* strField = (Struct_1415f4760_strField*)&this->upperText;  // src: GUESS (medium) (string-like field at +0x78, fallback +0x58)
+        if (!this->isUpperCase)
+            strField = (Struct_1415f4760_strField*)&this->plainText;
         // SSO-style string: heap pointer when capacity >= 16, otherwise inline buffer
         void* keyStr = (strField->unk18 >= 0x10ULL) ? strField->unk00 : (void*)strField;  // src: GUESS (medium)
-        DebugText* resolved = CreateTextField_815b0(g_pGFxDrawTextManager, keyStr, &this->left, &this->unk98);  // src: GUESS (medium)
+        DebugText* resolved = CreateTextField_815b0(g_pGFxDrawTextManager, keyStr, &this->left, &this->textColor);  // src: GUESS (medium)
         DebugText* oldResolved = this->debugText;  // src: GUESS (medium)
         DebugText* newResolved = resolved;  // src: GUESS (medium)
         if (oldResolved)
@@ -167,7 +167,7 @@ void UI_Text::sub_1415f4760() {
         this->debugText = newResolved;
         // Notify the new resolved object via its vtable slot 0xd0 (slot 26).
         if (newResolved)
-            (*(void (**)(void*, void*))(*(char**)newResolved + 0xd0))(newResolved, &this->unkD0);
+            (*(void (**)(void*, void*))(*(char**)newResolved + 0xd0))(newResolved, &this->drawColor);
     }
 }
 
@@ -176,7 +176,7 @@ long long* UI_Text::Reset() {
     SKD_FN(1415f4cd0);
     // reset the header fields: capacity 0x10, zero length/data, unit scale factors
     this->unk50 = 0x10;
-    this->unk20 = 0;
+    this->viewport = 0;
     this->button3 = nullptr;
     this->unk28 = 0;
     *(unsigned long long*)&this->left = 0;
@@ -188,7 +188,7 @@ long long* UI_Text::Reset() {
     this->debugText = 0;
     this->visible = 1;
     // reinitialize the embedded string (std::string::assign with empty source)
-    return std_string_assign_0d1b0(&this->unk58, str_Empty_19, 0);
+    return std_string_assign_0d1b0(&this->plainText, str_Empty_19, 0);
 }
 
 // sub_1415f4c20  name: UI_Text::MoveCenterTo  // src: GUESS (confidence: medium) (vtable slot 7 of the RTTI classes UI_Text and UI_Text3; moves the rectangle so that its centre is the given point)
@@ -206,10 +206,10 @@ void UI_Text::MoveCenterTo_1415f4c20(float x /* src: GUESS (high) */, float y /*
 void UI_Text::SetColor(int value /* src: GUESS (medium) */) {
     SKD_FN(1415f51f0);
     // Only reset the cached pointer at +0xD8 when the stored value actually changes.
-    if ((int)this->unk98 != value) {
+    if ((int)this->textColor != value) {
         if (this->debugText != nullptr) ((void (*)(void* cached /* src: GUESS (low) */))GRefCountNTSImpl_Release)(this->debugText);
         this->debugText = nullptr;
-        this->unk98 = value;
+        this->textColor = value;
     }
 }
 
@@ -221,7 +221,7 @@ void UI_Text::SetColor(int value /* src: GUESS (medium) */) {
 void UI_Text::SetText(void* src__p) {
     SKD_FN(1415f5400);
     Str* src /* src: GUESS (high) */ = (Str*)src__p;
-    Str* dst = (Str*)&this->unk58;  // src: GUESS (medium) the std::string member being set
+    Str* dst = (Str*)&this->plainText;  // src: GUESS (medium) the std::string member being set
     const char* srcChars = (const char*)src;  // src: GUESS (medium) character data of the incoming string
     if (src->cap >= 16) srcChars = src->ptr;
     const char* dstChars = (const char*)dst;  // src: GUESS (medium) character data of the current string
@@ -231,7 +231,7 @@ void UI_Text::SetText(void* src__p) {
     if (this->debugText) GRefCountNTSImpl_Release(this->debugText);  // drop cached handle
     this->debugText = nullptr;
     if (dst != src) std_string_assign_0d1b0(dst, src->data(), src->size);
-    if (this->unkE0) BSStringUtil_ToUpperUTF8(dst, &this->unk78);  // notify change
+    if (this->isUpperCase) BSStringUtil_ToUpperUTF8(dst, &this->upperText);  // notify change
 }
 
 // sub_1415f44e0  name: UI_Text::operator=  // src: GUESS (confidence: medium) (returns self after copying every UI_Text field from src; calls the Clear vfunc slot first; UI_Text::UI_Text is)
@@ -261,12 +261,12 @@ void* UI_Text::sub_1415f44e0(UI_Text* src /* src: GUESS (high) */) {
     }
     if (self->debugText) GRefCountNTSImpl_Release(self->debugText);
     self->debugText = 0;
-    StrAssign((char*)&self->text, (char*)&(*(unsigned char(*)[32])(&src->unk58)));
-    StrAssign((char*)&self->unk78, (char*)&(*(unsigned char(*)[32])(&src->unk78)));
-    self->unkE0 = src->unkE0;
-    UI_TextFormat_ctor(&self->textFormat, &(*(unsigned char(*)[56])(&src->unk98)));
-    self->unkD0 = src->unkD0;
-    self->unk20 = src->unk20;
+    StrAssign((char*)&self->text, (char*)&(*(unsigned char(*)[32])(&src->plainText)));
+    StrAssign((char*)&self->unk78, (char*)&(*(unsigned char(*)[32])(&src->upperText)));
+    self->unkE0 = src->isUpperCase;
+    UI_TextFormat_ctor(&self->textFormat, &(*(unsigned char(*)[56])(&src->textColor)));
+    self->unkD0 = src->drawColor;
+    self->unk20 = src->viewport;
     self->unk50 = src->unk50;
     self->parent = (unsigned long long)src->button3;
     self->enabled = src->enabled;

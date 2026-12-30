@@ -33,7 +33,7 @@ extern "C" char sub_140d0f930(GASFnCall* fnCall) {
         GASValue* object = fnCall->Result;
         char unk08 = unwatched;
         GASValue_DropRefs((unsigned char*)object);
-        *(uint8_t*)&object->unk08 = unk08;
+        *(uint8_t*)&object->payload = unk08;
         object->T = 2;
         Struct_140d0f930_v8* nameNode = (Struct_140d0f930_v8*)propertyName;
         if ((nameNode->unk10)-- == 1)
@@ -43,6 +43,6 @@ extern "C" char sub_140d0f930(GASFnCall* fnCall) {
     GASValue* falseResult = fnCall->Result;
     GASValue_DropRefs((unsigned char*)falseResult);
     falseResult->T = 2;
-    *(uint8_t*)&falseResult->unk08 = 0;
+    *(uint8_t*)&falseResult->payload = 0;
     return result;
 }

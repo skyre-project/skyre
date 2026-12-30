@@ -188,7 +188,7 @@ extern "C" long long GArrayPagedBase_allocatePage_8ee60(void* self, unsigned lon
 
 namespace {
 inline float* vpos(char* a1, unsigned v) {
-    char** pages = *(char***)&((Struct_140e8db10*)a1)->unk70;
+    char** pages = *(char***)&((Struct_140e8db10*)a1)->vertexPages;
     return (float*)&((Struct_vpos_v_el*)(pages[v >> 10]))[(v & 0x3FF)];
 }
 
@@ -203,8 +203,8 @@ inline float segX(char* a1, char* seg, float y) {
 
 inline void trackId(char* a1, unsigned id) {
     if (id) {
-        if (id < *(unsigned*)&((Struct_140e8db10*)a1)->unk1A8) *(unsigned*)&((Struct_140e8db10*)a1)->unk1A8 = id;
-        if (id > *(unsigned*)&((Struct_140e8db10*)a1)->unk1AC) *(unsigned*)&((Struct_140e8db10*)a1)->unk1AC = id;
+        if (id < *(unsigned*)&((Struct_140e8db10*)a1)->lowestStyle) *(unsigned*)&((Struct_140e8db10*)a1)->lowestStyle = id;
+        if (id > *(unsigned*)&((Struct_140e8db10*)a1)->highestStyle) *(unsigned*)&((Struct_140e8db10*)a1)->highestStyle = id;
     }
 }
 }  // namespace

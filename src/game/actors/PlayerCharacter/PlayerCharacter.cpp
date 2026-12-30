@@ -3755,7 +3755,7 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
                     if ((float)((TESObjectLIGH*)entry)->data_E0.time >= 0.0f) {
                         node = (Struct_140228200*)slot->extraLists;
                         if (node) {
-                            target = (Struct_14022af40*)node->unk00;
+                            target = (Struct_14022af40*)node->extraList;
                             if (target) {
                                 remaining = ExtraDataList_GetTimeLeft(target);
                                 if (remaining > 0.0f) {

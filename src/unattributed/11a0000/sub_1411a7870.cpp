@@ -11,8 +11,8 @@ typedef unsigned int u32;
 
 extern "C" void sub_1411a7870(Struct_141198920* png /* src: GUESS (high) png_structp */, u8* row /* src: GUESS (high) */, int mask /* src: GUESS (high) */) {
     u8 pd = png->unk233;  // src: GUESS (high) pixel depth
-    u32 width = png->unk1D4;  // src: GUESS (high)
-    u8* sp = (u8*)png->unk200 + 1;  // src: GUESS (high) decoded row (after the filter byte)
+    u32 width = png->imageWidth;  // src: GUESS (high)
+    u8* sp = (u8*)png->rowBuffer + 1;  // src: GUESS (high) decoded row (after the filter byte)
     if (mask == 0xff) {
         u32 bytes = pd >= 8 ? (u32)(pd >> 3) * width : ((u32)pd * width + 7) >> 3;  // src: GUESS (high)
         memcpy(row, sp, bytes);
@@ -20,7 +20,7 @@ extern "C" void sub_1411a7870(Struct_141198920* png /* src: GUESS (high) png_str
     }
     u8* dp = row;  // src: GUESS (high)
     int m = 0x80;  // src: GUESS (high) pass mask bit of the current pixel
-    bool packswap = ((u32)png->unk154 & 0x10000) != 0;  // src: GUESS (high)
+    bool packswap = ((u32)png->transformFlags & 0x10000) != 0;  // src: GUESS (high)
     if (pd == 1 || pd == 2 || pd == 4) {
         int maxShift = 8 - pd;  // src: GUESS (high) 7 / 6 / 4
         int sStart = packswap ? 0 : maxShift;  // src: GUESS (high)

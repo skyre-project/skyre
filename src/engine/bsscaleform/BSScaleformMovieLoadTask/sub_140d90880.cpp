@@ -198,7 +198,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
         mat39.m[4] = g_MapMenu_GetVisibleRect_float;
         mat39.m[5] = g_MapMenu_GetVisibleRect_float_2;
     } else if (!pMat3D) {
-        float* viewRect = (float*)GFxTextDocView_GetViewRect((long long)self->unk118);
+        float* viewRect = (float*)GFxTextDocView_GetViewRect((long long)self->textDocView);
         _mm_storeu_ps(rect54.f, _mm_setzero_ps());
         GMatrix2D_EncloseTransform(mat39.m, rect54.f, viewRect);
         if (((GFxMovieRoot*)boundsObj)->VisibleFrameRect_Bottom < rect54.f[1] ||
@@ -228,7 +228,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
 
         float fitRect[4];
         _mm_storeu_ps(fitRect, _mm_setzero_ps());
-        long long viewRectHandle = GFxTextDocView_GetViewRect((long long)self->unk118);
+        long long viewRectHandle = GFxTextDocView_GetViewRect((long long)self->textDocView);
         GFx_RecalculateRectToFit16Bit(&mat45, viewRectHandle, fitRect);
         renderer->vtbl->SetMatrix(renderer, &mat45);
 
@@ -273,20 +273,20 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
         ((void (*)(void*, void*, int, int, void*))renderer->vtbl->SetIndexData)(renderer, nullptr, 0, 0, nullptr);
     }
 
-    uint16_t flags160 = self->unk160;
-    self->unk160 = flags160 & 0xffbf;
+    uint16_t flags160 = self->textFieldFlags;
+    self->textFieldFlags = flags160 & 0xffbf;
     char bit6 = (flags160 >> 6) & 1;
 
     char hasMask = GFxMovieRoot_IsFocused((char*)boundsObj, (char*)self);
-    sub_140e4f800((char*)self->unk118, (char*)pass, (char*)&mat39, (char*)&colorTransform, hasMask);
+    sub_140e4f800((char*)self->textDocView, (char*)pass, (char*)&mat39, (char*)&colorTransform, hasMask);
 
-    Struct_140d8e180* filterInfo = (Struct_140d8e180*)self->unk198;
+    Struct_140d8e180* filterInfo = (Struct_140d8e180*)self->shadowStyle;
     if (filterInfo) {
         uint32_t i = 0;
         if (filterInfo->unk18 > 0) {
             uint64_t idx = 0;
             do {
-                Struct_140d90880_fi* fi = (Struct_140d90880_fi*)self->unk198;
+                Struct_140d90880_fi* fi = (Struct_140d90880_fi*)self->shadowStyle;
                 float* dstCx = (float*)&mat45;
                 _mm_storeu_ps(&dstCx[0], colorTransform.r0);
                 dstCx[2] = 0.0f;
@@ -313,7 +313,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 dstCx[5] = ((uint8_t*)fi)[0];
 
                 const float* pts = (const float*)fi->shadowOffsets;
-                void* docView = self->unk118;
+                void* docView = self->textDocView;
                 float py = pts[idx * 2 + 1];
                 float px = pts[idx * 2];
 
@@ -321,7 +321,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 outlineVerts.mat.m[5] = (skewY * px + scaleY * py) + transY;
 
                 GFxTextDocView_Display(docView, pass, &outlineVerts.mat, dstCx, bit6);
-                filterInfo = (Struct_140d8e180*)self->unk198;
+                filterInfo = (Struct_140d8e180*)self->shadowStyle;
                 ++i;
                 idx = i;
             } while (idx < filterInfo->unk18);
@@ -338,7 +338,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 float scaleY = mat39.m[4];
                 float transY = mat39.m[5];
 
-                Struct_140d90880_fi* fi = (Struct_140d90880_fi*)self->unk198;
+                Struct_140d90880_fi* fi = (Struct_140d90880_fi*)self->shadowStyle;
                 outlineVerts.mat.m[0] = scaleX;
                 outlineVerts.mat.m[3] = skewY;
                 outlineVerts.mat.m[1] = skewX;
@@ -349,7 +349,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 const float* pts = (const float*)fi->textOffsets;
                 float py = pts[idx * 2 + 1];
                 float px = pts[idx * 2];
-                void* docView = self->unk118;
+                void* docView = self->textDocView;
 
                 outlineVerts.mat.m[2] = (scaleX * px + skewX * py) + transX;
                 outlineVerts.mat.m[5] = (skewY * px + scaleY * py) + transY;
@@ -357,18 +357,18 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 GFxTextDocView_Display(docView, pass, &outlineVerts.mat, &colorTransform, bit6);
                 ++j;
                 idx = j;
-            } while (idx < ((Struct_140d90880_unk198*)self->unk198)->textOffsetCount);
+            } while (idx < ((Struct_140d90880_unk198*)self->shadowStyle)->textOffsetCount);
         } else {
-            GFxTextDocView_Display(self->unk118, pass, &mat39, &colorTransform, bit6);
+            GFxTextDocView_Display(self->textDocView, pass, &mat39, &colorTransform, bit6);
         }
     } else {
         pass->character = (char*)self;
-        GFxTextDocView_Display(self->unk118, pass, &mat39, &colorTransform, bit6);
+        GFxTextDocView_Display(self->textDocView, pass, &mat39, &colorTransform, bit6);
     }
 
-    Struct_140d90880_p118* docView = (Struct_140d90880_p118*)self->unk118;
+    Struct_140d90880_p118* docView = (Struct_140d90880_p118*)self->textDocView;
     if (docView->textEditor != nullptr && GFxMovieRoot_IsFocused((char*)boundsObj, (char*)self)) {
-        sub_140e515e0(((Struct_140d90880_p118*)self->unk118)->textEditor, pass, &mat39, &colorTransform);
+        sub_140e515e0(((Struct_140d90880_p118*)self->textDocView)->textEditor, pass, &mat39, &colorTransform);
     }
 
     if (pass->isThreeD) {
@@ -381,5 +381,5 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     ((void (*)(char*))(*(const GFxEditTextCharacter_vtbl**)self)->DoDisplayCallback)((char*)self);
 
     auto endPass = (void (*)(char*, char*, void*, void*, char))&sub_140e4f7f0;
-    endPass((char*)self->unk118, (char*)pass, &mat39, &colorTransform, hasMask);
+    endPass((char*)self->textDocView, (char*)pass, &mat39, &colorTransform, hasMask);
 }

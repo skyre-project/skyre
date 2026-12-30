@@ -8,12 +8,12 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d6d860(GVClass_141a2c670* self /* src: GUESS (medium) */, int index /* src: GUESS (low) */, GASValue* src /* src: GUESS (medium) */) {
-    if (index < 0 || index >= *(int*)&self->unk78)
+    if (index < 0 || index >= *(int*)&self->elementCount)
         return;
     self->unk94 = 0;
     long long idx = index;
     long long off = idx * 8;
-    if (*(void**)((char*)self->unk70 + off) == 0) {
+    if (*(void**)((char*)self->elements + off) == 0) {
         int flag = 0x143;
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         typedef void* (*AllocFn)(void*, void*, int, int*);
@@ -22,8 +22,8 @@ extern "C" void sub_140d6d860(GVClass_141a2c670* self /* src: GUESS (medium) */,
             *p = 0;
         else
             p = 0;
-        *(void**)((char*)self->unk70 + off) = p;
+        *(void**)((char*)self->elements + off) = p;
     }
-    void* d = *(void**)((char*)self->unk70 + off);
+    void* d = *(void**)((char*)self->elements + off);
     GASValue_assign((unsigned char*)d, (unsigned char*)src);
 }

@@ -13,10 +13,10 @@ struct Struct_14118ff70_self_h {
 extern "C" long long sub_14118ff70(GVClass_141ab7768* self, int idx) {
     long long result = 0;
     long long i = idx;
-    if (idx != self->unkD0) {
-        void* obj = self->unk498;
+    if (idx != self->pixelShaderIndex) {
+        void* obj = self->deviceContext;
         result = ((long long (*)(void*, void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, ((void**)((Struct_14118ff70_self_h*)self)->unk240)[i], nullptr, nullptr);
-        self->unkD0 = idx;
+        self->pixelShaderIndex = idx;
     }
     return result;
 }

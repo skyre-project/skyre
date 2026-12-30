@@ -89,7 +89,7 @@ long long LoadOrder_SSB::UpdateLoadingAnimation(float deltaTime /* src: GUESS (m
     // clamp bar fill to [0, DAT_141b5be28]
     clamped = clamped > 0.0f ? clamped : 0.0f;
     clamped = clamped < kFloat_1_copy10 ? clamped : kFloat_1_copy10;
-    barWidget->unk9C = clamped;
+    barWidget->alpha = clamped;
     float progress = this->unkB0;  // src: GUESS (medium)
     args.f = progress;
     float progressOffset = progress - kFloat_4;  // src: GUESS (low)
@@ -201,14 +201,14 @@ void** LoadOrder_SSB::UpdateLayout() {
     int top2 = (*(int*)&rect2->top);  // src: GUESS (medium)
     int bottom2 = (*(int*)&rect2->bottom);  // src: GUESS (medium)
     if (this->unk98) {
-        this->unk68->unkA0 = 0.21f;
-        this->unk68->unkA4 = 0.21f;
-        this->unk68->unkA8 = 0.21f;
+        this->unk68->red = 0.21f;
+        this->unk68->green = 0.21f;
+        this->unk68->blue = 0.21f;
     } else {
         spanA = this->unkB0 - (double)(float)(edgeA - left) - 10.0;
-        this->unk68->unkA0 = 0.56f;
-        this->unk68->unkA4 = 0.06f;
-        this->unk68->unkA8 = 0.06f;
+        this->unk68->red = 0.56f;
+        this->unk68->green = 0.06f;
+        this->unk68->blue = 0.06f;
     }
     UI_image* other = this->unk68;  // src: GUESS (medium)
     leftEdge = edgeA;

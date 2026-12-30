@@ -73,7 +73,7 @@ static_assert(offsetof(ImageScroller, left) == 0x0C, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, top) == 0x10, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, right) == 0x14, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, bottom) == 0x18, "ImageScroller layout");
-static_assert(offsetof(ImageScroller, unk20) == 0x20, "ImageScroller layout");
+static_assert(offsetof(ImageScroller, viewport) == 0x20, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, unk28) == 0x28, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, button3) == 0x30, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, childrenBegin) == 0x38, "ImageScroller layout");

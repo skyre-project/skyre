@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1411825f0_dst) == 0x18, "Struct_1411825f0_dst layout
 extern "C" float DAT_141b5be8c;  // divisor of the two scaled fields (20.0); src: GUESS (confidence: medium) (the divss operand)
 
 extern "C" void* sub_1411825f0(const GFxDrawTextImpl* src /* src: GUESS (high) */, Struct_1411825f0_dst* dst /* src: GUESS (high) */) {
-    dst->unk00 = src->unk20;
+    dst->unk00 = src->matrix;
     dst->unk04 = src->unk24;
     dst->unk08 = src->unk28 / kFloat_20;
     dst->unk0C = src->unk2C;

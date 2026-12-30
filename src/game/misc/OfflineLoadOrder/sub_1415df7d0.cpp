@@ -7,8 +7,8 @@ extern "C" void OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* a);  // 141
 
 extern "C" __int64 sub_1415df7d0(OfflineLoadOrder* self) {
     // flag byte at +0x74 selects the branch; +0x70 is reset on both paths
-    bool flagClear = (self->unk74 == 0);  // src: GUESS (medium)
-    self->unk70 = 0;
+    bool flagClear = (self->isMovingEntry == 0);  // src: GUESS (medium)
+    self->focusedPart = 0;
     if (flagClear) {
         self->loadOrderBox->UpdateFocusIndex();
         return self->ToggleSelectedMod();

@@ -17,12 +17,12 @@ extern "C" void GFxASCharacter_ModifyOptimizedPlayList_599d0(void* self, void* o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d67200(GFxSprite* sprite /* src: GUESS (medium) */, char enabled /* src: GUESS (medium) */) {
     GFxSprite* p = sprite;
-    unsigned int v = p->unkE8;
+    unsigned int v = p->stateFlags;
     unsigned int r8 = v | 1;
     unsigned int eax = v & 0xfffffffeu;
     if (!enabled)
         r8 = eax;
-    p->unkE8 = r8;
+    p->stateFlags = r8;
     bool rootFlagSet = !enabled && ((((GFxMovieRoot*)((void*)p->pRoot))->Flags & 0x800u) != 0);
     if (rootFlagSet != ((r8 & 8u) != 0)) {
         void* rdx = (void*)p->pRoot;
@@ -30,10 +30,10 @@ extern "C" long long sub_140d67200(GFxSprite* sprite /* src: GUESS (medium) */, 
         unsigned int updatedBits = r8 | 8u;
         if (!rootFlagSet)
             updatedBits = clearedBits;
-        p->unkE8 = updatedBits;
+        p->stateFlags = updatedBits;
         GFxASCharacter_ModifyOptimizedPlayList_599d0(sprite, rdx);
         GFxSprite* o = p->pParent;
-        if (o && !((o->unkE8 >> 3) & 1))
+        if (o && !((o->stateFlags >> 3) & 1))
             (*(void (**)(void*))((*(Struct_140d67200_unk00**)p))->unk250)(sprite);
     }
     GFxMovieRoot* res = (GFxMovieRoot*)(void*)p->pRoot;

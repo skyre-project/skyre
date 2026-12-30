@@ -1245,21 +1245,21 @@ bool MovementControllerAI::BuildDescriptionDeltas(char* a2__p /* src: GUESS (med
     MovementControllerNPC* self /* src: GUESS (medium) */ = (MovementControllerNPC*)this;
     bool ok = true;  // src: GUESS (medium)
     ScrapArr firstHandles;  // src: GUESS (medium)
-    scrapInit(&firstHandles, self->unk28);
-    collect((char*)self, offsetof(MovementControllerNPC, arbiterCapacity), offsetof(MovementControllerNPC, unk28), 2, &firstHandles);
+    scrapInit(&firstHandles, self->arbiterCount);
+    collect((char*)self, offsetof(MovementControllerNPC, arbiterCapacity), offsetof(MovementControllerNPC, arbiterCount), 2, &firstHandles);
 
     ok = matchLoop((char*)self, (char*)savedA2__p, offsetof(MovementControllerNPC, arbiterCapacity), offsetof(TwoLists, first), offsetof(TwoLists, firstCount), &firstHandles, (ScrapArr*)firstPairs, (ScrapArr*)firstTaggedPairs);
     if (ok)
         spill((char*)self, offsetof(MovementControllerNPC, arbiterCapacity), &firstHandles, (ScrapArr*)firstUnmatched, (ScrapArr*)firstUnmatchedKeys);
 
     ScrapArr secondHandles;  // src: GUESS (medium)
-    scrapInit(&secondHandles, self->unk40);
-    collect((char*)self, offsetof(MovementControllerNPC, unk30), offsetof(MovementControllerNPC, unk40), 1, &secondHandles);
+    scrapInit(&secondHandles, self->agentCount);
+    collect((char*)self, offsetof(MovementControllerNPC, agentCapacity), offsetof(MovementControllerNPC, agentCount), 1, &secondHandles);
 
     if (ok) {
-        ok = matchLoop((char*)self, (char*)savedA2__p, offsetof(MovementControllerNPC, unk30), offsetof(TwoLists, second), offsetof(TwoLists, secondCount), &secondHandles, (ScrapArr*)secondPairs, (ScrapArr*)secondTaggedPairs);
+        ok = matchLoop((char*)self, (char*)savedA2__p, offsetof(MovementControllerNPC, agentCapacity), offsetof(TwoLists, second), offsetof(TwoLists, secondCount), &secondHandles, (ScrapArr*)secondPairs, (ScrapArr*)secondTaggedPairs);
         if (ok) {
-            spill((char*)self, offsetof(MovementControllerNPC, unk30), &secondHandles, (ScrapArr*)secondUnmatched, (ScrapArr*)secondUnmatchedKeys);
+            spill((char*)self, offsetof(MovementControllerNPC, agentCapacity), &secondHandles, (ScrapArr*)secondUnmatched, (ScrapArr*)secondUnmatchedKeys);
             ok = ((ScrapArr*)secondTaggedPairs)->count + ((ScrapArr*)secondPairs)->count == savedA2__p->unk518 &&
                  ((ScrapArr*)firstTaggedPairs)->count + ((ScrapArr*)firstPairs)->count == savedA2__p->unk108;
         }
@@ -1300,7 +1300,7 @@ bool MovementControllerAI::LoadSet(int* source /* src: GUESS (medium) */) {
     SKD_FN(141213890);
     MovementControllerNPC* self = (MovementControllerNPC*)this;
     bool ok = true;
-    unsigned oldArbiterCount = self->unk28;
+    unsigned oldArbiterCount = self->arbiterCount;
     ScrapArr_141213890 removed;
     removed.alloc = 0;
     removed.data = 0;
@@ -1325,7 +1325,7 @@ bool MovementControllerAI::LoadSet(int* source /* src: GUESS (medium) */) {
         while (ok) {
             u64* ids = elems((char*)source);
             unsigned found = 0xFFFFFFFFu;
-            unsigned n = self->unk28;
+            unsigned n = self->arbiterCount;
             unsigned k = 0;
             if (n) {
                 do {
@@ -1361,10 +1361,10 @@ bool MovementControllerAI::LoadSet(int* source /* src: GUESS (medium) */) {
                     }
                 }
                 int cnt = 1;
-                if (self->unk28 - found == 1) cnt = self->unk28 - found - 1;
+                if (self->arbiterCount - found == 1) cnt = self->arbiterCount - found - 1;
                 dropSlot(&elems((char*)&self->arbiterCapacity)[found]);
-                ((void (*)(void* size, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk28, elems((char*)&self->arbiterCapacity), found, self->unk28 - cnt, cnt, 8);
-                --self->unk28;
+                ((void (*)(void* size, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->arbiterCount, elems((char*)&self->arbiterCapacity), found, self->arbiterCount - cnt, cnt, 8);
+                --self->arbiterCount;
             } else {
                 u64* id = &elems((char*)source)[i];
                 u64 obj = create(*id, MovementControllerAI_LoadSet_guard, MovementControllerAI_LoadSet_static_data_3, MovementControllerAI_LoadSet_static_ptr, MovementControllerAI_LoadSet_static_int, MovementControllerAI_LoadSet_static_ptr_2,
@@ -1406,15 +1406,15 @@ bool MovementControllerAI::LoadSet(int* source /* src: GUESS (medium) */) {
         goto done;
     }
 phase2: {
-    for (unsigned k = 0; k < self->unk28; ++k) {
+    for (unsigned k = 0; k < self->arbiterCount; ++k) {
         vcall(elems((char*)&self->arbiterCapacity)[k], SlotOf(MovementArbiter, RemoveAllAgents));  // class: GUESS (confidence: medium) (read, not recorded)
         vcall(elems((char*)&self->arbiterCapacity)[k], SlotOf(MovementArbiter, Kill));  // class: GUESS (confidence: medium) (read, not recorded)
         vcall(elems((char*)&self->arbiterCapacity)[k], SlotOf(MovementArbiter, Deactivate));  // class: GUESS (confidence: medium) (read, not recorded)
         vcall(elems((char*)&self->arbiterCapacity)[k], SlotOf(MovementArbiter, UnregisterWithController));  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    clearList((char*)self, offsetof(MovementControllerNPC, arbiterCapacity), offsetof(MovementControllerNPC, unk28));
+    clearList((char*)self, offsetof(MovementControllerNPC, arbiterCapacity), offsetof(MovementControllerNPC, arbiterCount));
     BSTSmallArrayHeapAllocatorCore_Adopt((char*)&self->arbiterCapacity, &keep, keep.size, 8, 0x10);
-    self->unk28 = keep.size;
+    self->arbiterCount = keep.size;
     keep.size = 0;
 
     SmallArr8 keep2;
@@ -1431,17 +1431,17 @@ phase2: {
         while (ok) {
             u64* ids = elems((char*)&((TwoArrays*)source)->second);
             unsigned found = 0xFFFFFFFFu;
-            unsigned n = self->unk40;
+            unsigned n = self->agentCount;
             unsigned k = 0;
             if (n) {
                 do {
                     if (found != 0xFFFFFFFFu) break;
-                    if (FindAgentByNameFunctor_160b0((void*)(elems((char*)&self->unk30)[k] & ~1ull), &ids[j])) found = k;
+                    if (FindAgentByNameFunctor_160b0((void*)(elems((char*)&self->agentCapacity)[k] & ~1ull), &ids[j])) found = k;
                     ++k;
                 } while (k < n);
             }
             if (found != 0xFFFFFFFFu) {
-                u64* slot = &elems((char*)&self->unk30)[found];
+                u64* slot = &elems((char*)&self->agentCapacity)[found];
                 {
                     Functor_141213890 f = {vtbl_141835d38, &keep2};
                     unsigned idx = ((unsigned (*)(void* size, void* functor, unsigned cap, unsigned elemSize))BSTArrayBase_AddUninitialized)(&keep2.size, &f, keep2.cap & 0x7fffffff, 8);
@@ -1456,10 +1456,10 @@ phase2: {
                     }
                 }
                 int cnt = 1;
-                if (self->unk40 - found == 1) cnt = self->unk40 - found - 1;
-                dropSlot(&elems((char*)&self->unk30)[found]);
-                ((void (*)(void* size, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk40, elems((char*)&self->unk30), found, self->unk40 - cnt, cnt, 8);
-                --self->unk40;
+                if (self->agentCount - found == 1) cnt = self->agentCount - found - 1;
+                dropSlot(&elems((char*)&self->agentCapacity)[found]);
+                ((void (*)(void* size, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->agentCount, elems((char*)&self->agentCapacity), found, self->agentCount - cnt, cnt, 8);
+                --self->agentCount;
             } else {
                 u64* id = &elems((char*)&((TwoArrays*)source)->second)[j];
                 u64 obj = create(*id, MovementControllerAI_LoadSet_guard_2, MovementControllerAI_LoadSet_static_data_4, MovementControllerAI_LoadSet_static_ptr_4, MovementControllerAI_LoadSet_static_int_2,
@@ -1498,23 +1498,23 @@ phase2: {
     }
 phase3:
     if (ok) {
-        for (unsigned k = 0; k < self->unk40; ++k) {
-            if (elems((char*)&self->unk30)[k] & 1) {
+        for (unsigned k = 0; k < self->agentCount; ++k) {
+            if (elems((char*)&self->agentCapacity)[k] & 1) {
                 for (unsigned r = 0; r < removed.size; ++r) {
                     Struct_141213890_rm* rm = (Struct_141213890_rm*)removed.data[r];
-                    u64 sp = elems((char*)&self->unk30)[k] & ~1ull;
+                    u64 sp = elems((char*)&self->agentCapacity)[k] & ~1ull;
                     addRef(sp);
                     ((void (*)(char*, unsigned long long*))(*(const MovementArbiter_vtbl**)((char*)rm))->RemoveAgent)((char*)rm, &sp);  // class: RECORDED (receiver seen in the original game)
                     release(sp);
                 }
             }
-            vcall(elems((char*)&self->unk30)[k], SlotOf(MovementAgent, Kill));  // class: GUESS (confidence: medium) (read, not recorded)
-            vcall(elems((char*)&self->unk30)[k], SlotOf(MovementAgent, Deactivate));  // class: GUESS (confidence: medium) (read, not recorded)
-            vcall(elems((char*)&self->unk30)[k], SlotOf(MovementAgent, UnregisterWithController));  // class: GUESS (confidence: medium) (read, not recorded)
+            vcall(elems((char*)&self->agentCapacity)[k], SlotOf(MovementAgent, Kill));  // class: GUESS (confidence: medium) (read, not recorded)
+            vcall(elems((char*)&self->agentCapacity)[k], SlotOf(MovementAgent, Deactivate));  // class: GUESS (confidence: medium) (read, not recorded)
+            vcall(elems((char*)&self->agentCapacity)[k], SlotOf(MovementAgent, UnregisterWithController));  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        clearList((char*)self, offsetof(MovementControllerNPC, unk30), offsetof(MovementControllerNPC, unk40));
-        BSTSmallArrayHeapAllocatorCore_Adopt((char*)&self->unk30, &keep2, keep2.size, 8, 8);
-        self->unk40 = keep2.size;
+        clearList((char*)self, offsetof(MovementControllerNPC, agentCapacity), offsetof(MovementControllerNPC, agentCount));
+        BSTSmallArrayHeapAllocatorCore_Adopt((char*)&self->agentCapacity, &keep2, keep2.size, 8, 8);
+        self->agentCount = keep2.size;
         keep2.size = 0;
     }
 done2:
@@ -1539,7 +1539,7 @@ done:
 bool MovementControllerAI::GetMovementAgent(uint64_t* target /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */) {
     SKD_FN(1412155c0);
     MovementControllerNPC* self = (MovementControllerNPC*)this;
-    unsigned count = self->unk40;  // src: GUESS (medium)
+    unsigned count = self->agentCount;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (high)
     unsigned matchIndex = 0xFFFFFFFF;  // src: GUESS (medium)
     // Each slot stores a pointer with a tag in bit 0; the tag is masked off before comparing.
@@ -1547,7 +1547,7 @@ bool MovementControllerAI::GetMovementAgent(uint64_t* target /* src: GUESS (medi
         for (;;) {
             if (matchIndex != 0xFFFFFFFF) break;
             char* slotBase = (char*)&self->movementAgents;  // src: GUESS (medium)
-            if (*(int*)&self->unk30 >= 0)
+            if (*(int*)&self->agentCapacity >= 0)
                 slotBase = *(char**)slotBase;
             if (((bool (*)(void* obj, void* arg))FindAgentByNameFunctor_160b0)((void*)(((unsigned long long*)slotBase)[i] & 0xFFFFFFFFFFFFFFFEULL), target))
                 matchIndex = i;
@@ -1558,7 +1558,7 @@ bool MovementControllerAI::GetMovementAgent(uint64_t* target /* src: GUESS (medi
     bool found = (matchIndex != 0xFFFFFFFF);  // src: GUESS (high)
     if (found) {
         char* arrayBase = (char*)&self->movementAgents;  // src: GUESS (medium)
-        if (*(int*)&self->unk30 >= 0)
+        if (*(int*)&self->agentCapacity >= 0)
             arrayBase = *(char**)arrayBase;
         unsigned long long oldPtr = *out;  // src: GUESS (medium)
         unsigned long long newPtr = ((unsigned long long*)arrayBase)[matchIndex] & 0xFFFFFFFFFFFFFFFEULL;  // src: GUESS (medium)

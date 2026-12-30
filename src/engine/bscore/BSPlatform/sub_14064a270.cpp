@@ -24,25 +24,25 @@ extern "C" long long FileStreamRequests_Start(void* name, void* functor);  // 14
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
 
 extern "C" unsigned int sub_14064a270(Struct_140648d70* self, unsigned long long a2) {
-    unsigned int slotCount = self->unkE8;  // src: GUESS (medium)
+    unsigned int slotCount = self->entryCount;  // src: GUESS (medium)
     unsigned int slotIndex = 0;  // src: GUESS (high)
     if (slotCount) {
-        char* slots = (char*)self->unkD8;  // src: GUESS (medium)
+        char* slots = (char*)self->entries;  // src: GUESS (medium)
         do {
             if (*(long long*)(slots + ((unsigned long long)slotIndex << 7) + 0x60) == -1LL) {
                 Struct_14064a270_slot* slot = (Struct_14064a270_slot*)(slots + ((unsigned long long)slotIndex << 7));  // src: GUESS (medium)
                 void* functor[8];  // src: GUESS (medium) vtable, callback, self-pointer
                 const char* callbackName = str_Empty_19;  // src: GUESS (medium)
                 functor[0] = std_BSFixedString_BSTArrayHeapAllocator_Ref_vftable;
-                self->unkD0 = 0;
+                self->highestProgress = 0;
                 functor[1] = (void*)BSPlatformManager_ProcessHandleRequestThunk;
                 functor[7] = functor;
                 if (slot->callbackName) callbackName = (const char*)slot->callbackName;
                 long long handle = FileStreamRequests_Start((void*)callbackName, functor);  // src: GUESS (medium)
                 slot->unk60 = handle;
-                if (handle == -1LL && self->unk80) {
-                    BSPlatform_ClearUserContentEntries(&self->unkD8, true);
-                    void* sink = self->unk80;  // src: GUESS (medium)
+                if (handle == -1LL && self->completionCallback) {
+                    BSPlatform_ClearUserContentEntries(&self->entries, true);
+                    void* sink = self->completionCallback;  // src: GUESS (medium)
                     int secondArg = 2;  // src: GUESS (low)
                     int firstArg = 4;  // src: GUESS (low)
                     if (!sink) {
@@ -56,9 +56,9 @@ extern "C" unsigned int sub_14064a270(Struct_140648d70* self, unsigned long long
             ++slotIndex;
         } while (slotIndex < slotCount);
     }
-    if (self->unk80) {
-        BSPlatform_ClearUserContentEntries(&self->unkD8, true);
-        void* sink = self->unk80;  // src: GUESS (medium)
+    if (self->completionCallback) {
+        BSPlatform_ClearUserContentEntries(&self->entries, true);
+        void* sink = self->completionCallback;  // src: GUESS (medium)
         int secondArg = 0;  // src: GUESS (low)
         int firstArg = 0;  // src: GUESS (low)
         if (!sink) {

@@ -74,7 +74,7 @@ extern "C" void sub_140d848d0(GASFnCall* fnCall /* src: GUESS (low) */) {
     GASValue* rv = fnCall->Result;
     GASValue_DropRefs((unsigned char*)rv);
     rv->T = 2;
-    *(unsigned char*)&rv->unk08 = 0;
+    *(unsigned char*)&rv->payload = 0;
     if (fnCall->NArgs < 2) return;
 
     char* loaderObject = 0;
@@ -126,5 +126,5 @@ extern "C" void sub_140d848d0(GASFnCall* fnCall /* src: GUESS (low) */) {
     GASValue* rv2 = fnCall->Result;
     GASValue_DropRefs((unsigned char*)rv2);
     rv2->T = 2;
-    *(unsigned char*)&rv2->unk08 = 1;
+    *(unsigned char*)&rv2->payload = 1;
 }

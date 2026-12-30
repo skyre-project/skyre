@@ -50,26 +50,26 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
     (void)a3;
     __int64 baseIdx = baseIndex;
     __int64 count = quadCount;
-    if (!self->unkC0 || !glyphText || !texNode)
+    if (!self->isInitialized || !glyphText || !texNode)
         return;
 
     if (texNode->unk70 == nullptr && !GTextureImplNode_CallRecreate_a4740(texNode))
         return;
 
-    GRendererD3D1xImpl_ApplyPShaderCxform(self, (char*)&self->unk534);
-    GRendererD3D1xImpl_ApplyBlendMode(self, self->unk720, false);
+    GRendererD3D1xImpl_ApplyPShaderCxform(self, (char*)&self->colorTransform);
+    GRendererD3D1xImpl_ApplyBlendMode(self, self->blendMode, false);
 
     int shaderIdx;
     auto vtbl6 = *reinterpret_cast<char**>(texNode);
     auto getType = *reinterpret_cast<int (**)(void*)>(vtbl6 + 0x78);
     if (getType(texNode) == 2) {
-        int mode = self->unk720;
+        int mode = self->blendMode;
         if (mode == 3 || mode == 6)
             shaderIdx = 10;
         else
             shaderIdx = 9;
     } else if ((*reinterpret_cast<int (**)(void*)>(*reinterpret_cast<char**>(texNode) + 0x78))(texNode) == 1) {
-        int mode = self->unk720;
+        int mode = self->blendMode;
         if (mode == 3 || mode == 6)
             shaderIdx = 8;
         else
@@ -77,7 +77,7 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
     } else if (texNode->unk48 == 0x41) {
         shaderIdx = 4;
     } else {
-        int mode = self->unk720;
+        int mode = self->blendMode;
         if (mode == 3)
             shaderIdx = 6;
         else {
@@ -94,9 +94,9 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
     (((void (*)(void*, unsigned int, unsigned int, unsigned int, bool))vtable->unk80))(
         texNode, 0, 1, 1, t == 0);
 
-    if ((int)self->unkC8 != 2) {
-        void* ctx = self->unk498;
-        self->unkC8 = 2;
+    if ((int)self->inputLayoutIndex != 2) {
+        void* ctx = self->deviceContext;
+        self->inputLayoutIndex = 2;
         (*reinterpret_cast<void (**)(void*, void*)>(*reinterpret_cast<char**>(ctx) + 0x88))(
             ctx, self->unkF8);
     }
@@ -113,7 +113,7 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
             if (6 * (static_cast<int>(count) - done) < 0x480)
                 batchVerts = 6 * (static_cast<int>(count) - done);
 
-            char* locked = reinterpret_cast<char*>(D3D1xRenderer_LockVertices((char*)&self->unk688, batchVerts, 0x14));
+            char* locked = reinterpret_cast<char*>(D3D1xRenderer_LockVertices((char*)&self->primitiveDevice, batchVerts, 0x14));
             if (!locked)
                 return;
 
@@ -200,24 +200,24 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
                 } while (vCount < batchVerts);
             }
 
-            void* devCtx = self->unk690;
+            void* devCtx = self->primitiveContext;
             (*reinterpret_cast<void (**)(void*, void*, unsigned int)>(*reinterpret_cast<char**>(devCtx) + 0x78))(
-                devCtx, self->unk6C8, 0);
+                devCtx, self->vertexBuffer, 0);
 
-            devCtx = self->unk690;
+            devCtx = self->primitiveContext;
             (*reinterpret_cast<void (**)(void*, unsigned int, unsigned int, void*, void*, void*)>(
                 *reinterpret_cast<char**>(devCtx) + 0x90))(
-                devCtx, 0, 1, &self->unk6C8, &self->unk6F8, &self->unk6EC);
+                devCtx, 0, 1, &self->vertexBuffer, &self->vertexBufferStride, &self->vertexBufferOffset);
 
             if (vertsWritten) {
-                void* ctx = self->unk498;
+                void* ctx = self->deviceContext;
                 (*reinterpret_cast<void (**)(void*, unsigned int)>(*reinterpret_cast<char**>(ctx) + 0xC0))(ctx, 4);
 
-                ctx = self->unk498;
+                ctx = self->deviceContext;
                 (*reinterpret_cast<void (**)(void*, unsigned int, unsigned int)>(*reinterpret_cast<char**>(ctx) + 0x68))(
-                    ctx, vertsWritten, self->unk6F0);
+                    ctx, vertsWritten, self->startVertex);
 
-                ++self->unk670;
+                ++self->drawCount;
             }
 
             if (cur >= count)

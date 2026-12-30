@@ -39,7 +39,7 @@ char BSPathBuilder::GetEndLocation(Struct_141207fd0* apCurrentNode /* name src: 
     if (apNextNode) {
         if ((unsigned char)apNextNode->unk2B & 1) {
             Struct_141204a20* nodeArray = this->solution;  // src: GUESS (medium)
-            unsigned nodeCount = nodeArray->unk80;  // src: GUESS (medium)
+            unsigned nodeCount = nodeArray->virtualNodeCount;  // src: GUESS (medium)
             unsigned idxA = FindNode((char*)nodeArray, nodeCount, (char*)apNextNode);  // src: GUESS (low)
             unsigned idxB = FindNode((char*)nodeArray, nodeCount, (char*)apCurrentNode);  // src: GUESS (low)
             unsigned idxA2 = FindNode((char*)nodeArray, nodeCount, (char*)apNextNode);  // src: GUESS (low)
@@ -57,7 +57,7 @@ char BSPathBuilder::GetEndLocation(Struct_141207fd0* apCurrentNode /* name src: 
     }
     if (((unsigned char)apCurrentNode->unk2B & 2) == 0) return 0;
     Struct_141204a20* nodeArray2 = this->solution;  // src: GUESS (medium)
-    unsigned nodeCount2 = nodeArray2->unk80;  // src: GUESS (medium)
+    unsigned nodeCount2 = nodeArray2->virtualNodeCount;  // src: GUESS (medium)
     result = FindNode((char*)nodeArray2, nodeCount2, (char*)apCurrentNode);
     NullPathBuilderTracker* pathSink3 = (NullPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (low)  // GetNullPathTracker
     pathSink3->Message((long long)str_VirtualNodeDHasActualLocationDataFinding, result);

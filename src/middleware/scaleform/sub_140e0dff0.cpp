@@ -40,38 +40,38 @@ extern "C" long long sub_140e0dff0(GFxLoadProcess* object /* src: GUESS (low) */
     Struct_140d271d0* unk3E8 = (Struct_140d271d0*)(char*)object->pAltStream;
     if (!unk3E8)
         unk3E8 = (Struct_140d271d0*)&object->ProcessInfo_Stream___vftable;
-    int unk50 = unk3E8->unk50;
-    unsigned unk4C = unk3E8->unk4C;
-    unk3E8->unk29 = 0;
+    int unk50 = unk3E8->bufferedSize;
+    unsigned unk4C = unk3E8->bufferPosition;
+    unk3E8->unusedBitCount = 0;
     if (unk50 - (int)unk4C < 2) {
         GFxStream_PopulateBuffer(unk3E8, 2);
-        unk4C = unk3E8->unk4C;
-        unk50 = unk3E8->unk50;
+        unk4C = unk3E8->bufferPosition;
+        unk50 = unk3E8->bufferedSize;
     }
-    char* unk60 = (char*)unk3E8->unk60;
+    char* unk60 = (char*)unk3E8->buffer;
     unsigned highByte = ((unsigned)(unsigned char)unk60[unk4C + 1] | 0x500u) << 8;
     unsigned lowByte = (unsigned char)unk60[unk4C];
     unsigned readPosition = unk4C + 2;
-    unk3E8->unk4C = readPosition;
+    unk3E8->bufferPosition = readPosition;
     unsigned ebp = highByte | lowByte;
-    unk3E8->unk29 = 0;
+    unk3E8->unusedBitCount = 0;
     if (unk50 - (int)readPosition < 2) {
         GFxStream_PopulateBuffer(unk3E8, 2);
-        unk60 = (char*)unk3E8->unk60;
-        unk50 = unk3E8->unk50;
-        readPosition = unk3E8->unk4C;
+        unk60 = (char*)unk3E8->buffer;
+        unk50 = unk3E8->bufferedSize;
+        readPosition = unk3E8->bufferPosition;
     }
     unsigned short r15w = ((unsigned)(unsigned char)unk60[readPosition + 1] << 8) | (unsigned char)unk60[readPosition];
-    unk3E8->unk29 = 0;
+    unk3E8->unusedBitCount = 0;
     unsigned secondPosition = readPosition + 2;
-    unk3E8->unk4C = secondPosition;
+    unk3E8->bufferPosition = secondPosition;
     if (unk50 - (int)secondPosition < 2) {
         GFxStream_PopulateBuffer(unk3E8, 2);
-        secondPosition = unk3E8->unk4C;
+        secondPosition = unk3E8->bufferPosition;
     }
     unsigned edi = (unsigned char)unk60[secondPosition];
     unsigned ebx = (unsigned char)unk60[secondPosition + 1];
-    unk3E8->unk4C = secondPosition + 2;
+    unk3E8->bufferPosition = secondPosition + 2;
     unsigned long long fileString;
     GString_ctor_fc9d0(&fileString);
     GFxStream_ReadStringWithLength_79810(unk3E8, &fileString);

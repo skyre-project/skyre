@@ -66,7 +66,7 @@ static_assert(offsetof(UI_bar, left) == 0x0C, "UI_bar layout");
 static_assert(offsetof(UI_bar, top) == 0x10, "UI_bar layout");
 static_assert(offsetof(UI_bar, right) == 0x14, "UI_bar layout");
 static_assert(offsetof(UI_bar, bottom) == 0x18, "UI_bar layout");
-static_assert(offsetof(UI_bar, unk20) == 0x20, "UI_bar layout");
+static_assert(offsetof(UI_bar, viewport) == 0x20, "UI_bar layout");
 static_assert(offsetof(UI_bar, unk28) == 0x28, "UI_bar layout");
 static_assert(offsetof(UI_bar, button3) == 0x30, "UI_bar layout");
 static_assert(offsetof(UI_bar, childrenBegin) == 0x38, "UI_bar layout");

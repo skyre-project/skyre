@@ -72,7 +72,7 @@ template <class Object> __forceinline void AddRight(UI_bottomBar* bar, const cha
 
 // Slot 0x11 of the pages that only choose or go back.
 __forceinline void FillSelectAndBack(UI_page* page) {
-    UI_bottomBar* bar = (UI_bottomBar*)page->unk58;  // src: GUESS (confidence: high)
+    UI_bottomBar* bar = (UI_bottomBar*)page->bottomBar;  // src: GUESS (confidence: high)
     Sizing_mpSizer_DeleteAllChildren(bar);
     AddSpacer(bar, kLeft);
     AddSpacer(bar, kMiddle);

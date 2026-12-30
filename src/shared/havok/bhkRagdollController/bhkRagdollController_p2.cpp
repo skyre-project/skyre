@@ -2354,20 +2354,20 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
 void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(141075be0);
     Struct_141075be0* ragdoll = (Struct_141075be0*)this;
-    Struct_141079490* skelData = (Struct_141079490*)((Struct_141075be0_unk50*)ragdoll->unk50)->skeleton;
+    Struct_141079490* skelData = (Struct_141079490*)((Struct_141075be0_unk50*)ragdoll->ragdollInstance)->skeleton;
     int boneCount = skelData->unk30;
 
     int alignedSize;
     LifoBuf48 buf1(boneCount, alignedSize);
     LifoBuf48 buf2(boneCount, alignedSize);
 
-    int savedState = ragdoll->unk10;
-    if (ragdoll->unk373)
-        ragdoll->unk10 = 1;
+    int savedState = ragdoll->driveMode;
+    if (ragdoll->isPoseSetForced)
+        ragdoll->driveMode = 1;
 
-    if (ragdoll->unk08) {
-        bhkRagdollController_ResetConstraintMotors((char*)ragdoll->unk50);
-        ragdoll->unk08 = 0;
+    if (ragdoll->isMotorResetPending) {
+        bhkRagdollController_ResetConstraintMotors((char*)ragdoll->ragdollInstance);
+        ragdoll->isMotorResetPending = 0;
     }
 
     if (poseOverride) {
@@ -2388,37 +2388,37 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
         long long modelBuf = skelData->unk38;
         Struct_141075be0_v14* syncedPose = (Struct_141075be0_v14*)hkaPose_getSyncedPoseModelSpace(ragdoll->unk78);
         hkaSkeletonMapper_mapPose_ecaa0(((Struct_141075be0_unk358*)ragdoll->unk358)->skeletonMapper, (long long)syncedPose->bones, modelBuf, buf2.p, 2);
-        if (ragdoll->unk10 != 1)
+        if (ragdoll->driveMode != 1)
             hkaSkeletonUtils_transformModelPoseToLocalPose(boneCount, (long long)skelData->unk18, (long long)buf2.p, (long long)buf1.p);
     }
 
-    Struct_141075be0_v18* rigidHolder = (Struct_141075be0_v18*)*(char**)((Struct_141075be0_unk50*)ragdoll->unk50)->rigidBodies;
+    Struct_141075be0_v18* rigidHolder = (Struct_141075be0_v18*)*(char**)((Struct_141075be0_unk50*)ragdoll->ragdollInstance)->rigidBodies;
     char* lockedWorld = rigidHolder ? (char*)rigidHolder->world : nullptr;
     {
         LockGuard_141075be0 guard(lockedWorld);
         int state = 1;
         if (lockedWorld)
-            state = ragdoll->unk10;
+            state = ragdoll->driveMode;
         else
-            ragdoll->unk10 = 1;
+            ragdoll->driveMode = 1;
 
         if (state == 1) {
             HavokError* g = (HavokError*)hkSingleton_hkError_s_instance;
             ((void (*)(void*, unsigned int, uint8_t))(*(HavokError_vtbl**)(g))->vf4)(g, 0x71C72FE7u, 0);
-            hkaRagdollInstance_setPoseModelSpace(ragdoll->unk50, buf2.p, &ragdoll->unk20[0]);
+            hkaRagdollInstance_setPoseModelSpace(ragdoll->ragdollInstance, buf2.p, &ragdoll->worldTransform[0]);
             ((void (*)(void*, unsigned int, uint8_t))(*(HavokError_vtbl**)(g))->vf4)(g, 0x71C72FE7u, 1);
         } else if (state == 2) {
-            if (ragdoll->unk375) {
-                sub_140bf1210((char*)ragdoll->unk58);
-                ragdoll->unk375 = 0;
+            if (ragdoll->isControllerResetPending) {
+                sub_140bf1210((char*)ragdoll->rigidBodyController);
+                ragdoll->isControllerResetPending = 0;
             }
             bool doUpdate = true;
             if (g_UpdateSimulationTimeStep_float_2 > 0.0f) {
                 int aligned4;
                 LifoBuf4 buf3(boneCount, aligned4);
-                hkaRagdollRigidBodyController_driveToPose(ragdoll->unk58, deltaTime, buf1.p, &ragdoll->unk20[0], buf3.p);
+                hkaRagdollRigidBodyController_driveToPose(ragdoll->rigidBodyController, deltaTime, buf1.p, &ragdoll->worldTransform[0], buf3.p);
                 doUpdate = false;
-                Struct_141075be0_v24* motorStruct = (Struct_141075be0_v24*)ragdoll->unk50;
+                Struct_141075be0_v24* motorStruct = (Struct_141075be0_v24*)ragdoll->ragdollInstance;
                 int motorCount = motorStruct->skeleton->unk30;
                 if (motorCount > 0) {
                     int idx = 0;
@@ -2448,11 +2448,11 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
             if (doUpdate) {
                 if (poseOverride)
                     hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skelData->unk18, skelData->unk38, (__int64)buf2.p);
-                hkaRagdollInstance_setPoseModelSpace(ragdoll->unk50, buf2.p, &ragdoll->unk20[0]);
-                ragdoll->unk375 = 1;
+                hkaRagdollInstance_setPoseModelSpace(ragdoll->ragdollInstance, buf2.p, &ragdoll->worldTransform[0]);
+                ragdoll->isControllerResetPending = 1;
             }
         } else if (state == 3) {
-            Struct_141075be0_v24* motorOwner = (Struct_141075be0_v24*)ragdoll->unk50;
+            Struct_141075be0_v24* motorOwner = (Struct_141075be0_v24*)ragdoll->ragdollInstance;
             intptr_t count = motorOwner->skeleton->unk30;
             if (count > 0) {
                 for (intptr_t i = 0; i < count; ++i) {
@@ -2477,13 +2477,13 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
                     }
                 }
             }
-            bhkRagdollController_SetMotorTargets(ragdoll->unk50, buf1.p);
-            ragdoll->unk10 = 0;
+            bhkRagdollController_SetMotorTargets(ragdoll->ragdollInstance, buf1.p);
+            ragdoll->driveMode = 0;
         }
     }
 
-    if (ragdoll->unk373) {
-        ragdoll->unk10 = savedState;
-        ragdoll->unk373 = 0;
+    if (ragdoll->isPoseSetForced) {
+        ragdoll->driveMode = savedState;
+        ragdoll->isPoseSetForced = 0;
     }
 }

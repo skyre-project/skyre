@@ -29,23 +29,23 @@ extern "C" char GFxASCharacter_AddToOptimizedPlayList(GFxSprite* self, void* p);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dd97a0(GFxButtonCharacter* buttonCharacter /* src: GUESS (medium) */) {
-    bool r14 = ((*(unsigned int*)&buttonCharacter->unkE8 >> 3) & 1) != 0;
+    bool r14 = ((*(unsigned int*)&buttonCharacter->stateFlags >> 3) & 1) != 0;
     void* movieRoot = ((void* (*)(void*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)(buttonCharacter);
     char ret = (char)(unsigned long long)movieRoot;
     if (movieRoot) {
         unsigned int childIndex = 0;
-        if (buttonCharacter->unk128) {
+        if (buttonCharacter->recordCharacterCount) {
             do {
-                Struct_140dd97a0_v7* childNode = (Struct_140dd97a0_v7*)((char**)buttonCharacter->unk120)[childIndex];
+                Struct_140dd97a0_v7* childNode = (Struct_140dd97a0_v7*)((char**)buttonCharacter->recordCharacters)[childIndex];
                 if (childNode) {
                     GFxSprite* spriteChild = (GFxSprite*)((childNode->flags & 0x80) ? (char*)childNode : 0);
                     if (spriteChild) {
-                        bool dl = ((*(unsigned int*)&buttonCharacter->unkE8 >> 3) & 1) != 0 || r14;
-                        unsigned int e = spriteChild->unkE8;
+                        bool dl = ((*(unsigned int*)&buttonCharacter->stateFlags >> 3) & 1) != 0 || r14;
+                        unsigned int e = spriteChild->stateFlags;
                         unsigned int ne = dl ? (e | 8) : (e & 0xfffffff7u);
-                        spriteChild->unkE8 = ne;
+                        spriteChild->stateFlags = ne;
                         ((void (*)(GFxSprite*))spriteChild->vtbl->vf4A)(spriteChild);
-                        unsigned char bitv = (spriteChild->unkE8 >> 0x13) & 1;
+                        unsigned char bitv = (spriteChild->stateFlags >> 0x13) & 1;
                         int r = ((int (*)(GFxSprite*, unsigned char))spriteChild->vtbl->vf49)(spriteChild, bitv);
                         ret = r;
                         if (r == -1) {
@@ -56,7 +56,7 @@ extern "C" char sub_140dd97a0(GFxButtonCharacter* buttonCharacter /* src: GUESS 
                     }
                 }
                 childIndex++;
-            } while ((unsigned long long)childIndex < buttonCharacter->unk128);
+            } while ((unsigned long long)childIndex < buttonCharacter->recordCharacterCount);
         }
     }
     return ret;

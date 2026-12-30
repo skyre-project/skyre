@@ -59,12 +59,12 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** sharedSession /* s
 
     bnet_Request_ctor_d39a0(self, 0xA, str_ugcmodsV2Collection_2, 1, 0, 0);
     self->unk00 = bnet_Mods_CollectionRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = callback[0];
-    self->unk23030 = callback[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = callback[0];
+    self->callbackDeleter = callback[1];
     callback[0] = 0;
     callback[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_4e500(self);
     acceptType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);

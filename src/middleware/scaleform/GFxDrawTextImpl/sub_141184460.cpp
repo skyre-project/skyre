@@ -27,23 +27,23 @@ struct Struct_140e0b610;
 
 // sub_141184460: lazy-alloc 0x40-byte block at this+0x38, copy 64 bytes from src, scale floats +0x30/+0x34 by 20, return block.
 extern "C" long long sub_141184460(GFxDrawTextImpl* self, __m128i* src /* src: GUESS (medium) (64-byte source block) */) {
-    char* block = (char*)((self->unk38));  // src: GUESS (medium) (0x40-byte block cached at unk38)
+    char* block = (char*)((self->colorMatrix));  // src: GUESS (medium) (0x40-byte block cached at unk38)
     if (!block) {
         // Allocate the 0x40-byte block through the object at unk60 (vtable slot 0x50).
-        block = (char*)(*(void* (**)(void*, unsigned, int))(*(char**)((self->unk60)) + 0x50))(((self->unk60)), 0x40, 0);
+        block = (char*)(*(void* (**)(void*, unsigned, int))(*(char**)((self->heap)) + 0x50))(((self->heap)), 0x40, 0);
         if (block)
             NiMatrix4_SetIdentity(block);
         else
             block = 0;
-        self->unk38 = block;
+        self->colorMatrix = block;
     }
     __m128i* dst = (__m128i*)block;  // src: GUESS (medium) (destination for the 64-byte copy)
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
     dst[3] = src[3];
-    ((Struct_GFxDrawTextImpl_unk38*)self->unk38)->unk30 = ((Struct_GFxDrawTextImpl_unk38*)self->unk38)->unk30 * 20.0f;
-    long long result = (long long)self->unk38;
+    ((Struct_GFxDrawTextImpl_unk38*)self->colorMatrix)->unk30 = ((Struct_GFxDrawTextImpl_unk38*)self->colorMatrix)->unk30 * 20.0f;
+    long long result = (long long)self->colorMatrix;
     ((Struct_141184460_result*)result)->unk34 = ((Struct_141184460_result*)result)->unk34 * 20.0f;
     return result;
 }

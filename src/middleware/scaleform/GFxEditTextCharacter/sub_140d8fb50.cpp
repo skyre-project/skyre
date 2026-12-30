@@ -22,13 +22,13 @@ extern "C" void GHashSetBase_dtor_8e070(void* p);  // 140d8e070
 extern "C" long long sub_140d8fb50(GFxEditTextCharacter* self /* src: GUESS (high) */) {
     s64 ret;  // src: GUESS (medium)
     // +0x1b8 is past the known header prefix, so it is accessed by raw offset
-    Opaque_140d8fb50_slot* slot = (Opaque_140d8fb50_slot*)(self->unk1B8);  // src: GUESS (medium)
+    Opaque_140d8fb50_slot* slot = (Opaque_140d8fb50_slot*)(self->imageDescById);  // src: GUESS (medium)
     if (slot) {
         GHashSetBase_dtor_8e070(slot);
         ret = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, slot);
-        self->unk1B8 = 0;
+        self->imageDescById = 0;
     } else {
-        self->unk1B8 = 0;
+        self->imageDescById = 0;
     }
     return ret;  // src: GUESS (low)
 }

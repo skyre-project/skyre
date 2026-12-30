@@ -141,20 +141,20 @@ extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
     self->unk08 = 1;
     if (task)
         ++task->refCount;
-    self->unk10 = task;
-    self->unk18 = 0;
-    GFxMatrix2D_SetIdentity((char*)&self->unk20);
-    self->unk38 = 0;
+    self->drawTextManager = task;
+    self->docView = 0;
+    GFxMatrix2D_SetIdentity((char*)&self->matrix);
+    self->colorMatrix = 0;
     GRenderer_Cxform_ctor((char*)((Struct_14117f660_a1*)self)->colorTransform);
-    self->unk68 = 0;
+    self->userRendererData = 0;
     self->unk70 = 1;
     allocHeap = (char*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, self);
-    self->unk60 = allocHeap;
+    self->heap = allocHeap;
     viewMemory = (*(void* (**)(void*, int, int))(*(char**)allocHeap + 0x50))(allocHeap, 0x1D0, 0);
     if (viewMemory) {
-        char* th = (char*)((Struct_14117f660_unk10*)self->unk10)->stateBag;
+        char* th = (char*)((Struct_14117f660_unk10*)self->drawTextManager)->stateBag;
         plog = (char*)(*(void* (**)(void*, int))(*(char**)th + 0x18))(th, 4);
-        Struct_14117f660* p = (Struct_14117f660*)((Struct_14117f660_unk10*)self->unk10)->managerImpl;
+        Struct_14117f660* p = (Struct_14117f660*)((Struct_14117f660_unk10*)self->drawTextManager)->managerImpl;
         textDocView = GFxTextDocView_ctor((char*)viewMemory, p->unk10, (char*)p->unk18, plog);
         cleanupFlags = 1;
     } else {
@@ -162,15 +162,15 @@ extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
         textDocView = 0;
     }
     {
-        char* old = (char*)self->unk18;
+        char* old = (char*)self->docView;
         if (old)
             GRefCountNTSImpl_Release(old);
     }
-    self->unk18 = textDocView;
+    self->docView = textDocView;
     if ((cleanupFlags & 1) != 0 && plog)
         RefCountImpl_Release(plog);
 
-    char* unk60 = (char*)self->unk60;
+    char* unk60 = (char*)self->heap;
     o.v16 = 1;
     GFxValue_ctor_fcc30(&o.v17, unk60);
     GFxValue_ctor_fcc30(&o.v18, unk60);
@@ -181,16 +181,16 @@ extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
     o.v23 = 0;
     o.v24 = 0;
     GFxTextFormat_InitByDefaultValues((char*)&o);
-    GFxStyledText_SetDefaultTextFormat_45180(((Struct_14117f660_unk18*)self->unk18)->pDocument, &o);
+    GFxStyledText_SetDefaultTextFormat_45180(((Struct_14117f660_unk18*)self->docView)->pDocument, &o);
 
     o2.v12 = 1;
     o2.v13 = 0;
     o2.v14 = 0;
     o2.v15 = 0;
     GFxTextParagraphFormat_InitByDefaultValues((char*)&o2);
-    GFxStyledText_SetDefaultParagraphFormat_450a0((char*)((Struct_14117f660_unk18*)self->unk18)->pDocument, &o2);
+    GFxStyledText_SetDefaultParagraphFormat_450a0((char*)((Struct_14117f660_unk18*)self->docView)->pDocument, &o2);
 
-    Struct_14117f660_v10* unk18 = (Struct_14117f660_v10*)self->unk18;
+    Struct_14117f660_v10* unk18 = (Struct_14117f660_v10*)self->docView;
     ((Struct_14117f660_a1*)self)->backgroundAlpha = 0;
     ((Struct_14117f660_a1*)self)->borderAlpha = 0;
     unk18->Flags &= 0xBF;

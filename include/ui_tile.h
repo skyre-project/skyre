@@ -66,8 +66,8 @@ __forceinline UIImageTextureSlot* FindIcon(int id) {
 }
 
 __forceinline void UpdateTweens(UI_listEntry* entry, float seconds) {
-    AnimatedFloat_Update(&TweenAt(&entry->unk10C), seconds);
-    AnimatedFloat_Update(&TweenAt(&entry->unk128), seconds);
+    AnimatedFloat_Update(&TweenAt(&entry->highlight), seconds);
+    AnimatedFloat_Update(&TweenAt(&entry->glow), seconds);
 }
 
 // Lays out the tile around its center (unk80, unk84).
@@ -78,16 +78,16 @@ __forceinline void PlaceTile(UI_listEntry* entry, float width, float height) {
     tile.bottom = height * 0.5f;
     tile.top = height * -0.5f;
 
-    entry->top = entry->unk84 + tile.top;
-    entry->right = entry->unk80 + tile.right;
-    entry->left = entry->unk80 + tile.left;
-    entry->bottom = entry->unk84 + tile.bottom;
+    entry->top = entry->centerY + tile.top;
+    entry->right = entry->centerX + tile.right;
+    entry->left = entry->centerX + tile.left;
+    entry->bottom = entry->centerY + tile.bottom;
 
     Rect& visible = VisibleRect(entry);
-    visible.left = tile.left + entry->unk80 - 20.0f;
-    visible.right = entry->unk80 + tile.right + 20.0f;
-    visible.top = entry->unk84 + tile.top - 20.0f;
-    visible.bottom = entry->unk84 + tile.bottom + 20.0f;
+    visible.left = tile.left + entry->centerX - 20.0f;
+    visible.right = entry->centerX + tile.right + 20.0f;
+    visible.top = entry->centerY + tile.top - 20.0f;
+    visible.bottom = entry->centerY + tile.bottom + 20.0f;
 }
 
 __forceinline void ShowImage(UI_image* image, UIImageTextureSlot* picture, float left, float top, float right, float bottom) {
@@ -100,12 +100,12 @@ __forceinline void ShowImage(UI_image* image, UIImageTextureSlot* picture, float
 __forceinline void UpdateGlow(UI_listEntry* entry, float highlight) {
     const bool shown = highlight > 0.8f;
     if (shown) {
-        const float alpha = entry->unk128 > 0.0f ? entry->unk128 : 0.0f;
-        entry->unkE0->unk9C = alpha < 1.0f ? alpha : 1.0f;
+        const float alpha = entry->glow > 0.0f ? entry->glow : 0.0f;
+        entry->glowImage->alpha = alpha < 1.0f ? alpha : 1.0f;
         const Rect tile = TileRect(entry);
-        Slots(entry->unkE0)->SetRect(&tile.left);
+        Slots(entry->glowImage)->SetRect(&tile.left);
     }
-    Slots(entry->unkE0)->Show(shown);
+    Slots(entry->glowImage)->Show(shown);
 }
 
 }  // namespace ui

@@ -37,7 +37,7 @@ __forceinline void mm_free(void* p) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* cache /* src: GUESS (medium) */) {
-    Struct_140e6ff00_v1* listNode = (Struct_140e6ff00_v1*)cache->unk88;
+    Struct_140e6ff00_v1* listNode = (Struct_140e6ff00_v1*)cache->batchPackageQueueFirst;
     char* i = (char*)&cache->BatchPackageQueue;
     while ((char*)listNode != i) {
         unsigned long long* entry = (unsigned long long*)listNode->unk10;
@@ -68,7 +68,7 @@ extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* cache /* src: GUESS (m
         listNode->unk10 = 0;
         listNode = (Struct_140e6ff00_v1*)listNode->next;
     }
-    __int64 result = GFxGlyphRasterCache_releaseAllTextures(&cache->unk90);
+    __int64 result = GFxGlyphRasterCache_releaseAllTextures(&cache->glyphRasterCache);
     char* renderer = (char*)(void*)cache->pRenderer;
     if (renderer) {
         if (cache->LockAllInFrame) {

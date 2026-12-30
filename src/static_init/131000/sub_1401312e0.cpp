@@ -10,7 +10,7 @@ extern "C" const void* const DAT_141b59cc8[];  // the class's vtable
 
 extern "C" UI_Button3* sub_1401312e0(UI_Button3* self, int flags) {
     *(const void**)self = UI_Button3_vftable;
-    auto* handlers = (msvc::Vector<stdfn::Function>*)&self->unk78;
+    auto* handlers = (msvc::Vector<stdfn::Function>*)&self->handlers;
     if (handlers->first) {
         for (stdfn::Function *handler = handlers->first, *last = handlers->last; handler != last; ++handler)
             handler->Destroy();

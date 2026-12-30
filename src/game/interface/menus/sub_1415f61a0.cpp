@@ -11,8 +11,8 @@ extern "C" void UIPageManager_NavigateToPage_ee420(void* a, unsigned b, void* c,
 extern "C" char DAT_141b58f90[];
 
 extern "C" void sub_1415f61a0(LoadOrder* self /* src: GUESS (low) */) {
-    UI_bottomBar_SetButtonsEnabled(self->unk58, 0);
+    UI_bottomBar_SetButtonsEnabled(self->bottomBar, 0);
     LoadOrder_ApplyIfChanged(self);
-    UIPageManager_NavigateToPage_ee420(self->unk60, 7, 0, 0);
+    UIPageManager_NavigateToPage_ee420(self->pageHost, 7, 0, 0);
     SendMarketplaceEvent_c1cc0(3u, str_UIMenuOK);
 }

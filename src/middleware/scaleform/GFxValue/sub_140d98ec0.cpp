@@ -22,14 +22,14 @@ extern "C" void GFxEditTextCharacter_NotifyChanged(GFxEditTextCharacter* p);  //
 
 // fwdwidth fix: retail forwards rdx/r8/r9 untouched (no 32-bit op) into sub_140e4f8e0 -> sub_140e429a0 (UTF-16 text pointer + u64 positions), which uses it as a 64-bit pointer -- widened from int.
 extern "C" void sub_140d98ec0(GFxEditTextCharacter* self, const unsigned short* text /* src: GUESS (medium) */, unsigned long long startPos /* src: GUESS (medium) */, unsigned long long endPos /* src: GUESS (medium) */, long long strLen /* src: GUESS (medium) */) {
-    Struct_140d96270* unk118 = (Struct_140d96270*)self->unk118;
+    Struct_140d96270* unk118 = (Struct_140d96270*)self->textDocView;
     if (unk118->unk180) {
         GDocView_ReplaceTextA((char*)unk118, text, startPos, endPos, strLen);
-        Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->unk118;
+        Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
         if (documentView->unk180) {
             unsigned long long textLength = StyledText_GetTextLength((char*)documentView->unk10);
-            if (GFxTextEditorKit_GetCursorPos(((Struct_140d98ec0_unk118*)self->unk118)->unk180) > textLength)
-                GFxTextEditorKit_SetCursorPos(((Struct_140d98ec0_unk118*)self->unk118)->unk180, textLength, 0);
+            if (GFxTextEditorKit_GetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->unk180) > textLength)
+                GFxTextEditorKit_SetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->unk180, textLength, 0);
         }
         GFxEditTextCharacter_UpdateVariable(self);
         GFxEditTextCharacter_NotifyChanged(self);

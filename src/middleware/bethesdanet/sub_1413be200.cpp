@@ -12,11 +12,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1413be200(Struct_14134b620* self, char flag) {
     self->unk00 = bnet_HttpRequest_bool_vftable;
-    void (*releaseFn)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*releaseFn)(void*) = *(void (**)(void*))(&self->releaseFunction);
     if (releaseFn)
-        releaseFn(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        releaseFn(self->ownedResource);
+    self->ownedResource = 0;
+    bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
     if (flag & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x23040);

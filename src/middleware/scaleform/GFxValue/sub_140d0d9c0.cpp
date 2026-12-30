@@ -14,7 +14,7 @@ extern "C" void GASFunctionRefBase_SetLocalFrame(GFxValueTaggedSlot* v, char* re
 extern "C" void sub_140d0d9c0(GASValue* self, GASFunctionRefBase* func) {
     GASValue_DropRefs(self);
     self->T = 0xC;
-    GFxValueTaggedSlot* sub = (GFxValueTaggedSlot*)&self->unk08;
+    GFxValueTaggedSlot* sub = (GFxValueTaggedSlot*)&self->payload;
     sub->type = 0;
     Struct_140d0d9c0* function = (Struct_140d0d9c0*)func->Function;
     sub->objectInterface = (uint64_t)function;

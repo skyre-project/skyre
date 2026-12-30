@@ -29,19 +29,19 @@ extern "C" char sub_140da45b0(Struct_140da44f0* self /* src: GUESS (medium) */, 
             char* arr = self->unkC0;
             Struct_140d87100* e = (Struct_140d87100*)((char**)(*(char**)arr))[i];
             if (e) {
-                if ((--e->unk10 & 0x3ffffff) != 0) {
+                if ((--e->refCount & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)e);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(collector, (char*)e);
-                    unsigned v = e->unk10 | 0x4000000u;
-                    e->unk10 = v;
+                    unsigned v = e->refCount | 0x4000000u;
+                    e->refCount = v;
                     if ((((v >> 0x1b) & 1)) == 0) {
-                        *(char**)&e->unk18 = (char*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
-                        *(char**)&e->unk08 = (char*)collector->pLastPtr->pNext;
+                        *(char**)&e->prev = (char*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
+                        *(char**)&e->next = (char*)collector->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev = (char*)e;
                         *(char**)&collector->pLastPtr->pNext = (char*)e;
                         collector->pLastPtr = (GRefCountBaseGC_323*)e;
-                        e->unk10 |= 0x8000000u;
+                        e->refCount |= 0x8000000u;
                     }
                 }
             }

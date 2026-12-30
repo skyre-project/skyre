@@ -319,25 +319,25 @@ void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* targetObject /* src: GUESS (m
     Struct_140d3db60* node = (Struct_140d3db60*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0xD0, 0);
     if (node) {
         GString_ctor_fc860(&strTemp, varName);
-        GString_ctor_fc9d0(&node->unk10);
-        node->unk20 = nullptr;
-        node->unk30 = 0;
-        node->unk50 = 0;
-        node->unk78 = 0;
-        node->unk98 = nullptr;
-        node->unkA0 = 0;
-        node->unkC0 = nullptr;
-        node->unk08 = 4;
+        GString_ctor_fc9d0(&node->url);
+        node->characterHandle = nullptr;
+        node->clipLoader = 0;
+        node->variablesTarget = 0;
+        node->xmlTarget = 0;
+        node->xmlLoader = nullptr;
+        node->cssTarget = 0;
+        node->cssLoader = nullptr;
+        node->loadType = 4;
         _ReadWriteBarrier();
         ClearNode20((char*)node);
-        node->unk0C = loadMethod;
-        *(int*)&node->unk18 = -1;
-        node->unk00 = nullptr;
-        GString_assign_fd1f0(&node->unk10, &strTemp);
-        node->unk28 = 0;
-        node->unkC8 = 0;
+        node->loadMethod = loadMethod;
+        *(int*)&node->level = -1;
+        node->next = nullptr;
+        GString_assign_fd1f0(&node->url, &strTemp);
+        node->isQuietOpen = 0;
+        node->isCanceled = 0;
         flags = 1;
-        node->unk70 = -1;
+        node->entryNumber = -1;
     } else {
         node = nullptr;
     }
@@ -350,23 +350,23 @@ void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* targetObject /* src: GUESS (m
     }
 
     if (node) {
-        GASValue_SetAsObject(&node->unk50, targetObject);
+        GASValue_SetAsObject(&node->variablesTarget, targetObject);
         RefObj* state = (*(RefObj * (**)(char*, uint64_t))((Struct_140d43350_unk10*)this->unk10)->unk18)((char*)&this->unk10, 0x17);
         if (state) {
             RefCountImpl_Release(state);
             GFxMovieRoot_AddLoadQueueEntryMT(this, node);
         } else {
             int id = ++*(int*)&this->LastLoadQueueEntryCnt;
-            node->unk70 = id;
+            node->entryNumber = id;
             Struct_140d3db60* cur = (Struct_140d3db60*)this->pLoadQueueHead;
             if (cur) {
-                char** next = (char**)cur->unk00;
+                char** next = (char**)cur->next;
                 while (next) {
                     char** n = (char**)*next;
                     cur = (Struct_140d3db60*)next;
                     next = n;
                 }
-                cur->unk00 = node;
+                cur->next = node;
             } else {
                 *(void**)&this->pLoadQueueHead = node;
             }
@@ -493,10 +493,10 @@ void GFxMovieRoot::OnMovieFocus(bool enable) {
             GFxKeyboardState_ResetState(p);
             p += 0x688;
         }
-        this->unk9D4 &= 0xE0;
+        this->mouseStateFlags &= 0xE0;
         *(uint64_t*)((Struct_140d4c8a0_self_2*)this)->unk9CC = 0;
-        this->unk9C0 = 0;
-        this->unk9C8 = 0;
+        this->mouseButtons = 0;
+        this->mouseX = 0;
         _ReadWriteBarrier();
         *(uint64_t*)((Struct_140d4c8a0_self_2*)this)->unk9FC = 0;
         this->unk9F0 = 0;

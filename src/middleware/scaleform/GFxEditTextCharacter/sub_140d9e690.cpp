@@ -52,14 +52,14 @@ extern "C" char GASEnvironment_SetVariable(void* self, const char*** path, unsig
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" int sub_140d9e690(GFxEditTextCharacter* self /* src: GUESS (high) */) {
-    Struct_140d9e690_state_2* state = (Struct_140d9e690_state_2*)self->unk138;  // src: GUESS (low)
+    Struct_140d9e690_state_2* state = (Struct_140d9e690_state_2*)self->variableName;  // src: GUESS (low)
     unsigned long long savedHandle;  // src: GUESS (low)
     if (state->unk18) {
         // Resolve the target through the vtable; a null result skips the refresh.
         state = (Struct_140d9e690_state_2*)((unsigned long long (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)self)->GetASEnvironment_1C)(self);
         Struct_140d9e690_state* target = (Struct_140d9e690_state*)state;  // src: GUESS (low)
         if (state) {
-            Struct_140d9e690* slotPtr = GFxTextDocView_GetText((char*)self->unk118, &savedHandle);  // src: GUESS (low)
+            Struct_140d9e690* slotPtr = GFxTextDocView_GetText((char*)self->textDocView, &savedHandle);  // src: GUESS (low)
             // Low two bits of the slot value are tag bits, masked off before use.
             unsigned long long entry = (unsigned long long)slotPtr->unk00 & 0xFFFFFFFFFFFFFFFCull;  // src: GUESS (low)
             GASStringNode* newHandle = (GASStringNode*)GASStringManager_CreateStringNode_0a130(  // src: GUESS (low)
@@ -68,9 +68,9 @@ extern "C" int sub_140d9e690(GFxEditTextCharacter* self /* src: GUESS (high) */)
                 *(unsigned long long*)entry & 0x7FFFFFFFFFFFFFFFull);
             ++newHandle->RefCount;
             // Release the old handle in self+0x140 before storing the new one.
-            if ((unsigned char)self->unk140 >= 5)
-                GASValue_DropRefs((unsigned char*)&self->unk140);
-            self->unk140 = 5;
+            if ((unsigned char)self->variableValue >= 5)
+                GASValue_DropRefs((unsigned char*)&self->variableValue);
+            self->variableValue = 5;
             (self->unk148) = newHandle;
             int refCount = newHandle->RefCount;  // src: GUESS (low)
             newHandle->RefCount = refCount;
@@ -79,7 +79,7 @@ extern "C" int sub_140d9e690(GFxEditTextCharacter* self /* src: GUESS (high) */)
             // Drop the reference on the saved handle; free it when this was the last one.
             if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d9e690_xFFFFFFFFFFFFFFFCull*)(savedHandle & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(savedHandle & 0xFFFFFFFFFFFFFFFCull));
-            return GASEnvironment_SetVariable(target, (const char***)&self->unk138, (unsigned char*)&self->unk140, 0, true);
+            return GASEnvironment_SetVariable(target, (const char***)&self->variableName, (unsigned char*)&self->variableValue, 0, true);
         }
     }
     return (char)(unsigned long long)state;

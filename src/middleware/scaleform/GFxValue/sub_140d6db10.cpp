@@ -5,10 +5,10 @@ extern "C" void GArrayData_Resize_6d620(void* arr, unsigned long long n);  // 14
 
 extern "C" unsigned long long sub_140d6db10(GVClass_141a2c670* self, GVClass_141a2c670* object /* src: GUESS (low) */) {
     unsigned long long result;
-    GArrayData_Resize_6d620(&self->unk70, (unsigned long long)object->unk78);
-    unsigned long long unk78 = (unsigned long long)self->unk78;
+    GArrayData_Resize_6d620(&self->elements, (unsigned long long)object->elementCount);
+    unsigned long long unk78 = (unsigned long long)self->elementCount;
     for (result = 0; result < unk78; ++result)
-        ((unsigned long long*)self->unk70)[result] =
-            ((unsigned long long*)object->unk70)[result];
+        ((unsigned long long*)self->elements)[result] =
+            ((unsigned long long*)object->elements)[result];
     return result;
 }

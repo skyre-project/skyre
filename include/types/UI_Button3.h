@@ -53,17 +53,17 @@ struct UI_Button3 : public UI_element {
     uint8_t unk60;                            // 60  std::uint8_t
     uint8_t unk61;                            // 61  std::uint8_t
     unsigned char _pad_62[0x2];
-    int32_t unk64;                            // 64  std::int32_t
-    UI_Text3* unk68;                          // 68  (retail code: UI_Text3)
+    int32_t state;                            // 64  std::int32_t  // src: GUESS (confidence: medium) (set by SetState: normal, highlighted or disabled)
+    UI_Text3* label;                          // 68  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (text child of the button that gets the text colour)
     void* image3;                             // 70  // src: GUESS (confidence: medium) +0x70 (old: unk70)
-    void* unk78;                              // 78
+    void* handlers;                           // 78  // src: GUESS (confidence: medium) (vector of callback functions added to and destroyed)
     void* unk80;                              // 80
     void* unk88;                              // 88
     uint32_t unk90;                           // 90  std::uint32_t
-    int32_t unk94;                            // 94  std::int32_t
-    int32_t unk98;                            // 98  std::int32_t
-    int32_t unk9C;                            // 9C  std::int32_t
-    int32_t unkA0;                            // A0  std::int32_t
+    int32_t highlightTextColor;               // 94  std::int32_t  // src: GUESS (confidence: medium) (text colour set in the highlighted state)
+    int32_t normalTextColor;                  // 98  std::int32_t  // src: GUESS (confidence: medium) (text colour set in the normal state)
+    int32_t highlightImageColor;              // 9C  std::int32_t  // src: GUESS (confidence: medium) (image colour set in the highlighted state)
+    int32_t normalImageColor;                 // A0  std::int32_t  // src: GUESS (confidence: medium) (image colour set in the normal state)
     unsigned char _pad_A4[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -89,7 +89,7 @@ static_assert(offsetof(UI_Button3, left) == 0x0C, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, top) == 0x10, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, right) == 0x14, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, bottom) == 0x18, "UI_Button3 layout");
-static_assert(offsetof(UI_Button3, unk20) == 0x20, "UI_Button3 layout");
+static_assert(offsetof(UI_Button3, viewport) == 0x20, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, unk28) == 0x28, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, button3) == 0x30, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, childrenBegin) == 0x38, "UI_Button3 layout");
@@ -99,14 +99,14 @@ static_assert(offsetof(UI_Button3, unk50) == 0x50, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, unk58) == 0x58, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, unk60) == 0x60, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, unk61) == 0x61, "UI_Button3 layout");
-static_assert(offsetof(UI_Button3, unk64) == 0x64, "UI_Button3 layout");
-static_assert(offsetof(UI_Button3, unk68) == 0x68, "UI_Button3 layout");
+static_assert(offsetof(UI_Button3, state) == 0x64, "UI_Button3 layout");
+static_assert(offsetof(UI_Button3, label) == 0x68, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, image3) == 0x70, "UI_Button3 layout");
-static_assert(offsetof(UI_Button3, unk78) == 0x78, "UI_Button3 layout");
+static_assert(offsetof(UI_Button3, handlers) == 0x78, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, unk80) == 0x80, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, unk88) == 0x88, "UI_Button3 layout");
 static_assert(offsetof(UI_Button3, unk90) == 0x90, "UI_Button3 layout");
-static_assert(offsetof(UI_Button3, unk94) == 0x94, "UI_Button3 layout");
-static_assert(offsetof(UI_Button3, unk98) == 0x98, "UI_Button3 layout");
-static_assert(offsetof(UI_Button3, unk9C) == 0x9C, "UI_Button3 layout");
-static_assert(offsetof(UI_Button3, unkA0) == 0xA0, "UI_Button3 layout");
+static_assert(offsetof(UI_Button3, highlightTextColor) == 0x94, "UI_Button3 layout");
+static_assert(offsetof(UI_Button3, normalTextColor) == 0x98, "UI_Button3 layout");
+static_assert(offsetof(UI_Button3, highlightImageColor) == 0x9C, "UI_Button3 layout");
+static_assert(offsetof(UI_Button3, normalImageColor) == 0xA0, "UI_Button3 layout");

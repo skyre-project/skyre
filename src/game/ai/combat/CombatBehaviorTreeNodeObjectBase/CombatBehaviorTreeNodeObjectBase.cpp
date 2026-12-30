@@ -2544,7 +2544,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorRepeat(void** apT
     (void)((void*)this);
     unsigned char record[16];  // src: GUESS (medium) 16-byte record filled by sub_14055f110
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)record, 0x10);
-    unsigned recordOffset = ((Struct_14055f110*)record)->unk08;  // src: GUESS (medium) offset read from record+8 [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned recordOffset = ((Struct_14055f110*)record)->offset;  // src: GUESS (medium) offset read from record+8 [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     Struct_14055fc30_header* header = (Struct_14055fc30_header*)((char*)*apThread + recordOffset);  // src: GUESS (medium) write position inside *a2
     header->unk00 = 3;
     *(long long*)((Struct_14055fc30_header_2*)header)->unk04 = 0x3A83126F;
@@ -2854,7 +2854,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAcquireResource(v
 long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDisableAim(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* arg /* src: GUESS (low) */) {
     SKD_FN(140879cf0);
     unsigned char out[16];  // src: GUESS (medium) sub_14055f110 writes {ptr; u32 @+8} (0xc)
-    unsigned int& offset = ((Struct_14055f110*)out)->unk08;  // src: GUESS (medium) retail reads the offset the callee stores at +8
+    unsigned int& offset = ((Struct_14055f110*)out)->offset;  // src: GUESS (medium) retail reads the offset the callee stores at +8
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)out, 8);
     CombatDisableAimController_Create((char*)self->stack.buffer + offset, 0);
     return CombatBehaviorDisableAim_LoadGame((char*)self->stack.buffer + self->stackPos, arg);
@@ -2868,7 +2868,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindWeapon(Comb
         // record is read through ByteBuffer; its offset field selects the sub-object
         unsigned char recordBuf[0x20];  // src: GUESS (medium) 0x20-byte record filled by sub_14055f110
         ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)recordBuf, 0x20);
-        unsigned int recordOffset = ((Struct_14055f110*)recordBuf)->unk08;  // src: GUESS (medium) offset read from record [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+        unsigned int recordOffset = ((Struct_14055f110*)recordBuf)->offset;  // src: GUESS (medium) offset read from record [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
         Struct_140879d40_subObj* subObj = (Struct_140879d40_subObj*)(self->stack.buffer + recordOffset);  // src: GUESS (medium) sub-object inside self's base
         BSTArrayHeapAllocator_ctor((char*)subObj);
         BSTArrayBase_ctor((char*)&subObj->unk10);
@@ -3504,7 +3504,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorBlock(CombatBehavi
     __int64 record[3];  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)record, 0x18);
     // Offset of the zeroed slots comes from the 8-byte field at record+8.
-    unsigned dataOffset = ((Struct_14055f110*)record)->unk08;  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned dataOffset = ((Struct_14055f110*)record)->offset;  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     *(unsigned long long*)(*(char**)owner + dataOffset) = 0;
     *(unsigned long long*)(*(char**)owner + dataOffset + 8) = 0;
     *(unsigned long long*)(*(char**)owner + dataOffset + 16) = 0;
@@ -4062,7 +4062,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAdvance(void** se
     SKD_FN(14088b930);
     unsigned char outRec[0x20];  // src: GUESS (medium) out-record filled by sub_14055f110
     ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)outRec, 0x20);
-    unsigned slotOffset = ((Struct_14055f110*)outRec)->unk08;  // src: GUESS (medium) slot offset within *self [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned slotOffset = ((Struct_14055f110*)outRec)->offset;  // src: GUESS (medium) slot offset within *self [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     // clear the 32-byte slot at *self + slotOffset
     Struct_14088b930_slot* slot = (Struct_14088b930_slot*)((char*)*self + slotOffset);  // src: GUESS (medium) 32-byte slot to clear
     slot->unk00 = 0;
@@ -4106,7 +4106,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircle(CombatBeha
     SKD_FN(14088ba30);
     Struct_14055f110 recordBuf;  // 16-byte record filled by sub_14055f110 (src: GUESS (low)) [retyped recordBuf -> Struct_14055f110: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance((void**)owner, &recordBuf, 0x10);  // src: GUESS (low)
-    unsigned recordOffset = recordBuf.unk08;  // offset of the record inside owner's buffer (src: GUESS (low))
+    unsigned recordOffset = recordBuf.offset;  // offset of the record inside owner's buffer (src: GUESS (low))
     Struct_1408b2340_subObject* recordSlot = (Struct_1408b2340_subObject*)((char*)*(void**)owner + recordOffset);  // src: GUESS (medium)
     recordSlot->unk00 = 0;
     recordSlot->unk08 = 0;
@@ -4160,7 +4160,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircleDistant(Comb
     // reserve an empty pointer slot, then point the current slot at the object read from the save
     Struct_14055f110 space;
     ByteBuffer_ReserveAdvance((void**)self, &space, 8);
-    *(void**)(self->stack.buffer + (unsigned)space.unk08) = nullptr;
+    *(void**)(self->stack.buffer + (unsigned)space.offset) = nullptr;
     StackSlotReference* slot = (StackSlotReference*)(self->stack.buffer + self->stackPos);
     *slot = (NiRefObject*)ReadTaggedObject_55090(stream);
 }
@@ -4171,7 +4171,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFallback(void**
     char record[0x18];  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance(owner, (Struct_14055f110*)record, 0x18);
     // entry lives at the offset the helper wrote into record+8
-    Struct_14088bb60_entry* entry = (Struct_14088bb60_entry*)((char*)*owner + ((Struct_14055f110*)record)->unk08);  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    Struct_14088bb60_entry* entry = (Struct_14088bb60_entry*)((char*)*owner + ((Struct_14055f110*)record)->offset);  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     entry->unk08 = 0;
     entry->unk10 = 0;
     entry->unk00 = 0;
@@ -4199,7 +4199,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFallbackToRanged(v
     SKD_FN(14088bc10);
     Struct_14055f110 recordBuf;  // src: GUESS (medium) 0x10-byte record copy [retyped recordBuf -> Struct_14055f110: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance(obj, &recordBuf, 16);
-    Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)((char*)*obj + recordBuf.unk08);  // src: GUESS (medium)
+    Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)((char*)*obj + recordBuf.offset);  // src: GUESS (medium)
     slot->unk00 = 0;
     slot->unk08 = 0;
     Struct_14088b990_refSlot* refSlot = (Struct_14088b990_refSlot*)((char*)*obj + ((Struct_14055fb00_slot*)obj)->unk120);  // src: GUESS (medium) refcounted ptr slot
@@ -4244,7 +4244,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSurround(CombatBeh
     // reserve an empty pointer slot, then point the current slot at the object read from the save
     Struct_14055f110 space;
     ByteBuffer_ReserveAdvance((void**)owner, &space, 8);
-    *(void**)(owner->stack.buffer + (unsigned)space.unk08) = nullptr;
+    *(void**)(owner->stack.buffer + (unsigned)space.offset) = nullptr;
     StackSlotReference* slot = (StackSlotReference*)(owner->stack.buffer + owner->stackPos);
     *slot = (NiRefObject*)ReadTaggedObject_55090(stream);
 }
@@ -4542,7 +4542,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindAllyAttackL
     SKD_FN(140892cb0);
     Struct_14055f110 header;  // src: GUESS (low) (16-byte buffer filled by sub_14055f110) [retyped header -> Struct_14055f110: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance((void**)owner, &header, 16);
-    unsigned dataOffset = header.unk08;  // src: GUESS (medium) (offset read from header)
+    unsigned dataOffset = header.offset;  // src: GUESS (medium) (offset read from header)
     Struct_140892cb0_dataSlots* dataSlots = (Struct_140892cb0_dataSlots*)(*(char**)owner + dataOffset);  // src: GUESS (medium) (two 64-bit slots cleared below)
     dataSlots->unk00 = 0;
     dataSlots->unk08 = 0;
@@ -4919,7 +4919,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorChase(CombatBehav
     // this is not read by this routine; kept for the calling convention
     char rec[0x20];  // src: GUESS (medium) record filled by sub_14055f110
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)rec, 0x20);
-    unsigned recOff = ((Struct_14055f110*)rec)->unk08;  // src: GUESS (medium) record field at +8 is an offset
+    unsigned recOff = ((Struct_14055f110*)rec)->offset;  // src: GUESS (medium) record field at +8 is an offset
     Struct_14088b930_slot* zeroDst = (Struct_14088b930_slot*)(self->stack.buffer + recOff);  // src: GUESS (medium) block to clear
     zeroDst->unk00 = 0;
     zeroDst->unk08 = 0;
@@ -4952,7 +4952,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlankDistant(Comb
     // Reads a 16-byte header from self; the offset at +8 locates the slot pair to reset.
     unsigned char tableInfo[16];  // src: GUESS (low) header read from self
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)tableInfo, 0x10);
-    unsigned slotOffset = ((Struct_14055f110*)tableInfo)->unk08;  // src: GUESS (low) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned slotOffset = ((Struct_14055f110*)tableInfo)->offset;  // src: GUESS (low) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)(self->stack.buffer + slotOffset);  // src: GUESS (low)
     slot->unk00 = 0;
     slot->unk08 = 0;
@@ -4990,7 +4990,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorStalk(CombatB
     char buf[0x18];  // src: GUESS (medium) scratch buffer filled by ByteBuffer::ReserveAdvance
     unsigned int bufOffset;  // src: GUESS (medium) offset read from buf+8
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)buf, 0x18);
-    bufOffset = ((Struct_14055f110*)buf)->unk08;  // src: GUESS (confidence: low) (read off the code: member Struct_14055f110)
+    bufOffset = ((Struct_14055f110*)buf)->offset;  // src: GUESS (confidence: low) (read off the code: member Struct_14055f110)
     Struct_1408b22d0_entry* slot = (Struct_1408b22d0_entry*)(self->stack.buffer + bufOffset);  // src: GUESS (medium)
     slot->ownerC = 0;
     slot->unk10 = 0;
@@ -5359,7 +5359,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFaceAngle(CombatB
     Struct_14055f110 record;  // src: GUESS (medium) 16-byte record filled by sub_14055f110
     (void)((void*)this);
     ByteBuffer_ReserveAdvance((void**)self, &record, 16);
-    CombatBehaviorFaceAngle_ctor(self->stack.buffer + record.unk08, 0.0f, 0);
+    CombatBehaviorFaceAngle_ctor(self->stack.buffer + record.offset, 0.0f, 0);
     return CombatBehaviorFaceAngle_LoadGame(self->stack.buffer + self->stackPos, loadArg);
 }
 
@@ -6051,7 +6051,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDynamicSelect
     SKD_FN(1408b18c0);
     unsigned char record[0x20];  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance((void**)object, (Struct_14055f110*)record, 0x20);
-    unsigned dataOffset = ((Struct_14055f110*)record)->unk08;  // src: GUESS (medium) [retyped record -> Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned dataOffset = ((Struct_14055f110*)record)->offset;  // src: GUESS (medium) [retyped record -> Struct_14055f110: GUESS (confidence: low), read off the code]
     Struct_1408b18c0_entry* entry = (Struct_1408b18c0_entry*)(*(char**)object + dataOffset);  // src: GUESS (medium)
     char* result = 0;  // src: GUESS (medium)
     entry->unk08 = 0;
@@ -6128,7 +6128,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDiveBomb(void** bu
     SKD_FN(1408b1a90);
     Struct_14055f110 space;
     ByteBuffer_ReserveAdvance(buffer, &space, 8);
-    *(void**)((char*)*buffer + space.unk08) = 0;
+    *(void**)((char*)*buffer + space.offset) = 0;
     CountedSlot& slot /* src: GUESS (medium) */ = *(CountedSlot*)((char*)*buffer + ((Struct_14055fb00_slot*)buffer)->unk120);
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -6232,7 +6232,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorHover(CombatBehavi
     CombatBehaviorThread* self = self__p;
     void* buf[3];
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)buf, 0x18);
-    unsigned off = ((Struct_14055f110*)buf)->unk08;  // src: GUESS (medium) offset read from record field +8 [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned off = ((Struct_14055f110*)buf)->offset;  // src: GUESS (medium) offset read from record field +8 [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     Struct_1408b22d0_entry* slot = (Struct_1408b22d0_entry*)(self->stack.buffer + off);  // src: GUESS (medium) slot inside the buffer at record offset
     ++unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
     slot->ownerC = 0;
@@ -6281,7 +6281,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorLandNearby(Combat
     void* slotInfo[3];  // src: GUESS (medium) out buffer filled by the allocator
     CombatBehaviorThread* self = apThread;  // src: GUESS (medium) object the pool belongs to; layout not in shown headers
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)slotInfo, 0x18);
-    unsigned slotOffset = ((Struct_14055f110*)slotInfo)->unk08;  // src: GUESS (medium) offset of new slot in the pool [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned slotOffset = ((Struct_14055f110*)slotInfo)->offset;  // src: GUESS (medium) offset of new slot in the pool [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     Struct_1408b1e90_slot* slot = (Struct_1408b1e90_slot*)(self->stack.buffer + slotOffset);  // src: GUESS (medium) newly allocated 0x18-byte slot
     ++(*(int*)&unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount);
     slot->unk00 = 0;
@@ -6296,7 +6296,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorOrbit(CombatBehavi
     SKD_FN(1408b1ef0);
     Struct_14055f110 buf;  // src: GUESS (medium) scratch copy of the table header
     ByteBuffer_ReserveAdvance((void**)owner, &buf, 0x10);
-    Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)(*(char**)owner + buf.unk08);  // src: GUESS (medium) entry base from buf+8 offset
+    Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)(*(char**)owner + buf.offset);  // src: GUESS (medium) entry base from buf+8 offset
     slot->unk00 = 0;
     slot->unk08 = 0;
     Struct_14088b990_refSlot* slotPtr = (Struct_14088b990_refSlot*)(*(char**)owner + owner->stackPos);  // src: GUESS (medium) pointer slot at +0x120
@@ -6319,7 +6319,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorOrbitDistant(void*
     SKD_FN(1408b1f90);
     Struct_14055f110 space;
     ByteBuffer_ReserveAdvance(buffer, &space, 8);
-    *(void**)((char*)*buffer + space.unk08) = 0;
+    *(void**)((char*)*buffer + space.offset) = 0;
     CountedSlot& slot = *(CountedSlot*)((char*)*buffer + ((Struct_14055fb00_slot*)buffer)->unk120);
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -6329,7 +6329,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPerchAttack(Combat
     SKD_FN(1408b2020);
     Struct_14055f110 buf[2];  // src: GUESS (low) scratch output of ReserveAdvance [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance((void**)slots, buf, 0x20);
-    unsigned slotOffset = buf->unk08;  // src: GUESS (medium)
+    unsigned slotOffset = buf->offset;  // src: GUESS (medium)
     Struct_1408b2020_record* record = (Struct_1408b2020_record*)(*(char**)slots + slotOffset);  // src: GUESS (medium)
     // zero the 32-byte record
     record->unk00 = 0;
@@ -6670,7 +6670,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPursueTarget(Comba
     SKD_FN(1408b3e10);
     Struct_14055f110 space;
     ByteBuffer_ReserveAdvance((void**)apThread, &space, 8);
-    *(void**)(apThread->stack.buffer + space.unk08) = 0;
+    *(void**)(apThread->stack.buffer + space.offset) = 0;
     CountedSlot& slot = *(CountedSlot*)(apThread->stack.buffer + apThread->stackPos);  // src: GUESS (medium)
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -7096,7 +7096,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCheckUnreacha
     SKD_FN(1408c2500);
     unsigned char outBuf[16];  // src: GUESS (medium) filled by sub_14055f110
     ByteBuffer_ReserveAdvance(owner, (Struct_14055f110*)outBuf, 16);
-    unsigned offset = ((Struct_14055f110*)outBuf)->unk08;  // src: GUESS (medium) byte offset from outBuf [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned offset = ((Struct_14055f110*)outBuf)->offset;  // src: GUESS (medium) byte offset from outBuf [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)((char*)*owner + offset);  // src: GUESS (medium) zeroed slot
     slot->unk00 = 0;
     slot->unk08 = 0;
@@ -7124,7 +7124,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorExitWater(CombatBe
     SKD_FN(1408c25a0);
     Struct_14055f110 space;
     ByteBuffer_ReserveAdvance((void**)apThread, &space, 8);
-    *(void**)(apThread->stack.buffer + space.unk08) = 0;
+    *(void**)(apThread->stack.buffer + space.offset) = 0;
     CountedSlot& slot = *(CountedSlot*)(apThread->stack.buffer + apThread->stackPos);
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -7135,7 +7135,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorReturnToComba
     (void)((void*)this);
     unsigned char record[16];  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)record, 0x10);
-    unsigned int slotOffset = ((Struct_14055f110*)record)->unk08;  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned int slotOffset = ((Struct_14055f110*)record)->offset;  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     char* basePtr = *(char**)owner;  // src: GUESS (medium)
     *(long long*)(basePtr + slotOffset) = 0;
     *(long long*)(basePtr + slotOffset + 8) = 0;
@@ -7305,7 +7305,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorMaintainOptimalRa
     unsigned prevRefs;  // src: GUESS (medium) refcount before decrement
     // ByteBuffer::ReserveAdvance (sub_14055f110) reads the 16-byte record from the stream
     ByteBuffer_ReserveAdvance((void**)self, &record, 0x10);
-    unsigned recOff = record.unk08;  // offset taken from the record (src: GUESS (low))
+    unsigned recOff = record.offset;  // offset taken from the record (src: GUESS (low))
     Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)(self->stack.buffer + recOff);  // src: GUESS (medium)
     slot->unk00 = 0;
     slot->unk08 = 0;
@@ -7337,7 +7337,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorStrafe(void** buff
     SKD_FN(1408c6350);
     Struct_14055f110 space;
     ByteBuffer_ReserveAdvance(buffer, &space, 8);
-    *(void**)((char*)*buffer + space.unk08) = 0;
+    *(void**)((char*)*buffer + space.offset) = 0;
     CountedSlot& slot /* src: GUESS (medium) */ = *(CountedSlot*)((char*)*buffer + ((Struct_14055fb00_slot*)buffer)->unk120);
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -7550,7 +7550,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearch(CombatBeha
     SKD_FN(1408d0220);
     CombatBehaviorThread* self = self__p;
     Struct_14055f110 resultBuf;  // sub_14055f110 writes {ptr; u32 @+8} (0xc) (src: GUESS (low)) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
-    unsigned int& calleeOffset = resultBuf.unk08;  // src: GUESS (medium) retail reads the offset the callee stores at +8
+    unsigned int& calleeOffset = resultBuf.offset;  // src: GUESS (medium) retail reads the offset the callee stores at +8
     Pair16 slot;  // src: GUESS (medium) 16-byte block copied from blk+0x6A0 chain
     ByteBuffer_ReserveAdvance((void**)self, &resultBuf, 0x10);  // src: GUESS (low)
     Struct_140892cb0_dataSlots* resetSlots = (Struct_140892cb0_dataSlots*)((char*)self->stack.buffer + calleeOffset);  // src: GUESS (medium) two qwords zeroed below
@@ -7585,7 +7585,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchCenter(vo
     SKD_FN(1408d0300);
     Struct_14055f110 out;  // src: GUESS (medium) out-param filled by sub_14055f110 [retyped out -> Struct_14055f110: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance(slotRef, &out, 8);
-    unsigned fieldOffset = out.unk08;  // src: GUESS (medium) offset read from out[1]
+    unsigned fieldOffset = out.offset;  // src: GUESS (medium) offset read from out[1]
     u64* slotPtr = (u64*)((char*)*slotRef + fieldOffset);  // src: GUESS (medium) zeroed target inside *slotRef
     char** tlsTable = (char**)__readgsqword(0x58);  // src: GUESS (low) TEB thread-local storage array
     Struct_14055f590_threadBlk* tlsBlock = (Struct_14055f590_threadBlk*)tlsTable[(g_tls_index)];  // src: GUESS (medium) per-thread block for this slot
@@ -8018,7 +8018,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAttackFromCover(C
     (void)((void*)this);
     unsigned char buf[0x18];  // src: GUESS (medium) scratch buffer reserved from the byte buffer
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)buf, 0x18);
-    unsigned entryOffset = ((Struct_14055f110*)buf)->unk08;  // src: GUESS (low) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned entryOffset = ((Struct_14055f110*)buf)->offset;  // src: GUESS (low) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     Struct_1408d76f0_entry* entry = (Struct_1408d76f0_entry*)(self->stack.buffer + entryOffset);  // src: GUESS (low)
     entry->unk00 = 0;
     entry->unk08 = 0;
@@ -8093,7 +8093,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorWaitBehindCov
     unsigned char outBuf[0x10];  // out-param filled by sub_14055f110 (src: GUESS (low))
     Struct_1408d78b0_self* self = (Struct_1408d78b0_self*)obj;
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)outBuf, 0x18);  // src: GUESS (low)
-    unsigned off = ((Struct_14055f110*)outBuf)->unk08;  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned off = ((Struct_14055f110*)outBuf)->offset;  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
     Struct_1408d76f0_entry* slot = (Struct_1408d76f0_entry*)((char*)self->stackBuffer + off);  // src: GUESS (medium)
     slot->unk00 = 0;
     slot->unk08 = 0;

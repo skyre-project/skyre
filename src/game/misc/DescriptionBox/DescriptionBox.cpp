@@ -507,18 +507,18 @@ char DescriptionBox::HitTest(float* pos /* src: GUESS (medium) */, Struct_1415e8
     float delta[2];  // src: GUESS (medium)
     delta[0] = pos[0] - this->left;
     delta[1] = pos[1] - this->top;
-    char* sub80 = (char*)this->unk80;  // src: GUESS (medium)
+    char* sub80 = (char*)this->downButton;  // src: GUESS (medium)
     if ((*(unsigned char (**)(void*, float*))(*(char**)sub80 + 0x20))(sub80, delta)) {
-        this->unk88 = 1;
+        this->isDownHovered = 1;
         return 1;
     }
-    char* sub90 = (char*)this->unk90;  // src: GUESS (medium)
-    this->unk88 = 0;
+    char* sub90 = (char*)this->upButton;  // src: GUESS (medium)
+    this->isDownHovered = 0;
     if ((*(unsigned char (**)(void*, float*, void*))(*(char**)sub90 + 0x20))(sub90, delta, outRecord)) {
-        this->unk98 = 1;
+        this->isUpHovered = 1;
         return 1;
     }
-    this->unk98 = 0;
+    this->isUpHovered = 0;
     // AABB fallback: reject outside the box bounds
     if (pos[0] > this->right)
         return 0;
@@ -537,12 +537,12 @@ char DescriptionBox::HitTest(float* pos /* src: GUESS (medium) */, Struct_1415e8
 long long DescriptionBox::Reset() {
     SKD_FN(1415e8db0);
     // slot +0x10 is vtbl->vf2; each sub-object is released through it
-    void* obj = this->unk60;  // src: GUESS (low)
+    void* obj = this->backgroundImage;  // src: GUESS (low)
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    obj = this->unkA0;
+    obj = this->tagField;
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
     // unk58 is a container-like sub-object; its vtable is checked against DAT_141b5adc8
-    Struct_1415e8db0_container* container = (Struct_1415e8db0_container*)this->unk58;  // src: GUESS (medium)
+    Struct_1415e8db0_container* container = (Struct_1415e8db0_container*)this->markdownText;  // src: GUESS (medium)
     if (container->unk00 == UI_MarkdownText_vftable) {
         // element count = (end - begin) / 0x58
         unsigned long long count = (container->end - container->begin) / 0x58;  // src: GUESS (medium)
@@ -559,15 +559,15 @@ long long DescriptionBox::Reset() {
     } else {
         (*(void (**)(void*))((Struct_1415e8db0_unk00*)container->unk00)->unk10)(container);
     }
-    obj = this->unk70;
+    obj = this->bottomShade;
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    obj = this->unk78;
+    obj = this->topShade;
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    obj = this->unk68;
+    obj = this->borderImage;
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    obj = this->unk80;
+    obj = this->downButton;
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    obj = this->unk90;
+    obj = this->upButton;
     return (*(long long (**)(void*))(*(char**)obj + 0x10))(obj);
 }
 
@@ -578,13 +578,13 @@ void DescriptionBox::Update(float dt) {
     SKD_FN(1415e8ed0);
     Rect4 rect;
 
-    AnimatedFloat_Update((char*)&this->unkA8, dt);
-    AnimatedFloat_Update((char*)&this->unkD0, dt);
+    AnimatedFloat_Update((char*)&this->scrollOffset, dt);
+    AnimatedFloat_Update((char*)&this->brightness, dt);
 
     float w = this->right - this->left;
     float h = this->bottom - this->top;
 
-    Struct_1415e8ed0_c60* textPanel = (Struct_1415e8ed0_c60*)this->unk60;
+    Struct_1415e8ed0_c60* textPanel = (Struct_1415e8ed0_c60*)this->backgroundImage;
     rect.x0 = 10.0f;
     rect.y0 = 10.0f;
     float w_m10 = w - 10.0f;
@@ -601,7 +601,7 @@ void DescriptionBox::Update(float dt) {
         (*(void (**)(void*, Rect4*))(textPanel->unk00)->unk40)(textPanel, &rect);
     }
 
-    Struct_1415e8ed0_c68* backPanel = (Struct_1415e8ed0_c68*)this->unk68;
+    Struct_1415e8ed0_c68* backPanel = (Struct_1415e8ed0_c68*)this->borderImage;
     rect.x1 = w;
     rect.y1 = h;
     rect.x0 = 0.0f;
@@ -614,10 +614,10 @@ void DescriptionBox::Update(float dt) {
         (*(void (**)(void*, Rect4*))(backPanel->unk00)->unk40)(backPanel, &rect);
     }
 
-    Struct_1415e8ed0_c58* listBox = (Struct_1415e8ed0_c58*)this->unk58;
+    Struct_1415e8ed0_c58* listBox = (Struct_1415e8ed0_c58*)this->markdownText;
     float sum = 0.0f;
-    float top = 60.0f - this->unkA8;
-    float bot = (this->unkCC + 60.0f) - this->unkA8;
+    float top = 60.0f - this->scrollOffset;
+    float bot = (this->contentHeight + 60.0f) - this->scrollOffset;
     float right = (this->right - this->left) - 55.0f;
 
     Struct_1415e8ed0_begin* begin = listBox->linesBegin;
@@ -633,9 +633,9 @@ void DescriptionBox::Update(float dt) {
         } while (count != 0);
     }
 
-    this->unkCC = sum;
+    this->contentHeight = sum;
 
-    TagField* cA0 = (TagField*)this->unkA0;
+    TagField* cA0 = (TagField*)this->tagField;
     rect.x0 = 45.0f;
     rect.y0 = top;
     rect.x1 = right;
@@ -649,14 +649,14 @@ void DescriptionBox::Update(float dt) {
         cA0->vf8(&rect);
     }
 
-    cA0 = (TagField*)this->unkA0;
+    cA0 = (TagField*)this->tagField;
     cA0->bottom = cA0->top + 300.0f;
-    cA0 = (TagField*)this->unkA0;
+    cA0 = (TagField*)this->tagField;
     cA0->right = (right + cA0->left) - 45.0f;
-    UIElement_ArrangeRowLayout(this->unkA0);
+    UIElement_ArrangeRowLayout(this->tagField);
 
-    cA0 = (TagField*)this->unkA0;
-    listBox = (Struct_1415e8ed0_c58*)this->unk58;
+    cA0 = (TagField*)this->tagField;
+    listBox = (Struct_1415e8ed0_c58*)this->markdownText;
     float dy = cA0->bottom - cA0->top;
     top += dy;
     bot += dy;
@@ -674,19 +674,19 @@ void DescriptionBox::Update(float dt) {
         (*(void (**)(void*, Rect4*))(listBox->unk00)->unk40)(listBox, &rect);
     }
 
-    listBox = (Struct_1415e8ed0_c58*)this->unk58;
+    listBox = (Struct_1415e8ed0_c58*)this->markdownText;
     (*(void (**)(void*, float))(listBox->unk00)->unk18)(listBox, dt);
 
     float w_m5 = w_m10 + 5.0f;
-    ((Struct_1415e8ed0_unk68*)this->unk68)->red = Clamp01(this->unkD0);
-    ((Struct_1415e8ed0_unk68*)this->unk68)->blue = Clamp01(this->unkD0);
-    ((Struct_1415e8ed0_unk68*)this->unk68)->green = Clamp01(this->unkD0);
+    ((Struct_1415e8ed0_unk68*)this->borderImage)->red = Clamp01(this->brightness);
+    ((Struct_1415e8ed0_unk68*)this->borderImage)->blue = Clamp01(this->brightness);
+    ((Struct_1415e8ed0_unk68*)this->borderImage)->green = Clamp01(this->brightness);
 
     rect.x0 = 5.0f;
     rect.y0 = h_m10 - 480.0f;
     rect.x1 = w_m5;
     rect.y1 = h_m10;
-    Struct_1415e8ed0_c70* topFrame = (Struct_1415e8ed0_c70*)this->unk70;
+    Struct_1415e8ed0_c70* topFrame = (Struct_1415e8ed0_c70*)this->bottomShade;
     if (topFrame->unk00 == (void*)vtbl_141b59880) {
         topFrame->top = rect.y0;
         topFrame->right = w_m5;
@@ -696,7 +696,7 @@ void DescriptionBox::Update(float dt) {
         (*(void (**)(void*, Rect4*))(topFrame->unk00)->unk40)(topFrame, &rect);
     }
 
-    Struct_1415e8ed0_c78* bottomFrame = (Struct_1415e8ed0_c78*)this->unk78;
+    Struct_1415e8ed0_c78* bottomFrame = (Struct_1415e8ed0_c78*)this->topShade;
     rect.x0 = 5.0f;
     rect.y0 = 490.0f;
     rect.x1 = w_m5;
@@ -710,7 +710,7 @@ void DescriptionBox::Update(float dt) {
         (*(void (**)(void*, Rect4*))(bottomFrame->unk00)->unk40)(bottomFrame, &rect);
     }
 
-    Struct_1415e8ed0_c80* leftButton = (Struct_1415e8ed0_c80*)this->unk80;
+    Struct_1415e8ed0_c80* leftButton = (Struct_1415e8ed0_c80*)this->downButton;
     _mm_storeu_ps(&rect.x0, kVec4_0_5_140_55);
     Struct_1415e8ed0_c80_70* c80_70 = leftButton->content;
     if (c80_70->unk00 == (void*)vtbl_141b59880) {
@@ -724,18 +724,18 @@ void DescriptionBox::Update(float dt) {
 
     float cx = (this->right - this->left) * 0.5f;
     float cy = this->bottom - this->top;
-    leftButton = (Struct_1415e8ed0_c80*)this->unk80;
+    leftButton = (Struct_1415e8ed0_c80*)this->downButton;
     rect.x0 = cx - 90.0f;
     rect.x1 = cx + 90.0f;
     rect.y0 = cy - 45.0f;
     rect.y1 = cy + 45.0f;
     (*(void (**)(void*, Rect4*))(leftButton->unk00)->unk40)(leftButton, &rect);
 
-    if (this->unk88 != 0) {
-        UI_Button3_CenterImageAt(this->unk80, 70.0f, 40.0f);
+    if (this->isDownHovered != 0) {
+        UI_Button3_CenterImageAt(this->downButton, 70.0f, 40.0f);
     }
 
-    Struct_1415e8ed0_c90* rightButton = (Struct_1415e8ed0_c90*)this->unk90;
+    Struct_1415e8ed0_c90* rightButton = (Struct_1415e8ed0_c90*)this->upButton;
     _mm_storeu_ps(&rect.x0, kVec4_0_50_140_0);
     Struct_1415e8ed0_c90_70* c90_70 = rightButton->content;
     if (c90_70->unk00 == (void*)vtbl_141b59880) {
@@ -747,35 +747,35 @@ void DescriptionBox::Update(float dt) {
     }
 
     float halfWidth = (this->right - this->left) * 0.5f;
-    rightButton = (Struct_1415e8ed0_c90*)this->unk90;
+    rightButton = (Struct_1415e8ed0_c90*)this->upButton;
     rect.y1 = 70.0f;
     rect.x1 = halfWidth + 90.0f;
     rect.x0 = (halfWidth - 70.0f) - 20.0f;
     rect.y0 = -20.0f;
     (*(void (**)(void*, Rect4*))(rightButton->unk00)->unk40)(rightButton, &rect);
 
-    if (this->unk98 != 0) {
-        UI_Button3_CenterImageAt(this->unk90, 70.0f, 15.0f);
+    if (this->isUpHovered != 0) {
+        UI_Button3_CenterImageAt(this->upButton, 70.0f, 15.0f);
     }
 
-    rightButton = (Struct_1415e8ed0_c90*)this->unk90;
-    bool vis90 = this->unkC8 != 0;
+    rightButton = (Struct_1415e8ed0_c90*)this->upButton;
+    bool vis90 = this->scrollIndex != 0;
     if (rightButton->unk00 == (void*)vtbl_141b59cc8) {
         rightButton->isVisible = vis90;
     } else {
         (*(void (**)(void*, bool))(rightButton->unk00)->unk28)(rightButton, vis90);
     }
 
-    leftButton = (Struct_1415e8ed0_c80*)this->unk80;
-    bool vis80 = this->unkEC;
+    leftButton = (Struct_1415e8ed0_c80*)this->downButton;
+    bool vis80 = this->canScrollDown;
     if (leftButton->unk00 == (void*)vtbl_141b59cc8) {
         leftButton->isVisible = vis80;
     } else {
         (*(void (**)(void*, bool))(leftButton->unk00)->unk28)(leftButton, vis80);
     }
 
-    bottomFrame = (Struct_1415e8ed0_c78*)this->unk78;
-    bool vis78 = this->unkC8 != 0;
+    bottomFrame = (Struct_1415e8ed0_c78*)this->topShade;
+    bool vis78 = this->scrollIndex != 0;
     if (bottomFrame->unk00 == (void*)vtbl_141b59880) {
         bottomFrame->isVisible = vis78;
     } else {
@@ -788,19 +788,19 @@ void DescriptionBox::Update(float dt) {
 void DescriptionBox::Shutdown() {
     SKD_FN(1415e9e80);
     Opaque_1415e9e80_owned* owned;  // src: GUESS (medium) (each slot is released in turn)
-    owned = (Opaque_1415e9e80_owned*)(this->unk58);
+    owned = (Opaque_1415e9e80_owned*)(this->markdownText);
     if (owned) relobj(owned);
-    owned = (Opaque_1415e9e80_owned*)(this->unk60);
+    owned = (Opaque_1415e9e80_owned*)(this->backgroundImage);
     if (owned) relobj(owned);
-    owned = (Opaque_1415e9e80_owned*)(this->unk68);
+    owned = (Opaque_1415e9e80_owned*)(this->borderImage);
     if (owned) relobj(owned);
-    owned = (Opaque_1415e9e80_owned*)(this->unk70);
+    owned = (Opaque_1415e9e80_owned*)(this->bottomShade);
     if (owned) relobj(owned);
-    owned = (Opaque_1415e9e80_owned*)(this->unk78);
+    owned = (Opaque_1415e9e80_owned*)(this->topShade);
     if (owned) relobj(owned);
-    owned = (Opaque_1415e9e80_owned*)(this->unk80);
+    owned = (Opaque_1415e9e80_owned*)(this->downButton);
     if (owned) relobj(owned);
-    owned = (Opaque_1415e9e80_owned*)(this->unk90);
+    owned = (Opaque_1415e9e80_owned*)(this->upButton);
     if (owned) relobj(owned);
     owned = (Opaque_1415e9e80_owned*)(this->unkF0);
     if (owned) {
@@ -817,42 +817,42 @@ DescriptionBox* DescriptionBox::Construct_1415e9f50(const DescriptionBox* other 
     unsigned long long i = 0;  // src: GUESS (medium) loop index over other's list
     UI_element_ctor_2ddc0((char*)this, (const char*)other);
     (*(void**)this) = DescriptionBox_vftable;
-    *(uint64_t*)&this->unkA8 = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
-    *(uint64_t*)&this->unkB0 = 0;
-    *(uint64_t*)&this->unkB8 = 0;
+    *(uint64_t*)&this->scrollOffset = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
+    *(uint64_t*)&this->scrollTo = 0;
+    *(uint64_t*)&this->scrollDuration = 0;
     this->unkC0 = 0;
-    *(uint64_t*)&this->unkD0 = 0;
-    *(uint64_t*)&this->unkD8 = 0;
+    *(uint64_t*)&this->brightness = 0;
+    *(uint64_t*)&this->brightnessTo = 0;
     *(uint64_t*)&this->unkE0 = 0;
     this->unkE8 = 0;
     if (this != other) {
         this->unkF0 = 0;
         {
-            char* p = (char*)this->unk58;  // src: GUESS (medium) owned sub-object
+            char* p = (char*)this->markdownText;  // src: GUESS (medium) owned sub-object
             if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
         }
         {
-            char* p = (char*)this->unk60;  // src: GUESS (medium) owned sub-object
+            char* p = (char*)this->backgroundImage;  // src: GUESS (medium) owned sub-object
             if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
         }
         {
-            char* p = (char*)this->unk68;  // src: GUESS (medium) owned sub-object
+            char* p = (char*)this->borderImage;  // src: GUESS (medium) owned sub-object
             if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
         }
         {
-            char* p = (char*)this->unk70;  // src: GUESS (medium) owned sub-object
+            char* p = (char*)this->bottomShade;  // src: GUESS (medium) owned sub-object
             if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
         }
         {
-            char* p = (char*)this->unk78;  // src: GUESS (medium) owned sub-object
+            char* p = (char*)this->topShade;  // src: GUESS (medium) owned sub-object
             if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
         }
         {
-            char* p = (char*)this->unk80;  // src: GUESS (medium) owned sub-object
+            char* p = (char*)this->downButton;  // src: GUESS (medium) owned sub-object
             if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
         }
         {
-            char* p = (char*)this->unk90;  // src: GUESS (medium) owned sub-object
+            char* p = (char*)this->upButton;  // src: GUESS (medium) owned sub-object
             if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
         }
         {
@@ -900,20 +900,20 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     BaseUI* base = new ((char*)this) BaseUI(parent, arg3, *rect);  // src: GUESS (medium)
     *(void**)this = vtbl_141b59ab0;
 
-    *(uint32_t*)&this->unkA8 = 0;
-    this->unkD0 = 0.6f;
-    this->unkD4 = 0.0f;
-    this->unkD8 = 0x3f19999a;
-    *(uint64_t*)&this->unkDC = 3;
-    *(uint64_t*)&this->unkE4 = 0;
+    *(uint32_t*)&this->scrollOffset = 0;
+    this->brightness = 0.6f;
+    this->brightnessFrom = 0.0f;
+    this->brightnessTo = 0x3f19999a;
+    *(uint64_t*)&this->brightnessCurve = 3;
+    *(uint64_t*)&this->brightnessElapsed = 0;
 
-    float savedA8 = this->unkA8;  // src: GUESS (low)
-    *(uint32_t*)&this->unkA8 = 0;
-    this->unkAC = savedA8;
-    this->unkB0 = 0;
-    *(uint64_t*)&this->unkB4 = 3;
-    *(uint64_t*)&this->unkBC = 0;
-    *(uint64_t*)&this->unkC4 = 0x437a0000;
+    float savedA8 = this->scrollOffset;  // src: GUESS (low)
+    *(uint32_t*)&this->scrollOffset = 0;
+    this->scrollFrom = savedA8;
+    this->scrollTo = 0;
+    *(uint64_t*)&this->scrollCurve = 3;
+    *(uint64_t*)&this->scrollElapsed = 0;
+    *(uint64_t*)&this->scrollStep = 0x437a0000;
 
     float bottomEdge = this->bottom;  // src: GUESS (low)
     float rightEdge = this->right;  // src: GUESS (low)
@@ -921,18 +921,18 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     float f0c = this->left;  // src: GUESS (low)
     float calc = ((rightEdge - f0c) - kFloat_100) + f0c;  // src: GUESS (low)
 
-    this->unk60 = new UIImage3((char*)this);
-    this->unkA0 = new TagFieldObj((char*)this);
-    this->unk58 = new Obj98((char*)this, f0c, topEdge, calc, bottomEdge);
-    this->unk78 = new UIImage3((char*)this);
-    this->unk70 = new UIImage3((char*)this);
-    this->unk68 = new UIImage3((char*)this);
-    this->unk90 = new UIButton3((char*)this);
-    this->unk80 = new UIButton3((char*)this);
+    this->backgroundImage = new UIImage3((char*)this);
+    this->tagField = new TagFieldObj((char*)this);
+    this->markdownText = new Obj98((char*)this, f0c, topEdge, calc, bottomEdge);
+    this->topShade = new UIImage3((char*)this);
+    this->bottomShade = new UIImage3((char*)this);
+    this->borderImage = new UIImage3((char*)this);
+    this->upButton = new UIButton3((char*)this);
+    this->downButton = new UIButton3((char*)this);
 
     Struct_1415eb390_tex10_a* tex9 = (Struct_1415eb390_tex10_a*)find_tex(9);  // src: GUESS (medium)
-    UI_image* img68 = (UI_image*)this->unk68;
-    *(char**)&img68->unkB0 = (char*)tex9;
+    UI_image* img68 = (UI_image*)this->borderImage;
+    *(char**)&img68->picture = (char*)tex9;
     float defSz = kFloat_50;  // src: GUESS (low)
     float w = defSz;  // src: GUESS (low)
     float h = defSz;  // src: GUESS (low)
@@ -944,22 +944,22 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
         img68->vf8(&r);
     }
-    ((Struct_1415eb390_unk68*)this->unk68)->isSliced = 1;
-    Struct_1415eb390_p68_a* p68_a = (Struct_1415eb390_p68_a*)this->unk68;
+    ((Struct_1415eb390_unk68*)this->borderImage)->isSliced = 1;
+    Struct_1415eb390_p68_a* p68_a = (Struct_1415eb390_p68_a*)this->borderImage;
     p68_a->leftBorder = 0x42c80000;
     p68_a->topBorder = 0x42c80000;
     p68_a->rightBorder = 0x42c80000;
     p68_a->bottomBorder = 0x42c80000;
     _ReadWriteBarrier();
-    Struct_1415eb390_p68_b* p68_b = (Struct_1415eb390_p68_b*)this->unk68;
+    Struct_1415eb390_p68_b* p68_b = (Struct_1415eb390_p68_b*)this->borderImage;
     p68_b->leftBorderRatio = 0x3eb33333;
     p68_b->topBorderRatio = 0x3eb33333;
     p68_b->rightBorderRatio = 0x3eb33333;
     p68_b->bottomBorderRatio = 0x3eb33333;
 
     Struct_1415eb390_tex10_a* tex10_a = (Struct_1415eb390_tex10_a*)find_tex(10);  // src: GUESS (medium)
-    UI_image* img70 = (UI_image*)this->unk70;
-    *(char**)&img70->unkB0 = (char*)tex10_a;
+    UI_image* img70 = (UI_image*)this->bottomShade;
+    *(char**)&img70->picture = (char*)tex10_a;
     w = defSz;
     h = defSz;
     if (tex10_a) {
@@ -972,8 +972,8 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
 
     Struct_1415eb390_tex10_a* tex10_b = (Struct_1415eb390_tex10_a*)find_tex(10);  // src: GUESS (medium)
-    UI_image* img78 = (UI_image*)this->unk78;
-    *(char**)&img78->unkB0 = (char*)tex10_b;
+    UI_image* img78 = (UI_image*)this->topShade;
+    *(char**)&img78->picture = (char*)tex10_b;
     w = defSz;
     h = defSz;
     if (tex10_b) {
@@ -986,8 +986,8 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
 
     Struct_1415eb390_tex10_a* tex8 = (Struct_1415eb390_tex10_a*)find_tex(8);  // src: GUESS (medium)
-    UI_image* img60 = (UI_image*)this->unk60;
-    *(char**)&img60->unkB0 = (char*)tex8;
+    UI_image* img60 = (UI_image*)this->backgroundImage;
+    *(char**)&img60->picture = (char*)tex8;
     w = defSz;
     h = defSz;
     if (tex8) {
@@ -1005,7 +1005,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         float ry = this->top - kFloat_Neg10;  // src: GUESS (low)
         float rw = this->bottom - kFloat_10;  // src: GUESS (low)
         V4 r = {rx, ry, rz, rw};  // src: GUESS (low)
-        Struct_1415eb390_c60* topImage = (Struct_1415eb390_c60*)this->unk60;  // src: GUESS (medium)
+        Struct_1415eb390_c60* topImage = (Struct_1415eb390_c60*)this->backgroundImage;  // src: GUESS (medium)
         if (topImage->unk00 == vtbl_141b59880) {
             topImage->left = rx;
             topImage->top = ry;
@@ -1022,7 +1022,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         float rz = this->right;  // src: GUESS (low)
         float rw = this->bottom;  // src: GUESS (low)
         V4 r = {rx, ry, rz, rw};  // src: GUESS (low)
-        Struct_1415eb390_c68* backgroundImage = (Struct_1415eb390_c68*)this->unk68;  // src: GUESS (medium)
+        Struct_1415eb390_c68* backgroundImage = (Struct_1415eb390_c68*)this->borderImage;  // src: GUESS (medium)
         if (backgroundImage->unk00 == vtbl_141b59880) {
             backgroundImage->left = rx;
             backgroundImage->top = ry;
@@ -1033,7 +1033,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         }
     }
 
-    UI_Button3_SetText((char*)this->unk80, str_Empty_19);
+    UI_Button3_SetText((char*)this->downButton, str_Empty_19);
     Struct_1415eb390_btn80_img* btn80_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
     Struct_1415eb390_tex10_a* tex28_a = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
     btn80_img->texture = tex28_a;
@@ -1047,13 +1047,13 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
         (*(void (**)(void*, V4*))(btn80_img->unk00)->unk40)(btn80_img, &r);
     }
-    UIContainer_SetContent((long long*)this->unk80, (long long)btn80_img);
+    UIContainer_SetContent((long long*)this->downButton, (long long)btn80_img);
     {
-        char* firstButton = (char*)this->unk80;  // src: GUESS (medium)
+        char* firstButton = (char*)this->downButton;  // src: GUESS (medium)
         (*(void (**)(void*, bool))(*(char**)firstButton + 0x30))(firstButton, true);
     }
     {
-        Struct_1415eb390_b80* firstButton = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
+        Struct_1415eb390_b80* firstButton = (Struct_1415eb390_b80*)this->downButton;  // src: GUESS (medium)
         __m128 r = kVec4_0_0_140_50;  // src: GUESS (low)
         Struct_1415eb390_sub70* sub70 = firstButton->content;  // src: GUESS (medium)
         if (*(void**)sub70 == vtbl_141b59880) {
@@ -1070,10 +1070,10 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         fn.fn = (void*)&ScrollBar_StepForward;
         fn.obj = this;
         fn.self = &fn;
-        UI_Button3_AddCallback((char*)this->unk80, &fn);
+        UI_Button3_AddCallback((char*)this->downButton, &fn);
     }
     {
-        Struct_1415eb390_b80* firstButton = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
+        Struct_1415eb390_b80* firstButton = (Struct_1415eb390_b80*)this->downButton;  // src: GUESS (medium)
         if (*(void**)firstButton == vtbl_141b59cc8) {
             firstButton->isVisible = 1;
         } else {
@@ -1081,7 +1081,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         }
     }
 
-    UI_Button3_SetText((char*)this->unk90, str_Empty_19);
+    UI_Button3_SetText((char*)this->upButton, str_Empty_19);
     Struct_1415eb390_btn80_img* btn90_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
     Struct_1415eb390_tex10_a* tex28_b = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
     btn90_img->texture = tex28_b;
@@ -1095,13 +1095,13 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
         (*(void (**)(void*, V4*))(btn90_img->unk00)->unk40)(btn90_img, &r);
     }
-    UIContainer_SetContent((long long*)this->unk90, (long long)btn90_img);
+    UIContainer_SetContent((long long*)this->upButton, (long long)btn90_img);
     {
-        char* secondButton = (char*)this->unk90;  // src: GUESS (medium)
+        char* secondButton = (char*)this->upButton;  // src: GUESS (medium)
         (*(void (**)(void*, bool))(*(char**)secondButton + 0x30))(secondButton, true);
     }
     {
-        Struct_1415eb390_b80* secondButton = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
+        Struct_1415eb390_b80* secondButton = (Struct_1415eb390_b80*)this->upButton;  // src: GUESS (medium)
         __m128 r = kVec4_0_50_140_0;  // src: GUESS (low)
         Struct_1415eb390_sub70* sub70 = secondButton->content;  // src: GUESS (medium)
         if (*(void**)sub70 == vtbl_141b59880) {
@@ -1118,10 +1118,10 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         fn.fn = (void*)&I_detailsPage_StepToPrevIndex;
         fn.obj = this;
         fn.self = &fn;
-        UI_Button3_AddCallback((char*)this->unk90, &fn);
+        UI_Button3_AddCallback((char*)this->upButton, &fn);
     }
     {
-        Struct_1415eb390_b80* secondButton = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
+        Struct_1415eb390_b80* secondButton = (Struct_1415eb390_b80*)this->upButton;  // src: GUESS (medium)
         if (*(void**)secondButton == vtbl_141b59cc8) {
             secondButton->isVisible = 0;
         } else {

@@ -68,7 +68,7 @@ extern "C" void sub_1415f1cd0(UI_Button3* self, Struct_1415f1cd0_content_2* cont
             } else {
                 std_vector_void_Reallocate_insert_2cb60(vec, first, &local);
             }
-            self->SetState(self->unk64);
+            self->SetState(self->state);
         }
     }
 }

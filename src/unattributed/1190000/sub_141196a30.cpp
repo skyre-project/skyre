@@ -6,9 +6,9 @@ extern "C" unsigned int crc32(unsigned int v, const void*, unsigned int);  // 14
 
 extern "C" void sub_141196a30(Struct_141196a30* self, const unsigned char* extra /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     if (((char*)self)[0x24c] & 0x20) {
-        if ((*(volatile unsigned*)&self->unk150 & 0x300) == 0x300) return;
+        if ((*(volatile unsigned*)&self->stateFlags & 0x300) == 0x300) return;
     } else {
-        if (*(volatile unsigned*)&self->unk150 & 0x800) return;
+        if (*(volatile unsigned*)&self->stateFlags & 0x800) return;
     }
-    self->unk238 = crc32(self->unk238, extra, flags);
+    self->crc = crc32(self->crc, extra, flags);
 }

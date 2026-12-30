@@ -707,7 +707,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                                     a6->maxBlurX = ox;
                                 if (oy > a6->maxBlurY)
                                     a6->maxBlurY = oy;
-                                GFxGlyphRasterCache_CalcGlyphParam((char*)&cache->unk90, sizeF, isz, a6->heightRatio, gr[3] - gr[1], style, &k,
+                                GFxGlyphRasterCache_CalcGlyphParam((char*)&cache->glyphRasterCache, sizeF, isz, a6->heightRatio, gr[3] - gr[1], style, &k,
                                                                    &rec.w18, &rec.w1a);
                                 sfl = *(u8*)&((Struct_140e71250_a5_2*)style)->styleFlags;
                                 kfl = k.flags;
@@ -779,7 +779,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                                 rec.wce = (*(u64(__fastcall**)(char*))(F_(char*, obj, 0) + 0x10))(obj);
                             }
                         } else {
-                            char* slot = (char*)GFxGlyphRasterCache_GetGlyph((char*)&cache->unk90, ((Struct_140e71250_unk68*)(*(char**)(void**)&a4->pRenderConfig))->renderer, &k, cachedHit,
+                            char* slot = (char*)GFxGlyphRasterCache_GetGlyph((char*)&cache->glyphRasterCache, ((Struct_140e71250_unk68*)(*(char**)(void**)&a4->pRenderConfig))->renderer, &k, cachedHit,
                                                                              gl, w18, (void*)a4->pLog);
                             rec.slot = slot;
                             if (slot) {

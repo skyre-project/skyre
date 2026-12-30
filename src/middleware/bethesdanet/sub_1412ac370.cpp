@@ -3,15 +3,15 @@
 typedef void* (*sub_1412ac370_fn)(void*);
 extern "C" void* sub_1412ac370(Struct_1412817b0* p) {
     try {
-        sub_1412ac370_fn f = *(sub_1412ac370_fn*)&p->unk88;
+        sub_1412ac370_fn f = *(sub_1412ac370_fn*)&p->answerDeleter;
         if (f)
-            f(p->unk80);
-        p->unk80 = 0;
-        sub_1412ac370_fn g = *(sub_1412ac370_fn*)&p->unk10;
+            f(p->answer);
+        p->answer = 0;
+        sub_1412ac370_fn g = *(sub_1412ac370_fn*)&p->functionDeleter;
         void* result = (void*)g;
         if (g)
-            result = g(p->unk08);
-        p->unk08 = 0;
+            result = g(p->function);
+        p->function = 0;
         return result;
     } catch (...) {
         throw;

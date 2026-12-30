@@ -95,7 +95,7 @@ extern "C" void sub_140dadbe0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (resultValue->T >= 5u)
         GASValue_DropRefs(resultValue);
     resultValue->T = 5;
-    resultValue->unk08 = resultNode;
+    resultValue->payload = resultNode;
 
     int rc = resultNode->rc;
     resultNode->rc = rc;

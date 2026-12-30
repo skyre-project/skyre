@@ -108,6 +108,6 @@ extern "C" char sub_140d0f790(GASFnCall* fnCall) {
     GASValue* resultSlot = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultSlot);
     resultSlot->T = 2;
-    *(uint8_t*)&resultSlot->unk08 = 0;
+    *(uint8_t*)&resultSlot->payload = 0;
     return secondHeld;
 }

@@ -415,7 +415,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                         playerChanges->RemoveFavorite((void**)selectedEntry, (char*)favoriteExtra);
                     } else {
                         Struct_140228200* extraListHolder = (Struct_140228200*)selectedEntry->extraLists;
-                        Struct_14022af40* baseExtraList = (Struct_14022af40*)(extraListHolder ? extraListHolder->unk00 : nullptr);
+                        Struct_14022af40* baseExtraList = (Struct_14022af40*)(extraListHolder ? extraListHolder->extraList : nullptr);
                         InventoryChanges_SetFavorite((Owner*)playerChanges, (SrcRecord*)selectedEntry, baseExtraList);
                     }
                     if (selectedEntry->object->formType == 0x29) {

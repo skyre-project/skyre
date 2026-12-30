@@ -63,18 +63,18 @@ void BSSoundMessage::SetSPData(void* srcRef__p) {
     SKD_FN(140cd4510);
     Struct_140ccdc90* self = (Struct_140ccdc90*)this;
     Struct_140cd4510_srcRef* srcRef /* src: GUESS (high) */ = (Struct_140cd4510_srcRef*)srcRef__p;
-    Struct_140cd4510_current* current = (Struct_140cd4510_current*)self->unk18;  // src: GUESS (medium)
+    Struct_140cd4510_current* current = (Struct_140cd4510_current*)self->sharedPayload;  // src: GUESS (medium)
     if (current) {
         _InterlockedIncrement((long*)&current->unk08);
         Ref tempRef;  // src: GUESS (medium)
         tempRef.obj = (char*)current;
         QueueNiRefObjectForDeferredRelease(&tempRef.obj);
     }
-    NiRefObject* oldRef = (NiRefObject*)self->unk18;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)self->sharedPayload;  // src: GUESS (medium)
     Struct_140cd4510_newRef* newRef = (Struct_140cd4510_newRef*)srcRef->ref;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)newRef) {
         if (newRef) _InterlockedIncrement((long*)&newRef->unk08);
-        self->unk18 = newRef;
+        self->sharedPayload = newRef;
         if (oldRef) {
             if (_InterlockedExchangeAdd((long*)&oldRef->_refCount, -1) == 1) oldRef->DeleteThis();
         }
@@ -87,13 +87,13 @@ Struct_140ccdc90* BSSoundMessage::sub_140cd28f0(void* src__p) {
     SKD_FN(140cd28f0);
     Struct_140ccdc90* dst /* src: GUESS (medium) */ = (Struct_140ccdc90*)this;
     Struct_140cd28f0_src* src /* src: GUESS (medium) */ = (Struct_140cd28f0_src*)src__p;
-    dst->unk00 = src->unk00;
-    dst->unk04 = src->unk04;
+    dst->messageType = src->unk00;
+    dst->soundId = src->unk04;
     dst->tickCount = src->tickCount;
-    *(unsigned long long*)&dst->unk10 = src->unk10;
+    *(unsigned long long*)&dst->payload = src->unk10;
     BSSoundMessage_SetSPData(dst, &src->spData);  // src: GUESS (low)
-    *(unsigned int*)&dst->unk20 = src->unk20;
-    *(unsigned int*)&dst->unk24 = src->unk24;
-    *(unsigned int*)&dst->unk28 = src->unk28;
+    *(unsigned int*)&dst->payloadX = src->unk20;
+    *(unsigned int*)&dst->payloadY = src->unk24;
+    *(unsigned int*)&dst->payloadZ = src->unk28;
     return dst;  // src: GUESS (low)
 }

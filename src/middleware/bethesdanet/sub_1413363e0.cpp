@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_1413363e0_p) == 0x18, "Struct_1413363e0_p layout");
 }
 extern "C" void* sub_1413363e0(Struct_141299bd0* p) {
     try {
-        void (*f1)(void*) = *(void (**)(void*))(&p->unk88);
+        void (*f1)(void*) = *(void (**)(void*))(&p->releaseFunction);
         if (f1)
-            f1(p->unk80);
-        p->unk80 = 0;
+            f1(p->releaseArgument);
+        p->releaseArgument = 0;
         void* r = 0;
         void* (*f2)(void*) = *(void* (**)(void*))((Struct_1413363e0_p*)p)->unk10;
         if (f2)

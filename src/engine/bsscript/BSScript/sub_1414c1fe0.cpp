@@ -323,7 +323,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                 _InterlockedIncrement((volatile long*)val);
                                 stackPtr.p = (char*)val;
 
-                                for (Struct_1414c1fe0_frame* frame = (Struct_1414c1fe0_frame*)*(char**)&val->unk60; frame;) {
+                                for (Struct_1414c1fe0_frame* frame = (Struct_1414c1fe0_frame*)*(char**)&val->topFrame; frame;) {
                                     Opaque_1414c1fe0_obj* obj = (Opaque_1414c1fe0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)&frame->variable);
                                     if (obj) {
                                         BSScript_Object_UnlockForRunning(obj, val);

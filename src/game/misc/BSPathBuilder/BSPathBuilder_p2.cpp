@@ -206,18 +206,18 @@ __forceinline void* PassLogger(char* self) {
 __forceinline void TrimNodes(char* selfArg, unsigned origCount) {
     BSPathBuilder* self = (BSPathBuilder*)selfArg;
     Struct_141204a20* pr = (Struct_141204a20*)self->solution;
-    while (pr->unkA0 != origCount) {
-        BSTArray_RemoveRange_0a650((char*)&pr->unk90, (unsigned)pr->unkA0 - 1, 1);
+    while (pr->pathNodeCount != origCount) {
+        BSTArray_RemoveRange_0a650((char*)&pr->pathNodes, (unsigned)pr->pathNodeCount - 1, 1);
         pr = self->solution;
     }
 }
 
 __forceinline char* LastNode(char* prArg) {
     Struct_141204a20* pr = (Struct_141204a20*)prArg;
-    unsigned cnt = pr->unkA0;
+    unsigned cnt = pr->pathNodeCount;
     if (!cnt)
         return 0;
-    return (char*)&((Struct_141204a20_unk90_el*)pr->unk90)[(unsigned long long)(cnt - 1)];
+    return (char*)&((Struct_141204a20_unk90_el*)pr->pathNodes)[(unsigned long long)(cnt - 1)];
 }
 
 }
@@ -324,7 +324,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
     else if (passes < 1)
         passes = 1;
     ScrapArr B;  // src: GUESS (medium) (navmesh list)
-    B.Init(this->solution->unk80, 8);
+    B.Init(this->solution->virtualNodeCount, 8);
 
     unsigned char done = 0;  // src: GUESS (medium) (search finished flag)
     for (unsigned short pass = 0; pass < passes; ++pass) {  // src: GUESS (high) (loop counter)
@@ -395,7 +395,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
 
         if (doSmooth) {
             IPathBuilderTracker_Message((NullPathBuilderTracker*)(this->GetNullPathTracker()), "Running Pathsmoother");
-            unsigned origCount = this->solution->unkA0;  // src: GUESS (medium) (node count before smoothing)
+            unsigned origCount = this->solution->pathNodeCount;  // src: GUESS (medium) (node count before smoothing)
             unsigned badBefore = A.size;  // src: GUESS (medium) (bad node count before smoothing)
             char tmp[8];  // src: GUESS (low) (scratch for path request)
             ((BSPathingRequest*)this->request)->FillPathingRecord((Struct_1411cbfd0*)tmp);
@@ -412,7 +412,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
                 IPathBuilderTracker_Warning((NullPathBuilderTracker*)this->GetNullPathTracker(), "Path Smoothing failed and returned %d bad nodes", bad);
             }
             Struct_141204a20* pr = this->solution;  // src: GUESS (medium) (solution node array owner)
-            if (pr->unkA0 > 1) {
+            if (pr->pathNodeCount > 1) {
                 if (CheckEndLocationAgainstHighLevelPath(this->request, (char*)pr, aiLastVirtualNodeIndex, LastNode((char*)pr), 0.0f) == 2) {
                     result = 0;
                     done = 1;
@@ -438,7 +438,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
                 }
             } else if (done) {
                 if ((*(unsigned char*)&this->request->searchParameters.flags >> 2) & 1) {
-                    Struct_141206750_arr* arr = (Struct_141206750_arr*)&pr->unk90;  // src: GUESS (medium) (node array {data, capacity, size})
+                    Struct_141206750_arr* arr = (Struct_141206750_arr*)&pr->pathNodes;  // src: GUESS (medium) (node array {data, capacity, size})
                     for (unsigned i = 0; i < C.size; ++i) {  // src: GUESS (high) (loop counter)
                         Struct_141206750_rec* rec = (Struct_141206750_rec*)(C.data + ((unsigned long long)i << 5));  // src: GUESS (medium) (triangle record)
                         unsigned long long tri = BSNavmesh_QNavmeshInfo(rec->navmesh);  // src: GUESS (low) (triangle handle)
@@ -468,7 +468,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
                         BSPathingLocation_dtor_b6ab0(&loc);
                     }
                     pr = this->solution;
-                    if (pr->unkA0 <= 1) {
+                    if (pr->pathNodeCount <= 1) {
                         result = 2;
                         IPathBuilderTracker_Error((NullPathBuilderTracker*)this->GetNullPathTracker(), "No triangle path, Smoothing Failed");
                     } else {
@@ -512,16 +512,16 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
     clib::BSScrapArray<void>* resultList = (clib::BSScrapArray<void>*)resultList__p;
     SKD_FN(141207840);
     Struct_141204a20* navData = this->solution;  // src: GUESS (medium)
-    int storageFlag = navData->unk08;  // src: GUESS (low)
-    char* dataBase = (char*)&navData->unk10;  // src: GUESS (low)
+    int storageFlag = navData->virtualNodeCapacity;  // src: GUESS (low)
+    char* dataBase = (char*)&navData->virtualNodes;  // src: GUESS (low)
     char* items = dataBase;  // src: GUESS (low)
     if (storageFlag >= 0)
         items = *(char**)dataBase;
     Struct_141207fd0* goal = (Struct_141207fd0*)&((Struct_1408e0290_a1_el*)items)[goalIndex];  // src: GUESS (medium)
 
-    if (goalIndex != (unsigned int)((int)navData->unk80 - 1)) {
+    if (goalIndex != (unsigned int)((int)navData->virtualNodeCount - 1)) {
         if (storageFlag >= 0)
-            dataBase = (char*)navData->unk10;
+            dataBase = (char*)navData->virtualNodes;
         Struct_141207840_nextRec* nextRec = (Struct_141207840_nextRec*)&((Struct_1408e0290_a1_el*)dataBase)[(goalIndex + 1)];  // src: GUESS (medium)
         if ((int)goalIndex < navData->lastLoadedVirtualNodeIndex) {
             if ((nextRec->unk2B & 2) != 0) {
@@ -544,7 +544,7 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
         }
     }
 
-    if (((unsigned char)goal->unk2B & 2) == 0 && this->solution->unkA8 == 0) {
+    if (((unsigned char)goal->unk2B & 2) == 0 && this->solution->isIncomplete == 0) {
         NullPathBuilderTracker* msg = (NullPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (confidence: low) (read off the code: msg -> NullPathBuilderTracker)
         IPathBuilderTracker_Error(msg, "Could not find a valid goal triangle for the search");
         return 2;
@@ -598,9 +598,9 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int index /* src: GUESS (medium
     if (!this->FindLoadedNodeIndices(index, &loIndex, (int*)&hiIndex))
         return 0;
     Struct_141204a20* entryBase = this->solution;  // src: GUESS (medium) element array owner
-    for (unsigned int i = 0; i < entryBase->unk80; ++i) {  // src: GUESS (low) loop counter
-        char* data = (char*)&entryBase->unk10;  // src: GUESS (medium) element storage
-        if (entryBase->unk08 >= 0)
+    for (unsigned int i = 0; i < entryBase->virtualNodeCount; ++i) {  // src: GUESS (low) loop counter
+        char* data = (char*)&entryBase->virtualNodes;  // src: GUESS (medium) element storage
+        if (entryBase->virtualNodeCapacity >= 0)
             data = *(char**)data;
         BSPathingLocation_ClearTriangleData(data + (size_t)i * 0x38);
         entryBase = this->solution;
@@ -609,8 +609,8 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int index /* src: GUESS (medium
     int hi = hiIndex;  // src: GUESS (low) range upper bound
     for (; (int)idx <= hi; ++idx) {
         Struct_141204a20* base = this->solution;  // src: GUESS (low) reloaded array owner
-        char* elems = (char*)&base->unk10;  // src: GUESS (low) element storage
-        if (base->unk08 >= 0)
+        char* elems = (char*)&base->virtualNodes;  // src: GUESS (low) element storage
+        if (base->virtualNodeCapacity >= 0)
             elems = *(char**)elems;
         BSVirtualPathingNode_UpdateNode(elems + (size_t)idx * 0x38);
     }

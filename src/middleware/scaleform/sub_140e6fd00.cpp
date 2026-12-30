@@ -46,7 +46,7 @@ extern "C" void* sub_140e6fd00(GFxFontCacheManager* self, GFxFontCacheManager__T
     _mm_storeu_ps((float*)&self->CacheTextureConfig, _mm_loadu_ps((float*)config));
     (*(double*)&self->CacheTextureConfig_SlotPadding) = *(double*)&config->SlotPadding;
     (self->CacheTextureConfig_TexUpdHeight) = config->TexUpdHeight;
-    char* p = (char*)&self->pCache->unk90;
+    char* p = (char*)&self->pCache->glyphRasterCache;
     GFxGlyphRasterCache_Init(p, config->TextureWidth, config->TextureHeight, config->MaxNumTextures, config->MaxSlotHeight,
                              config->SlotPadding, config->TexUpdWidth, config->TexUpdHeight);
     self->pCache->MaxVectorCacheSize = (int)self->MaxVectorCacheSize;
@@ -54,10 +54,10 @@ extern "C" void* sub_140e6fd00(GFxFontCacheManager* self, GFxFontCacheManager__T
     GFxFontCacheManagerImpl* cache = self->pCache;
     cache->FauxItalicAngle = fauxItalicAngle;
     cache->ItalicMtx_M_ = 0x3F800000u;
-    cache->unkE9C = crt_tanf(-fauxItalicAngle);
+    cache->italicSkewX = crt_tanf(-fauxItalicAngle);
     *(int*)&cache->unkEA0 = 0;
-    cache->unkEA4 = crt_tanf(0.0f);
-    cache->unkEA8 = 0x3F800000LL;
+    cache->italicSkewY = crt_tanf(0.0f);
+    cache->italicScaleY = 0x3F800000LL;
     *(int*)&self->pCache->FauxBoldRatio = *(int*)&self->FauxBoldRatio;
     GFxFontCacheManagerImpl* result = self->pCache;
     int numLockedFrames = self->NumLockedFrames;

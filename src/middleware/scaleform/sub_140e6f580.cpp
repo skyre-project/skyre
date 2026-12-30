@@ -287,7 +287,7 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
         if (cache->VectorGlyphCache) used = *(unsigned long long*)cache->VectorGlyphCache;
         bool bail = false;
         if (used >= cache->MaxVectorCacheSize) {
-            node = (Struct_140e6f580_node*)cache->unkD58;
+            node = (Struct_140e6f580_node*)cache->glyphShapeListFirst;
             if ((char)node->styleBits < 0) {
                 if (logSink && cache->VectorCacheWarning)
                     GFxLogBase_GFxLog_LogWarning((long long)&logSink->log, "Warning: Increase vector glyph cache capacity - SetMaxVectorCacheSize().\n");
@@ -306,26 +306,26 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
             }
         }
         if (!bail) {
-            Struct_140e6f580_fresh* fresh = (Struct_140e6f580_fresh*)cache->unkD40;
+            Struct_140e6f580_fresh* fresh = (Struct_140e6f580_fresh*)cache->freeGlyphShapes;
             if (fresh) {
-                *(long long*)&cache->unkD40 = fresh->nextFree;
+                *(long long*)&cache->freeGlyphShapes = fresh->nextFree;
             } else {
-                unsigned int pgUsed = cache->unkD38;
+                unsigned int pgUsed = cache->glyphShapePageUsed;
                 if (pgUsed >= 0x7F) {
                     int flags = 0xC4;
                     typedef long long* (*PageAlloc)(void* self, long long heap, long long size, int* f);
                     fresh = (Struct_140e6f580_fresh*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, cache->unkD48, 0x13E0, &flags);
                     fresh->fresh = 0;
-                    Struct_140e6f580_fresh* tail = (Struct_140e6f580_fresh*)cache->unkD30;
+                    Struct_140e6f580_fresh* tail = (Struct_140e6f580_fresh*)cache->glyphShapePage;
                     if (tail)
                         tail->fresh = (long long)fresh;
                     else
                         *(int64_t*)&cache->VectorGlyphShapeStorage = (long long)fresh;
-                    cache->unkD30 = fresh;
-                    cache->unkD38 = 1;
+                    cache->glyphShapePage = fresh;
+                    cache->glyphShapePageUsed = 1;
                 } else {
-                    fresh = (Struct_140e6f580_fresh*)((Struct_140e6f580_unkD30_el*)cache->unkD30)[(unsigned long long)pgUsed].shapeNode;
-                    cache->unkD38 = pgUsed + 1;
+                    fresh = (Struct_140e6f580_fresh*)((Struct_140e6f580_unkD30_el*)cache->glyphShapePage)[(unsigned long long)pgUsed].shapeNode;
+                    cache->glyphShapePageUsed = pgUsed + 1;
                 }
             }
             fresh->shape = 0;

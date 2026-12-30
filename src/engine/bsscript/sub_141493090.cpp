@@ -39,12 +39,12 @@ extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) 
         return 0xFFFFFFFFu;
     }
     do {
-        unsigned nodeHeader = node->unk20;  // src: GUESS (medium)
+        unsigned nodeHeader = node->packedLinkState;  // src: GUESS (medium)
         if ((nodeHeader & 3) != 3)
             break;
         const char* searchKey = *name;  // src: GUESS (medium)
         const char** matchEntry = nullptr;  // src: GUESS (medium)
-        char* entryData = (char*)ARRAY_ELEMENT(void*, node->unk30, ((nodeHeader >> 2) & 0x3F));  // src: GUESS (medium)
+        char* entryData = (char*)ARRAY_ELEMENT(void*, node->memberEntries, ((nodeHeader >> 2) & 0x3F));  // src: GUESS (medium)
         unsigned entryCount = (nodeHeader >> 8) & 0x3FF;  // src: GUESS (medium)
         if (entryCount) {
             unsigned lowIndex = 0;  // src: GUESS (medium)
@@ -66,8 +66,8 @@ extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) 
             }
             if (matchEntry) {
                 int entriesBefore = 0;  // src: GUESS (medium)
-                Struct_141493090_node* nextNode = (Struct_141493090_node*)node->unk10;  // src: GUESS (medium)
-                long long localIndex = ((char*)matchEntry - (char*)&((unsigned long long*)node->unk30)[(node->unk20 >> 2) & 0x3F]) >> 4;  // src: GUESS (medium)
+                Struct_141493090_node* nextNode = (Struct_141493090_node*)node->parentType;  // src: GUESS (medium)
+                long long localIndex = ((char*)matchEntry - (char*)&((unsigned long long*)node->memberEntries)[(node->packedLinkState >> 2) & 0x3F]) >> 4;  // src: GUESS (medium)
                 while (nextNode) {
                     unsigned nextHeader = nextNode->nextHeader;  // src: GUESS (medium)
                     if ((nextHeader & 3) != 3)
@@ -78,7 +78,7 @@ extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) 
                 result = entriesBefore + localIndex;
             }
         }
-        node = (Struct_141492010*)node->unk10;
+        node = (Struct_141492010*)node->parentType;
     } while (node);
     core1_tlsAllocTag = savedTag;
     return result;

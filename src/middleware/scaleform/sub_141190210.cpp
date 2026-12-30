@@ -12,9 +12,9 @@ struct Struct_141190210_self {
 static_assert(sizeof(Struct_141190210_self) == 0x78, "Struct_141190210_self layout");
 }
 extern "C" long long sub_141190210(Struct_14118b320* self) {
-    void* obj = self->unk08;
-    (*(void (**)(void*, void*, int))(*(char**)obj + 0x78))(obj, self->unk40, 0);
-    obj = self->unk08;
+    void* obj = self->deviceContext;
+    (*(void (**)(void*, void*, int))(*(char**)obj + 0x78))(obj, self->vertexBuffer, 0);
+    obj = self->deviceContext;
     return (*(long long (**)(void*, int, int, void*, void*, void*))(*(char**)obj + 0x90))(
-        obj, 0, 1, &self->unk40, ((Struct_141190210_self*)self)->unk70, ((Struct_141190210_self*)self)->unk64);
+        obj, 0, 1, &self->vertexBuffer, ((Struct_141190210_self*)self)->unk70, ((Struct_141190210_self*)self)->unk64);
 }

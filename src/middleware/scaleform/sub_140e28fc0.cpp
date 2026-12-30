@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140e28fc0_rdx) == 0x20, "Struct_140e28fc0_rdx layout
 extern "C" int sub_140e28fc0(GFxShapeBase* shape /* src: GUESS (medium) */, GCompoundShape* compound /* src: GUESS (medium) */) {
     GFxShapeBase* p = shape;
     int m1 = -1;
-    if (!(p->unk38 & 0x40))
+    if (!(p->shapeFlags & 0x40))
         return m1;
     if ((int)compound->Paths != 1)
         return m1;

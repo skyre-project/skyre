@@ -1149,8 +1149,8 @@ MovementControllerNPC* MovementControllerNPC::Construct(unsigned formId /* src: 
     this->__vftable_IAnimationSetCallbackFunctor_ = MovementControllerNPC_vftable_IAnimationSetCallbackFunctor;
     this->messageLock = 0;
     new ((char*)&this->messagesA) Ent((char*)&this->messagesA);
-    new ((char*)&this->unk170) Ent((char*)&this->unk170);
-    new ((char*)&this->unk188) Ent((char*)&this->unk188);
+    new ((char*)&this->warpMessages) Ent((char*)&this->warpMessages);
+    new ((char*)&this->animationSetEntries) Ent((char*)&this->animationSetEntries);
     this->animationSetLock = 0;
     this->animationSet = 0;
     this->idleMessage = 0;
@@ -1482,10 +1482,10 @@ long long MovementControllerNPC::UnregisterInterface() {
     MovementControllerNPC* self /* src: GUESS (medium) */ = this;
     {
         Guard_140795d90 g(((char*)self));
-        if ((*(int*)&whole->unk188.size)) {
+        if ((*(int*)&whole->animationSetEntries.size)) {
             ReturnObjectArrayToPool((char*)&(*(unsigned char(*)[32])(&self->unk058)), 1);
             unsigned int playIdleMessageID = MovementMessagePlayIdle_GetClassType();  // src: GUESS (medium)
-            MovementControllerNPC_RemoveEntriesByType((char*)&(*(unsigned char(*)[24])(&self->unk28)), playIdleMessageID, &(*(unsigned char(*)[24])(&self->unk40)));
+            MovementControllerNPC_RemoveEntriesByType((char*)&(*(unsigned char(*)[24])(&self->arbiterCount)), playIdleMessageID, &(*(unsigned char(*)[24])(&self->agentCount)));
         } else if (self->unk078) {
             AnimationFileManagerSingleton_CancelRequest((char*)g_pAnimationFileManagerSingleton, (void*)self->unk078);
         }
@@ -1824,7 +1824,7 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
 
     sub_14079b0c0(&stream, &this->messagesA);
     if (PathingStreamLoadGame_GetDynamicDataVersionNumber(&stream) >= 0x39)
-        BSPathingStreamRead_ReadOptWarpToMessages(&stream, &this->unk170);
+        BSPathingStreamRead_ReadOptWarpToMessages(&stream, &this->warpMessages);
 
     int stateVal;  // src: GUESS (high) (state id read from stream)
     stream.ReadInt(&stateVal);
@@ -1918,8 +1918,8 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
     if (hasData) {
         SpinLockGuard_1407972f0 lockGuard((volatile unsigned long*)&this->animationSetLock);  // src: GUESS (medium) (guards 0x1A0 block)
         void** pOut;  // src: GUESS (low) (output slot at 0x1A8)
-        if (this->unk188.size > 0) {
-            ReturnObjectArrayToPool((char*)&this->unk188, 1);
+        if (this->animationSetEntries.size > 0) {
+            ReturnObjectArrayToPool((char*)&this->animationSetEntries, 1);
             pOut = &this->animationSet;
             *pOut = nullptr;
         } else {
@@ -2197,12 +2197,12 @@ unsigned MovementControllerNPC::PostWarpToMessage(void* location /* src: GUESS (
     int unk3C = outer->messagesA.size;
     void* allocator[2];
     allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    allocator[1] = &outer->unk170;
-    unsigned result = BSTArrayBase_AddUninitialized(&outer->unk180, (IAllocatorFunctor_140795350*)allocator,
+    allocator[1] = &outer->warpMessages;
+    unsigned result = BSTArrayBase_AddUninitialized(&outer->warpMessageCount, (IAllocatorFunctor_140795350*)allocator,
                                                     *(unsigned*)&outer->unk178, 0x40);
     allocator[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (result != 0xFFFFFFFF) {
-        Struct_140798d30_v8* dst = &((Struct_140798d30_v8*)outer->unk170)[(unsigned long long)result];
+        Struct_140798d30_v8* dst = &((Struct_140798d30_v8*)outer->warpMessages)[(unsigned long long)result];
         BSPathingLocation_ctor_b6600(dst, location);
         dst->x = vector[0];
         dst->y = vector[1];
@@ -2258,7 +2258,7 @@ unsigned MovementControllerNPC::SendMessageA(MovementMessageFreezeDirection* cal
     SKD_FN(140798ef0);
     MovementControllerNPC* self = this;
     LockGuard_140798ef0 guard;  // src: GUESS (medium)
-    unsigned ret = (unsigned)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&guard.p, (volatile unsigned long*)&(*(unsigned char(*)[104])(&self->unk30)));  // src: GUESS (low)
+    unsigned ret = (unsigned)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&guard.p, (volatile unsigned long*)&(*(unsigned char(*)[104])(&self->agentCapacity)));  // src: GUESS (low)
     if (self->unk098) {
         Actor_HandleMovementMessage((void*)self->unk098, (char*)callCtx);
         ret = ((MovementControllerNPC*)&((Struct_140798ef0_self_b*)self)[-1].unk00[0])->MessageDelivered((MovementMessageMovementTypeChange*)callCtx);
@@ -2370,7 +2370,7 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
             size_t offset = 0;
             size_t rem = count2;
             do {
-                Struct_140796be0_elem* elem = (Struct_140796be0_elem*)((char*)this->unk170 + offset);
+                Struct_140796be0_elem* elem = (Struct_140796be0_elem*)((char*)this->warpMessages + offset);
                 BSPathingLocation_Write(elem, &s);
                 WriteFloat(s, elem->unk30);
                 WriteFloat(s, elem->unk34);
@@ -2429,7 +2429,7 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
 
         unsigned int recordCount = *(unsigned int*)((char*)this + 0x180);
         if (recordCount) {
-            char* cur = (char*)this->unk170;
+            char* cur = (char*)this->warpMessages;
             char* end = cur + ((size_t)recordCount << 6);
             if (cur != end) {
                 Struct_140796be0_ptr* ptr = (Struct_140796be0_ptr*)(cur + 0x38);
@@ -2605,7 +2605,7 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
 unsigned char MovementControllerNPC::ClearPendingMessagesOfType(unsigned int arg /* src: GUESS (low) */) {
     SKD_FN(140797c60);
     Cap cap((volatile unsigned long*)&this->messageLock);  // src: GUESS (low)
-    unsigned char result = ((unsigned char (*)(void* lock, unsigned int arg, void* aux))MovementControllerNPC_RemoveEntriesByType)(&this->messagesA, arg, &this->unk170);  // src: GUESS (medium)
+    unsigned char result = ((unsigned char (*)(void* lock, unsigned int arg, void* aux))MovementControllerNPC_RemoveEntriesByType)(&this->messagesA, arg, &this->warpMessages);  // src: GUESS (medium)
     Struct_140797c60_owner* owner = (Struct_140797c60_owner*)cap.p;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();

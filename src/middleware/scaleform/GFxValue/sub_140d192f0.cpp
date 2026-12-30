@@ -129,7 +129,7 @@ extern "C" char sub_140d192f0(Struct_140d192f0_a1* holder /* src: GUESS (medium)
         if (destVal->T >= 5)
             GASValue_DropRefs(destVal);
         destVal->T = 5;
-        destVal->unk08 = resultNode;
+        destVal->payload = resultNode;
         int t = resultNode->RefCount;
         resultNode->RefCount = t;
         if (!t)

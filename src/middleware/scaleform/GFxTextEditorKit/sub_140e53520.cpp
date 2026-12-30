@@ -55,21 +55,21 @@ extern "C" char sub_140e53520(ScaleformTextEditState* self /* src: GUESS (high) 
     state = (Struct_140e4b740*)self->lineBuffer;
     baseX = bounds[0];
     targetX = snapToEdge ? bounds[2] : bounds[0] + 20.0f;
-    limitX = state->unk7C;
+    limitX = state->textRight;
     // Nothing to scroll if the target is already inside the clamp window.
-    if (limitX >= targetX && state->unk80 >= bounds[3] && bounds[0] >= state->unk74 && bounds[1] >= state->unk78) {
+    if (limitX >= targetX && state->textBottom >= bounds[3] && bounds[0] >= state->textLeft && bounds[1] >= state->textTop) {
         return result;
     }
     // Bits 0x30 of the flags byte mark the view as busy; skip the update then.
     if ((state->unk1C4 & 0x30) != 0)
         return result;
     penalty = 0x4B0;
-    delta = state->unk84;
+    delta = state->hScrollOffset;
     if (hasFlag)
         penalty = 0;
-    savedDelta = state->unk84;
+    savedDelta = state->hScrollOffset;
     if (targetX <= limitX) {
-        minX = state->unk74;
+        minX = state->textLeft;
         if (minX <= bounds[0])
             goto LABEL_22;
         delta -= penalty + (int)(minX - bounds[0]);
@@ -85,13 +85,13 @@ extern "C" char sub_140e53520(ScaleformTextEditState* self /* src: GUESS (high) 
     if (negative)
         delta = 0;
 LABEL_22:
-    if ((state->unk1C6 & 8) == 0 || delta < savedDelta) {
+    if ((state->layoutFlags & 8) == 0 || delta < savedDelta) {
         updated = GFxTextDocView_SetHScrollOffset(state, delta);
         state = (Struct_140e4b740*)self->lineBuffer;
         result = updated;
     }
     outCountCopy = outCount;
-    if (outCount < state->unk70)
+    if (outCount < state->firstVisibleLine)
         return result | GFxTextDocView_SetVScrollOffset(state, outCount);
     if (outCountCopy > GFxTextDocView_GetBottomVScroll((char*)state))
         return result | Scaleform_Render_Text_DocView_SetBottomVScroll((char*)self->lineBuffer, outCountCopy);

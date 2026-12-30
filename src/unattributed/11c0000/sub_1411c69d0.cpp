@@ -109,7 +109,7 @@ extern "C" bool sub_1411c69d0(Struct_1411c69d0* path /* src: GUESS (medium) */, 
     for (unsigned idx = 0; idx < path->unk10; ++idx) {  // src: GUESS (medium)
         if (!ok)
             return ok;
-        Struct_1411c69d0_node* node = &((Struct_1411c69d0_node*)(((Struct_141204a20*)path->unk08)->unk90))[idx];  // src: GUESS (medium)
+        Struct_1411c69d0_node* node = &((Struct_1411c69d0_node*)(((Struct_141204a20*)path->unk08)->pathNodes))[idx];  // src: GUESS (medium)
         ok = (node != nullptr);
         if (node) {
             size_t off;  // src: GUESS (medium)
@@ -130,7 +130,7 @@ extern "C" bool sub_1411c69d0(Struct_1411c69d0* path /* src: GUESS (medium) */, 
                 if (len < 0.1f) {
                     // degenerate tangent: fall back to difference between neighbouring nodes
                     unsigned last = path->unk14;  // src: GUESS (medium)
-                    char* base = (char*)((Struct_141204a20*)path->unk08)->unk90;  // src: GUESS (medium)
+                    char* base = (char*)((Struct_141204a20*)path->unk08)->pathNodes;  // src: GUESS (medium)
                     unsigned prev = idx ? (idx - 1) : 0;  // src: GUESS (medium)
                     unsigned next = (idx != last) ? (idx + 1) : last;  // src: GUESS (medium)
                     Struct_1411c69d0_pNext* pNext = (Struct_1411c69d0_pNext*)&((Struct_141204a20_unk90_el*)base)[next];  // src: GUESS (medium)

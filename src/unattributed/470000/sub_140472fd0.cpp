@@ -25,17 +25,17 @@ extern "C" __int64 sub_140472fd0() {
     unsigned hash;  // src: GUESS (medium) hash of the key
     __int64 ret = 0;  // src: GUESS (medium) return value
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName);  // CRC32Calculator::SizeOf64
-    char* buckets = (char*)mgr->unk1820;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)mgr->buckets;  // src: GUESS (medium) bucket array
     if (buckets) {
         // Mask the hash into the bucket range (power-of-two size).
-        unsigned long long bucketIndex = (unsigned long long)(mgr->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (high)
+        unsigned long long bucketIndex = (unsigned long long)(mgr->bucketCount - 1) & (unsigned long long)hash;  // src: GUESS (high)
         Struct_140472fd0_bucket* bucket = (Struct_140472fd0_bucket*)(buckets + bucketIndex * 24);  // src: GUESS (medium) 24-byte bucket entry
         if (bucket->next) {
             Struct_140472fd0_bucket* cur = bucket;  // src: GUESS (medium) chain node walk
             ret = BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName;
             while (cur->unk00 != BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName) {
                 cur = cur->next;
-                if ((char*)cur == (char*)mgr->unk18)
+                if ((char*)cur == (char*)mgr->endMarker)
                     return ret;  // src: GUESS (low)
             }
             char* handler = (char*)cur->handler;  // src: GUESS (low) object from matching node

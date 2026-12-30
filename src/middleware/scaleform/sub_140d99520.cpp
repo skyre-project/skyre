@@ -20,7 +20,7 @@ struct Struct_140d99520_s {
 static_assert(sizeof(Struct_140d99520_s) == 0x2C, "Struct_140d99520_s layout");
 }
 extern "C" void sub_140d99520(GFxEditTextCharacter* self, const Struct_140d99520_s* s) {
-    Struct_140d8f0a0* o = (Struct_140d8f0a0*)self->unk118;
+    Struct_140d8f0a0* o = (Struct_140d8f0a0*)self->textDocView;
     if (!o) return;
     for (int i = 0; i < 9; ++i) ((char*)o)[0x198 + i] = ((const char*)s)[0x10 + i];
     o->unk1A2 = s->unk1A;

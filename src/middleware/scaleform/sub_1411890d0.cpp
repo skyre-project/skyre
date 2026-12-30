@@ -8,7 +8,7 @@
 extern "C" char DAT_141829440[];
 
 namespace {
-inline void* Ob(char* a1) { return ((GVClass_141ab7768*)a1)->unk498; }
+inline void* Ob(char* a1) { return ((GVClass_141ab7768*)a1)->deviceContext; }
 typedef void (*Fn118)(void*, void*, void*, int);
 typedef void (*Fn120)(void*, void*, int);
 typedef void (*Fn1a8)(void*, void*, int, float, bool);
@@ -16,27 +16,27 @@ inline void** Vt(void* o) { return *(void***)o; }
 }
 
 extern "C" void sub_1411890d0(GVClass_141ab7768* self /* src: GUESS (medium) */, int clearMode /* src: GUESS (medium) */) {
-    if (!self->unkC0) return;
+    if (!self->isInitialized) return;
     __m128 clearColor = *(const __m128*)kVec4_1;
-    self->unk4A0 = 1;
+    self->isSubmittingMask = 1;
     (*(Fn118*)((char*)Vt(Ob((char*)self)) + 0x118))(Ob((char*)self), self->unk410, &clearColor, -1);
     void* unk470;
     if (clearMode == 0) {
         (*(Fn1a8*)((char*)Vt(Ob((char*)self)) + 0x1A8))(Ob((char*)self), self->unkE0, 2, 0.0f, false);
         (*(Fn120*)((char*)Vt(Ob((char*)self)) + 0x120))(Ob((char*)self), self->unk470, 1);
         unk470 = self->unk470;
-        self->unk4A4 = 1;
-        self->unk4A8 = unk470;
+        self->stencilReference = 1;
+        self->currentStencilState = unk470;
     } else if (clearMode == 1) {
-        (*(Fn120*)((char*)Vt(Ob((char*)self)) + 0x120))(Ob((char*)self), self->unk478, self->unk4A4);
+        (*(Fn120*)((char*)Vt(Ob((char*)self)) + 0x120))(Ob((char*)self), self->unk478, self->stencilReference);
         unk470 = self->unk478;
-        ++self->unk4A4;
-        self->unk4A8 = unk470;
+        ++self->stencilReference;
+        self->currentStencilState = unk470;
     } else if (clearMode == 2) {
-        (*(Fn120*)((char*)Vt(Ob((char*)self)) + 0x120))(Ob((char*)self), self->unk480, self->unk4A4);
+        (*(Fn120*)((char*)Vt(Ob((char*)self)) + 0x120))(Ob((char*)self), self->unk480, self->stencilReference);
         unk470 = self->unk480;
-        --self->unk4A4;
-        self->unk4A8 = unk470;
+        --self->stencilReference;
+        self->currentStencilState = unk470;
     }
     ++self->unk674;
 }

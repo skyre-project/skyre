@@ -164,18 +164,18 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
         GASValue_dtor((char*)&ownerValue);
         Struct_140d96340_v10* movieRoot = (Struct_140d96340_v10*)GASEnvironment_GetMovieRoot((char*)environment);
         Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 4);
-        actionEntry->unk08 = 4;
+        actionEntry->actionType = 4;
         ++owner[2];
-        void* o = actionEntry->unk10;
+        void* o = actionEntry->character;
         if (o)
             GRefCountNTSImpl_Release(o);
-        actionEntry->unk10 = owner;
+        actionEntry->character = owner;
         o = actionEntry->unk18;
         if (o)
             GRefCountNTSImpl_Release(o);
         actionEntry->unk18 = 0;
-        actionEntry->unk48 = (void*)GFxEditTextCharacter_TextDocumentListener_BroadcastMessage;
-        GArray_GASValue_assign((unsigned long long*)&actionEntry->unk50, (unsigned long long*)&A);
+        actionEntry->callback = (void*)GFxEditTextCharacter_TextDocumentListener_BroadcastMessage;
+        GArray_GASValue_assign((unsigned long long*)&actionEntry->callArguments, (unsigned long long*)&A);
         GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&A);
     }
     GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)k.arr);

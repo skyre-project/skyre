@@ -54,7 +54,7 @@ extern "C" long long sub_140db28a0(GASFnCall* fnCall) {
             GASValue_DropRefs(rb);
         rb->T = 5;
         Struct_140db28a0_result* result = (Struct_140db28a0_result*)*upperText;
-        rb->unk08 = result;
+        rb->payload = result;
         ++result->unk10;
         Struct_140db28a0_v8* upperHolder = (Struct_140db28a0_v8*)upperStorage;
         if ((upperHolder->unk10)-- == 1)

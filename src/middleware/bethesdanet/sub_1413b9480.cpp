@@ -44,12 +44,12 @@ extern "C" void* sub_1413b9480(Struct_14134dc00* self, Struct_1413b9480_a2* obje
     try {
         bnet_Request_ctor_d39a0(self, 4, str_v1DeviceAuth, 1, 0, 1);
         self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
-        JsonWriter_ctor_ffec0(&self->unk21FB8);
-        self->unk23028 = ownedSlot[0];
-        self->unk23030 = ownedSlot[1];
+        JsonWriter_ctor_ffec0(&self->jsonWriter);
+        self->callback = ownedSlot[0];
+        self->callbackDeleter = ownedSlot[1];
         ownedSlot[0] = 0;
         ownedSlot[1] = 0;
-        self->unk23038 = 0;
+        self->error = 0;
         bnet_Request_AddAgentHeader_b9750((char*)self);
         void* contentType = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &contentType);
@@ -58,12 +58,12 @@ extern "C" void* sub_1413b9480(Struct_14134dc00* self, Struct_1413b9480_a2* obje
         ((void (*)(void*))sub_1413d4070)(self);
         bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
         bnet_Request_AddMaskedField_d4330((long long)self, str_token);
-        JsonWriter_BeginObject((char*)&self->unk21FB8);
+        JsonWriter_BeginObject((char*)&self->jsonWriter);
         void* unk10 = object->unk10;
         if (object->unk20 == unk10)
             unk10 = &object->unk30;
-        JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
-        JsonWriter_EndObject((Q*)&self->unk21FB8);
+        JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
+        JsonWriter_EndObject((Q*)&self->jsonWriter);
         return self;
     } catch (...) {
         throw;

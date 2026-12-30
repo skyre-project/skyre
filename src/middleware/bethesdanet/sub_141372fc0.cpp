@@ -54,12 +54,12 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** account /* src: GU
 
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
     self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
-    JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-    self->unk23028 = callbackRef[0];
-    self->unk23030 = callbackRef[1];
+    JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
+    self->callback = callbackRef[0];
+    self->callbackDeleter = callbackRef[1];
     callbackRef[0] = 0;
     callbackRef[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_73540((char*)self);
     acceptType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
@@ -91,11 +91,11 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** account /* src: GU
     userSession[1] = d;
     bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WritePriceId_738d0((char*)&self->unk21FB8, priceId);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WritePriceId_738d0((char*)&self->jsonWriter, priceId);
     void* r = bnet_GetLibrarySettings();
     sub_1412fe180((char*)r);
-    JsonWriter_EndObject((char*)&self->unk21FB8);
+    JsonWriter_EndObject((char*)&self->jsonWriter);
 
     volatile long* controlBlock = (volatile long*)account[1];
     if (controlBlock) {

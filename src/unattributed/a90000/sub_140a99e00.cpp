@@ -34,31 +34,31 @@ void zlib_flush_pending(void* strm);
 extern "C" int sub_140a99e00(Struct_140a97980* self, int flush) {
     char* pendingBuf = 0;  // src: GUESS (low)
     for (;;) {
-        if (!(self->unk9C)) {
+        if (!(self->lookahead)) {
             deflate_fill_window(self);
-            if (!(self->unk9C)) break;
+            if (!(self->lookahead)) break;
         }
-        unsigned strstart = self->unk94;  // src: GUESS (medium)
-        char* window = ((char*)self->unk50);  // src: GUESS (medium)
-        self->unk88 = 0;
+        unsigned strstart = self->stringStart;  // src: GUESS (medium)
+        char* window = ((char*)self->window);  // src: GUESS (medium)
+        self->matchLength = 0;
         unsigned char lit = window[strstart];  // src: GUESS (medium)
-        ((unsigned short*)self->unk16F8)[self->unk16F4] = 0;
-        ((unsigned char*)self->unk16E8)[self->unk16F4++] = lit;
+        ((unsigned short*)self->distanceBuffer)[self->literalCount] = 0;
+        ((unsigned char*)self->literalBuffer)[self->literalCount++] = lit;
         ++F_(unsigned short, (char*)self, 4 * (size_t)lit + 0xbc);
-        int bufLimit = (self->unk16F0);  // src: GUESS (low)
-        int nextStart = (self->unk94) + 1;  // src: GUESS (medium)
-        --(*(int*)&self->unk9C);
-        self->unk94 = nextStart;
-        if ((self->unk16F4) == bufLimit - 1) {
-            int blockStart = (self->unk84);  // src: GUESS (medium)
+        int bufLimit = (self->literalBufferSize);  // src: GUESS (low)
+        int nextStart = (self->stringStart) + 1;  // src: GUESS (medium)
+        --(*(int*)&self->lookahead);
+        self->stringStart = nextStart;
+        if ((self->literalCount) == bufLimit - 1) {
+            int blockStart = (self->blockStart);  // src: GUESS (medium)
             Opaque_140a99e00_blockPtr* blockPtr;  // src: GUESS (medium)
             if (blockStart >= 0)
-                blockPtr = (Opaque_140a99e00_blockPtr*)(((char*)self->unk50) + (unsigned)blockStart);
+                blockPtr = (Opaque_140a99e00_blockPtr*)(((char*)self->window) + (unsigned)blockStart);
             else
                 blockPtr = 0;
             crt_tr_flush_block(self, blockPtr, nextStart - blockStart, 0);
-            Struct_140a99e00* strm = (Struct_140a99e00*)(*(char**)&self->unk00);  // src: GUESS (medium)
-            self->unk84 = self->unk94;
+            Struct_140a99e00* strm = (Struct_140a99e00*)(*(char**)&self->stream);  // src: GUESS (medium)
+            self->blockStart = self->stringStart;
             Struct_140a99e00_bs* bs = (Struct_140a99e00_bs*)(strm->unk28);  // src: GUESS (medium)
             bi_flush_Thunk(bs);
             unsigned copyLen = strm->unk18;  // src: GUESS (low)
@@ -71,31 +71,31 @@ extern "C" int sub_140a99e00(Struct_140a97980* self, int flush) {
                 strm->unk18 -= copyLen;
                 if ((bs->copyLength -= copyLen) == 0) bs->pendingOutput = bs->pendingBuffer;
             }
-            if (!F_(int, (*(char**)&self->unk00), 0x18)) return 0;
+            if (!F_(int, (*(char**)&self->stream), 0x18)) return 0;
         }
     }
     if (!flush) return 0;
     self->unk170C = 0;
     if (flush != 4) {
-        if (!(self->unk16F4)) return 1;
-        int blockStart2 = (self->unk84);  // src: GUESS (medium)
-        if (blockStart2 >= 0) pendingBuf = ((char*)self->unk50) + (unsigned)blockStart2;
-        crt_tr_flush_block(self, pendingBuf, (self->unk94) - blockStart2, 0);
-        Struct_140a985b0* strm2 = (Struct_140a985b0*)((*(char**)&self->unk00));  // src: GUESS (medium)
-        self->unk84 = self->unk94;
+        if (!(self->literalCount)) return 1;
+        int blockStart2 = (self->blockStart);  // src: GUESS (medium)
+        if (blockStart2 >= 0) pendingBuf = ((char*)self->window) + (unsigned)blockStart2;
+        crt_tr_flush_block(self, pendingBuf, (self->stringStart) - blockStart2, 0);
+        Struct_140a985b0* strm2 = (Struct_140a985b0*)((*(char**)&self->stream));  // src: GUESS (medium)
+        self->blockStart = self->stringStart;
         zlib_flush_pending(strm2);
-        return F_(int, (*(char**)&self->unk00), 0x18) != 0;
+        return F_(int, (*(char**)&self->stream), 0x18) != 0;
     }
-    int blockStart3 = (self->unk84);  // src: GUESS (medium)
+    int blockStart3 = (self->blockStart);  // src: GUESS (medium)
     Opaque_140a99e00_blockPtr3* blockPtr3;  // src: GUESS (medium)
     if (blockStart3 >= 0)
-        blockPtr3 = (Opaque_140a99e00_blockPtr3*)(((char*)self->unk50) + (unsigned)blockStart3);
+        blockPtr3 = (Opaque_140a99e00_blockPtr3*)(((char*)self->window) + (unsigned)blockStart3);
     else
         blockPtr3 = 0;
-    crt_tr_flush_block(self, blockPtr3, (self->unk94) - blockStart3, 1);
-    Struct_140a985b0* strm3 = (Struct_140a985b0*)((*(char**)&self->unk00));  // src: GUESS (medium)
-    self->unk84 = self->unk94;
+    crt_tr_flush_block(self, blockPtr3, (self->stringStart) - blockStart3, 1);
+    Struct_140a985b0* strm3 = (Struct_140a985b0*)((*(char**)&self->stream));  // src: GUESS (medium)
+    self->blockStart = self->stringStart;
     zlib_flush_pending(strm3);
-    unsigned char outAvail = F_(int, (*(char**)&self->unk00), 0x18) != 0;  // src: GUESS (low)
+    unsigned char outAvail = F_(int, (*(char**)&self->stream), 0x18) != 0;  // src: GUESS (low)
     return outAvail + 2;
 }

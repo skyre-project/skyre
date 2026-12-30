@@ -50,54 +50,54 @@ extern "C" int sub_140a97980(Struct_140a97980* self /* src: GUESS (high) deflate
         max_block_size = (u32)self->unk18 - 5;
 
     for (;;) {
-        if ((u32)self->unk9C <= 1) {
+        if ((u32)self->lookahead <= 1) {
             deflate_fill_window(self);
-            if ((u32)self->unk9C == 0 && flush == 0)
+            if ((u32)self->lookahead == 0 && flush == 0)
                 return 0;
-            if ((u32)self->unk9C == 0)
+            if ((u32)self->lookahead == 0)
                 break;
         }
 
-        self->unk94 += (u32)self->unk9C;
-        self->unk9C = 0;
+        self->stringStart += (u32)self->lookahead;
+        self->lookahead = 0;
 
-        u32 max_start = (u32)(*(int32_t*)&self->unk84) + max_block_size;  // src: GUESS (medium) end of next stored block
-        if ((u32)self->unk94 == 0 || (u32)self->unk94 >= max_start) {
-            self->unk9C = (u32)self->unk94 - max_start;
-            self->unk94 = max_start;
-            int32_t bs = self->unk84;  // src: GUESS (medium) block start offset in window
-            crt_tr_flush_block(self, bs >= 0 ? (char*)self->unk50 + (u32)bs : 0, max_block_size, 0);
-            self->unk84 = (int32_t)((u32)self->unk94);
-            flush_pending_inline((ZStream*)self->unk00);
-            if ((((ZStream*)self->unk00))->avail_out == 0)
+        u32 max_start = (u32)(*(int32_t*)&self->blockStart) + max_block_size;  // src: GUESS (medium) end of next stored block
+        if ((u32)self->stringStart == 0 || (u32)self->stringStart >= max_start) {
+            self->lookahead = (u32)self->stringStart - max_start;
+            self->stringStart = max_start;
+            int32_t bs = self->blockStart;  // src: GUESS (medium) block start offset in window
+            crt_tr_flush_block(self, bs >= 0 ? (char*)self->window + (u32)bs : 0, max_block_size, 0);
+            self->blockStart = (int32_t)((u32)self->stringStart);
+            flush_pending_inline((ZStream*)self->stream);
+            if ((((ZStream*)self->stream))->avail_out == 0)
                 return 0;
         }
 
-        if ((u32)self->unk94 - (u32)(*(int32_t*)&self->unk84) >= (u32)self->unk44 - 0x106) {
-            int32_t bs = self->unk84;  // src: GUESS (medium) block start offset in window
-            crt_tr_flush_block(self, bs >= 0 ? (char*)self->unk50 + (u32)bs : 0, (u32)self->unk94 - (u32)bs, 0);
-            self->unk84 = (int32_t)((u32)self->unk94);
-            flush_pending_inline((ZStream*)self->unk00);
-            if ((((ZStream*)self->unk00))->avail_out == 0)
+        if ((u32)self->stringStart - (u32)(*(int32_t*)&self->blockStart) >= (u32)self->unk44 - 0x106) {
+            int32_t bs = self->blockStart;  // src: GUESS (medium) block start offset in window
+            crt_tr_flush_block(self, bs >= 0 ? (char*)self->window + (u32)bs : 0, (u32)self->stringStart - (u32)bs, 0);
+            self->blockStart = (int32_t)((u32)self->stringStart);
+            flush_pending_inline((ZStream*)self->stream);
+            if ((((ZStream*)self->stream))->avail_out == 0)
                 return 0;
         }
     }
 
     self->unk170C = 0;
     if (flush == 4) {
-        int32_t bs = self->unk84;  // src: GUESS (medium) block start offset in window
-        crt_tr_flush_block(self, bs >= 0 ? (char*)self->unk50 + (u32)bs : 0, (u32)self->unk94 - (u32)bs, 1);
-        self->unk84 = (int32_t)((u32)self->unk94);
-        zlib_flush_pending(self->unk00);
-        return ((((ZStream*)self->unk00))->avail_out != 0) + 2;
+        int32_t bs = self->blockStart;  // src: GUESS (medium) block start offset in window
+        crt_tr_flush_block(self, bs >= 0 ? (char*)self->window + (u32)bs : 0, (u32)self->stringStart - (u32)bs, 1);
+        self->blockStart = (int32_t)((u32)self->stringStart);
+        zlib_flush_pending(self->stream);
+        return ((((ZStream*)self->stream))->avail_out != 0) + 2;
     }
 
-    if ((int32_t)((u32)self->unk94) > *(int32_t*)&self->unk84) {
-        int32_t bs = self->unk84;  // src: GUESS (medium) block start offset in window
-        crt_tr_flush_block(self, bs >= 0 ? (char*)self->unk50 + (u32)bs : 0, (u32)self->unk94 - (u32)bs, 0);
-        self->unk84 = (int32_t)((u32)self->unk94);
-        zlib_flush_pending(self->unk00);
-        if ((((ZStream*)self->unk00))->avail_out == 0)
+    if ((int32_t)((u32)self->stringStart) > *(int32_t*)&self->blockStart) {
+        int32_t bs = self->blockStart;  // src: GUESS (medium) block start offset in window
+        crt_tr_flush_block(self, bs >= 0 ? (char*)self->window + (u32)bs : 0, (u32)self->stringStart - (u32)bs, 0);
+        self->blockStart = (int32_t)((u32)self->stringStart);
+        zlib_flush_pending(self->stream);
+        if ((((ZStream*)self->stream))->avail_out == 0)
             return 0;
     }
     return 1;

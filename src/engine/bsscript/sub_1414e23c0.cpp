@@ -25,16 +25,16 @@ extern "C" unsigned int sub_1414e23c0(Struct_141492010*, const char** key, Struc
 extern "C" unsigned int sub_1414e23c0(Struct_141492010* self /* src: GUESS (medium) */, const char** key /* src: GUESS (medium) */, Struct_1414e23c0_ctx* ctx /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */) {
     unsigned int status = 1;  // src: GUESS (low)
     // only nodes with both flag bits set hold entries
-    if ((self->unk20 & 3) != 3)
+    if ((self->packedLinkState & 3) != 3)
         return status;  // src: GUESS (low)
     if (!mode) {
-        Struct_141492010* child = (Struct_141492010*)(*(char**)&self->unk10);  // src: GUESS (medium)
+        Struct_141492010* child = (Struct_141492010*)(*(char**)&self->parentType);  // src: GUESS (medium)
         if (child)
             status = sub_1414e23c0(child, key, ctx, mode);  // src: GUESS (low)
     }
     if (*key == (const char*)sEmptyStateNameC_3) {
-        unsigned long long* entries = (unsigned long long*)((char*)self->unk30 + 8 * (((self->unk24 >> 0x14) & 0x1FF) + ((self->unk20 >> 2) & 0x3F) + 3 * ((self->unk24 & 0x3FF) + 3ULL * ((self->unk24 >> 0xA) & 0x3FF)) + 2ULL * ((self->unk20 >> 8) & 0x3FF)));
-        unsigned long long* entriesEnd = &entries[self->unk28 & 0x7FF];  // src: GUESS (medium)
+        unsigned long long* entries = (unsigned long long*)((char*)self->memberEntries + 8 * (((self->packedVariableCounts >> 0x14) & 0x1FF) + ((self->packedLinkState >> 2) & 0x3F) + 3 * ((self->packedVariableCounts & 0x3FF) + 3ULL * ((self->packedVariableCounts >> 0xA) & 0x3FF)) + 2ULL * ((self->packedLinkState >> 8) & 0x3FF)));
+        unsigned long long* entriesEnd = &entries[self->packedFunctionCounts & 0x7FF];  // src: GUESS (medium)
         unsigned int entryStatus;  // src: GUESS (low)
         for (; entries != entriesEnd; status = entryStatus) {
             if (status != 1)
@@ -58,7 +58,7 @@ extern "C" unsigned int sub_1414e23c0(Struct_141492010* self /* src: GUESS (medi
     }
     // mode 2 also recurses into the chained child when the walk is still successful
     if (mode == 2) {
-        Struct_141492010* next = (Struct_141492010*)(*(char**)&self->unk10);  // src: GUESS (medium)
+        Struct_141492010* next = (Struct_141492010*)(*(char**)&self->parentType);  // src: GUESS (medium)
         if (next && status == 1)
             return sub_1414e23c0(next, key, ctx, mode);
     }

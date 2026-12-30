@@ -64,8 +64,8 @@ extern "C" void sub_140924f20(CraftingSubMenus__EnchantConstructMenu* self /* sr
 
     InventoryEntryData* pEntry = self->craftItemPreview;  // src: GUESS (medium)
     Struct_140228200* pExtraList = (Struct_140228200*)pEntry->extraLists;  // src: GUESS (medium)
-    if (pExtraList && pExtraList->unk00) {
-        ExtraTextDisplayData* extra = ExtraDataList_GetTextData(pExtraList->unk00);  // src: GUESS (medium)
+    if (pExtraList && pExtraList->extraList) {
+        ExtraTextDisplayData* extra = ExtraDataList_GetTextData(pExtraList->extraList);  // src: GUESS (medium)
         // Bail out when the entry already has a custom name or owner quest
         if (extra && (extra->displayNameText != nullptr || extra->ownerQuest != nullptr))
             return;

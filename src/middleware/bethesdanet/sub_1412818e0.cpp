@@ -7,15 +7,15 @@ typedef void* (*SlotFn)(void*);
 
 extern "C" void* sub_1412818e0(Struct_1412817b0* self) {
     try {
-        SlotFn f = *(SlotFn*)&self->unk88;
+        SlotFn f = *(SlotFn*)&self->answerDeleter;
         if (f)
-            f(self->unk80);
-        self->unk80 = 0;
-        SlotFn g = *(SlotFn*)&self->unk10;
+            f(self->answer);
+        self->answer = 0;
+        SlotFn g = *(SlotFn*)&self->functionDeleter;
         void* r = 0;
         if (g)
-            r = g(self->unk08);
-        self->unk08 = 0;
+            r = g(self->function);
+        self->function = 0;
         return r;
     } catch (...) {
         throw;

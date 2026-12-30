@@ -38,7 +38,7 @@ extern "C" unsigned int sub_140d5de50(GFxSprite* sprite, GFxEventId* id) {
     ++self->RefCount;
     if ((int)id->Id == 1) {
         self->Flags &= 0xffdf;
-        if (!((self->unkE8 & 0x1000) != 0 || (signed char)self->unk348 < 0)) {
+        if (!((self->stateFlags & 0x1000) != 0 || (signed char)self->frameFlags < 0)) {
             result = false;
             goto done;
         }

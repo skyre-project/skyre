@@ -100,7 +100,7 @@ long long CombatBehaviorTreeCreateContextNode2::UpdateTargetHandle(char* owner /
     char* dstPtr = *(char**)dstSlot;  // src: GUESS (low)
     Opaque_1408815f0_dstAddr* dstAddr;  // src: GUESS (medium) destination for the staged ref
     if (dstPtr)
-        dstAddr = (Opaque_1408815f0_dstAddr*)(*(unsigned long long*)dstPtr + dstSlot->unk08);
+        dstAddr = (Opaque_1408815f0_dstAddr*)(*(unsigned long long*)dstPtr + dstSlot->offset);
     else
         dstAddr = 0;
     _mm_storeu_si128((__m128i*)dstAddr, tmp.x);

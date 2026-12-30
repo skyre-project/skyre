@@ -53,15 +53,15 @@ extern "C" void RefCountImpl_Release(void* refObj /* src: GUESS (medium) */);  /
 extern "C" GFxTextEditorKit* GFxTextDocView_CreateEditorKit(void* owner /* src: GUESS (medium) */);  // 140e48c00
 
 extern "C" void* sub_140d90620(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
-    Struct_140d8f0a0* owner = (Struct_140d8f0a0*)self->unk118;  // src: GUESS (low)
+    Struct_140d8f0a0* owner = (Struct_140d8f0a0*)self->textDocView;  // src: GUESS (low)
     Struct_140d8f7e0* cached = owner->unk180;  // src: GUESS (medium)
     if (cached)
         return cached;  // src: GUESS (low)
     Struct_140d90620_obj* obj = (Struct_140d90620_obj*)GFxTextDocView_CreateEditorKit(owner);  // src: GUESS (medium)
-    if (((((Struct_140d90620_unk110*)self->unk110)->flags) >> 3) & 1) {
+    if (((((Struct_140d90620_unk110*)self->textDefinition)->flags) >> 3) & 1) {
         obj->flags |= 1;
     }
-    if (((((Struct_140d90620_unk110*)self->unk110)->flags) >> 5) & 1) {
+    if (((((Struct_140d90620_unk110*)self->textDefinition)->flags) >> 5) & 1) {
         obj->flags |= 2;
     }
     Struct_140d90620_ctx* ctx = (Struct_140d90620_ctx*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);  // src: GUESS (low)
@@ -87,7 +87,7 @@ extern "C" void* sub_140d90620(GFxEditTextCharacter* self /* src: GUESS (medium)
     unsigned short flags = obj->flags;  // src: GUESS (medium)
     unsigned short flagsCleared = flags & 0xFFFB;  // src: GUESS (low)
     unsigned short flagsSet = flags | 4;  // src: GUESS (low)
-    if ((((char*)&self->unk160)[1] & 1) == 0)
+    if ((((char*)&self->textFieldFlags)[1] & 1) == 0)
         flagsSet = flagsCleared;
     obj->flags = flagsSet;
     if (node1Ref)

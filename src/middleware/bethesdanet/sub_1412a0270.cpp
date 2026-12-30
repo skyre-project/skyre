@@ -71,8 +71,8 @@ extern "C" void** sub_1412a0270(void** out /* src: GUESS (medium) */, void** sou
     }
     {
         Cleanup g = {&s1, &s2, cleanupFlags};
-        newCallback->unk08 = unk08;
-        newCallback->unk10 = pair->b;
+        newCallback->callable = unk08;
+        newCallback->callableDeleter = pair->b;
         pair->a = nullptr;
         pair->b = nullptr;
     }

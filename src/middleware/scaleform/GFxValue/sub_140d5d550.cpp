@@ -22,7 +22,7 @@ static __forceinline bool HandlesEnterFrame(GFxSprite* self) {
 }
 
 extern "C" int sub_140d5d550(GFxSprite* self, bool isInList) {
-    const bool isStopped = (*(unsigned char*)&self->unkE8 & kUnloadingFlags) != 0 || (*(unsigned char*)&self->Flags & kNoAdvanceFlag) != 0;
+    const bool isStopped = (*(unsigned char*)&self->stateFlags & kUnloadingFlags) != 0 || (*(unsigned char*)&self->Flags & kNoAdvanceFlag) != 0;
     if (!isStopped) {
         const bool hasFramesToPlay = self->PlayStatePriv == 0;
         if (hasFramesToPlay || (void*)self->pRoot->CurrentDragState == self)

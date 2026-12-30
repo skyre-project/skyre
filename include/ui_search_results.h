@@ -12,9 +12,9 @@ namespace ui {
 enum { kSort_0 = 0, kSort_2 = 2, kSort_3 = 3 };
 
 __forceinline void StartFromTop(SearchResultsPage* page) {
-    TweenAt(&page->unk80).Set(0.0f, 3);
+    TweenAt(&page->scrollOffset).Set(0.0f, 3);
     (float&)page->unk9C = 470.0f;
-    page->unk71 = 1;
+    page->isCategoryShown = 1;
     page->left = 0.0f;
     page->top = 0.0f;
     page->right = 3840.0f;

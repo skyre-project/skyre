@@ -10,8 +10,8 @@ extern "C" long long GFxFontCacheManagerImpl_GetGlyphShape_NoLock(void* self, un
 
 extern "C" GFxShapeBase* sub_140e6f4c0(GFxFontCacheManagerImpl* self, GFxFontResource* font, int index, int glyphSize, char fauxBold, char fauxItalic,
                                        float offx, float offy, int outline, GFxLog* log) {
-    EnterCriticalSection((CRITICAL_SECTION*)&self->unkEB0);
+    EnterCriticalSection((CRITICAL_SECTION*)&self->lock);
     char* r = (char*)GFxFontCacheManagerImpl_GetGlyphShape_NoLock(self, (long long)font, index, glyphSize, fauxBold, fauxItalic, offx, offy, outline, log);
-    LeaveCriticalSection((CRITICAL_SECTION*)&self->unkEB0);
+    LeaveCriticalSection((CRITICAL_SECTION*)&self->lock);
     return (GFxShapeBase*)r;
 }

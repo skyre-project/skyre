@@ -93,20 +93,20 @@ static_assert(sizeof(Struct_141620550_str) == 0x20, "Struct_141620550_str layout
 // sub_14161feb0: updates sub-objects at +0x90/+0x58/+0x78 from this->+0x98 and a float, then tail-calls +0x58 vfunc 0x18.
 long long LoadOrderEntry_CC::UpdateSubObjects(float f /* src: GUESS (medium) */) {
     SKD_FN(14161feb0);
-    unsigned char flag = this->unk98;  // src: GUESS (medium) value of +0x98 passed to sub-object
-    UI_image3* sub90 = (UI_image3*)this->unk90;  // src: GUESS (medium) sub-object at +0x90
+    unsigned char flag = this->isHighlighted;  // src: GUESS (medium) value of +0x98 passed to sub-object
+    UI_image3* sub90 = (UI_image3*)this->highlightImage;  // src: GUESS (medium) sub-object at +0x90
     if (*(char**)sub90 == UI_image3_vftable)
         sub90->visible = flag;
     else
         (*(void (**)(void*, unsigned char))(*(char**)sub90 + 0x28))(sub90, flag);
-    UI_Text3* sub58 = this->unk58;  // src: GUESS (medium) sub-object at +0x58
+    UI_Text3* sub58 = this->titleText;  // src: GUESS (medium) sub-object at +0x58
     __m128 vec = *(__m128*)kVec4_670_30_1720_140;  // src: GUESS (low) constant vector copied to stack
     sub58->vf8(&vec);
-    UI_image* sub78 = this->unk78;  // src: GUESS (medium) sub-object at +0x78
+    UI_image* sub78 = this->previewImage;  // src: GUESS (medium) sub-object at +0x78
     ((void (*)(void*, float))(*(UI_image_vtbl**)sub78)->vf3)(sub78, f);
-    UI_image3* sub90b = (UI_image3*)this->unk90;  // src: GUESS (medium) sub-object at +0x90 reloaded
+    UI_image3* sub90b = (UI_image3*)this->highlightImage;  // src: GUESS (medium) sub-object at +0x90 reloaded
     (*(void (**)(void*, float))(*(char**)sub90b + 0x18))(sub90b, f);
-    UI_Text3* sub58b = this->unk58;  // src: GUESS (medium) sub-object at +0x58 reloaded
+    UI_Text3* sub58b = this->titleText;  // src: GUESS (medium) sub-object at +0x58 reloaded
     return ((long long (*)(void*, float))(*(UI_Text3_vtbl**)sub58b)->vf3)(sub58b, f);
 }
 
@@ -114,12 +114,12 @@ long long LoadOrderEntry_CC::UpdateSubObjects(float f /* src: GUESS (medium) */)
 // sub_14161ff40: calls vfunc[2] on this->[0x78] and this->[0x90], then tail-calls vfunc[2] on this->[0x58].
 long long LoadOrderEntry_CC::Reset() {
     SKD_FN(14161ff40);
-    UI_image* childA = this->unk78;  // src: GUESS (low)
+    UI_image* childA = this->previewImage;  // src: GUESS (low)
     // child vfunc slot 2 (offset 0x10); child types have no header yet
     childA->vf2();
-    void* childB = this->unk90;  // src: GUESS (low)
+    void* childB = this->highlightImage;  // src: GUESS (low)
     (*(void (**)(void*))(*(char**)childB + 0x10))(childB);
-    UI_Text3* childC = this->unk58;  // src: GUESS (low)
+    UI_Text3* childC = this->titleText;  // src: GUESS (low)
     return childC->vf2();
 }
 
@@ -128,25 +128,25 @@ long long LoadOrderEntry_CC::Reset() {
 void LoadOrderEntry_CC::AddByteCounter(unsigned int delta /* src: GUESS (medium) */) {
     SKD_FN(14161ff90);
     // Counter lives in the object pointed to by +0xA0, at offset 0xB0
-    Struct_1415fff20* statsBase = this->unkA0;  // src: GUESS (low)
+    Struct_1415fff20* statsBase = this->content;  // src: GUESS (low)
     statsBase->unkB0 += delta;
 
     Str_14161ff90 label;  // src: GUESS (medium)
-    int count = *(int*)&this->unkA0->unkB0;  // src: GUESS (medium)
+    int count = *(int*)&this->content->unkB0;  // src: GUESS (medium)
     float countAsFloat = (float)(unsigned int)count;  // src: GUESS (medium)
     float kb = countAsFloat * kFloat_0p0009765625;  // src: GUESS (low)
     float mb = countAsFloat * kFloat_9p536743em7;  // src: GUESS (low)
     float gb = countAsFloat * kFloat_9p313226em10;  // src: GUESS (low)
     float tb = (double)(unsigned int)count * kDouble_9p094947em13;  // src: GUESS (low)
     MemoryStats_FormatSize(&label, kb, mb, gb, tb, count);
-    UI_Text_SetText(this->unk60, &label);
+    UI_Text_SetText(this->sizeText, &label);
 }
 
 // sub_141620550  name: LoadOrderEntry_CC::GetInnerName  // src: GUESS (confidence: low) (follows self+0x70 pointer to a std::string at +0x58, returns its c_str via SSO check)
 // sub_141620550: returns c_str() of std::string at (*(this + 0x70) + 0x58)
 const char* LoadOrderEntry_CC::GetInnerName() {
     SKD_FN(141620550);
-    Struct_141620550_str* str = (Struct_141620550_str*)&this->unk70->unk58;
+    Struct_141620550_str* str = (Struct_141620550_str*)&this->descriptionText->plainText;
     if (str->unk18 >= 0x10)
         str = str->next;
     return (char*)str;

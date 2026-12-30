@@ -41,14 +41,14 @@ extern "C" void sub_1411a9ee0(Struct_141196a30* decoder /* src: GUESS (medium) *
         return;
     }
     unsigned long long expectedBits = 3;  // src: GUESS (medium)
-    if ((u8)decoder->unk256 != 3) expectedBits = (u8)decoder->unk25A;
+    if ((u8)decoder->colorType != 3) expectedBits = (u8)decoder->unk25A;
     if (len == expectedBits && (unsigned)len <= 4) {
         png_read_data_a18c0(decoder, sbits, expectedBits);
         // sub_141196a30 = UpdateCachedStateIfUnsettled (known name, comment only)
         png_calculate_crc(decoder, sbits, expectedBits);
         int err = png_crc_finish(decoder, 0);  // src: GUESS (low)
         if (!err) {
-            bool oneChannel = ((u8)decoder->unk256 & 2) == 0;  // src: GUESS (low)
+            bool oneChannel = ((u8)decoder->colorType & 2) == 0;  // src: GUESS (low)
             u8 first = sbits[0];  // src: GUESS (medium)
             decoder->unk2D0 = first;
             u8 last;  // src: GUESS (medium)

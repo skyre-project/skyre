@@ -151,10 +151,10 @@ struct MissingContentObj : BasePart {
 // sub_1416214b0: updates scroll position and bounds of two UI text components
 void MissingContent::Update(float dt /* src: GUESS (low) */) {
     SKD_FN(1416214b0);
-    AnimatedFloat_Update((char*)&this->unkC8, dt);
-    if (this->unkC0 == nullptr) {
+    AnimatedFloat_Update((char*)&this->scrollOffset, dt);
+    if (this->textStyle == nullptr) {
         TextStyle* s = new TextStyle(g_MenuManager_UpdateViewportLayout_vector_4);  // src: GUESS (medium)
-        this->unkC0 = s;
+        this->textStyle = s;
         float scale = g_MenuManager_UpdateViewportLayout_vector_4.f28;  // src: GUESS (medium)
         int scaled750 = scale * 750.0f;  // src: GUESS (low)
         int scaled2900 = scale * 2900.0f;  // src: GUESS (low)
@@ -168,18 +168,18 @@ void MissingContent::Update(float dt /* src: GUESS (low) */) {
         s->f24 = scaled750;
         s->f18 = scaled470 + (float)base18;
 
-        UI_Text* listText = this->unk78;  // src: GUESS (medium)
-        ((void (*)(void*, TextStyle*))(*(UI_Text_vtbl**)listText)->vfA)(listText, (TextStyle*)this->unkC0);
-        UI_Text* headerText = this->unk70;  // src: GUESS (medium)
-        ((void (*)(void*, TextStyle*))(*(UI_Text_vtbl**)headerText)->vfA)(headerText, (TextStyle*)this->unkC0);
+        UI_Text* listText = this->listText;  // src: GUESS (medium)
+        ((void (*)(void*, TextStyle*))(*(UI_Text_vtbl**)listText)->vfA)(listText, (TextStyle*)this->textStyle);
+        UI_Text* headerText = this->headerText;  // src: GUESS (medium)
+        ((void (*)(void*, TextStyle*))(*(UI_Text_vtbl**)headerText)->vfA)(headerText, (TextStyle*)this->textStyle);
     }
 
     RectF rect;  // src: GUESS (medium)
     {
-        float dy = 20.0f - this->unkC8;  // src: GUESS (medium)
-        float y = this->unkE8;  // src: GUESS (medium)
-        float x = this->unkE4;  // src: GUESS (medium)
-        UI_Text* headerText = this->unk70;  // src: GUESS (medium)
+        float dy = 20.0f - this->scrollOffset;  // src: GUESS (medium)
+        float y = this->contentTop;  // src: GUESS (medium)
+        float x = this->contentLeft;  // src: GUESS (medium)
+        UI_Text* headerText = this->headerText;  // src: GUESS (medium)
         rect.left = x + 30.0f;
         rect.right = x + 2380.0f;
         rect.top = dy + y;
@@ -187,10 +187,10 @@ void MissingContent::Update(float dt /* src: GUESS (low) */) {
         ((void (*)(void*, RectF*))(*(UI_Text_vtbl**)headerText)->vf8)(headerText, &rect);
     }
     {
-        float dy = 120.0f - this->unkC8;  // src: GUESS (medium)
-        float y = this->unkE8;  // src: GUESS (medium)
-        float x = this->unkE4;  // src: GUESS (medium)
-        UI_Text* listText = this->unk78;  // src: GUESS (medium)
+        float dy = 120.0f - this->scrollOffset;  // src: GUESS (medium)
+        float y = this->contentTop;  // src: GUESS (medium)
+        float x = this->contentLeft;  // src: GUESS (medium)
+        UI_Text* listText = this->listText;  // src: GUESS (medium)
         rect.left = x + 40.0f;
         rect.right = x + 2390.0f;
         rect.top = dy + y;
@@ -205,11 +205,11 @@ void MissingContent::Update(float dt /* src: GUESS (low) */) {
 __int64 MissingContent::Shutdown() {
     SKD_FN(141621720);
     if (this->visible) {
-        UI_image* first = this->unk68;  // src: GUESS (low) (object at +0x68, only its vtable slot is used)
+        UI_image* first = this->backgroundImage;  // src: GUESS (low) (object at +0x68, only its vtable slot is used)
         first->vf2();
-        UI_Text* second = this->unk70;  // src: GUESS (low) (object at +0x70, only its vtable slot is used)
+        UI_Text* second = this->headerText;  // src: GUESS (low) (object at +0x70, only its vtable slot is used)
         second->vf2();
-        UI_Text* third = this->unk78;  // src: GUESS (low) (object at +0x78, its call result is returned)
+        UI_Text* third = this->listText;  // src: GUESS (low) (object at +0x78, its call result is returned)
         // the last call is a tail call: its return value becomes ours
         return third->vf2();
     }
@@ -222,17 +222,17 @@ void MissingContent::Destruct() {
     SKD_FN(141621be0);
     try {
         (*(void**)this) = MissingContent_vftable;
-        this->unk100 = 0;
-        Opaque_141621be0_buf* buf = (Opaque_141621be0_buf*)this->unk108;  // src: GUESS (low) (pointer released via sub_14010bd30)
-        this->unk108 = 0;
+        this->eventHandler = 0;
+        Opaque_141621be0_buf* buf = (Opaque_141621be0_buf*)this->eventHandlerControl;  // src: GUESS (low) (pointer released via sub_14010bd30)
+        this->eventHandlerControl = 0;
         if (buf)
             SharedPtrControlBlock_Decref(buf);
-        buf = (Opaque_141621be0_buf*)this->unk108;
+        buf = (Opaque_141621be0_buf*)this->eventHandlerControl;
         if (buf)
             SharedPtrControlBlock_Decref(buf);
-        uint64_t capacity = this->unkB0;  // src: GUESS (medium) (compared against 0x10, 0xf reset)
+        uint64_t capacity = this->contentListCapacity;  // src: GUESS (medium) (compared against 0x10, 0xf reset)
         if (capacity >= 0x10) {
-            char* data = (char*)(*(void**)&this->unk98);  // src: GUESS (medium) (heap block pointer)
+            char* data = (char*)(*(void**)&this->contentListString);  // src: GUESS (medium) (heap block pointer)
             if (capacity + 1 >= 0x1000) {
                 // large block: the real allocation pointer is stored just before the data
                 if ((uint64_t)(data - *(char**)(data - 8) - 8) > 0x1f)
@@ -242,11 +242,11 @@ void MissingContent::Destruct() {
             ((void (*)(void*))operator_delete_sized)(data);
         }
         this->unkA8 = 0;
-        this->unkB0 = 0xf;  // empty small-buffer capacity
-        this->unk98 = 0;
-        BSTArray_ClearOwnedEntries((char**)(&this->unk80[0]));
+        this->contentListCapacity = 0xf;  // empty small-buffer capacity
+        this->contentListString = 0;
+        BSTArray_ClearOwnedEntries((char**)(&this->contentNames[0]));
         BSTArrayBase_dtor_e0ca0(&this->unk90[0]);
-        BSTArrayHeapAllocator_dtor(&this->unk80[0]);
+        BSTArrayHeapAllocator_dtor(&this->contentNames[0]);
         this->UI_element::Destruct();
     } catch (...) {
         throw;

@@ -26,18 +26,18 @@ __forceinline void SetScrollerVisible(ArrowScroller* s, bool vis) {
 }  // namespace
 
 extern "C" void sub_1415fbb70(SideBar* self /* src: GUESS (high) */) {
-    float target /* src: GUESS (medium) */ = self->unkA0 + self->unk88;
+    float target /* src: GUESS (medium) */ = self->itemSpacing + self->scrollTo;
     if (target > 0.0f) {
         target = 0.0f;
-        SetScrollerVisible((ArrowScroller*)self->unkE8, false);
+        SetScrollerVisible((ArrowScroller*)self->upArrow, false);
     } else {
-        SetScrollerVisible((ArrowScroller*)self->unkF0, true);
-        SetScrollerVisible((ArrowScroller*)self->unkE8, true);
+        SetScrollerVisible((ArrowScroller*)self->downArrow, true);
+        SetScrollerVisible((ArrowScroller*)self->upArrow, true);
         SendMarketplaceEvent_c1cc0(3, str_UIMenuFocus_copy2, nullptr, nullptr);
     }
 
-    if (target != self->unk88) {
-        float cur /* src: GUESS (medium) */ = self->unk80;
+    if (target != self->scrollTo) {
+        float cur /* src: GUESS (medium) */ = self->scrollOffset;
         float dur /* src: GUESS (low) */ = 0.2f;
         float start /* src: GUESS (low) */;
         if (cur == target) {
@@ -46,12 +46,12 @@ extern "C" void sub_1415fbb70(SideBar* self /* src: GUESS (high) */) {
         } else {
             start = cur;
         }
-        self->unk80 = start;
+        self->scrollOffset = start;
         // clears the 64-bit field spanning unk94/unk98 in one store
-        *(uint64_t*)&self->unk94 = 0;
-        self->unk84 = cur;
-        self->unk88 = target;
-        self->unk90 = dur;
-        self->unk8C = 1;
+        *(uint64_t*)&self->scrollElapsed = 0;
+        self->scrollFrom = cur;
+        self->scrollTo = target;
+        self->scrollDuration = dur;
+        self->scrollCurve = 1;
     }
 }

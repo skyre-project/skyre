@@ -17,10 +17,10 @@ extern "C" void sub_141364770(Struct_141328320* self) {
     self->unk00 = bnet_Mods_MediaUploadRequest_Base_vftable;
     {
         MemberDtorGuard g = {(char*)self};
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (fn)
-            fn(self->unk23028);
-        self->unk23028 = 0;
+            fn(self->callback);
+        self->callback = 0;
     }
     bnet_Request_dtor_283c0((char*)self);
 }

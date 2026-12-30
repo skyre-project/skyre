@@ -31,7 +31,7 @@ extern "C" void sub_140d0cd70(GASValue* self) {
     switch (self->T) {
     case 5:
     case 0xb: {
-        Struct_140d0cd70_obj* obj = (Struct_140d0cd70_obj*)self->unk08;
+        Struct_140d0cd70_obj* obj = (Struct_140d0cd70_obj*)self->payload;
         unsigned* rc = &obj->refCount;
         *rc += 0xffffffffu;
         if (*rc == 0) {
@@ -42,48 +42,48 @@ extern "C" void sub_140d0cd70(GASValue* self) {
     }
     case 8:
     case 0xc: {
-        Struct_140d0cd70_obj* obj = (Struct_140d0cd70_obj*)self->unk08;
+        Struct_140d0cd70_obj* obj = (Struct_140d0cd70_obj*)self->payload;
         if (obj != 0) {
-            unsigned char fl = self->unk18;
+            unsigned char fl = self->weakFlags;
             if (((fl & 2) == 0) && ((obj->refCount & 0x3ffffff) != 0)) {
                 obj->refCount = obj->refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal(obj);
-                fl = self->unk18;
+                fl = self->weakFlags;
             }
-            self->unk08 = 0;
-            if (((fl & 1) == 0) && (obj = (Struct_140d0cd70_obj*)(int64_t)self->unk10, obj != 0) &&
+            self->payload = 0;
+            if (((fl & 1) == 0) && (obj = (Struct_140d0cd70_obj*)(int64_t)self->localFrame, obj != 0) &&
                 ((obj->refCount & 0x3ffffff) != 0)) {
                 obj->refCount = obj->refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal(obj);
             }
-            self->unk10 = 0;
+            self->localFrame = 0;
             return;
         }
         break;
     }
     case 7: {
-        int* p = (int*)self->unk08;
+        int* p = (int*)self->payload;
         if (p != 0) {
             *p = *p + -1;
             if (*p < 1) {
                 GFxCharacterHandle_dtor(p);
                 (*(FreeFn*)((char*)*GMemory_pGlobalHeap + 0x60))(GMemory_pGlobalHeap, p);
-                self->unk08 = 0;
+                self->payload = 0;
                 return;
             }
-            self->unk08 = 0;
+            self->payload = 0;
         }
         break;
     }
     case 6:
     case 9: {
-        Struct_140d0cd70_obj* obj = (Struct_140d0cd70_obj*)self->unk08;
+        Struct_140d0cd70_obj* obj = (Struct_140d0cd70_obj*)self->payload;
         if (obj != 0) {
             if ((obj->refCount & 0x3ffffff) != 0) {
                 obj->refCount = obj->refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal(obj);
             }
-            self->unk08 = 0;
+            self->payload = 0;
         }
         break;
     }

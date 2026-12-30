@@ -61,29 +61,29 @@ extern "C" void sub_140d918c0(Struct_140d918c0_a1* object /* src: GUESS (low) */
     unsigned int ebp = GFxStream_ReadUInt(unk3E8, 2);
     unsigned int r14 = GFxStream_ReadUInt(unk3E8, 3);
 
-    int unk50 = unk3E8->unk50;
-    unsigned int unk4C = unk3E8->unk4C;
-    unk3E8->unk29 = 0;
+    int unk50 = unk3E8->bufferedSize;
+    unsigned int unk4C = unk3E8->bufferPosition;
+    unk3E8->unusedBitCount = 0;
     if (unk50 - (int)unk4C < 4) {
         GFxStream_PopulateBuffer(unk3E8, 4);
-        unk4C = unk3E8->unk4C;
-        unk50 = unk3E8->unk50;
+        unk4C = unk3E8->bufferPosition;
+        unk50 = unk3E8->bufferedSize;
     }
-    unsigned char* unk60 = (unsigned char*)unk3E8->unk60;
+    unsigned char* unk60 = (unsigned char*)unk3E8->buffer;
     unsigned int upperBytes = unk60[unk4C + 1] | ((unk60[unk4C + 2] | (unk60[unk4C + 3] << 8)) << 8);
     unsigned int position = unk4C + 4;
     unsigned int thicknessBits = unk60[unk4C] | (upperBytes << 8);
-    unk3E8->unk4C = position;
+    unk3E8->bufferPosition = position;
     volatile unsigned int thicknessStorage = thicknessBits;
 
-    unk3E8->unk29 = 0;
+    unk3E8->unusedBitCount = 0;
     if (unk50 - (int)position < 4) {
         GFxStream_PopulateBuffer(unk3E8, 4);
-        unk60 = (unsigned char*)unk3E8->unk60;
-        position = unk3E8->unk4C;
+        unk60 = (unsigned char*)unk3E8->buffer;
+        position = unk3E8->bufferPosition;
     }
     unsigned int sharpnessBits = unk60[position] | ((unk60[position + 1] | ((unk60[position + 2] | (unk60[position + 3] << 8)) << 8)) << 8);
-    unk3E8->unk4C = position + 4;
+    unk3E8->bufferPosition = position + 4;
     unsigned int rid = sharpnessBits;
 
     if (GFxStream_IsVerboseParse((char*)unk3E8)) {

@@ -35,13 +35,13 @@ extern "C" float DAT_141b5c090;
 extern "C" float DAT_141b5bdf8;
 
 extern "C" void** sub_14161d2a0(FilterSideBar* self /* src: GUESS (high) */) {
-    float scrollStep = self->unkA0;  // src: GUESS (low)
-    float scrollDelta = self->unk88 - scrollStep;  // src: GUESS (low)
-    long long itemCount = (((long long)self->unk70 - (long long)self->unk68) >> 3) - 1;  // src: GUESS (medium)
+    float scrollStep = self->itemSpacing;  // src: GUESS (low)
+    float scrollDelta = self->scrollTo - scrollStep;  // src: GUESS (low)
+    long long itemCount = (((long long)self->itemsEnd - (long long)self->itemsBegin) >> 3) - 1;  // src: GUESS (medium)
     float maxScroll = itemCount;  // src: GUESS (low)
     if (itemCount < 0)
         maxScroll = maxScroll + kFloat_1p844674e19;
-    Struct_14161d2a0_focusObj* focusObj = (Struct_14161d2a0_focusObj*)self->unkD8;  // src: GUESS (medium)
+    Struct_14161d2a0_focusObj* focusObj = (Struct_14161d2a0_focusObj*)self->downArrow;  // src: GUESS (medium)
     Struct_14161d2a0_focusVtbl* focusVtbl = (Struct_14161d2a0_focusVtbl*)focusObj->unk00;  // src: GUESS (medium)
     float clampedMin = -(maxScroll * scrollStep);  // src: GUESS (low)
     if (scrollDelta >= clampedMin) {
@@ -50,7 +50,7 @@ extern "C" void** sub_14161d2a0(FilterSideBar* self /* src: GUESS (high) */) {
         } else {
             (*(void* (**)(void*, bool))focusVtbl->unk28)(focusObj, true);
         }
-        char* secondObj = (char*)self->unkD0;  // src: GUESS (medium)
+        char* secondObj = (char*)self->upArrow;  // src: GUESS (medium)
         if (*(void***)secondObj == (void**)ArrowScroller_vftable) {
             secondObj[8] = 1;
         } else {
@@ -67,8 +67,8 @@ extern "C" void** sub_14161d2a0(FilterSideBar* self /* src: GUESS (high) */) {
         else
             focusVtbl = (Struct_14161d2a0_focusVtbl*)(*(void* (**)(void*, bool))focusVtbl->unk28)(focusObj, false);
     }
-    if (scrollDelta != self->unk88) {
-        float oldTarget = self->unk80;  // src: GUESS (medium)
+    if (scrollDelta != self->scrollTo) {
+        float oldTarget = self->scrollOffset;  // src: GUESS (medium)
         float resetValue = kFloat_0p2_copy3;  // src: GUESS (low)
         float newPrev;  // src: GUESS (low)
         if (oldTarget == scrollDelta) {
@@ -78,12 +78,12 @@ extern "C" void** sub_14161d2a0(FilterSideBar* self /* src: GUESS (high) */) {
             newPrev = oldTarget;
         }
         focusVtbl = nullptr;
-        self->unk80 = newPrev;
-        *(long long*)&self->unk94 = 0;
-        self->unk84 = oldTarget;
-        self->unk88 = scrollDelta;
-        self->unk90 = resetValue;
-        self->unk8C = 1;
+        self->scrollOffset = newPrev;
+        *(long long*)&self->scrollElapsed = 0;
+        self->scrollFrom = oldTarget;
+        self->scrollTo = scrollDelta;
+        self->scrollDuration = resetValue;
+        self->scrollCurve = 1;
     }
     return (void**)focusVtbl;  // src: GUESS (low)
 }

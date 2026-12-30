@@ -310,9 +310,9 @@ MarketplaceContentCollection* MarketplaceContentCollection::Construct(long long 
 void MarketplaceContentCollection::Destruct() {
     SKD_FN(1405900b0);
     (*(void**)this) = MarketplaceContentCollection_vftable;
-    Opaque_1405900b0_refArr* refArr = (Opaque_1405900b0_refArr*)(*(uint64_t*)this->unkC8);  // array of {ref, extra} pairs, 0x10 stride (src: GUESS (low))
+    Opaque_1405900b0_refArr* refArr = (Opaque_1405900b0_refArr*)(*(uint64_t*)this->screenshots);  // array of {ref, extra} pairs, 0x10 stride (src: GUESS (low))
     if (refArr) {
-        unsigned int remaining = this->unkD8;  // element count (src: GUESS (low))
+        unsigned int remaining = this->screenshotCount;  // element count (src: GUESS (low))
         if (remaining) {
             char* entry = (char*)((Struct_1405900b0_refArr*)refArr)->unk08;  // src: GUESS (low)
             do {
@@ -321,16 +321,16 @@ void MarketplaceContentCollection::Destruct() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)this->unkC8);
-        this->unkD8 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)this->screenshots);
+        this->screenshotCount = 0;
     }
-    this->unkA8 = 0;
-    Opaque_1405900b0_oldB0* oldB0 = (Opaque_1405900b0_oldB0*)this->unkB0;  // src: GUESS (medium)
-    this->unkB0 = 0;
+    this->previewImage = 0;
+    Opaque_1405900b0_oldB0* oldB0 = (Opaque_1405900b0_oldB0*)this->previewImageControl;  // src: GUESS (medium)
+    this->previewImageControl = 0;
     relRef(oldB0);
-    this->unkB8 = 0;
-    Opaque_1405900b0_oldC0* oldC0 = (Opaque_1405900b0_oldC0*)this->unkC0;  // src: GUESS (medium)
-    this->unkC0 = 0;
+    this->bannerImage = 0;
+    Opaque_1405900b0_oldC0* oldC0 = (Opaque_1405900b0_oldC0*)this->bannerImageControl;  // src: GUESS (medium)
+    this->bannerImageControl = 0;
     relRef(oldC0);
     ((MarketplaceContent*)this)->Destruct();
 }
@@ -359,8 +359,8 @@ long long MarketplaceContentCollection::GetString(char* dst__p /* src: GUESS (me
 
     {
         char* srcPtr = str_Empty_19;  // src: GUESS (medium) default string
-        if (this->unk20)
-            srcPtr = (char*)this->unk20;
+        if (this->contentIdText)
+            srcPtr = (char*)this->contentIdText;
         BSString_Set_0d710(&strData, srcPtr, 0);
     }
     MarketplaceContentCollection_ctor(tmp.d, &strData);
@@ -431,8 +431,8 @@ unsigned int MarketplaceContentCollection::CheckContentEntitlement() {
     SKD_FN(140590480);
     StrTmp tmp;  // src: GUESS (medium)
     const char* src = str_Empty_19;  // src: GUESS (medium)
-    if (this->unk20)  // unk20 holds an optional key string; default used when null
-        src = (const char*)this->unk20;
+    if (this->contentIdText)  // unk20 holds an optional key string; default used when null
+        src = (const char*)this->contentIdText;
     unsigned char ret = 0;  // src: GUESS (medium)
     tmp.p = 0;
     tmp.n = 0;
@@ -451,7 +451,7 @@ void MarketplaceContentCollection::DispatchContentEvent(char flag /* src: GUESS 
     Buf guard;  // src: GUESS (medium)
     PtrVec nameVec;  // src: GUESS (medium)
     const char* name = str_Empty_19;  // src: GUESS (medium)
-    const char* str = (const char*)this->unk20;  // src: GUESS (medium)
+    const char* str = (const char*)this->contentIdText;  // src: GUESS (medium)
     if (str) name = str;
     nameVec.data = 0;
     *(unsigned*)&nameVec.pad = 0;
@@ -513,8 +513,8 @@ struct SharedPtrPair_140590c60 {
 MarketplaceContentCollection* MarketplaceContentCollection::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept {
     SKD_FN(140590c60);
     (*(void**)this) = MarketplaceContentCollection_vftable;
-    ((SharedArray_140590c60*)&this->unkC8)->Clear();
-    SharedPtrPair_140590c60* ptrs = (SharedPtrPair_140590c60*)&this->unkA8;
+    ((SharedArray_140590c60*)&this->screenshots)->Clear();
+    SharedPtrPair_140590c60* ptrs = (SharedPtrPair_140590c60*)&this->previewImage;
     ptrs->ptrA8.reset();
     ptrs->ptrB8.reset();
     ((MarketplaceContent*)this)->Destruct();

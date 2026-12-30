@@ -77,8 +77,8 @@ extern "C" void** sub_1412a2870(Struct_1412a2870_a1* self /* src: GUESS (medium)
         edi = 8;
         copy = 0;
     }
-    newCallback->unk08 = copy;
-    newCallback->unk10 = movedPair[1];
+    newCallback->callable = copy;
+    newCallback->callableDeleter = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     {

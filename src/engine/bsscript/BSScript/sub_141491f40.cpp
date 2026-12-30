@@ -14,10 +14,10 @@ extern "C" long long BSScript_ObjectTypeInfo_FindLinkedVariable(void* self, cons
 extern "C" bool sub_141491f40(Struct_141492010* node /* src: GUESS (low) */, Struct_141491f40_target* target /* src: GUESS (low) */, bool strict /* src: GUESS (low) */);
 
 extern "C" bool sub_141491f40(Struct_141492010* node /* src: GUESS (low) */, Struct_141491f40_target* target /* src: GUESS (low) */, bool strict /* src: GUESS (low) */) {
-    unsigned flags = node->unk20 & 3;  // src: GUESS (low)
+    unsigned flags = node->packedLinkState & 3;  // src: GUESS (low)
     // Probe this node first; if it doesn't match, walk up to the parent.
     if ((flags != 3 && (strict || flags != 2)) || !BSScript_ObjectTypeInfo_FindLinkedVariable(node, (const char*)target->unk00)) {
-        Struct_141492010* parent = (Struct_141492010*)node->unk10;  // src: GUESS (low)
+        Struct_141492010* parent = (Struct_141492010*)node->parentType;  // src: GUESS (low)
         if (!parent || !sub_141491f40(parent, target, strict))
             return false;
     }

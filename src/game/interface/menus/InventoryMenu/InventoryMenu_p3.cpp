@@ -177,7 +177,7 @@ void InventoryMenu::DoItemSelect(long long equipSlot /* src: GUESS (medium) */) 
     TESObjectBOOK* form = (TESObjectBOOK*)item->object;  // src: GUESS (medium)
     if (form->formType == FormType::kBook) {
         Struct_140228200* extraListPtr = (Struct_140228200*)item->extraLists;  // src: GUESS (medium)
-        BaseExtraList* extraData = (BaseExtraList*)(extraListPtr ? extraListPtr->unk00 : nullptr);  // src: GUESS (medium)
+        BaseExtraList* extraData = (BaseExtraList*)(extraListPtr ? extraListPtr->extraList : nullptr);  // src: GUESS (medium)
         // data_110 flag bit 4 selects the description-text path
         if ((((unsigned char*)&form->data_110)[0] & 4) == 0) {
             BSStrGuard desc;  // src: GUESS (medium)

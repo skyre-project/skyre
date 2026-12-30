@@ -65,7 +65,7 @@ struct StatsMenu : public IMenu {
     BSFadeNode* skydomeNode;                  // 80
     BSFadeNode* starsNode;                    // 88
     BSFadeNode* linesNode;                    // 90
-    clib::StatsMenu__UnkData unk098[18];      // 98  UnkData [kTotalTrees]
+    clib::StatsMenu__UnkData treeLines[18];   // 98  UnkData [kTotalTrees]  // src: GUESS (confidence: medium) (per skill tree line shader with fade state and time)
     uint32_t menuState;                       // 1B8  REX::TEnumSet<MenuState, std::uint32_t>
     bool scrolling;                           // 1BC
     uint8_t unk1BD;                           // 1BD  std::uint8_t
@@ -183,7 +183,7 @@ static_assert(offsetof(StatsMenu, modelHandles) == 0x68, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, skydomeNode) == 0x80, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, starsNode) == 0x88, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, linesNode) == 0x90, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk098) == 0x98, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, treeLines) == 0x98, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, menuState) == 0x1B8, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, scrolling) == 0x1BC, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk1BD) == 0x1BD, "StatsMenu layout");

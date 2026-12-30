@@ -38,14 +38,14 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxFontResource* sub_140d921a0(GFxEditTextCharacter* self) {
-    Struct_140d921a0_v1* unk110 = (Struct_140d921a0_v1*)self->unk110;
+    Struct_140d921a0_v1* unk110 = (Struct_140d921a0_v1*)self->textDefinition;
     if (unk110->fontId == 0)
         return nullptr;
     union {
         void* fontResource;
         char v9_room[0x10];
     };  // stackobj: retail rsp0-0x18 next 0x10 room 0x10; sub_140d93e90 touches 0x10 through it
-    GFxResourceBinding_GetResourceData(self->unk120, &fontResource, &unk110->fontHandle);
+    GFxResourceBinding_GetResourceData(self->resourceBinding, &fontResource, &unk110->fontHandle);
     char* result = nullptr;
     if (fontResource) {
         if (((*(unsigned (**)(void*))(*(char**)fontResource + 0x10))(fontResource) & 0xff00) == 0x200) {
@@ -56,9 +56,9 @@ extern "C" GFxFontResource* sub_140d921a0(GFxEditTextCharacter* self) {
                 RefCountImpl_AddRef(logSink);
                 GFxLogBase_LogError_FromSubobject(logSink + 0x18,
                                                   str_ErrorFontIdIsReferringToNonFontResource,
-                                                  ((Struct_140d921a0_unk110*)self->unk110)->fontId,
+                                                  ((Struct_140d921a0_unk110*)self->textDefinition)->fontId,
                                                   *(uint16_t*)self->Id,
-                                                  (((Struct_140d921a0_unk110*)self->unk110)->defaultText & ~3ULL) + 0xc);
+                                                  (((Struct_140d921a0_unk110*)self->textDefinition)->defaultText & ~3ULL) + 0xc);
                 RefCountImpl_Release(logSink);
             }
             result = nullptr;
@@ -69,9 +69,9 @@ extern "C" GFxFontResource* sub_140d921a0(GFxEditTextCharacter* self) {
             RefCountImpl_AddRef(logSink);
             GFxLogBase_LogError_FromSubobject(logSink + 0x18,
                                               str_ErrorResourceForFontIdIsNotFoundInText,
-                                              ((Struct_140d921a0_unk110*)self->unk110)->fontId,
+                                              ((Struct_140d921a0_unk110*)self->textDefinition)->fontId,
                                               *(uint16_t*)self->Id,
-                                              (((Struct_140d921a0_unk110*)self->unk110)->defaultText & ~3ULL) + 0xc);
+                                              (((Struct_140d921a0_unk110*)self->textDefinition)->defaultText & ~3ULL) + 0xc);
             RefCountImpl_Release(logSink);
         }
         result = nullptr;

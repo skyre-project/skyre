@@ -28,7 +28,7 @@ extern "C" char sub_140db9fd0(GASFnCall* self) {
         double fullYear = *p;
         if (resultValue->T >= 5)
             GASValue_DropRefs((unsigned char*)resultValue);
-        *(double*)&resultValue->unk08 = fullYear;
+        *(double*)&resultValue->payload = fullYear;
         resultValue->T = 3;
         return (char)(intptr_t)thisPtr;
     }

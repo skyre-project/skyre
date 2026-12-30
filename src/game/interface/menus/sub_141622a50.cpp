@@ -150,7 +150,7 @@ extern "C" void sub_141622a50(UI_listEntry__OnSale* self /* src: GUESS (medium) 
     }
 after_lookup_20:
     UI_image* elem58 = self->unk58;
-    *(float**)&elem58->unkB0 = icon20;
+    *(float**)&elem58->picture = icon20;
     float defSize = 50.0f;
     float iconWidth = defSize;
     float iconHeight = defSize;
@@ -192,13 +192,13 @@ after_lookup_20:
     }
 
     textElem = self->unk60;
-    if (textElem->unk9C != 2) {
+    if (textElem->alignment != 2) {
         void* cached = textElem->debugText;
         if (cached) {
             GRefCountNTSImpl_Release(cached);
         }
         textElem->debugText = nullptr;
-        textElem->unk9C = 2;
+        textElem->alignment = 2;
     }
 
     IconNode* node2 = g_pListNode_2;
@@ -214,7 +214,7 @@ after_lookup_20:
     }
 after_lookup_23:
     UI_image* elem68 = self->unk68;
-    *(float**)&elem68->unkB0 = icon23;
+    *(float**)&elem68->picture = icon23;
     float badgeHeight = defSize;
     float badgeWidth = defSize;
     if (icon23) {
@@ -228,16 +228,16 @@ after_lookup_23:
     elem68->vf8(&rect);
 
     UI_image* bg = self->unk68;
-    *(unsigned int*)&bg->unk6C = 0x41a00000;
-    *(unsigned int*)&bg->unk74 = 0x41a00000;
-    *(unsigned int*)&bg->unk7C = 0x41a00000;
-    *(unsigned int*)&bg->unk84 = 0x41a00000;
+    *(unsigned int*)&bg->leftBorder = 0x41a00000;
+    *(unsigned int*)&bg->topBorder = 0x41a00000;
+    *(unsigned int*)&bg->rightBorder = 0x41a00000;
+    *(unsigned int*)&bg->bottomBorder = 0x41a00000;
     _ReadWriteBarrier();
     bg = self->unk68;
-    *(unsigned int*)&bg->unk70 = 0x3e99999a;
-    *(unsigned int*)&bg->unk78 = 0x3e99999a;
-    *(unsigned int*)&bg->unk80 = 0x3ecccccd;
-    *(unsigned int*)&bg->unk88 = 0x3e99999a;
+    *(unsigned int*)&bg->leftBorderInPicture = 0x3e99999a;
+    *(unsigned int*)&bg->topBorderInPicture = 0x3e99999a;
+    *(unsigned int*)&bg->rightBorderInPicture = 0x3ecccccd;
+    *(unsigned int*)&bg->bottomBorderInPicture = 0x3e99999a;
 
     *(__m128*)&rect = kVec4_Neg445_15_445_90;
     elem68 = self->unk68;

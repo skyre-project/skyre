@@ -17,8 +17,8 @@ extern "C" GASValue* sub_140d0bc20(GASValue* self, void** str /* src: GUESS (med
     void* v = (*(void* (**)(void*, int))(*(char**)obj + 0x50))(obj, 0x70);
     if (v)
         v = GASCFunctionObject_ctor_16080((void**)v, str, owner);
-    self->unk08 = v;
-    self->unk18 = 0;
-    self->unk10 = 0;
+    self->payload = v;
+    self->weakFlags = 0;
+    self->localFrame = 0;
     return self;
 }

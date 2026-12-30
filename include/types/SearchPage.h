@@ -54,28 +54,28 @@ struct SearchPage : public UI_page {
     // flat union member was: const SearchPage_vtbl* vtbl;                  // classhdr: vtable access
 
     void* unk60;                              // 60
-    void* unk68;                              // 68
+    void* searchText;                         // 68  // src: GUESS (confidence: medium) (typed text, edited by key input and submitted as the search)
     unsigned char _pad_70[0x8];
-    void* unk78;                              // 78
-    uint64_t unk80;                           // 80  std::uint64_t
-    float unk88;                              // 88
+    void* searchTextLength;                   // 78  // src: GUESS (confidence: medium) (length of the typed text, nothing is submitted when zero)
+    uint64_t searchTextCapacity;              // 80  std::uint64_t  // src: GUESS (confidence: medium) (at sixteen or more the text lies on the heap)
+    float textLeft;                           // 88  // src: GUESS (confidence: medium) (left edge of the text, shifted to keep the cursor visible)
     uint32_t unk8C;                           // 8C  std::uint32_t
-    float unk90;                              // 90
+    float textRight;                          // 90  // src: GUESS (confidence: medium) (right edge of the text, shifted together with the left)
     uint32_t unk94;                           // 94  std::uint32_t
-    int32_t unk98;                            // 98  std::int32_t
+    int32_t cursorPosition;                   // 98  std::int32_t  // src: GUESS (confidence: medium) (place in the text where a character is erased)
     unsigned char _pad_9C[0x5];
     uint8_t unkA1;                            // A1  std::uint8_t
     unsigned char _pad_A2[0x6];
     void* unkA8;                              // A8
-    uint32_t unkB0;                           // B0  std::uint32_t
+    uint32_t searchState;                     // B0  std::uint32_t  // src: GUESS (confidence: medium) (one while the Searching text is shown and submitting is refused)
     unsigned char _pad_B4[0x4];
     uint8_t unkB8;                            // B8  std::uint8_t
     unsigned char _pad_B9[0xF];
     void* unkC8;                              // C8
     uint64_t unkD0;                           // D0  std::uint64_t
-    void* unkD8;                              // D8
-    uint8_t unkE0;                            // E0  std::uint8_t
-    bool unkE1;                               // E1
+    void* missingContentPanel;                // D8  // src: GUESS (confidence: medium) (missing content panel, made visible by the toggle)
+    uint8_t hasMissingContent;                // E0  std::uint8_t  // src: GUESS (confidence: medium) (set when the extra button is added, allows the panel)
+    bool isMissingContentShown;               // E1  // src: GUESS (confidence: medium) (toggled by the button and copied to the panel's visibility)
     unsigned char _pad_E2[0x2];
     uint32_t unkE4;                           // E4  std::uint32_t
 
@@ -98,30 +98,30 @@ static_assert(offsetof(SearchPage, left) == 0x0C, "SearchPage layout");
 static_assert(offsetof(SearchPage, top) == 0x10, "SearchPage layout");
 static_assert(offsetof(SearchPage, right) == 0x14, "SearchPage layout");
 static_assert(offsetof(SearchPage, bottom) == 0x18, "SearchPage layout");
-static_assert(offsetof(SearchPage, unk20) == 0x20, "SearchPage layout");
+static_assert(offsetof(SearchPage, viewport) == 0x20, "SearchPage layout");
 static_assert(offsetof(SearchPage, unk28) == 0x28, "SearchPage layout");
 static_assert(offsetof(SearchPage, button3) == 0x30, "SearchPage layout");
 static_assert(offsetof(SearchPage, childrenBegin) == 0x38, "SearchPage layout");
 static_assert(offsetof(SearchPage, childrenEnd) == 0x40, "SearchPage layout");
 static_assert(offsetof(SearchPage, childrenCapacityEnd) == 0x48, "SearchPage layout");
 static_assert(offsetof(SearchPage, unk50) == 0x50, "SearchPage layout");
-static_assert(offsetof(SearchPage, unk58) == 0x58, "SearchPage layout");
+static_assert(offsetof(SearchPage, bottomBar) == 0x58, "SearchPage layout");
 static_assert(offsetof(SearchPage, unk60) == 0x60, "SearchPage layout");
-static_assert(offsetof(SearchPage, unk68) == 0x68, "SearchPage layout");
-static_assert(offsetof(SearchPage, unk78) == 0x78, "SearchPage layout");
-static_assert(offsetof(SearchPage, unk80) == 0x80, "SearchPage layout");
-static_assert(offsetof(SearchPage, unk88) == 0x88, "SearchPage layout");
+static_assert(offsetof(SearchPage, searchText) == 0x68, "SearchPage layout");
+static_assert(offsetof(SearchPage, searchTextLength) == 0x78, "SearchPage layout");
+static_assert(offsetof(SearchPage, searchTextCapacity) == 0x80, "SearchPage layout");
+static_assert(offsetof(SearchPage, textLeft) == 0x88, "SearchPage layout");
 static_assert(offsetof(SearchPage, unk8C) == 0x8C, "SearchPage layout");
-static_assert(offsetof(SearchPage, unk90) == 0x90, "SearchPage layout");
+static_assert(offsetof(SearchPage, textRight) == 0x90, "SearchPage layout");
 static_assert(offsetof(SearchPage, unk94) == 0x94, "SearchPage layout");
-static_assert(offsetof(SearchPage, unk98) == 0x98, "SearchPage layout");
+static_assert(offsetof(SearchPage, cursorPosition) == 0x98, "SearchPage layout");
 static_assert(offsetof(SearchPage, unkA1) == 0xA1, "SearchPage layout");
 static_assert(offsetof(SearchPage, unkA8) == 0xA8, "SearchPage layout");
-static_assert(offsetof(SearchPage, unkB0) == 0xB0, "SearchPage layout");
+static_assert(offsetof(SearchPage, searchState) == 0xB0, "SearchPage layout");
 static_assert(offsetof(SearchPage, unkB8) == 0xB8, "SearchPage layout");
 static_assert(offsetof(SearchPage, unkC8) == 0xC8, "SearchPage layout");
 static_assert(offsetof(SearchPage, unkD0) == 0xD0, "SearchPage layout");
-static_assert(offsetof(SearchPage, unkD8) == 0xD8, "SearchPage layout");
-static_assert(offsetof(SearchPage, unkE0) == 0xE0, "SearchPage layout");
-static_assert(offsetof(SearchPage, unkE1) == 0xE1, "SearchPage layout");
+static_assert(offsetof(SearchPage, missingContentPanel) == 0xD8, "SearchPage layout");
+static_assert(offsetof(SearchPage, hasMissingContent) == 0xE0, "SearchPage layout");
+static_assert(offsetof(SearchPage, isMissingContentShown) == 0xE1, "SearchPage layout");
 static_assert(offsetof(SearchPage, unkE4) == 0xE4, "SearchPage layout");

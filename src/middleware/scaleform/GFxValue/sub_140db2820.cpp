@@ -35,7 +35,7 @@ extern "C" long long sub_140db2820(GASFnCall* self) {
     rbx->T = 5;
     char* p = rdi ? (char*)&rdi->unk48 : (char*)0x68;
     Struct_140db2820_v5* stringNode = (Struct_140db2820_v5*)*(long long*)p;
-    rbx->unk08 = stringNode;
+    rbx->payload = stringNode;
     ++stringNode->unk10;
     return (long long)p;
 }

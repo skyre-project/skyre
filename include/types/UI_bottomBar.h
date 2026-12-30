@@ -62,7 +62,7 @@ static_assert(offsetof(UI_bottomBar, left) == 0x0C, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, top) == 0x10, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, right) == 0x14, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, bottom) == 0x18, "UI_bottomBar layout");
-static_assert(offsetof(UI_bottomBar, unk20) == 0x20, "UI_bottomBar layout");
+static_assert(offsetof(UI_bottomBar, viewport) == 0x20, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, unk28) == 0x28, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, button3) == 0x30, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, childrenBegin) == 0x38, "UI_bottomBar layout");

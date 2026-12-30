@@ -36,7 +36,7 @@ extern "C" void sub_1411af920(Struct_141196a30* pngCtx /* src: GUESS (medium) */
         if (rbx)
             png_write_chunk_data_ad2e0((char*)pngCtx, textValue, rbx);
         if (pngCtx) {
-            unsigned int unk238 = pngCtx->unk238;
+            unsigned int unk238 = pngCtx->crc;
             unsigned char* b = (unsigned char*)&keyBuf;
             b[0] = unk238 >> 24;
             b[1] = unk238 >> 16;

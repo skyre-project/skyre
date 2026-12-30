@@ -214,7 +214,7 @@ extern "C" void sub_1415e5de0(UI_bottomBar* menu /* src: GUESS (medium) */, cons
     (*(void (**)(void*, float*))(*(char**)icon + 0x40))(icon, rc);
     float h = 0.0f;  // src: GUESS (medium) (child height used for the row rect)
     if (*(void**)cont == vtbl_141b59cc8) {
-        if (F_(void*, cont, 0x68)) h = (*(float (**)(void*))(*(char**)cont->unk68 + 0x58))(F_(void*, cont, 0x68));
+        if (F_(void*, cont, 0x68)) h = (*(float (**)(void*))(*(char**)cont->label + 0x58))(F_(void*, cont, 0x68));
         if (F_(void*, cont, 0x70)) h += F_(float, F_(void*, cont, 0x70), 0x14) - F_(float, F_(void*, cont, 0x70), 0xc);
     } else {
         h = (*(float (**)(void*))(*(char**)cont + 0x58))(cont);

@@ -95,7 +95,7 @@ extern "C" unsigned char sub_140d0d0d0(GASValue* self, GASEnvironment* environme
         if (isObjLike(t2))
             return cmpConverted((unsigned char*)object, (char*)environment, false, (unsigned char*)self);
         double rhsNumber = GASValue_ToNumber(object, (char*)environment);
-        double numberValue = *(double*)(long long*)&self->unk08;
+        double numberValue = *(double*)(long long*)&self->payload;
         bool nan1 = Scaleform_GFx_NumberUtil_IsNaN(numberValue) != 0;
         if (nan1) {
             if (Scaleform_GFx_NumberUtil_IsNaN(rhsNumber))
@@ -108,10 +108,10 @@ extern "C" unsigned char sub_140d0d0d0(GASValue* self, GASEnvironment* environme
     }
     case 4:
         if (t2 == 3)
-            return cmpNumber(*(int*)(long long*)&self->unk08, (char*)environment, true, (unsigned char*)object);
+            return cmpNumber(*(int*)(long long*)&self->payload, (char*)environment, true, (unsigned char*)object);
         if (isObjLike(t2))
             return cmpConverted((unsigned char*)object, (char*)environment, false, (unsigned char*)self);
-        return *(int*)(long long*)&self->unk08 == (int)GASValue_ToInt32(object, (char*)environment);
+        return *(int*)(long long*)&self->payload == (int)GASValue_ToInt32(object, (char*)environment);
     case 5: {
         if ((unsigned char)(t2 - 3) <= 1)
             return cmpNumber(GASValue_ToNumber(self, (char*)environment), (char*)environment, true, (unsigned char*)object);
@@ -120,7 +120,7 @@ extern "C" unsigned char sub_140d0d0d0(GASValue* self, GASEnvironment* environme
         if (!isObjLike(t2)) {
             long long otherText;
             GASValue_ToStringImpl(object, &otherText, (long long)environment, -1, 0);
-            Struct_140d0d0d0_v17* unk08 = (Struct_140d0d0d0_v17*)(long long)self->unk08;
+            Struct_140d0d0d0_v17* unk08 = (Struct_140d0d0d0_v17*)(long long)self->payload;
             Struct_140d0d0d0_v18* otherNode = (Struct_140d0d0d0_v18*)otherText;
             int unk10 = unk08->unk10;
             bool result = (char*)unk08 == (char*)otherNode;
@@ -145,16 +145,16 @@ extern "C" unsigned char sub_140d0d0d0(GASValue* self, GASEnvironment* environme
                 eq = t2 == 8;
             }
             if (eq)
-                return (long long)self->unk08 == (long long)object->unk08;
+                return (long long)self->payload == (long long)object->payload;
             return 0;
         }
         return cmpConverted((unsigned char*)self, (char*)environment, true, (unsigned char*)object);
     case 7: {
         if (t2 != 7)
             return 0;
-        long long unk08 = (long long)self->unk08;
-        if (!unk08 || !object->unk08)
-            return unk08 == (long long)object->unk08;
+        long long unk08 = (long long)self->payload;
+        if (!unk08 || !object->payload)
+            return unk08 == (long long)object->payload;
         long long* characterNamePath = GASValue_GetCharacterNamePath(object, (char*)environment);
         long long* otherPath = GASValue_GetCharacterNamePath((GASValue*)self, (char*)environment);
         return *otherPath == *characterNamePath;

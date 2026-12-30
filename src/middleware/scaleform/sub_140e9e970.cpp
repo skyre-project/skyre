@@ -83,13 +83,13 @@ extern "C" long long sub_140e9e970(Struct_140e9e970_a1* glyphCache /* src: GUESS
     char* unk08;
     if ((char*)slot != (char*)unkAD0) {
         do {
-            unk08 = (char*)slot->unk08;
-            if (((unsigned)slot->unk40 & 0xffff3fffu) == textureIndex) {
+            unk08 = (char*)slot->next;
+            if (((unsigned)slot->textureIndexAndState & 0xffff3fffu) == textureIndex) {
                 GFxGlyphSlotQueue_releaseSlot((char*)&glyphCache->slotQueue, slot);
-                slot->unk00->unk08 = slot->unk08;
-                *(char**)(slot->unk08) = (char*)slot->unk00;
-                *(void**)&slot->unk08 = unkAD0->firstSlot;
-                *(void**)&slot->unk00 = unkAD0;
+                slot->prev->next = slot->next;
+                *(char**)(slot->next) = (char*)slot->prev;
+                *(void**)&slot->next = unkAD0->firstSlot;
+                *(void**)&slot->prev = unkAD0;
                 *(char**)(unkAD0->firstSlot) = (char*)slot;
                 unkAD0->firstSlot = (char*)slot;
             }

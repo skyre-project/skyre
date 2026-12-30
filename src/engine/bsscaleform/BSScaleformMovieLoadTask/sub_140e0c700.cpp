@@ -100,17 +100,17 @@ static __forceinline void ReleaseStr(long long h) {
 }
 
 static __forceinline unsigned ReadU16(char* s) {
-    unsigned pos = ((Struct_140d271d0*)s)->unk4C;
-    int avail = ((Struct_140d271d0*)s)->unk50 - (int)pos;
-    ((Struct_140d271d0*)s)->unk29 = 0;
+    unsigned pos = ((Struct_140d271d0*)s)->bufferPosition;
+    int avail = ((Struct_140d271d0*)s)->bufferedSize - (int)pos;
+    ((Struct_140d271d0*)s)->unusedBitCount = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(s, 2);
-        pos = ((Struct_140d271d0*)s)->unk4C;
+        pos = ((Struct_140d271d0*)s)->bufferPosition;
     }
-    char* buf = (char*)((Struct_140d271d0*)s)->unk60;
+    char* buf = (char*)((Struct_140d271d0*)s)->buffer;
     unsigned hi = (unsigned char)buf[pos + 1];
     unsigned lo = (unsigned char)buf[pos];
-    ((Struct_140d271d0*)s)->unk4C = pos + 2;
+    ((Struct_140d271d0*)s)->bufferPosition = pos + 2;
     return (hi << 8) | lo;
 }
 

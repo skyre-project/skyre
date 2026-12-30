@@ -265,8 +265,8 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
             if (prev)
                 *(char**)prev = (char*)next;
             else
-                hull->unk28 = next;
-            --hull->unk30;
+                hull->vertexHead = next;
+            --hull->vertexCount;
 
             Struct_1410fb610_page* page = (Struct_1410fb610_page*)vertRecord->page;
             if (--page->usedCount == 0) {
@@ -275,7 +275,7 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
                 if (pPrev)
                     pPrev->pNext = pNext;
                 else
-                    hull->unk20 = pNext;
+                    hull->vertexPages = pNext;
                 Struct_1410fb610_pNext2* pNext2 = (Struct_1410fb610_pNext2*)page->pNext;
                 if (pNext2)
                     pNext2->pPrev = (char*)page->pPrev;
@@ -292,8 +292,8 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
     if (fPrev)
         *(char**)fPrev = (char*)fNext;
     else
-        hull->unk40 = fNext;
-    --hull->unk48;
+        hull->faceHead = fNext;
+    --hull->faceCount;
 
     Struct_1410fb610_fPage* fPage = (Struct_1410fb610_fPage*)facePtr->fPage;
     if (--fPage->usedCount == 0) {
@@ -302,7 +302,7 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
         if (fpPrev)
             fpPrev->fpNext = fpNext;
         else
-            hull->unk38 = fpNext;
+            hull->facePages = fpNext;
         Struct_1410fb610_fpNext2* fpNext2 = (Struct_1410fb610_fpNext2*)fPage->fpNext;
         if (fpNext2)
             fpNext2->fpPrev = (char*)fPage->fpPrev;

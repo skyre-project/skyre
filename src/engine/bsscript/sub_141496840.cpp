@@ -6,9 +6,9 @@
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
 extern "C" unsigned long long* sub_141496840(Struct_141492010* self /* src: GUESS (high) */, const char* name /* src: GUESS (high) */) {
-    unsigned long long* bucket = (unsigned long long*)self->unk30;  // src: GUESS (medium) bucket table base
+    unsigned long long* bucket = (unsigned long long*)self->memberEntries;  // src: GUESS (medium) bucket table base
     unsigned long long* found = 0;  // src: GUESS (high) first match, null if none
-    unsigned long long* end = &bucket[(self->unk20 >> 2) & 0x3f];  // src: GUESS (medium) one past last bucket
+    unsigned long long* end = &bucket[(self->packedLinkState >> 2) & 0x3f];  // src: GUESS (medium) one past last bucket
     for (; bucket != end; ++bucket) {
         if (found)
             break;

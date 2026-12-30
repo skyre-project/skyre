@@ -9,11 +9,11 @@ extern "C" void operator_delete_sized(char* self, unsigned int size);  // 1415a7
 
 extern "C" char* sub_1413bb690(Struct_141328320* self, char flags /* src: GUESS (medium) */) {
     self->unk00 = bnet_HttpRequest_void_t_vftable;
-    void (*v)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*v)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (v)
-        v(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        v(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)
         operator_delete_sized((char*)self, 0x23040);

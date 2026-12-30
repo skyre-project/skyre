@@ -65,25 +65,25 @@ extern "C" char sub_140904840(Struct_140904840_ctx* ctx /* src: GUESS (medium) *
     Struct_140228200* node = (Struct_140228200*)container->extraLists;  // src: GUESS (medium)
     int removedCount = 0;  // src: GUESS (medium)
     while (node) {
-        if (!node->unk00)
+        if (!node->extraList)
             break;
         PlayerCharacter* globalOwner = g_pPlayer;  // src: GUESS (low)
-        TESForm* formKey = ExtraDataList_GetOwner(node->unk00);  // src: GUESS (medium)
+        TESForm* formKey = ExtraDataList_GetOwner(node->extraList);  // src: GUESS (medium)
         if (container->IsOwnedBy_Impl((char*)globalOwner, (char*)formKey, 1)) {
-            node = node->unk08;
+            node = node->next;
         } else {
-            BaseExtraList* itemKey = (BaseExtraList*)node->unk00;  // src: GUESS (medium)
+            BaseExtraList* itemKey = (BaseExtraList*)node->extraList;  // src: GUESS (medium)
             int itemCount = (short)ExtraDataList_GetCount_648f0(itemKey);  // src: GUESS (medium)
             Struct_140228200* head = (Struct_140228200*)container->extraLists;  // src: GUESS (medium)
             removedCount += itemCount;
             if (itemKey) {
-                Struct_140228200* next = head->unk08;  // src: GUESS (medium)
-                if (next || head->unk00) {
+                Struct_140228200* next = head->next;  // src: GUESS (medium)
+                if (next || head->extraList) {
                     Struct_140228200* cur = (Struct_140228200*)container->extraLists;  // src: GUESS (medium)
                     Struct_140228200* prev = cur;  // src: GUESS (medium)
-                    while ((long long)cur->unk00 != (long long)itemKey) {
+                    while ((long long)cur->extraList != (long long)itemKey) {
                         prev = cur;
-                        cur = cur->unk08;
+                        cur = cur->next;
                         if (!cur) {
                             node = (Struct_140228200*)container->extraLists;
                             goto LABEL_25;
@@ -91,19 +91,19 @@ extern "C" char sub_140904840(Struct_140904840_ctx* ctx /* src: GUESS (medium) *
                     }
                     if (cur == head) {
                         if (next) {
-                            Struct_140228200* detached = head->unk08;  // src: GUESS (medium)
-                            head->unk08 = next->unk08;
-                            head->unk00 = next->unk00;
-                            next->unk08 = 0;
+                            Struct_140228200* detached = head->next;  // src: GUESS (medium)
+                            head->next = next->next;
+                            head->extraList = next->extraList;
+                            next->next = 0;
                             ExtraDataList_dtor_c6f30(detached, 1);
                         } else {
-                            head->unk00 = 0;
+                            head->extraList = 0;
                         }
                         node = (Struct_140228200*)container->extraLists;
                         continue;
                     }
-                    prev->unk08 = cur->unk08;
-                    cur->unk08 = 0;
+                    prev->next = cur->next;
+                    cur->next = 0;
                     ExtraDataList_dtor_c6f30(cur, 1);
                 }
             }

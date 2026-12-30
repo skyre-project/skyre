@@ -27,7 +27,7 @@ extern "C" void sub_140d48740(GFxMovieRoot* self /* src: GUESS (high) */,
     if (index >= self->MouseCursorCount)
         return;
 
-    const Struct_140d48740_entry& entry = ((Struct_140d48740_entry*)&self->unk9C0)[index];
+    const Struct_140d48740_entry& entry = ((Struct_140d48740_entry*)&self->mouseButtons)[index];
     const float x = (entry.x / kTwipsPerPixel - self->ViewOffsetX) / self->ViewScaleX;
     const float y = (entry.y / kTwipsPerPixel - self->ViewOffsetY) / self->ViewScaleY;
 

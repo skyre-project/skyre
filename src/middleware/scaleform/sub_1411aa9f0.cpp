@@ -52,7 +52,7 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* png /* src: GUESS (medium) */, P
         }
     }
     {
-        u8 ct = png->unk256;
+        u8 ct = png->colorType;
         if (ct == 0) {
             if ((unsigned)length != 2) {
                 msg = str_IncorrectTRNSChunkLength;
@@ -61,7 +61,7 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* png /* src: GUESS (medium) */, P
             png_read_data_a18c0(png, pairBuf, 2);
             png_calculate_crc(png, pairBuf, 2);
             u16 grayHigh = pairBuf[0];
-            png->unk24A = 1;
+            png->transparencyCount = 1;
             png->unk2F0 = pairBuf[1] + (grayHigh << 8);
         } else if (ct == 2) {
             if ((unsigned)length != 6) {
@@ -71,7 +71,7 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* png /* src: GUESS (medium) */, P
             png_read_data_a18c0(png, buffer, 6);
             png_calculate_crc(png, buffer, 6);
             u16 redHigh = buffer[0];
-            png->unk24A = 1;
+            png->transparencyCount = 1;
             u16 greenLo = buffer[3];
             png->unk2EA = buffer[1] + (redHigh << 8);
             u16 greenVal = greenLo + (buffer[2] << 8);
@@ -80,7 +80,7 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* png /* src: GUESS (medium) */, P
             png->unk2EE = blueLo + (buffer[4] << 8);
         } else if (ct == 3) {
             if (((u32)png->flags & 2) == 0) png_warning_a16f0(png, str_MissingPLTEBeforeTRNS);
-            if ((unsigned)length <= png->unk248 && (unsigned)length <= 0x100) {
+            if ((unsigned)length <= png->paletteCount && (unsigned)length <= 0x100) {
                 if (!(unsigned)length) {
                     png_warning_a16f0(png, str_ZeroLengthTRNSChunk);
                     png_crc_finish(png, 0);
@@ -88,7 +88,7 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* png /* src: GUESS (medium) */, P
                 }
                 png_read_data_a18c0(png, alphaBuf, length);
                 png_calculate_crc(png, alphaBuf, length);
-                png->unk24A = length;
+                png->transparencyCount = length;
             } else {
                 msg = str_IncorrectTRNSChunkLength;
                 goto warn_skip;
@@ -100,10 +100,10 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* png /* src: GUESS (medium) */, P
     }
 LABEL_23:
     if (!png_crc_finish(png, 0)) {
-        png_set_tRNS(png, info, alphaBuf, (u16)png->unk24A, ((Struct_1411aa9f0_a1*)png)->unk2E8);
+        png_set_tRNS(png, info, alphaBuf, (u16)png->transparencyCount, ((Struct_1411aa9f0_a1*)png)->unk2E8);
         return;
     }
-    png->unk24A = 0;
+    png->transparencyCount = 0;
     return;
 warn_skip:
     png_warning_a16f0(png, msg);

@@ -6,14 +6,14 @@ typedef void* (*sub_cb_t)(void*);
 extern "C" void* sub_1412ac430(Struct_1412817b0* a) {
     void* r = 0;
     try {
-        sub_cb_t f = *(sub_cb_t*)&a->unk88;
+        sub_cb_t f = *(sub_cb_t*)&a->answerDeleter;
         if (f)
-            f(a->unk80);
-        a->unk80 = 0;
-        sub_cb_t g = *(sub_cb_t*)&a->unk10;
+            f(a->answer);
+        a->answer = 0;
+        sub_cb_t g = *(sub_cb_t*)&a->functionDeleter;
         if (g)
-            r = g(a->unk08);
-        a->unk08 = 0;
+            r = g(a->function);
+        a->function = 0;
     } catch (...) {
         throw;
     }

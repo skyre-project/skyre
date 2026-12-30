@@ -64,16 +64,16 @@ extern "C" void sub_140e0d0c0(GFxLoadProcess* process /* src: GUESS (medium) */,
 
     unsigned short version = hdr->version;
 
-    unsigned pos = stream->unk4C;
-    int avail = stream->unk50 - (int)pos;
-    stream->unk29 = 0;
+    unsigned pos = stream->bufferPosition;
+    int avail = stream->bufferedSize - (int)pos;
+    stream->unusedBitCount = 0;
     if (avail < 4) {
         GFxStream_PopulateBuffer(stream, 4);
-        pos = stream->unk4C;
+        pos = stream->bufferPosition;
     }
-    unsigned char* buf = (unsigned char*)stream->unk60;
+    unsigned char* buf = (unsigned char*)stream->buffer;
     unsigned gradId = ((unsigned)buf[pos + 3] << 24) | ((unsigned)buf[pos + 2] << 16) | ((unsigned)buf[pos + 1] << 8) | (unsigned)buf[pos];
-    stream->unk4C = pos + 4;
+    stream->bufferPosition = pos + 4;
 
     unsigned short format = GFxLoadProcess_ReadU16((char*)process);
     unsigned short targetWidth = GFxLoadProcess_ReadU16((char*)process);
@@ -91,16 +91,16 @@ extern "C" void sub_140e0d0c0(GFxLoadProcess* process /* src: GUESS (medium) */,
         Struct_140d271d0* s2 = (Struct_140d271d0*)(char*)process->pAltStream;
         if (!s2)
             s2 = (Struct_140d271d0*)fallbackStream;
-        unsigned pos2 = s2->unk4C;
-        int avail2 = s2->unk50 - (int)pos2;
-        s2->unk29 = 0;
+        unsigned pos2 = s2->bufferPosition;
+        int avail2 = s2->bufferedSize - (int)pos2;
+        s2->unusedBitCount = 0;
         if (avail2 < 1) {
             GFxStream_PopulateBuffer1((char*)s2);
-            pos2 = s2->unk4C;
+            pos2 = s2->bufferPosition;
         }
-        unsigned char* buf2 = (unsigned char*)s2->unk60;
+        unsigned char* buf2 = (unsigned char*)s2->buffer;
         flags = buf2[pos2];
-        s2->unk4C = pos2 + 1;
+        s2->bufferPosition = pos2 + 1;
     } else {
         flags = 1;
     }

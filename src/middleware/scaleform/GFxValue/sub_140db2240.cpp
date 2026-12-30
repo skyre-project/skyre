@@ -68,7 +68,7 @@ extern "C" long long sub_140db2240(GASFnCall* fnCall) {
             if (emptyResult->T >= 5) GASValue_DropRefs(emptyResult);
             emptyResult->T = 5;
             Struct_140db2240_result* result = (Struct_140db2240_result*)*(int64_t*)&unkF0->Builtins;
-            emptyResult->unk08 = result;
+            emptyResult->payload = result;
             ++result->unk10;
             return (long long)result;
         }
@@ -82,7 +82,7 @@ extern "C" long long sub_140db2240(GASFnCall* fnCall) {
     if (resultValue->T >= 5) GASValue_DropRefs(resultValue);
     resultValue->T = 5;
     Struct_140db2240_result* result = (Struct_140db2240_result*)substring->unk00;
-    resultValue->unk08 = substring->unk00;
+    resultValue->payload = substring->unk00;
     ++result->unk10;
     Struct_140db2240_v18* v18 = (Struct_140db2240_v18*)substringHolder;
     if ((v18->unk10)-- == 1)

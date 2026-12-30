@@ -74,7 +74,7 @@ extern "C" long long sub_140586cf0(MarketplaceContentRecord* self /* src: GUESS 
 
     MarketplaceContent_UpdateFromUserContent(rec, self);
     Holder holder;  // src: GUESS (medium) RAII temp, dtor releases d
-    const char* str3 = (const char*)rec->unk20;  // src: GUESS (medium) record string
+    const char* str3 = (const char*)rec->contentIdText;  // src: GUESS (medium) record string
     if (!str3) str3 = str_Empty_19;
     BSStr key3;  // src: GUESS (low) string key for dispatch
     key3.p = 0;

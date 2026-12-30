@@ -200,7 +200,7 @@ struct GFxMovieRoot {
     GFxSprite* pLevel0Movie;                  // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
     GFxMovieDefImpl* pLevel0Def;              // 60  // src: SCALEFORM_SDK (type)
     uint64_t RootMovieDefNodes;               // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
-    void* unk70;                              // 70
+    void* firstMovieDefNode;                  // 70  // src: GUESS (confidence: medium) (first node of the root movie definitions, list loops start here)
     uint64_t Viewport_BufferWidth;            // 78  // src: SCALEFORM_SDK +0x78 (old: unk78)
     int32_t Viewport_Left;                    // 80  // src: SCALEFORM_SDK +0x80 (old: unk80)
     int32_t Viewport_Top;                     // 84  // src: SCALEFORM_SDK +0x84 (old: unk84)
@@ -224,9 +224,9 @@ struct GFxMovieRoot {
     uint64_t SafeRect;                        // D8  // src: SCALEFORM_SDK +0xD8 (old: unkD8)
     uint64_t SafeRect_Right;                  // E0  // src: SCALEFORM_SDK +0xE0 (old: unkE0)
     uint64_t ViewportMatrix_M_;               // E8  // src: SCALEFORM_SDK +0xE8 (old: unkE8)
-    uint64_t unkF0;                           // F0
-    float unkF8;                              // F8
-    float unkFC;                              // FC
+    uint64_t viewportTranslateX;              // F0  // src: GUESS (confidence: medium) (matrix part set to minus the left of the visible rectangle)
+    float viewportScaleY;                     // F8  // src: GUESS (confidence: medium) (matrix part set to one, then scaled by the viewport height)
+    float viewportTranslateY;                 // FC  // src: GUESS (confidence: medium) (matrix part set to minus the top of the visible rectangle)
     GMatrix3DNewable* pPerspectiveMatrix3D;   // 100  // src: SCALEFORM_SDK (type)
     GMatrix3DNewable* pViewMatrix3D;          // 108  // src: SCALEFORM_SDK (type)
     float ScreenToWorld_Sx;                   // 110  // src: SCALEFORM_SDK +0x110 (old: unk110)
@@ -264,10 +264,10 @@ struct GFxMovieRoot {
     uint64_t unk9A8;                          // 9A8
     uint64_t unk9B0;                          // 9B0
     uint64_t unk9B8;                          // 9B8
-    uint64_t unk9C0;                          // 9C0
-    uint32_t unk9C8;                          // 9C8
+    uint64_t mouseButtons;                    // 9C0  // src: GUESS (confidence: medium) (button state of the first mouse, old state beside it)
+    uint32_t mouseX;                          // 9C8  // src: GUESS (confidence: medium) (position X of the first mouse, compared for movement)
     unsigned char _pad_9CC[0x8];
-    uint8_t unk9D4;                           // 9D4
+    uint8_t mouseStateFlags;                  // 9D4  // src: GUESS (confidence: medium) (bits of the first mouse, one tells that it moved)
     unsigned char _pad_9D5[0x3];
     uint64_t unk9D8;                          // 9D8
     uint64_t unk9E0;                          // 9E0
@@ -297,7 +297,7 @@ struct GFxMovieRoot {
     uint32_t ControllerCount;                 // A6C  // src: SCALEFORM_SDK +0xA6C (old: unkA6C)
     uint64_t UserData;                        // A70  // src: SCALEFORM_SDK +0xA70 (old: unkA70)
     uint64_t pASMouseListener;                // A78  // src: SCALEFORM_SDK +0xA78 (old: unkA78)
-    void* unkA80;                             // A80
+    void* keyboardStates;                     // A80  // src: GUESS (confidence: medium) (four keyboard states in a row, reset and given a listener)
     unsigned char _pad_A88[0x1A18];
     GASGlobalContext* pGlobalContext;         // 24A0  // src: SCALEFORM_SDK (type)
     void* pRetValHolder;                      // 24A8  // src: SCALEFORM_SDK +0x24A8 (old: unk24A8)
@@ -322,8 +322,8 @@ struct GFxMovieRoot {
     uint64_t unk2558;                         // 2558
     uint64_t unk2560;                         // 2560
     uint64_t unk2568;                         // 2568
-    uint64_t unk2570;                         // 2570
-    void* unk2578;                            // 2578
+    uint64_t actionListHead;                  // 2570  // src: GUESS (confidence: low) (first entry of one of the action queue's lists)
+    void* lastInsertedAction;                 // 2578  // src: GUESS (confidence: low) (new entries are linked in behind this one, then replace it)
     uint64_t unk2580;                         // 2580
     uint64_t unk2588;                         // 2588
     uint64_t unk2590;                         // 2590
@@ -336,7 +336,7 @@ struct GFxMovieRoot {
     unsigned char _pad_25BC[0x4];
     void* ActionQueue_pHeap;                  // 25C0  // src: SCALEFORM_SDK +0x25C0 (old: unk25C0)
     void* PreDisplayList;                     // 25C8  // src: SCALEFORM_SDK +0x25C8 (old: unk25C8)
-    uint64_t unk25D0;                         // 25D0
+    uint64_t preDisplayCount;                 // 25D0  // src: GUESS (confidence: medium) (loop bound for the pre display list)
     uint64_t unk25D8;                         // 25D8
     uint32_t Flags;                           // 25E0  // src: SCALEFORM_SDK +0x25E0 (old: unk25E0)
     unsigned char _pad_25E4[0x4];
@@ -354,7 +354,7 @@ struct GFxMovieRoot {
     uint32_t LastIntervalTimerId;             // 2640  // src: SCALEFORM_SDK +0x2640 (old: unk2640)
     unsigned char _pad_2644[0x504];
     uint32_t FocusGroupsCnt;                  // 2B48  // src: SCALEFORM_SDK +0x2B48 (old: unk2B48)
-    uint32_t unk2B4C;                         // 2B4C
+    uint32_t controllerFocusGroups;           // 2B4C  // src: GUESS (confidence: medium) (byte per controller giving the number of its focus group)
     unsigned char _pad_2B50[0x4];
     uint32_t unk2B54;                         // 2B54
     unsigned char _pad_2B58[0x8];
@@ -411,7 +411,7 @@ static_assert(offsetof(GFxMovieRoot, MovieLevels_Policy_Capacity) == 0x50, "GFxM
 static_assert(offsetof(GFxMovieRoot, pLevel0Movie) == 0x58, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, pLevel0Def) == 0x60, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, RootMovieDefNodes) == 0x68, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unk70) == 0x70, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, firstMovieDefNode) == 0x70, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, Viewport_BufferWidth) == 0x78, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, Viewport_Left) == 0x80, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, Viewport_Top) == 0x84, "GFxMovieRoot layout");
@@ -435,9 +435,9 @@ static_assert(offsetof(GFxMovieRoot, VisibleFrameRect_Bottom) == 0xD4, "GFxMovie
 static_assert(offsetof(GFxMovieRoot, SafeRect) == 0xD8, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, SafeRect_Right) == 0xE0, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, ViewportMatrix_M_) == 0xE8, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unkF0) == 0xF0, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unkF8) == 0xF8, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unkFC) == 0xFC, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, viewportTranslateX) == 0xF0, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, viewportScaleY) == 0xF8, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, viewportTranslateY) == 0xFC, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, pPerspectiveMatrix3D) == 0x100, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, pViewMatrix3D) == 0x108, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, ScreenToWorld_Sx) == 0x110, "GFxMovieRoot layout");
@@ -467,9 +467,9 @@ static_assert(offsetof(GFxMovieRoot, BackgroundColor) == 0x9A0, "GFxMovieRoot la
 static_assert(offsetof(GFxMovieRoot, unk9A8) == 0x9A8, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk9B0) == 0x9B0, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk9B8) == 0x9B8, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unk9C0) == 0x9C0, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unk9C8) == 0x9C8, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unk9D4) == 0x9D4, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, mouseButtons) == 0x9C0, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, mouseX) == 0x9C8, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, mouseStateFlags) == 0x9D4, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk9D8) == 0x9D8, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk9E0) == 0x9E0, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk9E8) == 0x9E8, "GFxMovieRoot layout");
@@ -492,7 +492,7 @@ static_assert(offsetof(GFxMovieRoot, MouseCursorCount) == 0xA68, "GFxMovieRoot l
 static_assert(offsetof(GFxMovieRoot, ControllerCount) == 0xA6C, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, UserData) == 0xA70, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, pASMouseListener) == 0xA78, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unkA80) == 0xA80, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, keyboardStates) == 0xA80, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, pGlobalContext) == 0x24A0, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, pRetValHolder) == 0x24A8, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, ExternalIntfRetVal_T) == 0x24B0, "GFxMovieRoot layout");
@@ -513,8 +513,8 @@ static_assert(offsetof(GFxMovieRoot, unk2550) == 0x2550, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk2558) == 0x2558, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk2560) == 0x2560, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk2568) == 0x2568, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unk2570) == 0x2570, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unk2578) == 0x2578, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, actionListHead) == 0x2570, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, lastInsertedAction) == 0x2578, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk2580) == 0x2580, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk2588) == 0x2588, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk2590) == 0x2590, "GFxMovieRoot layout");
@@ -525,7 +525,7 @@ static_assert(offsetof(GFxMovieRoot, ActionQueue_CurrentSessionId) == 0x25B0, "G
 static_assert(offsetof(GFxMovieRoot, ActionQueue_LastSessionId) == 0x25B8, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, ActionQueue_pHeap) == 0x25C0, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, PreDisplayList) == 0x25C8, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unk25D0) == 0x25D0, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, preDisplayCount) == 0x25D0, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk25D8) == 0x25D8, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, Flags) == 0x25E0, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, TopmostLevelCharacters) == 0x25E8, "GFxMovieRoot layout");
@@ -541,7 +541,7 @@ static_assert(offsetof(GFxMovieRoot, IntervalTimers_Size) == 0x2630, "GFxMovieRo
 static_assert(offsetof(GFxMovieRoot, IntervalTimers_Policy_Capacity) == 0x2638, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, LastIntervalTimerId) == 0x2640, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, FocusGroupsCnt) == 0x2B48, "GFxMovieRoot layout");
-static_assert(offsetof(GFxMovieRoot, unk2B4C) == 0x2B4C, "GFxMovieRoot layout");
+static_assert(offsetof(GFxMovieRoot, controllerFocusGroups) == 0x2B4C, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, unk2B54) == 0x2B54, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, pPlayListHead) == 0x2B60, "GFxMovieRoot layout");
 static_assert(offsetof(GFxMovieRoot, pPlayListOptHead) == 0x2B68, "GFxMovieRoot layout");

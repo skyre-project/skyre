@@ -71,9 +71,9 @@ extern "C" void sub_140dcf4b0(GASFnCall* fnCall) {
             GASValue_SetAsObject((char*)fnCall->Result, (char*)arrayObject);
             f.vt = GFxStaticTextSnapshotData_GlyphVisitor_vftable;
             if (arrayObject) {
-                unsigned int unk10 = arrayObject->unk10;
+                unsigned int unk10 = arrayObject->refCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    arrayObject->unk10 = unk10 - 1;
+                    arrayObject->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)arrayObject);
                 }
             }

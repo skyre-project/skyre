@@ -77,11 +77,11 @@ extern "C" long long* sub_1415f5fa0(s64* out /* src: GUESS (medium) */) {
     }
     *out = (long long)record;
     // +0x9C flag: reset the cached handle at +0xD8 once
-    if ((int)record->unk9C != 1) {
+    if ((int)record->alignment != 1) {
         DebugText* cached = record->debugText;  // src: GUESS (low)
         if (cached) GRefCountNTSImpl_Release(cached);
         record->debugText = 0;
-        record->unk9C = 1;
+        record->alignment = 1;
     }
     Struct_1415f5fa0_target* target = (Struct_1415f5fa0_target*)(*out);  // src: GUESS (low)
     // +0xA8 float compared against a constant; reset when it differs
@@ -93,11 +93,11 @@ extern "C" long long* sub_1415f5fa0(s64* out /* src: GUESS (medium) */) {
     }
     UI_Text3* target2 = (UI_Text3*)(*out);  // src: GUESS (low)
     // +0xE0 byte flag: release cached handle and clear the flag
-    if (target2->unkE0) {
+    if (target2->isUpperCase) {
         DebugText* cached = target2->debugText;  // src: GUESS (low)
         if (cached) GRefCountNTSImpl_Release(cached);
         target2->debugText = 0;
-        target2->unkE0 = 0;
+        target2->isUpperCase = 0;
     }
     Struct_1415f5fa0_target* target3 = (Struct_1415f5fa0_target*)(*out);  // src: GUESS (low)
     rect = *(const Rect*)kVec4_1420_1730_1920_1820;

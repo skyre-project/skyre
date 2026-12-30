@@ -188,7 +188,7 @@ extern "C" void LoadOrder_RefreshList(LoadOrder* self);  // 1415f8a10
 void LoadOrder::ToggleModEnabled() {
     SKD_FN(1415f6d60);
     // bail out while the flag at 0x70 is set
-    if (this->unk70)
+    if (this->focusedPart)
         return;
     LoadOrderBox* container = this->loadOrderBox;  // src: GUESS (low)
     unsigned index = container->selectedIndex;  // src: GUESS (medium)
@@ -212,10 +212,10 @@ void LoadOrder::ToggleModEnabled() {
         Struct_1415f6d60_modData* refreshedData = entry->modData;  // src: GUESS (low)
         const char* stateKey = (refreshedData->enabled == 0) ? str_EnableMod : str_DisableMod;  // src: GUESS (medium)
         u64* internedState = StringInternMap_GetOrInsert(stateKey);  // src: GUESS (medium)
-        UI_bottomBar_SetButtonText(this->unk58, 5u, internedState);
-        char* uiObj = ((Struct_1415f6d60_unk58*)this->unk58)->unk70;  // src: GUESS (low)
+        UI_bottomBar_SetButtonText(this->bottomBar, 5u, internedState);
+        char* uiObj = ((Struct_1415f6d60_unk58*)this->bottomBar)->unk70;  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)uiObj + 0xb0))(uiObj);
-        Struct_1415eeeb0* notifyTarget = (Struct_1415eeeb0*)(this->unk60);  // src: GUESS (low)
+        Struct_1415eeeb0* notifyTarget = (Struct_1415eeeb0*)(this->pageHost);  // src: GUESS (low)
         if (notifyTarget)
             LoadOrder_RenameMod(notifyTarget, entry->modData);
         ((void (*)(unsigned, void*))SendMarketplaceEvent_c1cc0)(3u, str_UIMenuOK);
@@ -319,7 +319,7 @@ long long LoadOrder::RefreshModStateTags() {
 // Resets the load-order entry state, looks up the current entry's text/flags, pushes them to the UI object, then tail-calls a vfunc.
 long long LoadOrder::UpdateSelectedEntryInfo() {
     SKD_FN(1415f7c00);
-    this->unk70 = 0;
+    this->focusedPart = 0;
     LoadOrderBox_ResetSelection(this->loadOrderBox);
     LoadOrderBox* list = this->loadOrderBox;  // src: GUESS (low)
     char** items = (char**)list->entries.data;  // src: GUESS (low)
@@ -344,14 +344,14 @@ long long LoadOrder::UpdateSelectedEntryInfo() {
             ++len;
         while (entryText[len]);
         std_string_assign_0d1b0(textBuf, entryText, len);
-        this->unk98->SetContent(textBuf, (char**)&label, true, entry->unkA0->unkD5);
+        this->descriptionBox->SetContent(textBuf, (char**)&label, true, entry->unkA0->unkD5);
     }
     this->vf11();
-    UI_bottomBar_HideButton((char*)this->unk58, (void*)4);
-    UI_bottomBar_HideButton((char*)this->unk58, nullptr);
-    UI_bottomBar_HideButton((char*)this->unk58, (void*)1);
-    UI_bottomBar_HideButton((char*)this->unk58, (void*)5);
-    char* obj = ((Struct_1415f6d60_unk58*)this->unk58)->unk70;  // src: GUESS (low)
+    UI_bottomBar_HideButton((char*)this->bottomBar, (void*)4);
+    UI_bottomBar_HideButton((char*)this->bottomBar, nullptr);
+    UI_bottomBar_HideButton((char*)this->bottomBar, (void*)1);
+    UI_bottomBar_HideButton((char*)this->bottomBar, (void*)5);
+    char* obj = ((Struct_1415f6d60_unk58*)this->bottomBar)->unk70;  // src: GUESS (low)
     return (*(long long (**)(void*))(*(char**)obj + 0xb0))(obj);
 }
 
@@ -368,19 +368,19 @@ void* LoadOrder::Initialize(MenuPageHost* parent /* src: GUESS (low) */) {
     Opaque_1415f7d60_a3Unset* a3Unset;  // src: GUESS (low)
     V4 rect;  // src: GUESS (medium)
 
-    this->unk60 = parent;
+    this->pageHost = parent;
     loadOrderBox = 0;
-    this->unk70 = 0;
-    *(unsigned short*)&this->unk88 = 0;
-    UI_bottomBar_Initialize(this->unk58, parent);
-    UI_bottomBar_Initialize(this->unkA8, parent);
+    this->focusedPart = 0;
+    *(unsigned short*)&this->isMovingEntry = 0;
+    UI_bottomBar_Initialize(this->bottomBar, parent);
+    UI_bottomBar_Initialize(this->movingBottomBar, parent);
     this->vf11();
     layoutHeight = (((Struct_1415f7d60_DAT_1420db8b0*)g_MenuManager_UpdateViewportLayout_vector_6)->unk08 + 1.0f) * 2160.0f;
     *(unsigned long long*)&this->left = 0;
     this->right = 3840.0f;
     this->bottom = layoutHeight;
-    this->unkA0->InitLayout();
-    storageBar = this->unkA0;
+    this->storageBar->InitLayout();
+    storageBar = this->storageBar;
     barY = storageBar->top;
     barDelta = 1730.0f - barY;
     storageBar->top = barY + barDelta;
@@ -394,7 +394,7 @@ void* LoadOrder::Initialize(MenuPageHost* parent /* src: GUESS (low) */) {
     } else {
         descBox = 0;
     }
-    this->unk98 = descBox;
+    this->descriptionBox = descBox;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     loadOrderBoxMem = (LoadOrderBox*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);

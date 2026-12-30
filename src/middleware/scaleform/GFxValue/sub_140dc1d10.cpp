@@ -40,9 +40,9 @@ extern "C" void sub_140dc1d10(GASMouseCtorFunction* self, GASStringContext* stri
             listenersArray->unk10 = ((unsigned int)listenersArray->unk10 + 1) & 0x8FFFFFFF;
             reloadedListenersArray = (GVClass_141a2c670*)self->pListenersArray;
             if (reloadedListenersArray) {
-                unk10 = reloadedListenersArray->unk10;
+                unk10 = reloadedListenersArray->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    reloadedListenersArray->unk10 = unk10 - 1;
+                    reloadedListenersArray->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)reloadedListenersArray);
                 }
             }
@@ -50,9 +50,9 @@ extern "C" void sub_140dc1d10(GASMouseCtorFunction* self, GASStringContext* stri
         } else {
             reloadedListenersArray = (GVClass_141a2c670*)self->pListenersArray;
             if (reloadedListenersArray) {
-                unk10 = reloadedListenersArray->unk10;
+                unk10 = reloadedListenersArray->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    reloadedListenersArray->unk10 = unk10 - 1;
+                    reloadedListenersArray->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)reloadedListenersArray);
                 }
             }

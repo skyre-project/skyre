@@ -57,7 +57,7 @@ extern "C" void sub_140da6e50(GASFnCall* fnCall) {
 
     GASValue* result = fnCall->Result;
     GASValue_DropRefs((unsigned char*)result);
-    *(unsigned char*)&result->unk08 = unk08;
+    *(unsigned char*)&result->payload = unk08;
     result->T = 2;
 
     char* cursor = (char*)vals + sizeof(vals);

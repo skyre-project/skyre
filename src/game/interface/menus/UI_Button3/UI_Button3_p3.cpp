@@ -58,11 +58,11 @@ struct Child {
 // this->vslot(0x40)(&newRect{leftEdge, y0=+0x10, leftEdge+pad+pref+10.0, y1=+0x18}).
 void UI_Button3::SetText(const char* text /* src: GUESS (high) */) {
     SKD_FN(1415f2210);
-    Child*& childSlot = *(Child**)&this->unk68;  // src: GUESS (medium) (child text widget slot)
+    Child*& childSlot = *(Child**)&this->label;  // src: GUESS (medium) (child text widget slot)
     if (childSlot == 0) {
         Child* c = new Child((char*)this);  // src: GUESS (medium) (newly created child widget)
         childSlot = c;
-        this->SetState(this->unk64);
+        this->SetState(this->state);
     }
     UIComponent_SetLabelText((UI_Text*)childSlot, text);
     float pref = ((float (*)(void*))(*(void***)childSlot)[0x58 / 8])(childSlot);  // src: GUESS (medium) (preferred size of child)

@@ -60,7 +60,7 @@ struct UI_page : public UI_element {
 
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    void* unk58;                              // 58
+    void* bottomBar;                          // 58  // src: GUESS (confidence: medium) (the page's setup creates a bottom bar and keeps it here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD UI_page* Construct();                    // sub_1415f29d0
@@ -77,11 +77,11 @@ static_assert(offsetof(UI_page, left) == 0x0C, "UI_page layout");
 static_assert(offsetof(UI_page, top) == 0x10, "UI_page layout");
 static_assert(offsetof(UI_page, right) == 0x14, "UI_page layout");
 static_assert(offsetof(UI_page, bottom) == 0x18, "UI_page layout");
-static_assert(offsetof(UI_page, unk20) == 0x20, "UI_page layout");
+static_assert(offsetof(UI_page, viewport) == 0x20, "UI_page layout");
 static_assert(offsetof(UI_page, unk28) == 0x28, "UI_page layout");
 static_assert(offsetof(UI_page, button3) == 0x30, "UI_page layout");
 static_assert(offsetof(UI_page, childrenBegin) == 0x38, "UI_page layout");
 static_assert(offsetof(UI_page, childrenEnd) == 0x40, "UI_page layout");
 static_assert(offsetof(UI_page, childrenCapacityEnd) == 0x48, "UI_page layout");
 static_assert(offsetof(UI_page, unk50) == 0x50, "UI_page layout");
-static_assert(offsetof(UI_page, unk58) == 0x58, "UI_page layout");
+static_assert(offsetof(UI_page, bottomBar) == 0x58, "UI_page layout");

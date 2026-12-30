@@ -115,12 +115,12 @@ __forceinline void SetBtnFlag(char* btn, bool val) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */, const char* caption /* src: GUESS (low) */, void*** newItems /* src: GUESS (low) */) {
     if ((uintptr_t)((char*)newItems[1] - (char*)newItems[0]) < 8) {
-        UIComponent_SetLabelText((char*)pageRoot->unkA8, caption);
+        UIComponent_SetLabelText((char*)pageRoot->titleText, caption);
         return;
     }
 
-    pageRoot->unk70 = 1;
-    Struct_141615970_grid* grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
+    pageRoot->isFillingList = 1;
+    Struct_141615970_grid* grid = (Struct_141615970_grid*)*(char**)&pageRoot->resultList;
     int curCount = (char**)grid->itemsEnd - (char**)grid->items;
     void** inEnd = newItems[1];
     void** inBegin = newItems[0];
@@ -140,7 +140,7 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
                         char* item2 = ((char**)grid->items)[(int)i];
                         (*(void (**)(char*))(*(char**)item2 + 0x70))(item2);
                         inBegin = newItems[0];
-                        grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
+                        grid = (Struct_141615970_grid*)*(char**)&pageRoot->resultList;
                     }
                 }
                 ++i;
@@ -194,7 +194,7 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
                         (*(void (**)(char*))(*(char**)item + 0x70))((char*)item);
                         char* item2 = ((char**)grid->items)[(int)i];
                         (*(void (**)(char*))(*(char**)item2 + 0x70))(item2);
-                        grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
+                        grid = (Struct_141615970_grid*)*(char**)&pageRoot->resultList;
                         inBegin = newItems[0];
                     }
                 }
@@ -207,7 +207,7 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
         if (idx < (size_t)(inEnd - inBegin)) {
             do {
                 Opaque_141615970_elemData* elemData = (Opaque_141615970_elemData*)inBegin[idx];
-                Struct_141615970_parent* parent = (Struct_141615970_parent*)*(char**)&pageRoot->unk68;
+                Struct_141615970_parent* parent = (Struct_141615970_parent*)*(char**)&pageRoot->resultList;
                 char* newElem = (char*)new GridElem(((char*)parent), (void*)elemData);
                 unsigned long long elemVal = (unsigned long long)newElem;
                 (*(void (**)(char*))(*(char**)newElem + 0x70))(newElem);
@@ -227,7 +227,7 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
         size_t i = 0;
         if (newCount != 0) {
             do {
-                grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
+                grid = (Struct_141615970_grid*)*(char**)&pageRoot->resultList;
                 if ((int)i >= 0) {
                     char** items = (char**)grid->items;
                     size_t cnt = (char**)grid->itemsEnd - items;
@@ -245,12 +245,12 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
         }
     }
 
-    InfiniteList_SetFocusedIndex((char*)pageRoot->unk68, 0);
+    InfiniteList_SetFocusedIndex((char*)pageRoot->resultList, 0);
 
-    OffsetData off = *(OffsetData*)&pageRoot->unk80;
-    sub_1416134c0((GridContainer*)pageRoot->unk68, 0.001f, off.v);
+    OffsetData off = *(OffsetData*)&pageRoot->scrollOffset;
+    sub_1416134c0((GridContainer*)pageRoot->resultList, 0.001f, off.v);
 
-    grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
+    grid = (Struct_141615970_grid*)*(char**)&pageRoot->resultList;
     intptr_t sel = grid->sel;
     if ((int)sel >= 0) {
         char** items = (char**)grid->items;
@@ -258,7 +258,7 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
         if ((size_t)sel < cnt) {
             char* selItem = items[sel];
             (*(void (**)(char*, bool))(*(char**)selItem + 0x78))(selItem, true);
-            grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
+            grid = (Struct_141615970_grid*)*(char**)&pageRoot->resultList;
         }
     }
 
@@ -266,15 +266,15 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
     grid->unk84 = 0xC3AF0000;
     grid->unk88 = 0x442C8000;
 
-    SetBtnFlag((char*)pageRoot->unkE0, false);
+    SetBtnFlag((char*)pageRoot->upArrow, false);
 
-    Struct_141615970_g2* finalGrid = (Struct_141615970_g2*)*(char**)&pageRoot->unk68;
+    Struct_141615970_g2* finalGrid = (Struct_141615970_g2*)*(char**)&pageRoot->resultList;
     size_t finalItems = (char**)finalGrid->itemsEnd - (char**)finalGrid->itemsBegin;
     size_t rows = (finalItems - 1) >> 2;
     bool moreRows = (float)rows > 3.0f;
 
-    SetBtnFlag((char*)pageRoot->unkD0, moreRows);
+    SetBtnFlag((char*)pageRoot->downArrow, moreRows);
 
-    UIComponent_SetLabelText((char*)pageRoot->unkA8, caption);
-    pageRoot->unk70 = 0;
+    UIComponent_SetLabelText((char*)pageRoot->titleText, caption);
+    pageRoot->isFillingList = 0;
 }

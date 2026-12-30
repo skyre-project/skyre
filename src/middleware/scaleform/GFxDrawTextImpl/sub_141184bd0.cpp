@@ -75,7 +75,7 @@ __forceinline long dec_ref(long long p /* src: GUESS (low) */) {
 
 // sub_141184bd0: builds two smart-ptr temps, runs e00970/e50030/dffb60/e45180 sequence, then releases refcounted temps.
 extern "C" long long sub_141184bd0(GFxDrawTextImpl* self, unsigned char mode /* src: GUESS (low) */, void* rangeStart /* src: GUESS (low) */, void* rangeEnd /* src: GUESS (low) */) {
-    long long src = (long long)self->unk60;  // src: GUESS (medium)
+    long long src = (long long)self->heap;  // src: GUESS (medium)
     Blk b;  // src: GUESS (medium)
     b.v8 = 1;
     ((void (*)(long long* out, long long src))GFxValue_ctor_fcc30)(&b.v9, src);
@@ -87,8 +87,8 @@ extern "C" long long sub_141184bd0(GFxDrawTextImpl* self, unsigned char mode /* 
     b.v15 = 0;
     b.v16 = 0;
     GFxTextFormat_SetUnderline(&b, mode);
-    ((void (*)(char*, void*, void*, void*))GFxTextDocView_SetTextFormat)((char*)self->unk18, &b, rangeStart, rangeEnd);
-    BSScaleformTextFieldData* owner = ((BSScaleformTextFieldData*)self->unk18);  // src: GUESS (low)
+    ((void (*)(char*, void*, void*, void*))GFxTextDocView_SetTextFormat)((char*)self->docView, &b, rangeStart, rangeEnd);
+    BSScaleformTextFieldData* owner = ((BSScaleformTextFieldData*)self->docView);  // src: GUESS (low)
     GFxTextFormatRecord* resultObj = (GFxTextFormatRecord*)GFxTextFormat_Merge(owner->owner->unk38, (unsigned int*)b.o70, (long long)&b);  // src: GUESS (low)
     ((void (*)(void* self, void* src))GFxStyledText_SetDefaultTextFormat_45180)(owner->owner, resultObj);
     long long tmpNodeA = ((Struct_141184bd0_o70*)b.o70)->unk08;  // src: GUESS (low)

@@ -6,15 +6,15 @@ typedef long long (*FnB)(void*);
 
 extern "C" long long sub_141336500(Struct_1412817b0* self) {
     try {
-        FnA f = *(FnA*)&self->unk88;
+        FnA f = *(FnA*)&self->answerDeleter;
         if (f)
-            f(self->unk80);
-        self->unk80 = 0;
-        FnB g = *(FnB*)&self->unk10;
+            f(self->answer);
+        self->answer = 0;
+        FnB g = *(FnB*)&self->functionDeleter;
         long long r = (long long)g;
         if (g)
-            r = g(self->unk08);
-        self->unk08 = 0;
+            r = g(self->function);
+        self->function = 0;
         return r;
     } catch (...) {
         throw;

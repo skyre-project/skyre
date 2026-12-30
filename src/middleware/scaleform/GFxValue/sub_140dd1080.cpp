@@ -32,7 +32,7 @@ extern "C" void sub_140dd1080(GASFnCall* fnCall) {
         if (resultValue->T >= 5)
             GASValue_DropRefs(resultValue);
         resultValue->T = 5;
-        resultValue->unk08 = constStringNode;
+        resultValue->payload = constStringNode;
         ++constStringNode->unk10;
         if (--constStringNode->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)constStringNode);

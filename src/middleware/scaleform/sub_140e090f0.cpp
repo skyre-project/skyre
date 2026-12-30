@@ -51,17 +51,17 @@ extern "C" void sub_140e090f0(void* ownerRaw /* src: GUESS (low) */, unsigned in
     Struct_140d271d0* reader = (Struct_140d271d0*)*(char**)&self_->unk3E8;  // src: GUESS (low)
     if (!reader)
         reader = (Struct_140d271d0*)owner->unk48;
-    unsigned int readPos = reader->unk4C;  // src: GUESS (medium)
-    int bytesAvail = reader->unk50 - (int)readPos;  // src: GUESS (medium)
-    reader->unk29 = 0;
+    unsigned int readPos = reader->bufferPosition;  // src: GUESS (medium)
+    int bytesAvail = reader->bufferedSize - (int)readPos;  // src: GUESS (medium)
+    reader->unusedBitCount = 0;
     if (bytesAvail < 2) {
         GFxStream_PopulateBuffer(reader, 2);
-        readPos = reader->unk4C;
+        readPos = reader->bufferPosition;
     }
-    char* textBuf = (char*)reader->unk60;  // src: GUESS (medium)
+    char* textBuf = (char*)reader->buffer;  // src: GUESS (medium)
     unsigned char hiByte = textBuf[readPos + 1];  // src: GUESS (medium)
     unsigned char loByte = textBuf[readPos];  // src: GUESS (medium)
-    reader->unk4C = readPos + 2;
+    reader->bufferPosition = readPos + 2;
     void* factory = *(void**)(*(char**)(*(char**)&self_->unk38) + 0); /* placeholder replaced below */  // src: GUESS (low)
     Struct_140e090f0_ownerHolder* ownerHolder = (Struct_140e090f0_ownerHolder*)*(char**)&self_->unk38;  // src: GUESS (low)
     factory = ownerHolder->factory;

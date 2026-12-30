@@ -58,11 +58,11 @@ __forceinline bool isOpen(Struct_14124e3c0_isOpen_e* e /* src: GUESS (medium) */
 
 extern "C" void sub_14124e3c0(Struct_14124e3c0* self /* src: GUESS (medium) */) {
     Struct_14124e3c0_edgeArraySlot* edgeArraySlot = (Struct_14124e3c0_edgeArraySlot*)&self->unk28;  // src: GUESS (medium) (array holder at +0x28)
-    for (unsigned i = 0; i < self->unk38; ++i) {  // src: GUESS (high) (loop index)
+    for (unsigned i = 0; i < self->edgeCount; ++i) {  // src: GUESS (high) (loop index)
         Struct_14124e3c0_edgeA* edgeA = (Struct_14124e3c0_edgeA*)((char**)edgeArraySlot->edges)[i];  // src: GUESS (medium) (edge record)
         if (!isOpen((Struct_14124e3c0_isOpen_e*)edgeA))
             continue;
-        for (unsigned j = i + 1; j < self->unk38; ++j) {  // src: GUESS (high) (loop index)
+        for (unsigned j = i + 1; j < self->edgeCount; ++j) {  // src: GUESS (high) (loop index)
             Struct_14124e3c0_edgeA* edgeB = (Struct_14124e3c0_edgeA*)((char**)edgeArraySlot->edges)[j];  // src: GUESS (medium) (edge record)
             if (!isOpen((Struct_14124e3c0_isOpen_e*)edgeB))
                 continue;

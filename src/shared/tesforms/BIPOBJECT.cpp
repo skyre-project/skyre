@@ -161,65 +161,65 @@ void BIPOBJECT::Clear() {
     // embedded chunked deque at +0x28
     Struct_14021eab0* deque = (Struct_14021eab0*)&self->handleList;  // src: GUESS (medium)
     Struct_140218000* cursor;  // src: GUESS (low)
-    if (deque->unk30 != 0) {
+    if (deque->count != 0) {
         do {
-            BSModelDB_ReleaseEntry(*(char**)deque->unk28);
-            Struct_140218000* block = deque->unk00;  // src: GUESS (medium)
-            *(char**)&deque->unk28 += 8;
-            if ((unsigned long long)deque->unk28 < (unsigned long long)&*(void**)&block->unk80) {
+            BSModelDB_ReleaseEntry(*(char**)deque->readCursor);
+            Struct_140218000* block = deque->headBlock;  // src: GUESS (medium)
+            *(char**)&deque->readCursor += 8;
+            if ((unsigned long long)deque->readCursor < (unsigned long long)&*(void**)&block->unk80) {
                 cursor = block;
             } else {
                 cursor = block->unk80;
                 Struct_140218000* newBlockCursor;  // src: GUESS (low)
                 // last block of the deque: reset the map to the empty state
-                if ((char*)block == (char*)deque->unk10) {
+                if ((char*)block == (char*)deque->tailBlock) {
                     deque->unk20 = 0;
                     newBlockCursor = 0;
-                    deque->unk08 = deque;
-                    deque->unk10 = 0;
+                    deque->tailLink = deque;
+                    deque->tailBlock = 0;
                 } else {
                     newBlockCursor = block->unk80;
                 }
-                deque->unk28 = newBlockCursor;
+                deque->readCursor = newBlockCursor;
                 Free_e3eb0(deque, block);
-                deque->unk00 = cursor;
+                deque->headBlock = cursor;
             }
-        } while (--deque->unk30 != 0);
+        } while (--deque->count != 0);
     } else {
-        cursor = deque->unk00;
+        cursor = deque->headBlock;
     }
     if (cursor) {
         do {
             Struct_140218000* nextBlock = cursor->unk80;  // src: GUESS (medium)
             Struct_140218000* newBlockCursor2;  // src: GUESS (low)
             // last block of the deque: reset the map to the empty state
-            if ((char*)cursor == (char*)deque->unk10) {
+            if ((char*)cursor == (char*)deque->tailBlock) {
                 deque->unk20 = 0;
                 newBlockCursor2 = 0;
-                deque->unk08 = deque;
-                deque->unk10 = 0;
+                deque->tailLink = deque;
+                deque->tailBlock = 0;
             } else {
                 newBlockCursor2 = cursor->unk80;
             }
-            deque->unk28 = newBlockCursor2;
-            Free_e3eb0(deque, deque->unk00);
-            deque->unk00 = nextBlock;
+            deque->readCursor = newBlockCursor2;
+            Free_e3eb0(deque, deque->headBlock);
+            deque->headBlock = nextBlock;
             cursor = nextBlock;
         } while (cursor);
     }
-    bool headEmpty = deque->unk18 == nullptr;  // src: GUESS (low)
-    deque->unk10 = 0;
+    bool headEmpty = deque->freeBlocks == nullptr;  // src: GUESS (low)
+    deque->tailBlock = 0;
     deque->unk20 = 0;
-    deque->unk28 = 0;
-    deque->unk08 = deque;
+    deque->readCursor = 0;
+    deque->tailLink = deque;
     if (!headEmpty) {
         Struct_140218000* nextNode;  // src: GUESS (low)
         // free the remaining singly linked pooled nodes headed at +0x18
         do {
-            Struct_140218000* node = deque->unk18;  // src: GUESS (medium)
+            Struct_140218000* node = deque->freeBlocks;  // src: GUESS (medium)
             nextNode = node->unk80;
             Free_e3eb0(deque, node);
-            deque->unk18 = nextNode;
+            deque->freeBlocks = nextNode;
         } while (nextNode);
     }
 }
@@ -277,5 +277,5 @@ int BIPOBJECT::SetModExtra(void* src__p) {
     void** slot = BlockPool_AllocateSlot(self);  // src: GUESS (medium) reserved slot returned by callee
     *slot = src->unk00;
     src->unk00 = 0;  // moved-from pointer is cleared
-    return self->unk30 - 1;
+    return self->elementCount - 1;
 }

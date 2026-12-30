@@ -110,7 +110,7 @@ char UI_page::sub_1415f2490(Opaque_1415f2490_query* query /* src: GUESS (low) */
 // 5th argument slot (retail leaves it untouched); padding (float) and flags (int) are args 6 and 7.
 void UI_page::RebuildBottomBar() {
     SKD_FN(1415f2570);
-    Sizing_mpSizer_DeleteAllChildren(this->unk58);
+    Sizing_mpSizer_DeleteAllChildren(this->bottomBar);
     int icon;  // src: GUESS (medium)
     float pad = 0.0f;  // src: GUESS (medium)
     if (g_UIPageManager_SetPageState_flag)
@@ -119,25 +119,25 @@ void UI_page::RebuildBottomBar() {
         icon = 0x1a;
         pad = 20.0f;
     }
-    DebugMenu_AddImageButtonOffset(this->unk58, StringInternMap_GetOrInsert("Category List"), icon, Fn(sub_1415e4df0, this->unk58), Unused(), pad, 0);
+    DebugMenu_AddImageButtonOffset(this->bottomBar, StringInternMap_GetOrInsert("Category List"), icon, Fn(sub_1415e4df0, this->bottomBar), Unused(), pad, 0);
     icon = g_UIPageManager_SetPageState_flag ? 0x23 : 0x16;
-    DebugMenu_AddImageButtonOffset(this->unk58, StringInternMap_GetOrInsert("Search"), icon, Fn(sub_1415e4dc0, this->unk58), Unused(), 0.0f, 0);
+    DebugMenu_AddImageButtonOffset(this->bottomBar, StringInternMap_GetOrInsert("Search"), icon, Fn(sub_1415e4dc0, this->bottomBar), Unused(), 0.0f, 0);
     icon = g_UIPageManager_SetPageState_flag ? 0x26 : 0x15;
-    DebugMenu_AddImageButtonOffset(this->unk58, StringInternMap_GetOrInsert("Load Order"), icon, Fn(sub_1415e4d90, this->unk58), Unused(), 0.0f, 0);
-    Grow(F_(char**, ((char*)this->unk58), 0x78)[0]);
+    DebugMenu_AddImageButtonOffset(this->bottomBar, StringInternMap_GetOrInsert("Load Order"), icon, Fn(sub_1415e4d90, this->bottomBar), Unused(), 0.0f, 0);
+    Grow(F_(char**, ((char*)this->bottomBar), 0x78)[0]);
     icon = g_UIPageManager_SetPageState_flag ? 0x28 : 0x18;
-    Grow(F_(char**, ((char*)this->unk58), 0x78)[1]);
-    DebugMenu_AddImageButton(this->unk58, StringInternMap_GetOrInsert("Options"), icon, Fn(sub_1415e4d60, this->unk58), Unused(), Unused(), 0);
-    Grow(F_(char**, ((char*)this->unk58), 0x78)[1]);
-    Grow(F_(char**, ((char*)this->unk58), 0x78)[2]);
+    Grow(F_(char**, ((char*)this->bottomBar), 0x78)[1]);
+    DebugMenu_AddImageButton(this->bottomBar, StringInternMap_GetOrInsert("Options"), icon, Fn(sub_1415e4d60, this->bottomBar), Unused(), Unused(), 0);
+    Grow(F_(char**, ((char*)this->bottomBar), 0x78)[1]);
+    Grow(F_(char**, ((char*)this->bottomBar), 0x78)[2]);
     icon = g_UIPageManager_SetPageState_flag ? 0x27 : 0x1b;
     if (g_MemoryManager_Shutdown_bb9b0_flag) {
-        UIMenu_AddButtonRow(this->unk58, StringInternMap_GetOrInsert("Purchase Credits"), icon, Fn(sub_1415e6a90, this->unk58), Unused(), Unused(), 0);
+        UIMenu_AddButtonRow(this->bottomBar, StringInternMap_GetOrInsert("Purchase Credits"), icon, Fn(sub_1415e6a90, this->bottomBar), Unused(), Unused(), 0);
     }
     icon = g_UIPageManager_SetPageState_flag ? 0x24 : 0x1d;
-    UIMenu_AddButtonRow(this->unk58, StringInternMap_GetOrInsert("Select"), icon, Fn(sub_1415e59d0, this->unk58), Unused(), Unused(), 0);
+    UIMenu_AddButtonRow(this->bottomBar, StringInternMap_GetOrInsert("Select"), icon, Fn(sub_1415e59d0, this->bottomBar), Unused(), Unused(), 0);
     icon = g_UIPageManager_SetPageState_flag ? 0x25 : 0x14;
-    UIMenu_AddButtonRow(this->unk58, StringInternMap_GetOrInsert(str_Back), icon, Fn(ui_GoBack, this->unk58), Unused(), Unused(), 0);
-    char* lay = F_(char*, ((char*)this->unk58), 0x70);  // src: GUESS (medium)
+    UIMenu_AddButtonRow(this->bottomBar, StringInternMap_GetOrInsert(str_Back), icon, Fn(ui_GoBack, this->bottomBar), Unused(), Unused(), 0);
+    char* lay = F_(char*, ((char*)this->bottomBar), 0x70);  // src: GUESS (medium)
     VF(lay, 0xb0, void(char*))(lay);
 }

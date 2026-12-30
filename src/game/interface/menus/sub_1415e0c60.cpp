@@ -127,8 +127,8 @@ struct Scroll {
 }
 
 extern "C" void sub_1415e0c60(OfflineLoadOrder* self) {
-    self->unk70 = 0;
-    Struct_1415e0c60_textFormat* textFormat = (Struct_1415e0c60_textFormat*)self->unk80;  // src: GUESS (medium)
+    self->focusedPart = 0;
+    Struct_1415e0c60_textFormat* textFormat = (Struct_1415e0c60_textFormat*)self->descriptionBox;  // src: GUESS (medium)
     float savedValue = textFormat->opacity;  // src: GUESS (low)
     textFormat->opacity = 0.6f;  // float bit pattern (0.6f) written to the format block
     textFormat->previousOpacity = savedValue;
@@ -137,7 +137,7 @@ extern "C" void sub_1415e0c60(OfflineLoadOrder* self) {
     (*(unsigned long long*)&textFormat->unkE4) = 0;
     Triple items = {};  // src: GUESS (medium)
     Triple* pItems = &items;  // src: GUESS (medium)
-    DescriptionBox_SetContent(self->unk80, Str(StringInternMap_GetOrInsert(str_NoContentFound)), &items, true, false);
+    DescriptionBox_SetContent(self->descriptionBox, Str(StringInternMap_GetOrInsert(str_NoContentFound)), &items, true, false);
     float layoutHeight = (g_MenuManager_UpdateViewportLayout_float + 1.0f) * 2160.0f;  // src: GUESS (low)
     *(unsigned long long*)&self->left = 0;
     self->right = 3840.0f;  // layout width
@@ -147,7 +147,7 @@ extern "C" void sub_1415e0c60(OfflineLoadOrder* self) {
     LoadOrderBox* list = self->loadOrderBox;  // src: GUESS (medium)
     Struct_1415e0c60_selected* selected = (Struct_1415e0c60_selected*)((char**)list->entries.data)[list->selectedIndex];  // src: GUESS (medium)
     if (selected) {
-        LoadOrder_SSB* scrollBar = self->unk88;  // src: GUESS (medium)
+        LoadOrder_SSB* scrollBar = self->storageBar;  // src: GUESS (medium)
         long long pos = selected->widget->unkB0;  // src: GUESS (low)
         scrollBar->unk88 = pos;
         scrollBar->unk98 = (unsigned long long)pos < (unsigned long long)scrollBar->unk90;

@@ -72,9 +72,9 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
     char matches = 0;
     char remainingFlags = 0;
     char cleanupFlags;
-    if (GString_GetLength(&pentry->unk10) &&
-        (((unsigned char)((GString__DataDesc*)(pentry->unk10 & ~3ULL))->Data[0] - 0x49) & 0xdf) == 0) {
-        GString_ToLower(&pentry->unk10, &lowerStr);
+    if (GString_GetLength(&pentry->url) &&
+        (((unsigned char)((GString__DataDesc*)(pentry->url & ~3ULL))->Data[0] - 0x49) & 0xdf) == 0) {
+        GString_ToLower(&pentry->url, &lowerStr);
         cleanupFlags = 1;
         unsigned long long prefixData = *(unsigned long long*)GString_Substring(&lowerStr, (void**)&shortPrefix, 0, 6) & ~3ULL;
         bool match = false;
@@ -112,7 +112,7 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
 
     unsigned long long taskManager;
     char isThreaded;
-    if (!GString_GetLength(&pentry->unk10) || matches) {
+    if (!GString_GetLength(&pentry->url) || matches) {
         taskManager = lowerStr;
         isThreaded = 0;
     } else {
@@ -124,7 +124,7 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
     if (isThreaded) return GFxMovieRoot_AddLoadQueueEntryMT(self, pentry);
 
     ++*(int32_t*)&self->LastLoadQueueEntryCnt;
-    pentry->unk70 = (int32_t)self->LastLoadQueueEntryCnt;
+    pentry->entryNumber = (int32_t)self->LastLoadQueueEntryCnt;
     unsigned long long* head = (unsigned long long*)(void*)self->pLoadQueueHead;
     if (head) {
         unsigned long long* nxt = (unsigned long long*)*head;

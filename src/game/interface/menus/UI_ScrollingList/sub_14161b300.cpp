@@ -11,12 +11,12 @@ const float kScreenWidth = 3840.0f;
 }  // namespace
 
 extern "C" void sub_14161b300(UI_ScrollingList* self, float y) {
-    self->unk88 = y;
+    self->originY = y;
     float top = y;
     float bottom;
-    if (!self->unk98) {
+    if (!self->isTileList) {
         top = y + kUnfocusedShift;
-        self->unk88 = top;
+        self->originY = top;
         bottom = self->bottom - self->top + top;
         top = top - kUnfocusedRaise;
         bottom = bottom - kUnfocusedRaise;

@@ -13,11 +13,11 @@ extern "C" void sub_141431480(Struct_141328320* self /* src: GUESS (medium) */) 
     if (!self)
         return;
     self->unk00 = bnet_SessionResumeTokenRequest_Base_vftable;
-    void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (function)
-        function(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        function(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if (g_bnet_ModDetails_dtor_pItem) {
         void (*f)(char*) = g_bnet_ModDetails_dtor_ptr;

@@ -17,9 +17,9 @@ struct GASValue {
 
     uint8_t T;                                // 00  // src: SCALEFORM_SDK +0x0 (old: unk00)
     unsigned char _pad_1[0x7];
-    void* unk08;                              // 08
-    void* unk10;                              // 10
-    uint8_t unk18;                            // 18
+    void* payload;                            // 08  // src: GUESS (confidence: medium) (holds number, string, object or function depending on the type tag)
+    void* localFrame;                         // 10  // src: GUESS (confidence: medium) (local frame of a function reference, passed when it is set)
+    uint8_t weakFlags;                        // 18  // src: GUESS (confidence: medium) (bits that say function or frame hold no counted reference)
     unsigned char _pad_19[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -28,6 +28,6 @@ struct GASValue {
 
 static_assert(sizeof(GASValue) == 0x20, "GASValue layout");
 static_assert(offsetof(GASValue, T) == 0x00, "GASValue layout");
-static_assert(offsetof(GASValue, unk08) == 0x08, "GASValue layout");
-static_assert(offsetof(GASValue, unk10) == 0x10, "GASValue layout");
-static_assert(offsetof(GASValue, unk18) == 0x18, "GASValue layout");
+static_assert(offsetof(GASValue, payload) == 0x08, "GASValue layout");
+static_assert(offsetof(GASValue, localFrame) == 0x10, "GASValue layout");
+static_assert(offsetof(GASValue, weakFlags) == 0x18, "GASValue layout");

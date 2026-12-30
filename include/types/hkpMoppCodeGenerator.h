@@ -29,20 +29,20 @@ struct hkpMoppCodeGenerator : public hkReferencedObject {
 
     // flat union member was: const hkpMoppCodeGenerator_vtbl* vtbl;        // classhdr: vtable access
 
-    int32_t unk10;                            // 10
-    int32_t unk14;                            // 14
-    void* unk18;                              // 18
-    void* unk20;                              // 20
+    int32_t bufferSize;                       // 10  // src: GUESS (confidence: medium) (bytes allocated, buffer grows when the written count reaches it)
+    int32_t codeSize;                         // 14  // src: GUESS (confidence: medium) (number of code bytes written so far, raised per byte)
+    void* codeBuffer;                         // 18  // src: GUESS (confidence: medium) (allocated memory the code is written into from the end)
+    void* jumpCommands;                       // 20  // src: GUESS (confidence: medium) (array the chunk's jump command records are copied to)
     uint32_t unk28;                           // 28
-    uint32_t unk2C;                           // 2C
+    uint32_t jumpCommandCapacity;             // 2C  // src: GUESS (confidence: medium) (capacity with flag bits, decides whether the array is freed)
 };
 
 static_assert(sizeof(hkpMoppCodeGenerator) == 0x30, "hkpMoppCodeGenerator layout");
 static_assert(offsetof(hkpMoppCodeGenerator, memSizeAndFlags) == 0x08, "hkpMoppCodeGenerator layout");
 static_assert(offsetof(hkpMoppCodeGenerator, referenceCount) == 0x0A, "hkpMoppCodeGenerator layout");
-static_assert(offsetof(hkpMoppCodeGenerator, unk10) == 0x10, "hkpMoppCodeGenerator layout");
-static_assert(offsetof(hkpMoppCodeGenerator, unk14) == 0x14, "hkpMoppCodeGenerator layout");
-static_assert(offsetof(hkpMoppCodeGenerator, unk18) == 0x18, "hkpMoppCodeGenerator layout");
-static_assert(offsetof(hkpMoppCodeGenerator, unk20) == 0x20, "hkpMoppCodeGenerator layout");
+static_assert(offsetof(hkpMoppCodeGenerator, bufferSize) == 0x10, "hkpMoppCodeGenerator layout");
+static_assert(offsetof(hkpMoppCodeGenerator, codeSize) == 0x14, "hkpMoppCodeGenerator layout");
+static_assert(offsetof(hkpMoppCodeGenerator, codeBuffer) == 0x18, "hkpMoppCodeGenerator layout");
+static_assert(offsetof(hkpMoppCodeGenerator, jumpCommands) == 0x20, "hkpMoppCodeGenerator layout");
 static_assert(offsetof(hkpMoppCodeGenerator, unk28) == 0x28, "hkpMoppCodeGenerator layout");
-static_assert(offsetof(hkpMoppCodeGenerator, unk2C) == 0x2C, "hkpMoppCodeGenerator layout");
+static_assert(offsetof(hkpMoppCodeGenerator, jumpCommandCapacity) == 0x2C, "hkpMoppCodeGenerator layout");

@@ -27,14 +27,14 @@ extern "C" void sub_1411ab750(Struct_141198720* reader /* src: GUESS (low) */) {
     int dataSize;  // src: GUESS (low)
     if (self_->unk253 == 0) {
         stride = self_->unk1D4;
-        self_->unk1DC = rowSize;
-        dataSize = self_->unk1E4 + 1;
+        self_->passRowCount = rowSize;
+        dataSize = self_->rowByteCount + 1;
         self_->unk1EC = stride;
     } else {
         if ((tbl->unk154 & 2) == 0)
             rowSize = (rowSize + 7) / 8;
         stride = self_->unk1D4;
-        self_->unk1DC = rowSize;
+        self_->passRowCount = rowSize;
         unsigned int colIdx = self_->unk254;  // src: GUESS (low)
         rowSize = (unsigned int)((stride - (unsigned int)kInt32_0_copy2[colIdx]) - 1 + kInt32_8[colIdx]) / kInt32_8[colIdx];
         self_->unk1EC = rowSize;
@@ -45,28 +45,28 @@ extern "C" void sub_1411ab750(Struct_141198720* reader /* src: GUESS (low) */) {
             dataSize = (int)((shiftBits >> 3) * rowSize) + 1;
     }
 
-    unsigned int flags = self_->unk154;  // src: GUESS (medium)
+    unsigned int flags = self_->transformations;  // src: GUESS (medium)
     unsigned int bits = self_->unk259;  // src: GUESS (low)
     self_->unk1E8 = dataSize;
     if ((flags & 4) != 0 && self_->unk257 < 8)
         bits = 8;
-    unsigned char mode = self_->unk256;  // src: GUESS (low)
+    unsigned char mode = self_->colorType;  // src: GUESS (low)
     if ((flags & 0x1000) != 0) {
-        mode = self_->unk256;
+        mode = self_->colorType;
         if (mode == 3) {
-            bits = (self_->unk24A != 0) ? 0x20 : 0x18;
+            bits = (self_->transparencyCount != 0) ? 0x20 : 0x18;
         } else if (mode == 0) {
             if (bits < 8)
                 bits = 8;
-            if (self_->unk24A != 0)
+            if (self_->transparencyCount != 0)
                 bits = bits * 2;
-        } else if (mode == 2 && self_->unk24A != 0) {
+        } else if (mode == 2 && self_->transparencyCount != 0) {
             bits = (bits * 4) / 3;
         }
     }
     unsigned int bits2 = bits;  // src: GUESS (low)
     if ((flags & 0x8000) != 0) {
-        mode = self_->unk256;
+        mode = self_->colorType;
         bits2 = 0x20;
         if (mode != 3) {
             if (mode == 0) {
@@ -83,8 +83,8 @@ extern "C" void sub_1411ab750(Struct_141198720* reader /* src: GUESS (low) */) {
     }
     bits = bits2;
     if (((flags >> 0xe) & 1) != 0) {
-        mode = self_->unk256;
-        if ((self_->unk24A == 0 || (flags & 0x1000) == 0) &&
+        mode = self_->colorType;
+        if ((self_->transparencyCount == 0 || (flags & 0x1000) == 0) &&
             (flags & 0x8000) == 0 && mode != 4) {
             if (bits2 < 9) {
                 bits = (mode == 6) ? 0x20 : 0x18;
@@ -110,10 +110,10 @@ extern "C" void sub_1411ab750(Struct_141198720* reader /* src: GUESS (low) */) {
     long long rowBuf = png_malloc(reader, rowAlloc + 0x41 + (((int)(bits + 7)) >> 3));  // src: GUESS (medium)
     self_->unk438 = rowBuf;
     self_->unk200 = rowBuf + 0x20;
-    if ((unsigned int)self_->unk1E4 == 0xffffffffu)
+    if ((unsigned int)self_->rowByteCount == 0xffffffffu)
         png_error((PngReadContext*)reader, "Row has too many bytes to allocate in memory.");
-    long long idxBuf = png_malloc(reader, self_->unk1E4 + 1);  // src: GUESS (medium)
+    long long idxBuf = png_malloc(reader, self_->rowByteCount + 1);  // src: GUESS (medium)
     self_->unk1F8 = idxBuf;
-    png_memset(reader, idxBuf, 0, self_->unk1E4 + 1);
-    self_->unk150 = self_->unk150 | 0x40;
+    png_memset(reader, idxBuf, 0, self_->rowByteCount + 1);
+    self_->stateFlags = self_->stateFlags | 0x40;
 }

@@ -38,56 +38,56 @@ extern "C" void sub_1404ebca0(Struct_14021eab0* pool /* src: GUESS (medium) */) 
     char* nextLink;  // src: GUESS (medium)
     Struct_1404ebca0_listHead* listHead;  // src: GUESS (medium)
     char* listNext;  // src: GUESS (medium)
-    if (pool->unk30) {
+    if (pool->count) {
         do {
-            *(char**)&pool->unk28 += 0x50;
-            chunk = (Struct_1404ebca0_chunk*)pool->unk00;
+            *(char**)&pool->readCursor += 0x50;
+            chunk = (Struct_1404ebca0_chunk*)pool->headBlock;
             linkSlot = (char*)&chunk->unkA000;  // per-chunk link field, read before the chunk is freed
-            if ((char*)pool->unk28 < linkSlot) {
+            if ((char*)pool->readCursor < linkSlot) {
                 head = (char*)chunk;
             } else {
                 head = *(char**)linkSlot;
-                if ((char*)chunk == (char*)pool->unk10) {
+                if ((char*)chunk == (char*)pool->tailBlock) {
                     pool->unk20 = 0;
-                    pool->unk28 = 0;
-                    pool->unk08 = pool;
-                    pool->unk10 = 0;
+                    pool->readCursor = 0;
+                    pool->tailLink = pool;
+                    pool->tailBlock = 0;
                 } else {
-                    *(char**)&pool->unk28 = head;
+                    *(char**)&pool->readCursor = head;
                 }
                 Free_e3eb0(pool, chunk);
-                *(char**)&pool->unk00 = head;
+                *(char**)&pool->headBlock = head;
             }
-        } while (--pool->unk30);
+        } while (--pool->count);
     } else {
-        head = (char*)pool->unk00;
+        head = (char*)pool->headBlock;
     }
     if (head) {
         do {
             nextLink = ((Struct_1404ebca0_head*)head)->unkA000;
-            if (head == (char*)pool->unk10) {
+            if (head == (char*)pool->tailBlock) {
                 pool->unk20 = 0;
-                pool->unk28 = 0;
-                pool->unk08 = pool;
-                pool->unk10 = 0;
+                pool->readCursor = 0;
+                pool->tailLink = pool;
+                pool->tailBlock = 0;
             } else {
-                *(char**)&pool->unk28 = nextLink;
+                *(char**)&pool->readCursor = nextLink;
             }
             Free_e3eb0(pool, head);
-            *(char**)&pool->unk00 = nextLink;
+            *(char**)&pool->headBlock = nextLink;
             head = nextLink;
         } while (nextLink);
     }
-    pool->unk08 = pool;
-    pool->unk10 = 0;
+    pool->tailLink = pool;
+    pool->tailBlock = 0;
     pool->unk20 = 0;
-    pool->unk28 = 0;
-    if (pool->unk18) {
+    pool->readCursor = 0;
+    if (pool->freeBlocks) {
         do {
-            listHead = (Struct_1404ebca0_listHead*)pool->unk18;
+            listHead = (Struct_1404ebca0_listHead*)pool->freeBlocks;
             listNext = listHead->listNext;
             Free_e3eb0(pool, listHead);
-            *(char**)&pool->unk18 = listNext;
+            *(char**)&pool->freeBlocks = listNext;
         } while (listNext);
     }
 }

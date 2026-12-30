@@ -23,7 +23,7 @@ extern "C" Struct_141184d80_target* sub_141184d80(GFxDrawTextImpl* holder /* src
     else
         code = 0x4;
 
-    Struct_141184d80_target* target = (Struct_141184d80_target*)holder->unk18;
+    Struct_141184d80_target* target = (Struct_141184d80_target*)holder->docView;
     target->modeFlags = (unsigned char)(target->modeFlags & 0xF3);
     target->modeFlags = (unsigned char)(target->modeFlags | code);
     target->dirtyFlags = (unsigned char)(target->dirtyFlags | 1);

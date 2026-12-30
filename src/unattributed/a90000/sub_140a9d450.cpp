@@ -12,7 +12,7 @@ extern unsigned char DAT_1419ba0a8[];
 #define SEND(IN, OUT, VAL, LEN)                                                                {                                                                                              int valid_ = F_(int, s, 0x1714);                                                             if (valid_ > 16 - (LEN)) {                                                                     unsigned short v_ = (unsigned short)(VAL);                                                   unsigned short b_ = (unsigned short)((IN) | (unsigned short)(v_ << valid_));                 *bp = b_;                                                                                    F_(unsigned char*, s, 0x10)[F_(unsigned, s, 0x28)] = (unsigned char)b_;                      F_(unsigned char*, s, 0x10)[++F_(unsigned, s, 0x28)] = F_(unsigned char, s, 0x1711);         unsigned short sh_ = F_(unsigned short, s, 0x1714);                                          ++F_(unsigned, s, 0x28);                                                                     F_(int, s, 0x1714) -= 16 - (LEN);                                                            OUT = (unsigned short)(v_ >> (16 - sh_));                                                  } else {                                                                                       F_(int, s, 0x1714) = valid_ + (LEN);                                                         OUT = (unsigned short)((IN) | (unsigned short)((unsigned short)(VAL) << valid_));          }                                                                                            *bp = OUT;                                                                                 }
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140a9d450(Struct_140a97980* s /* src: GUESS (medium) deflate_state */, int lcodes, int dcodes, int blcodes) {
-  unsigned short* bp = &s->unk1710;  // bit buffer word, shared by every SEND
+  unsigned short* bp = &s->bitBuffer;  // bit buffer word, shared by every SEND
   unsigned short bitBuffer = *bp, b1, b2, b3;  // src: GUESS (medium) bit buffer carried between SEND steps
   SEND(bitBuffer, b1, lcodes - 0x101, 5);
   SEND(b1, b2, dcodes - 1, 5);
@@ -27,6 +27,6 @@ extern "C" void sub_140a9d450(Struct_140a97980* s /* src: GUESS (medium) deflate
       ++ord;
     } while (--n);
   }
-  send_tree(s, &s->unkBC[0], lcodes - 1);
-  send_tree(s, &s->unk9B0[0], dcodes - 1);
+  send_tree(s, &s->literalTree[0], lcodes - 1);
+  send_tree(s, &s->distanceTree[0], dcodes - 1);
 }

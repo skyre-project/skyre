@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1415fe7b0_child) == 0xA0, "Struct_1415fe7b0_child la
 extern "C" void* vtbl_141b5b570[];
 
 extern "C" void sub_1415fe7b0(UI_homePage* self /* src: GUESS (high) */) {
-    Struct_1415fe7b0_child* child = (Struct_1415fe7b0_child*)*(char**)((char*)self->scrollingLists.data + 8ULL * self->unk68);  // src: GUESS (medium)
+    Struct_1415fe7b0_child* child = (Struct_1415fe7b0_child*)*(char**)((char*)self->scrollingLists.data + 8ULL * self->selectedListIndex);  // src: GUESS (medium)
     void** vtbl = (void**)child->unk00;  // src: GUESS (high)
     void (*vfunc)(char*) = (void (*)(char*))vtbl[0xD0 / 8];  // src: GUESS (medium)
     if (vtbl == vtbl_141b5b570) {

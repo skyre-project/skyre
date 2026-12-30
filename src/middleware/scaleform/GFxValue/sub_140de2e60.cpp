@@ -30,22 +30,22 @@ extern "C" void sub_140de2e60(Struct_140ddd240* objectBase /* src: GUESS (medium
                 char* arr = objectBase->unk140;
                 Struct_140d87100* e = (Struct_140d87100*)((char**)(*(char**)arr))[i];
                 if (e) {
-                    (e->unk10)--;
-                    if (e->unk10 & 0x3ffffff) {
+                    (e->refCount)--;
+                    if (e->refCount & 0x3ffffff) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(collector, (char*)e);
-                        unsigned f = e->unk10 | 0x4000000u;
-                        e->unk10 = f;
+                        unsigned f = e->refCount | 0x4000000u;
+                        e->refCount = f;
                         if (!((f >> 27) & 1)) {
                             GRefCountBaseGC_323* H = collector->pLastPtr;
                             Struct_140d87100* P = (Struct_140d87100*)H->pNext;
-                            e->unk18 = P->unk18;
-                            e->unk08 = P;
-                            P->unk18 = e;
+                            e->prev = P->prev;
+                            e->next = P;
+                            P->prev = e;
                             *(Struct_140d87100**)&H->pNext = e;
                             collector->pLastPtr = (GRefCountBaseGC_323*)e;
-                            e->unk10 |= 0x8000000u;
+                            e->refCount |= 0x8000000u;
                         }
                     }
                 }

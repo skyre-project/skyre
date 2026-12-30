@@ -11,10 +11,10 @@ extern "C" char sub_140d69a30(GVClass_141a2c670* self, long long prcc /* src: GU
     long long childElement;
     char r;
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, prcc);
-    n = (unsigned long long)self->unk78;
+    n = (unsigned long long)self->elementCount;
     r = 0;
     for (i = 0; i < n; ++i) {
-        childElement = ((long long*)self->unk70)[i];
+        childElement = ((long long*)self->elements)[i];
         if (childElement)
             r = GASValue_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(childElement, prcc);
     }

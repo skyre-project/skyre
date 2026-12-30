@@ -23,10 +23,10 @@ extern "C" unsigned long long sub_140474510() {
     unsigned hash;  // src: GUESS (medium) (hash of DAT_1431ec840 written by sub_140ce25f0)
     unsigned long long result;  // src: GUESS (medium) (returned value, also holds key for the probe)
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName);
-    unsigned long long buckets = (unsigned long long)owner->unk1820;  // src: GUESS (medium) (table at +0x1820)
+    unsigned long long buckets = (unsigned long long)owner->buckets;  // src: GUESS (medium) (table at +0x1820)
     if (buckets) {
         // bucket index = hash & (capacity - 1); entries are 24 bytes each
-        unsigned long long idx = (unsigned long long)hash & (unsigned long long)(owner->unk0C - 1);  // src: GUESS (medium)
+        unsigned long long idx = (unsigned long long)hash & (unsigned long long)(owner->bucketCount - 1);  // src: GUESS (medium)
         idx = idx * 3;
         if (*(unsigned long long*)(buckets + idx * 8 + 0x10)) {
             unsigned long long key = BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName;  // src: GUESS (medium) (probe key)
@@ -35,7 +35,7 @@ extern "C" unsigned long long sub_140474510() {
             for (;;) {
                 if (entry->unk00 == key) break;
                 entry = (Struct_140474510_entry*)entry->next;
-                if ((char*)entry == (char*)owner->unk18) return result;
+                if ((char*)entry == (char*)owner->endMarker) return result;
             }
             unsigned long long value = entry->unk08;  // src: GUESS (medium) (found value)
             if (value) {

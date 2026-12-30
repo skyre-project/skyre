@@ -50,15 +50,15 @@ extern "C" char DAT_141a3c070[];
 
 namespace {
 __forceinline unsigned short ReadU16(char* a1) {
-    int avail = *(int*)&((Struct_140d271d0*)a1)->unk50 - *(int*)&((Struct_140d271d0*)a1)->unk4C;
-    *(unsigned char*)&((Struct_140d271d0*)a1)->unk29 = 0;
+    int avail = *(int*)&((Struct_140d271d0*)a1)->bufferedSize - *(int*)&((Struct_140d271d0*)a1)->bufferPosition;
+    *(unsigned char*)&((Struct_140d271d0*)a1)->unusedBitCount = 0;
     if (avail < 2)
         GFxStream_PopulateBuffer((Struct_140d271d0*)a1, 2);
-    unsigned pos = *(unsigned*)&((Struct_140d271d0*)a1)->unk4C;
-    unsigned char* buf = *(unsigned char**)&((Struct_140d271d0*)a1)->unk60;
+    unsigned pos = *(unsigned*)&((Struct_140d271d0*)a1)->bufferPosition;
+    unsigned char* buf = *(unsigned char**)&((Struct_140d271d0*)a1)->buffer;
     unsigned hi = buf[pos + 1];
     unsigned lo = buf[pos];
-    *(unsigned*)&((Struct_140d271d0*)a1)->unk4C = pos + 2;
+    *(unsigned*)&((Struct_140d271d0*)a1)->bufferPosition = pos + 2;
     return (hi << 8) | lo;
 }
 
@@ -75,12 +75,12 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* processInfo /* src: GUESS (low) 
     unsigned fileLen = 0;
     ((VFn)(*(void***)stream)[10])(stream, &fileLen, 4);
     processInfo->unk280 = fileLen;
-    processInfo->unk274 = processInfo->unk270 + fileLen;
+    processInfo->fileEndPosition = processInfo->unk270 + fileLen;
     unsigned version = sig >> 24;
     unsigned magic = sig & 0xFFFFFF;
     processInfo->unk278 = 0;
     processInfo->unk284 = version;
-    processInfo->unk2A0 = 0;
+    processInfo->fileFlags = 0;
     unsigned firstByte = (unsigned char)sig;
     if (magic != 0x535746 && magic != 0x535743 && magic != 0x584647 && magic != 0x584643) {
         if (log)
@@ -88,9 +88,9 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* processInfo /* src: GUESS (low) 
         return false;
     }
     if ((sig & 0xFF0000) == 0x580000)
-        processInfo->unk2A0 = 0x10;
+        processInfo->fileFlags = 0x10;
     if (firstByte == 0x43)
-        processInfo->unk2A0 |= 1;
+        processInfo->fileFlags |= 1;
 
     bool doLog;
     if (log && pparseControl && (*(unsigned char*)&pparseControl->ParseFlags & 1)) {
@@ -115,7 +115,7 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* processInfo /* src: GUESS (low) 
         char* zstream = (char*)((VFn)(*(void***)parseControl)[1])(parseControl, stream);
         RefCountImpl_Release((RefObj*)stream);
         stream = zstream;
-        processInfo->unk274 = processInfo->unk280 - 8;
+        processInfo->fileEndPosition = processInfo->unk280 - 8;
     }
 
     GFxStream_Initialize((char*)processInfo, stream, (unsigned long long)log, (char*)pparseControl);
@@ -124,8 +124,8 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* processInfo /* src: GUESS (low) 
     processInfo->unk29C = ReadU16((char*)processInfo);
 
     bool ok = true;
-    if ((processInfo->unk2A0 & 0x10) &&
-        (unsigned)(processInfo->unk54 - processInfo->unk50 + (int)processInfo->unk4C) < processInfo->unk274) {
+    if ((processInfo->fileFlags & 0x10) &&
+        (unsigned)(processInfo->filePosition - processInfo->bufferedSize + (int)processInfo->bufferPosition) < processInfo->fileEndPosition) {
         if (GFxStream_OpenTag_78420(processInfo) == 0x3E8) {
             char* exp = (char*)((Struct_140df5c00_a1*)processInfo)->unk2A8;
             GFxExporterInfoImpl_ReadExporterInfoTag(exp, processInfo, 0x3E8);

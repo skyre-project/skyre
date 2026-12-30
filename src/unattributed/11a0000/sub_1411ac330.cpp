@@ -29,7 +29,7 @@ extern "C" long long sub_1411ac330(Struct_141196a30* self /* src: GUESS (high) *
         png_write_data_a1850((char*)self, str_IEND, 4);
         png_reset_crc(self);
         png_calculate_crc(self, (const unsigned char*)str_IEND, 4);  // CRC over the chunk type
-        unsigned int crc = self->unk238;  // src: GUESS (high) (CRC stored at +0x238)
+        unsigned int crc = self->crc;  // src: GUESS (high) (CRC stored at +0x238)
         bytes->unk00 = crc >> 24;
         bytes->unk01 = crc >> 16;
         bytes->unk02 = crc >> 8;

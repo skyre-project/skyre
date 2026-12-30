@@ -11,11 +11,11 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void sub_1413a6e50(Struct_141328320* request /* src: GUESS (low) */) {
     if (request) {
         request->unk00 = bnet_SessionUpgradeRequest_Base_vftable;
-        void (*v)(void*) = *(void (**)(void*))(&request->unk23030);
+        void (*v)(void*) = *(void (**)(void*))(&request->callbackDeleter);
         if (v)
-            v(request->unk23028);
-        request->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&request->unk21FB8);
+            v(request->callback);
+        request->callback = 0;
+        bnet_TextBuffers_Clear((void**)&request->jsonWriter);
         bnet_Request_dtor_283c0((char*)request);
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(request);

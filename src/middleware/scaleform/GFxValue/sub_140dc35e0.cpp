@@ -88,7 +88,7 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
         GASValue_DropRefs(unk08);
     result = 0xBFF0000000000000ULL;
     unk08->T = 3;
-    *(unsigned long long*)&unk08->unk08 = 0xBFF0000000000000ULL;
+    *(unsigned long long*)&unk08->payload = 0xBFF0000000000000ULL;
     Struct_140dc35e0_v4* unk30 = (Struct_140dc35e0_v4*)fnCall->Env;
     if (unk30) {
         char* movieBase = (char*)unk30;

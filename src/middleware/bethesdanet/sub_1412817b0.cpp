@@ -4,15 +4,15 @@
 #include "types/Struct_1412817b0.h"
 extern "C" long long sub_1412817b0(Struct_1412817b0* p) {
     try {
-        void (*destroyFn)(void*) = *(void (**)(void*))(&p->unk88);
+        void (*destroyFn)(void*) = *(void (**)(void*))(&p->answerDeleter);
         if (destroyFn)
-            destroyFn(p->unk80);
-        p->unk80 = 0;
-        long long (*r)(void*) = *(long long (**)(void*))(&p->unk10);
+            destroyFn(p->answer);
+        p->answer = 0;
+        long long (*r)(void*) = *(long long (**)(void*))(&p->functionDeleter);
         long long res = 0;
         if (r)
-            res = r(p->unk08);
-        p->unk08 = 0;
+            res = r(p->function);
+        p->function = 0;
         return res;
     } catch (...) {
         throw;

@@ -83,9 +83,9 @@ extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS 
         if (readCount > 0) {
             int n = readCount;
             do {
-                *(unsigned char*)((char*)code->unk18 + (code->unk10 - code->unk14) - 1) = 0xCD;
-                (code->unk14)++;
-                if (code->unk14 >= code->unk10)
+                *(unsigned char*)((char*)code->codeBuffer + (code->bufferSize - code->codeSize) - 1) = 0xCD;
+                (code->codeSize)++;
+                if (code->codeSize >= code->bufferSize)
                     hkpMoppCodeGenerator_resize((char*)code);
                 --n;
             } while (n);
@@ -100,7 +100,7 @@ extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS 
             Value->stack.cur = newCurrent;
         (*(void (**)(void*, void*, unsigned int, char*))(*(char**)obj + 0x10))(
             obj, offsets->unk00, offsets->unk08, current);
-        hkString_memCpy((char*)code->unk18 + (code->unk10 - code->unk14), current, (char*)(long long)readCount);
+        hkString_memCpy((char*)code->codeBuffer + (code->bufferSize - code->codeSize), current, (char*)(long long)readCount);
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int size = (allocRound + 0xF) & 0xFFFFFFF0;
         if (allocRound > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
@@ -108,23 +108,23 @@ extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS 
         else
             memoryRouter->stack.cur = current;
     }
-    int unk14 = code->unk14;
+    int unk14 = code->codeSize;
     int paddedSize = padding + chunkCode->size;
     if (paddedSize > 0) {
         int n = paddedSize;
         do {
-            *(unsigned char*)((char*)code->unk18 + (code->unk10 - code->unk14) - 1) = 0xCD;
-            (code->unk14)++;
-            if (code->unk14 >= code->unk10)
+            *(unsigned char*)((char*)code->codeBuffer + (code->bufferSize - code->codeSize) - 1) = 0xCD;
+            (code->codeSize)++;
+            if (code->codeSize >= code->bufferSize)
                 hkpMoppCodeGenerator_resize((char*)code);
             --n;
         } while (n);
     }
-    hkString_memCpy((char*)code->unk18 + (code->unk10 - code->unk14),
+    hkString_memCpy((char*)code->codeBuffer + (code->bufferSize - code->codeSize),
                     chunkCode->buffer + (chunkCode->capacity - chunkCode->size),
                     (char*)(long long)chunkCode->size);
     EmptyFunction_2b210();
-    copyJumpCommandInfo((char*)&code->unk20, (char*)&chunkCode->jumpCommands, code->unk14 - chunkCode->size);
+    copyJumpCommandInfo((char*)&code->jumpCommands, (char*)&chunkCode->jumpCommands, code->codeSize - chunkCode->size);
     EmptyFunction_2b210();
-    return code->unk14 - unk14;
+    return code->codeSize - unk14;
 }

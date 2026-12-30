@@ -58,19 +58,19 @@ void* GFxStream::BSScaleform_ReadNullTerminatedString(void* allocObj /* src: GUE
     u64 savedLen2 = 0;  // src: GUESS (low) saved copy of curLen2
 
     while (true) {
-        uint32_t readPos = stream->unk4C;  // src: GUESS (medium) stream read cursor
-        int avail = stream->unk50 - readPos;
-        stream->unk29 = 0;
+        uint32_t readPos = stream->bufferPosition;  // src: GUESS (medium) stream read cursor
+        int avail = stream->bufferedSize - readPos;
+        stream->unusedBitCount = 0;
         if (avail < 1) {
             // refill the stream buffer, then restore length trackers
             GFxStream_PopulateBuffer(stream, 1);
-            readPos = stream->unk4C;
+            readPos = stream->bufferPosition;
             curLen1 = savedLen1;
             curLen2 = savedLen2;
             len = prevLen;
         }
-        char ch = *(char*)((char*)stream->unk60 + readPos);  // src: GUESS (medium) current char
-        stream->unk4C = readPos + 1;
+        char ch = *(char*)((char*)stream->buffer + readPos);  // src: GUESS (medium) current char
+        stream->bufferPosition = readPos + 1;
         if (!ch)
             break;
 
@@ -136,18 +136,18 @@ bool GFxStream::ReadString(Struct_140cfe3d0* out /* src: GUESS (medium) */) {
     unsigned long long lenC = 0;  // src: GUESS (low) (len snapshot)
     unsigned long long grow;  // src: GUESS (medium) (requested new capacity)
     for (;;) {
-        unsigned int readPos = self->unk4C;  // src: GUESS (medium) (read cursor)
-        int avail = self->unk50 - (int)readPos;  // src: GUESS (medium) (bytes left in buffer)
-        self->unk29 = 0;
+        unsigned int readPos = self->bufferPosition;  // src: GUESS (medium) (read cursor)
+        int avail = self->bufferedSize - (int)readPos;  // src: GUESS (medium) (bytes left in buffer)
+        self->unusedBitCount = 0;
         if (avail < 1) {
             GFxStream_PopulateBuffer(self, 1);
-            readPos = self->unk4C;
+            readPos = self->bufferPosition;
             lenPrev = lenA;
             lenB = lenC;
             len = lenSaved;
         }
-        unsigned char ch = *(unsigned char*)((char*)self->unk60 + readPos);  // src: GUESS (high) (current byte)
-        self->unk4C = readPos + 1;
+        unsigned char ch = *(unsigned char*)((char*)self->buffer + readPos);  // src: GUESS (high) (current byte)
+        self->bufferPosition = readPos + 1;
         if (!ch)
             break;
         if (++len >= lenPrev) {

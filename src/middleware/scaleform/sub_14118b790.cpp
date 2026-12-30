@@ -22,61 +22,61 @@ extern "C" long long sub_14118b790(Struct_14118b320* self /* src: GUESS (medium)
     long long result;
     int i, j, unk8C, instancesLeft, batchCount, remaining;
     unsigned indexSize;
-    if (self->unk88 == 1) {
-        (*(void (**)(void*, int))(*(char**)(self->unk08) + 0xC0))(self->unk08, 4);
-        return (*(long long (**)(void*, unsigned, unsigned, unsigned))(*(char**)(self->unk08) + 0x60))(
-            self->unk08,
-            3 * (int)self->unk84,
-            self->unk80 + (self->unk6C >> 1),
-            self->unk74);
+    if (self->drawMode == 1) {
+        (*(void (**)(void*, int))(*(char**)(self->deviceContext) + 0xC0))(self->deviceContext, 4);
+        return (*(long long (**)(void*, unsigned, unsigned, unsigned))(*(char**)(self->deviceContext) + 0x60))(
+            self->deviceContext,
+            3 * (int)self->triangleCount,
+            self->startIndex + (self->indexBufferOffset >> 1),
+            self->baseVertex);
     }
-    result = self->unk88;
+    result = self->drawMode;
     if (result == 3) {
-        result = self->unk84;
+        result = self->triangleCount;
         for (i = 0; i < (int)result; i += unk8C) {
-            unk8C = self->unk8C;
+            unk8C = self->trianglesPerBatch;
             instancesLeft = (int)result - i;
             if (instancesLeft < unk8C)
                 unk8C = instancesLeft;
-            result = (long long)D3D1xRenderer_LockVertices(self, 3 * unk8C, self->unk2C);
+            result = (long long)D3D1xRenderer_LockVertices(self, 3 * unk8C, self->vertexSize);
             if (!result)
                 break;
-            GPrimitiveBufferD3D1x_CopyIndexedVertices(self, (void*)result, self->unk74, self->unk2C, self->unk80 + 3 * i, unk8C);
-            (*(void (**)(void*, void*, int))(*(char**)(self->unk08) + 0x78))(
-                self->unk08, self->unk40, 0);
-            (*(void (**)(void*, int, int, void*, void*, void*))(*(char**)(self->unk08) + 0x90))(
-                self->unk08, 0, 1, &self->unk40, ((Struct_14118b790_a1*)self)->unk70, ((Struct_14118b790_a1*)self)->unk64);
-            (*(void (**)(void*, int))(*(char**)(self->unk08) + 0xC0))(self->unk08, 4);
-            (*(void (**)(void*, int, unsigned))(*(char**)(self->unk08) + 0x68))(
-                self->unk08, 3 * unk8C, self->unk68);
-            result = self->unk84;
+            GPrimitiveBufferD3D1x_CopyIndexedVertices(self, (void*)result, self->baseVertex, self->vertexSize, self->startIndex + 3 * i, unk8C);
+            (*(void (**)(void*, void*, int))(*(char**)(self->deviceContext) + 0x78))(
+                self->deviceContext, self->vertexBuffer, 0);
+            (*(void (**)(void*, int, int, void*, void*, void*))(*(char**)(self->deviceContext) + 0x90))(
+                self->deviceContext, 0, 1, &self->vertexBuffer, ((Struct_14118b790_a1*)self)->unk70, ((Struct_14118b790_a1*)self)->unk64);
+            (*(void (**)(void*, int))(*(char**)(self->deviceContext) + 0xC0))(self->deviceContext, 4);
+            (*(void (**)(void*, int, unsigned))(*(char**)(self->deviceContext) + 0x68))(
+                self->deviceContext, 3 * unk8C, self->unk68);
+            result = self->triangleCount;
         }
         return result;
     }
     if (result == 2) {
-        result = self->unk84;
+        result = self->triangleCount;
         for (j = 0; j < (int)result; j += batchCount) {
-            batchCount = self->unk8C;
+            batchCount = self->trianglesPerBatch;
             remaining = (int)result - j;
             indexSize = 4;
             if (remaining < batchCount)
                 batchCount = remaining;
-            if ((int)self->unk30 == 0x39)
+            if ((int)self->indexFormat == 0x39)
                 indexSize = 2;
             result = (long long)GPrimitiveBufferD3D1x_LockVertices(self, 3 * batchCount, indexSize);
             if (!result)
                 break;
             crt_memcpy((void*)result,
-                       (const char*)self->unk20 + indexSize * (3 * j + self->unk80),
+                       (const char*)self->indices + indexSize * (3 * j + self->startIndex),
                        3 * batchCount * indexSize);
-            (*(void (**)(void*, void*, int))(*(char**)(self->unk08) + 0x78))(
-                self->unk08, self->unk48, 0);
-            (*(void (**)(void*, void*, int, int))(*(char**)(self->unk08) + 0x98))(
-                self->unk08, self->unk48, self->unk30, 0);
-            (*(void (**)(void*, int))(*(char**)(self->unk08) + 0xC0))(self->unk08, 4);
-            (*(void (**)(void*, int, unsigned, unsigned))(*(char**)(self->unk08) + 0x60))(
-                self->unk08, 3 * batchCount, self->unk6C >> 1, self->unk74);
-            result = self->unk84;
+            (*(void (**)(void*, void*, int))(*(char**)(self->deviceContext) + 0x78))(
+                self->deviceContext, self->indexBuffer, 0);
+            (*(void (**)(void*, void*, int, int))(*(char**)(self->deviceContext) + 0x98))(
+                self->deviceContext, self->indexBuffer, self->indexFormat, 0);
+            (*(void (**)(void*, int))(*(char**)(self->deviceContext) + 0xC0))(self->deviceContext, 4);
+            (*(void (**)(void*, int, unsigned, unsigned))(*(char**)(self->deviceContext) + 0x60))(
+                self->deviceContext, 3 * batchCount, self->indexBufferOffset >> 1, self->baseVertex);
+            result = self->triangleCount;
         }
     }
     return result;

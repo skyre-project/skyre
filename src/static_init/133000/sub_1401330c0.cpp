@@ -23,7 +23,7 @@ extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 
 extern "C" void* sub_1401330c0(LoadOrder* self, char flags) {
     *(void**)self = (void*)LoadOrder_vftable;
-    Sizing_mpSizer_DeleteAllChildren((char*)self->unk58);
+    Sizing_mpSizer_DeleteAllChildren((char*)self->bottomBar);
     Struct_1401330c0_v4* entries = (Struct_1401330c0_v4*)(*(void**)&self->unkB0);
     if (entries) {
         unsigned int size = self->unkB0.size;
@@ -41,7 +41,7 @@ extern "C" void* sub_1401330c0(LoadOrder* self, char flags) {
         self->unkB0.size = 0;
     }
     ReleaseEntryArray_0bf00((char*)&self->unkB0);
-    void** unk78 = (void**)self->unk78;
+    void** unk78 = (void**)self->enabledCountText;
     if (unk78)
         ((PolymorphicObject*)unk78)->DeletingDtor(1);
     self->UI_element::Destruct();

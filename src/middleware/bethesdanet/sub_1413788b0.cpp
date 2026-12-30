@@ -9,11 +9,11 @@ extern "C" char DAT_141af2038[];
 extern "C" void sub_1413788b0(Struct_141328320* self) {
     try {
         self->unk00 = bnet_HttpRequest_void_t_vftable;
-        void (*f)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (f)
-            f(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            f(self->callback);
+        self->callback = 0;
+        bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     } catch (...) {
         throw;
     }

@@ -11,25 +11,25 @@
 
 struct Struct_14036d610 {
     uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint64_t navmeshInfos;                    // 08  std::uint64_t  // src: GUESS (confidence: medium) (array of path nodes with a position, start to goal)
+    uint32_t navmeshInfoCapacity;             // 10  std::uint32_t  // src: GUESS (confidence: medium) (passed as capacity when the node array grows)
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t navmeshInfoCount;                // 18  std::uint32_t  // src: GUESS (confidence: medium) (number of path nodes, reset when cleared)
     unsigned char _pad_1C[0x4];
-    uint64_t unk20;                           // 20  std::uint64_t
-    void* unk28;                              // 28
+    uint64_t portalArray;                     // 20  std::uint64_t  // src: GUESS (confidence: low) (start of the second array, holds the portal pointers)
+    void* portals;                            // 28  // src: GUESS (confidence: medium) (objects giving entry and exit points between path nodes)
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
-    uint32_t unk38;                           // 38  std::uint32_t
+    uint32_t portalCount;                     // 38  std::uint32_t  // src: GUESS (confidence: medium) (number of portal entries, reset when cleared)
     unsigned char _pad_3C[0x4];
 };
 
 static_assert(sizeof(Struct_14036d610) == 0x40, "Struct_14036d610 layout");
 static_assert(offsetof(Struct_14036d610, unk00) == 0x00, "Struct_14036d610 layout");
-static_assert(offsetof(Struct_14036d610, unk08) == 0x08, "Struct_14036d610 layout");
-static_assert(offsetof(Struct_14036d610, unk10) == 0x10, "Struct_14036d610 layout");
-static_assert(offsetof(Struct_14036d610, unk18) == 0x18, "Struct_14036d610 layout");
-static_assert(offsetof(Struct_14036d610, unk20) == 0x20, "Struct_14036d610 layout");
-static_assert(offsetof(Struct_14036d610, unk28) == 0x28, "Struct_14036d610 layout");
+static_assert(offsetof(Struct_14036d610, navmeshInfos) == 0x08, "Struct_14036d610 layout");
+static_assert(offsetof(Struct_14036d610, navmeshInfoCapacity) == 0x10, "Struct_14036d610 layout");
+static_assert(offsetof(Struct_14036d610, navmeshInfoCount) == 0x18, "Struct_14036d610 layout");
+static_assert(offsetof(Struct_14036d610, portalArray) == 0x20, "Struct_14036d610 layout");
+static_assert(offsetof(Struct_14036d610, portals) == 0x28, "Struct_14036d610 layout");
 static_assert(offsetof(Struct_14036d610, unk30) == 0x30, "Struct_14036d610 layout");
-static_assert(offsetof(Struct_14036d610, unk38) == 0x38, "Struct_14036d610 layout");
+static_assert(offsetof(Struct_14036d610, portalCount) == 0x38, "Struct_14036d610 layout");

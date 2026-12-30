@@ -4,13 +4,13 @@
 #include <stdint.h>
 
 extern "C" void sub_140a9c600(Struct_140a97980* s) {
-    int bi_valid = s->unk1714;
+    int bi_valid = s->bitCount;
     if (bi_valid > 8) {
-        (((uint8_t*)s->unk10))[(s->unk28)++] = s->unk1710 & 0xff;
-        (((uint8_t*)s->unk10))[(s->unk28)++] = s->unk1710 >> 8;
+        (((uint8_t*)s->pendingBuffer))[(s->pendingCount)++] = s->bitBuffer & 0xff;
+        (((uint8_t*)s->pendingBuffer))[(s->pendingCount)++] = s->bitBuffer >> 8;
     } else if (bi_valid > 0) {
-        (((uint8_t*)s->unk10))[(s->unk28)++] = s->unk1710;
+        (((uint8_t*)s->pendingBuffer))[(s->pendingCount)++] = s->bitBuffer;
     }
-    s->unk1710 = 0;
-    s->unk1714 = 0;
+    s->bitBuffer = 0;
+    s->bitCount = 0;
 }

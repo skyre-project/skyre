@@ -26,7 +26,7 @@ struct Guard {
 
 extern "C" unsigned char sub_140589680(MarketplaceContent* self /* src: GUESS (medium) */) {
     Guard probe;  // src: GUESS (low)
-    char* field = (char*)self->unk20;  // object's optional string pointer at +0x20 (src: GUESS (low))
+    char* field = (char*)self->contentIdText;  // object's optional string pointer at +0x20 (src: GUESS (low))
     const char* text = field ? field : str_Empty_19;  // fall back to the default string (src: GUESS (low))
     unsigned char flag = 0;  // src: GUESS (low)
     struct {

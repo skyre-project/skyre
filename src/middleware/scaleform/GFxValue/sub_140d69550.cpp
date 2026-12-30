@@ -48,6 +48,6 @@ extern "C" void sub_140d69550(GASFnCall* fnCall) {
     GASValue* result = fnCall->Result;
     unsigned int unk78 = thisArray->unk78;
     if (result->T >= 5) GASValue_DropRefs((unsigned char*)result);
-    *(unsigned int*)&result->unk08 = unk78;
+    *(unsigned int*)&result->payload = unk78;
     result->T = 4;
 }

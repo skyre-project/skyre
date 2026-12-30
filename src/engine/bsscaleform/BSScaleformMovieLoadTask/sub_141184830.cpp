@@ -8,6 +8,6 @@ extern "C" long long GFxTextDocView_SetText_50000(void* p, long long a, unsigned
 
 // sub_141184830: calls sub_141180f60(a1->[0x10]) then tail-calls sub_140e50000(a1->[0x18], a2, a3).
 extern "C" long long sub_141184830(GFxDrawTextImpl* self, long long flags /* src: GUESS (low) */, unsigned long long extraArg /* src: GUESS (low) */) {
-    GFxDrawTextManager_CheckFontStatesChange(self->unk10);
-    return GFxTextDocView_SetText_50000(((self->unk18)), flags, extraArg);
+    GFxDrawTextManager_CheckFontStatesChange(self->drawTextManager);
+    return GFxTextDocView_SetText_50000(((self->docView)), flags, extraArg);
 }

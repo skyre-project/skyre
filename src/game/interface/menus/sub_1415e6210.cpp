@@ -128,24 +128,24 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
         resetText((char*)txt);
         txt->fontSize = 55.0f;
     }
-    if (txt->unkE0 != 1) {
+    if (txt->isUpperCase != 1) {
         resetText((char*)txt);
-        txt->unkE0 = 1;
+        txt->isUpperCase = 1;
     }
     if (txt->unkBA) {
         resetText((char*)txt);
         *(unsigned short*)&txt->unkB9 = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
     }
-    UI_Text3* cur = btn->unk68;  // src: GUESS (medium)
+    UI_Text3* cur = btn->label;  // src: GUESS (medium)
     if ((char*)cur != (char*)txt) {
         if (cur) {
             ((void (*)(void*, void*))(*(UI_Button3_vtbl**)btn)->vfD)(btn, cur);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
-            void** old = (void**)btn->unk68;  // src: GUESS (medium)
+            void** old = (void**)btn->label;  // src: GUESS (medium)
             if (old) ((PolymorphicObject*)old)->DeletingDtor(1);
         }
-        btn->unk68 = txt;
+        btn->label = txt;
         txt->vf9(btn);
-        btn->SetState((unsigned int)btn->unk64);
+        btn->SetState((unsigned int)btn->state);
     }
     UI_image3* img;  // src: GUESS (medium)
     mem = mmAlloc(0xb8);
@@ -163,7 +163,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
             break;
         }
     }
-    img->unkB0 = def;
+    img->picture = def;
     float w = 50.0f, h = 50.0f;  // src: GUESS (medium)
     if (def) {
         h = def->height;
@@ -177,7 +177,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
     r.h = h;
     img->vf8(&r);
     if (*(void***)btn == vtbl_141b59cc8) {
-        if (btn->unk68) lw = vc<float, 0x58>(btn->unk68);
+        if (btn->label) lw = vc<float, 0x58>(btn->label);
         Struct_1415e6210_im* im = (Struct_1415e6210_im*)btn->image3;  // src: GUESS (medium)
         if (im) lw += im->right - im->left;
     } else {

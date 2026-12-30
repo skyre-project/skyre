@@ -35,7 +35,7 @@ extern "C" void sub_1415f1800(UI_Button3* self, const RectF* rect) {
 
     float offY = *(float*)&self->unk58;
     float offX = ((Struct_1415f1800_self*)self)->unk5C;
-    UI_Text3* child = self->unk68;
+    UI_Text3* child = self->label;
     float w = rect->x2 - rect->x1;
     float h = (rect->y2 - rect->y1) - offY;
 

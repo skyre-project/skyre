@@ -289,34 +289,34 @@ float BSPathingSolution::ComputeDistanceBetweenParameters(float lo /* src: GUESS
     if (loIndex == hiIndex) {
         BSPathingSpline_ctor(segment);
         BSPathingSpline_SetKeys(segment,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(unsigned)loIndex].unk00,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(unsigned)loIndex].unk38,
-            (float*)((char*)self->unk90 + nextOff),
-            (float*)((char*)self->unk90 + nextOff + 0x38));
+            (float*)((Struct_1411d8460_unk90_a*)self->pathNodes)->controlPoints[(size_t)(unsigned)loIndex].unk00,
+            (float*)((Struct_1411d8460_unk90_a*)self->pathNodes)->controlPoints[(size_t)(unsigned)loIndex].unk38,
+            (float*)((char*)self->pathNodes + nextOff),
+            (float*)((char*)self->pathNodes + nextOff + 0x38));
         return PathCurve_GetSegmentLength(segment, lo - (float)(long long)loIndex, hi - (float)(long long)loIndex, 2);
     } else {
         BSPathingSpline_ctor(segment);
         BSPathingSpline_SetKeys(segment,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(unsigned)loIndex].unk00,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(unsigned)loIndex].unk38,
-            (float*)((char*)self->unk90 + nextOff),
-            (float*)((char*)self->unk90 + nextOff + 0x38));
+            (float*)((Struct_1411d8460_unk90_a*)self->pathNodes)->controlPoints[(size_t)(unsigned)loIndex].unk00,
+            (float*)((Struct_1411d8460_unk90_a*)self->pathNodes)->controlPoints[(size_t)(unsigned)loIndex].unk38,
+            (float*)((char*)self->pathNodes + nextOff),
+            (float*)((char*)self->pathNodes + nextOff + 0x38));
         float total = PathCurve_GetSegmentLength(segment, lo - (float)(long long)loIndex, 1.0f, 2);  // src: GUESS (medium) integral accumulator
         BSPathingSpline_SetKeys(segment,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)hiIndex].unk00,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)hiIndex].unk38,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(hiIndex + 1)].unk00,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(hiIndex + 1)].unk38);
+            (float*)((Struct_1411d8460_unk90_a*)self->pathNodes)->controlPoints[(size_t)hiIndex].unk00,
+            (float*)((Struct_1411d8460_unk90_a*)self->pathNodes)->controlPoints[(size_t)hiIndex].unk38,
+            (float*)((Struct_1411d8460_unk90_a*)self->pathNodes)->controlPoints[(size_t)(hiIndex + 1)].unk00,
+            (float*)((Struct_1411d8460_unk90_a*)self->pathNodes)->controlPoints[(size_t)(hiIndex + 1)].unk38);
         total = total + PathCurve_GetSegmentLength(segment, 0.0f, hi - (float)(long long)hiIndex, 2);  // src: GUESS (low)
         if (nextIndex < hiIndex) {
             size_t afterOff = 0x48 * (size_t)(unsigned)(loIndex + 2);  // src: GUESS (medium) byte offset of loIndex+2
             unsigned remaining = hiIndex - nextIndex;  // src: GUESS (medium) full records still to integrate
             do {
                 BSPathingSpline_SetKeys(segment,
-                    (float*)(nextOff + (char*)self->unk90),
-                    (float*)(nextOff + ((Struct_1411d8460_unk90*)self->unk90)->tangent),
-                    (float*)(afterOff + (char*)self->unk90),
-                    (float*)(afterOff + ((Struct_1411d8460_unk90*)self->unk90)->tangent));
+                    (float*)(nextOff + (char*)self->pathNodes),
+                    (float*)(nextOff + ((Struct_1411d8460_unk90*)self->pathNodes)->tangent),
+                    (float*)(afterOff + (char*)self->pathNodes),
+                    (float*)(afterOff + ((Struct_1411d8460_unk90*)self->pathNodes)->tangent));
                 nextOff += 0x48;
                 total = total + PathCurve_GetSegmentLength(segment, 0.0f, 1.0f, 2);  // src: GUESS (low)
                 afterOff += 0x48;
@@ -346,19 +346,19 @@ float BSPathingSolution::ComputeDistanceToParameter(float t /* src: GUESS (low) 
           i = i + 1;
           BSPathingSpline_SetKeys(
             buf,
-            (float*)((char*)self->unk90 + 8 * off9),
-            (float*)((char*)self->unk90 + 8 * off9 + 0x38),
-            (float*)((char*)self->unk90 + 0x48ULL * i),
-            (float*)((char*)self->unk90 + 0x48ULL * i + 0x38));
+            (float*)((char*)self->pathNodes + 8 * off9),
+            (float*)((char*)self->pathNodes + 8 * off9 + 0x38),
+            (float*)((char*)self->pathNodes + 0x48ULL * i),
+            (float*)((char*)self->pathNodes + 0x48ULL * i + 0x38));
           sum = sum + PathCurve_GetSegmentLength(buf, 0.0f, kFloat_1_copy10, 2);
         } while ((int)i < segIndex);
       }
       BSPathingSpline_SetKeys(
         buf,
-        (float*)((char*)self->unk90 + 0x48ULL * (unsigned int)segIndex),
-        (float*)((char*)self->unk90 + 0x48ULL * (unsigned int)segIndex + 0x38),
-        (float*)((char*)self->unk90 + 0x48ULL * (unsigned int)(segIndex + 1)),
-        (float*)((char*)self->unk90 + 0x48ULL * (unsigned int)(segIndex + 1) + 0x38));
+        (float*)((char*)self->pathNodes + 0x48ULL * (unsigned int)segIndex),
+        (float*)((char*)self->pathNodes + 0x48ULL * (unsigned int)segIndex + 0x38),
+        (float*)((char*)self->pathNodes + 0x48ULL * (unsigned int)(segIndex + 1)),
+        (float*)((char*)self->pathNodes + 0x48ULL * (unsigned int)(segIndex + 1) + 0x38));
       return PathCurve_GetSegmentLength(buf, 0.0f, t - (float)segIndex, 2) + sum;
     } else {
       return BSPathingSolution_ComputeDetailedPathLength((char*)self);
@@ -400,7 +400,7 @@ bool BSPathingSolution::FindTangentOnPath(float param /* src: GUESS (medium) */,
     int segIndex = param;  // src: GUESS (medium)
     int lastIndex = segmentCount - 1;  // src: GUESS (medium)
     if (segIndex < lastIndex) {
-        char* segments = (char*)self->unk90;  // src: GUESS (medium)
+        char* segments = (char*)self->pathNodes;  // src: GUESS (medium)
         float buf[16];  // src: GUESS (low) scratch 4-float-triple buffer for BuildHermiteSegment
         buf[0] = NiPoint3_ZERO;
         buf[1] = g_HighProcessData_ctor_float;
@@ -429,7 +429,7 @@ bool BSPathingSolution::FindTangentOnPath(float param /* src: GUESS (medium) */,
     }
     Struct_1411d8d80_lastSegment* lastSegment;  // src: GUESS (medium)
     if (segmentCount)
-        lastSegment = &((Struct_1411d8d80_lastSegment*)self->unk90)[(uintptr_t)(unsigned)(segmentCount - 1)];
+        lastSegment = &((Struct_1411d8d80_lastSegment*)self->pathNodes)[(uintptr_t)(unsigned)(segmentCount - 1)];
     else
         lastSegment = 0;
     outTriple->unk00 = lastSegment->unk38;
@@ -473,7 +473,7 @@ char BSPathingSolution::FindTangentAndAccelerationOnPath(float progress /* src: 
     int segment = progress;  // src: GUESS (medium)
     if (segment < self->unkA0 - 1) {
         SplineKeys_1411d8ef0 keys;
-        Struct_MovementAgentPathFollowerStandard_unk90_el* nodes = (Struct_MovementAgentPathFollowerStandard_unk90_el*)self->unk90;  // src: GUESS (medium)
+        Struct_MovementAgentPathFollowerStandard_unk90_el* nodes = (Struct_MovementAgentPathFollowerStandard_unk90_el*)self->pathNodes;  // src: GUESS (medium)
         Struct_MovementAgentPathFollowerStandard_unk90_el* node = &nodes[(uintptr_t)(unsigned)segment];
         Struct_MovementAgentPathFollowerStandard_unk90_el* nextNode = &nodes[(uintptr_t)(unsigned)(segment + 1)];
         // Two adjacent 0x48-byte records bracket the progress segment.
@@ -905,7 +905,7 @@ char BSPathingSolution::ComputeDistanceFromPathAndGoal(float* start /* src: GUES
     if (self->unkA0 == 0)
         return 0;
     BSPathingCell* /* src: FO4_PDB */ srcObj = (BSPathingCell*)*(char**)BSPathingLocation_GetCell(start);  // src: GUESS (low)
-    char* dstRef = self->unkA0 ? (char*)self->unk90 : 0;  // src: GUESS (low)
+    char* dstRef = self->unkA0 ? (char*)self->pathNodes : 0;  // src: GUESS (low)
     Opaque_1411da000_dstObj* dstObj = (Opaque_1411da000_dstObj*)BSPathingLocation_GetCell(dstRef);  // src: GUESS (low)
     if (!srcObj->IsInSameSpace(dstObj))
         return 0;
@@ -933,7 +933,7 @@ char* BSPathingSolution::GetLastNode() {
     unsigned count = self->unkA0;  // src: GUESS (medium)
     if (count == 0)
         return 0;
-    return (char*)&((Struct_1411dcbd0_unk90_el*)self->unk90)[(count - 1)];
+    return (char*)&((Struct_1411dcbd0_unk90_el*)self->pathNodes)[(count - 1)];
 }
 
 // sub_14120a560  name: BSPathingSolution::GetVirtualPathingNodeIndex  // src: LE_MAP (?GetVirtualPathingNodeIndex@BSPathingSolution@@ABEIPBVBSVirtualPathingNode@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 2.8 above the next one)
@@ -941,12 +941,12 @@ char* BSPathingSolution::GetLastNode() {
 int BSPathingSolution::GetVirtualPathingNodeIndex(char* record /* src: GUESS (medium) */) {
     SKD_FN(14120a560);
     Struct_141204a20* self = (Struct_141204a20*)this;
-    unsigned int count = self->unk80;  // src: GUESS (medium)
+    unsigned int count = self->virtualNodeCount;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
     if (!count) return -1;
     while (1) {
-        char* recordBase = (char*)&self->unk10;  // src: GUESS (low)
-        if (self->unk08 >= 0) recordBase = (char*)self->unk10;
+        char* recordBase = (char*)&self->virtualNodes;  // src: GUESS (low)
+        if (self->virtualNodeCapacity >= 0) recordBase = (char*)self->virtualNodes;
         if (recordBase + 0x38ull * index == record) break;
         index++;
         if (index >= count) return -1;

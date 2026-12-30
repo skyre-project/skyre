@@ -23,18 +23,18 @@ extern "C" long long sub_140489df0(void) {
     Struct_14045c7c0* self = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();  // src: GUESS (high) singleton the lookup runs against
     unsigned hash;  // src: GUESS (medium) hash of the lookup key, filled by CRC32 helper
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName);
-    Struct_140489df0_entry* bucketTable = (Struct_140489df0_entry*)self->unk1820;  // src: GUESS (medium) hash table base
+    Struct_140489df0_entry* bucketTable = (Struct_140489df0_entry*)self->buckets;  // src: GUESS (medium) hash table base
     s64 result = 0;  // src: GUESS (medium) return value, 0 when nothing is found
     if (bucketTable) {
         // Bucket count is stored at +0xc and is used as a power-of-two mask.
-        u64 bucketIndex = (unsigned long long)(self->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+        u64 bucketIndex = (unsigned long long)(self->bucketCount - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         Struct_140489df0_entry* entry = &bucketTable[bucketIndex];  // src: GUESS (medium) first node in bucket
         if (entry->next) {
             u64 key = BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName;  // src: GUESS (medium) lookup key copy
             // Walk the collision chain until the key matches or the chain sentinel is reached.
             while (entry->unk00 != key) {
                 entry = (Struct_140489df0_entry*)entry->next;
-                if ((char*)entry == (char*)self->unk18)
+                if ((char*)entry == (char*)self->endMarker)
                     return key;
             }
             char* handler = (char*)entry->handler;  // src: GUESS (low) object stored in the matched node

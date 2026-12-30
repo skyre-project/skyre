@@ -304,50 +304,50 @@ struct ImgCtrl {
 // Reconstructs sub_1415fff20 (UI element layout and state update)
 void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     SKD_FN(1415fff20);
-    Struct_1415fff20* state = this->unkA0;  // src: GUESS (low) sub-object at unkA0
+    Struct_1415fff20* state = this->content;  // src: GUESS (low) sub-object at unkA0
     if (state) {
         uint8_t visible = state->unkE1;  // src: GUESS (medium) flag copied to this+9
         ((char*)this)[0x9] = visible;
 
-        UI_Text3* childAt58 = this->unk58;  // src: GUESS (medium) child element at 58
+        UI_Text3* childAt58 = this->titleText;  // src: GUESS (medium) child element at 58
         uint8_t alpha = visible ? 0xFF : 0x7F;  // src: GUESS (medium) alpha byte
         if (((Struct_1415fff20_childAt58*)childAt58)->textAlpha != alpha) {
             void* oldHandle = childAt58->debugText;  // src: GUESS (low)
             if (oldHandle)
                 GRefCountNTSImpl_Release(oldHandle);  // src: GUESS (low)
             childAt58->debugText = nullptr;
-            uint32_t word = childAt58->unk98;  // src: GUESS (low)
+            uint32_t word = childAt58->textColor;  // src: GUESS (low)
             *((uint8_t*)&word + 3) = alpha;
-            childAt58->unk98 = word;
+            childAt58->textColor = word;
         }
 
-        UI_Text3* childAt60 = this->unk60;  // src: GUESS (medium) child element at 60
+        UI_Text3* childAt60 = this->sizeText;  // src: GUESS (medium) child element at 60
         uint8_t alphaB = ((char*)this)[0x9] ? 0xFF : 0x7F;  // src: GUESS (medium) alpha byte
         if (((Struct_1415fff20_childAt58*)childAt60)->textAlpha != alphaB) {
             void* oldHandleB = childAt60->debugText;  // src: GUESS (low)
             if (oldHandleB)
                 GRefCountNTSImpl_Release(oldHandleB);  // src: GUESS (low)
             childAt60->debugText = nullptr;
-            uint32_t word = childAt60->unk98;  // src: GUESS (low)
+            uint32_t word = childAt60->textColor;  // src: GUESS (low)
             *((uint8_t*)&word + 3) = alphaB;
-            childAt60->unk98 = word;
+            childAt60->textColor = word;
         }
 
-        UI_Text3* childAt68 = this->unk68;  // src: GUESS (medium) child element at 68
+        UI_Text3* childAt68 = this->versionText;  // src: GUESS (medium) child element at 68
         uint8_t alphaC = ((char*)this)[0x9] ? 0xFF : 0x7F;  // src: GUESS (medium) alpha byte
         if (((Struct_1415fff20_childAt58*)childAt68)->textAlpha != alphaC) {
             void* oldHandleC = childAt68->debugText;  // src: GUESS (low)
             if (oldHandleC)
                 GRefCountNTSImpl_Release(oldHandleC);  // src: GUESS (low)
             childAt68->debugText = nullptr;
-            uint32_t word = childAt68->unk98;  // src: GUESS (low)
+            uint32_t word = childAt68->textColor;  // src: GUESS (low)
             *((uint8_t*)&word + 3) = alphaC;
-            childAt68->unk98 = word;
+            childAt68->textColor = word;
         }
     }
 
-    UI_image3* child90 = (UI_image3*)this->unk90;  // src: GUESS (medium) child element at 90
-    uint8_t flag98 = this->unk98;  // src: GUESS (medium) flag at 98
+    UI_image3* child90 = (UI_image3*)this->highlightImage;  // src: GUESS (medium) child element at 90
+    uint8_t flag98 = this->isHighlighted;  // src: GUESS (medium) flag at 98
     if (*(void**)child90 == (void*)vtbl_141b59880)
         child90->visible = flag98;
     else
@@ -366,16 +366,16 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
             }
             node = node->next;
         }
-        elem78 = this->unk78;
-        *(void**)&elem78->unkB0 = tex;
+        elem78 = this->previewImage;
+        *(void**)&elem78->picture = tex;
         if (tex) {
             texH = tex->texH;
             texW = tex->texW;
         }
     } else {
-        UIImageTextureSlot* tex = RecordCache_GetTexture(((Struct_1415fff20_unkA0*)this->unkA0)->textureKey);
-        elem78 = this->unk78;
-        elem78->unkB0 = tex;
+        UIImageTextureSlot* tex = RecordCache_GetTexture(((Struct_1415fff20_unkA0*)this->content)->textureKey);
+        elem78 = this->previewImage;
+        elem78->picture = tex;
         if (tex) {
             texH = tex->height;
             texW = tex->width;
@@ -389,7 +389,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     rect.y1 = texH;
     elem78->vf8(&rect);
 
-    UI_image* elem78b = this->unk78;  // src: GUESS (medium) same element as elem78
+    UI_image* elem78b = this->previewImage;  // src: GUESS (medium) same element as elem78
     _mm_storeu_ps(&rect.x0, kVec4_10_0_472_260);
     if (*(void**)elem78b == (void*)vtbl_141b59880) {
         *(uint64_t*)&elem78b->left = 0x41200000ULL;
@@ -399,7 +399,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
         elem78b->vf8(&rect);
     }
 
-    Struct_1415fff20_elem88* elem88 = (Struct_1415fff20_elem88*)this->unk88;  // src: GUESS (medium) element at 88
+    Struct_1415fff20_elem88* elem88 = (Struct_1415fff20_elem88*)this->statusIcon;  // src: GUESS (medium) element at 88
     _mm_storeu_ps(&rect.x0, kVec4_675_153_745_223);
     if (elem88->unk00 == (void*)vtbl_141b59880) {
         elem88->left = 0x4428C000;
@@ -410,7 +410,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
         (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem88->unk00)->unk40)(elem88, &rect);
     }
 
-    UI_image* elem80 = this->unk80;  // src: GUESS (medium) element at 80
+    UI_image* elem80 = this->enabledIcon;  // src: GUESS (medium) element at 80
     _mm_storeu_ps(&rect.x0, kVec4_1715_85_1805_175);
     if ((*(void**)elem80) == (void*)vtbl_141b59880) {
         *(unsigned int*)&elem80->left = 0x44D66000;
@@ -421,14 +421,14 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
         elem80->vf8(&rect);
     }
 
-    Struct_1415fff20_elem88* elem88b = (Struct_1415fff20_elem88*)this->unk88;  // src: GUESS (medium) element at 88
-    uint8_t flagD8 = this->unkA0->unkD8;  // src: GUESS (low) flag from state+0xD8
+    Struct_1415fff20_elem88* elem88b = (Struct_1415fff20_elem88*)this->statusIcon;  // src: GUESS (medium) element at 88
+    uint8_t flagD8 = this->content->unkD8;  // src: GUESS (low) flag from state+0xD8
     if (elem88b->unk00 == (void*)vtbl_141b59880)
         elem88b->isVisible = flagD8;
     else
         (*(void (**)(void*, uint8_t))((Struct_1415fff20_unk00_2*)elem88b->unk00)->unk28)(elem88b, flagD8);
 
-    UI_image* elem80b = this->unk80;  // src: GUESS (medium) element at 80
+    UI_image* elem80b = this->enabledIcon;  // src: GUESS (medium) element at 80
     UIMenuItemNode* node2 = (UIMenuItemNode*)g_pPictureRecord;  // src: GUESS (medium) list head
     float saved0 = elem80b->left;  // src: GUESS (medium) saved rect x0
     float saved1 = elem80b->top;  // src: GUESS (medium) saved rect y0
@@ -444,7 +444,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
         node2 = node2->next;
     }
 
-    elem80b->unkB0 = tex2;
+    elem80b->picture = tex2;
     float texW2 = 50.0f;  // src: GUESS (medium) texture width fallback
     float texH2 = 50.0f;  // src: GUESS (medium) texture height fallback
     if (tex2) {
@@ -457,7 +457,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     rect.y1 = texH2;
     elem80b->vf8(&rect);
 
-    UI_image* elem80c = this->unk80;  // src: GUESS (medium) element at 80
+    UI_image* elem80c = this->enabledIcon;  // src: GUESS (medium) element at 80
     rect.x0 = saved0;
     rect.y0 = saved1;
     rect.x1 = saved2;
@@ -471,55 +471,55 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
         elem80c->vf8(&rect);
     }
 
-    UI_Text3* elem58b = this->unk58;  // src: GUESS (medium) element at 58
+    UI_Text3* elem58b = this->titleText;  // src: GUESS (medium) element at 58
     _mm_storeu_ps(&rect.x0, kVec4_670_30_1720_140);
     elem58b->vf8(&rect);
 
-    Struct_1415fff20_elem60c* elem60b = (Struct_1415fff20_elem60c*)this->unk60;  // src: GUESS (medium) element at 60
+    Struct_1415fff20_elem60c* elem60b = (Struct_1415fff20_elem60c*)this->sizeText;  // src: GUESS (medium) element at 60
     _mm_storeu_ps(&rect.x0, kVec4_760_146_1810_256);
     (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem60b->unk00)->unk40)(elem60b, &rect);
 
-    UI_Text3* elem60c = this->unk60;  // src: GUESS (medium) element at 60
+    UI_Text3* elem60c = this->sizeText;  // src: GUESS (medium) element at 60
     float span = elem60c->right - elem60c->left;  // src: GUESS (medium) width of elem60
     float textWidth;  // src: GUESS (medium) measured text width
-    if (elem60c->unkE0) {
-        void* strPtr = &(*(unsigned char(*)[24])(&elem60c->unk78));  // src: GUESS (low) inline/heap string pointer
-        if (elem60c->unk90 >= 0x10)
+    if (elem60c->isUpperCase) {
+        void* strPtr = &(*(unsigned char(*)[24])(&elem60c->upperText));  // src: GUESS (low) inline/heap string pointer
+        if (elem60c->upperCaseTextCapacity >= 0x10)
             strPtr = *(void**)strPtr;
         float v50_s[2];  // sub_141182970 writes two floats
         float& measuredWidth = v50_s[0];
-        MeasureTextExtent(g_pGFxDrawTextManager, v50_s, strPtr, span, (const TC*)&elem60c->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, v50_s, strPtr, span, (const TC*)&elem60c->textColor);
         textWidth = measuredWidth;
     } else {
-        void* strPtr2 = &(*(unsigned char(*)[24])(&elem60c->unk58));  // src: GUESS (low) inline/heap string pointer
-        if (elem60c->unk70 >= 0x10)
+        void* strPtr2 = &(*(unsigned char(*)[24])(&elem60c->plainText));  // src: GUESS (low) inline/heap string pointer
+        if (elem60c->textCapacity >= 0x10)
             strPtr2 = *(void**)strPtr2;
         float v52_s[2];  // sub_141182970 writes two floats
         float& measuredAlt = v52_s[0];
-        MeasureTextExtent(g_pGFxDrawTextManager, v52_s, strPtr2, span, (const TC*)&elem60c->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, v52_s, strPtr2, span, (const TC*)&elem60c->textColor);
         textWidth = measuredAlt;
     }
 
-    Struct_1415fff20_childAt68* elem68 = (Struct_1415fff20_childAt68*)this->unk68;  // src: GUESS (medium) element at 68
+    Struct_1415fff20_childAt68* elem68 = (Struct_1415fff20_childAt68*)this->versionText;  // src: GUESS (medium) element at 68
     rect.x0 = textWidth + 775.0f;
     rect.y0 = 146.0f;
     rect.x1 = textWidth + 1825.0f;
     rect.y1 = 256.0f;
     (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem68->unk00)->unk40)(elem68, &rect);
 
-    UI_image* titleImage = this->unk78;
+    UI_image* titleImage = this->previewImage;
     ((void (*)(void*, float))(*(UI_image_vtbl**)titleImage)->vf3)(titleImage, dt);
-    UI_image3* markerImage = (UI_image3*)this->unk90;
+    UI_image3* markerImage = (UI_image3*)this->highlightImage;
     (*(void (**)(void*, float))(*(char**)markerImage + 0x18))(markerImage, dt);
-    UI_Text3* titleText = this->unk58;
+    UI_Text3* titleText = this->titleText;
     ((void (*)(void*, float))(*(UI_Text3_vtbl**)titleText)->vf3)(titleText, dt);
-    Struct_1415fff20_childAt68* statusBox = (Struct_1415fff20_childAt68*)this->unk68;
+    Struct_1415fff20_childAt68* statusBox = (Struct_1415fff20_childAt68*)this->versionText;
     (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)statusBox->unk00)->unk18)(statusBox, dt);
-    Struct_1415fff20_elem60c* valueBox = (Struct_1415fff20_elem60c*)this->unk60;
+    Struct_1415fff20_elem60c* valueBox = (Struct_1415fff20_elem60c*)this->sizeText;
     (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)valueBox->unk00)->unk18)(valueBox, dt);
-    Struct_1415fff20_elem80* iconImage = (Struct_1415fff20_elem80*)this->unk80;
+    Struct_1415fff20_elem80* iconImage = (Struct_1415fff20_elem80*)this->enabledIcon;
     (*(void (**)(void*, float))(iconImage->unk00)->unk18)(iconImage, dt);
-    Struct_1415fff20_elem88* frameImage = (Struct_1415fff20_elem88*)this->unk88;
+    Struct_1415fff20_elem88* frameImage = (Struct_1415fff20_elem88*)this->statusIcon;
     (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)frameImage->unk00)->unk18)(frameImage, dt);
 }
 
@@ -529,13 +529,13 @@ void LoadOrderEntry::Destruct_141600d50() {
     SKD_FN(141600d50);
     (*(void**)(this)) = LoadOrderEntry_vftable;
     if (((char*)this)[0xA8]) {
-        Struct_1415fff20* owned = this->unkA0;  // src: GUESS (medium) owned object at +0xA0
+        Struct_1415fff20* owned = this->content;  // src: GUESS (medium) owned object at +0xA0
         if (owned) {
             MarketplaceContent_dtor_bdb80((char*)owned);
             operator_delete_sized(owned, 0x170);
         }
     }
-    Struct_141600d50_refCounted* refCounted = (Struct_141600d50_refCounted*)this->unkB0;  // src: GUESS (low) refcounted object at +0xB0
+    Struct_141600d50_refCounted* refCounted = (Struct_141600d50_refCounted*)this->highlightTexture;  // src: GUESS (low) refcounted object at +0xB0
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     this->Destruct();
@@ -564,12 +564,12 @@ not_found_1:
             _InterlockedExchangeAdd(&obj->refCount, 1);
     }
 
-    RefObj* old = (RefObj*)this->unkB0;
+    RefObj* old = (RefObj*)this->highlightTexture;
     if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {
         if (old)
             ((PolymorphicObject*)old)->DeletingDtor(1);
     }
-    this->unkB0 = obj;
+    this->highlightTexture = obj;
     if (obj && _InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
@@ -577,31 +577,31 @@ not_found_1:
     {
         Rect_1416007d0 buttonRectA;
         buttonRectA.v = kVec4_0_0_1_1;
-        this->unk58 = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectA);
+        this->titleText = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectA);
     }
     {
         Rect_1416007d0 buttonRectB;
         buttonRectB.v = kVec4_0_0_1_1;
-        this->unk60 = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectB);
+        this->sizeText = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectB);
     }
     {
         Rect_1416007d0 buttonRectC;
         buttonRectC.v = kVec4_0_0_1_1;
-        this->unk68 = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectC);
+        this->versionText = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectC);
     }
     {
         Rect_1416007d0 buttonRectD;
         buttonRectD.v = kVec4_0_0_1_1;
-        this->unk70 = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectD);
+        this->descriptionText = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectD);
     }
 
-    LoadOrderEntry_SetupText(nullptr, (char*)this->unk58, nullptr, 0x52);
-    LoadOrderEntry_SetupText(nullptr, (char*)this->unk60, nullptr, 0x42);
-    LoadOrderEntry_SetupText(nullptr, (char*)this->unk68, nullptr, 0x42);
-    LoadOrderEntry_SetupText(nullptr, (char*)this->unk70, nullptr, 0x35);
+    LoadOrderEntry_SetupText(nullptr, (char*)this->titleText, nullptr, 0x52);
+    LoadOrderEntry_SetupText(nullptr, (char*)this->sizeText, nullptr, 0x42);
+    LoadOrderEntry_SetupText(nullptr, (char*)this->versionText, nullptr, 0x42);
+    LoadOrderEntry_SetupText(nullptr, (char*)this->descriptionText, nullptr, 0x35);
 
     ImgCtrl* img1 = new ImgCtrl(((char*)this));
-    this->unk88 = img1;
+    this->statusIcon = img1;
 
     MapNode* firstTexNode = (MapNode*)g_pPictureRecord;
     Struct_1416007d0_tex1* tex1 = nullptr;
@@ -634,7 +634,7 @@ tex1_done:
 
     Rect_1416007d0 firstImageRect;
     firstImageRect.v = kVec4_775_153_845_223;
-    ImgCtrl* firstImage = (ImgCtrl*)this->unk88;
+    ImgCtrl* firstImage = (ImgCtrl*)this->statusIcon;
     if (firstImage->vtbl == ((void**)vtbl_141b59880)) {
         firstImage->rect[0] = 0x4441c000;
         firstImage->rect[1] = 0x43190000;
@@ -645,7 +645,7 @@ tex1_done:
     }
 
     ImgCtrl* img2 = new ImgCtrl(((char*)this));
-    this->unk80 = (UI_image*)img2;
+    this->enabledIcon = (UI_image*)img2;
 
     MapNode* secondTexNode = (MapNode*)g_pPictureRecord;
     Struct_1416007d0_tex1* tex2 = nullptr;
@@ -677,7 +677,7 @@ tex2_done:
 
     Rect_1416007d0 secondImageRect;
     secondImageRect.v = kVec4_1715_85_1805_175;
-    ImgCtrl* secondImage = (ImgCtrl*)this->unk80;
+    ImgCtrl* secondImage = (ImgCtrl*)this->enabledIcon;
     if (secondImage->vtbl == ((void**)vtbl_141b59880)) {
         secondImage->rect[0] = 0x44d66000;
         secondImage->rect[1] = 0x42aa0000;
@@ -687,5 +687,5 @@ tex2_done:
         ((UI_image*)secondImage)->vf8(&secondImageRect);
     }
 
-    this->unk50 = 3;
+    this->hitKind = 3;
 }

@@ -120,15 +120,15 @@ extern "C" long long sub_140599550(char* contentRef /* src: GUESS (low) */) {
     g_MissingContent_CancelAndClear_pNode = nullptr;
 
     uint32_t i = 0;
-    if (contentObj->unkE0.size > 0) {
+    if (contentObj->bundleEntries.size > 0) {
         do {
-            const Entry* src = (const Entry*)&((Struct_140599550_unkE0_data_el*)contentObj->unkE0.data)[i];
+            const Entry* src = (const Entry*)&((Struct_140599550_unkE0_data_el*)contentObj->bundleEntries.data)[i];
             Entry temp(*src);
 
             MarketplaceContent* dependencyContent = (MarketplaceContent*)FindMarketplaceContent((char*)&temp);
             if (dependencyContent) {
                 Rec rec;
-                BSPlatform_ContentId_ContentId_Copy(&rec, (const Rec*)&dependencyContent->unk08[0]);
+                BSPlatform_ContentId_ContentId_Copy(&rec, (const Rec*)&dependencyContent->contentId[0]);
                 if (!InstalledContent_HasEntry(g_pInstalledContent, (char*)&rec)) {
                     Node* head = (Node*)g_MissingContent_CancelAndClear_pNode;
                     Node* n = new Node(temp);
@@ -154,7 +154,7 @@ extern "C" long long sub_140599550(char* contentRef /* src: GUESS (low) */) {
                 }
             }
             ++i;
-        } while (i < contentObj->unkE0.size);
+        } while (i < contentObj->bundleEntries.size);
 
         Node* it = (Node*)g_MissingContent_CancelAndClear_pNode;
         if (it) {

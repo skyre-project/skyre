@@ -26,17 +26,17 @@ extern "C" long long StyledText_GetTextLength(void* p);  // 140e40800
 extern "C" void GFxTextEditorKit_SetSelection(void* obj, long long a, long long b);  // 140e538b0
 
 extern "C" long long sub_140d9cce0(GFxEditTextCharacter* self /* src: GUESS (high) */, long long rangeStart /* src: GUESS (medium) */, long long rangeEnd /* src: GUESS (medium) */) {
-    Struct_140d8f0a0* ctx = (Struct_140d8f0a0*)self->unk118;  // src: GUESS (low)
+    Struct_140d8f0a0* ctx = (Struct_140d8f0a0*)self->textDocView;  // src: GUESS (low)
     Struct_140d9cce0_result* result;  // src: GUESS (low)
     if (ctx->unk180 != nullptr ||
-        (result = (Struct_140d9cce0_result*)GFxEditTextCharacter_CreateEditorKit(self), ctx = (Struct_140d8f0a0*)self->unk118, ctx->unk180 != nullptr)) {
+        (result = (Struct_140d9cce0_result*)GFxEditTextCharacter_CreateEditorKit(self), ctx = (Struct_140d8f0a0*)self->textDocView, ctx->unk180 != nullptr)) {
         Struct_140d956a0* owner = ctx->unk10;  // src: GUESS (low)
         if (rangeStart < 0) rangeStart = 0;
         if (rangeEnd < 0) rangeEnd = 0;
         long long size = StyledText_GetTextLength(owner);  // src: GUESS (medium)
         if (size < rangeEnd) rangeEnd = size;
         if (size < rangeStart) rangeStart = size;
-        GFxTextEditorKit_SetSelection(((Struct_140d9cce0_unk118*)self->unk118)->unk180, rangeStart, rangeEnd);
+        GFxTextEditorKit_SetSelection(((Struct_140d9cce0_unk118*)self->textDocView)->unk180, rangeStart, rangeEnd);
         result = (Struct_140d9cce0_result*)((long long (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
         if (result)
             result->unk25E0 |= 0x400u;

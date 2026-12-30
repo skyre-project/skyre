@@ -44,8 +44,8 @@ __forceinline void CallUpdate(void* obj, float dt) {
 extern "C" void sub_1415efe80(void* a1, float deltaTime /* src: GUESS (low) */) {
     (void)a1;
     UI_Manager* mgr = (UI_Manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;
-    int32_t* stackBegin = (int32_t*)(*(void**)&mgr->unk00);
-    int32_t* stackEnd = (int32_t*)mgr->unk08;
+    int32_t* stackBegin = (int32_t*)(*(void**)&mgr->pageStackBegin);
+    int32_t* stackEnd = (int32_t*)mgr->pageStackEnd;
     intptr_t count = stackEnd - stackBegin;
     if ((uintptr_t)count > 1) {
         int32_t top = stackBegin[count - 1];
@@ -54,93 +54,93 @@ extern "C" void sub_1415efe80(void* a1, float deltaTime /* src: GUESS (low) */) 
         case 2:
             switch (prev) {
             case 0:
-                CallUpdate((*(void**)&mgr->unk18), deltaTime);
+                CallUpdate((*(void**)&mgr->homePage), deltaTime);
                 break;
             case 1:
-                CallUpdate((*(void**)&mgr->unk30), deltaTime);
+                CallUpdate((*(void**)&mgr->detailsPage), deltaTime);
                 break;
             case 3:
-                CallUpdate((*(void**)&mgr->unk40), deltaTime);
+                CallUpdate((*(void**)&mgr->loadOrderPage), deltaTime);
                 break;
             case 5:
-                CallUpdate((*(void**)&mgr->unk28), deltaTime);
+                CallUpdate((*(void**)&mgr->searchPage), deltaTime);
                 break;
             case 4:
-                CallUpdate((*(void**)&mgr->unk20), deltaTime);
+                CallUpdate((*(void**)&mgr->searchResultsPage), deltaTime);
                 break;
             case 9:
-                CallUpdate((*(void**)&mgr->unk48), deltaTime);
+                CallUpdate((*(void**)&mgr->offlineLoadOrder), deltaTime);
                 break;
             default:
                 break;
             }
-            CallUpdate((*(void**)&mgr->unk38), deltaTime);
+            CallUpdate((*(void**)&mgr->sideBar), deltaTime);
             break;
         case 6:
             switch (prev) {
             case 0:
-                CallUpdate((*(void**)&mgr->unk18), deltaTime);
+                CallUpdate((*(void**)&mgr->homePage), deltaTime);
                 break;
             case 1:
-                CallUpdate((*(void**)&mgr->unk30), deltaTime);
+                CallUpdate((*(void**)&mgr->detailsPage), deltaTime);
                 break;
             case 3:
-                CallUpdate((*(void**)&mgr->unk40), deltaTime);
+                CallUpdate((*(void**)&mgr->loadOrderPage), deltaTime);
                 break;
             case 5:
-                CallUpdate((*(void**)&mgr->unk28), deltaTime);
+                CallUpdate((*(void**)&mgr->searchPage), deltaTime);
                 break;
             case 4:
-                CallUpdate((*(void**)&mgr->unk20), deltaTime);
+                CallUpdate((*(void**)&mgr->searchResultsPage), deltaTime);
                 break;
             case 9:
-                CallUpdate((*(void**)&mgr->unk48), deltaTime);
+                CallUpdate((*(void**)&mgr->offlineLoadOrder), deltaTime);
                 break;
             default:
                 break;
             }
-            CallUpdate((*(void**)&mgr->unk58), deltaTime);
+            CallUpdate((*(void**)&mgr->filterSideBar), deltaTime);
             break;
         case 7:
             switch (prev) {
             case 0:
-                CallUpdate((*(void**)&mgr->unk18), deltaTime);
+                CallUpdate((*(void**)&mgr->homePage), deltaTime);
                 break;
             case 1:
-                CallUpdate((*(void**)&mgr->unk30), deltaTime);
+                CallUpdate((*(void**)&mgr->detailsPage), deltaTime);
                 break;
             case 3:
-                CallUpdate((*(void**)&mgr->unk40), deltaTime);
+                CallUpdate((*(void**)&mgr->loadOrderPage), deltaTime);
                 break;
             case 5:
-                CallUpdate((*(void**)&mgr->unk28), deltaTime);
+                CallUpdate((*(void**)&mgr->searchPage), deltaTime);
                 break;
             case 4:
-                CallUpdate((*(void**)&mgr->unk20), deltaTime);
+                CallUpdate((*(void**)&mgr->searchResultsPage), deltaTime);
                 break;
             case 9:
-                CallUpdate((*(void**)&mgr->unk48), deltaTime);
+                CallUpdate((*(void**)&mgr->offlineLoadOrder), deltaTime);
                 break;
             default:
                 break;
             }
-            CallUpdate((*(void**)&mgr->unk60), deltaTime);
+            CallUpdate((*(void**)&mgr->optionsPage), deltaTime);
             break;
         case 8:
             if ((int32_t)prev == 3) {
-                CallUpdate((*(void**)&mgr->unk40), deltaTime);
+                CallUpdate((*(void**)&mgr->loadOrderPage), deltaTime);
             }
-            CallUpdate((*(void**)&mgr->unk50), deltaTime);
+            CallUpdate((*(void**)&mgr->archiveMenu), deltaTime);
             break;
         default:
             break;
         }
     }
 
-    CallUpdate((*(void**)&mgr->unk70), deltaTime);
-    CallUpdate((*(void**)&mgr->unk68), deltaTime);
+    CallUpdate((*(void**)&mgr->mainPage), deltaTime);
+    CallUpdate((*(void**)&mgr->topBar), deltaTime);
 
-    Struct_1415efe80* timerObj = (Struct_1415efe80*)(*(char**)&mgr->unk80);
+    Struct_1415efe80* timerObj = (Struct_1415efe80*)(*(char**)&mgr->splashMenu);
     if (timerObj) {
         float accumulated = deltaTime + timerObj->unk314;
         timerObj->unk318 = deltaTime + timerObj->unk318;
@@ -155,16 +155,16 @@ extern "C" void sub_1415efe80(void* a1, float deltaTime /* src: GUESS (low) */) 
         }
     }
 
-    intptr_t listCount = ((char**)(*(char**)&mgr->unk98) - (char**)(*(void**)&mgr->unk90));
+    intptr_t listCount = ((char**)(*(char**)&mgr->overlaysEnd) - (char**)(*(void**)&mgr->overlaysBegin));
     if (listCount) {
         for (int32_t i = (int32_t)listCount - 1; i >= 0; --i) {
-            char** listBase = (char**)(*(void**)&mgr->unk90);
+            char** listBase = (char**)(*(void**)&mgr->overlaysBegin);
             Struct_1415efe80_item* item = (Struct_1415efe80_item*)listBase[i];
             if (item->isPendingDelete != 0) {
                 char** dst = listBase + i;
                 char** src = dst + 1;
-                crt_memmove(dst, src, (*(char**)&mgr->unk98) - (char*)src);
-                (*(char**)&mgr->unk98) -= 8;
+                crt_memmove(dst, src, (*(char**)&mgr->overlaysEnd) - (char*)src);
+                (*(char**)&mgr->overlaysEnd) -= 8;
                 (*(void(__fastcall**)(char*, uint32_t))(*(char**)item + 0x00))((char*)item, 1);
             } else {
                 auto fn = *(long long(__fastcall**)(char*, float))(*(char**)item + 0x18);

@@ -57,7 +57,7 @@ struct UI_listEntry : public UI_element {
 
     // flat union member was: const UI_listEntry_vtbl* vtbl;                // classhdr: vtable access
 
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t kind;                            // 50  std::uint32_t  // src: GUESS (confidence: medium) (kind of element, three for a tile, handed out on a hit)
     unsigned char _pad_54[0x4];
     Struct_141624510* unk58;                  // 58  (retail code: Struct_141624510)
     uint64_t unk60;                           // 60  std::uint64_t
@@ -66,35 +66,35 @@ struct UI_listEntry : public UI_element {
     float unk74;                              // 74
     float unk78;                              // 78
     float unk7C;                              // 7C
-    float unk80;                              // 80
-    float unk84;                              // 84
-    uint32_t unk88;                           // 88  std::uint32_t
-    uint32_t unk8C;                           // 8C  std::uint32_t
-    Struct_141626380* unk90;                  // 90  (retail code: Struct_141626380)
-    Struct_141623c40* unk98;                  // 98  (retail code: Struct_141623c40)
-    UI_Text* unkA0;                           // A0  (retail code: UI_Text)
-    UI_Text* unkA8;                           // A8  (retail code: UI_Text)
-    UI_image* unkB0;                          // B0  (retail code: UI_image)
-    UI_image* unkB8;                          // B8  (retail code: UI_image)
-    void* unkC0;                              // C0
-    UI_image* unkC8;                          // C8  (retail code: UI_image)
-    UI_image* unkD0;                          // D0  (retail code: UI_image)
-    UI_image* unkD8;                          // D8  (retail code: UI_image)
-    UI_image* unkE0;                          // E0  (retail code: UI_image)
-    UI_image* unkE8;                          // E8  (retail code: UI_image)
+    float centerX;                            // 80  // src: GUESS (confidence: medium) (horizontal centre the tile is laid out around)
+    float centerY;                            // 84  // src: GUESS (confidence: medium) (vertical centre the tile is laid out around)
+    uint32_t pictureWidth;                    // 88  std::uint32_t  // src: GUESS (confidence: medium) (width of the picture, 900, also the tile width)
+    uint32_t pictureHeight;                   // 8C  std::uint32_t  // src: GUESS (confidence: medium) (height of the picture, 506, a text strip is added below)
+    Struct_141626380* titleText;              // 90  (retail code: Struct_141626380)  // src: GUESS (confidence: medium) (text element that shows the name of the creation)
+    Struct_141623c40* priceText;              // 98  (retail code: Struct_141623c40)  // src: GUESS (confidence: medium) (shows the price or Owned, struck through during a sale)
+    UI_Text* salePriceText;                   // A0  (retail code: UI_Text)  // src: GUESS (confidence: medium) (green text with the reduced price, only during a sale)
+    UI_Text* bundleLabel;                     // A8  (retail code: UI_Text)  // src: GUESS (confidence: medium) (text next to the bundle icon, shown for bundles)
+    UI_image* textPanel;                      // B0  (retail code: UI_image)  // src: GUESS (confidence: medium) (panel image under the title, below the picture)
+    UI_image* shadowImage;                    // B8  (retail code: UI_image)  // src: GUESS (confidence: medium) (shadow picture placed around the tile)
+    void* saleBadge;                          // C0  // src: GUESS (confidence: medium) (on sale element placed over the old price)
+    UI_image* pictureImage;                   // C8  (retail code: UI_image)  // src: GUESS (confidence: medium) (image that shows the downloaded picture or a loading background)
+    UI_image* loadingImage;                   // D0  (retail code: UI_image)  // src: GUESS (confidence: medium) (centred stand-in, hidden once the picture has arrived)
+    UI_image* ownedFrame;                     // D8  (retail code: UI_image)  // src: GUESS (confidence: medium) (frame picture for owned creations, replaces the text panel)
+    UI_image* glowImage;                      // E0  (retail code: UI_image)  // src: GUESS (confidence: medium) (glow picture shown while the tile is highlighted)
+    UI_image* bundleIcon;                     // E8  (retail code: UI_image)  // src: GUESS (confidence: medium) (bundle icon, shown together with the bundle label)
     UI_image* unkF0;                          // F0  (retail code: UI_image)
-    UI_image* unkF8;                          // F8  (retail code: UI_image)
-    UI_image* unk100;                         // 100  (retail code: UI_image)
+    UI_image* priceIcon;                      // F8  (retail code: UI_image)  // src: GUESS (confidence: medium) (icon placed beside the price, hidden when free or owned)
+    UI_image* officialIcon;                   // 100  (retail code: UI_image)  // src: GUESS (confidence: low) (icon shown for creations by the studio or the Creation Club)
     uint8_t unk108;                           // 108  std::uint8_t
     unsigned char _pad_109[0x3];
-    float unk10C;                             // 10C
+    float highlight;                          // 10C  // src: GUESS (confidence: medium) (animated amount from zero to one that raises the selected tile)
     float unk110;                             // 110  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     float unk114;                             // 114
     uint32_t unk118;                          // 118  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     float unk11C;                             // 11C
     uint8_t unk120[4];                        // 120  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint32_t unk124;                          // 124  std::uint32_t
-    float unk128;                             // 128
+    float glow;                               // 128  // src: GUESS (confidence: medium) (animated strength given to the glow image)
     float unk12C;                             // 12C
     uint32_t unk130;                          // 130  std::uint32_t
     uint32_t unk134;                          // 134  std::uint32_t
@@ -102,7 +102,7 @@ struct UI_listEntry : public UI_element {
     uint32_t unk13C;                          // 13C  std::uint32_t
     float unk140;                             // 140  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unk144;                           // 144  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    uint8_t unk145;                           // 145  std::uint8_t
+    uint8_t isOnSale;                         // 145  std::uint8_t  // src: GUESS (confidence: medium) (set when the sale price differs from the normal price)
     unsigned char _pad_146[0x2];
 
     // ---- class methods (classhdr.py) ----
@@ -127,13 +127,13 @@ static_assert(offsetof(UI_listEntry, left) == 0x0C, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, top) == 0x10, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, right) == 0x14, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, bottom) == 0x18, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk20) == 0x20, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, viewport) == 0x20, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk28) == 0x28, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, button3) == 0x30, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, childrenBegin) == 0x38, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, childrenEnd) == 0x40, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, childrenCapacityEnd) == 0x48, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk50) == 0x50, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, kind) == 0x50, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk58) == 0x58, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk60) == 0x60, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk68) == 0x68, "UI_listEntry layout");
@@ -141,34 +141,34 @@ static_assert(offsetof(UI_listEntry, unk70) == 0x70, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk74) == 0x74, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk78) == 0x78, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk7C) == 0x7C, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk80) == 0x80, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk84) == 0x84, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk88) == 0x88, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk8C) == 0x8C, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk90) == 0x90, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk98) == 0x98, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkA0) == 0xA0, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkA8) == 0xA8, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkB0) == 0xB0, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkB8) == 0xB8, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkC0) == 0xC0, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkC8) == 0xC8, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkD0) == 0xD0, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkD8) == 0xD8, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkE0) == 0xE0, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkE8) == 0xE8, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, centerX) == 0x80, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, centerY) == 0x84, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, pictureWidth) == 0x88, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, pictureHeight) == 0x8C, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, titleText) == 0x90, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, priceText) == 0x98, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, salePriceText) == 0xA0, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, bundleLabel) == 0xA8, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, textPanel) == 0xB0, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, shadowImage) == 0xB8, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, saleBadge) == 0xC0, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, pictureImage) == 0xC8, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, loadingImage) == 0xD0, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, ownedFrame) == 0xD8, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, glowImage) == 0xE0, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, bundleIcon) == 0xE8, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unkF0) == 0xF0, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unkF8) == 0xF8, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk100) == 0x100, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, priceIcon) == 0xF8, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, officialIcon) == 0x100, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk108) == 0x108, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk10C) == 0x10C, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, highlight) == 0x10C, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk110) == 0x110, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk114) == 0x114, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk118) == 0x118, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk11C) == 0x11C, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk120) == 0x120, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk124) == 0x124, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk128) == 0x128, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, glow) == 0x128, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk12C) == 0x12C, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk130) == 0x130, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk134) == 0x134, "UI_listEntry layout");
@@ -176,4 +176,4 @@ static_assert(offsetof(UI_listEntry, unk138) == 0x138, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk13C) == 0x13C, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk140) == 0x140, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk144) == 0x144, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk145) == 0x145, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, isOnSale) == 0x145, "UI_listEntry layout");

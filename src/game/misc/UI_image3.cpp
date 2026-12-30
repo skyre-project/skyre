@@ -58,16 +58,16 @@ struct QuadDesc {
 // sub_1415e7b80: UI element render/draw routine with 2D transform and quad/nine-slice dispatch
 void UI_image3::Draw() {
     SKD_FN(1415e7b80);
-    if (this->unkB0 && this->visible) {
-        PushMenuViewport((char*)this->unk20);
+    if (this->picture && this->visible) {
+        PushMenuViewport((char*)this->viewport);
         BeginMenuDisplay();
 
         Matrix2D mat;  // src: GUESS (medium)
         GRenderer_Cxform_ctor(&mat);
-        mat.m[0] = this->unkA0;
-        mat.m[2] = this->unkA4;
-        mat.m[4] = this->unkA8;
-        mat.m[6] = this->unk9C;
+        mat.m[0] = this->red;
+        mat.m[2] = this->green;
+        mat.m[4] = this->blue;
+        mat.m[6] = this->alpha;
         mat.m[1] = 0.0f;
         mat.m[3] = 0.0f;
         mat.m[5] = 0.0f;
@@ -89,24 +89,24 @@ void UI_image3::Draw() {
             bottom += i->offsetY;
         }
 
-        UIImageTextureSlot* subObj = this->unkB0;  // src: GUESS (medium)
-        if (this->unk59) {
-            float sliceRight = this->unk78;  // src: GUESS (low)
-            float f6c = this->unk6C;  // src: GUESS (low)
-            float sliceLeft = this->unk70;  // src: GUESS (low)
-            if (this->unk58) {
-                float sliceBottom = this->unk74;  // src: GUESS (low)
+        UIImageTextureSlot* subObj = this->picture;  // src: GUESS (medium)
+        if (this->isFrame) {
+            float sliceRight = this->topBorderInPicture;  // src: GUESS (low)
+            float f6c = this->leftBorder;  // src: GUESS (low)
+            float sliceLeft = this->leftBorderInPicture;  // src: GUESS (low)
+            if (this->hasEqualBorders) {
+                float sliceBottom = this->topBorder;  // src: GUESS (low)
                 ((float*)subObj)[4] = left;
                 ((float*)subObj)[5] = top;
                 ((float*)subObj)[6] = right;
                 ((float*)subObj)[7] = bottom;
                 DrawFrameImage(subObj, sliceLeft, f6c, sliceRight, sliceBottom);
             } else {
-                float f84 = this->unk84;  // src: GUESS (low)
-                float f88 = this->unk88;  // src: GUESS (low)
-                float f7c = this->unk7C;  // src: GUESS (low)
-                float f80 = this->unk80;  // src: GUESS (low)
-                float sliceBottom = this->unk74;  // src: GUESS (low)
+                float f84 = this->bottomBorder;  // src: GUESS (low)
+                float f88 = this->bottomBorderInPicture;  // src: GUESS (low)
+                float f7c = this->rightBorder;  // src: GUESS (low)
+                float f80 = this->rightBorderInPicture;  // src: GUESS (low)
+                float sliceBottom = this->topBorder;  // src: GUESS (low)
                 ((float*)subObj)[4] = left;
                 ((float*)subObj)[5] = top;
                 ((float*)subObj)[6] = right;

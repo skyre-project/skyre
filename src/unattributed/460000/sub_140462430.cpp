@@ -21,17 +21,17 @@ extern "C" long long sub_140462430(void) {
     unsigned keyHash;  // src: GUESS (medium) hash of DAT_1431ec6c0 via sub_140ce25f0
     BSCRC32_CRC_8Bytes(&keyHash, BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName);
     long long result = 0;  // src: GUESS (medium) return value, 0 when no entry matches
-    char* bucketTable = (char*)self->unk1820;  // src: GUESS (medium) bucket array in singleton
+    char* bucketTable = (char*)self->buckets;  // src: GUESS (medium) bucket array in singleton
     if (bucketTable) {
         // mask = bucket count - 1 (power-of-two table)
-        unsigned long long bucketIndex = (unsigned long long)keyHash & (unsigned long long)(self->unk0C - 1);  // src: GUESS (medium) index into buckets
+        unsigned long long bucketIndex = (unsigned long long)keyHash & (unsigned long long)(self->bucketCount - 1);  // src: GUESS (medium) index into buckets
         result = 3 * bucketIndex;
         Struct_140462430_entry* entry = (Struct_140462430_entry*)(bucketTable + 0x18 * bucketIndex);  // src: GUESS (medium) first node of bucket, 0x18-byte stride
         if (entry->next) {
             result = BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName;
             while (entry->unk00 != BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName) {
                 entry = (Struct_140462430_entry*)entry->next;
-                if ((char*)entry == (char*)self->unk18)
+                if ((char*)entry == (char*)self->endMarker)
                     return result;
             }
             char* object = (char*)entry->unk08;  // src: GUESS (medium) value stored in matching entry

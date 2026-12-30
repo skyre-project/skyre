@@ -90,7 +90,7 @@ extern "C" void sub_140d1a800(GASFnCall* self) {
         if (resultValue->T >= 5)
             GASValue_DropRefs(resultValue);
         resultValue->T = 5;
-        resultValue->unk08 = constStringNode;
+        resultValue->payload = constStringNode;
         ++constStringNode->refCount;
         Obj* nodeRef = (Obj*)constStringNode;
         if (--((Struct_140d1a800_v7*)nodeRef)->refCount == 0)

@@ -79,40 +79,40 @@ struct UI_ScrollingList : public UI_element {
 
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    float unk58;                              // 58
-    float unk5C;                              // 5C
-    float unk60;                              // 60
-    float unk64;                              // 64
+    float itemSpacing;                        // 58  // src: GUESS (confidence: medium) (distance between two entries, multiplied by the index)
+    float scrollOffset;                       // 5C  // src: GUESS (confidence: medium) (current animated scroll position, added to each entry position)
+    float scrollFrom;                         // 60  // src: GUESS (confidence: medium) (position the scroll animation starts from)
+    float scrollTo;                           // 64  // src: GUESS (confidence: medium) (target position of the scroll animation)
     uint32_t unk68;                           // 68  std::uint32_t
     float unk6C;                              // 6C
     uint32_t unk70;                           // 70  std::uint32_t
     uint32_t unk74;                           // 74  std::uint32_t
-    uint32_t unk78;                           // 78  std::uint32_t
-    int32_t unk7C;                            // 7C  std::int32_t
-    int32_t unk80;                            // 80  std::int32_t
-    float unk84;                              // 84
-    float unk88;                              // 88
-    float unk8C;                              // 8C
-    float unk90;                              // 90
+    uint32_t firstVisibleIndex;               // 78  std::uint32_t  // src: GUESS (confidence: medium) (index of the first entry shown, plus column gives the selection)
+    int32_t selectedColumn;                   // 7C  std::int32_t  // src: GUESS (confidence: medium) (place of the selection among the entries shown, limited to five)
+    int32_t selectedIndex;                    // 80  std::int32_t  // src: GUESS (confidence: medium) (index of the focused entry, clamped to the entry count)
+    float originX;                            // 84  // src: GUESS (confidence: medium) (horizontal base added to every entry position)
+    float originY;                            // 88  // src: GUESS (confidence: medium) (vertical base of the entries, set together with top and bottom)
+    float itemOffsetY;                        // 8C  // src: GUESS (confidence: medium) (added to the vertical base for the entry centers)
+    float scrollBase;                         // 90  // src: GUESS (confidence: medium) (scroll target from which the entry spacing is subtracted)
     uint32_t unk94;                           // 94  std::uint32_t
-    uint8_t unk98;                            // 98  std::uint8_t
-    uint8_t unk99;                            // 99  std::uint8_t
-    uint8_t unk9A;                            // 9A  std::uint8_t
+    uint8_t isTileList;                       // 98  std::uint8_t  // src: GUESS (confidence: medium) (set: tiles, five shown with arrows; clear: banners that advance alone)
+    uint8_t isFocused;                        // 99  std::uint8_t  // src: GUESS (confidence: medium) (set by hover or enabling, brightens arrows and stops auto advance)
+    uint8_t isStepping;                       // 9A  std::uint8_t  // src: GUESS (confidence: low) (set when moving one step, selects the wrap-around handling)
     unsigned char _pad_9B[0x5];
-    void* unkA0;                              // A0
-    void* unkA8;                              // A8
-    uint64_t unkB0;                           // B0  std::uint64_t
-    UI_Text3* unkB8;                          // B8  (retail code: UI_Text3)
-    void* unkC0;                              // C0
+    void* entriesBegin;                       // A0  // src: GUESS (confidence: medium) (start of the vector of list entries)
+    void* entriesEnd;                         // A8  // src: GUESS (confidence: medium) (end of the entry vector, entry count comes from it)
+    uint64_t entriesCapacityEnd;              // B0  std::uint64_t  // src: GUESS (confidence: medium) (third pointer of the entry vector, cleared with it)
+    UI_Text3* titleText;                      // B8  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (text element drawn above the entries, returns the list name)
+    void* category;                           // C0  // src: GUESS (confidence: low) (source of the entries, asked to load the first ten)
     unsigned char _pad_C8[0x8];
-    void* unkD0;                              // D0
+    void* entryButtons;                       // D0  // src: GUESS (confidence: medium) (container that gets one small button per entry, selected one highlighted)
     unsigned char _pad_D8[0x8];
     uint32_t unkE0;                           // E0  std::uint32_t
     unsigned char _pad_E4[0x4];
-    float unkE8;                              // E8
+    float autoAdvanceTime;                    // E8  // src: GUESS (confidence: medium) (seconds counted until the list advances by itself)
     unsigned char _pad_EC[0x4];
-    void* unkF0;                              // F0
-    UI_element* unkF8;                        // F8  (retail code: UI_element)
+    void* leftArrow;                          // F0  // src: GUESS (confidence: medium) (arrow at the left end, faded with the focus)
+    UI_element* rightArrow;                   // F8  (retail code: UI_element)  // src: GUESS (confidence: medium) (arrow at the right end, faded with the focus)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct_14161b670(void* parent /* src: GUESS (high) */, const char* listName /* src: GUESS (medium) */); // sub_14161b670
@@ -137,39 +137,39 @@ static_assert(offsetof(UI_ScrollingList, left) == 0x0C, "UI_ScrollingList layout
 static_assert(offsetof(UI_ScrollingList, top) == 0x10, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, right) == 0x14, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, bottom) == 0x18, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk20) == 0x20, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, viewport) == 0x20, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, unk28) == 0x28, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, button3) == 0x30, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, childrenBegin) == 0x38, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, childrenEnd) == 0x40, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, childrenCapacityEnd) == 0x48, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, unk50) == 0x50, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk58) == 0x58, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk5C) == 0x5C, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk60) == 0x60, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk64) == 0x64, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, itemSpacing) == 0x58, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, scrollOffset) == 0x5C, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, scrollFrom) == 0x60, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, scrollTo) == 0x64, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, unk68) == 0x68, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, unk6C) == 0x6C, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, unk70) == 0x70, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, unk74) == 0x74, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk78) == 0x78, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk7C) == 0x7C, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk80) == 0x80, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk84) == 0x84, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk88) == 0x88, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk8C) == 0x8C, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk90) == 0x90, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, firstVisibleIndex) == 0x78, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, selectedColumn) == 0x7C, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, selectedIndex) == 0x80, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, originX) == 0x84, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, originY) == 0x88, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, itemOffsetY) == 0x8C, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, scrollBase) == 0x90, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, unk94) == 0x94, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk98) == 0x98, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk99) == 0x99, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unk9A) == 0x9A, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unkA0) == 0xA0, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unkA8) == 0xA8, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unkB0) == 0xB0, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unkB8) == 0xB8, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unkC0) == 0xC0, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unkD0) == 0xD0, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, isTileList) == 0x98, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, isFocused) == 0x99, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, isStepping) == 0x9A, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, entriesBegin) == 0xA0, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, entriesEnd) == 0xA8, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, entriesCapacityEnd) == 0xB0, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, titleText) == 0xB8, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, category) == 0xC0, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, entryButtons) == 0xD0, "UI_ScrollingList layout");
 static_assert(offsetof(UI_ScrollingList, unkE0) == 0xE0, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unkE8) == 0xE8, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unkF0) == 0xF0, "UI_ScrollingList layout");
-static_assert(offsetof(UI_ScrollingList, unkF8) == 0xF8, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, autoAdvanceTime) == 0xE8, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, leftArrow) == 0xF0, "UI_ScrollingList layout");
+static_assert(offsetof(UI_ScrollingList, rightArrow) == 0xF8, "UI_ScrollingList layout");

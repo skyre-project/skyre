@@ -368,9 +368,9 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                             (char*)&object->unk20, (char**)contextRef, (char*)*contextRef + 0x240, (char*)&argumentsFrame->callerRef, &ptail);
 
                         GASValue_SetAsObject((char*)params->pResult, (char*)object);
-                        int unk10 = object->unk10;
+                        int unk10 = object->refCount;
                         if ((unk10 & 0x3FFFFFF) != 0) {
-                            object->unk10 = unk10 - 1;
+                            object->refCount = unk10 - 1;
                             GRefCountBaseGC_323_ReleaseInternal((char*)object);
                         }
                         return 1;

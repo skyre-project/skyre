@@ -13,5 +13,5 @@ extern "C" void Scaleform_Render_Text_DocView_SetViewRect(void* self, void* r, i
 extern "C" void sub_141184570(GFxDrawTextImpl* self, __m128* input /* src: GUESS (medium) */) {
     __m128 product;  // src: GUESS (medium)
     product = _mm_mul_ps(*input, *(__m128*)kVec4_20);
-    Scaleform_Render_Text_DocView_SetViewRect(self->unk18, &product, 1);
+    Scaleform_Render_Text_DocView_SetViewRect(self->docView, &product, 1);
 }

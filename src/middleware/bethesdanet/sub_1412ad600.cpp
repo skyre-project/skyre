@@ -6,14 +6,14 @@ typedef void (*FnP_1412ad600)(void*);
 
 extern "C" void* sub_1412ad600(Struct_1412817b0* self, char flags) {
     try {
-        FnP_1412ad600 f = *(FnP_1412ad600*)&self->unk88;
+        FnP_1412ad600 f = *(FnP_1412ad600*)&self->answerDeleter;
         if (f)
-            f(self->unk80);
-        self->unk80 = 0;
-        FnP_1412ad600 g = *(FnP_1412ad600*)&self->unk10;
+            f(self->answer);
+        self->answer = 0;
+        FnP_1412ad600 g = *(FnP_1412ad600*)&self->functionDeleter;
         if (g)
-            g(self->unk08);
-        self->unk08 = 0;
+            g(self->function);
+        self->function = 0;
         if (flags & 1)
             ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x4d0);
     } catch (...) {

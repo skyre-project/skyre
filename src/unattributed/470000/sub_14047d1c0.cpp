@@ -41,16 +41,16 @@ extern "C" long long sub_14047d1c0(void) {
     long long result;  // src: GUESS (low)
     // CRC32 of the key selects the bucket
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName);
-    unsigned long long bucketTable = (unsigned long long)self->unk1820;  // src: GUESS (medium)
+    unsigned long long bucketTable = (unsigned long long)self->buckets;  // src: GUESS (medium)
     if (bucketTable) {
-        unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(self->unk0C - 1);  // src: GUESS (medium)
+        unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(self->bucketCount - 1);  // src: GUESS (medium)
         if (*(unsigned long long*)(bucketTable + bucketIndex * 0x18 + 0x10)) {
             Struct_14047d1c0_entry* entry = (Struct_14047d1c0_entry*)(bucketTable + bucketIndex * 0x18);  // src: GUESS (medium)
             result = BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName;
             do {
                 if (entry->key == BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName) goto found;
                 entry = (Struct_14047d1c0_entry*)entry->next;
-            } while ((char*)entry != (char*)self->unk18);
+            } while ((char*)entry != (char*)self->endMarker);
             return result;
         found: {
             Struct_14047d1c0_object* object = (Struct_14047d1c0_object*)entry->creator;  // src: GUESS (medium)

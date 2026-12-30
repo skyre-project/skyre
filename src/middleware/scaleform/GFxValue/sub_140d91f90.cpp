@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140d91f90_v1) == 0x30, "Struct_140d91f90_v1 layout")
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" long long sub_140d91f90(GFxEditTextCharacter* self) {
-    Struct_140d91f90_v1* unk180 = ((Struct_140d91f90_unk118*)self->unk118)->unk180;
+    Struct_140d91f90_v1* unk180 = ((Struct_140d91f90_unk118*)self->textDocView)->unk180;
     if (!unk180)
         return -1;
     GFxTextCompositionString* unk28 = (GFxTextCompositionString*)unk180->unk28;

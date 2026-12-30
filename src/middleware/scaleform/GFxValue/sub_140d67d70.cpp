@@ -44,7 +44,7 @@ extern "C" char sub_140d67d70(GASFnCall* fnCall /* src: GUESS (medium) */) {
     unsigned long long arrayLength = rsi->arrayLength;
     if (rbx->T >= 5u)
         GASValue_DropRefs((unsigned char*)rbx);
-    *(unsigned int*)&rbx->unk08 = arrayLength;
+    *(unsigned int*)&rbx->payload = arrayLength;
     rbx->T = 4;
     return r;
 }

@@ -83,18 +83,18 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
     long long rsi = startIndex;
     Struct_140d95950_rbp* rbp = (Struct_140d95950_rbp*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)(textField);
     if (!rbp) return 1;
-    Struct_140d8f0a0* r9 = (Struct_140d8f0a0*)textField->unk118;
+    Struct_140d8f0a0* r9 = (Struct_140d8f0a0*)textField->textDocView;
     Struct_140d95950_rcx* rcx = (Struct_140d95950_rcx*)r9->unk180;
     if (!rcx) return 1;
     if (((*(char*)&rcx->flags & 1) != 0) && ((rcx->flags >> 1) & 1) == 0) return 1;
-    if (textField->unk1B0 != expectedSerial) return 1;
+    if (textField->focusedController != expectedSerial) return 1;
     {
         Pos startPos;
         Pos endPos;
         Vec valueArray;
         Elem e1;
         Elem e2;
-        char* arr = (char*)textField->unk1A0;
+        char* arr = (char*)textField->allowedCharRanges;
         if (arr) {
             Struct_140d95950_r* r = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(arr, &startPos, rsi);
             long long idx = r->index;
@@ -103,7 +103,7 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
                 int f = G_towlower(rsi);
                 if ((int)rsi != e) f = e;
                 rsi = f;
-                Struct_140d95950_r* r2 = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(textField->unk1A0, &endPos, f);
+                Struct_140d95950_r* r2 = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(textField->allowedCharRanges, &endPos, f);
                 long long idx2 = r2->index;
                 if (idx2 < 0 || (unsigned long long)idx2 >= r2->rangeArray->unk08)
                     return 0;
@@ -124,16 +124,16 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
         GASValue_ctor_0b700(valueArray.p - 0x20 + 0x20 * valueArray.n, (char*)&e2);
         GASValue_dtor((char*)&e2);
         Struct_140d4aca0* obj = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(&rbp->actionQueue, 4);
-        obj->unk08 = 4;
+        obj->actionType = 4;
         ++textField->RefCount;
-        char* t = (char*)obj->unk10;
+        char* t = (char*)obj->character;
         if (t) GRefCountNTSImpl_Release(t);
-        obj->unk10 = textField;
+        obj->character = textField;
         t = (char*)obj->unk18;
         if (t) GRefCountNTSImpl_Release(t);
         obj->unk18 = 0;
-        obj->unk48 = (void*)&GFxEditTextCharacter_KeyProcessing;
-        GArray_GASValue_assign(&obj->unk50, &valueArray);
+        obj->callback = (void*)&GFxEditTextCharacter_KeyProcessing;
+        GArray_GASValue_assign(&obj->callArguments, &valueArray);
         GArray_GASValue_2_GArrayDefaultPolicy_dtor(&valueArray);
     }
     return 1;

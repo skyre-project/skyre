@@ -113,7 +113,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
         return 0;
     if (((uint8_t)(flags96 >> 4) & 1) != 0)
         return 0;
-    uint32_t flagsE8 = *(uint32_t*)&buttonCharacter->unkE8;
+    uint32_t flagsE8 = *(uint32_t*)&buttonCharacter->stateFlags;
     if (((uint8_t)(flagsE8 >> 4) & 1) == 0)
         return 0;
 
@@ -123,18 +123,18 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
         switch (evType) {
         case 0x400:
         case 0x8000:
-            buttonCharacter->unk140 = 1;
+            buttonCharacter->mouseState = 1;
             break;
         case 0x800:
         case 0x2000:
-            buttonCharacter->unk140 = 2;
+            buttonCharacter->mouseState = 2;
             break;
         case 0x1000:
         case 0x4000:
-            buttonCharacter->unk140 = 0;
+            buttonCharacter->mouseState = 0;
             break;
         case 0x10000:
-            buttonCharacter->unk140 = ((~(flagsE8 >> 13)) & 1u) * 2u;
+            buttonCharacter->mouseState = ((~(flagsE8 >> 13)) & 1u) * 2u;
             break;
         case 0x20000:
             break;
@@ -168,7 +168,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
         if (parent) {
             void** target = GASObjectInterface_ToSprite_14810((void**)&parent->objectInterface);
             if (target) {
-                ActionArray* arr = (ActionArray*)buttonCharacter->unk110;
+                ActionArray* arr = (ActionArray*)buttonCharacter->buttonDef;
                 uint32_t idx = 0;
                 if (arr->size > 0) {
                     do {
@@ -176,11 +176,11 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
                         int eflags = entry->flags;
                         if ((eflags & mask) != 0 || (keyCode > 0 && ((eflags >> 9) & 0x7F) == keyCode)) {
                             Struct_140dd8cb0_ctx* ctx = (Struct_140dd8cb0_ctx*)(*(char* (**)(void*))(*(char**)target + 0xE0))(target);
-                            arr = (ActionArray*)buttonCharacter->unk110;
+                            arr = (ActionArray*)buttonCharacter->buttonDef;
                             uint64_t itemCount = arr->data[idx].count;
                             if (itemCount != 0) {
                                 for (uint64_t j = 0; j < itemCount; ++j) {
-                                    arr = (ActionArray*)buttonCharacter->unk110;
+                                    arr = (ActionArray*)buttonCharacter->buttonDef;
                                     Struct_140dd8cb0_item* item = (Struct_140dd8cb0_item*)arr->data[idx].items[j];
                                     if (item->bufferLength >= 1 && *(uint8_t*)item->bufferData != 0) {
                                         Struct_140dd8cb0_heapContainer* heapContainer = (Struct_140dd8cb0_heapContainer*)ctx->heapContainer;
@@ -188,7 +188,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
                                         char* mem = (*(char* (**)(void*, uint64_t, uint64_t))(*(char**)allocObj + 0x50))(allocObj, 0x40, 0);
                                         char* constructed = nullptr;
                                         if (mem) {
-                                            arr = (ActionArray*)buttonCharacter->unk110;
+                                            arr = (ActionArray*)buttonCharacter->buttonDef;
                                             constructed = (char*)GASActionBuffer_ctor(mem, (void**)&ctx->heapContainer, arr->data[idx].items[j]);
                                         }
                                         GFxSprite_AddActionBuffer((char*)target, constructed, 4);
@@ -199,7 +199,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
                                 handled = true;
                             }
                         }
-                        arr = (ActionArray*)buttonCharacter->unk110;
+                        arr = (ActionArray*)buttonCharacter->buttonDef;
                         ++idx;
                     } while ((uint64_t)idx < arr->size);
                 }
@@ -223,17 +223,17 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
                 Struct_140d4aca0* qentry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&mgr->ActionQueue, 4);
                 if (qentry) {
                     __m128i evCopy = _mm_loadu_si128((const __m128i*)keyEvent);
-                    qentry->unk08 = 2;
+                    qentry->actionType = 2;
                     buttonCharacter->RefCount += 1;
-                    void* old10 = qentry->unk10;
+                    void* old10 = qentry->character;
                     if (old10)
                         GRefCountNTSImpl_Release(old10);
-                    qentry->unk10 = buttonCharacter;
+                    qentry->character = buttonCharacter;
                     void* old18 = qentry->unk18;
                     if (old18)
                         GRefCountNTSImpl_Release(old18);
                     qentry->unk18 = 0;
-                    _mm_storeu_si128((__m128i*)&qentry->unk20, evCopy);
+                    _mm_storeu_si128((__m128i*)&qentry->eventId, evCopy);
                 }
             }
             GASValue_dtor(localBuf);

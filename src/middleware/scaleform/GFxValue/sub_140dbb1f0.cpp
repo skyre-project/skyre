@@ -24,7 +24,7 @@ extern "C" int sub_140dbb1f0(GASFnCall* fnCall) {
         r = (unsigned)q >> 31;
         if (resultValue->T >= 5)
             GASValue_DropRefs((unsigned char*)resultValue);
-        *(double*)&resultValue->unk08 = hours;
+        *(double*)&resultValue->payload = hours;
         resultValue->T = 3;
         return r;
     }

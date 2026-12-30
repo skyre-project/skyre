@@ -17,7 +17,7 @@ extern "C" unsigned char sub_140757dc0(Opaque_140757dc0_unused* unused /* src: G
     unsigned char result /* src: GUESS (medium) */ = 1;
     BaseExtraList* target /* src: GUESS (low) */;
     if (secondSlot) {
-        target = (BaseExtraList*)secondSlot->unk00;
+        target = (BaseExtraList*)secondSlot->extraList;
     } else {
         target = 0;
     }

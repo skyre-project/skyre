@@ -197,7 +197,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     long long obj = GASValue_ToObject((char*)description, (long long*)(void*)call->Env);
     char val[32];
     val[0] = 0;
-    void* docView = GFxTextDocView_CreateImageSubstitutor((char*)textField->unk118);
+    void* docView = GFxTextDocView_CreateImageSubstitutor((char*)textField->textDocView);
     if (!docView) {
         GASValue_dtor(val);
         return;
@@ -370,7 +370,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     d->translateY *= scaleY;
 
     Scaleform_Render_Text_DocView_ImageSubstitutor_AddImageDesc(docView, &substDef);
-    ((Struct_140d96d70_unk118*)textField->unk118)->documentFlags |= 2;
+    ((Struct_140d96d70_unk118*)textField->textDocView)->documentFlags |= 2;
     Struct_140d96d70_r* r = (Struct_140d96d70_r*)((long long (*)(long long*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)((long long*)textField);
     if (r)
         r->Flags |= 0x400;

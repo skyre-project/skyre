@@ -103,7 +103,7 @@ extern "C" float sub_1406d9310(void* a, int b);
 
 extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, Struct_14055f110* entry /* src: GUESS (low) */, void** (**resolver)(void*)/* src: GUESS (low) */) {
     ByteBuffer_ReserveAdvance(base, entry, 0x28);  // src: GUESS (low)
-    Struct_1408d1b00_target* target = (Struct_1408d1b00_target*)((char*)*base + entry->unk08);  // src: GUESS (medium)
+    Struct_1408d1b00_target* target = (Struct_1408d1b00_target*)((char*)*base + entry->offset);  // src: GUESS (medium)
     Struct_1408d1b00_threadCtx* threadCtx = (Struct_1408d1b00_threadCtx*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->ctxB)->currentContext);  // src: GUESS (medium)
     unsigned key[6];  // src: GUESS (low)

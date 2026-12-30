@@ -35,33 +35,33 @@ __forceinline UI_listEntry* NewViewAllEntry(UI_ScrollingList* list) {
     UI_listEntry_ctor(entry, list, nullptr);
     *(void**)entry = vtbl_141b5bc20;
     entry->unk148 = 0;
-    entry->unk50 = 4;
-    (float&)entry->unk88 = 900.0f;
-    (float&)entry->unk8C = 506.0f;
-    ui::TweenAt(&entry->unk128).Set(0.0f, 3);
+    entry->kind = 4;
+    (float&)entry->pictureWidth = 900.0f;
+    (float&)entry->pictureHeight = 506.0f;
+    ui::TweenAt(&entry->glow).Set(0.0f, 3);
     return entry;
 }
 
 __forceinline void PutViewAllFirst(UI_ScrollingList* list, Entries* entries) {
     UI_listEntry* entry = NewViewAllEntry(list);
     FillIn(entry);
-    entry->unk50 = 4;
+    entry->kind = 4;
     UI_listEntry** place;
     msvc::InsertOne(entries, &place, entries->first, &entry, Vector_InsertReallocate);
-    list->unk80 = 1;
-    list->unk78 = 1;
-    ui::TweenAt(&list->unk5C).Set(0.0f, 3);
+    list->selectedIndex = 1;
+    list->firstVisibleIndex = 1;
+    ui::TweenAt(&list->scrollOffset).Set(0.0f, 3);
 }
 
 __forceinline UI_listEntry* NewEntry(UI_ScrollingList* list, MarketplaceItem* item) {
-    if (list->unk98) {
+    if (list->isTileList) {
         void* room = game::Allocate(sizeof(UI_listEntry));
         return room ? UI_listEntry_ctor(room, list, item) : nullptr;
     }
     void* room = game::Allocate(kLineEntrySize);
     UI_listEntry* entry = room ? UI_bannerEntry_ctor(room, list, item) : nullptr;
     UI_ScrollingList_CreateListEntry(list);
-    list->unk8C = -50.0f;
+    list->itemOffsetY = -50.0f;
     return entry;
 }
 
@@ -73,8 +73,8 @@ __forceinline UI_listEntry* NewEntry(UI_ScrollingList* list, MarketplaceItem* it
 void UI_ScrollingList::AddEntry(void* item__p) {
     SKD_FN(14161a020);
     MarketplaceItem* item /* src: GUESS (high) */ = (MarketplaceItem*)item__p;
-    Entries* entries = (Entries*)&this->unkA0;  // src: GUESS (high)
-    if (entries->last - entries->first == kTilesBeforeViewAll && this->unk98)
+    Entries* entries = (Entries*)&this->entriesBegin;  // src: GUESS (high)
+    if (entries->last - entries->first == kTilesBeforeViewAll && this->isTileList)
         PutViewAllFirst(this, entries);
 
     UI_listEntry* entry = NewEntry(this, item);  // src: GUESS (high)

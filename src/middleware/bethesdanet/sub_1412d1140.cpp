@@ -47,8 +47,8 @@ extern "C" void* sub_1412d1140(void** source /* src: GUESS (medium) */) {
             cleanupFlags = 2;
             unk08 = 0;
         }
-        result->unk08 = unk08;
-        result->unk10 = movedPair[1];
+        result->callable = unk08;
+        result->callableDeleter = movedPair[1];
         movedPair[0] = 0;
         movedPair[1] = 0;
         if ((cleanupFlags & 2) != 0) {

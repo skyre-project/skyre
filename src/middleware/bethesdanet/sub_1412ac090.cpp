@@ -6,15 +6,15 @@ typedef void* (*sub_1412ac090_F2)(void*);
 
 extern "C" void* sub_1412ac090(Struct_1412817b0* block /* src: GUESS (medium) */) {
     try {
-        sub_1412ac090_F1 f = *(sub_1412ac090_F1*)&block->unk88;
+        sub_1412ac090_F1 f = *(sub_1412ac090_F1*)&block->answerDeleter;
         if (f)
-            f(block->unk80);
-        block->unk80 = 0;
-        sub_1412ac090_F2 g = *(sub_1412ac090_F2*)&block->unk10;
+            f(block->answer);
+        block->answer = 0;
+        sub_1412ac090_F2 g = *(sub_1412ac090_F2*)&block->functionDeleter;
         void* r = 0;
         if (g)
-            r = g(block->unk08);
-        block->unk08 = 0;
+            r = g(block->function);
+        block->function = 0;
         return r;
     } catch (...) {
         throw;

@@ -117,7 +117,7 @@ extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS 
                                     void* owner = 0;
                                     bool ok = false;
                                     if (extraLists) {
-                                        char* extraList = (char*)extraLists->unk00;
+                                        char* extraList = (char*)extraLists->extraList;
                                         if (extraList) {
                                             owner = ExtraDataList_GetOwner(extraList);
                                             if (owner)

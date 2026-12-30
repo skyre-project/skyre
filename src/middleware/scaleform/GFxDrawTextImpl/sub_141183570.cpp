@@ -42,8 +42,8 @@ extern "C" void sub_141183570(GFxDrawTextImpl* self, int alignmentMode /* src: G
     paraFormat.f10 = 0;
     paraFormat.f18 = 0;
 
-    GFxTextDocView_SetParagraphFormat((char*)((self->unk18)), &paraFormat, 0, -1LL);
-    BSScaleformTextFieldData* owner = (BSScaleformTextFieldData*)((self->unk18));  // src: GUESS (low)
+    GFxTextDocView_SetParagraphFormat((char*)((self->docView)), &paraFormat, 0, -1LL);
+    BSScaleformTextFieldData* owner = (BSScaleformTextFieldData*)((self->docView));  // src: GUESS (low)
     Struct_141183570* layout = owner->owner;  // src: GUESS (low) (object at +0x10)
     Fmt tempFormat;  // src: GUESS (medium) (scratch format copy)
     // TextFormat::Merge(layout format, scratch, paraFormat)

@@ -4,14 +4,14 @@
 extern "C" __int64 sub_1412ac490(Struct_1412817b0* p) {
     __int64 r = 0;
     try {
-        void (*f)(void*) = *(void (**)(void*))(&p->unk88);
+        void (*f)(void*) = *(void (**)(void*))(&p->answerDeleter);
         if (f)
-            f(p->unk80);
-        p->unk80 = 0;
-        __int64 (*g)(void*) = *(__int64 (**)(void*))(&p->unk10);
+            f(p->answer);
+        p->answer = 0;
+        __int64 (*g)(void*) = *(__int64 (**)(void*))(&p->functionDeleter);
         if (g)
-            r = g(p->unk08);
-        p->unk08 = 0;
+            r = g(p->function);
+        p->function = 0;
     } catch (...) {
         throw;
     }

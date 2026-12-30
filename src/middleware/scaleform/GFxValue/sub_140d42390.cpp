@@ -125,7 +125,7 @@ static __forceinline void* heapAlloc(char* a1, int size) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (medium) */, Struct_140d3db60* pqueueEntry /* src: GUESS (medium) */) {
-    unsigned flags = pqueueEntry->unk08;
+    unsigned flags = pqueueEntry->loadType;
     Struct_140d42390_v6* queueObj;
     if (flags & 4) {
         void* m = heapAlloc((char*)pmovieRoot, 0x38);
@@ -133,7 +133,7 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
             return GFxLoadStates_delete_40be0(pqueueEntry, 1);
         queueObj = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadVars_ctor(m, pqueueEntry, pmovieRoot);
     } else if (flags & 8) {
-        if (!GString_GetLength(&pqueueEntry->unk10))
+        if (!GString_GetLength(&pqueueEntry->url))
             return GFxLoadStates_delete_40be0(pqueueEntry, 1);
         void* m = heapAlloc((char*)pmovieRoot, 0x38);
         if (!m)
@@ -151,7 +151,7 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
             }
         }
     } else if (flags & 0x10) {
-        if (!GString_GetLength(&pqueueEntry->unk10))
+        if (!GString_GetLength(&pqueueEntry->url))
             return GFxLoadStates_delete_40be0(pqueueEntry, 1);
         void* m = heapAlloc((char*)pmovieRoot, 0x38);
         if (!m)
@@ -198,7 +198,7 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
     if (!queueObj)
         return GFxLoadStates_delete_40be0(pqueueEntry, 1);
     long long result = (unsigned int)++pmovieRoot->LastLoadQueueEntryCnt;
-    pqueueEntry->unk70 = result;
+    pqueueEntry->entryNumber = result;
     Struct_140d42390_tail* tail = (Struct_140d42390_tail*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead;
     if (tail) {
         for (result = tail->queueObj; result; result = ((Struct_140d42390_result*)result)->next)

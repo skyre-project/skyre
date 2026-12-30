@@ -48,7 +48,7 @@ extern "C" void* sub_14012ddc0(UI_element* self, const Struct_14012ddc0_src* src
   _mm_store_ss((float*)&self->right, b);
   _mm_store_ss((float*)&self->bottom, c);
   *(unsigned*)&self->left = w;  // src: GUESS (confidence: low) (read off the code: member none)
-  *(unsigned long long*)&self->unk20 = (const unsigned long long)src->unk20;
+  *(unsigned long long*)&self->viewport = (const unsigned long long)src->unk20;
   self->unk28 = (const unsigned int)src->unk28;
   *(unsigned long long*)&self->button3 = (const unsigned long long)src->unk30;
   std_vector_T_ctor_2c5c0((char*)&self->childrenBegin, (const char*)&src->children);

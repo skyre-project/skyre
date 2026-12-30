@@ -1592,13 +1592,13 @@ bool BSScript__Internal__VirtualMachine::DispatchOrQueueCommand(Struct_14149c7d0
     SKD_FN(1414b9b10);
     void* stateObj = this->profilePolicy;  // src: GUESS (low)
     if (stateObj) {
-        Struct_1414b9b10_ctx* ctx = (Struct_1414b9b10_ctx*)*(char**)&req->unk60;  // src: GUESS (low)
+        Struct_1414b9b10_ctx* ctx = (Struct_1414b9b10_ctx*)*(char**)&req->topFrame;  // src: GUESS (low)
         if (ctx) {
             BSScript__IFunction* refObj = (BSScript__IFunction*)ctx->unk10;  // src: GUESS (low)
             RefObj8Ptr guard(((RefObj8*)refObj));  // src: GUESS (low)
             stateObj = this->profilePolicy;
-            int argCount = req->unk58;  // src: GUESS (low)
-            unsigned flags = req->unk80;  // src: GUESS (low)
+            int argCount = req->frameCount;  // src: GUESS (low)
+            unsigned flags = req->stackId;  // src: GUESS (low)
             Struct_1414b9b10_stateVtbl* stateVtbl = (Struct_1414b9b10_stateVtbl*)*(void**)stateObj;  // src: GUESS (low)
 
             // Gather three results from refObj before the dispatch call
@@ -1796,7 +1796,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                     return res;
                 }
                 if (this->SuspendStack((volatile long*)stack, (void**)callInfo)) {
-                    stack->unk68 = 4;
+                    stack->state = 4;
                     return res;
                 }
                 goto return_none;
@@ -1813,7 +1813,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
         bool bProceed = false;
         bool bLocked = false;
         {
-            BSScript__StackFrame* frame = (BSScript__StackFrame*)stack->unk60;
+            BSScript__StackFrame* frame = (BSScript__StackFrame*)stack->topFrame;
             Variant_1414ba380 frameVar;
             if (frame)
                 BSScript_Variable_Assign((unsigned long long*)&frameVar, (unsigned long long*)((void**)&frame->self.unk00));
@@ -1835,7 +1835,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                     BSScript_Internal_VirtualMachine_QueueFunctionCall(this, (char*)stack, callInfo);
                     bProceed = false;
                 } else if (this->SuspendStack((volatile long*)stack, (void**)callInfo)) {
-                    stack->unk68 = 4;
+                    stack->state = 4;
                     bProceed = false;
                 } else {
                     bError = true;
@@ -1903,7 +1903,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                     int pushRes = BSScript_Stack_PushFrame(stack, &func.ptr, &typeInfo.ptr, &selfVar, &args);
                     if (pushRes == 2) {
                         if (this->SuspendStack((volatile long*)stack, (void**)callInfo)) {
-                            stack->unk68 = 2;
+                            stack->state = 2;
                             if (bLocked && objPtr.ptr)
                                 BSScript_Object_UnlockForRunning((long long)objPtr.ptr, (volatile long*)stack);
                         } else {
@@ -1926,7 +1926,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                             if (bLocked && objPtr.ptr)
                                 BSScript_Object_UnlockForRunning((long long)objPtr.ptr, (volatile long*)stack);
                             if (this->SuspendStack((volatile long*)stack, (void**)callInfo)) {
-                                stack->unk68 = 8;
+                                stack->state = 8;
                             } else {
                                 crt_sprintf_s_18990(fmtBuf9, 0x400, "Unable to call %s.%s() and suspend failed - returning None", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name, funcName.data);
                                 BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf9, 2, outBuf9, 0x400);
@@ -1959,7 +1959,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
 
 return_none:
     Opaque_1414ba380_noneVar* noneVar = (Opaque_1414ba380_noneVar*)BSScript_GetNoneVariable();
-    BSScript_Variable_Assign((unsigned long long*)&stack->unk70[0], (unsigned long long*)noneVar);
+    BSScript_Variable_Assign((unsigned long long*)&stack->returnValue[0], (unsigned long long*)noneVar);
     res = this->ResumeStackFrame(stack, 0, allowSuspend) ? 1 : 2;
     return res;
 }
@@ -1974,7 +1974,7 @@ return_none:
 bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* frame /* src: GUESS (high) */, char useParent /* src: GUESS (high) */, char defer /* src: GUESS (high) */) {
     SKD_FN(1414bae50);
     TagScope_1414bae50 tag(0x14);
-    Struct_1414bae50_parentFrame* parentFrame = (Struct_1414bae50_parentFrame*)(useParent ? (char*)frame->unk60 : 0);  // src: GUESS (medium)
+    Struct_1414bae50_parentFrame* parentFrame = (Struct_1414bae50_parentFrame*)(useParent ? (char*)frame->topFrame : 0);  // src: GUESS (medium)
     long long* taskSrc = parentFrame ? (long long*)&parentFrame->unk28 : (long long*)BSScript_GetNoneVariable();  // src: GUESS (low)
     Handle taskHandle;  // src: GUESS (medium)
     BSScript_Variable_Assign((unsigned long long*)&taskHandle, (unsigned long long*)taskSrc);
@@ -1987,7 +1987,7 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
             _InterlockedIncrement((volatile long*)refObj);
         }
     }
-    Struct_1414bae50_resumeFrame* resumeFrame = (Struct_1414bae50_resumeFrame*)(useParent ? parentFrame->unk08 : *(char**)&frame->unk60);  // src: GUESS (low)
+    Struct_1414bae50_resumeFrame* resumeFrame = (Struct_1414bae50_resumeFrame*)(useParent ? parentFrame->unk08 : *(char**)&frame->topFrame);  // src: GUESS (low)
     Handle resumeHandle;  // src: GUESS (medium)
     if (resumeFrame)
         BSScript_Variable_Assign((unsigned long long*)&resumeHandle, &resumeFrame->unk28);
@@ -1999,10 +1999,10 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
             long long outVal = 0;  // src: GUESS (low)
             bool r = this->SuspendStack((volatile long*)frame, (void**)&outVal);
             if (r) {
-                frame->unk68 = 6 - (useParent != 0);
+                frame->state = 6 - (useParent != 0);
                 result = false;
             } else {
-                BSScript_Variable_Assign((unsigned long long*)&frame->unk70[0], (unsigned long long*)BSScript_GetNoneVariable());
+                BSScript_Variable_Assign((unsigned long long*)&frame->returnValue[0], (unsigned long long*)BSScript_GetNoneVariable());
                 this->DispatchOrQueueCommand(frame);
                 result = false;
             }
@@ -2022,10 +2022,10 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
             if (!defer) {
                 long long outVal2 = 0;  // src: GUESS (low)
                 if (this->SuspendStack((volatile long*)frame, (void**)&outVal2)) {
-                    frame->unk68 = 6 - (useParent != 0);
+                    frame->state = 6 - (useParent != 0);
                     return false;
                 }
-                BSScript_Variable_Assign((unsigned long long*)&frame->unk70[0], (unsigned long long*)BSScript_GetNoneVariable());
+                BSScript_Variable_Assign((unsigned long long*)&frame->returnValue[0], (unsigned long long*)BSScript_GetNoneVariable());
             }
             this->DispatchOrQueueCommand(frame);
             return false;
@@ -2033,12 +2033,12 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
     }
     if (useParent)
         BSScript_Stack_PopFrame(frame);
-    if (!frame->unk58) {
-        frame->unk68 = 1;
-        BSScript__IStackCallbackFunctor* callback = (BSScript__IStackCallbackFunctor*)frame->unk90;  // src: GUESS (medium)
+    if (!frame->frameCount) {
+        frame->state = 1;
+        BSScript__IStackCallbackFunctor* callback = (BSScript__IStackCallbackFunctor*)frame->callback;  // src: GUESS (medium)
         if (callback) {
             long long argPair[2] = {0, 0};  // src: GUESS (low)
-            BSScript_Variable_Assign((unsigned long long*)argPair, (unsigned long long*)&frame->unk70[0]);
+            BSScript_Variable_Assign((unsigned long long*)argPair, (unsigned long long*)&frame->returnValue[0]);
             ((void (*)(char*, void*))(*(const BSScript__IStackCallbackFunctor_vtbl**)callback)->operator_)((char*)callback, argPair);
         }
         int prevState = frame->unk84;  // src: GUESS (medium)
@@ -2059,12 +2059,12 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
         }
         return false;
     }
-    BSScript__Internal__CodeTasklet* tasklet = (BSScript__Internal__CodeTasklet*)*(char**)&frame->unk88;  // src: GUESS (medium)
+    BSScript__Internal__CodeTasklet* tasklet = (BSScript__Internal__CodeTasklet*)*(char**)&frame->tasklet;  // src: GUESS (medium)
     if (!tasklet) {
         char serrorString[1024] /* name src: FO4_PDB */;
         BSScript_FormatError_9ab10((Struct_14149e920*)frame, "Unable to resume function (missing tasklet information) - returning None", 2, serrorString, 0x400);
         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(serrorString, 2);
-        BSScript_Variable_Assign((unsigned long long*)&frame->unk70[0], (unsigned long long*)BSScript_GetNoneVariable());
+        BSScript_Variable_Assign((unsigned long long*)&frame->returnValue[0], (unsigned long long*)BSScript_GetNoneVariable());
         this->DispatchOrQueueCommand(frame);
         return false;
     }
@@ -2217,24 +2217,24 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
                 _InterlockedIncrement((volatile long*)item);
             Opaque_1414bb8b0_res* res = 0;
             BSScript__IVMSaveLoadInterface* handler = &static_cast<BSScript__IVMSaveLoadInterface&>(*this);  // src: GUESS (confidence: medium) (read off the code: handler -> BSScript__IVMSaveLoadInterface)
-            bool handled = ((unsigned char (*)(void*, unsigned int, char**))(*(const BSScript__IVMSaveLoadInterface_vtbl**)handler)->GetStackByID)(handler, item->unk80, (char**)&res);
+            bool handled = ((unsigned char (*)(void*, unsigned int, char**))(*(const BSScript__IVMSaveLoadInterface_vtbl**)handler)->GetStackByID)(handler, item->stackId, (char**)&res);
             if (res)
                 releaseRef((volatile long*)res);
             if (handled) {
-                switch (item->unk68) {
+                switch (item->state) {
                 case 2:
                 case 4:
                 case 8:
-                    item->unk68 = 0;
+                    item->state = 0;
                     this->DispatchMethodCall_1414ba380(item, &popped[1], 0);
                     break;
                 case 5:
-                    item->unk68 = 0;
+                    item->state = 0;
                     this->ResumeStackFrame(item, 1, 0);
                     break;
                 case 6:
                 case 7:
-                    item->unk68 = 0;
+                    item->state = 0;
                     this->ResumeStackFrame(item, 0, 0);
                     break;
                 default:

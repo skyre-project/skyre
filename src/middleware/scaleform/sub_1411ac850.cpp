@@ -12,17 +12,17 @@ typedef void (*write3_fn)(char*, unsigned char*, unsigned int);
 extern "C" void sub_1411ac850(Struct_141196a30* readContext /* src: GUESS (medium) */, char* paletteRgb /* src: GUESS (medium) */, unsigned int colorCount /* src: GUESS (medium) */) {
     size_t n = colorCount;
     if ((!(readContext->unk410 & 1) && colorCount == 0) || colorCount > 0x100) {
-        if (readContext->unk256 != 3) {
+        if (readContext->colorType != 3) {
             png_warning_a16f0((char*)readContext, "Invalid number of colors in palette");
             return;
         }
         png_error((char*)readContext, "Invalid number of colors in palette");
     }
-    if ((readContext->unk256 & 2) == 0) {
+    if ((readContext->colorType & 2) == 0) {
         png_warning_a16f0((char*)readContext, "Ignoring request to write a PLTE chunk in grayscale PNG");
         return;
     }
-    readContext->unk248 = n;
+    readContext->paletteCount = n;
     png_write_chunk_start((char*)readContext, "PLTE", 3 * n);
     if ((unsigned int)n) {
         char* p = paletteRgb + 2;
@@ -38,7 +38,7 @@ extern "C" void sub_1411ac850(Struct_141196a30* readContext /* src: GUESS (mediu
         } while (n);
     }
     {
-        unsigned int v = readContext->unk238;
+        unsigned int v = readContext->crc;
         unsigned char tmp[4];
         tmp[0] = v >> 24;
         tmp[3] = v;

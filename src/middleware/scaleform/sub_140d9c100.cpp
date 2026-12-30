@@ -12,7 +12,7 @@ struct Struct_140d9c100_result {
 static_assert(sizeof(Struct_140d9c100_result) == 0x25E8, "Struct_140d9c100_result layout");
 }
 extern "C" void* sub_140d9c100(GFxEditTextCharacter* textField /* src: GUESS (high) */) {
-    textField->unk160 |= 0x2000;
+    textField->textFieldFlags |= 0x2000;
     Struct_140d9c100_result* result = (Struct_140d9c100_result*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)(textField);
     if (result)
         result->unk25E0 |= 0x400;

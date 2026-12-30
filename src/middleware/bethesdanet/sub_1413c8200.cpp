@@ -12,10 +12,10 @@ extern "C" void sub_1413c8200(void* p) {
     if (!p) return;
     Struct_14134b620* self = (Struct_14134b620*)p;
     self->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
-    void (*f)(void*) = *(void (**)(void*))(&self->unk23030);
-    if (f) f(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+    void (*f)(void*) = *(void (**)(void*))(&self->releaseFunction);
+    if (f) f(self->ownedResource);
+    self->ownedResource = 0;
+    bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
     if (g_bnet_ModDetails_dtor_pItem) {
         void* g = g_bnet_ModDetails_dtor_ptr;

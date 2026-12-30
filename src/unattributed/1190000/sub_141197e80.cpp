@@ -9,7 +9,7 @@ extern "C" void sub_141197e80(Struct_141196a30* self, void** list /* src: GUESS 
     if (self == 0) return;
     int cnt = sub_1411a7700(self);  // src: GUESS (high) entry count reported by sub_1411a7700
     unsigned int count = self->unk1D8;  // src: GUESS (medium) element count stored at +0x1d8
-    self->unk1DC = count;  // mirror of the count at +0x1dc
+    self->passRowCount = count;  // mirror of the count at +0x1dc
     if (cnt <= 0) return;
     for (int pass = 0; pass < cnt; ++pass) {  // src: GUESS (low) outer pass index
         void** cur = list;  // src: GUESS (medium) walking pointer over the list

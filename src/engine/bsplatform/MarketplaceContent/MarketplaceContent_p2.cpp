@@ -306,7 +306,7 @@ unsigned char MarketplaceContent::HasAnyMatchingEntry(clib::BSTArray<void>* list
         unsigned b;
     } keyStore = {};  // src: GUESS (medium) BSString {data, len|cap}: one object (callee reads +8..+0xb)
     BSStr& key = keyStore.a;  // src: GUESS (medium) the table key string
-    const char* tableName = (const char*)this->unk20;  // src: GUESS (medium) name from the object's string slot
+    const char* tableName = (const char*)this->contentIdText;  // src: GUESS (medium) name from the object's string slot
     if (!tableName) tableName = str_Empty_19;
     unsigned index = 0;  // src: GUESS (high) loop index over list
     key.p = 0;
@@ -351,7 +351,7 @@ void MarketplaceContent::CopyFrom(void* src__p) {
     const char* def = str_Empty_19;
     {
         TempInfo tmp(((char*)src));
-        BSPlatform_ContentId_assign((int*)&this->unk08[0], (int*)&tmp);
+        BSPlatform_ContentId_assign((int*)&this->contentId[0], (int*)&tmp);
     }
     {
         TempRec rec(((char*)src));
@@ -370,7 +370,7 @@ void MarketplaceContent::CopyFrom(void* src__p) {
     SharedPair firstPair;
     firstPair.ptr = src->unk100;
     firstPair.ctrl = controlBlock;
-    std_shared_ptr_assign_8eec0(&this->unkA8, (void**)&firstPair);
+    std_shared_ptr_assign_8eec0(&this->previewImage, (void**)&firstPair);
     if (firstPair.ctrl) {
         if (_InterlockedExchangeAdd(&firstPair.ctrl->uses, -1) == 1) {
             RefCtrl* dyingControl = firstPair.ctrl;
@@ -389,7 +389,7 @@ void MarketplaceContent::CopyFrom(void* src__p) {
     SharedPair secondPair;
     secondPair.ptr = src->unk110;
     secondPair.ctrl = secondControlBlock;
-    std_shared_ptr_assign_8eec0(&this->unkB8, (void**)&secondPair);
+    std_shared_ptr_assign_8eec0(&this->bannerImage, (void**)&secondPair);
     if (secondPair.ctrl) {
         if (_InterlockedExchangeAdd(&secondPair.ctrl->uses, -1) == 1) {
             RefCtrl* secondDying = secondPair.ctrl;
@@ -401,7 +401,7 @@ void MarketplaceContent::CopyFrom(void* src__p) {
     }
 
     self_->unk8A = src->unkDB;
-    Struct_140589ed0_arr* arr = (Struct_140589ed0_arr*)&this->unkC8;
+    Struct_140589ed0_arr* arr = (Struct_140589ed0_arr*)&this->screenshots;
     BSTArray_ReleaseRefEntries(arr, true);
 
     unsigned int count = src->count;
@@ -445,7 +445,7 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         BSString_Set_0d710((BSStr*)&this->unk58, s, 0);
     }
 
-    void* pendingA = this->unkA8;  // src: GUESS (low)
+    void* pendingA = this->previewImage;  // src: GUESS (low)
     if (!pendingA || !(**reinterpret_cast<unsigned char (***)(void*)>(pendingA))(pendingA)) {
         RefBlock* c = *reinterpret_cast<RefBlock**>(source + 0x108);
         if (c) {
@@ -455,7 +455,7 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         void* tmp[2];
         tmp[0] = *reinterpret_cast<void**>(source + 0x100);
         tmp[1] = c;
-        std_shared_ptr_assign_8eec0(&this->unkA8, tmp);
+        std_shared_ptr_assign_8eec0(&this->previewImage, tmp);
         RefBlock* dyingBlock = reinterpret_cast<RefBlock*>(tmp[1]);
         if (dyingBlock) {
             if (_InterlockedExchangeAdd(&dyingBlock->useCount, -1) == 1) {
@@ -468,7 +468,7 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         }
     }
 
-    void* pendingB = this->unkB8;  // src: GUESS (low)
+    void* pendingB = this->bannerImage;  // src: GUESS (low)
     if (!pendingB || !(**reinterpret_cast<unsigned char (***)(void*)>(pendingB))(pendingB)) {
         RefBlock* c = *reinterpret_cast<RefBlock**>(source + 0x118);
         if (c) {
@@ -478,7 +478,7 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         void* tmp[2];
         tmp[0] = *reinterpret_cast<void**>(source + 0x110);
         tmp[1] = c;
-        std_shared_ptr_assign_8eec0(&this->unkB8, tmp);
+        std_shared_ptr_assign_8eec0(&this->bannerImage, tmp);
         RefBlock* dyingBlock = reinterpret_cast<RefBlock*>(tmp[1]);
         if (dyingBlock) {
             if (_InterlockedExchangeAdd(&dyingBlock->useCount, -1) == 1) {
@@ -491,10 +491,10 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         }
     }
 
-    if (this->unkD8 == 0) {
+    if (this->screenshotCount == 0) {
         unsigned int count = *reinterpret_cast<unsigned int*>(source + 0x130);
         if (count) {
-            Struct_14058a580_arrBase* arrBase = (Struct_14058a580_arrBase*)&this->unkC8;
+            Struct_14058a580_arrBase* arrBase = (Struct_14058a580_arrBase*)&this->screenshots;
             for (unsigned int i = 0; i < count; ++i) {
                 SharedPtr sp;
                 uint64_t* src = static_cast<uint64_t*>(
@@ -520,7 +520,7 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         }
     }
 
-    this->unk8C = 1;
+    this->isLoaded = 1;
     DownloadQueue_Update();
 }
 

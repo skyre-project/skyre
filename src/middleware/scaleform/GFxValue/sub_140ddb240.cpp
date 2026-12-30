@@ -20,13 +20,13 @@ struct Struct_140ddb240_r {
 static_assert(sizeof(Struct_140ddb240_r) == 0x25E8, "Struct_140ddb240_r layout");
 }
 extern "C" long long sub_140ddb240(GFxButtonCharacter* buttonCharacter /* src: GUESS (medium) */) {
-    unsigned long long n = buttonCharacter->unk128;
+    unsigned long long n = buttonCharacter->recordCharacterCount;
     unsigned long long i = 0;
     buttonCharacter->unk138 = 0;
-    buttonCharacter->unk140 = 0;
+    buttonCharacter->mouseState = 0;
     ((Struct_140ddb240_a1*)buttonCharacter)->unkF1 = 0;
     for (; i < n; ++i) {
-        char* p = ((char**)buttonCharacter->unk120)[i];
+        char* p = ((char**)buttonCharacter->recordCharacters)[i];
         if (p)
             (*(void (**)(void*))(*(char**)p + 0xF0))(p);
     }

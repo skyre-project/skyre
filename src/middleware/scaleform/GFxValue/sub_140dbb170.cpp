@@ -29,7 +29,7 @@ extern "C" char sub_140dbb170(GASFnCall* self) {
         if (rbx->T >= 5) {
             GASValue_DropRefs((unsigned char*)rbx);
         }
-        *(double*)&rbx->unk08 = v;
+        *(double*)&rbx->payload = v;
         rbx->T = 3;
     } else {
         GASFnCall_ThisPtrError((char*)p, "Date", 0, 0);

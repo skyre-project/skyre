@@ -1186,7 +1186,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
             CombatNavmeshSearchT* adjMesh = (CombatNavmeshSearchT*)adjEdge.mesh;
             uint16_t adjTri = adjEdge.tri;
             if (prevMesh != adjMesh || (uint16_t)prevTri != adjTri) {
-                uint16_t* triPtr = (uint16_t*)((Struct_1408956e0_unk28_el*)adjMesh->unk28)[adjTri].vertexIndices;
+                uint16_t* triPtr = (uint16_t*)((Struct_1408956e0_unk28_el*)adjMesh->triangles)[adjTri].vertexIndices;
                 float* verts = (float*)adjMesh->unk10;
                 size_t firstVertex = 3ULL * triPtr[0];
                 size_t secondVertex = 3ULL * triPtr[1];

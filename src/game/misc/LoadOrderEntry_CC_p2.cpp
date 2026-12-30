@@ -146,22 +146,22 @@ void* LoadOrderEntry_CC::Construct_141620590(void* box /* src: GUESS (high) */) 
     UI_image* highlight = ui::NewImage((UI_element*)row);
     row->highlight = highlight;
     ui::SetPicture(highlight, ui::FindPicture(kPicture_Highlight));
-    row->highlight->unk59 = 1;  // drawn in nine parts
-    row->highlight->unk70 = 0.3f;
-    row->highlight->unk78 = 0.3f;
-    row->highlight->unk80 = 0.3f;
-    row->highlight->unk88 = 0.3f;
-    row->highlight->unk6C = 20.0f;
-    row->highlight->unk74 = 20.0f;
-    row->highlight->unk7C = 20.0f;
-    row->highlight->unk84 = 20.0f;
+    row->highlight->isFrame = 1;  // drawn in nine parts
+    row->highlight->leftBorderInPicture = 0.3f;
+    row->highlight->topBorderInPicture = 0.3f;
+    row->highlight->rightBorderInPicture = 0.3f;
+    row->highlight->bottomBorderInPicture = 0.3f;
+    row->highlight->leftBorder = 20.0f;
+    row->highlight->topBorder = 20.0f;
+    row->highlight->rightBorder = 20.0f;
+    row->highlight->bottomBorder = 20.0f;
     ui::SetRect(row->highlight, 0.0f, 0.0f, 1855.0f, 260.0f);
 
     UI_image* icon = ui::NewImage((UI_element*)row);
     row->icon = icon;
     ui::SetPicture(icon, ui::FindPicture(kPicture_Icon));
     ui::SetRect(row->icon, 5.0f, 0.0f, 629.0f, 260.0f);
-    row->icon->unk9C = 0.5f;
+    row->icon->alpha = 0.5f;
 
     description.Tidy();
     sizeText.Tidy();

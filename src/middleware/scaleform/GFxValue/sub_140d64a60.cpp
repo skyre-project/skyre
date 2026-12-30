@@ -98,7 +98,7 @@ __forceinline void ReleaseStr(unsigned long long p) {
 }
 
 __forceinline unsigned long long Tell(char* s) {
-    return (unsigned)(*(unsigned*)&((Struct_140d271d0*)s)->unk4C + *(unsigned*)&((Struct_140d271d0*)s)->unk54 - *(unsigned*)&((Struct_140d271d0*)s)->unk50);
+    return (unsigned)(*(unsigned*)&((Struct_140d271d0*)s)->bufferPosition + *(unsigned*)&((Struct_140d271d0*)s)->filePosition - *(unsigned*)&((Struct_140d271d0*)s)->bufferedSize);
 }
 
 // inlined array Resize(n) for 16-byte elements
@@ -135,18 +135,18 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
     unsigned end = GFxStream_GetTagEndPosition((char*)s);
     loader->loadState = 1;
     loader->spriteDef = spriteDef;
-    unsigned pos = s->unk4C;
-    int avail = s->unk50 - (int)pos;
-    s->unk29 = 0;
+    unsigned pos = s->bufferPosition;
+    int avail = s->bufferedSize - (int)pos;
+    s->unusedBitCount = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(s, 2);
-        pos = s->unk4C;
+        pos = s->bufferPosition;
     }
-    unsigned char* buf = (unsigned char*)s->unk60;
+    unsigned char* buf = (unsigned char*)s->buffer;
     unsigned lo = buf[pos];
     unsigned hi = buf[pos + 1];
     unsigned frames = lo | (hi << 8);
-    s->unk4C = pos + 2;
+    s->bufferPosition = pos + 2;
     spriteDef[0xC] = frames;
     if (frames < 1) {
         spriteDef[0xC] = 1;

@@ -81,7 +81,7 @@ __forceinline void rel_handle(unsigned long long h) {
 extern "C" __int64 sub_141183ea0(GFxDrawTextImpl* self, float scale /* src: GUESS (low) */, Opaque_141183ea0_arg3* rangeStart /* src: GUESS (low) */, Opaque_141183ea0_arg4* rangeEnd /* src: GUESS (low) */) {
     Rec rec;  // src: GUESS (medium) call record passed to sub_140e50030 / sub_140dffb60
     Out out;  // src: GUESS (medium) output block filled by sub_140dffb60
-    Opaque_141183ea0_srcHandle* srcHandle = (Opaque_141183ea0_srcHandle*)self->unk60;  // src: GUESS (medium) value at unk60 used as source for both handles
+    Opaque_141183ea0_srcHandle* srcHandle = (Opaque_141183ea0_srcHandle*)self->heap;  // src: GUESS (medium) value at unk60 used as source for both handles
     rec.mode = 1;
     GFxValue_ctor_fcc30(&rec.h28, srcHandle);
     GFxValue_ctor_fcc30(&rec.h38, srcHandle);
@@ -97,9 +97,9 @@ extern "C" __int64 sub_141183ea0(GFxDrawTextImpl* self, float scale /* src: GUES
         scaled = 0xffff;
     rec.s5e = scaled;
     rec.s62 = 8;
-    BSScaleformTextFieldData* loader = ((BSScaleformTextFieldData*)self->unk18);  // src: GUESS (low) loader object owning the update target
+    BSScaleformTextFieldData* loader = ((BSScaleformTextFieldData*)self->docView);  // src: GUESS (low) loader object owning the update target
     ((void (*)(char*, Rec*, void*, void*))GFxTextDocView_SetTextFormat)((char*)loader, &rec, rangeStart, rangeEnd);
-    loader = ((BSScaleformTextFieldData*)self->unk18);
+    loader = ((BSScaleformTextFieldData*)self->docView);
     // sub_140dffb60 is MergeAnimGraphVariableOverride; it fills 'out' from the record.
     unsigned int* updateResult = GFxTextFormat_Merge(loader->owner->unk38, (unsigned int*)&out, (long long)&rec);  // src: GUESS (low) result of record update
     // sub_140e45180 is SetResourceDescriptor.

@@ -29,12 +29,12 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void* sub_14139d050(Struct_14134dc00* self, int code /* src: GUESS (low) */, void* url /* src: GUESS (low) */, int a4, void** source /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, code, url, a4, a6, a7);
     self->unk00 = bnet_Wallet_BalanceRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
-    self->unk23028 = source[0];
-    self->unk23030 = source[1];
+    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->jsonWriter));
+    self->callback = source[0];
+    self->callbackDeleter = source[1];
     source[0] = 0;
     source[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_9d700(self);
     source = (void**)wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&source);

@@ -6,7 +6,7 @@ struct Opaque_140d94c90_a2;
 extern "C" bool GFxASCharacter_IsFocusAllowed_35f80(void* self, void* proot, unsigned int controllerIdx);  // 140d35f80
 
 extern "C" bool sub_140d94c90(GFxEditTextCharacter* self, Opaque_140d94c90_a2* proot, unsigned int controllerIdx) {
-    int v = self->unk1B0;
+    int v = self->focusedController;
     if (v == -1 || v == (int)controllerIdx) {
         if (GFxASCharacter_IsFocusAllowed_35f80(self, proot, controllerIdx))
             return true;

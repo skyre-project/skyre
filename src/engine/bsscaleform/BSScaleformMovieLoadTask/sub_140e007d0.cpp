@@ -4,8 +4,8 @@
 #include <stdint.h>
 
 extern "C" void sub_140e007d0(GFxTextFormatRecord* self /* src: GUESS (medium) */, bool enable /* src: GUESS (high) */) {
-    uint8_t flags = self->unk40;  // src: GUESS (medium)
+    uint8_t flags = self->formatFlags;  // src: GUESS (medium)
     uint8_t newFlags = enable ? (flags | 0x08) : (flags & 0xF7);  // src: GUESS (medium)
-    self->unk42 |= 0x80;  // mark dirty
-    self->unk40 = newFlags;
+    self->presentMask |= 0x80;  // mark dirty
+    self->formatFlags = newFlags;
 }

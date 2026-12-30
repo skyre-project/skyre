@@ -394,7 +394,7 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
     MovementAgentPathFollowerStandard* self = (MovementAgentPathFollowerStandard*)this;
     int cpCount = self->unkA0;  // src: GUESS (medium)
     if (!(afCurrentParameter < (float)(unsigned)(cpCount - 1))) {
-        int* last = cpCount ? (int*)&((Struct_1411d9670_points_el*)self->unk90)[(unsigned)(cpCount - 1)] : 0;  // src: GUESS (medium)
+        int* last = cpCount ? (int*)&((Struct_1411d9670_points_el*)self->pathNodes)[(unsigned)(cpCount - 1)] : 0;  // src: GUESS (medium)
         arRetPoint[0] = last[0];
         arRetPoint[1] = last[1];
         arRetPoint[2] = last[2];
@@ -403,7 +403,7 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
         return endIdx;  // src: GUESS (low)
     }
 
-    char* points = (char*)self->unk90;  // src: GUESS (medium)
+    char* points = (char*)self->pathNodes;  // src: GUESS (medium)
     int segIdx = afCurrentParameter;  // src: GUESS (medium)
     unsigned ptIdx = segIdx + 1;  // src: GUESS (medium)
     Struct_1411d9670_nextPt* nextPt = (Struct_1411d9670_nextPt*)&((Struct_1411d9670_points_el*)points)[ptIdx];  // src: GUESS (medium)
@@ -426,7 +426,7 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
         Struct_1411d9670_prevPt* prevPt = (Struct_1411d9670_prevPt*)nextPt;  // src: GUESS (medium)
         ++ptIdx;
         ++segIdx;
-        nextPt = (Struct_1411d9670_nextPt*)&((Struct_1411d9670_points_el*)self->unk90)[ptIdx];
+        nextPt = (Struct_1411d9670_nextPt*)&((Struct_1411d9670_points_el*)self->pathNodes)[ptIdx];
         BSPathingSpline_SetKeys(&seg, prevPt, &prevPt->unk38, nextPt, &nextPt->unk38);
         frac = 0.0f;
         segLen = PathCurve_GetSegmentLength(&seg, 0.0f, kFloat_1_copy10, 2);
@@ -435,7 +435,7 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
     unsigned result;  // src: GUESS (medium)
     float outValue;  // src: GUESS (medium)
     if (segLen <= afDistanceTraveled) {
-        int* endPt = cnt ? (int*)&((Struct_1411d9670_points_el*)self->unk90)[(unsigned)(self->unkA0 - 1)] : 0;  // src: GUESS (medium)
+        int* endPt = cnt ? (int*)&((Struct_1411d9670_points_el*)self->pathNodes)[(unsigned)(self->unkA0 - 1)] : 0;  // src: GUESS (medium)
         arRetPoint[0] = endPt[0];
         arRetPoint[1] = endPt[1];
         arRetPoint[2] = endPt[2];
@@ -565,7 +565,7 @@ bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParame
     float frac = afCurrentSplineParameter - (float)index;  // src: GUESS (medium)
     unsigned uidx = index;  // src: GUESS (medium)
     if (index < 0) {
-        char* table = (char*)self->unk90;  // src: GUESS (medium)
+        char* table = (char*)self->pathNodes;  // src: GUESS (medium)
         *(unsigned*)out = *(unsigned*)&ARRAY_ELEMENT(Struct_1411d8b00_table_el, table, lastIndex)->x;
         out->y = *(unsigned*)&((Struct_1411d8b00_table_el*)table)[lastIndex].y;
         out->z = *(unsigned*)&((Struct_1411d8b00_table_el*)table)[lastIndex].z;
@@ -574,7 +574,7 @@ bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParame
     if ((int)uidx < (int)lastIndex) {
         float spline[16] /* name src: FO4_PDB */;  // name was: sample (GUESS medium)
         BSPathingSpline_ctor(spline);
-        char* base = (char*)self->unk90;  // src: GUESS (medium)
+        char* base = (char*)self->pathNodes;  // src: GUESS (medium)
         // Builds the Hermite segment between samples uidx and uidx+1 (sub_140190410 = MovementAgentPathFollowerStandard_BuildHermiteSegment)
         BSPathingSpline_SetKeys(spline,
                                 (char*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)base)[uidx],
@@ -585,7 +585,7 @@ bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParame
         return flag != 0;
     }
     // Past the last sample: copy the final table entry and report exact end.
-    char* endTable = (char*)self->unk90;  // src: GUESS (medium)
+    char* endTable = (char*)self->pathNodes;  // src: GUESS (medium)
     *(unsigned*)out = *(unsigned*)&((Struct_1411d8b00_endTable_el*)endTable)[lastIndex].x;
     out->y = *(unsigned*)&((Struct_1411d8b00_endTable_el*)endTable)[lastIndex].y;
     out->z = *(unsigned*)&((Struct_1411d8b00_endTable_el*)endTable)[lastIndex].z;

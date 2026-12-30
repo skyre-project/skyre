@@ -36,30 +36,30 @@ static_assert(sizeof(Struct_140ea0ae0_v2) == 0x10, "Struct_140ea0ae0_v2 layout")
 extern "C" void GFxGlyphSlotQueue_releaseSlot(GFxGlyphSlotQueue* a, Struct_140ea0ae0* b);  // 140ea2440
 
 extern "C" Struct_140ea0ae0* sub_140ea0ae0(GFxGlyphSlotQueue* self, Struct_140ea0ae0* slot) {
-    Struct_140e9ff40* unk38 = (Struct_140e9ff40*)slot->unk38;
-    Struct_140ea0ae0* unk20 = slot->unk20;
+    Struct_140e9ff40* unk38 = (Struct_140e9ff40*)slot->band;
+    Struct_140ea0ae0* unk20 = slot->nextInBand;
     char isVertical = 1;
     if ((char*)unk20 == (char*)((Struct_140ea0ae0_v2*)unk38)->slots) {
-        unk20 = slot->unk18;
+        unk20 = slot->prevInBand;
         isVertical = 0;
         if ((char*)unk20 == (char*)((Struct_140ea0ae0_v2*)unk38)->slots)
             return 0;
     }
-    Struct_140ea2820* unk10 = unk20->unk10;
-    Struct_140ea2820* neighbor = slot->unk10;
+    Struct_140ea2820* unk10 = unk20->glyphRoot;
+    Struct_140ea2820* neighbor = slot->glyphRoot;
     GFxGlyphSlotQueue_releaseSlot(self, slot);
-    int unk42 = slot->unk42;
-    int unk44 = slot->unk44;
-    slot->unk00->unk08 = slot->unk08;
-    *(unsigned long long*)slot->unk08 = (unsigned long long)slot->unk00;
+    int unk42 = slot->startX;
+    int unk44 = slot->width;
+    slot->prev->next = slot->next;
+    *(unsigned long long*)slot->next = (unsigned long long)slot->prev;
     --*(int*)&self->SlotQueueSize;
-    if ((slot->unk40 & 0x4000) == 0) {
-        slot->unk28->unk30 = slot->unk30;
-        slot->unk30->unk28 = slot->unk28;
+    if ((slot->textureIndexAndState & 0x4000) == 0) {
+        slot->prevActive->nextActive = slot->nextActive;
+        slot->nextActive->prevActive = slot->prevActive;
     }
-    slot->unk18->unk20 = slot->unk20;
-    slot->unk20->unk18 = slot->unk18;
-    *(unsigned long long*)&slot->unk00 = (unsigned long long)(void*)self->unk38;
+    slot->prevInBand->nextInBand = slot->nextInBand;
+    slot->nextInBand->prevInBand = slot->prevInBand;
+    *(unsigned long long*)&slot->prev = (unsigned long long)(void*)self->unk38;
     *(void**)&self->unk38 = slot;
     int unk28;
     bool isAdjacent;
@@ -73,7 +73,7 @@ extern "C" Struct_140ea0ae0* sub_140ea0ae0(GFxGlyphSlotQueue* self, Struct_140ea
         w[2] = unk44;
         w[3] = unk38->unk04;
         (*(uint64_t*)&neighbor->unk28) = *(unsigned long long*)w;
-        unk20->unk10 = neighbor;
+        unk20->glyphRoot = neighbor;
     } else {
         *(unsigned long long*)&*(Struct_140ea0510**)&neighbor->unk00 = (unsigned long long)self->unkC0;
         self->unkC0 = neighbor;
@@ -82,14 +82,14 @@ extern "C" Struct_140ea0ae0* sub_140ea0ae0(GFxGlyphSlotQueue* self, Struct_140ea
         unk10->unk2C += (unsigned short)unk44;
     }
     if (isVertical)
-        unk20->unk42 = unk42;
-    unk20->unk44 += (unsigned short)unk44;
-    unsigned short unk40 = unk20->unk40;
+        unk20->startX = unk42;
+    unk20->width += (unsigned short)unk44;
+    unsigned short unk40 = unk20->textureIndexAndState;
     if ((unk40 & 0x4000) != 0) {
-        unk20->unk46 = 0;
-        unk20->unk40 = unk40 & 0xBFFF;
-        *(unsigned long long*)&unk20->unk30 = (unsigned long long)self->unk90;
-        *(unsigned long long*)&unk20->unk28 = (unsigned long long)&self->ActiveSlots;
+        unk20->failedPackCount = 0;
+        unk20->textureIndexAndState = unk40 & 0xBFFF;
+        *(unsigned long long*)&unk20->nextActive = (unsigned long long)self->unk90;
+        *(unsigned long long*)&unk20->prevActive = (unsigned long long)&self->ActiveSlots;
         ((Struct_140ea0ae0_unk90*)self->unk90)->activePrev = (unsigned long long)unk20;
         self->unk90 = unk20;
     }

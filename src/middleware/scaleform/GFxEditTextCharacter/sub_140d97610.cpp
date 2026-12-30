@@ -273,7 +273,7 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
                 dst->scaleY = n40;
                 dst->translateX = n38;
                 dst->translateY = n44;
-                ((Struct_140d97610_unk118*)textField->unk118)->layoutFlags |= 2;
+                ((Struct_140d97610_unk118*)textField->textDocView)->layoutFlags |= 2;
                 if (shape)
                     GFxResource_Release_2b2b0(shape);
                 unsigned int rc = img->refCount;

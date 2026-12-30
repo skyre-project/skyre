@@ -70,7 +70,7 @@ extern "C" float DAT_1420d1a78;
 extern "C" float DAT_1420ccad4;
 
 extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium) */, Opaque_141079490_ctx* ctx /* src: GUESS (low) */, Opaque_141079490_outBuf* outBuf /* src: GUESS (low) */, Struct_141079490_doneFlag* doneFlag /* src: GUESS (medium) */) {
-    Struct_14106cbc0* target = self->unk68;  // src: GUESS (medium)
+    Struct_14106cbc0* target = self->rootNode;  // src: GUESS (medium)
     float dx = self->unk320 - target->unkA0;  // src: GUESS (medium)
     float dy = self->unk324 - target->unkA4;  // src: GUESS (medium)
     float dz = self->unk328 - target->unkA8;  // src: GUESS (medium)
@@ -78,14 +78,14 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
     float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));  // src: GUESS (medium)
     // GetPerfCounterTicks elapsed since last update
     long long result = BSPrecisionTimer_GetTimer() - (long long)self->unk310;  // src: GUESS (medium)
-    if (result > (long long)self->unk318 || (self->unk395 && distance > self->unk32C) || self->unk334 != -1) {
-        int pendingIdx = self->unk334;  // src: GUESS (medium)
+    if (result > (long long)self->unk318 || (self->unk395 && distance > self->unk32C) || self->pendingPoseIndex != -1) {
+        int pendingIdx = self->pendingPoseIndex;  // src: GUESS (medium)
         if (pendingIdx == -1) {
-            Struct_14106cbc0* targetCopy = self->unk68;  // src: GUESS (medium)
+            Struct_14106cbc0* targetCopy = self->rootNode;  // src: GUESS (medium)
             self->unk320 = targetCopy->unkA0;
             self->unk324 = targetCopy->unkA4;
             self->unk328 = targetCopy->unkA8;
-            Struct_141079490* bodies = (Struct_141079490*)((Struct_141079490_unk50*)self->unk50)->skeleton;  // src: GUESS (medium)
+            Struct_141079490* bodies = (Struct_141079490*)((Struct_141079490_unk50*)self->ragdollInstance)->skeleton;  // src: GUESS (medium)
             int count = bodies->unk30;  // src: GUESS (medium)
             // per-thread bump allocator scratch buffer
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
@@ -96,18 +96,18 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
                 buf = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, size);
             else
                 *(unsigned long long*)&tls->stack.cur = bufEnd;
-            hkaRagdollInstance_getPoseModelSpace(self->unk50, buf, ctx);
+            hkaRagdollInstance_getPoseModelSpace(self->ragdollInstance, buf, ctx);
             unsigned int newIdx = hkaPoseMatchingUtility_findBestCandidatePoseIndex(self->unk2F0, buf, &self->unk0C);  // src: GUESS (medium)
-            if (g_bhkRagdollController_UpdateTargetTracking_float <= self->unk0C || newIdx == self->unk308 || (self->unk308 = newIdx, newIdx == 0xFFFFFFFF)) {
+            if (g_bhkRagdollController_UpdateTargetTracking_float <= self->unk0C || newIdx == self->currentPoseIndex || (self->currentPoseIndex = newIdx, newIdx == 0xFFFFFFFF)) {
                 if (!doneFlag->isPoseCreated) {
-                    self->unk10 = 0;
+                    self->driveMode = 0;
                     doneFlag->isPoseCreated = 0;
-                    self->unk08 = 1;
+                    self->isMotorResetPending = 1;
                 }
             } else {
                 // dispatch pose update (bhkPoseArray::CreatePoseForRagdoll)
                 bhkPoseArray_CreatePoseForRagdoll(self->unk300, outBuf, bodies, newIdx);
-                self->unk10 = 3;
+                self->driveMode = 3;
                 doneFlag->isPoseCreated = 1;
             }
             hkMemoryRouter* tlsAfter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
@@ -118,11 +118,11 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
                 tlsAfter->stack.cur = buf;
         } else {
             bhkPoseArray_CreatePoseForRagdoll(self->unk300, outBuf,
-                                              ((Struct_141079490_unk50*)self->unk50)->skeleton, pendingIdx);
-            self->unk10 = 3;
+                                              ((Struct_141079490_unk50*)self->ragdollInstance)->skeleton, pendingIdx);
+            self->driveMode = 3;
             doneFlag->isPoseCreated = 1;
-            self->unk308 = self->unk334;
-            self->unk334 = -1;
+            self->currentPoseIndex = self->pendingPoseIndex;
+            self->pendingPoseIndex = -1;
         }
         float timeStep = self->unk330;  // src: GUESS (medium)
         self->unk310 = BSPrecisionTimer_GetTimer();

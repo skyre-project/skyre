@@ -30,139 +30,139 @@ extern "C" int sub_140a980a0(Struct_140a97980* self, int flush /* src: GUESS (hi
     int bflush;  // src: GUESS (medium)
 
     for (;;) {
-        if ((u32)self->unk9C < 0x106) {
+        if ((u32)self->lookahead < 0x106) {
             deflate_fill_window((char*)self);
-            if ((u32)self->unk9C < 0x106 && flush == 0) {
+            if ((u32)self->lookahead < 0x106 && flush == 0) {
                 return 0;
             }
-            if ((u32)self->unk9C == 0) {
+            if ((u32)self->lookahead == 0) {
                 break;
             }
         }
 
         hash_head = 0;
-        if ((u32)self->unk9C >= 3) {
-            u32 strstart = self->unk94;  // src: GUESS (medium)
-            u32 ins_h = (((u32)self->unk70 << (u32)self->unk80) ^  // src: GUESS (medium)
-                         *(u8*)((char*)self->unk50 + strstart + 2)) &
+        if ((u32)self->lookahead >= 3) {
+            u32 strstart = self->stringStart;  // src: GUESS (medium)
+            u32 ins_h = (((u32)self->insertHash << (u32)self->unk80) ^  // src: GUESS (medium)
+                         *(u8*)((char*)self->window + strstart + 2)) &
                         (u32)self->unk7C;
-            self->unk70 = ins_h;
-            u16* head = (u16*)self->unk68;  // src: GUESS (medium)
+            self->insertHash = ins_h;
+            u16* head = (u16*)self->hashHeads;  // src: GUESS (medium)
             u16* prev = (u16*)self->unk60;  // src: GUESS (medium)
-            u32 w_mask = self->unk4C;  // src: GUESS (medium)
+            u32 w_mask = self->windowMask;  // src: GUESS (medium)
             prev[strstart & w_mask] = head[ins_h];
-            hash_head = prev[(u32)self->unk94 & (u32)self->unk4C];
-            ((u16*)self->unk68)[(u32)self->unk70] = (u16)(u32)self->unk94;
+            hash_head = prev[(u32)self->stringStart & (u32)self->windowMask];
+            ((u16*)self->hashHeads)[(u32)self->insertHash] = (u16)(u32)self->stringStart;
         }
 
-        u32 prev_len = self->unk88;  // src: GUESS (medium)
-        self->unkA0 = prev_len;
+        u32 prev_len = self->matchLength;  // src: GUESS (medium)
+        self->previousLength = prev_len;
         self->unk8C = self->unk98;
-        self->unk88 = 2;
+        self->matchLength = 2;
 
         if (hash_head != 0 && prev_len < (u32)self->unkA8 &&
-            (u32)self->unk94 - hash_head <= (u32)self->unk44 - 0x106) {
+            (u32)self->stringStart - hash_head <= (u32)self->unk44 - 0x106) {
             u32 len = longest_match((char*)self, hash_head);  // src: GUESS (medium)
-            self->unk88 = len;
+            self->matchLength = len;
             if (len <= 5 && (self->unkB0 == 1 ||
-                             (len == 3 && (u32)self->unk94 - (u32)self->unk98 > 0x1000))) {
-                self->unk88 = 2;
+                             (len == 3 && (u32)self->stringStart - (u32)self->unk98 > 0x1000))) {
+                self->matchLength = 2;
             }
         }
 
-        if ((u32)self->unkA0 >= 3 && (u32)self->unk88 <= (u32)self->unkA0) {
-            u32 max_insert = (u32)self->unk94 + (u32)self->unk9C - 3;  // src: GUESS (medium)
-            u8 lc = (u32)self->unkA0 - 3;  // src: GUESS (medium)
-            u16 dist = (u32)self->unk94 - 1 - *(u16*)&self->unk8C;  // src: GUESS (medium)
+        if ((u32)self->previousLength >= 3 && (u32)self->matchLength <= (u32)self->previousLength) {
+            u32 max_insert = (u32)self->stringStart + (u32)self->lookahead - 3;  // src: GUESS (medium)
+            u8 lc = (u32)self->previousLength - 3;  // src: GUESS (medium)
+            u16 dist = (u32)self->stringStart - 1 - *(u16*)&self->unk8C;  // src: GUESS (medium)
 
-            ((u16*)self->unk16F8)[(u32)self->unk16F4] = dist;
-            ((u8*)self->unk16E8)[(self->unk16F4)++] = lc;
+            ((u16*)self->distanceBuffer)[(u32)self->literalCount] = dist;
+            ((u8*)self->literalBuffer)[(self->literalCount)++] = lc;
             --dist;
             *(u16*)((char*)&self->unk4C0 + (u32)Table_deflate_rle[lc] * 4) += 1;
             u8 dcode = (dist < 0x100) ? kInt8_0_copy4[dist] : kInt8_0_copy4[0x100 + (dist >> 7)];  // src: GUESS (medium)
-            *(u16*)((char*)&self->unk9B0[0] + (u32)dcode * 4) += 1;
-            bflush = ((u32)self->unk16F4 == (u32)self->unk16F0 - 1);
+            *(u16*)((char*)&self->distanceTree[0] + (u32)dcode * 4) += 1;
+            bflush = ((u32)self->literalCount == (u32)self->literalBufferSize - 1);
 
-            self->unk9C -= (u32)self->unkA0 - 1;
-            *(u32*)&self->unkA0 -= 2;
+            self->lookahead -= (u32)self->previousLength - 1;
+            *(u32*)&self->previousLength -= 2;
             do {
-                if (++(self->unk94) <= max_insert) {
-                    u32 str = self->unk94;  // src: GUESS (medium)
-                    u32 ins_h = (((u32)self->unk70 << (u32)self->unk80) ^  // src: GUESS (medium)
-                                 *(u8*)((char*)self->unk50 + str + 2)) &
+                if (++(self->stringStart) <= max_insert) {
+                    u32 str = self->stringStart;  // src: GUESS (medium)
+                    u32 ins_h = (((u32)self->insertHash << (u32)self->unk80) ^  // src: GUESS (medium)
+                                 *(u8*)((char*)self->window + str + 2)) &
                                 (u32)self->unk7C;
-                    self->unk70 = ins_h;
-                    ((u16*)self->unk60)[str & (u32)self->unk4C] = ((u16*)self->unk68)[ins_h];
-                    ((u16*)self->unk68)[(u32)self->unk70] = *(u16*)&self->unk94;
+                    self->insertHash = ins_h;
+                    ((u16*)self->unk60)[str & (u32)self->windowMask] = ((u16*)self->hashHeads)[ins_h];
+                    ((u16*)self->hashHeads)[(u32)self->insertHash] = *(u16*)&self->stringStart;
                 }
-            } while (--(*(u32*)&self->unkA0) != 0);
+            } while (--(*(u32*)&self->previousLength) != 0);
 
-            self->unk90 = 0;
-            self->unk88 = 2;
-            ++(self->unk94);
+            self->hasPendingLiteral = 0;
+            self->matchLength = 2;
+            ++(self->stringStart);
 
             if (bflush) {
-                int block_start = self->unk84;  // src: GUESS (medium)
-                char* buf = (block_start >= 0) ? ((char*)self->unk50 + (u32)block_start) : nullptr;  // src: GUESS (medium)
-                crt_tr_flush_block(self, buf, (u32)self->unk94 - block_start, 0);
-                self->unk84 = self->unk94;
-                zlib_flush_pending((char*)self->unk00);
-                if (((Struct_140a980a0_unk00*)self->unk00)->unk18 == 0) {
+                int block_start = self->blockStart;  // src: GUESS (medium)
+                char* buf = (block_start >= 0) ? ((char*)self->window + (u32)block_start) : nullptr;  // src: GUESS (medium)
+                crt_tr_flush_block(self, buf, (u32)self->stringStart - block_start, 0);
+                self->blockStart = self->stringStart;
+                zlib_flush_pending((char*)self->stream);
+                if (((Struct_140a980a0_unk00*)self->stream)->unk18 == 0) {
                     return 0;
                 }
             }
-        } else if (self->unk90 != 0) {
-            u8 cc = *(u8*)((char*)self->unk50 + ((u32)self->unk94 - 1));  // src: GUESS (medium)
-            ((u16*)self->unk16F8)[(u32)self->unk16F4] = 0;
-            ((u8*)self->unk16E8)[(self->unk16F4)++] = cc;
-            *(u16*)((char*)&self->unkBC[0] + (u32)cc * 4) += 1;
-            if ((u32)self->unk16F4 == (u32)self->unk16F0 - 1) {
-                int block_start = self->unk84;  // src: GUESS (medium)
-                char* buf = (block_start >= 0) ? ((char*)self->unk50 + (u32)block_start) : nullptr;  // src: GUESS (medium)
-                crt_tr_flush_block(self, buf, (u32)self->unk94 - block_start, 0);
-                self->unk84 = self->unk94;
-                zlib_flush_pending((char*)self->unk00);
+        } else if (self->hasPendingLiteral != 0) {
+            u8 cc = *(u8*)((char*)self->window + ((u32)self->stringStart - 1));  // src: GUESS (medium)
+            ((u16*)self->distanceBuffer)[(u32)self->literalCount] = 0;
+            ((u8*)self->literalBuffer)[(self->literalCount)++] = cc;
+            *(u16*)((char*)&self->literalTree[0] + (u32)cc * 4) += 1;
+            if ((u32)self->literalCount == (u32)self->literalBufferSize - 1) {
+                int block_start = self->blockStart;  // src: GUESS (medium)
+                char* buf = (block_start >= 0) ? ((char*)self->window + (u32)block_start) : nullptr;  // src: GUESS (medium)
+                crt_tr_flush_block(self, buf, (u32)self->stringStart - block_start, 0);
+                self->blockStart = self->stringStart;
+                zlib_flush_pending((char*)self->stream);
             }
-            ++(self->unk94);
-            --(self->unk9C);
-            if (((Struct_140a980a0_unk00*)self->unk00)->unk18 == 0) {
+            ++(self->stringStart);
+            --(self->lookahead);
+            if (((Struct_140a980a0_unk00*)self->stream)->unk18 == 0) {
                 return 0;
             }
         } else {
-            self->unk90 = 1;
-            ++(self->unk94);
-            --(self->unk9C);
+            self->hasPendingLiteral = 1;
+            ++(self->stringStart);
+            --(self->lookahead);
         }
     }
 
     // flush the pending literal left over from the lazy match
-    if (self->unk90 != 0) {
-        u8 cc = *(u8*)((char*)self->unk50 + ((u32)self->unk94 - 1));  // src: GUESS (medium)
-        ((u16*)self->unk16F8)[(u32)self->unk16F4] = 0;
-        ((u8*)self->unk16E8)[(self->unk16F4)++] = cc;
-        *(u16*)((char*)&self->unkBC[0] + (u32)cc * 4) += 1;
-        self->unk90 = 0;
+    if (self->hasPendingLiteral != 0) {
+        u8 cc = *(u8*)((char*)self->window + ((u32)self->stringStart - 1));  // src: GUESS (medium)
+        ((u16*)self->distanceBuffer)[(u32)self->literalCount] = 0;
+        ((u8*)self->literalBuffer)[(self->literalCount)++] = cc;
+        *(u16*)((char*)&self->literalTree[0] + (u32)cc * 4) += 1;
+        self->hasPendingLiteral = 0;
     }
 
-    u32 strstart = self->unk94;  // src: GUESS (medium)
+    u32 strstart = self->stringStart;  // src: GUESS (medium)
     self->unk170C = (strstart < 2) ? strstart : 2;
 
     if (flush == 4) {
-        int block_start = self->unk84;  // src: GUESS (medium)
-        char* buf = (block_start >= 0) ? ((char*)self->unk50 + (u32)block_start) : nullptr;  // src: GUESS (medium)
+        int block_start = self->blockStart;  // src: GUESS (medium)
+        char* buf = (block_start >= 0) ? ((char*)self->window + (u32)block_start) : nullptr;  // src: GUESS (medium)
         crt_tr_flush_block(self, buf, strstart - block_start, 1);
-        self->unk84 = self->unk94;
-        zlib_flush_pending((char*)self->unk00);
-        return (((Struct_140a980a0_unk00*)self->unk00)->unk18 != 0) + 2;
+        self->blockStart = self->stringStart;
+        zlib_flush_pending((char*)self->stream);
+        return (((Struct_140a980a0_unk00*)self->stream)->unk18 != 0) + 2;
     }
 
-    if ((u32)self->unk16F4 != 0) {
-        int block_start = self->unk84;  // src: GUESS (medium)
-        char* buf = (block_start >= 0) ? ((char*)self->unk50 + (u32)block_start) : nullptr;  // src: GUESS (medium)
+    if ((u32)self->literalCount != 0) {
+        int block_start = self->blockStart;  // src: GUESS (medium)
+        char* buf = (block_start >= 0) ? ((char*)self->window + (u32)block_start) : nullptr;  // src: GUESS (medium)
         crt_tr_flush_block(self, buf, strstart - block_start, 0);
-        self->unk84 = self->unk94;
-        zlib_flush_pending((char*)self->unk00);
-        if (((Struct_140a980a0_unk00*)self->unk00)->unk18 == 0) {
+        self->blockStart = self->stringStart;
+        zlib_flush_pending((char*)self->stream);
+        if (((Struct_140a980a0_unk00*)self->stream)->unk18 == 0) {
             return 0;
         }
     }

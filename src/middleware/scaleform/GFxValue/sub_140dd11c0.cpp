@@ -43,7 +43,7 @@ extern "C" void sub_140dd11c0(GASFnCall* fnCall) {
         }
         GASValue* result = fnCall->Result;
         GASValue_DropRefs((unsigned char*)result);
-        *(uint8_t*)&result->unk08 = (char)managerResult;
+        *(uint8_t*)&result->payload = (char)managerResult;
         result->T = 2;
         if (manager)
             RefCountImpl_Release(manager);

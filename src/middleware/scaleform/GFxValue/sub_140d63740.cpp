@@ -150,7 +150,7 @@ struct Event16 {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_140d63740_a2* event /* src: GUESS (medium) */) {
-    Struct_140d63740_st* st = (Struct_140d63740_st*)((self->unk348 & 0x40) ? (char*)self->pDef : (char*)0);
+    Struct_140d63740_st* st = (Struct_140d63740_st*)((self->frameFlags & 0x40) ? (char*)self->pDef : (char*)0);
     if (st) {
         unsigned char caps = st->caps;
         if ((caps & 7) != 0) {

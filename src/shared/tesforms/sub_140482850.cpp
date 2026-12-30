@@ -21,16 +21,16 @@ extern "C" long long sub_140482850(void) {
     unsigned hash;  // src: GUESS (medium) (CRC32 of the static key)
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName);
     long long result;  // src: GUESS (medium) (dispatch result, 0 when no match)
-    char* table = (char*)self->unk1820;  // src: GUESS (medium) (bucket table pointer)
+    char* table = (char*)self->buckets;  // src: GUESS (medium) (bucket table pointer)
     if (table) {
-        unsigned long long bucketIndex = (unsigned long long)(self->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (medium) (masked bucket index)
+        unsigned long long bucketIndex = (unsigned long long)(self->bucketCount - 1) & (unsigned long long)hash;  // src: GUESS (medium) (masked bucket index)
         result = 3 * bucketIndex;
         Struct_140482850_node* node = (Struct_140482850_node*)(table + 0x18 * bucketIndex);  // src: GUESS (medium) (bucket entry, 0x18 stride)
         if (node->next) {
             result = BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName;
             while (node->unk00 != BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName) {
                 node = (Struct_140482850_node*)node->next;
-                if ((char*)node == (char*)self->unk18)
+                if ((char*)node == (char*)self->endMarker)
                     return result;
             }
             void* handler = node->handler;  // src: GUESS (low) (value stored in matched entry)

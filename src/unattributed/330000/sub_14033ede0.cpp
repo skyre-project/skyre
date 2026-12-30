@@ -25,7 +25,7 @@ extern "C" char sub_14033ede0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     if (settings) {
         Struct_140228200* entryList = (Struct_140228200*)settings->extraLists;  // src: GUESS (low)
         if (entryList)
-            firstForm = (TESForm*)entryList->unk00;
+            firstForm = (TESForm*)entryList->extraList;
         if (TESEnchantableForm_GetFormEnchanting(settings->object, firstForm)) {
             *outValue = *(double*)kDouble_1;
             return 1;

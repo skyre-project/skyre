@@ -89,7 +89,7 @@ struct PathBuilder {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, char* token /* src: GUESS (medium) */, int platform /* src: GUESS (medium) */, const char*** externalIds /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
-    char* sub_obj = (char*)&req->unk21FB8;
+    char* sub_obj = (char*)&req->jsonWriter;
     {
         Struct_1413c1fe0_v10* pathNode;
         PathBuilder pb(str_accountsExternalServiceScheme, (char**)&pathNode);
@@ -106,11 +106,11 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, 
         req->unk00 = vtbl_141b07f28;
         JsonWriter_ctor_ffec0(sub_obj);
 
-        req->unk23028 = ownedSlot[0];
-        req->unk23030 = ownedSlot[1];
+        req->callback = ownedSlot[0];
+        req->callbackDeleter = ownedSlot[1];
         ownedSlot[0] = nullptr;
         ownedSlot[1] = nullptr;
-        req->unk23038 = nullptr;
+        req->error = nullptr;
 
         bnet_Request_AddAgentHeader_c2820((char*)req);
         void* accept_val = wstr_ApplicationJson;
@@ -119,8 +119,8 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, 
 
     req->unk00 = vtbl_141b07fb0;
     if (*token == 0) {
-        *(uint64_t*)&req->unk23038 = 0x1000000000001ULL;
-        Struct_1413c1fe0_v12* errorOperation = (Struct_1413c1fe0_v12*)req->unk23028;
+        *(uint64_t*)&req->error = 0x1000000000001ULL;
+        Struct_1413c1fe0_v12* errorOperation = (Struct_1413c1fe0_v12*)req->callback;
         if (errorOperation->errorLength == 0) {
             errorOperation->errorLength = 0;
             errorOperation->inlineErrorText = 0;

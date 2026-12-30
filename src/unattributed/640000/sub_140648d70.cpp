@@ -12,28 +12,28 @@ extern "C" void* DAT_143220820;
 extern "C" void sub_140648d70(Struct_140648d70* self /* src: GUESS (medium) */) {
     try {
         CancelContentUpdates(self);
-        BSPlatform_ClearUserContentEntries(&self->unkD8, true);
-        BSTArrayBase_dtor_e0ca0(&self->unkE8);
-        BSTArrayHeapAllocator_dtor(&self->unkD8);
+        BSPlatform_ClearUserContentEntries(&self->entries, true);
+        BSTArrayBase_dtor_e0ca0(&self->entryCount);
+        BSTArrayHeapAllocator_dtor(&self->entries);
 
-        void* child = self->unkC0;  // src: GUESS (medium) (owned sub-object slot)
+        void* child = self->entryCallback;  // src: GUESS (medium) (owned sub-object slot)
         if (child) {
             // Pass whether the child is separate from its inline slot at +0x88.
-            bool notEmbedded = child != (void*)&self->unk88[0];  // src: GUESS (low) (flag passed to release)
+            bool notEmbedded = child != (void*)&self->entryCallbackStorage[0];  // src: GUESS (low) (flag passed to release)
             ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)child)->DeleteThis)(child, notEmbedded);
-            self->unkC0 = 0;
+            self->entryCallback = 0;
         }
-        child = self->unk80;
+        child = self->completionCallback;
         if (child) {
-            bool notEmbedded = child != (void*)&self->unk48[0];  // src: GUESS (low) (flag passed to release)
+            bool notEmbedded = child != (void*)&self->completionCallbackStorage[0];  // src: GUESS (low) (flag passed to release)
             ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)child)->DeleteThis)(child, notEmbedded);
-            self->unk80 = 0;
+            self->completionCallback = 0;
         }
-        child = self->unk40;
+        child = self->queryCallback;
         if (child) {
-            bool notEmbedded = child != (void*)&self->unk08[0];  // src: GUESS (low) (flag passed to release)
+            bool notEmbedded = child != (void*)&self->queryCallbackStorage[0];  // src: GUESS (low) (flag passed to release)
             ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)child)->DeleteThis)(child, notEmbedded);
-            self->unk40 = 0;
+            self->queryCallback = 0;
         }
         g_GlobalSingleton_ctor_ptr = 0;
     } catch (...) {

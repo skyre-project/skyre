@@ -187,51 +187,51 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     int init = *characterId;
     int init2 = init;
     GFxASCharacter_ctor((char*)self, (long long)pbindingDefImpl, pparent, &init2);
-    self->unk110 = object;
+    self->textDefinition = object;
     *(char**)self = vtbl_141a2fd20;
     GFxTextDocView* textDocView = 0;
     self->__vftable_GFxLogBase = vtbl_141a300d0;
     self->unk98 = vtbl_141a300e0;
-    self->unk118 = 0;
+    self->textDocView = 0;
     Struct_140d8d660_v10* parentEnvironment = (Struct_140d8d660_v10*)(*(VFn0*)(*(char**)pparent + 0xE0))(pparent);
     unsigned long long nameRec = object->unk68 & 0xFFFFFFFFFFFFFFFCull;
     GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(parentEnvironment->StringContext_pContext->unk4F8, (const char*)(nameRec + 0xC),
                                                                                         *(unsigned long long*)nameRec & 0x7FFFFFFFFFFFFFFFll);
-    self->unk138 = stringNode;
+    self->variableName = stringNode;
     ++stringNode->RefCount;
-    self->unk140 = 0;
-    GStringLH_ctor_fd1b0(&self->unk168);
-    self->unk170 = 0;
+    self->variableValue = 0;
+    GStringLH_ctor_fd1b0(&self->originalText);
+    self->styleSheetHolder = 0;
     self->unk178 = 1;
-    self->unk180 = vtbl_1418ef390;
+    self->documentListener = vtbl_1418ef390;
     _ReadWriteBarrier();
     self->unk188 = 1;
-    self->unk180 = vtbl_141a2fcd0;
-    self->unk190 = 0xE;
+    self->documentListener = vtbl_141a2fcd0;
+    self->listenerEventMask = 0xE;
     Struct_140d8d660_v12* movieRoot = (Struct_140d8d660_v12*)(*(VFn0*)(*(char**)self + 0xA8))((long long)self);
     Struct_140d8d660_v13* textClipboard = (Struct_140d8d660_v13*)(*(VFn1*)(movieRoot->stateBag)->unk18)((long long)&movieRoot->stateBag, 3);
     if (textClipboard) {
         if (textClipboard->unk18)
-            self->unk190 |= 1;
+            self->listenerEventMask |= 1;
         RefCountImpl_Release(textClipboard);
     }
-    self->unk1A8 = 0;
-    self->unk1B8 = 0;
+    self->textFieldObject = 0;
+    self->imageDescById = 0;
     long long resourceTable = (long long)pbindingDefImpl->pBindData + 0x30;
-    self->unk160 = 0;
-    *(long long*)&self->unk120 = resourceTable;
-    self->unk1B0 = -1;
+    self->textFieldFlags = 0;
+    *(long long*)&self->resourceBinding = resourceTable;
+    self->focusedController = -1;
     self->unk128 = object->unk74;
     unsigned short unk70 = object->unk70;
     short unk160 = 4 * ((unk70 >> 2) & 1);
-    self->unk160 = unk160;
+    self->textFieldFlags = unk160;
     short newFlags = unk160 | 2;
     bool isSelectable = (*(unsigned char*)&object->unk70 >> 7) == 0;
-    self->unk198 = 0;
-    self->unk1A0 = 0;
+    self->shadowStyle = 0;
+    self->allowedCharRanges = 0;
     if (isSelectable)
         newFlags = unk160;
-    self->unk160 = newFlags | 0x80;
+    self->textFieldFlags = newFlags | 0x80;
     self->unk12C = 0x00FFFFFF;
     self->unk130 = 0;
     if ((*(unsigned char*)&object->unk70 & 0x40) != 0) {
@@ -245,7 +245,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     long long savedActualPrototype = (long long)actualPrototype;
     if (actualPrototype)
         actualPrototype->refCount = (actualPrototype->refCount + 1) & 0x8FFFFFFF;
-    GFxValueStorage* unkA8 = (GFxValueStorage*)self->unkA8;
+    GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
     if (unkA8) {
         int valueType = unkA8->valueType;
         if ((valueType & 0x3FFFFFF) != 0) {
@@ -253,7 +253,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
             GRefCountBaseGC_323_ReleaseInternal(unkA8);
         }
     }
-    *(long long*)&self->unkA8 = savedActualPrototype;
+    *(long long*)&self->prototype = savedActualPrototype;
     long long ownerEnvironment = (*(VFn0*)(*(char**)pparent + 0xE0))(pparent);
     GASAsBroadcaster_InitializeInstance_b96b0(ownerEnvironment + 0xF0, (char*)&self->unk98);
     long long environment = (*(VFn0*)(*(char**)pparent + 0xE0))(pparent);
@@ -268,29 +268,29 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
         long long pfontMgr = (*(VFn0*)(*(char**)pparent + 0xC0))(pparent);
         textDocView = (GFxTextDocView*)GFxTextDocView_ctor(docViewMem, (long long)pallocator, pfontMgr, cachedLog);
     }
-    Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->unk118;
+    Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->textDocView;
     if (unk118)
         GRefCountNTSImpl_Release(unk118);
-    self->unk118 = textDocView;
+    self->textDocView = textDocView;
     if ((unsigned long long)self != 0xFFFFFFFFFFFFFE80ull)
         ++self->unk188;
     long long documentListener = (long long)textDocView->pDocumentListener;
     if (documentListener)
         GRefCountNTSImpl_Release((void*)documentListener);
-    *(void**)&textDocView->pDocumentListener = &self->unk180;
-    ((Struct_140d8d660_x10*)(((Struct_140d8d660_unk118_b*)self->unk118)->pDocument))->documentFlags |= 2;
+    *(void**)&textDocView->pDocumentListener = &self->documentListener;
+    ((Struct_140d8d660_x10*)(((Struct_140d8d660_unk118_b*)self->textDocView)->pDocument))->documentFlags |= 2;
     GFxEditTextCharacter_SetInitialFormatsAsDefault((char*)self);
     int unk4C = object->unk4C;
     if (unk4C > 0)
-        *(int*)((long long)self->unk118 + 0x170) = unk4C;
-    Scaleform_Render_Text_DocView_SetViewRect((long long)self->unk118, (char*)((Struct_140d8d660_a2*)object)->textRect, 1);
+        *(int*)((long long)self->textDocView + 0x170) = unk4C;
+    Scaleform_Render_Text_DocView_SetViewRect((long long)self->textDocView, (char*)((Struct_140d8d660_a2*)object)->textRect, 1);
     short definitionFlags = object->unk70;
     if ((definitionFlags & 0x100) != 0) {
-        ((Struct_140d8d660_unk118*)self->unk118)->Flags |= 0x20;
-        ((Struct_140d8d660_unk118*)self->unk118)->Flags |= 0x40;
+        ((Struct_140d8d660_unk118*)self->textDocView)->Flags |= 0x20;
+        ((Struct_140d8d660_unk118*)self->textDocView)->Flags |= 0x40;
         definitionFlags = object->unk70;
     }
-    Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->unk118;
+    Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
     if ((definitionFlags & 2) != 0)
         documentView->unk1C6 |= 4;
     else
@@ -298,22 +298,22 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     short reloadedFlags = object->unk70;
     bool isMultiline = (reloadedFlags & 0x10) != 0;
     if ((reloadedFlags & 0x10) != 0 && (reloadedFlags & 3) != 3)
-        GDocView_SetAutoSizeX((long long)self->unk118);
+        GDocView_SetAutoSizeX((long long)self->textDocView);
     if (isMultiline)
-        GDocView_SetAutoSizeY((long long)self->unk118);
+        GDocView_SetAutoSizeY((long long)self->textDocView);
     if ((*(unsigned char*)&object->unk70 & 1) != 0)
-        GFxTextDocView_SetWordWrap((long long)self->unk118);
-    if ((*(unsigned char*)&self->unk160 & 4) != 0)
-        *(unsigned char*)((long long)self->unk118 + 0x1C6) |= 0x10;
-    if ((((Struct_GFxEditTextCharacter_unk110*)self->unk110)->unk70 & 0x400) != 0)
-        *(unsigned char*)((long long)self->unk118 + 0x1C6) |= 0x40;
-    Struct_140d8d660_v41* documentText = (Struct_140d8d660_v41*)((Struct_140d8d660_unk118*)self->unk118)->pEditorKit;
+        GFxTextDocView_SetWordWrap((long long)self->textDocView);
+    if ((*(unsigned char*)&self->textFieldFlags & 4) != 0)
+        *(unsigned char*)((long long)self->textDocView + 0x1C6) |= 0x10;
+    if ((((Struct_GFxEditTextCharacter_unk110*)self->textDefinition)->unk70 & 0x400) != 0)
+        *(unsigned char*)((long long)self->textDocView + 0x1C6) |= 0x40;
+    Struct_140d8d660_v41* documentText = (Struct_140d8d660_v41*)((Struct_140d8d660_unk118*)self->textDocView)->pEditorKit;
     short unk88;
     if (documentText)
         unk88 = documentText->editorFlags;
     else
-        unk88 = ((Struct_GFxEditTextCharacter_unk110*)self->unk110)->unk70 >> 3;
-    if ((unk88 & 1) == 0 || (*(unsigned char*)&((Struct_GFxEditTextCharacter_unk110*)self->unk110)->unk70 & 0x20) != 0)
+        unk88 = ((Struct_GFxEditTextCharacter_unk110*)self->textDefinition)->unk70 >> 3;
+    if ((unk88 & 1) == 0 || (*(unsigned char*)&((Struct_GFxEditTextCharacter_unk110*)self->textDefinition)->unk70 & 0x20) != 0)
         GFxEditTextCharacter_CreateEditorKit((char*)self);
     if (pallocator)
         GRefCountNTSImpl_Release(pallocator);

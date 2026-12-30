@@ -25,33 +25,33 @@ extern "C" void sub_141620ba0(UI_tag* self /* src: GUESS (high) */) {
     float& measureFourth = o4_s[0];
     float dx = data->right - data->left;  // src: GUESS (medium)
     float lookupA;  // src: GUESS (medium)
-    if (data->unkE0) {
-        char* ptr = (char*)&data->unk78;  // src: GUESS (medium)
-        if (data->unk90 >= 0x10)
+    if (data->isUpperCase) {
+        char* ptr = (char*)&data->upperText;  // src: GUESS (medium)
+        if (data->upperCaseTextCapacity >= 0x10)
             ptr = *(char**)ptr;
-        MeasureTextExtent(g_pGFxDrawTextManager, measureFirst, ptr, dx, &data->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, measureFirst, ptr, dx, &data->textColor);
         lookupA = measureFirst[1];
     } else {
-        char* ptr = (char*)&data->unk58;  // src: GUESS (medium)
-        if (data->unk70 >= 0x10)
+        char* ptr = (char*)&data->plainText;  // src: GUESS (medium)
+        if (data->textCapacity >= 0x10)
             ptr = *(char**)ptr;
-        MeasureTextExtent(g_pGFxDrawTextManager, measureSecond, ptr, dx, &data->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, measureSecond, ptr, dx, &data->textColor);
         lookupA = measureSecond[1];
     }
     UI_Text3* data2 = self->unk58;  // src: GUESS (medium)
     float dy = data2->right - data2->left;  // src: GUESS (medium)
     float lookupB;  // src: GUESS (medium)
-    if (data2->unkE0) {
-        char* ptr = (char*)&data2->unk78;  // src: GUESS (medium)
-        if (data2->unk90 >= 0x10)
+    if (data2->isUpperCase) {
+        char* ptr = (char*)&data2->upperText;  // src: GUESS (medium)
+        if (data2->upperCaseTextCapacity >= 0x10)
             ptr = *(char**)ptr;
-        MeasureTextExtent(g_pGFxDrawTextManager, o3_s, ptr, dy, &data2->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, o3_s, ptr, dy, &data2->textColor);
         lookupB = measureThird;
     } else {
-        char* ptr = (char*)&data2->unk58;  // src: GUESS (medium)
-        if (data2->unk70 >= 0x10)
+        char* ptr = (char*)&data2->plainText;  // src: GUESS (medium)
+        if (data2->textCapacity >= 0x10)
             ptr = *(char**)ptr;
-        MeasureTextExtent(g_pGFxDrawTextManager, o4_s, ptr, dy, &data2->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, o4_s, ptr, dy, &data2->textColor);
         lookupB = measureFourth;
     }
     Vec4 packed;  // src: GUESS (medium)

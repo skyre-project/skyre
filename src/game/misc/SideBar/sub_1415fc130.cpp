@@ -59,8 +59,8 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
         void* self;  // src: GUESS (low)
     } f;  // src: GUESS (low)
 
-    Sizing_mpSizer_DeleteAllChildren((UI_bottomBar*)self->unk58);
-    entryRef = (Struct_1415fc130*)*(long long***)&((Struct_1415fc130_unk58*)self->unk58)->sizers;
+    Sizing_mpSizer_DeleteAllChildren((UI_bottomBar*)self->bottomBar);
+    entryRef = (Struct_1415fc130*)*(long long***)&((Struct_1415fc130_unk58*)self->bottomBar)->sizers;
     entryObj = entryRef->unk00;
     entryVtbl = (Struct_141611f30*)*(long long*)entryRef->unk00;
     entryReleaseFn = (void (*)(void*, long long))entryVtbl->unk98;
@@ -69,14 +69,14 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
     else
         entryReleaseFn(entryObj, 1);
 
-    obj2 = *(long long*)(((Struct_1415fc130_unk58*)self->unk58)->sizers + 8);
+    obj2 = *(long long*)(((Struct_1415fc130_unk58*)self->bottomBar)->sizers + 8);
     fn2 = *(void (**)(long long, long long))(*(long long*)obj2 + 0x98);
     if (*(char**)obj2 == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)obj2 + 0x70))(obj2, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
     else
         fn2(obj2, 1);
 
-    obj3 = *(long long*)(((Struct_1415fc130_unk58*)self->unk58)->sizers + 0x10);
+    obj3 = *(long long*)(((Struct_1415fc130_unk58*)self->bottomBar)->sizers + 0x10);
     fn3 = *(void (**)(long long, long long))(*(long long*)obj3 + 0x98);
     if (*(char**)obj3 == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)obj3 + 0x70))(obj3, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
@@ -92,7 +92,7 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
     f.fn = (void*)SideBar_OpenSelectedCategory;
     f.data = (long long)self;
     text1 = StringInternMap_GetOrInsert(str_Select);
-    UIMenu_AddButtonRow((char*)self->unk58, text1, textId1, &f, nullptr, nullptr, 1);
+    UIMenu_AddButtonRow((char*)self->bottomBar, text1, textId1, &f, nullptr, nullptr, 1);
 
     // "Back" entry, same variant selection
     textId2 = 0x14;
@@ -101,12 +101,12 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
 
     f.vt = (void**)std_Ptr_Ref_void_vftable;
     f.fn = (void*)ui_GoBack;
-    f.data = (long long)self->unk58;
+    f.data = (long long)self->bottomBar;
     text2 = StringInternMap_GetOrInsert(str_Back);
-    UIMenu_AddButtonRow((char*)self->unk58, text2, textId2, &f, nullptr, nullptr, 0);
+    UIMenu_AddButtonRow((char*)self->bottomBar, text2, textId2, &f, nullptr, nullptr, 0);
 
     {
-        char* ob = ((Struct_1415fc130_unk58*)self->unk58)->unk70;  // src: GUESS (low)
+        char* ob = ((Struct_1415fc130_unk58*)self->bottomBar)->unk70;  // src: GUESS (low)
         return (*(long long (**)(char*))(*(char**)ob + 0xB0))(ob);
     }
 }

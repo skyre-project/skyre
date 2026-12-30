@@ -82,15 +82,15 @@ inline char* streamOf(char* a2) {
     return s ? s : (char*)&((Struct_streamOf_a0*)a2)->unk48[0];
 }
 inline unsigned char readU8(char* s) {
-    unsigned pos = *(unsigned*)&((Struct_140d271d0*)s)->unk4C;
-    int avail = *(int*)&((Struct_140d271d0*)s)->unk50 - (int)pos;
+    unsigned pos = *(unsigned*)&((Struct_140d271d0*)s)->bufferPosition;
+    int avail = *(int*)&((Struct_140d271d0*)s)->bufferedSize - (int)pos;
     s[0x29] = 0;
     if (avail < 1) {
         GFxStream_PopulateBuffer1(s);
-        pos = *(unsigned*)&((Struct_140d271d0*)s)->unk4C;
+        pos = *(unsigned*)&((Struct_140d271d0*)s)->bufferPosition;
     }
-    unsigned char b = *(unsigned char*)(*(char**)&((Struct_140d271d0*)s)->unk60 + pos);
-    *(unsigned*)&((Struct_140d271d0*)s)->unk4C = pos + 1;
+    unsigned char b = *(unsigned char*)(*(char**)&((Struct_140d271d0*)s)->buffer + pos);
+    *(unsigned*)&((Struct_140d271d0*)s)->bufferPosition = pos + 1;
     return b;
 }
 }
@@ -121,17 +121,17 @@ extern "C" char sub_140dda3c0(GFxButtonRecord* buttonRecord /* src: GUESS (mediu
     }
     GFxLogBase_LogParse_634c0(s, "\n");
     Struct_140d271d0* s2 = (Struct_140d271d0*)streamOf((char*)p);
-    unsigned pos = s2->unk4C;
-    int avail = s2->unk50 - (int)pos;
-    s2->unk29 = 0;
+    unsigned pos = s2->bufferPosition;
+    int avail = s2->bufferedSize - (int)pos;
+    s2->unusedBitCount = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(s2, 2);
-        pos = s2->unk4C;
+        pos = s2->bufferPosition;
     }
-    char* buf = (char*)s2->unk60;
+    char* buf = (char*)s2->buffer;
     unsigned hi = *(unsigned char*)(buf + (pos + 1));
     unsigned lo = *(unsigned char*)(buf + pos);
-    s2->unk4C = pos + 2;
+    s2->bufferPosition = pos + 2;
     unsigned charId = (hi << 8) | lo;
     ((*(unsigned int*)&buttonRecord->CharacterId)) = charId;
     buttonRecord->ButtonLayer = GFxLoadProcess_ReadU16((char*)p);

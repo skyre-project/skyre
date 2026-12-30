@@ -64,7 +64,7 @@ extern "C" long long sub_140d9fb80(GASFnCall* fnCall) {
                 if ((unsigned char)resultValue->T >= 5)
                     GASValue_DropRefs((unsigned char*)resultValue);
                 resultValue->T = 4;
-                *(unsigned int*)&resultValue->unk08 = rgb;
+                *(unsigned int*)&resultValue->payload = rgb;
                 return GRefCountNTSImpl_Release((char*)unk08);
             } else {
                 if ((unk68->refCount)-- == 1)

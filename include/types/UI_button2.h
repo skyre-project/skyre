@@ -73,7 +73,7 @@ static_assert(offsetof(UI_button2, left) == 0x0C, "UI_button2 layout");
 static_assert(offsetof(UI_button2, top) == 0x10, "UI_button2 layout");
 static_assert(offsetof(UI_button2, right) == 0x14, "UI_button2 layout");
 static_assert(offsetof(UI_button2, bottom) == 0x18, "UI_button2 layout");
-static_assert(offsetof(UI_button2, unk20) == 0x20, "UI_button2 layout");
+static_assert(offsetof(UI_button2, viewport) == 0x20, "UI_button2 layout");
 static_assert(offsetof(UI_button2, unk28) == 0x28, "UI_button2 layout");
 static_assert(offsetof(UI_button2, button3) == 0x30, "UI_button2 layout");
 static_assert(offsetof(UI_button2, childrenBegin) == 0x38, "UI_button2 layout");

@@ -77,21 +77,21 @@ extern "C" void sub_140e27610(GFxShapeBase* self, GFxDisplayContext* context, GF
     r.v23 = 0;
 
     bool pass;
-    if (context->pParentMatrix3D != nullptr || (self->unk38 & 0x10) == 0) {
+    if (context->pParentMatrix3D != nullptr || (self->shapeFlags & 0x10) == 0) {
         pass = true;
     } else {
         worldBounds[0] = 0;
         worldBounds[1] = 0;
         worldBounds[2] = 0;
         worldBounds[3] = 0;
-        GMatrix2D_EncloseTransform(r.cx, worldBounds, (float*)&self->unk08);
+        GMatrix2D_EncloseTransform(r.cx, worldBounds, (float*)&self->bounds);
         float* pixelScale = ((float* (*)(void*))((void**)(*(void**)inst))[0xa8 / 8])(inst);
         pass = pixelScale[0x35] >= worldBounds[1] && worldBounds[3] >= pixelScale[0x33] && worldBounds[2] >= pixelScale[0x32] && pixelScale[0x34] >= worldBounds[0];
         if (!pass)
             pass = (((Struct_140e27610_unk68*)(*(void**)&context->pRenderConfig))->unk24 & 0x100) != 0;
     }
     if (pass) {
-        if (self->unk38 & 0x40)
+        if (self->shapeFlags & 0x40)
             ((void (*)(char*, void*, void*, void*, void*))((void**)(*(void**)self))[0x60 / 8])(
                 (char*)self, &r.v15, &r.v23, &r.v16, (char*)&r.v23 + 4);
         GFxShapeBase_Display_271e0(self, &r, inst->ClipDepth != 0, (char*)inst);

@@ -75,7 +75,7 @@ extern "C" void hkSemaphoreBusyWait_release_Thunk(__int64 aw1);
 void hkJobQueue::registerJobWithCpuThread(int jobType /* src: GUESS (low) */, bool jobSubType /* src: GUESS (low) */, int thread /* src: GUESS (low) */) {
     SKD_FN(140bf8830);
     Struct_140bf8530* self = (Struct_140bf8530*)this;  // src: GUESS (confidence: low) (read off the code: self -> Struct_140bf8530)
-    ArrData* arr = (ArrData*)&self->unk410;
+    ArrData* arr = (ArrData*)&self->customJobs;
     intptr_t count = arr->size;
     if (count >= 1 && count > 0) {
         Entry* p = arr->data;

@@ -69,51 +69,51 @@ extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, 
     void** headNode = nullptr;  // src: GUESS (medium)
     Struct_14021e5e0_nextNode* nextNode = nullptr;  // src: GUESS (medium)
     void** cursorNode = nullptr;  // src: GUESS (low)
-    if (containerBytes->unk30 == 0) {
-        headNode = (void**)containerBytes->unk00;
+    if (containerBytes->elementCount == 0) {
+        headNode = (void**)containerBytes->firstPage;
     } else {
         do {
-            BSModelDB_ReleaseEntry(*(void**)(containerBytes->unk28));  // release entry at cursor
-            headNode = (void**)containerBytes->unk00;
-            containerBytes->unk28 = ((Struct_14021e5e0_unk28*)containerBytes->unk28)->nextEntry;
+            BSModelDB_ReleaseEntry(*(void**)(containerBytes->firstElement));  // release entry at cursor
+            headNode = (void**)containerBytes->firstPage;
+            containerBytes->firstElement = ((Struct_14021e5e0_unk28*)containerBytes->firstElement)->nextEntry;
             void** linkField = headNode + 0x10;  // node's +0x80 link field (src: GUESS (medium))
-            if ((unsigned long long)linkField <= (unsigned long long)containerBytes->unk28) {
+            if ((unsigned long long)linkField <= (unsigned long long)containerBytes->firstElement) {
                 nextNode = (Struct_14021e5e0_nextNode*)*linkField;
                 cursorNode = (void**)nextNode;
-                if (headNode == (void**)containerBytes->unk10) {
-                    containerBytes->unk20 = nullptr;
-                    containerBytes->unk08 = container;
-                    containerBytes->unk10 = nullptr;
+                if (headNode == (void**)containerBytes->lastPage) {
+                    containerBytes->nextFreeSlot = nullptr;
+                    containerBytes->pageTailLink = container;
+                    containerBytes->lastPage = nullptr;
                     cursorNode = rangeBegin;
                 }
-                containerBytes->unk28 = cursorNode;
-                *linkField = containerBytes->unk18;
-                containerBytes->unk18 = containerBytes->unk00;
-                containerBytes->unk00 = nextNode;
+                containerBytes->firstElement = cursorNode;
+                *linkField = containerBytes->freePages;
+                containerBytes->freePages = containerBytes->firstPage;
+                containerBytes->firstPage = nextNode;
                 headNode = (void**)nextNode;
             }
-            containerBytes->unk30 = containerBytes->unk30 - 1;
-        } while (containerBytes->unk30 != 0);
+            containerBytes->elementCount = containerBytes->elementCount - 1;
+        } while (containerBytes->elementCount != 0);
     }
     while (headNode != nullptr) {
         nextNode = (Struct_14021e5e0_nextNode*)((Struct_14021fd70_unk18*)headNode)->unk80;
         cursorNode = (void**)nextNode;
-        if (headNode == (void**)containerBytes->unk10) {
-            containerBytes->unk20 = nullptr;
-            containerBytes->unk08 = container;
-            containerBytes->unk10 = nullptr;
+        if (headNode == (void**)containerBytes->lastPage) {
+            containerBytes->nextFreeSlot = nullptr;
+            containerBytes->pageTailLink = container;
+            containerBytes->lastPage = nullptr;
             cursorNode = rangeBegin;
         }
-        containerBytes->unk28 = cursorNode;
-        ((Struct_14021e5e0_unk00*)containerBytes->unk00)->nextBlock = containerBytes->unk18;
-        containerBytes->unk18 = containerBytes->unk00;
-        containerBytes->unk00 = nextNode;
+        containerBytes->firstElement = cursorNode;
+        ((Struct_14021e5e0_unk00*)containerBytes->firstPage)->nextBlock = containerBytes->freePages;
+        containerBytes->freePages = containerBytes->firstPage;
+        containerBytes->firstPage = nextNode;
         headNode = (void**)nextNode;
     }
-    containerBytes->unk08 = container;
-    containerBytes->unk10 = nullptr;
-    containerBytes->unk20 = nullptr;
-    containerBytes->unk28 = nullptr;
+    containerBytes->pageTailLink = container;
+    containerBytes->lastPage = nullptr;
+    containerBytes->nextFreeSlot = nullptr;
+    containerBytes->firstElement = nullptr;
     headNode = (void**)seq->headNode;
     Struct_14021e5e0_seqCurrent* seqCurrent = seq->seqCurrent;  // src: GUESS (low)
     if (seq->rangeBegin == (void*)headNode) {

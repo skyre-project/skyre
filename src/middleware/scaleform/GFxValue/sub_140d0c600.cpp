@@ -85,7 +85,7 @@ extern "C" void sub_140d0c600(GASValue* self, GASEnvironment* environment, int a
             GASValue_DropRefs(self);
         Obj* releasedValueNode = (Obj*)valueText;
         self->T = 5;
-        *(long long*)&self->unk08 = valueText;
+        *(long long*)&self->payload = valueText;
         int c2 = RC(releasedValueNode);
         RC(releasedValueNode) = c2;
         if (!c2)
@@ -94,7 +94,7 @@ extern "C" void sub_140d0c600(GASValue* self, GASEnvironment* environment, int a
         double d = GASValue_ToNumber((Val*)&var, (char*)environment) + (double)amount;
         if (self->T >= 5u)
             GASValue_DropRefs(self);
-        *(double*)&*(long long*)&self->unk08 = d;
+        *(double*)&*(long long*)&self->payload = d;
         self->T = 3;
     }
     if (var.tag >= 5u)

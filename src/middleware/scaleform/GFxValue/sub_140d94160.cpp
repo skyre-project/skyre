@@ -53,7 +53,7 @@ __forceinline void rel_ref(char* p) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d94160(GFxEditTextCharacter* self) {
-    GASTextFieldObject* result = self->unk1A8;
+    GASTextFieldObject* result = self->textFieldObject;
     if (result)
         return result;
 
@@ -67,7 +67,7 @@ extern "C" void* sub_140d94160(GFxEditTextCharacter* self) {
         textFieldObject->unk20 = off_141a2f778;
         *(long long*)&textFieldObject->pTextField = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
         Struct_140d94160_v6* asEnvironment = (Struct_140d94160_v6*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)(self);
-        GFxValueStorage* unkA8 = (GFxValueStorage*)self->unkA8;
+        GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
         long long* unkF0 = &asEnvironment->unkF0;
         if (!textFieldObject->pProto) {
             Struct_140d94160_v9* unk20 = (Struct_140d94160_v9*)textFieldObject->unk20;
@@ -86,7 +86,7 @@ extern "C" void* sub_140d94160(GFxEditTextCharacter* self) {
     } else {
         textFieldObject = 0;
     }
-    rel_ref((char*)self->unk1A8);
-    self->unk1A8 = textFieldObject;
+    rel_ref((char*)self->textFieldObject);
+    self->textFieldObject = textFieldObject;
     return textFieldObject;
 }

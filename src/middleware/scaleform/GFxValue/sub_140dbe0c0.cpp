@@ -66,7 +66,7 @@ extern "C" void sub_140dbe0c0(GASFnCall* fnCall) {
         GASValue* result = fnCall->Result;
         GASValue_DropRefs((unsigned char*)result);
         result->T = 2;
-        *(uint8_t*)&result->unk08 = passedTypeFlagByID;
+        *(uint8_t*)&result->payload = passedTypeFlagByID;
     } else {
         GASEnvironment_LogScriptError(environment, str_ErrorKeyIsToggledNeedsOneArgumentTheKey);
     }

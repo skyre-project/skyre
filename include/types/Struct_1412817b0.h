@@ -11,14 +11,14 @@
 
 struct Struct_1412817b0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    unsigned char unk10[112];                 // 10
-    void* unk80;                              // 80
-    unsigned char unk88[8];                   // 88
+    void* function;                           // 08  // src: GUESS (confidence: medium) (the callback's function, released by the deleter behind it)
+    unsigned char functionDeleter[112];       // 10  // src: GUESS (confidence: medium) (called with the function pointer before that is cleared)
+    void* answer;                             // 80  // src: GUESS (confidence: medium) (answer kept by the callback, released by its deleter)
+    unsigned char answerDeleter[8];           // 88  // src: GUESS (confidence: medium) (called with the kept answer before that is cleared)
 };
 
 static_assert(sizeof(Struct_1412817b0) == 0x90, "Struct_1412817b0 layout");
-static_assert(offsetof(Struct_1412817b0, unk08) == 0x08, "Struct_1412817b0 layout");
-static_assert(offsetof(Struct_1412817b0, unk10) == 0x10, "Struct_1412817b0 layout");
-static_assert(offsetof(Struct_1412817b0, unk80) == 0x80, "Struct_1412817b0 layout");
-static_assert(offsetof(Struct_1412817b0, unk88) == 0x88, "Struct_1412817b0 layout");
+static_assert(offsetof(Struct_1412817b0, function) == 0x08, "Struct_1412817b0 layout");
+static_assert(offsetof(Struct_1412817b0, functionDeleter) == 0x10, "Struct_1412817b0 layout");
+static_assert(offsetof(Struct_1412817b0, answer) == 0x80, "Struct_1412817b0 layout");
+static_assert(offsetof(Struct_1412817b0, answerDeleter) == 0x88, "Struct_1412817b0 layout");

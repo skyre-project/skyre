@@ -14,12 +14,12 @@ struct MemberGuard {
 }
 extern "C" void sub_141356b80(Struct_141328320* self) {
     {
-        MemberGuard g{(void**)&self->unk21FB8};
+        MemberGuard g{(void**)&self->jsonWriter};
         self->unk00 = bnet_Mods_LookupContentRequest_Base_vftable;
-        void (*f)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (f)
-            f(self->unk23028);
-        self->unk23028 = 0;
+            f(self->callback);
+        self->callback = 0;
     }
     bnet_Request_dtor_283c0((char*)self);
 }

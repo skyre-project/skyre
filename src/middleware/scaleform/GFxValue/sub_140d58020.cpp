@@ -27,7 +27,7 @@ extern "C" int sub_140d58020(GASFnCall* self) {
             d = 0;
         if ((unsigned char)b->T >= 5)
             r = 0, GASValue_DropRefs((unsigned char*)b), r = 1;
-        *(int*)&b->unk08 = d;
+        *(int*)&b->payload = d;
         b->T = 4;
     }
     return r;

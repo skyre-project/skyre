@@ -20,9 +20,9 @@ static __forceinline void SetEmptyString(void* string) {
 static __forceinline void CopyConstruct(UI_Text* self, const UI_Text* source) {
     UI_element_ctor_2ddc0(self, source);
     *(const void**)self = UI_Text_vftable;
-    SetEmptyString(&self->unk58);
-    SetEmptyString(&self->unk78);
-    GFxDrawTextManager_TextParams_ctor(&self->unk98);
+    SetEmptyString(&self->plainText);
+    SetEmptyString(&self->upperText);
+    GFxDrawTextManager_TextParams_ctor(&self->textColor);
     self->debugText = nullptr;
     UI_Text_assign(self, source);
 }

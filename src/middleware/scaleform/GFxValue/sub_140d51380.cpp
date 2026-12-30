@@ -411,10 +411,10 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     (*(void (**)(void*, uint32_t))(*(char**)movieHeap + 0x30))(movieHeap, 0x20000);
     memoryContext->unk50 = movieHeap->unk60;
 
-    self->unk9D4 &= 0xE0u;
+    self->mouseStateFlags &= 0xE0u;
     *(uint64_t*)((Struct_140d51380_a1*)self)->unk9CC = 0;
-    self->unk9C0 = 0;
-    self->unk9C8 = 0;
+    self->mouseButtons = 0;
+    self->mouseX = 0;
     *(uint64_t*)((Struct_140d51380_a1*)self)->unk9FC = 0;
     self->unk9F0 = 0;
     self->unk9F8 = 0;
@@ -495,7 +495,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
 
             GFxMovieRoot_ResolveStickyVariables(self, (long long*)sprite);
 
-            char* unkA80 = (char*)&self->unkA80;
+            char* unkA80 = (char*)&self->keyboardStates;
             uint64_t remaining = 4;
             do {
                 GFxKeyboardState_ResetState(unkA80);

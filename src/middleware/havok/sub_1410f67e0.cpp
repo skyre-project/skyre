@@ -117,11 +117,11 @@ __forceinline float PlaneDistance(__m128 plane, __m128 p) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
-    if (self->unk1C4 != 0)
-        return self->unk1C4 == 0;
+    if (self->hasMassProperties != 0)
+        return self->hasMassProperties == 0;
 
-    const int dim = self->unk1B8;
-    self->unk1C5 = 0;
+    const int dim = self->dimension;
+    self->isMassDegenerate = 0;
 
     if (dim == 3) {
         const __m128 ref = *hkgpConvexHull_getCentroid((char*)self);
@@ -131,7 +131,7 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
         float volume = 0.0f;
         float surface = 0.0f;
 
-        for (char** tri = (char**)self->unk40; tri; tri = *(char***)tri) {
+        for (char** tri = (char**)self->faceHead; tri; tri = *(char***)tri) {
             const __m128 scale = *(__m128*)((Struct_1410f67e0_self*)self)->scale;
             const __m128 offset = *(__m128*)((Struct_1410f67e0_self*)self)->offset;
             __m128 t[3];
@@ -178,7 +178,7 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
 
         if (self->unk0D != 0) {
             float maxDist = 0.0f;
-            char** tri = (char**)self->unk40;
+            char** tri = (char**)self->faceHead;
             if (tri) {
                 const __m128 scale = *(__m128*)((Struct_1410f67e0_self*)self)->scale;
                 const __m128 offset = *(__m128*)((Struct_1410f67e0_self*)self)->offset;
@@ -204,29 +204,29 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
                     tri = *(char***)tri;
                 } while (tri);
                 if (maxDist > 0.0f)
-                    self->unk1C5 = 1;
+                    self->isMassDegenerate = 1;
             }
-            if ((unsigned char)self->unk1C6 != 0) {
-                const int count = self->unk68;
+            if ((unsigned char)self->hasPlanes != 0) {
+                const int count = self->planeCount;
                 maxDist = 0.0f;
                 if (count > 0) {
-                    const __m128* plane = (__m128*)self->unk60;
+                    const __m128* plane = (__m128*)self->planes;
                     for (long long i = count; i; --i, ++plane) {
                         const float dist = PlaneDistance(*plane, com);
                         if (!(maxDist > dist))
                             maxDist = dist;
                     }
                     if (maxDist > 0.0f)
-                        self->unk1C5 = 1;
+                        self->isMassDegenerate = 1;
                 }
             } else if (maxDist > 0.0f) {
-                self->unk1C5 = 1;
+                self->isMassDegenerate = 1;
             }
         }
 
         ((Struct_1410f67e0_self*)self)->surfaceArea = surface * 0.5f;
         const float vol6 = volume * 0.16666667f;
-        *(float*)&self->unk1B0 = vol6;
+        *(float*)&self->volume = vol6;
         if (vol6 > 1.1920929e-07f) {
             const float inv20 = 1.0f / (volume * 20.0f);
             const float inv10 = 1.0f / (volume * 10.0f);
@@ -255,7 +255,7 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             __m128 eigenVectors[3];
             __m128 eigenValues;
             if (hkMatrix3_diagonalizeSymmetric(inertia, eigenVectors, &eigenValues, 0x80, 1.1920929e-07f) == 1) {
-                self->unk1C5 = 1;
+                self->isMassDegenerate = 1;
                 eigenVectors[0] = _mm_setzero_ps();
                 eigenVectors[1] = _mm_setzero_ps();
                 eigenVectors[2] = _mm_setzero_ps();
@@ -280,7 +280,7 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             (void)eigenValues;
             hkMatrix3_Transpose(eigenVectors);
             hkRotation_renormalize(eigenVectors);
-            *(__m128*)&self->unk180 = inertia[0];
+            *(__m128*)&self->inertiaColumnX = inertia[0];
             *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnZ = inertia[2];
             *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnY = inertia[1];
             hkMatrix3f_changeBasis(inertia, eigenVectors);
@@ -292,16 +292,16 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             *(__m128*)((Struct_1410f67e0_self*)self)->principalAxisY = eigenVectors[1];
         } else {
             hkRotation_set(((Struct_1410f67e0_self*)self)->principalAxisX, &kVec4_0_0_0_1_copy3);
-            self->unk1C5 = 1;
-            *(int*)&self->unk1B0 = 0;
-            *(__m128*)&self->unk180 = kVec4_Zero_copy2;
+            self->isMassDegenerate = 1;
+            *(int*)&self->volume = 0;
+            *(__m128*)&self->inertiaColumnX = kVec4_Zero_copy2;
             *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnY = kVec4_Zero_copy2;
             *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnZ = kVec4_Zero_copy2;
             *(__m128*)((Struct_1410f67e0_self*)self)->principalMoments = kVec4_Zero_copy2;
         }
-        self->unk1C4 = 1;
+        self->hasMassProperties = 1;
     } else if (dim == 2) {
-        const int count = self->unk30;
+        const int count = self->vertexCount;
         __m128 centroid = kVec4_Zero_copy2;
         HkArrayV4 pts;
         pts.data = nullptr;
@@ -312,7 +312,7 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &pts, count < 0 ? 0 : count, 0x10);
         pts.size = pts.size + count;
         __m128* dst = pts.data;
-        for (Struct_141100d40* v = (Struct_141100d40*)self->unk28; v; v = (Struct_141100d40*)v->unk00) {
+        for (Struct_141100d40* v = (Struct_141100d40*)self->vertexHead; v; v = (Struct_141100d40*)v->unk00) {
             const __m128 x = _mm_cvtsi32_ss(_mm_setzero_ps(), v->unk20);
             const __m128 y = _mm_cvtsi32_ss(_mm_setzero_ps(), v->unk24);
             const __m128 z = _mm_cvtsi32_ss(_mm_setzero_ps(), v->unk28);
@@ -336,9 +336,9 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             }
         }
         const float inv = 1.0f / area;
-        self->unk1C4 = 1;
+        self->hasMassProperties = 1;
         ((Struct_1410f67e0_self*)self)->surfaceArea = area * 0.5f;
-        self->unk180 = 0x3f800000;
+        self->inertiaColumnX = 0x3f800000;
         *(__m128*)((Struct_1410f67e0_self*)self)->principalMoments = kVec4_1_0_0_0;
         const __m128 c = _mm_add_ps(_mm_mul_ps(Splat(_mm_set_ss(inv)), centroid), pts.data[0]);
         pts.size = 0;
@@ -347,10 +347,10 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(pts.data, (pts.capAndFlags & 0x3fffffff) << 4);
         }
     } else {
-        self->unk1C4 = 1;
-        self->unk1B0 = 0;
+        self->hasMassProperties = 1;
+        self->volume = 0;
         const __m128* m = (const __m128*)GetHkTransformIdentity();
-        *(__m128*)&self->unk180 = m[0];
+        *(__m128*)&self->inertiaColumnX = m[0];
         *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnY = m[1];
         *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnZ = m[2];
         *(__m128*)((Struct_1410f67e0_self*)self)->principalMoments = kVec4_Zero_copy2;
@@ -360,5 +360,5 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
         *(__m128*)((Struct_1410f67e0_self*)self)->centerOfMass = ((const __m128*)hkTransformIdentity)[3];
     }
 
-    return self->unk1C4 == 0;
+    return self->hasMassProperties == 0;
 }

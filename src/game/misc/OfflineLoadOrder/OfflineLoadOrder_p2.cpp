@@ -123,7 +123,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 void OfflineLoadOrder::ToggleSelectedModEnabled() {
     SKD_FN(1415df5d0);
     // busy flag: bail out if an operation is already in progress
-    if (this->unk70 != 0)
+    if (this->focusedPart != 0)
         return;
     LoadOrderBox* owner = this->loadOrderBox;  // src: GUESS (medium)
     unsigned long long modIndex = owner->selectedIndex;  // src: GUESS (medium)
@@ -143,8 +143,8 @@ void OfflineLoadOrder::ToggleSelectedModEnabled() {
     if (modState->enabled != 0)
         msgKey = str_DisableMod;
     u64* msgStr = StringInternMap_GetOrInsert(msgKey);  // src: GUESS (medium)
-    UI_bottomBar_SetButtonText((Struct_1415e56b0*)this->unk58, 3, (const char*)msgStr);
-    char* menu = ((Struct_1415df5d0_unk58*)this->unk58)->unk70;  // src: GUESS (low)
+    UI_bottomBar_SetButtonText((Struct_1415e56b0*)this->bottomBar, 3, (const char*)msgStr);
+    char* menu = ((Struct_1415df5d0_unk58*)this->bottomBar)->unk70;  // src: GUESS (low)
     (*(void (**)(void*))(*(char**)menu + 0xb0))(menu);
     ((void (*)(unsigned, void*))SendMarketplaceEvent_c1cc0)(3, str_UIMenuOK);
 }
@@ -161,16 +161,16 @@ unsigned long long OfflineLoadOrder::ToggleSelectedMod() {
         if (index) {
             const char* modAction = !((Struct_1415df6a0_unkA0*)entry->unkA0)->unkE1 ? "EnableMod" : "DisableMod";  // src: GUESS (medium)
             unsigned long long* strKey = StringInternMap_GetOrInsert(modAction);  // src: GUESS (medium)
-            UI_bottomBar_SetButtonText((Struct_1415e56b0*)this->unk58, 3, (const char*)strKey);  // LoadOrder::SetModEntryText
-            UI_bottomBar_ShowButton((char*)this->unk58, 2);  // MenuLayout_ClearChildFlag0x800
-            UI_bottomBar_ShowButton((char*)this->unk58, 0);
-            UI_bottomBar_ShowButton((char*)this->unk58, 3);
+            UI_bottomBar_SetButtonText((Struct_1415e56b0*)this->bottomBar, 3, (const char*)strKey);  // LoadOrder::SetModEntryText
+            UI_bottomBar_ShowButton((char*)this->bottomBar, 2);  // MenuLayout_ClearChildFlag0x800
+            UI_bottomBar_ShowButton((char*)this->bottomBar, 0);
+            UI_bottomBar_ShowButton((char*)this->bottomBar, 3);
         } else {
-            UI_bottomBar_HideButton((char*)this->unk58, (void*)2);  // MenuObject::SetChildDirtyFlag
-            UI_bottomBar_HideButton((char*)this->unk58, nullptr);
-            UI_bottomBar_HideButton((char*)this->unk58, (void*)3);
+            UI_bottomBar_HideButton((char*)this->bottomBar, (void*)2);  // MenuObject::SetChildDirtyFlag
+            UI_bottomBar_HideButton((char*)this->bottomBar, nullptr);
+            UI_bottomBar_HideButton((char*)this->bottomBar, (void*)3);
         }
-        Struct_1415df6a0_handler* handler = (Struct_1415df6a0_handler*)this->unk58;  // src: GUESS (low)
+        Struct_1415df6a0_handler* handler = (Struct_1415df6a0_handler*)this->bottomBar;  // src: GUESS (low)
         char* target = handler->unk70;  // src: GUESS (low)
         return (*(unsigned long long (**)(void*))(*(char**)target + 0xb0))(target);
     }
@@ -181,18 +181,18 @@ unsigned long long OfflineLoadOrder::ToggleSelectedMod() {
 // sub_1415e0160: initializes a1 fields, allocates/constructs two subobjects, then tail-calls vfunc +0xB0 on a1->0x58->0x70.
 void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at +0x60, passed to child ctors) */) {
     SKD_FN(1415e0160);
-    this->unk60 = owner;
-    this->unk70 = 0;
-    this->unk74 = 0;
-    UI_bottomBar_Initialize(this->unk58, owner);
-    UI_bottomBar_Initialize(this->unk90, owner);
+    this->pageHost = owner;
+    this->focusedPart = 0;
+    this->isMovingEntry = 0;
+    UI_bottomBar_Initialize(this->bottomBar, owner);
+    UI_bottomBar_Initialize(this->movingBottomBar, owner);
     this->vf11();
     float rowHeight = (g_MenuManager_UpdateViewportLayout_float + kFloat_1_copy10) * kFloat_2160;  // src: GUESS (low) (value stored at +0x18)
     *(unsigned long long*)(&this->left) = 0;
     *(int*)(&this->right) = 0x45700000;
     this->bottom = rowHeight;
-    this->unk88->InitLayout();
-    LoadOrder_SSB* bar = this->unk88;  // src: GUESS (medium) (layout object at +0x88)
+    this->storageBar->InitLayout();
+    LoadOrder_SSB* bar = this->storageBar;  // src: GUESS (medium) (layout object at +0x88)
     float barValue = bar->top;  // src: GUESS (low) (float at bar+0x10)
     bar->top = barValue + (kFloat_1730 - barValue);
     bar->bottom = (kFloat_1730 - barValue) + bar->bottom;
@@ -206,7 +206,7 @@ void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at 
     } else {
         headerEntry = 0;
     }
-    this->unk80 = headerEntry;
+    this->descriptionBox = headerEntry;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     LoadOrderBox* listMem = (LoadOrderBox*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (low) (0xB8 allocation)
@@ -220,13 +220,13 @@ void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at 
     }
     *(void**)&this->loadOrderBox = listBox;
     MenuList_ShowNoContentPlaceholder(this);
-    this->unk70 = 0;
+    this->focusedPart = 0;
     LoadOrderBox_ResetSelection(this->loadOrderBox);
     this->vf11();
-    UI_bottomBar_HideButton((char*)this->unk58, (void*)2);
-    UI_bottomBar_HideButton((char*)this->unk58, nullptr);
-    UI_bottomBar_HideButton((char*)this->unk58, (void*)3);
-    Struct_1415e0160_menuObj* menuObj = (Struct_1415e0160_menuObj*)this->unk58;  // src: GUESS (low) (object at +0x58)
+    UI_bottomBar_HideButton((char*)this->bottomBar, (void*)2);
+    UI_bottomBar_HideButton((char*)this->bottomBar, nullptr);
+    UI_bottomBar_HideButton((char*)this->bottomBar, (void*)3);
+    Struct_1415e0160_menuObj* menuObj = (Struct_1415e0160_menuObj*)this->bottomBar;  // src: GUESS (low) (object at +0x58)
     char* childObj = menuObj->childObj;  // src: GUESS (low) (child at menuObj+0x70)
     return (*(void* (**)(void*))(*(char**)childObj + 0xB0))(childObj);
 }

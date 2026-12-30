@@ -36,19 +36,19 @@ extern "C" char sub_140d9e210(GFxEditTextCharacter* self) {
     char presult[0x28];
     long long stringNode;
     char* textValue;
-    if (((Struct_140d9e210_unk138*)self->unk138)->unk18 == 0)
+    if (((Struct_140d9e210_unk138*)self->variableName)->unk18 == 0)
         return 1;
     textValue = ((char* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)(self);
     if (!textValue)
         return 0;
     presult[0] = 0;
-    if (!GASEnvironment_GetVariable(textValue, (char*)&self->unk138, presult, 0, 0, 0, 0)) {
+    if (!GASEnvironment_GetVariable(textValue, (char*)&self->variableName, presult, 0, 0, 0, 0)) {
         ((void (*)(void*, void*, void*, void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->SetTextValue)(self, str_Empty_19, 0, 0);
         goto cleanup;
     }
-    if (GASValue_IsEqual(presult, textValue, &self->unk140))
+    if (GASValue_IsEqual(presult, textValue, &self->variableValue))
         goto cleanup;
-    GASValue_assign((unsigned char*)&self->unk140, (unsigned char*)presult);
+    GASValue_assign((unsigned char*)&self->variableValue, (unsigned char*)presult);
     GASValue_ToStringImpl(presult, &stringNode, (long long)textValue, -1, 0);
     ((void (*)(void*, void*, void*, void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->SetTextValue)(self, (void*)*(long long*)stringNode, 0, 0);
     {

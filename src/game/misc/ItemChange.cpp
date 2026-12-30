@@ -84,14 +84,14 @@ float ItemChange::GetItemCurrentCharge() {
     SKD_FN(140228860);
     InventoryEntryData* self = (InventoryEntryData*)this;
     Struct_140228200* list = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) extraLists as list head
-    if (list && list->unk00) {
-        float result = ExtraDataList_GetCurrentCharge(list->unk00);  // src: GUESS (medium) query result
+    if (list && list->extraList) {
+        float result = ExtraDataList_GetCurrentCharge(list->extraList);  // src: GUESS (medium) query result
         if (result != -1.0f)
             return result;
     }
     // Re-read the list pointer; the call above may have changed state.
     Struct_140228200* listAgain = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) re-read of extraLists
-    BaseExtraList* head = (BaseExtraList*)(listAgain ? (void*)listAgain->unk00 : (void*)0);  // src: GUESS (medium) first list entry
+    BaseExtraList* head = (BaseExtraList*)(listAgain ? (void*)listAgain->extraList : (void*)0);  // src: GUESS (medium) first list entry
     unsigned enchantRaw = TESEnchantableForm_GetFormBaseCharge(self->object, head);  // src: GUESS (medium) raw enchantment charge (uint16)
     return (float)(int)(unsigned short)enchantRaw;
 }
@@ -104,11 +104,11 @@ char ItemChange::IsQuestObject() {
     char found = 0;  // src: GUESS (medium)
     if (node == 0) return 0;
     do {
-        if (node->unk08 == nullptr && node->unk00 == 0) return found;
+        if (node->next == nullptr && node->extraList == 0) return found;
         if (found != 0) return found;
-        char matched = ExtraDataList_HasQuestObjectAlias(node->unk00);  // src: GUESS (medium)
+        char matched = ExtraDataList_HasQuestObjectAlias(node->extraList);  // src: GUESS (medium)
         if (matched == 0)
-            node = node->unk08;
+            node = node->next;
         else
             found = 1;  // src: GUESS (low)
     } while (node != 0);
@@ -123,8 +123,8 @@ char* ItemChange::GetDisplayFullName() {
     float nameScale = 1.0f;  // src: GUESS (medium)
     Struct_140228200* extraList = (Struct_140228200*)self->extraLists;  // src: GUESS (medium)
     void** displayData = 0;  // src: GUESS (medium)
-    if (extraList != 0 && (extraList->unk08 != nullptr || (displayData = 0, extraList->unk00 != nullptr))) {
-        displayData = (void**)ExtraDataList_GetTextData((long long)extraList->unk00);
+    if (extraList != 0 && (extraList->next != nullptr || (displayData = 0, extraList->extraList != nullptr))) {
+        displayData = (void**)ExtraDataList_GetTextData((long long)extraList->extraList);
         char hasScaleFlag = ExtraDataList_HasExtra(*(long long*)self->extraLists, 0x25);  // src: GUESS (low)
         if (hasScaleFlag != '\0')
             nameScale = ExtraDataList_GetHealthPerc(*(long long*)self->extraLists);
@@ -202,8 +202,8 @@ void ItemChange::SetItemOwnership(TESForm* item /* src: GUESS (medium) */) {
         return;
     }
     Struct_140228200* head = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) existing list header
-    if (head && head->unk00) {
-        ExtraDataList_SetOwnership((ExtraDataList*)(head->unk00), item);
+    if (head && head->extraList) {
+        ExtraDataList_SetOwnership((ExtraDataList*)(head->extraList), item);
         return;
     }
     ExtraDataList* obj = (ExtraDataList*)(new Payload);  // src: GUESS (medium) new payload object

@@ -45,24 +45,24 @@ extern "C" void** sub_1415ee8e0(Opaque_1415ee8e0_ctx* ctx /* src: GUESS (low) */
         char buf[0x80];
         crt_sprintf_s_18990(buf, 0x80, "%lld", value);
         UI_Button3_SetText((UI_Button3*)uiData->unk70, buf);
-        UI_Text3* info = ((UI_Button3*)uiData->unk70)->unk68;  // src: GUESS (medium) (sub_1415f2210 is a UI_Button3 method; its +0x68 is the UI_Text3)
+        UI_Text3* info = ((UI_Button3*)uiData->unk70)->label;  // src: GUESS (medium) (sub_1415f2210 is a UI_Button3 method; its +0x68 is the UI_Text3)
         float span = info->right - info->left;  // src: GUESS (low)
         float ratio;  // src: GUESS (low)
-        if (info->unkE0) {
-            const TC* textPtr = (const TC*)&info->unk78;  // src: GUESS (low)
-            if (info->unk90 >= 0x10)
+        if (info->isUpperCase) {
+            const TC* textPtr = (const TC*)&info->upperText;  // src: GUESS (low)
+            if (info->upperCaseTextCapacity >= 0x10)
                 textPtr = *(const TC**)textPtr;
             float outPair[2];  // sub_141182970 writes two floats  // src: GUESS (medium)
             float& outX = outPair[0];  // src: GUESS (low)
-            MeasureTextExtent(g_pGFxDrawTextManager, outPair, textPtr, span, &info->unk98);
+            MeasureTextExtent(g_pGFxDrawTextManager, outPair, textPtr, span, &info->textColor);
             ratio = outX;
         } else {
-            const TC* textPtr2 = (const TC*)&info->unk58;  // src: GUESS (low)
-            if (info->unk70 >= 0x10)
+            const TC* textPtr2 = (const TC*)&info->plainText;  // src: GUESS (low)
+            if (info->textCapacity >= 0x10)
                 textPtr2 = *(const TC**)textPtr2;
             float outPair2[2];  // sub_141182970 writes two floats  // src: GUESS (medium)
             float& outX2 = outPair2[0];  // src: GUESS (low)
-            MeasureTextExtent(g_pGFxDrawTextManager, outPair2, textPtr2, span, &info->unk98);
+            MeasureTextExtent(g_pGFxDrawTextManager, outPair2, textPtr2, span, &info->textColor);
             ratio = outX2;
         }
         UI_Button3* owner = (UI_Button3*)uiData->unk70;  // src: GUESS (medium)

@@ -19,7 +19,7 @@ extern "C" void GFxTextParagraphFormat_FreeTabStops(void* formatBuf /* src: GUES
 
 // sub_141181c50: queries text paragraph format and maps alignment field
 extern "C" unsigned int sub_141181c50(GFxDrawTextImpl* self) {
-    BSScaleformTextFieldData* textData = (BSScaleformTextFieldData*)((self->unk18));  // src: GUESS (low)
+    BSScaleformTextFieldData* textData = (BSScaleformTextFieldData*)((self->docView));  // src: GUESS (low)
     Fmt fmt;  // src: GUESS (medium)
     fmt.f0 = 1;
     fmt.f8 = 0;

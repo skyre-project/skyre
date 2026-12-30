@@ -10,5 +10,5 @@ extern "C" long long GFxGlyphRasterCache_InitTextures(void* p, long long rendere
 extern "C" long long sub_140e6fe90(GFxFontCacheManager* self, GRenderer* ren) {
     GFxFontCacheManagerImpl* v = self->pCache;
     GFxFontCacheManagerImpl_setRenderer(v, (long long)ren);
-    return GFxGlyphRasterCache_InitTextures(&v->unk90, (long long)ren);
+    return GFxGlyphRasterCache_InitTextures(&v->glyphRasterCache, (long long)ren);
 }

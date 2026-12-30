@@ -6,9 +6,9 @@ extern "C" void GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(vo
 
 extern "C" void sub_140d69be0(GVClass_141a2c670* self /* src: GUESS (medium) */, long long collector /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)self, collector);
-    unsigned long long n = (unsigned long long)self->unk78;
+    unsigned long long n = (unsigned long long)self->elementCount;
     for (unsigned long long i = 0; i < n; ++i) {
-        void** arr = (void**)self->unk70;
+        void** arr = (void**)self->elements;
         void* e = arr[i];
         if (e)
             GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(e, collector);

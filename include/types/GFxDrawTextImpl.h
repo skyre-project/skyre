@@ -63,18 +63,18 @@ static_assert(sizeof(GFxDrawTextImpl_vtbl) == 0x168, "GFxDrawTextImpl vtable");
 struct GFxDrawTextImpl : public GVClass_141a9c8b0 {
     uint32_t unk08;                           // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
-    void* unk18;                              // 18
-    uint32_t unk20;                           // 20
+    void* drawTextManager;                    // 10  // src: GUESS (confidence: medium) (passed as manager to check font states, counted reference)
+    void* docView;                            // 18  // src: GUESS (confidence: medium) (text document view that gets text, formats and view rectangle)
+    uint32_t matrix;                          // 20  // src: GUESS (confidence: medium) (start of the two dimensional matrix used when drawing)
     uint32_t unk24;                           // 24
     float unk28;                              // 28
     uint32_t unk2C;                           // 2C
     float unk30;                              // 30
     float unk34;                              // 34
-    void* unk38;                              // 38
+    void* colorMatrix;                        // 38  // src: GUESS (confidence: medium) (optional allocated colour transform used when drawing)
     unsigned char _pad_40[0x20];
-    void* unk60;                              // 60
-    void* unk68;                              // 68
+    void* heap;                               // 60  // src: GUESS (confidence: medium) (memory heap of the object, used for later allocations)
+    void* userRendererData;                   // 68  // src: GUESS (confidence: medium) (owned user renderer data record, made on demand)
     uint8_t unk70;                            // 70
     unsigned char _pad_71[0x7];
     uint32_t unk78;                           // 78
@@ -83,17 +83,17 @@ struct GFxDrawTextImpl : public GVClass_141a9c8b0 {
 
 static_assert(sizeof(GFxDrawTextImpl) == 0x80, "GFxDrawTextImpl layout");
 static_assert(offsetof(GFxDrawTextImpl, unk08) == 0x08, "GFxDrawTextImpl layout");
-static_assert(offsetof(GFxDrawTextImpl, unk10) == 0x10, "GFxDrawTextImpl layout");
-static_assert(offsetof(GFxDrawTextImpl, unk18) == 0x18, "GFxDrawTextImpl layout");
+static_assert(offsetof(GFxDrawTextImpl, drawTextManager) == 0x10, "GFxDrawTextImpl layout");
+static_assert(offsetof(GFxDrawTextImpl, docView) == 0x18, "GFxDrawTextImpl layout");
 static_assert(offsetof(GFxDrawTextImpl, unk30) == 0x30, "GFxDrawTextImpl layout");
 static_assert(offsetof(GFxDrawTextImpl, unk34) == 0x34, "GFxDrawTextImpl layout");
-static_assert(offsetof(GFxDrawTextImpl, unk38) == 0x38, "GFxDrawTextImpl layout");
-static_assert(offsetof(GFxDrawTextImpl, unk60) == 0x60, "GFxDrawTextImpl layout");
-static_assert(offsetof(GFxDrawTextImpl, unk68) == 0x68, "GFxDrawTextImpl layout");
+static_assert(offsetof(GFxDrawTextImpl, colorMatrix) == 0x38, "GFxDrawTextImpl layout");
+static_assert(offsetof(GFxDrawTextImpl, heap) == 0x60, "GFxDrawTextImpl layout");
+static_assert(offsetof(GFxDrawTextImpl, userRendererData) == 0x68, "GFxDrawTextImpl layout");
 static_assert(offsetof(GFxDrawTextImpl, unk70) == 0x70, "GFxDrawTextImpl layout");
 static_assert(offsetof(GFxDrawTextImpl, unk78) == 0x78, "GFxDrawTextImpl layout");
 static_assert(offsetof(GFxDrawTextImpl, unk7C) == 0x7C, "GFxDrawTextImpl layout");
-static_assert(offsetof(GFxDrawTextImpl, unk20) == 0x20, "GFxDrawTextImpl layout");
+static_assert(offsetof(GFxDrawTextImpl, matrix) == 0x20, "GFxDrawTextImpl layout");
 static_assert(offsetof(GFxDrawTextImpl, unk24) == 0x24, "GFxDrawTextImpl layout");
 static_assert(offsetof(GFxDrawTextImpl, unk28) == 0x28, "GFxDrawTextImpl layout");
 static_assert(offsetof(GFxDrawTextImpl, unk2C) == 0x2C, "GFxDrawTextImpl layout");

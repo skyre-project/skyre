@@ -35,7 +35,7 @@ extern "C" int sub_140dbb0c0(GASFnCall* fnCall) {
         double savedRem = rem;
         if (resultValue->T >= 5)
             GASValue_DropRefs((unsigned char*)resultValue);
-        *(double*)&resultValue->unk08 = savedRem;
+        *(double*)&resultValue->payload = savedRem;
         resultValue->T = 3;
         return (char)result;
     }

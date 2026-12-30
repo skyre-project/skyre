@@ -160,13 +160,13 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
 
     hkgpConvexHullImpl_reset((char*)hull, isFlat);
     if (cmpLess <= 0) {
-        if (hull->unk1B8 != -1) {
+        if (hull->dimension != -1) {
             if (hull->unk09)
                 hkgpConvexHullImpl_buildIndices(hull);
             if (hull->unk0A)
                 hkgpConvexHullImpl_buildMassProperties(hull);
         }
-        return hull->unk1B8;
+        return hull->dimension;
     }
 
     VertexNode uninitNode = {};
@@ -240,10 +240,10 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
 
     if (cmpLess - 1 < 3)
         dim = cmpLess - 1;
-    hull->unk1B8 = dim;
+    hull->dimension = dim;
     *(__m128*)((Struct_1410fa090_a1*)hull)->lineDirection = kVec4_Zero_copy2;
     if (isFlat) {
-        hull->unk1B8 = 2;
+        hull->dimension = 2;
     } else {
         *(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal = kVec4_Zero_copy2;
         if (cmpLess > 1)
@@ -315,7 +315,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
         }
     }
 
-    ArrData* vtxArr = (ArrData*)&hull->unk50;
+    ArrData* vtxArr = (ArrData*)&hull->pendingVertices;
     vtxArr->size = 0;
     int cap = vtxArr->capacityAndFlags & 0x3FFFFFFF;
     if (cap < cmpLess) {
@@ -403,9 +403,9 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
 
     unsigned char lowCountByte = cmpLess;
     while (true) {
-        int curDim = hull->unk1B8;
+        int curDim = hull->dimension;
         if (curDim == 0) {
-            PoolBlock* blk = (PoolBlock*)hull->unk20;
+            PoolBlock* blk = (PoolBlock*)hull->vertexPages;
             if (!blk || !blk->freeList) {
                 blk = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                 PoolNode* fl = nullptr;
@@ -416,8 +416,8 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                 blk->freeList = fl;
                 blk->usedCount = 0;
                 blk->prevBlock = nullptr;
-                blk->nextBlock = (PoolBlock*)hull->unk20;
-                hull->unk20 = blk;
+                blk->nextBlock = (PoolBlock*)hull->vertexPages;
+                hull->vertexPages = blk;
                 if (blk->nextBlock)
                     blk->nextBlock->prevBlock = blk;
             }
@@ -433,11 +433,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
             nd->field30 = uninitNode.field30;
             nd->field34 = -1;
             nd->prev = nullptr;
-            nd->next = (PoolNode*)hull->unk28;
+            nd->next = (PoolNode*)hull->vertexHead;
             if (nd->next)
                 nd->next->prev = nd;
-            ++hull->unk30;
-            hull->unk28 = nd;
+            ++hull->vertexCount;
+            hull->vertexHead = nd;
 
             VertexNode* src = (VertexNode*)vtxArr->data;
             nd->pos = src->pos;
@@ -486,11 +486,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
             int32_t f34Max = nMax->field34;
 
             if (qxMin == qxMax && qyMin == qyMax) {
-                hull->unk1B8 = 0;
+                hull->dimension = 0;
                 continue;
             }
 
-            PoolBlock* blk1 = (PoolBlock*)hull->unk20;
+            PoolBlock* blk1 = (PoolBlock*)hull->vertexPages;
             if (!blk1 || !blk1->freeList) {
                 blk1 = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                 PoolNode* fl = nullptr;
@@ -501,8 +501,8 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                 blk1->freeList = fl;
                 blk1->usedCount = 0;
                 blk1->prevBlock = nullptr;
-                blk1->nextBlock = (PoolBlock*)hull->unk20;
-                hull->unk20 = blk1;
+                blk1->nextBlock = (PoolBlock*)hull->vertexPages;
+                hull->vertexPages = blk1;
                 if (blk1->nextBlock)
                     blk1->nextBlock->prevBlock = blk1;
             }
@@ -518,13 +518,13 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
             nd1->field30 = uninitNode.field30;
             nd1->field34 = -1;
             nd1->prev = nullptr;
-            nd1->next = (PoolNode*)hull->unk28;
+            nd1->next = (PoolNode*)hull->vertexHead;
             if (nd1->next)
                 nd1->next->prev = nd1;
-            ++hull->unk30;
-            hull->unk28 = nd1;
+            ++hull->vertexCount;
+            hull->vertexHead = nd1;
 
-            PoolBlock* blk2 = (PoolBlock*)hull->unk20;
+            PoolBlock* blk2 = (PoolBlock*)hull->vertexPages;
             if (!blk2 || !blk2->freeList) {
                 blk2 = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                 PoolNode* fl = nullptr;
@@ -535,8 +535,8 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                 blk2->freeList = fl;
                 blk2->usedCount = 0;
                 blk2->prevBlock = nullptr;
-                blk2->nextBlock = (PoolBlock*)hull->unk20;
-                hull->unk20 = blk2;
+                blk2->nextBlock = (PoolBlock*)hull->vertexPages;
+                hull->vertexPages = blk2;
                 if (blk2->nextBlock)
                     blk2->nextBlock->prevBlock = blk2;
             }
@@ -552,11 +552,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
             nd2->field30 = uninitNode.field30;
             nd2->field34 = -1;
             nd2->prev = nullptr;
-            nd2->next = (PoolNode*)hull->unk28;
+            nd2->next = (PoolNode*)hull->vertexHead;
             if (nd2->next)
                 nd2->next->prev = nd2;
-            ++hull->unk30;
-            hull->unk28 = nd2;
+            ++hull->vertexCount;
+            hull->vertexHead = nd2;
 
             nd1->pos = posMin;
             nd1->qx = qxMin;
@@ -710,7 +710,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                         v->qz = tmp;
                     }
                 }
-                hull->unk1B8 = 1;
+                hull->dimension = 1;
                 retry = true;
             } else {
                 sub_141101630((char*)vtxArr, (char*)&hullArr);
@@ -757,7 +757,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                 }
 
                 for (int i = 0; i < vtxArr->size; ++i) {
-                    PoolBlock* blk = (PoolBlock*)hull->unk20;
+                    PoolBlock* blk = (PoolBlock*)hull->vertexPages;
                     if (!blk || !blk->freeList) {
                         blk = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                         PoolNode* fl = nullptr;
@@ -768,8 +768,8 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                         blk->usedCount = 0;
                         blk->freeList = fl;
                         blk->prevBlock = nullptr;
-                        blk->nextBlock = (PoolBlock*)hull->unk20;
-                        hull->unk20 = blk;
+                        blk->nextBlock = (PoolBlock*)hull->vertexPages;
+                        hull->vertexPages = blk;
                         if (blk->nextBlock)
                             blk->nextBlock->prevBlock = blk;
                     }
@@ -785,11 +785,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                     nd->field30 = uninitNode.field30;
                     nd->field34 = -1;
                     nd->prev = nullptr;
-                    nd->next = (PoolNode*)hull->unk28;
+                    nd->next = (PoolNode*)hull->vertexHead;
                     if (nd->next)
                         nd->next->prev = nd;
-                    ++hull->unk30;
-                    hull->unk28 = nd;
+                    ++hull->vertexCount;
+                    hull->vertexHead = nd;
 
                     VertexNode* src = (VertexNode*)vtxArr->data + i;
                     nd->pos = src->pos;
@@ -819,20 +819,20 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
             if (hkgpConvexHullImpl_flushPending(hull))
                 break;
             if (!hull->unk00) {
-                hull->unk1B8 = -1;
+                hull->dimension = -1;
                 break;
             }
-            hull->unk1B8 = 2;
+            hull->dimension = 2;
             continue;
         }
         break;
     }
 
-    if (hull->unk1B8 != -1) {
+    if (hull->dimension != -1) {
         if (hull->unk09)
             hkgpConvexHullImpl_buildIndices(hull);
         if (hull->unk0A)
             hkgpConvexHullImpl_buildMassProperties(hull);
     }
-    return hull->unk1B8;
+    return hull->dimension;
 }

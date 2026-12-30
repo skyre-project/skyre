@@ -2084,7 +2084,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_CombatPathingGoalPolicyRet
     ((CombatNavmeshSearch*)this)->Construct(owner, initData);
     // template defaults for the combat search tuning fields
     ((Struct_140887ae0_this*)this)->positionX = NiPoint3_ZERO;
-    this->unk1EC = g_HighProcessData_ctor_float;
+    this->targetY = g_HighProcessData_ctor_float;
     ((Struct_140887ae0_this*)this)->positionZ = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->unk1F4 = 0;
     ((Struct_140887ae0_this*)this)->searchPolicy = 0;
@@ -2115,7 +2115,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_140887ba0(void* arg2 /* sr
     // vtable slot 0x38 returns a bool-like flag; on failure the state is set to 2
     if (!(*(unsigned char (**)(void*, void*))(*(char**)obj + 0x38))(obj, this))
         base->state = 2;
-    sub_1408e3eb0((char*)&(*(unsigned char(*)[16])(&base->unk1E8)), (char*)base);  // src: GUESS (low)
+    sub_1408e3eb0((char*)&(*(unsigned char(*)[16])(&base->goalPolicy)), (char*)base);  // src: GUESS (low)
     CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&(((Struct_140887ba0_base*)base)->searchPolicy), base);  // src: GUESS (low)
     return this;
 }
@@ -2149,7 +2149,7 @@ char* CombatNavmeshSearchT::AddNode(unsigned short* src /* src: GUESS (medium) *
     float baseCost = *costPtr;  // src: GUESS (low)
     unsigned int typeBits = (*(unsigned int (**)(void*))(**(char***)src + 8))(*(void**)src);  // src: GUESS (low)
     unsigned int key = (typeBits << 0x10) | src[4];  // src: GUESS (low)
-    float extraCost = CombatPathingGoalPolicyRetreat_GetHeuristic((const float*)&this->unk1E8, (const char*)src);  // src: GUESS (low)
+    float extraCost = CombatPathingGoalPolicyRetreat_GetHeuristic((const float*)&this->goalPolicy, (const char*)src);  // src: GUESS (low)
     float* result = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)src, baseCost + scaledCost, extraCost);  // src: GUESS (low)
     Struct_14085d510_out* record = (Struct_14085d510_out*)result;  // src: GUESS (medium)
     if (record) {
@@ -2194,7 +2194,7 @@ float* CombatNavmeshSearchT::GetOrCreateSearchResult(unsigned short* src /* src:
     SKD_FN(140888b90);
     char* owner = *(char**)src;  // src: GUESS (low)
     unsigned int key = ((*(unsigned int (**)(void*))(*(char**)owner + 8))(owner) << 0x10) | src[4];  // src: GUESS (medium)
-    float extra = CombatPathingGoalPolicyRetreat_GetHeuristic((const float*)&this->unk1E8, (const char*)src);  // src: GUESS (low)
+    float extra = CombatPathingGoalPolicyRetreat_GetHeuristic((const float*)&this->goalPolicy, (const char*)src);  // src: GUESS (low)
     float* found = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)src, prio, extra);  // src: GUESS (medium)
     // cache the first result; later lookups keep the existing value
     if (!this->startAStarNode)
@@ -2296,7 +2296,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyRetreat(cha
             CombatNavmeshSearchT* adjMesh = (CombatNavmeshSearchT*)adjRef.mesh;
             uint16_t adjTri = adjRef.tri;
             if (prevMesh != adjMesh || (uint16_t)prevTri != adjTri) {
-                uint16_t* triData = (uint16_t*)((char*)adjMesh->unk28 + ((size_t)adjTri << 4));
+                uint16_t* triData = (uint16_t*)((char*)adjMesh->triangles + ((size_t)adjTri << 4));
                 float* verts = (float*)adjMesh->unk10;
                 size_t vtxOffset0 = 3 * (size_t)triData[0];  // src: GUESS (confidence: high)
                 size_t vtxOffset1 = 3 * (size_t)triData[1];  // src: GUESS (confidence: high)
@@ -2491,7 +2491,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyRetreat(cha
                     float ez = entry->z;
                     node->unk20 = ez;
 
-                    node->unk04 = CombatPathingGoalPolicyRetreat_GetHeuristic((const float*)&this->unk1E8, (char*)&node->unk08);
+                    node->unk04 = CombatPathingGoalPolicyRetreat_GetHeuristic((const float*)&this->goalPolicy, (char*)&node->unk08);
                     node->unk28 = entry->srcMesh;
                     node->unk30 = entry->srcTri;
                     node->unk38 = entry->srcEdge;
@@ -3114,7 +3114,7 @@ unsigned int CombatNavmeshSearchT::IsGoalNode_CombatPathingGoalPolicyFlankDistan
     float dz = target[8] - self->unk1FC;  // src: GUESS (medium) (offset delta to target)
     if ((float)((float)((float)(dy * dy) + (float)(dx * dx)) + (float)(dz * dz)) > (float)(((float*)self)[0x80] * ((float*)self)[0x80])) {
         // Outside the radius: report whether the offset points against the stored direction.
-        return (unsigned int)(bool)!((float)((float)((float)((float)(((float*)self)[0x7A] - self->unk1F4) * dx) + (float)((float)(self->unk1EC - ((float*)self)[0x7E]) * dy)) + (float)((float)(((float*)self)[0x7C] - self->unk1FC) * dz)) >= 0.0f);
+        return (unsigned int)(bool)!((float)((float)((float)((float)(((float*)self)[0x7A] - self->unk1F4) * dx) + (float)((float)(self->targetY - ((float*)self)[0x7E]) * dy)) + (float)((float)(((float*)self)[0x7C] - self->unk1FC) * dz)) >= 0.0f);
     }
     return (unsigned int)(bool)(result != 0);
 }
@@ -3276,7 +3276,7 @@ __int64 CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyFlank(int exp
     if ((unsigned int)CombatPathingGoalPolicyFlank_GetClassType() != (unsigned int)expected)
         return 0;
     // the address is formed before the null check; only the check below guards it
-    fieldAddr = (unsigned long long)&this->unk1E8;
+    fieldAddr = (unsigned long long)&this->goalPolicy;
     if (!this)
         return 0;
     return fieldAddr;  // src: GUESS (low)
@@ -3323,7 +3323,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlank(char*
                 CombatNavmeshSearchT* adjNavmesh = (CombatNavmeshSearchT*)edgeDst.navmesh;  // src: GUESS (medium)
                 uint16_t adjTri = edgeDst.tri;  // src: GUESS (medium)
                 if (prevNavmesh != adjNavmesh || (uint16_t)prevTri != adjTri) {
-                    uint16_t* triData = (uint16_t*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)adjNavmesh->unk28)[(size_t)adjTri];  // src: GUESS (medium)
+                    uint16_t* triData = (uint16_t*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)adjNavmesh->triangles)[(size_t)adjTri];  // src: GUESS (medium)
                     float* verts = (float*)adjNavmesh->unk10;  // src: GUESS (medium)
                     size_t vtxOffset0 = 3 * (size_t)triData[0];  // src: GUESS (medium)
                     size_t vtxOffset1 = 3 * (size_t)triData[1];  // src: GUESS (medium)
@@ -3629,7 +3629,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_14089c3c0(void* owner /* s
     // Copy goal fields from the source block at +0x168.
     Struct_14089c3c0_goalSrc* goalSrc = (Struct_14089c3c0_goalSrc*)*(char**)&this->request;  // src: GUESS (low)
     *(int*)&((Struct_14089c3c0_this*)this)->unk1E8 = goalSrc->unk10;
-    *(int*)&this->unk1EC = goalSrc->targetY;
+    *(int*)&this->targetY = goalSrc->targetY;
     *(int*)&((Struct_14089c3c0_this*)this)->targetZ = goalSrc->targetZ;
     Struct_14089c3c0_extraSrc* extraSrc = (Struct_14089c3c0_extraSrc*)*(char**)&this->request;  // src: GUESS (low)
     *(int*)&this->unk1F4 = extraSrc->unk58;
@@ -3745,7 +3745,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlee(char* 
             CombatNavmeshSearchT* adjMesh = (CombatNavmeshSearchT*)adjRef.mesh;
             uint16_t adjTri = adjRef.tri;
             if (prevMesh != adjMesh || (uint16_t)prevTri != adjTri) {
-                uint16_t* triData = (uint16_t*)((char*)adjMesh->unk28 + ((size_t)adjTri << 4));
+                uint16_t* triData = (uint16_t*)((char*)adjMesh->triangles + ((size_t)adjTri << 4));
                 float* verts = (float*)adjMesh->unk10;
                 size_t vtxOffset0 = 3 * (size_t)triData[0];  // src: GUESS (confidence: high)
                 size_t vtxOffset1 = 3 * (size_t)triData[1];  // src: GUESS (confidence: high)
@@ -4211,7 +4211,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindHideCov
             CombatNavmeshSearchT* adjMesh = (CombatNavmeshSearchT*)adjRef.mesh;  // src: GUESS (medium)
             uint16_t adjTri = adjRef.tri;  // src: GUESS (medium)
             if (prevMesh != adjMesh || (uint16_t)prevTri != adjTri) {
-                uint16_t* triData = (uint16_t*)((char*)adjMesh->unk28 + ((size_t)adjTri << 4));  // src: GUESS (medium)
+                uint16_t* triData = (uint16_t*)((char*)adjMesh->triangles + ((size_t)adjTri << 4));  // src: GUESS (medium)
                 float* verts = (float*)adjMesh->unk10;  // src: GUESS (medium)
                 size_t vtxOffset0 = 3 * (size_t)triData[0];  // src: GUESS (medium)
                 size_t vtxOffset1 = 3 * (size_t)triData[1];  // src: GUESS (medium)
@@ -4958,7 +4958,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_1408c1670(void* initData /
         unsigned char r = (*(unsigned char (**)(void*, void*))(*(char**)obj + 0x38))(obj, s);  // src: GUESS (low) (check result)
         if (!r)
             s->state = 2;
-        sub_1408e3eb0((char*)&(*(unsigned char(*)[16])(&s->unk1E8)), (char*)s);
+        sub_1408e3eb0((char*)&(*(unsigned char(*)[16])(&s->goalPolicy)), (char*)s);
         Struct_1408c1670_o* o = (Struct_1408c1670_o*)s->builder;  // src: GUESS (low) (intermediate holder)
         Struct_1408c1670_q* q = o->pathParameters;  // src: GUESS (low) (inner holder)
         q->isCombatSearch = 1;
@@ -5241,7 +5241,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearch(char
             CombatNavmeshSearchT* adjMesh = (CombatNavmeshSearchT*)adjRef.mesh;
             uint16_t adjTri = adjRef.tri;
             if (prevMesh != adjMesh || (uint16_t)prevTri != adjTri) {
-                uint16_t* triData = (uint16_t*)((char*)adjMesh->unk28 + ((size_t)adjTri << 4));
+                uint16_t* triData = (uint16_t*)((char*)adjMesh->triangles + ((size_t)adjTri << 4));
                 float* verts = (float*)adjMesh->unk10;
                 size_t vtxOffset0 = 3 * (size_t)triData[0];  // src: GUESS (confidence: high)
                 size_t vtxOffset1 = 3 * (size_t)triData[1];  // src: GUESS (confidence: high)

@@ -51,10 +51,10 @@ struct Scope {
 
 extern "C" long long sub_14058d800(MarketplaceBundleContent* self /* src: GUESS (medium) */, unsigned int* key /* src: GUESS (medium) */) {
     long long result = 0;  // src: GUESS (medium) (returned id on hit)
-    if (self->unkE0.size != 0) {
+    if (self->bundleEntries.size != 0) {
         u64 idx = 0;  // src: GUESS (high) (loop index over table)
         do {
-            Ent* e = (Ent*)(self->unkE0.data) + idx;  // src: GUESS (medium) (table entry)
+            Ent* e = (Ent*)(self->bundleEntries.data) + idx;  // src: GUESS (medium) (table entry)
             const char* keyName = str_Empty_19;  // src: GUESS (medium) (lookup name, empty if null)
             if (((Key*)key)->name) keyName = ((Key*)key)->name;
             const char* entName = str_Empty_19;  // src: GUESS (medium) (entry name, empty if null)
@@ -64,11 +64,11 @@ extern "C" long long sub_14058d800(MarketplaceBundleContent* self /* src: GUESS 
                 if (e->id == (unsigned)result) return result;
             }
             idx = (unsigned)(idx + 1);
-        } while ((unsigned)idx < self->unkE0.size);
+        } while ((unsigned)idx < self->bundleEntries.size);
     }
 
     // miss path: register the key, then build and dispatch the pointer vector
-    BSTArray_BSPlatform_ContentId_push_back(&self->unkE0, key);
+    BSTArray_BSPlatform_ContentId_push_back(&self->bundleEntries, key);
     Scope s;  // src: GUESS (medium) (scratch record for the miss path)
     if (MarketplaceContent_RefreshFromLookup(s.d)) {
         PtrVec v;  // src: GUESS (medium) (pointer vector built on miss)

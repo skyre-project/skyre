@@ -50,10 +50,10 @@ extern "C" void hkpMoppDefaultAssembler_addProperty(hkpMoppDefaultAssembler* sel
 extern "C" int sub_14112e420(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, Struct_14112e420_a2* leftNode /* src: GUESS (medium) */, Struct_14112e420_a3* rightNode /* src: GUESS (medium) */, Struct_14112e420_a4* parentNode /* src: GUESS (medium) */) {
     hkpMoppCodeGenerator* unk20 = (hkpMoppCodeGenerator*)self->unk20;
     int diff = *(int*)(leftNode->primitives) - parentNode->baseId;
-    int r12 = unk20->unk14;
+    int r12 = unk20->codeSize;
     if ((unsigned int)diff < 0x20) {
-        *(char*)((char*)unk20->unk18 - (long long)r12 + (long long)unk20->unk10 - 1) = diff + 0x30;
-        if (++unk20->unk14 >= unk20->unk10)
+        *(char*)((char*)unk20->codeBuffer - (long long)r12 + (long long)unk20->bufferSize - 1) = diff + 0x30;
+        if (++unk20->codeSize >= unk20->bufferSize)
             hkpMoppCodeGenerator_resize(unk20);
     } else if ((unsigned int)diff < 0x100) {
         hkpMoppCodeGenerator_addCommand8(unk20, 0x50, diff);

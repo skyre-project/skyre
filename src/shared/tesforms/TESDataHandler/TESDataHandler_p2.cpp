@@ -2516,16 +2516,16 @@ long long TESDataHandler::FindAddRefedByHashedKey() {
     unsigned hash;  // src: GUESS (medium) CRC32 of the global key
     long long found;  // src: GUESS (medium) return value, also the probed key
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName);
-    char* buckets = (char*)singleton->unk1820;  // src: GUESS (medium) bucket table base
+    char* buckets = (char*)singleton->buckets;  // src: GUESS (medium) bucket table base
     if (buckets) {
-        unsigned long long index = (unsigned long long)hash & (unsigned long long)(singleton->unk0C - 1);  // src: GUESS (medium) bucket index from hash mask
+        unsigned long long index = (unsigned long long)hash & (unsigned long long)(singleton->bucketCount - 1);  // src: GUESS (medium) bucket index from hash mask
         found = 3 * index;
         Struct_14045e9d0_node* node = (Struct_14045e9d0_node*)(buckets + 0x18 * index);  // src: GUESS (medium) bucket entry, 0x18 bytes each
         if (node->next) {
             found = BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName;
             while (node->unk00 != (unsigned long long)found) {
                 node = (Struct_14045e9d0_node*)node->next;
-                if ((char*)node == (char*)singleton->unk18)  // end-of-chain sentinel
+                if ((char*)node == (char*)singleton->endMarker)  // end-of-chain sentinel
                     return found;  // src: GUESS (low)
             }
             char* entry = (char*)node->unk08;  // src: GUESS (medium) value stored in matching node
@@ -2547,10 +2547,10 @@ long long TESDataHandler::GetCachedFormByKey() {
     Struct_14045c7c0* self = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();
     unsigned keyHash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&keyHash, BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName);
-    unsigned long long* bucketTable = (unsigned long long*)self->unk1820;  // src: GUESS (medium)
+    unsigned long long* bucketTable = (unsigned long long*)self->buckets;  // src: GUESS (medium)
     long long found = 0;  // src: GUESS (medium)
     if (bucketTable) {
-        unsigned long long bucket = (unsigned long long)(self->unk0C - 1) & keyHash;  // src: GUESS (low)
+        unsigned long long bucket = (unsigned long long)(self->bucketCount - 1) & keyHash;  // src: GUESS (low)
         unsigned long long slot = bucket * 3;  // src: GUESS (low)
         if (bucketTable[slot + 2]) {
             Struct_140490db0_entry* entry = (Struct_140490db0_entry*)(bucketTable + slot);  // src: GUESS (low)
@@ -2559,7 +2559,7 @@ long long TESDataHandler::GetCachedFormByKey() {
             for (;;) {
                 if (entry->unk00 == key) break;
                 entry = (Struct_140490db0_entry*)entry->next;
-                if ((char*)entry == (char*)self->unk18) return found;
+                if ((char*)entry == (char*)self->endMarker) return found;
             }
             char* entryObj = (char*)entry->entryObj;  // src: GUESS (low)
             if (entryObj) {

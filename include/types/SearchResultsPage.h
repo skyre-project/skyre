@@ -61,15 +61,15 @@ struct SearchResultsPage : public UI_page {
 
     // flat union member was: const SearchResultsPage_vtbl* vtbl;           // classhdr: vtable access
 
-    MenuPageHost* unk60;                      // 60  (retail code: MenuPageHost)
-    InfiniteList* unk68;                      // 68  (retail code: InfiniteList)
-    uint8_t unk70;                            // 70  std::uint8_t
-    int8_t unk71;                             // 71  std::int8_t
+    MenuPageHost* pageHost;                   // 60  (retail code: MenuPageHost)  // src: GUESS (confidence: medium) (host of the pages, used to open other pages)
+    InfiniteList* resultList;                 // 68  (retail code: InfiniteList)  // src: GUESS (confidence: medium) (scrolling grid that holds the found creations)
+    uint8_t isFillingList;                    // 70  std::uint8_t  // src: GUESS (confidence: medium) (set while the entries are replaced, stops drawing and refreshing)
+    int8_t isCategoryShown;                   // 71  std::int8_t  // src: GUESS (confidence: medium) (one for a category, zero for the results of a search)
     unsigned char _pad_72[0x6];
-    void* unk78;                              // 78
-    float unk80;                              // 80
+    void* category;                           // 78  // src: GUESS (confidence: medium) (category whose creations are listed and sorted)
+    float scrollOffset;                       // 80  // src: GUESS (confidence: medium) (animated scroll position, first member of the scroll animation)
     float unk84;                              // 84
-    float unk88;                              // 88
+    float scrollTo;                           // 88  // src: GUESS (confidence: medium) (target of the scroll animation, set to zero at start)
     uint32_t unk8C;                           // 8C  std::uint32_t
     float unk90;                              // 90
     uint32_t unk94;                           // 94  std::uint32_t
@@ -77,22 +77,22 @@ struct SearchResultsPage : public UI_page {
     uint32_t unk9C;                           // 9C  std::uint32_t
     float unkA0;                              // A0
     unsigned char _pad_A4[0x4];
-    UI_Text3* unkA8;                          // A8  (retail code: UI_Text3)
-    UI_Text3* unkB0;                          // B0  (retail code: UI_Text3)
-    void* unkB8;                              // B8
-    uint32_t unkC0;                           // C0  std::uint32_t
+    UI_Text3* titleText;                      // A8  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (text element with the title of the page)
+    UI_Text3* sortText;                       // B0  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (text element that names the current sorting)
+    void* searchTitle;                        // B8  // src: GUESS (confidence: medium) (string with the title of the last search)
+    uint32_t searchTitleLength;               // C0  std::uint32_t  // src: GUESS (confidence: medium) (length of the search title, zero when there was no search)
     unsigned char _pad_C4[0x4];
     uint32_t unkC8;                           // C8  std::uint32_t
-    uint32_t unkCC;                           // CC  std::uint32_t
-    UI_Button3* unkD0;                        // D0  (retail code: UI_Button3)
-    uint8_t unkD8;                            // D8  std::uint8_t
+    uint32_t sortDirection;                   // CC  std::uint32_t  // src: GUESS (confidence: medium) (zero for ascending, one for descending)
+    UI_Button3* downArrow;                    // D0  (retail code: UI_Button3)  // src: GUESS (confidence: medium) (button below the list, disabled at the last row)
+    uint8_t isDownArrowHovered;               // D8  std::uint8_t  // src: GUESS (confidence: medium) (pointer is over the lower arrow, which then moves slightly)
     unsigned char _pad_D9[0x7];
-    UI_Button3* unkE0;                        // E0  (retail code: UI_Button3)
-    uint8_t unkE8;                            // E8  std::uint8_t
-    uint8_t unkE9;                            // E9  std::uint8_t
+    UI_Button3* upArrow;                      // E0  (retail code: UI_Button3)  // src: GUESS (confidence: medium) (button above the list, disabled at the first row)
+    uint8_t isUpArrowHovered;                 // E8  std::uint8_t  // src: GUESS (confidence: medium) (pointer is over the upper arrow, which then moves slightly)
+    uint8_t isInputLocked;                    // E9  std::uint8_t  // src: GUESS (confidence: medium) (set when the page opens, presses are ignored until it clears)
     unsigned char _pad_EA[0x2];
     float unkEC;                              // EC
-    float unkF0;                              // F0
+    float inputLockElapsed;                   // F0  // src: GUESS (confidence: medium) (seconds since the page opened, ends the input lock)
     unsigned char _pad_F4[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -123,38 +123,38 @@ static_assert(offsetof(SearchResultsPage, left) == 0x0C, "SearchResultsPage layo
 static_assert(offsetof(SearchResultsPage, top) == 0x10, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, right) == 0x14, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, bottom) == 0x18, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unk20) == 0x20, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, viewport) == 0x20, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unk28) == 0x28, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, button3) == 0x30, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, childrenBegin) == 0x38, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, childrenEnd) == 0x40, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, childrenCapacityEnd) == 0x48, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unk50) == 0x50, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unk58) == 0x58, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unk60) == 0x60, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unk68) == 0x68, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unk70) == 0x70, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unk71) == 0x71, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unk78) == 0x78, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unk80) == 0x80, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, bottomBar) == 0x58, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, pageHost) == 0x60, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, resultList) == 0x68, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, isFillingList) == 0x70, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, isCategoryShown) == 0x71, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, category) == 0x78, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, scrollOffset) == 0x80, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unk84) == 0x84, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unk88) == 0x88, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, scrollTo) == 0x88, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unk8C) == 0x8C, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unk90) == 0x90, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unk94) == 0x94, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unk98) == 0x98, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unk9C) == 0x9C, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unkA0) == 0xA0, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkA8) == 0xA8, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkB0) == 0xB0, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkB8) == 0xB8, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkC0) == 0xC0, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, titleText) == 0xA8, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, sortText) == 0xB0, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, searchTitle) == 0xB8, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, searchTitleLength) == 0xC0, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unkC8) == 0xC8, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkCC) == 0xCC, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkD0) == 0xD0, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkD8) == 0xD8, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkE0) == 0xE0, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkE8) == 0xE8, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkE9) == 0xE9, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, sortDirection) == 0xCC, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, downArrow) == 0xD0, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, isDownArrowHovered) == 0xD8, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, upArrow) == 0xE0, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, isUpArrowHovered) == 0xE8, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, isInputLocked) == 0xE9, "SearchResultsPage layout");
 static_assert(offsetof(SearchResultsPage, unkEC) == 0xEC, "SearchResultsPage layout");
-static_assert(offsetof(SearchResultsPage, unkF0) == 0xF0, "SearchResultsPage layout");
+static_assert(offsetof(SearchResultsPage, inputLockElapsed) == 0xF0, "SearchResultsPage layout");

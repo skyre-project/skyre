@@ -28,9 +28,9 @@ struct Rec16 {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140d5df40(GFxSprite* sprite /* src: GUESS (medium) */) {
-    __int64 result = sprite->unk348;
+    __int64 result = sprite->frameFlags;
     if ((result & 8) == 0) {
-        sprite->unk348 = result | 8;
+        sprite->frameFlags = result | 8;
         GFxSprite_ExecuteFrameTags(sprite, 0);
         Rec16 actionRecord;
         actionRecord.a = 1;

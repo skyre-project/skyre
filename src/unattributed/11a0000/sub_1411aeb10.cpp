@@ -55,7 +55,7 @@ extern "C" void sub_1411aeb10(Struct_141196a30* stream /* src: GUESS (medium) */
         ((void (*)(char*, const char*, int))png_calculate_crc)((char*)stream, "oFFs", 4);
         ((void (*)(char*, void*, int))png_calculate_crc)((char*)stream, body, 9);
         png_write_data_a1850((char*)stream, body, 9);
-        unsigned fieldValue = stream->unk238;  // src: GUESS (low)
+        unsigned fieldValue = stream->crc;  // src: GUESS (low)
         header[3] = fieldValue;
         header[0] = fieldValue >> 24;
         header[1] = fieldValue >> 16;

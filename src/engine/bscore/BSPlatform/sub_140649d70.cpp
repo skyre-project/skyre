@@ -10,10 +10,10 @@ extern "C" long long sub_140649d70(Struct_140648d70* self, int key /* src: GUESS
     int valueCopy;  // src: GUESS (low)
     int keyCopy;  // src: GUESS (low)
     int keyLocal = key;  // src: GUESS (low)
-    if (self->unk80) {
+    if (self->completionCallback) {
         // Hold the lock at this+0xD8 while the callable runs.
-        BSPlatform_ClearUserContentEntries(&self->unkD8, 1);
-        void* callable = self->unk80;  // src: GUESS (medium)
+        BSPlatform_ClearUserContentEntries(&self->entries, 1);
+        void* callable = self->completionCallback;  // src: GUESS (medium)
         valueCopy = value;
         keyCopy = keyLocal;
         if (!callable) {

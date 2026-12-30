@@ -44,7 +44,7 @@ extern "C" void sub_141190320(GVClass_141ab7618* self /* src: GUESS (medium) */,
             rect[2] = 0;
             rect[5] = 1;
             int scale = sub_140e6a430(key);  // src: GUESS (low)
-            ((void (*)(void*, void*, unsigned int, int*, unsigned long long, int, int))(*(const ID3D11DeviceContext_vtbl**)self->unk68->unk498)->UpdateSubresource)(self->unk68->unk498, self->unk70, mode, rect, params->pixels  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, void*, unsigned int, int*, unsigned long long, int, int))(*(const ID3D11DeviceContext_vtbl**)self->unk68->deviceContext)->UpdateSubresource)(self->unk68->deviceContext, self->unk70, mode, rect, params->pixels  // class: GUESS (confidence: medium) (read, not recorded)
                                                                                                                                                                                                                       + (unsigned int)(rec[1] * scale) + (unsigned long long)(unsigned int)(rec[2] * params->rowPitch),
                                                                                                                                                                     params->rowPitch, 0);
             rec += 6;

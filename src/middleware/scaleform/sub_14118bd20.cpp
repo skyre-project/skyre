@@ -24,7 +24,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_14118bd20(GVClass_141ab7618* self /* src: GUESS (medium) */, int texWidth /* src: GUESS (medium) */, int texHeight /* src: GUESS (medium) */, int format /* src: GUESS (medium) */, int mipCount /* src: GUESS (medium) */, int usageFlags /* src: GUESS (medium) */) {
     GVClass_141ab7768* unk68 = self->unk68;
-    if (!unk68 || !unk68->unk490)
+    if (!unk68 || !unk68->device)
         return 0;
     char* unk70 = (char*)self->unk70;
     if (unk70)
@@ -73,13 +73,13 @@ extern "C" char sub_14118bd20(GVClass_141ab7618* self /* src: GUESS (medium) */,
     static_assert(sizeof(slf_v19_t1) <= 0x4, "splitlocal_fix: v20 overruns its retail slot");
     copy = texMemory;
     pitchSlot = rowPitch;
-    char* obj = (char*)self->unk68->unk490;
+    char* obj = (char*)self->unk68->device;
     int createResult = ((int (*)(void*, void*, void**, void*))(*(ID3D11Device_vtbl**)obj)->CreateTexture2D)(obj, &self->unk38, &copy, &self->unk70);
     mm->vtbl->Free(mm, texMemory);
     if (createResult)
         return 0;
     if (format != 0x12e) {
-        char* obj2 = (char*)self->unk68->unk490;
+        char* obj2 = (char*)self->unk68->device;
         if (((unsigned int (*)(void*, void*, int, void*))(*(ID3D11Device_vtbl**)obj2)->CreateShaderResourceView)(obj2, self->unk70, 0, &self->unk78)) {
             char* o = (char*)self->unk70;
             (*(void (**)(char*))(*(char**)o + 0x10))(o);

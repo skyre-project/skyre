@@ -48,18 +48,18 @@ extern "C" float* sub_140d9df60(GFxEditTextCharacter* self /* src: GUESS (medium
     if (flags & 2)
         y = settings->y * 20.0;
     else
-        y = ((Struct_140d9df60_unkD8*)self->unkD8)->mouseY;
+        y = ((Struct_140d9df60_unkD8*)self->geometryData)->mouseY;
     // Bit 1 selects a scaled double for x, otherwise the stored int is used.
     if (flags & 1)
         x = settings->x * 20.0;
     else
-        x = *(int*)self->unkD8;
+        x = *(int*)self->geometryData;
     out[0] = x;
     out[1] = y;
     GMatrix2D_TransformByInverse(((Struct_140d9df60_self*)self)->transform, adjusted, out);
     out[0] = adjusted[0];
     out[1] = adjusted[1];
-    float* origin = GFxTextDocView_GetViewRect(self->unk118);  // src: GUESS (medium)
+    float* origin = GFxTextDocView_GetViewRect(self->textDocView);  // src: GUESS (medium)
     float diffY = out[1] - origin[1];  // src: GUESS (medium)
     out[0] = out[0] - origin[0];
     out[1] = diffY;

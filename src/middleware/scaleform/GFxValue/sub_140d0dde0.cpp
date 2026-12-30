@@ -26,7 +26,7 @@ extern "C" GFxASCharacter* GASValue_ToASCharacter(char*, long long);  // 140d0dd
 extern "C" bool sub_140d0dde0(GASValue* operand /* src: GUESS (high) */, GASEnvironment* environment /* src: GUESS (medium) */) {
     char c = *(char*)operand;
     if (c == 5) {
-        Struct_140d0dde0_arr* arr = (Struct_140d0dde0_arr*)operand->unk08;
+        Struct_140d0dde0_arr* arr = (Struct_140d0dde0_arr*)operand->payload;
         if (arr->unk18 != 0) {
             if ((unsigned char)environment->StringContext_SWFVersion > 6)
                 return true;
@@ -38,8 +38,8 @@ extern "C" bool sub_140d0dde0(GASValue* operand /* src: GUESS (high) */, GASEnvi
             }
         }
     } else if (c == 3) {
-        double d = *(double*)&operand->unk08;
-        unsigned long long bits = (unsigned long long)operand->unk08;
+        double d = *(double*)&operand->payload;
+        unsigned long long bits = (unsigned long long)operand->payload;
         if ((bits & 0x7ff0000000000000ULL) != 0x7ff0000000000000ULL ||
             (bits & 0xfffffffffffffULL) == 0) {
             if (d != 0.0)
@@ -48,7 +48,7 @@ extern "C" bool sub_140d0dde0(GASValue* operand /* src: GUESS (high) */, GASEnvi
         }
     } else {
         if (c == 4)
-            return *(int*)&operand->unk08 != 0;
+            return *(int*)&operand->payload != 0;
         if (c == 2)
             return ((char*)operand)[8];
         if (c != 6) {
@@ -61,7 +61,7 @@ extern "C" bool sub_140d0dde0(GASValue* operand /* src: GUESS (high) */, GASEnvi
                 return true;
             }
         }
-        return operand->unk08 != nullptr;
+        return operand->payload != nullptr;
     }
     return false;
 }

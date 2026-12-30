@@ -21,6 +21,6 @@ extern "C" char* sub_140dfebb0(GFxTextFormatRecord* self) {
             _Init_thread_footer(&GFxTextFormat_Merge_guard);
         }
     }
-    if (((*(unsigned char*)&self->unk42 >> 2) & 1) == 0) return g_GString;
-    return (char*)&self->unk08;
+    if (((*(unsigned char*)&self->presentMask >> 2) & 1) == 0) return g_GString;
+    return (char*)&self->fontList;
 }

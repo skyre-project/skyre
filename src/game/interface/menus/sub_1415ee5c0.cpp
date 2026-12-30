@@ -13,34 +13,34 @@ extern "C" long long sub_1415ee5c0() {
     UI_Manager* pageState = (UI_Manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (low)
     if (pageState->unk88 != 2) {
         // first page: direct call when its vtable matches DAT_141b5a5a8, else virtual refresh
-        UI_page* firstPage = (UI_page*)pageState->unk18;  // src: GUESS (low)
+        UI_page* firstPage = (UI_page*)pageState->homePage;  // src: GUESS (low)
         if (*(void**)firstPage == (void*)UI_homePage_vftable)
             CreationsMenu_RebuildBottomBar(firstPage);  // CreationsMenu::RebuildBottomBar
         else
             firstPage->vf11();
 
-        char* secondPage = (*(char**)&pageState->unk20);  // src: GUESS (low)
+        char* secondPage = (*(char**)&pageState->searchResultsPage);  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)secondPage + 0x88))(secondPage);
-        char* thirdPage = (*(char**)&pageState->unk28);  // src: GUESS (low)
+        char* thirdPage = (*(char**)&pageState->searchPage);  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)thirdPage + 0x88))(thirdPage);
 
         // fourth page: same guarded pattern, matched against DAT_141b58240
-        UI_page* fourthPage = (UI_page*)(*(char**)&pageState->unk30);  // src: GUESS (low)
+        UI_page* fourthPage = (UI_page*)(*(char**)&pageState->detailsPage);  // src: GUESS (low)
         if (*(void**)fourthPage == (void*)UI_detailsPage_vftable)
             CreationsMenu_RebuildBottomBar(fourthPage);  // CreationsMenu::RebuildBottomBar
         else
             fourthPage->vf11();
 
-        char* fifthPage = (*(char**)&pageState->unk38);  // src: GUESS (low)
+        char* fifthPage = (*(char**)&pageState->sideBar);  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)fifthPage + 0x88))(fifthPage);
-        char* sixthPage = (*(char**)&pageState->unk40);  // src: GUESS (low)
+        char* sixthPage = (*(char**)&pageState->loadOrderPage);  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)sixthPage + 0x88))(sixthPage);
-        char* seventhPage = (*(char**)&pageState->unk50);  // src: GUESS (low)
+        char* seventhPage = (*(char**)&pageState->archiveMenu);  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)seventhPage + 0x88))(seventhPage);
-        char* eighthPage = (*(char**)&pageState->unk58);  // src: GUESS (low)
+        char* eighthPage = (*(char**)&pageState->filterSideBar);  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)eighthPage + 0x88))(eighthPage);
     }
     // tail page: its vcall result is the function's return value
-    char* tailPage = pageState->unk60;  // src: GUESS (low)
+    char* tailPage = pageState->optionsPage;  // src: GUESS (low)
     return (*(long long (**)(void*))(*(char**)tailPage + 0x88))(tailPage);
 }

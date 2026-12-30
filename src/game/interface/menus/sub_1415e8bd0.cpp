@@ -54,7 +54,7 @@ extern "C" UI_Text3* sub_1415e8bd0(UI_Text3* self, UI_element* parentElement /* 
         throw;
     }
     *(void**)self = vtbl_141b599b8;
-    *(unsigned long long*)(&self->unkE8) = 0;
-    *(unsigned long long*)(&self->unkF0) = 0;
+    *(unsigned long long*)(&self->screenLeft) = 0;
+    *(unsigned long long*)(&self->screenRight) = 0;
     return self;
 }

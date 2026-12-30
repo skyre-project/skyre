@@ -66,35 +66,35 @@ char InfiniteList::HitTest(float* point /* src: GUESS (medium) */, Struct_141613
     if (pointX < this->left) goto fail;
     pointY = point[1];
     if (pointY > this->bottom || pointY < this->top) goto fail;
-    elems = (char*)this->unk58;
-    if (((char*)this->unk60 - elems) >> 3) {
+    elems = (char*)this->entriesBegin;
+    if (((char*)this->entriesEnd - elems) >> 3) {
         // Fast path: test the element at the cached index first.
-        elem = (Struct_141613290_elem*)*(char**)(elems + 8LL * this->unk70);
+        elem = (Struct_141613290_elem*)*(char**)(elems + 8LL * this->focusedIndex);
         elemFn = *(ElemFn*)(elem->unk00)->unk20;
         if ((void*)elemFn == (void*)UI_listEntry_HitTest) {
             if (pointX <= elem->right && pointX >= elem->left && pointY <= elem->bottom && pointY >= elem->top && pointX > 20.0f) {
                 result->unk00 = elem;
                 result->unk14 = elem->hitCode;
-                result->unk0C = this->unk70;
+                result->unk0C = this->focusedIndex;
                 return 1;
             }
         } else if (elemFn(elem, point, result)) {
-            result->unk0C = this->unk70;
+            result->unk0C = this->focusedIndex;
             return 1;
         }
     }
     // Slow path: scan the whole vector.
-    elems2 = (char*)this->unk58;
+    elems2 = (char*)this->entriesBegin;
     index = 0;
-    if (!(((char*)this->unk60 - elems2) >> 3)) goto fail;
+    if (!(((char*)this->entriesEnd - elems2) >> 3)) goto fail;
     while (1) {
         elem2 = (Struct_141613290_elem*)*(char**)(elems2 + 8 * index);
         elemFn2 = *(ElemFn*)(elem2->unk00)->unk20;
         if ((void*)elemFn2 == (void*)UI_listEntry_HitTest) break;
         if (elemFn2(elem2, point, result)) goto found;
     next:
-        elems2 = (char*)this->unk58;
-        if (++index >= (size_t)(((char*)this->unk60 - elems2) >> 3)) goto fail;
+        elems2 = (char*)this->entriesBegin;
+        if (++index >= (size_t)(((char*)this->entriesEnd - elems2) >> 3)) goto fail;
     }
     pointX2 = point[0];
     if (pointX2 > elem2->right) goto next;
@@ -115,25 +115,25 @@ fail:
 // sub_141613430  name: InfiniteList::ProcessAllExceptSelected  // src: GUESS (confidence: low) (loops array skipping index unk70, calls vslot 0x10 on each, then calls unk70 element last)
 long long InfiniteList::ProcessAllExceptSelected() {
     SKD_FN(141613430);
-    long long elementBegin = (long long)this->unk58;  // src: GUESS (medium) begin of element array
-    long long result = ((long long)this->unk60 - elementBegin) >> 3;
+    long long elementBegin = (long long)this->entriesBegin;  // src: GUESS (medium) begin of element array
+    long long result = ((long long)this->entriesEnd - elementBegin) >> 3;
     if ((int)result > 0) {
         int index = 0;  // src: GUESS (high) loop counter, compared against unk70
         if (result) {
             long long byteOffset = 0;  // src: GUESS (high) index * 8 into the array
             do {
-                if (index != this->unk70) {
+                if (index != this->focusedIndex) {
                     // Every element except the one at unk70 gets its slot-2 virtual call.
                     char* element = *(char**)(elementBegin + byteOffset);  // src: GUESS (medium) array element
                     (*(void (**)(void*))(*(char**)element + 0x10))(element);
                 }
-                elementBegin = (long long)this->unk58;
+                elementBegin = (long long)this->entriesBegin;
                 ++index;
                 byteOffset += 8;
             } while ((unsigned long long)(long long)index <
-                     (unsigned long long)(((long long)this->unk60 - elementBegin) >> 3));
+                     (unsigned long long)(((long long)this->entriesEnd - elementBegin) >> 3));
         }
-        result = this->unk70;
+        result = this->focusedIndex;
         if ((int)result != -1) {
             // The element at unk70 is handled last and its result is returned.
             char* element = *(char**)(elementBegin + 8 * result);  // src: GUESS (medium) array element
@@ -151,11 +151,11 @@ InfiniteList* InfiniteList::Construct(void* parent /* src: GUESS (high) */) {
     this->UI_element::Construct(parent, 0, (const float*)&rect);
     // Field defaults are written through a byte pointer, matching the original 8-byte stores.
     (*(void**)this) = InfiniteList_vftable;
-    this->unk58 = nullptr;
-    this->unk60 = nullptr;
-    this->unk68 = nullptr;
-    *(unsigned long long*)&this->unk70 = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
-    this->unk78 = 0;
+    this->entriesBegin = nullptr;
+    this->entriesEnd = nullptr;
+    this->entriesCapacityEnd = nullptr;
+    *(unsigned long long*)&this->focusedIndex = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
+    this->focusedRow = 0;
     this->unk50 = 9;
     this->unk7C = 0x44200000u;
     this->unk80 = 0x443b8000u;
@@ -172,30 +172,30 @@ InfiniteList* InfiniteList::Construct(void* parent /* src: GUESS (high) */) {
 void InfiniteList::SetFocusedIndex_12f70(int newIndex /* src: GUESS (high) */) {
     SKD_FN(141612f70);
     s64 newIndexWide = newIndex;  // src: GUESS (medium)
-    long long oldIndex = this->unk70;  // src: GUESS (medium)
+    long long oldIndex = this->focusedIndex;  // src: GUESS (medium)
     if (newIndex != (int)oldIndex) {
-        char* elements = (char*)this->unk58;  // src: GUESS (medium)
-        long long count = ((long long)this->unk60 - (long long)elements) >> 3;  // src: GUESS (medium)
+        char* elements = (char*)this->entriesBegin;  // src: GUESS (medium)
+        long long count = ((long long)this->entriesEnd - (long long)elements) >> 3;  // src: GUESS (medium)
         if ((unsigned long long)newIndexWide < (unsigned long long)count) {
             if (oldIndex >= 0 && (unsigned long long)oldIndex < (unsigned long long)count) {
                 void* oldElem = ((void**)elements)[oldIndex];  // src: GUESS (medium)
                 // deactivate previously focused element
                 (*(void (**)(void*, unsigned char))(*(char**)oldElem + 0x78))(oldElem, 0);
             }
-            this->unk70 = newIndex;
+            this->focusedIndex = newIndex;
             SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
-            if (this->unk70 >= 0) {
-                char* newElements = (char*)this->unk58;  // src: GUESS (medium)
-                unsigned long long idx = this->unk70;  // src: GUESS (medium)
-                if (idx < (unsigned long long)(((long long)this->unk60 - (long long)newElements) >> 3)) {
+            if (this->focusedIndex >= 0) {
+                char* newElements = (char*)this->entriesBegin;  // src: GUESS (medium)
+                unsigned long long idx = this->focusedIndex;  // src: GUESS (medium)
+                if (idx < (unsigned long long)(((long long)this->entriesEnd - (long long)newElements) >> 3)) {
                     void* newElem = ((void**)newElements)[idx];  // src: GUESS (medium)
                     // activate newly focused element
                     (*(void (**)(void*, unsigned char))(*(char**)newElem + 0x78))(newElem, 1);
                 }
             }
             // row/col of a 4-column grid
-            this->unk78 = newIndex / 4;  // src: GUESS (low) row = index / 4
-            this->unk74 = newIndex % 4;  // src: GUESS (low) col = index % 4
+            this->focusedRow = newIndex / 4;  // src: GUESS (low) row = index / 4
+            this->focusedColumn = newIndex % 4;  // src: GUESS (low) col = index % 4
         }
     }
 }

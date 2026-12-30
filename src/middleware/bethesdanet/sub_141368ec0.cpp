@@ -16,12 +16,12 @@ extern "C" void* sub_141368ec0(Struct_14134dc00* self, int method /* src: GUESS 
     try {
         bnet_Request_ctor_d39a0(self, method, address, a4, a6, a7);
         self->unk00 = bnet_Mods_ListContentRequest_Base_vftable;
-        JsonWriter_ctor_ffec0(&self->unk21FB8);
-        self->unk23028 = *(void**)callback;
-        self->unk23030 = *((void**)callback + 1);
+        JsonWriter_ctor_ffec0(&self->jsonWriter);
+        self->callback = *(void**)callback;
+        self->callbackDeleter = *((void**)callback + 1);
         *(void**)callback = 0;
         *((void**)callback + 1) = 0;
-        self->unk23038 = 0;
+        self->error = 0;
         bnet_Request_AddAgentHeader_5e8a0(self);
         callback = (const wchar_t*)wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&callback);

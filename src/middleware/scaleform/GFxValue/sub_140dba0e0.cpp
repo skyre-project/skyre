@@ -28,7 +28,7 @@ extern "C" int sub_140dba0e0(GASFnCall* fnCall) {
         if (resultValue->T >= 5) {
             GASValue_DropRefs((unsigned char*)resultValue);
         }
-        *(double*)&resultValue->unk08 = milliseconds;
+        *(double*)&resultValue->payload = milliseconds;
         resultValue->T = 3;
         return (char)result;
     } else {

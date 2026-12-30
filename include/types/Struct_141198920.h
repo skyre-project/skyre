@@ -15,43 +15,43 @@ struct Struct_141198920 {
     uint8_t unk148;                           // 148
     uint8_t unk149;                           // 149
     unsigned char _pad_14A[0x2];
-    uint32_t unk14C;                          // 14C
-    uint32_t unk150;                          // 150
-    uint32_t unk154;                          // 154
-    uint64_t unk158;                          // 158
-    int32_t unk160;                           // 160
+    uint32_t progressFlags;                   // 14C  // src: GUESS (confidence: medium) (bits telling whether rows may be read and image data ended)
+    uint32_t streamFlags;                     // 150  // src: GUESS (confidence: medium) (bit set when the compressed stream is finished)
+    uint32_t transformFlags;                  // 154  // src: GUESS (confidence: medium) (bits for interlace handling and pixel packing order)
+    uint64_t inputCursor;                     // 158  // src: GUESS (confidence: medium) (set to the input buffer before decompressing)
+    int32_t inputBytesLeft;                   // 160  // src: GUESS (confidence: medium) (bytes put in the input buffer, refilled when zero)
     unsigned char _pad_164[0x4];
     uint64_t unk168;                          // 168
-    int32_t unk170;                           // 170
+    int32_t outputBytesLeft;                  // 170  // src: GUESS (confidence: medium) (set to the row size, loop runs until it is zero)
     unsigned char _pad_174[0x3C];
-    uint64_t unk1B0;                          // 1B0
-    uint64_t unk1B8;                          // 1B8
+    uint64_t inputBuffer;                     // 1B0  // src: GUESS (confidence: medium) (buffer the chunk bytes are read into)
+    uint64_t inputBufferSize;                 // 1B8  // src: GUESS (confidence: medium) (upper limit for the bytes read in one go)
     unsigned char _pad_1C0[0x14];
-    uint32_t unk1D4;                          // 1D4
+    uint32_t imageWidth;                      // 1D4  // src: GUESS (confidence: medium) (full width from which the pass width is calculated)
     unsigned char _pad_1D8[0xC];
     int32_t unk1E4;                           // 1E4
     uint32_t unk1E8;                          // 1E8
-    int32_t unk1EC;                           // 1EC
-    uint32_t unk1F0;                          // 1F0
+    int32_t passWidth;                        // 1EC  // src: GUESS (confidence: medium) (width of the current interlace pass)
+    uint32_t rowNumber;                       // 1F0  // src: GUESS (confidence: medium) (raised after each row, compared with the row count)
     unsigned char _pad_1F4[0x4];
     void* unk1F8;                             // 1F8
-    void* unk200;                             // 200
+    void* rowBuffer;                          // 200  // src: GUESS (confidence: medium) (buffer of the current row, pixels start after one byte)
     unsigned char _pad_208[0x20];
-    uint32_t unk228;                          // 228
+    uint32_t rowWidth;                        // 228  // src: GUESS (confidence: medium) (set to the pass width, used as width when expanding)
     uint32_t unk22C;                          // 22C
     uint8_t unk230;                           // 230
     uint8_t unk231;                           // 231
     uint8_t unk232;                           // 232
     uint8_t unk233;                           // 233
-    int32_t unk234;                           // 234
+    int32_t chunkBytesLeft;                   // 234  // src: GUESS (confidence: medium) (set from the chunk length, lowered by the bytes read)
     unsigned char _pad_238[0x8];
     int64_t unk240;                           // 240
     unsigned char _pad_248[0x2];
     uint16_t unk24A;                          // 24A
-    int32_t unk24C;                           // 24C
+    int32_t chunkName;                        // 24C  // src: GUESS (confidence: medium) (four letters read after the length, compared with image data name)
     unsigned char _pad_250[0x3];
-    char unk253;                              // 253
-    uint8_t unk254;                           // 254
+    char isInterlaced;                        // 253  // src: GUESS (confidence: medium) (non zero makes the reader go through the seven passes)
+    uint8_t pass;                             // 254  // src: GUESS (confidence: medium) (interlace pass number, raised until seven)
     unsigned char _pad_255[0x1];
     uint8_t unk256;                           // 256
     uint8_t unk257;                           // 257
@@ -72,7 +72,7 @@ struct Struct_141198920 {
     unsigned char _pad_2D0[0x10];
     int64_t unk2E0;                           // 2E0
     unsigned char _pad_2E8[0x10];
-    void* unk2F8;                             // 2F8
+    void* rowCallback;                        // 2F8  // src: GUESS (confidence: medium) (function called after a row with row and pass number)
     unsigned char _pad_300[0x90];
     int64_t unk390;                           // 390
     int64_t unk398;                           // 398
@@ -89,34 +89,34 @@ static_assert(sizeof(Struct_141198920) == 0x420, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk130) == 0x130, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk148) == 0x148, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk149) == 0x149, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk14C) == 0x14C, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk150) == 0x150, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk154) == 0x154, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk158) == 0x158, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk160) == 0x160, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, progressFlags) == 0x14C, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, streamFlags) == 0x150, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, transformFlags) == 0x154, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, inputCursor) == 0x158, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, inputBytesLeft) == 0x160, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk168) == 0x168, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk170) == 0x170, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk1B0) == 0x1B0, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk1B8) == 0x1B8, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk1D4) == 0x1D4, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, outputBytesLeft) == 0x170, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, inputBuffer) == 0x1B0, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, inputBufferSize) == 0x1B8, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, imageWidth) == 0x1D4, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk1E4) == 0x1E4, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk1E8) == 0x1E8, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk1EC) == 0x1EC, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk1F0) == 0x1F0, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, passWidth) == 0x1EC, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, rowNumber) == 0x1F0, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk1F8) == 0x1F8, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk200) == 0x200, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk228) == 0x228, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, rowBuffer) == 0x200, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, rowWidth) == 0x228, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk22C) == 0x22C, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk230) == 0x230, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk231) == 0x231, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk232) == 0x232, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk233) == 0x233, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk234) == 0x234, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, chunkBytesLeft) == 0x234, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk240) == 0x240, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk24A) == 0x24A, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk24C) == 0x24C, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk253) == 0x253, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk254) == 0x254, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, chunkName) == 0x24C, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, isInterlaced) == 0x253, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, pass) == 0x254, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk256) == 0x256, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk257) == 0x257, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk259) == 0x259, "Struct_141198920 layout");
@@ -130,7 +130,7 @@ static_assert(offsetof(Struct_141198920, unk2B8) == 0x2B8, "Struct_141198920 lay
 static_assert(offsetof(Struct_141198920, unk2C0) == 0x2C0, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk2C8) == 0x2C8, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk2E0) == 0x2E0, "Struct_141198920 layout");
-static_assert(offsetof(Struct_141198920, unk2F8) == 0x2F8, "Struct_141198920 layout");
+static_assert(offsetof(Struct_141198920, rowCallback) == 0x2F8, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk390) == 0x390, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk398) == 0x398, "Struct_141198920 layout");
 static_assert(offsetof(Struct_141198920, unk408) == 0x408, "Struct_141198920 layout");

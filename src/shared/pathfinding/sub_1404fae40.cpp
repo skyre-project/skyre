@@ -44,7 +44,7 @@ extern "C" unsigned sub_1404fae40(Struct_141204a20* rec /* src: GUESS (low) */, 
     float x = pos[0];  // src: GUESS (medium)
     float y = pos[1];  // src: GUESS (medium)
     float z = pos[2];  // src: GUESS (medium)
-    Struct_1404fae40_list* list = (Struct_1404fae40_list*)&rec->unk08;  // src: GUESS (medium) BSTArray header at +8
+    Struct_1404fae40_list* list = (Struct_1404fae40_list*)&rec->virtualNodeCapacity;  // src: GUESS (medium) BSTArray header at +8
     unsigned index;  // src: GUESS (medium)
     {
         Functor f(((char*)list));  // src: GUESS (low) scoped guard around the reserve call

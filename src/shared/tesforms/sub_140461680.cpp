@@ -24,10 +24,10 @@ extern "C" unsigned long long sub_140461680(void) {
     unsigned long long key = BGSProcedureTyped_kProcedureActivateParamTypes_ProcedureTypeName;  // src: GUESS (medium) (lookup key read from global)
     unsigned long long result;  // src: GUESS (medium) (returned value, default is key or hash offset)
     BSCRC32_CRC_8Bytes(&hashOut, key);
-    char* bucketTable = (char*)self->unk1820;  // src: GUESS (medium) (bucket array base)
+    char* bucketTable = (char*)self->buckets;  // src: GUESS (medium) (bucket array base)
     if (bucketTable) {
         // Bucket index is hash masked by (capacity - 1).
-        unsigned long long bucketIdx = (unsigned long long)hashOut & (unsigned)(self->unk0C - 1);  // src: GUESS (medium) (masked hash index)
+        unsigned long long bucketIdx = (unsigned long long)hashOut & (unsigned)(self->bucketCount - 1);  // src: GUESS (medium) (masked hash index)
         unsigned long long bucketOffset = bucketIdx * 3;  // src: GUESS (medium) (index in 24-byte units)
         result = bucketOffset;
         Struct_140461680_entry* entry = (Struct_140461680_entry*)(bucketTable + bucketOffset * 8);  // src: GUESS (medium) (bucket entry pointer)
@@ -36,7 +36,7 @@ extern "C" unsigned long long sub_140461680(void) {
             // Walk the collision chain until the key matches or the chain sentinel is reached.
             while (entry->unk00 != key) {
                 entry = (Struct_140461680_entry*)entry->next;
-                if ((char*)entry == (char*)self->unk18)
+                if ((char*)entry == (char*)self->endMarker)
                     return result;
             }
             char* valueObj = (char*)entry->valueObj;  // src: GUESS (medium) (entry value object)

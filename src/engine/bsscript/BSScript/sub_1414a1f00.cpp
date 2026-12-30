@@ -55,20 +55,20 @@ extern "C" void sub_1414a1f00(Struct_14149c7d0* self /* src: GUESS (high) */) {
 
             sub_1414a1f00((Struct_14149c7d0*)(((Struct_1414a1f00_self*)self)->unk98));
 
-            RefObj* ownerA = (RefObj*)self->unk90;  // src: GUESS (low) refcounted member at 0x90
+            RefObj* ownerA = (RefObj*)self->callback;  // src: GUESS (low) refcounted member at 0x90
             if (ownerA && _InterlockedExchangeAdd(&ownerA->refCount, -1) == 1) {
                 ((PolymorphicObject*)ownerA)->DeletingDtor(1);
             }
 
-            RefObj* ownerB = (RefObj*)self->unk88;  // src: GUESS (low) refcounted member at 0x88
+            RefObj* ownerB = (RefObj*)self->tasklet;  // src: GUESS (low) refcounted member at 0x88
             if (ownerB && _InterlockedExchangeAdd(&ownerB->refCount, -1) == 1) {
                 ((PolymorphicObject*)ownerB)->DeletingDtor(1);
             }
 
             // BSScript::Variant::Clear on the embedded variant at 0x70
-            BSScript_Variable_Cleanup(&self->unk70[0]);
+            BSScript_Variable_Cleanup(&self->returnValue[0]);
             // BSScript::Stack::ClearEntries on the sub-object at 0x18
-            BSScript_Stack_ClearEntries(&self->unk18);
+            BSScript_Stack_ClearEntries(&self->pageCapacity);
             (*(void (*)(void*, unsigned int))&operator_delete_sized)(self, 0xA0);
         } catch (...) {
             throw;

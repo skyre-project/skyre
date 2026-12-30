@@ -38,16 +38,16 @@ extern "C" __int64 sub_140e0cee0(GFxLoadProcess* object /* src: GUESS (low) */, 
     Struct_140d271d0* unk3E8 = (Struct_140d271d0*)(char*)object->pAltStream;
     if (!unk3E8)
         unk3E8 = (Struct_140d271d0*)&object->ProcessInfo_Stream___vftable;
-    unsigned unk4C = unk3E8->unk4C;
-    int bytesAvailable = unk3E8->unk50 - (int)unk4C;
-    unk3E8->unk29 = 0;
+    unsigned unk4C = unk3E8->bufferPosition;
+    int bytesAvailable = unk3E8->bufferedSize - (int)unk4C;
+    unk3E8->unusedBitCount = 0;
     if (bytesAvailable < 2) {
         GFxStream_PopulateBuffer(unk3E8, 2);
-        unk4C = unk3E8->unk4C;
+        unk4C = unk3E8->bufferPosition;
     }
-    unsigned char* buf = (unsigned char*)unk3E8->unk60;
+    unsigned char* buf = (unsigned char*)unk3E8->buffer;
     int imageId = buf[unk4C] | (buf[unk4C + 1] << 8);
-    unk3E8->unk4C = unk4C + 2;
+    unk3E8->bufferPosition = unk4C + 2;
     unsigned short format = GFxLoadProcess_ReadU16((char*)object);
     unsigned short targetWidth = GFxLoadProcess_ReadU16((char*)object);
     unsigned short targetHeight = GFxLoadProcess_ReadU16((char*)object);

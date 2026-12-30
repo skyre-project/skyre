@@ -68,7 +68,7 @@ static_assert(offsetof(DownloadProgressBar, left) == 0x0C, "DownloadProgressBar 
 static_assert(offsetof(DownloadProgressBar, top) == 0x10, "DownloadProgressBar layout");
 static_assert(offsetof(DownloadProgressBar, right) == 0x14, "DownloadProgressBar layout");
 static_assert(offsetof(DownloadProgressBar, bottom) == 0x18, "DownloadProgressBar layout");
-static_assert(offsetof(DownloadProgressBar, unk20) == 0x20, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, viewport) == 0x20, "DownloadProgressBar layout");
 static_assert(offsetof(DownloadProgressBar, unk28) == 0x28, "DownloadProgressBar layout");
 static_assert(offsetof(DownloadProgressBar, button3) == 0x30, "DownloadProgressBar layout");
 static_assert(offsetof(DownloadProgressBar, childrenBegin) == 0x38, "DownloadProgressBar layout");

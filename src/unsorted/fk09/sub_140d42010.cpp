@@ -115,20 +115,20 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
         if (!objD0)
             objD0 = (int*)GFxASCharacter_CreateCharacterHandle(target);
 
-        GString_ctor_fc9d0((void**)&node->unk10);
-        node->unk20 = nullptr;
-        node->unk30 = 0;
-        node->unk50 = 0;
-        node->unk78 = 0;
-        node->unk98 = nullptr;
-        node->unkA0 = 0;
-        node->unkC0 = nullptr;
-        node->unk08 = ((str1 & ~3ULL) + 0xC) == 0;
+        GString_ctor_fc9d0((void**)&node->url);
+        node->characterHandle = nullptr;
+        node->clipLoader = 0;
+        node->variablesTarget = 0;
+        node->xmlTarget = 0;
+        node->xmlLoader = nullptr;
+        node->cssTarget = 0;
+        node->cssLoader = nullptr;
+        node->loadType = ((str1 & ~3ULL) + 0xC) == 0;
 
         if (objD0)
             ++*objD0;
 
-        int* old20 = (int*)node->unk20;
+        int* old20 = (int*)node->characterHandle;
         if (old20) {
             if (--*old20 <= 0) {
                 GFxCharacterHandle_dtor((char*)old20);
@@ -137,14 +137,14 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
             }
         }
 
-        node->unk20 = objD0;
-        node->unk0C = method;
-        *(int*)&node->unk18 = -1;
-        node->unk00 = nullptr;
-        GString_assign_fd1f0(&node->unk10, &str1);
-        node->unk28 = 0;
-        node->unk70 = -1;
-        node->unkC8 = 0;
+        node->characterHandle = objD0;
+        node->loadMethod = method;
+        *(int*)&node->level = -1;
+        node->next = nullptr;
+        GString_assign_fd1f0(&node->url, &str1);
+        node->isQuietOpen = 0;
+        node->entryNumber = -1;
+        node->isCanceled = 0;
         strVal = str1;
     } else {
         GFxSprite* sprite = (GFxSprite*)movieRoot->unk58;
@@ -161,17 +161,17 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
             return;
 
         GString_ctor_fc860((void**)&str2, url);
-        GString_ctor_fc9d0((void**)&node->unk10);
-        node->unk20 = nullptr;
-        node->unk30 = 0;
-        node->unk50 = 0;
-        node->unk78 = 0;
-        node->unk98 = nullptr;
-        node->unkA0 = 0;
-        node->unkC0 = nullptr;
-        node->unk08 = (((str2 & ~3ULL) + 0xC) != 0) ? 2 : 3;
+        GString_ctor_fc9d0((void**)&node->url);
+        node->characterHandle = nullptr;
+        node->clipLoader = 0;
+        node->variablesTarget = 0;
+        node->xmlTarget = 0;
+        node->xmlLoader = nullptr;
+        node->cssTarget = 0;
+        node->cssLoader = nullptr;
+        node->loadType = (((str2 & ~3ULL) + 0xC) != 0) ? 2 : 3;
 
-        int* old20 = (int*)node->unk20;
+        int* old20 = (int*)node->characterHandle;
         if (old20) {
             if (--*old20 <= 0) {
                 GFxCharacterHandle_dtor((char*)old20);
@@ -180,14 +180,14 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
             }
         }
 
-        node->unk20 = nullptr;
-        node->unk0C = method;
-        node->unk18 = frameIdx;
-        node->unk00 = nullptr;
-        GString_assign_fd1f0(&node->unk10, &str2);
-        node->unk28 = 0;
-        node->unk70 = -1;
-        node->unkC8 = 0;
+        node->characterHandle = nullptr;
+        node->loadMethod = method;
+        node->level = frameIdx;
+        node->next = nullptr;
+        GString_assign_fd1f0(&node->url, &str2);
+        node->isQuietOpen = 0;
+        node->entryNumber = -1;
+        node->isCanceled = 0;
         strVal = str2;
     }
 
@@ -198,7 +198,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
     }
 
     if (node) {
-        GASValue_SetAsObject(&node->unk30, (char*)listener);
+        GASValue_SetAsObject(&node->clipLoader, (char*)listener);
         GFxMovieRoot_AddMovieLoadQueueEntry(movieRoot, node);
     }
 }

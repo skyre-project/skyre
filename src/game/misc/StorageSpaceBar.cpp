@@ -174,7 +174,7 @@ long long StorageSpaceBar::Update(float dt) {
     float pulseTime;  // src: GUESS (low)
     float alpha;  // src: GUESS (low)
     if (this->unkA8) {
-        *(unsigned*)&this->unk68->unk9C = 0x3f800000u;
+        *(unsigned*)&this->unk68->alpha = 0x3f800000u;
     } else {
         pulseTime = dt + this->unkB8;
         this->unkB8 = pulseTime;
@@ -182,7 +182,7 @@ long long StorageSpaceBar::Update(float dt) {
         alpha = kFloat_1_copy10 - wave * kFloat_0p32;
         alpha = alpha > 0.0f ? alpha : 0.0f;
         alpha = alpha < kFloat_1_copy10 ? alpha : kFloat_1_copy10;
-        this->unk68->unk9C = alpha;
+        this->unk68->alpha = alpha;
     }
 
     Struct_1415f2ee0_rectA* rectA = (Struct_1415f2ee0_rectA*)this->unk58;  // src: GUESS (medium) UI_image3 rect

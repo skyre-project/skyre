@@ -23,14 +23,14 @@ extern "C" void sub_140e9eb10(GFxGlyphSlotQueue* self /* src: GUESS (medium) */,
     Struct_140ea0ae0* cur = (Struct_140ea0ae0*)self->unk50;
     if ((Struct_140e9eb10_cur*)cur != head) {
         do {
-            uint16_t tag = cur->unk40;
-            Struct_140ea0ae0* next = cur->unk08;
+            uint16_t tag = cur->textureIndexAndState;
+            Struct_140ea0ae0* next = cur->next;
             if ((int)(tag & 0x3FFFu) == textureTag) {
                 GFxGlyphSlotQueue_releaseSlot((char*)self, cur);
-                cur->unk00->unk08 = cur->unk08;
-                *(char**)cur->unk08 = (char*)cur->unk00;
-                *(void**)&cur->unk08 = head->next;
-                *(void**)&cur->unk00 = head;
+                cur->prev->next = cur->next;
+                *(char**)cur->next = (char*)cur->prev;
+                *(void**)&cur->next = head->next;
+                *(void**)&cur->prev = head;
                 *(char**)head->next = (char*)cur;
                 head->next = cur;
             }

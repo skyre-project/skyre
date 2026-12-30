@@ -20,16 +20,16 @@ extern "C" BGSProcedureTyped* sub_140472700(unsigned long long* key /* src: GUES
     Struct_14045c7c0* mgr = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();  // src: GUESS (low)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);  // hash of the key (CRC32 per known callee name)
-    char* buckets = (char*)mgr->unk1820;  // src: GUESS (medium)
+    char* buckets = (char*)mgr->buckets;  // src: GUESS (medium)
     if (!buckets)
         return nullptr;
-    unsigned long long bucketIdx = hash & (mgr->unk0C - 1);  // src: GUESS (medium)
+    unsigned long long bucketIdx = hash & (mgr->bucketCount - 1);  // src: GUESS (medium)
     Struct_140472700_entry* entry = &((Struct_140472700_entry*)buckets)[bucketIdx];  // src: GUESS (medium)
     if (!entry->next)
         return nullptr;
     while (entry->unk00 != *key) {
         entry = (Struct_140472700_entry*)entry->next;
-        if ((char*)entry == (char*)mgr->unk18)
+        if ((char*)entry == (char*)mgr->endMarker)
             return nullptr;
     }
     BSTDerivedCreator* value = (BSTDerivedCreator*)entry->unk08;  // src: GUESS (medium)

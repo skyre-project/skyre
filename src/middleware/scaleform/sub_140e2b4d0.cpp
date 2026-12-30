@@ -17,12 +17,12 @@ extern "C" void GFxMeshCache_AddShapeToKillList(void* a, void* b);  // 140df1ac0
 
 extern "C" void sub_140e2b4d0(GFxShapeBase* self) {
     GFxShapeBase* p = self;
-    void* v = (p->unk20);
+    void* v = (p->meshCache);
     if (v)
         GFxMeshCache_AddShapeToKillList(v, self);
-    GFxMeshSet* obj = p->unk30;
-    p->unk20 = nullptr;
+    GFxMeshSet* obj = p->meshSet;
+    p->meshCache = nullptr;
     if (obj)
         ((void (*)(GFxMeshSet*, int))obj->vtbl->vf0)(obj, 1);
-    p->unk30 = 0;
+    p->meshSet = 0;
 }

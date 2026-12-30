@@ -497,7 +497,7 @@ bool BSScript__LinkerProcessor::InheritedFunctionMatch(void* ref /* src: GUESS (
         innerResult = guard.p && BSScript_LinkerProcessor_FunctionSignaturesMatch(this, ref, guard.p);
     }
     releasedObj = 0;
-    volatile long* candidate = *(volatile long**)&holder->unk10;  // src: GUESS (medium)
+    volatile long* candidate = *(volatile long**)&holder->parentType;  // src: GUESS (medium)
     if (candidate) {
         ownedCount = candidate;
         _InterlockedIncrement(candidate);

@@ -21,12 +21,12 @@ extern "C" GVClass_141a29f00* sub_140d302f0(GVClass_141a29f00* self, char* pbind
     self->unk98 = GFxASCharacter_vftable_GASObjectInterface;
     if (pbindingDefImpl)
         GFxResource_AddRef_077d0(pbindingDefImpl);
-    self->unkC8 = pbindingDefImpl;
-    self->unkD0 = 0;
-    self->unkD8 = 0;
+    self->bindingDef = pbindingDefImpl;
+    self->characterHandle = 0;
+    self->geometryData = 0;
     self->unkE0 = 0;
     self->Flags |= 0x80u;
-    self->unkE8 = 0x5011;
+    self->stateFlags = 0x5011;
     self->unkF0 = 0;
     self->unk100 = 0;
     self->unk108 = 0;

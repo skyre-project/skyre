@@ -113,12 +113,12 @@ extern "C" long long sub_140d99820(GFxEditTextCharacter* self /* src: GUESS (hig
     T effect;  // src: GUESS (medium)
     U params;  // src: GUESS (medium)
     InitT(&effect, (char*)self);
-    Struct_140d96270* asHost = (Struct_140d96270*)self->unk118;  // src: GUESS (medium)
+    Struct_140d96270* asHost = (Struct_140d96270*)self->textDocView;  // src: GUESS (medium)
     InitU(&params);
     GFxStyledText* asObj = (GFxStyledText*)asHost->unk10;  // src: GUESS (medium)
     T* parentEffect = (T*)(void*)asObj->pDefaultTextFormat;  // src: GUESS (medium)
     U* parentParams = (U*)(void*)asObj->pDefaultParagraphFormat;  // src: GUESS (medium)
-    if ((*(unsigned short*)&((Struct_140d8d660*)self->unk110)->unk70 & 0x800) != 0) {
+    if ((*(unsigned short*)&((Struct_140d8d660*)self->textDefinition)->unk70 & 0x800) != 0) {
         if (parentEffect)
             GFxTextFormat_assign(&effect, parentEffect);
         if (parentParams)
@@ -154,9 +154,9 @@ extern "C" long long sub_140d99820(GFxEditTextCharacter* self /* src: GUESS (hig
             GFxTextParagraphFormat_FreeTabStops(&tmpParams2);
         }
     }
-    GFxStyledText* obj = (GFxStyledText*)((Struct_140d99820_unk118*)self->unk118)->unk10;
+    GFxStyledText* obj = (GFxStyledText*)((Struct_140d99820_unk118*)self->textDocView)->unk10;
     GFxStyledText_SetDefaultTextFormat_45180((long long)obj, &effect);
-    GFxStyledText_SetDefaultParagraphFormat_450a0(((Struct_140d99820_unk118*)self->unk118)->unk10, &params);
+    GFxStyledText_SetDefaultParagraphFormat_450a0(((Struct_140d99820_unk118*)self->textDocView)->unk10, &params);
     GFxTextParagraphFormat_FreeTabStops(&params);
     DestroyT(&effect);
     return 0;

@@ -5,14 +5,14 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14129e4b0(Struct_1412817b0* result, char flag) {
-    void (*function)(void*) = *(void (**)(void*))(&result->unk88);
+    void (*function)(void*) = *(void (**)(void*))(&result->answerDeleter);
     if (function)
-        function(result->unk80);
-    result->unk80 = 0;
-    void (*release)(void*) = *(void (**)(void*))(&result->unk10);
+        function(result->answer);
+    result->answer = 0;
+    void (*release)(void*) = *(void (**)(void*))(&result->functionDeleter);
     if (release)
-        release(result->unk08);
-    result->unk08 = 0;
+        release(result->function);
+    result->function = 0;
     if (flag & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(result, 0x4d0);
     return result;

@@ -7,14 +7,14 @@ extern "C" void sub_1415a743c_t(void* self, unsigned int size);
 #pragma comment(linker, "/alternatename:sub_1415a743c_t=sub_1415a743c")
 extern "C" void* sub_1412ad6e0(Struct_1412817b0* self, char flags) {
     try {
-        void (*function)(void*) = *(void (**)(void*))(&self->unk88);
+        void (*function)(void*) = *(void (**)(void*))(&self->answerDeleter);
         if (function)
-            function(self->unk80);
-        self->unk80 = 0;
-        void (*release)(void*) = *(void (**)(void*))(&self->unk10);
+            function(self->answer);
+        self->answer = 0;
+        void (*release)(void*) = *(void (**)(void*))(&self->functionDeleter);
         if (release)
-            release(self->unk08);
-        self->unk08 = 0;
+            release(self->function);
+        self->function = 0;
         if (flags & 1)
             sub_1415a743c_t(self, 0x4d0);
     } catch (...) {

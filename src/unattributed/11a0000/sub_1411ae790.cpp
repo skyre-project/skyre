@@ -22,7 +22,7 @@ extern "C" unsigned long long sub_1411ae790(Struct_141196a30* self, unsigned int
         ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)self, "gAMA", 4);
         ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)self, gammaBE, 4);
         png_write_data_a1850((char*)self, gammaBE, 4);
-        unsigned int gamma = self->unk238;  // src: GUESS (medium) stored gamma value
+        unsigned int gamma = self->crc;  // src: GUESS (medium) stored gamma value
         scratch[0] = gamma >> 24;
         scratch[1] = gamma >> 16;
         scratch[2] = gamma >> 8;

@@ -114,7 +114,7 @@ __forceinline void ReleaseRef(RefObject*& ptr) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d46660(GFxMovieRoot* self) {
-    if ((long long)self->unk25D0 == 0) {
+    if ((long long)self->preDisplayCount == 0) {
         return;
     }
 
@@ -166,7 +166,7 @@ extern "C" void sub_140d46660(GFxMovieRoot* self) {
             dev = ctx.field_68->unk18;
             (*(void (**)(void*, char*))(*(char**)dev + 0xA8))(dev, viewMatrix);
 
-            unsigned __int64 count = self->unk25D0;
+            unsigned __int64 count = self->preDisplayCount;
             unsigned __int64 idx = 0;
             if (count) {
                 do {

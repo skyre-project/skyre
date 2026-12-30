@@ -75,7 +75,7 @@ static_assert(offsetof(UI_MarkdownText, left) == 0x0C, "UI_MarkdownText layout")
 static_assert(offsetof(UI_MarkdownText, top) == 0x10, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, right) == 0x14, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, bottom) == 0x18, "UI_MarkdownText layout");
-static_assert(offsetof(UI_MarkdownText, unk20) == 0x20, "UI_MarkdownText layout");
+static_assert(offsetof(UI_MarkdownText, viewport) == 0x20, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, unk28) == 0x28, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, button3) == 0x30, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, childrenBegin) == 0x38, "UI_MarkdownText layout");

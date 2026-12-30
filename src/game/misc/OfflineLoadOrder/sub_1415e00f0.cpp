@@ -15,14 +15,14 @@ static_assert(sizeof(Struct_1415e00f0_unk58) == 0x78, "Struct_1415e00f0_unk58 la
 extern "C" bool UI_bottomBar_HideButton(void* self, void* arg);  // 1415e5bb0
 extern "C" void LoadOrderBox_ResetSelection(LoadOrderBox* s);  // 141603c60
 extern "C" long long sub_1415e00f0(OfflineLoadOrder* self /* src: GUESS (high) */) {
-    self->unk70 = 0;
+    self->focusedPart = 0;
     LoadOrderBox_ResetSelection(self->loadOrderBox);
     // vf11 (+0x88) is called with the raw object pointer
     self->vf11();
-    UI_bottomBar_HideButton(self->unk58, (void*)2);
-    UI_bottomBar_HideButton(self->unk58, nullptr);
-    UI_bottomBar_HideButton(self->unk58, (void*)3);
-    char* subObj = ((Struct_1415e00f0_unk58*)self->unk58)->unk70;  // src: GUESS (low)
+    UI_bottomBar_HideButton(self->bottomBar, (void*)2);
+    UI_bottomBar_HideButton(self->bottomBar, nullptr);
+    UI_bottomBar_HideButton(self->bottomBar, (void*)3);
+    char* subObj = ((Struct_1415e00f0_unk58*)self->bottomBar)->unk70;  // src: GUESS (low)
     // tail call: vfunc +0xb0 of the object stored at unk58+0x70
     return (*(long long (**)(char*))(*(char**)subObj + 0xb0))(subObj);
 }

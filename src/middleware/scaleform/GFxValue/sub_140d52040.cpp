@@ -5,7 +5,7 @@
 extern "C" void GFxKeyboardState_SetPListener(char* a, unsigned long long b);  // 140ded760
 
 extern "C" void sub_140d52040(GFxMovieRoot* self, unsigned long long listener /* src: GUESS (medium) */) {
-    char* p = (char*)&self->unkA80;
+    char* p = (char*)&self->keyboardStates;
     long long n = 4;
     do {
         GFxKeyboardState_SetPListener(p, listener);

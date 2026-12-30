@@ -745,7 +745,7 @@ void Inventory3DManager::LoadInventoryItem_14093ddd0(InventoryEntryData* invento
     if (inventoryEntryData) {
         Struct_140228200* next = (Struct_140228200*)inventoryEntryData->extraLists;
         if (next)
-            this->LoadInventoryItem((TESForm*)inventoryEntryData->object, (char*)next->unk00);
+            this->LoadInventoryItem((TESForm*)inventoryEntryData->object, (char*)next->extraList);
         else
             this->LoadInventoryItem((TESForm*)inventoryEntryData->object, nullptr);
     }

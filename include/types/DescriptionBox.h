@@ -47,36 +47,36 @@ struct DescriptionBox : public UI_element {
 
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    void* unk58;                              // 58
-    void* unk60;                              // 60
-    void* unk68;                              // 68
-    void* unk70;                              // 70
-    void* unk78;                              // 78
-    void* unk80;                              // 80
-    uint8_t unk88;                            // 88  std::uint8_t
+    void* markdownText;                       // 58  // src: GUESS (confidence: medium) (markdown text element that receives the description)
+    void* backgroundImage;                    // 60  // src: GUESS (confidence: medium) (image laid out ten units inside the box, drawn first)
+    void* borderImage;                        // 68  // src: GUESS (confidence: medium) (image over the full box, its colour follows the focus brightness)
+    void* bottomShade;                        // 70  // src: GUESS (confidence: medium) (shade image along the lower end of the box)
+    void* topShade;                           // 78  // src: GUESS (confidence: medium) (shade image at the upper end, shown only when scrolled down)
+    void* downButton;                         // 80  // src: GUESS (confidence: medium) (button at the bottom, shown while more text lies below)
+    uint8_t isDownHovered;                    // 88  std::uint8_t  // src: GUESS (confidence: medium) (set when the pointer hits the bottom button)
     unsigned char _pad_89[0x7];
-    void* unk90;                              // 90
-    uint8_t unk98;                            // 98  std::uint8_t
+    void* upButton;                           // 90  // src: GUESS (confidence: medium) (button at the top, shown when the text is scrolled down)
+    uint8_t isUpHovered;                      // 98  std::uint8_t  // src: GUESS (confidence: medium) (set when the pointer hits the top button)
     unsigned char _pad_99[0x7];
-    void* unkA0;                              // A0
-    float unkA8;                              // A8
-    float unkAC;                              // AC
-    uint32_t unkB0;                           // B0  std::uint32_t
-    uint32_t unkB4;                           // B4  std::uint32_t
-    uint32_t unkB8;                           // B8  std::uint32_t
-    uint32_t unkBC;                           // BC  std::uint32_t
+    void* tagField;                           // A0  // src: GUESS (confidence: medium) (row of tags laid out above the text)
+    float scrollOffset;                       // A8  // src: GUESS (confidence: medium) (current animated scroll position, subtracted from the text top)
+    float scrollFrom;                         // AC  // src: GUESS (confidence: medium) (position the scroll animation starts from)
+    uint32_t scrollTo;                        // B0  std::uint32_t  // src: GUESS (confidence: medium) (target position of the scroll animation, step times size)
+    uint32_t scrollCurve;                     // B4  std::uint32_t  // src: GUESS (confidence: medium) (easing kind of the scroll tween, one or three)
+    uint32_t scrollDuration;                  // B8  std::uint32_t  // src: GUESS (confidence: medium) (seconds the scroll animation takes)
+    uint32_t scrollElapsed;                   // BC  std::uint32_t  // src: GUESS (confidence: medium) (time run in the scroll tween, zeroed at each start)
     uint32_t unkC0;                           // C0  std::uint32_t
-    uint32_t unkC4;                           // C4  std::uint32_t
-    uint32_t unkC8;                           // C8  std::uint32_t
-    float unkCC;                              // CC
-    float unkD0;                              // D0
-    float unkD4;                              // D4
-    uint32_t unkD8;                           // D8  std::uint32_t
-    uint32_t unkDC;                           // DC  std::uint32_t
+    uint32_t scrollStep;                      // C4  std::uint32_t  // src: GUESS (confidence: medium) (distance of one scroll step, 250, multiplied by the step index)
+    uint32_t scrollIndex;                     // C8  std::uint32_t  // src: GUESS (confidence: medium) (number of steps scrolled down, zero hides the up button)
+    float contentHeight;                      // CC  // src: GUESS (confidence: medium) (sum of all line heights plus their spacing)
+    float brightness;                         // D0  // src: GUESS (confidence: medium) (animated value clamped into the border image colour)
+    float brightnessFrom;                     // D4  // src: GUESS (confidence: medium) (value the brightness animation starts from)
+    uint32_t brightnessTo;                    // D8  std::uint32_t  // src: GUESS (confidence: medium) (target of the brightness animation, one when focused)
+    uint32_t brightnessCurve;                 // DC  std::uint32_t  // src: GUESS (confidence: medium) (easing kind of the brightness tween)
     uint32_t unkE0;                           // E0  std::uint32_t
-    uint32_t unkE4;                           // E4  std::uint32_t
+    uint32_t brightnessElapsed;               // E4  std::uint32_t  // src: GUESS (confidence: medium) (time run in the brightness tween, zeroed at each start)
     uint32_t unkE8;                           // E8  std::uint32_t
-    bool unkEC;                               // EC
+    bool canScrollDown;                       // EC  // src: GUESS (confidence: medium) (text is higher than the box, shows the bottom button)
     unsigned char _pad_ED[0x3];
     void* unkF0;                              // F0
 
@@ -98,39 +98,39 @@ static_assert(offsetof(DescriptionBox, left) == 0x0C, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, top) == 0x10, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, right) == 0x14, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, bottom) == 0x18, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk20) == 0x20, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, viewport) == 0x20, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, unk28) == 0x28, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, button3) == 0x30, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, childrenBegin) == 0x38, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, childrenEnd) == 0x40, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, childrenCapacityEnd) == 0x48, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, unk50) == 0x50, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk58) == 0x58, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk60) == 0x60, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk68) == 0x68, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk70) == 0x70, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk78) == 0x78, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk80) == 0x80, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk88) == 0x88, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk90) == 0x90, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unk98) == 0x98, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkA0) == 0xA0, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkA8) == 0xA8, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkAC) == 0xAC, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkB0) == 0xB0, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkB4) == 0xB4, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkB8) == 0xB8, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkBC) == 0xBC, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, markdownText) == 0x58, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, backgroundImage) == 0x60, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, borderImage) == 0x68, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, bottomShade) == 0x70, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, topShade) == 0x78, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, downButton) == 0x80, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, isDownHovered) == 0x88, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, upButton) == 0x90, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, isUpHovered) == 0x98, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, tagField) == 0xA0, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, scrollOffset) == 0xA8, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, scrollFrom) == 0xAC, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, scrollTo) == 0xB0, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, scrollCurve) == 0xB4, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, scrollDuration) == 0xB8, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, scrollElapsed) == 0xBC, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, unkC0) == 0xC0, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkC4) == 0xC4, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkC8) == 0xC8, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkCC) == 0xCC, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkD0) == 0xD0, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkD4) == 0xD4, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkD8) == 0xD8, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkDC) == 0xDC, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, scrollStep) == 0xC4, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, scrollIndex) == 0xC8, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, contentHeight) == 0xCC, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, brightness) == 0xD0, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, brightnessFrom) == 0xD4, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, brightnessTo) == 0xD8, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, brightnessCurve) == 0xDC, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, unkE0) == 0xE0, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkE4) == 0xE4, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, brightnessElapsed) == 0xE4, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, unkE8) == 0xE8, "DescriptionBox layout");
-static_assert(offsetof(DescriptionBox, unkEC) == 0xEC, "DescriptionBox layout");
+static_assert(offsetof(DescriptionBox, canScrollDown) == 0xEC, "DescriptionBox layout");
 static_assert(offsetof(DescriptionBox, unkF0) == 0xF0, "DescriptionBox layout");

@@ -24,14 +24,14 @@ float UI_Text::UIText_MeasureSelectedString() {
     Struct_1415f50e0_selected* selected;  // src: GUESS (medium)
     float out_pair[2];  // sub_141182970 writes two floats (src: GUESS (low))
     float& result = out_pair[0];  // src: GUESS (medium)
-    selected = (Struct_1415f50e0_selected*)&this->unk78;
-    if (!this->unkE0)
-        selected = (Struct_1415f50e0_selected*)&this->unk58;
+    selected = (Struct_1415f50e0_selected*)&this->upperText;
+    if (!this->isUpperCase)
+        selected = (Struct_1415f50e0_selected*)&this->plainText;
     // Long/heap form: the 0x18 field holds a capacity >= 16, so the first word is a pointer.
     if (selected->unk18 >= 0x10ULL)
         selected = (Struct_1415f50e0_selected*)selected->next;
     MeasureTextExtent(g_pGFxDrawTextManager, out_pair, selected,  // src: GUESS (low)
                       this->right - this->left,
-                      &this->unk98);
+                      &this->textColor);
     return result;
 }

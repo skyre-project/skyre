@@ -51,31 +51,31 @@ struct RefHold {
 // sub_1415f5af0: guarded transform update; dispatches via global vtable and releases a refcounted holder.
 void UI_image::sub_1415f5af0() {
     SKD_FN(1415f5af0);
-    if (this->unkB0 && this->visible) {
-        PushMenuViewport((void*)this->unk20);  // QueueDeferredRequest
+    if (this->picture && this->visible) {
+        PushMenuViewport((void*)this->viewport);  // QueueDeferredRequest
         BeginMenuDisplay();  // BeginDrawRecord
         V8 xform;  // src: GUESS (medium) transform block filled below
         GRenderer_Cxform_ctor(&xform);
-        xform.f0 = this->unkA0;
-        xform.f1 = this->unkA4;
-        xform.f2 = this->unkA8;
-        xform.f3 = this->unk9C;
+        xform.f0 = this->red;
+        xform.f1 = this->green;
+        xform.f2 = this->blue;
+        xform.f3 = this->alpha;
         xform.z0 = 0;
         xform.z1 = 0;
         xform.z2 = 0;
         xform.z3 = 0;
         (*(void (**)(void*, void*))(*(char**)g_pGRenderer + 0x80))(g_pGRenderer, &xform);
-        UIImageTextureSlot* holder = this->unkB0;  // src: GUESS (medium) object at +0xB0
-        if (this->unk59) {
-            float offsetY = this->unk6C;  // src: GUESS (low) second-axis offset
-            float offsetX = this->unk70;  // src: GUESS (low) first-axis offset
-            if (this->unk58) {
-                DrawFrameImageIn(holder, &this->left, offsetX, offsetY, this->unk78, this->unk74);
+        UIImageTextureSlot* holder = this->picture;  // src: GUESS (medium) object at +0xB0
+        if (this->isFrame) {
+            float offsetY = this->leftBorder;  // src: GUESS (low) second-axis offset
+            float offsetX = this->leftBorderInPicture;  // src: GUESS (low) first-axis offset
+            if (this->hasEqualBorders) {
+                DrawFrameImageIn(holder, &this->left, offsetX, offsetY, this->topBorderInPicture, this->topBorder);
             } else {
                 DrawFrameImageIn_four_borders(holder, &this->left, offsetX, offsetY,
-                                              this->unk78, this->unk74,
-                                              this->unk80, this->unk7C,
-                                              this->unk88, this->unk84);
+                                              this->topBorderInPicture, this->topBorder,
+                                              this->rightBorderInPicture, this->rightBorder,
+                                              this->bottomBorderInPicture, this->bottomBorder);
             }
         } else {
             Blk blk;  // src: GUESS (medium) parameter block for the vtable call

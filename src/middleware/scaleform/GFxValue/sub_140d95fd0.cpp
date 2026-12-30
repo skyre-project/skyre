@@ -99,7 +99,7 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src:
     if (((eventType - 0x40) & 0xFFFFFFBF) != 0)
         return 0;
 
-    Struct_140d8f0a0* docViewRef = (Struct_140d8f0a0*)self->unk118;
+    Struct_140d8f0a0* docViewRef = (Struct_140d8f0a0*)self->textDocView;
     if (docViewRef->unk180 != nullptr && (!sub_140d94d30(self) || GFxEditTextCharacter_IsSelectable(self))) {
         int32_t keyData = ((int32_t)((uint8_t*)eventData)[0xD] << 16) | (int32_t)((int16_t*)eventData)[4];
         Array24 arr;
@@ -134,18 +134,18 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src:
         GASValue_dtor((char*)&keyCodeValue);
 
         Struct_140d4aca0* queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 4);
-        queuedAction->unk08 = 4;
+        queuedAction->actionType = 4;
         *(uint32_t*)&self->RefCount += 1;
-        void* unk10 = queuedAction->unk10;
+        void* unk10 = queuedAction->character;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
-        queuedAction->unk10 = self;
+        queuedAction->character = self;
         void* unk18 = queuedAction->unk18;
         if (unk18)
             GRefCountNTSImpl_Release(unk18);
         queuedAction->unk18 = nullptr;
-        queuedAction->unk48 = (void*)&GFxEditTextCharacter_KeyProcessing;
-        GArray_GASValue_assign((unsigned long long*)&queuedAction->unk50, (unsigned long long*)&arr);
+        queuedAction->callback = (void*)&GFxEditTextCharacter_KeyProcessing;
+        GArray_GASValue_assign((unsigned long long*)&queuedAction->callArguments, (unsigned long long*)&arr);
         GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&arr);
     }
 

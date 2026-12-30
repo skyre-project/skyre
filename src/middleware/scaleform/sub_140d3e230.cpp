@@ -114,11 +114,11 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
 
     loadTask = (Struct_140d3e230_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
     if (loadTask) {
-        GASValue_ctor_0b700(buffer, &pqueueEntry->unk78);
-        void* unk98 = pqueueEntry->unk98;
+        GASValue_ctor_0b700(buffer, &pqueueEntry->xmlTarget);
+        void* unk98 = pqueueEntry->xmlLoader;
         if (unk98) {
             RefCountImpl_AddRef(unk98);
-            unk98 = pqueueEntry->unk98;
+            unk98 = pqueueEntry->xmlLoader;
         }
         void* unk18 = (void*)((unsigned long long*)self)[6];
         unk30 = (unsigned long long)unk98;
@@ -132,7 +132,7 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
             RefCountImpl_AddRef(unk18);
         loadTask->loadStates = unk18;
         GString_ctor_fc640(&loadTask->basePath, &fileName);
-        GString_ctor_fc640(&loadTask->url, &pqueueEntry->unk10);
+        GString_ctor_fc640(&loadTask->url, &pqueueEntry->url);
         if (unk30) {
             RefCountImpl_AddRef((void*)unk30);
         }

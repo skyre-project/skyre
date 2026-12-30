@@ -98,9 +98,9 @@ extern "C" void sub_14120a720(
 
     if (startIdx <= endIdx) {
         do {
-            char* base = (char*)&refList->unk10;  // src: GUESS (medium)
-            if (refList->unk08 >= 0) {
-                base = (char*)refList->unk10;
+            char* base = (char*)&refList->virtualNodes;  // src: GUESS (medium)
+            if (refList->virtualNodeCapacity >= 0) {
+                base = (char*)refList->virtualNodes;
             }
             char* item = ((Struct_1408e0290_a1_el*)base)[(uint64_t)idx].unk10;  // src: GUESS (medium)
             unsigned int key = *(unsigned int*)item;  // src: GUESS (medium)

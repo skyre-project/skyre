@@ -17,25 +17,25 @@ extern "C" void InfiniteList_SetFocusedIndex(InfiniteList* self, int v);  // 141
 extern "C" void sub_141615070(SearchResultsPage* self /* src: GUESS (high) */, int* request /* src: GUESS (low) */) {
     Struct_141615070_owner* owner = (Struct_141615070_owner*)*(char**)request;  // src: GUESS (low)
     if (!owner) return;
-    InfiniteList* target = self->unk68;  // src: GUESS (medium)
+    InfiniteList* target = self->resultList;  // src: GUESS (medium)
     if ((char*)owner->unk30 != (char*)target) return;
     if (request[5] == 3) {
         InfiniteList_SetFocusedIndex(target, request[3]);  // UIGridMenu::SetFocusedIndex
         // Reload after the call: the callee may have replaced the entry.
-        InfiniteList* current = self->unk68;  // src: GUESS (medium)
-        long long index = current->unk70;  // src: GUESS (low)
+        InfiniteList* current = self->resultList;  // src: GUESS (medium)
+        long long index = current->focusedIndex;  // src: GUESS (low)
         if (index >= 0) {
-            char* list = (char*)current->unk58;  // src: GUESS (low)
-            if (index < (((long long)current->unk60 - (long long)list) >> 3)) {
+            char* list = (char*)current->entriesBegin;  // src: GUESS (low)
+            if (index < (((long long)current->entriesEnd - (long long)list) >> 3)) {
                 char* item = *(char**)(list + index * 8);  // src: GUESS (low)
                 (*(void (**)(void*, bool))(*(char**)item + 0x78))(item, true);
             }
         }
     } else {
-        long long index = target->unk70;  // src: GUESS (low)
+        long long index = target->focusedIndex;  // src: GUESS (low)
         if (index >= 0) {
-            char* list = (char*)target->unk58;  // src: GUESS (low)
-            if (index < (((long long)target->unk60 - (long long)list) >> 3)) {
+            char* list = (char*)target->entriesBegin;  // src: GUESS (low)
+            if (index < (((long long)target->entriesEnd - (long long)list) >> 3)) {
                 char* entry = *(char**)(list + index * 8);  // src: GUESS (low)
                 (*(void (**)(void*, bool))(*(char**)entry + 0x78))(entry, false);
             }

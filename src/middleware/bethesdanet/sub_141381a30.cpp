@@ -10,11 +10,11 @@ extern "C" char DAT_141aed4d8[];
 extern "C" void* sub_141381a30(Struct_14134b620* self, char flags /* src: GUESS (medium) */) {
     try {
         self->unk00 = bnet_HttpRequest_Callback_Telemetry_EventResponse_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*fn)(void*) = *(void (**)(void*))(&self->releaseFunction);
         if (fn)
-            fn(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            fn(self->ownedResource);
+        self->ownedResource = 0;
+        bnet_TextBuffers_Clear((void**)&self->textBuffers);
         bnet_Request_dtor_283c0((char*)self);
         if (flags & 1)
             ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x23040);

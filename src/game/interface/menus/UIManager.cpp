@@ -207,19 +207,19 @@ long long UIManager::Refresh() {
     UI_Manager* ui_mgr = (UI_Manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium) (global UI manager, DAT_14369acb8)
     unsigned mode_arg;  // src: GUESS (low) (value passed to the final tail call)
     if (ui_mgr->unk88 == 2) {
-        OfflineLoadOrder_Init((*(void**)&ui_mgr->unk48), ui_mgr);
-        Options_InitWidgets((*(void**)&ui_mgr->unk60), ui_mgr);
+        OfflineLoadOrder_Init((*(void**)&ui_mgr->offlineLoadOrder), ui_mgr);
+        Options_InitWidgets((*(void**)&ui_mgr->optionsPage), ui_mgr);
         mode_arg = ui_mgr->unk88;
     } else {
-        UI_topBar_InitLayout((*(void**)&ui_mgr->unk68), ui_mgr);
-        SideBar_CreateChildElements((*(void**)&ui_mgr->unk38), ui_mgr);
-        LoadOrder_Initialize((*(void**)&ui_mgr->unk40), ui_mgr);
-        LoadOrderArchiveMenu_Initialize((*(void**)&ui_mgr->unk50), ui_mgr);
-        LoadOrderArchiveMenu_InitWidgets((*(void**)&ui_mgr->unk50));
-        SearchResultsPage_InitLayout((*(void**)&ui_mgr->unk20), ui_mgr);
-        SearchPage_InitComponents((*(void**)&ui_mgr->unk28), ui_mgr);
-        UI_homePage_Initialize((*(void**)&ui_mgr->unk18), ui_mgr);
-        Struct_1415f02b0_child* child = (Struct_1415f02b0_child*)(*(char**)&ui_mgr->unk30);  // src: GUESS (medium) (sub-object at +0x30, gets back pointer)
+        UI_topBar_InitLayout((*(void**)&ui_mgr->topBar), ui_mgr);
+        SideBar_CreateChildElements((*(void**)&ui_mgr->sideBar), ui_mgr);
+        LoadOrder_Initialize((*(void**)&ui_mgr->loadOrderPage), ui_mgr);
+        LoadOrderArchiveMenu_Initialize((*(void**)&ui_mgr->archiveMenu), ui_mgr);
+        LoadOrderArchiveMenu_InitWidgets((*(void**)&ui_mgr->archiveMenu));
+        SearchResultsPage_InitLayout((*(void**)&ui_mgr->searchResultsPage), ui_mgr);
+        SearchPage_InitComponents((*(void**)&ui_mgr->searchPage), ui_mgr);
+        UI_homePage_Initialize((*(void**)&ui_mgr->homePage), ui_mgr);
+        Struct_1415f02b0_child* child = (Struct_1415f02b0_child*)(*(char**)&ui_mgr->detailsPage);  // src: GUESS (medium) (sub-object at +0x30, gets back pointer)
         child->manager = (char*)ui_mgr;
         float extent = ceilf((float)g_MenuManager_UpdateViewportLayout_int_3 / g_MenuManager_UpdateViewportLayout_float);  // src: GUESS (low) (ceil of int/float ratio)
         *(unsigned long long*)((Struct_1415f02b0_child_2*)child)->unk0C = 0;
@@ -234,9 +234,9 @@ long long UIManager::Refresh() {
             CreationsMenu_RebuildBottomBar(child);
         else
             ((void (*)(void*))((void**)child->unk00)[0x88 / 8])(child);
-        FilterSideBar_ctor_1eac0((*(void**)&ui_mgr->unk58), ui_mgr);
-        Options_InitWidgets((*(void**)&ui_mgr->unk60), ui_mgr);
+        FilterSideBar_ctor_1eac0((*(void**)&ui_mgr->filterSideBar), ui_mgr);
+        Options_InitWidgets((*(void**)&ui_mgr->optionsPage), ui_mgr);
         mode_arg = 0;
     }
-    return Options_Build((*(void**)&ui_mgr->unk60), mode_arg);
+    return Options_Build((*(void**)&ui_mgr->optionsPage), mode_arg);
 }

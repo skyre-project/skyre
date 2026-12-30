@@ -60,7 +60,7 @@ extern "C" __int64 sub_140d94f20(GFxEditTextCharacter* self, unsigned mouseIndex
             out[0] = localPoint[0];
             out[1] = localPoint[1];
         }
-        return Scaleform_Render_Text_DocView_IsUrlAtPoint(self->unk118, localPoint[0], localPoint[1], (__int64)range);  // retail xmm1/xmm2 = v15
+        return Scaleform_Render_Text_DocView_IsUrlAtPoint(self->textDocView, localPoint[0], localPoint[1], (__int64)range);  // retail xmm1/xmm2 = v15
     }
     return result;
 }

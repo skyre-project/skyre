@@ -30,6 +30,6 @@ extern "C" void sub_140dbb320(GASFnCall* fnCall /* src: GUESS (high) */) {
     double val = minutes;
     if (res->T >= 5)
         GASValue_DropRefs((unsigned char*)res);
-    *(double*)&res->unk08 = val;
+    *(double*)&res->payload = val;
     res->T = 3;
 }

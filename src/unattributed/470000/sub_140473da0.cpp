@@ -24,16 +24,16 @@ extern "C" long long sub_140473da0(void) {
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName);
     long long result;  // src: GUESS (medium)
     // bucket array at +0x1820, bucket count at +0xc, chain sentinel at +0x18
-    char* buckets = (char*)manager->unk1820;  // src: GUESS (medium)
+    char* buckets = (char*)manager->buckets;  // src: GUESS (medium)
     if (buckets) {
-        unsigned long long bucketIndex = hash & (unsigned)(manager->unk0C - 1);  // src: GUESS (medium)
+        unsigned long long bucketIndex = hash & (unsigned)(manager->bucketCount - 1);  // src: GUESS (medium)
         result = 3 * bucketIndex;
         Struct_140473da0_node* node = (Struct_140473da0_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium)
         if (node->next) {
             result = BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName;
             while (node->unk00 != BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName) {
                 node = (Struct_140473da0_node*)node->next;
-                if ((char*)node == (char*)manager->unk18)
+                if ((char*)node == (char*)manager->endMarker)
                     return result;
             }
             char* handler = (char*)node->handler;  // src: GUESS (low)

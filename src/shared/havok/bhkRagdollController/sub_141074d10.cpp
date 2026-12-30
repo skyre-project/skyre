@@ -155,7 +155,7 @@ struct hkArrayTransform {
 extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, float deltaTime /* src: GUESS (low) */, int updateCache /* src: GUESS (low) */, float blendWeight /* src: GUESS (medium) */) {
     TagScope tag(0x36);
 
-    Struct_141079490* skel = (Struct_141079490*)((Struct_141074d10_unk50*)self->unk50)->unk40;  // src: GUESS (medium)
+    Struct_141079490* skel = (Struct_141079490*)((Struct_141074d10_unk50*)self->ragdollInstance)->unk40;  // src: GUESS (medium)
     int numBones = skel->unk30;  // src: GUESS (medium)
     int rawBytes = numBones * 0x30;  // src: GUESS (medium)
     int alignedBytes = (rawBytes + 0x7F) & ~0x7F;  // src: GUESS (medium)
@@ -164,13 +164,13 @@ extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, fl
 
     if (!updateCache) {
         LocalArray arr2(numBones, alignedBytes);  // src: GUESS (medium)
-        hkaRagdollInstance_getPoseModelSpace((long long)self->unk50, (long long)arr1.m_data, (__m128*)&self->unk20[0]);
+        hkaRagdollInstance_getPoseModelSpace((long long)self->ragdollInstance, (long long)arr1.m_data, (__m128*)&self->worldTransform[0]);
         hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->unk18, (long long)arr1.m_data, (long long)arr2.m_data);
 
-        hkArrayTransform* cached = (hkArrayTransform*)self->unk98;  // src: GUESS (medium)
+        hkArrayTransform* cached = (hkArrayTransform*)self->cachedLocalPose;  // src: GUESS (medium)
         if (!cached) {
             cached = new hkArrayTransform(numBones, &rawBytes);
-            self->unk98 = cached;
+            self->cachedLocalPose = cached;
         }
 
         Transform* dst = cached->m_data;  // src: GUESS (medium)
@@ -199,7 +199,7 @@ extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, fl
     if (blendWeight < 1.0f) {
         LocalArray arr4(numBones, alignedBytes);  // src: GUESS (medium)
         finalPose = arr4.m_data;
-        hkArrayTransform* cached = (hkArrayTransform*)self->unk98;
+        hkArrayTransform* cached = (hkArrayTransform*)self->cachedLocalPose;
         hkaSkeletonUtils_blendPoses(numBones, (long long)cached->m_data, (long long)arr3.m_data, blendWeight, (__m128*)finalPose);
     }
 

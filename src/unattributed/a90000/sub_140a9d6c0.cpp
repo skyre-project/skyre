@@ -18,21 +18,21 @@ enum LengthCode {
 
 __forceinline const TreeEntry* LengthTree(const Struct_140a97980* state) { return (const TreeEntry*)((const char*)state + 0xAA4); }
 
-__forceinline void PutByte(Struct_140a97980* state, unsigned char value) { ((unsigned char*)state->unk10)[state->unk28++] = value; }
+__forceinline void PutByte(Struct_140a97980* state, unsigned char value) { ((unsigned char*)state->pendingBuffer)[state->pendingCount++] = value; }
 
 // Adds bits to the 16-bit buffer, the lowest first; a full buffer goes to the output.
 __forceinline void SendBits(Struct_140a97980* state, unsigned value, int length) {
     const int kBufferBits = 16;
-    const int used = (int)state->unk1714;
+    const int used = (int)state->bitCount;
     const unsigned short bits = (unsigned short)value;
-    state->unk1710 |= (unsigned short)(bits << used);
+    state->bitBuffer |= (unsigned short)(bits << used);
     if (used > kBufferBits - length) {
-        PutByte(state, (unsigned char)state->unk1710);
-        PutByte(state, (unsigned char)(state->unk1710 >> 8));
-        state->unk1710 = (unsigned short)(bits >> (kBufferBits - used));
-        state->unk1714 = used + length - kBufferBits;
+        PutByte(state, (unsigned char)state->bitBuffer);
+        PutByte(state, (unsigned char)(state->bitBuffer >> 8));
+        state->bitBuffer = (unsigned short)(bits >> (kBufferBits - used));
+        state->bitCount = used + length - kBufferBits;
     } else {
-        state->unk1714 = used + length;
+        state->bitCount = used + length;
     }
 }
 

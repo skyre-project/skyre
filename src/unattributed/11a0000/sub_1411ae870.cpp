@@ -10,7 +10,7 @@ typedef void (*Fn3)(char*, const void*, int);
 
 extern "C" long long sub_1411ae870(Struct_141196a30* self /* src: GUESS (high) */, const unsigned short* entries /* src: GUESS (medium) */, int count /* src: GUESS (high) */) {
     int entryCount = count;  // src: GUESS (medium)
-    if (count > self->unk248)
+    if (count > self->paletteCount)
         return png_warning_a16f0((char*)self, "Invalid number of histogram entries specified");
     unsigned int sizeField = entryCount + entryCount;  // src: GUESS (medium)
     unsigned char sizeBuf[4];  // src: GUESS (medium)
@@ -38,7 +38,7 @@ extern "C" long long sub_1411ae870(Struct_141196a30* self /* src: GUESS (high) *
             ++i;
         } while (i < entryCount);
     }
-    unsigned int trailer = self->unk238;  // src: GUESS (medium)
+    unsigned int trailer = self->crc;  // src: GUESS (medium)
     sizeBuf[0] = trailer >> 24;
     sizeBuf[1] = trailer >> 16;
     sizeBuf[2] = trailer >> 8;

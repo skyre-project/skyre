@@ -11,19 +11,19 @@ extern "C" float DAT_141b5bdf8;
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 
 extern "C" void** sub_14161d3e0(FilterSideBar* self /* src: GUESS (high) */) {
-    float edge = self->unkA0 + self->unk88;  // src: GUESS (low)
+    float edge = self->itemSpacing + self->scrollTo;  // src: GUESS (low)
     void** retVal;  // src: GUESS (low)
     float prev80;  // src: GUESS (low)
     float value90;  // src: GUESS (low)
     float value80;  // src: GUESS (low)
     if (edge <= 0.0f) {
-        char* subD8 = (char*)self->unkD8;  // src: GUESS (low)
+        char* subD8 = (char*)self->downArrow;  // src: GUESS (low)
         if (*(void**)subD8 == (void*)ArrowScroller_vftable) {
             subD8[8] = 1;
         } else {
             (*(void (**)(void*, bool))(*(char**)subD8 + 0x28))(subD8, true);
         }
-        char* subD0 = (char*)self->unkD0;  // src: GUESS (low)
+        char* subD0 = (char*)self->upArrow;  // src: GUESS (low)
         if (*(void**)subD0 == (void*)ArrowScroller_vftable) {
             subD0[8] = 1;
         } else {
@@ -31,7 +31,7 @@ extern "C" void** sub_14161d3e0(FilterSideBar* self /* src: GUESS (high) */) {
         }
         retVal = ((void** (*)(unsigned, void*))SendMarketplaceEvent_c1cc0)(3u, str_UIMenuFocus_copy2);
     } else {
-        char* subD0 = (char*)self->unkD0;  // src: GUESS (low)
+        char* subD0 = (char*)self->upArrow;  // src: GUESS (low)
         edge = 0.0f;
         retVal = *(void***)subD0;
         if (retVal == (void**)ArrowScroller_vftable) {
@@ -40,22 +40,22 @@ extern "C" void** sub_14161d3e0(FilterSideBar* self /* src: GUESS (high) */) {
             retVal = (void**)(*(void* (**)(void*, bool))(*(char**)subD0 + 0x28))(subD0, false);
         }
     }
-    if (edge != self->unk88) {
-        prev80 = self->unk80;
+    if (edge != self->scrollTo) {
+        prev80 = self->scrollOffset;
         value90 = kFloat_0p2_copy3;
         if (prev80 == edge) {
             value90 = 0.0f;
             value80 = edge;
         } else {
-            value80 = self->unk80;
+            value80 = self->scrollOffset;
         }
         retVal = 0;
-        self->unk80 = value80;
-        *(unsigned long long*)&self->unk94 = 0;  // clears unk94 and unk98 together
-        self->unk84 = prev80;
-        self->unk88 = edge;
-        self->unk90 = value90;
-        self->unk8C = 1;
+        self->scrollOffset = value80;
+        *(unsigned long long*)&self->scrollElapsed = 0;  // clears unk94 and unk98 together
+        self->scrollFrom = prev80;
+        self->scrollTo = edge;
+        self->scrollDuration = value90;
+        self->scrollCurve = 1;
     }
     return retVal;  // src: GUESS (low)
 }

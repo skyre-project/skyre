@@ -7,12 +7,12 @@ extern "C" long long hkpMoppCodeGenerator_resize(void* self);  // 14112b220
 
 namespace {
 __forceinline void put8(char* p, char v) {
-    long long idx = *(int*)&((hkpMoppCodeGenerator*)p)->unk14;
-    char* buf = *(char**)&((hkpMoppCodeGenerator*)p)->unk18;
-    long long lim = *(int*)&((hkpMoppCodeGenerator*)p)->unk10;
+    long long idx = *(int*)&((hkpMoppCodeGenerator*)p)->codeSize;
+    char* buf = *(char**)&((hkpMoppCodeGenerator*)p)->codeBuffer;
+    long long lim = *(int*)&((hkpMoppCodeGenerator*)p)->bufferSize;
     buf[lim - idx - 1] = v;
-    ++*(int*)&((hkpMoppCodeGenerator*)p)->unk14;
-    if (*(int*)&((hkpMoppCodeGenerator*)p)->unk14 >= *(int*)&((hkpMoppCodeGenerator*)p)->unk10)
+    ++*(int*)&((hkpMoppCodeGenerator*)p)->codeSize;
+    if (*(int*)&((hkpMoppCodeGenerator*)p)->codeSize >= *(int*)&((hkpMoppCodeGenerator*)p)->bufferSize)
         hkpMoppCodeGenerator_resize(p);
 }
 }
@@ -22,8 +22,8 @@ extern "C" long long sub_14112eb20(hkpMoppCodeGenerator* p, char code /* src: GU
     put8((char*)p, operand >> 8);
     put8((char*)p, operand >> 16);
     put8((char*)p, code);
-    long long result = (unsigned int)p->unk14;
-    if ((int)result >= p->unk10)
+    long long result = (unsigned int)p->codeSize;
+    if ((int)result >= p->bufferSize)
         return hkpMoppCodeGenerator_resize(p);
     return result;
 }

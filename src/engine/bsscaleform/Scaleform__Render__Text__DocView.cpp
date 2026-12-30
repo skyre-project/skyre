@@ -1288,7 +1288,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
         {
             GFxTextFormatRecord* rec = (GFxTextFormatRecord*)req->textFormat;
             long long* keyPtr = &req->textFormat;  // src: GUESS (medium) pointer to key field
-            unsigned short fl = rec->unk42;
+            unsigned short fl = rec->presentMask;
             if (((fl >> 11) & 1) == 0) {
                 Opaque_140e49d30_ctx* ctx = (Opaque_140e49d30_ctx*)((Struct_140e49d30*)this)->unk18;
                 unsigned long long v;
@@ -1296,7 +1296,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                     v = *cached;
                 } else {
                     unsigned char contextFlags = ((Struct_140e49d30*)this)->unk1C6;
-                    unsigned char formatFlags = rec->unk40;
+                    unsigned char formatFlags = rec->formatFlags;
                     unsigned long long* pp = (unsigned long long*)GFxTextFormat_GetFontList(rec);
                     v = GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((formatFlags & 2) | (contextFlags & 0x20)) >> 1 | ((formatFlags & 1) * 2),
                                                         ~(unsigned char)(fl >> 0xc) & 1, 0);
@@ -1313,8 +1313,8 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         sink.count = 1;
                         GStringBuffer_ctor_fcaa0((GStringBuffer*)sink.buf, (GMemoryHeap*)GMemory_pGlobalHeap);
                         unsigned char contextFlags = ((Struct_140e49d30*)this)->unk1C6;
-                        unsigned short recordFlags = ((GFxTextFormatRecord*)(*keyPtr))->unk42;
-                        unsigned char formatFlags = ((GFxTextFormatRecord*)(*keyPtr))->unk40;
+                        unsigned short recordFlags = ((GFxTextFormatRecord*)(*keyPtr))->presentMask;
+                        unsigned char formatFlags = ((GFxTextFormatRecord*)(*keyPtr))->formatFlags;
                         unsigned long long* pp = (unsigned long long*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
                         Struct_140d4fb80* lv = (Struct_140d4fb80*)(GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((contextFlags & 0x20) | (formatFlags & 2)) >> 1 | ((formatFlags & 1) * 2),
                                                                                                    ~(unsigned char)(recordFlags >> 0xc) & 1, &sink));
@@ -1344,11 +1344,11 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                     *cached = v;
                 }
             } else {
-                int* fontObject = (int*)rec->unk30;
+                int* fontObject = (int*)rec->fontHandle;
                 int* out = 0;
                 if (fontObject) {
                     ++*fontObject;
-                    out = (int*)rec->unk30;
+                    out = (int*)rec->fontHandle;
                     if (out) {
                         GFxFontHandle_Release(out);
                         if (out) ++*out;
@@ -1491,19 +1491,19 @@ void Scaleform__Render__Text__DocView::Format() {
 bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: GUESS (medium) */, uint64_t charIndex /* src: GUESS (medium) */) {
     SKD_FN(140e4c870);
     Struct_140e4b740* view = (Struct_140e4b740*)this;
-    if (!bounds || charIndex >= (uint64_t)StyledText_GetTextLength(view->unk10))
+    if (!bounds || charIndex >= (uint64_t)StyledText_GetTextLength(view->document))
         return false;
 
-    if ((view->unk1C8 & 3) != 0) {
+    if ((view->dirtyFlags & 3) != 0) {
         Scaleform_Render_Text_DocView_Format(view);
-        view->unk1C8 &= 0xFCu;
+        view->dirtyFlags &= 0xFCu;
     }
 
     union {
         LineIter lineIt;
         char lineIt_room[0x20];
     };  // stackobj: retail rsp0-0xf8 next 0x20 room 0xe0; sub_140e32e40 touches 0x19 through it
-    Scaleform_Render_Text_LineBuffer_FindLineByTextPos(&view->unk48, &lineIt, charIndex);
+    Scaleform_Render_Text_LineBuffer_FindLineByTextPos(&view->lineBuffer, &lineIt, charIndex);
 
     bool res = false;
     if (lineIt.arr && (uint64_t)(uint32_t)lineIt.idx < lineIt.arr[1] && lineIt.idx >= 0) {
@@ -1594,17 +1594,17 @@ uint64_t Scaleform__Render__Text__DocView::GetCharIndexAtPoint(float px /* src: 
     SKD_FN(140e4cb30);
     Struct_140e4b740* view /* src: GUESS (low) */ = (Struct_140e4b740*)this;
     // low two bits flag a dirty layout; rebuild before hit-testing
-    if ((view->unk1C8 & 3) != 0) {
+    if ((view->dirtyFlags & 3) != 0) {
         Scaleform_Render_Text_DocView_Format(view);
-        view->unk1C8 &= 0xFCu;
+        view->dirtyFlags &= 0xFCu;
     }
 
-    float x = px - (view->unk74 - view->unk158);  // src: GUESS (medium)
-    float y = py - (view->unk78 - view->unk15C);  // src: GUESS (medium)
+    float x = px - (view->textLeft - view->viewLeft);  // src: GUESS (medium)
+    float y = py - (view->textTop - view->viewTop);  // src: GUESS (medium)
 
-    unsigned int topLine = GFxTextLineBuffer_GetVScrollOffsetInTwips(&view->unk48);  // src: GUESS (low)
+    unsigned int topLine = GFxTextLineBuffer_GetVScrollOffsetInTwips(&view->lineBuffer);  // src: GUESS (low)
     LineRef lineRef;  // src: GUESS (high)
-    Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(&view->unk48, &lineRef, (float)(uint64_t)topLine + y);
+    Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(&view->lineBuffer, &lineRef, (float)(uint64_t)topLine + y);
 
     LineBuffer* buf = lineRef.buf;  // src: GUESS (high)
     if (!buf)
@@ -1734,15 +1734,15 @@ unsigned long long Scaleform__Render__Text__DocView::GetCursorPosInLineByOffset(
 unsigned char Scaleform__Render__Text__DocView::GetExactCharBoundaries(float* rect /* src: GUESS (high) */, unsigned long long index /* src: GUESS (high) */) {
     SKD_FN(140e4d140);
     Struct_140e4b740* self /* src: GUESS (high) */ = (Struct_140e4b740*)this;
-    unsigned long long len = StyledText_GetTextLength(self->unk10);  // src: GUESS (medium)
+    unsigned long long len = StyledText_GetTextLength(self->document);  // src: GUESS (medium)
     if (rect == nullptr || index > len) return 0;
-    if ((self->unk1C8 & 3) != 0) {
+    if ((self->dirtyFlags & 3) != 0) {
         Scaleform_Render_Text_DocView_Format(self);
-        self->unk1C8 &= 0xfc;
+        self->dirtyFlags &= 0xfc;
     }
 
     LineRef_140e4d140 ref;  // src: GUESS (medium)
-    Scaleform_Render_Text_LineBuffer_FindLineByTextPos(&self->unk48, &ref, index);
+    Scaleform_Render_Text_LineBuffer_FindLineByTextPos(&self->lineBuffer, &ref, index);
     if (!ref.buf || (uint64_t)(uint32_t)ref.index >= ref.buf->size || ref.index < 0) return 0;
 
     Struct_140e4d140_line* line = (Struct_140e4d140_line*)ref.buf->lines[(uint32_t)ref.index];  // src: GUESS (medium)
@@ -1858,7 +1858,7 @@ uint32_t Scaleform__Render__Text__DocView::GetMaxHScrollValue() {
     SKD_FN(140e4dab0);
     Struct_140e4b740* self /* src: GUESS (medium) */ = (Struct_140e4b740*)this;
     // flag bit 3 set: nothing left to report
-    if ((self->unk1C6 & 8) != 0)
+    if ((self->layoutFlags & 8) != 0)
         return 0;
 
     Struct_140e4dab0_linked* linked = (Struct_140e4dab0_linked*)self->unk180;  // src: GUESS (low)
@@ -1867,7 +1867,7 @@ uint32_t Scaleform__Render__Text__DocView::GetMaxHScrollValue() {
     int32_t cooldownBonus = skipCooldown ? 0 : 1200;  // src: GUESS (low)
     uint32_t baseValue = self->unk168;  // src: GUESS (low)
 
-    float remaining = (float)baseValue - (self->unk7C - self->unk74) + (float)cooldownBonus;  // src: GUESS (low)
+    float remaining = (float)baseValue - (self->textRight - self->textLeft) + (float)cooldownBonus;  // src: GUESS (low)
     float clamped = (0.0f > remaining) ? 0.0f : remaining;  // src: GUESS (low)
     return clamped;
 }
@@ -1879,17 +1879,17 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
     SKD_FN(140e4f0b0);
     Struct_140e4b740* self /* src: GUESS (medium) */ = (Struct_140e4b740*)this;
     Struct_140e4f0b0_lineArr* outRange /* src: GUESS (low) */ = (Struct_140e4f0b0_lineArr*)outRange__p;
-    if ((self->unk1C8 & 3) != 0) {
+    if ((self->dirtyFlags & 3) != 0) {
         ((void (*)(Struct_140e4b740* param_1))Scaleform_Render_Text_DocView_Format)(self);
-        self->unk1C8 &= 0xFCu;
+        self->dirtyFlags &= 0xFCu;
     }
 
-    float x = pointX - (self->unk74 - self->unk158);
-    float y = pointY - (self->unk78 - self->unk15C);
-    uint32_t vScroll = ((int (*)(void* p1))GFxTextLineBuffer_GetVScrollOffsetInTwips)(&self->unk48);
+    float x = pointX - (self->textLeft - self->viewLeft);
+    float y = pointY - (self->textTop - self->viewTop);
+    uint32_t vScroll = ((int (*)(void* p1))GFxTextLineBuffer_GetVScrollOffsetInTwips)(&self->lineBuffer);
 
     LineLookup lineIt;
-    Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(&self->unk48, &lineIt, (float)(unsigned int)vScroll + y);
+    Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(&self->lineBuffer, &lineIt, (float)(unsigned int)vScroll + y);
 
     bool result = false;
     Struct_140e4f0b0_lineArr* lineArr = (Struct_140e4f0b0_lineArr*)lineIt.arr;
@@ -1910,7 +1910,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
         return (bool)(result);
 
     int32_t curX = 0;
-    float targetX = (x - lineX) + (float)(int)self->unk84;
+    float targetX = (x - lineX) + (float)(int)self->hScrollOffset;
 
     GlyphIter_140e4f0b0 glyphIt;
     ((long long* (*)(int* src, char* dst))GFxTextLineBuffer_Line_Begin)(line, (char*)&glyphIt);
@@ -1936,7 +1936,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                 uint64_t localOff = 0;
                 uint64_t absPos = basePos + charOff;
                 RunLookup run;
-                GFxStyledText_GetParagraphByIndex((char*)self->unk10, (long long*)&run, absPos, &localOff);
+                GFxStyledText_GetParagraphByIndex((char*)self->document, (long long*)&run, absPos, &localOff);
                 if (run.arr && run.idx >= 0 && run.idx < (int64_t)run.arr->unk08) {
                     GParagraph* styledText = (GParagraph*)*(char**)(*(uint64_t*)run.arr + 8 * run.idx);
                     TextFormat fmt;
@@ -2040,7 +2040,7 @@ char Scaleform__Render__Text__DocView::SetBottomVScroll(unsigned int targetIndex
     unsigned int itemCount = *(unsigned int*)&self->unk50;  // src: GUESS (medium)
     if (targetIndex >= itemCount)
         targetIndex = itemCount - 1;
-    Struct_140e4faf0_list* list = (Struct_140e4faf0_list*)&self->unk48;  // src: GUESS (medium)
+    Struct_140e4faf0_list* list = (Struct_140e4faf0_list*)&self->lineBuffer;  // src: GUESS (medium)
     s64 index = targetIndex;  // src: GUESS (medium)
     if (!list)
         return 0;
@@ -2062,7 +2062,7 @@ char Scaleform__Render__Text__DocView::SetBottomVScroll(unsigned int targetIndex
     }
     int itemBottom = entry->lineTop + extraSpacing + lineHeight;  // src: GUESS (low)
     unsigned int topIndex = targetIndex;  // src: GUESS (medium)
-    float scrollThreshold = ((float)itemBottom - self->unk80) + self->unk78;  // src: GUESS (low)
+    float scrollThreshold = ((float)itemBottom - self->textBottom) + self->textTop;  // src: GUESS (low)
     // Walk upward from the target until an item's top sits within the viewport threshold.
     do {
         s64 prevIndex = index;  // src: GUESS (low)
@@ -2085,7 +2085,7 @@ char Scaleform__Render__Text__DocView::SetBottomVScroll(unsigned int targetIndex
     if (topIndex > maxIndex)
         topIndex = maxIndex;
     // Only notify when the top index actually moved.
-    if (self->unk70 != topIndex) {
+    if (self->firstVisibleLine != topIndex) {
         ((void (*)(void* a1, int a2))GFxTextLineBuffer_SetFirstVisibleLine)(list, topIndex);
         void* callback = self->unk20;  // src: GUESS (low)
         if (callback) {
@@ -2119,24 +2119,24 @@ void Scaleform__Render__Text__DocView::SetViewRect(float* r /* src: GUESS (mediu
     SKD_FN(140e500c0);
     Struct_140e4b740* self = (Struct_140e4b740*)this;
     float newX0 = r[0];  // src: GUESS (medium)
-    float curX0 = self->unk158;  // src: GUESS (medium)
-    if (newX0 == curX0 && r[2] == self->unk160 && r[1] == self->unk15C &&
-        r[3] == self->unk164)
+    float curX0 = self->viewLeft;  // src: GUESS (medium)
+    if (newX0 == curX0 && r[2] == self->viewRight && r[1] == self->viewTop &&
+        r[3] == self->viewBottom)
         return;
-    float curX1 = self->unk160;  // src: GUESS (medium)
+    float curX1 = self->viewRight;  // src: GUESS (medium)
     float newY1 = r[3];  // src: GUESS (medium)
     float newX1 = r[2];  // src: GUESS (medium)
     float newY0 = r[1];  // src: GUESS (medium)
-    float curY1 = self->unk164;  // src: GUESS (medium)
-    float curY0 = self->unk15C;  // src: GUESS (medium)
-    self->unk158 = newX0;
-    self->unk15C = newY0;
-    self->unk160 = newX1;
-    self->unk164 = newY1;
-    self->unk74 = newX0 + (*(float*)&kFloat_40);
-    self->unk7C = newX1 - (*(float*)&kFloat_40);
-    self->unk78 = newY0 + (*(float*)&kFloat_40);
-    self->unk80 = newY1 - (*(float*)&kFloat_40);
+    float curY1 = self->viewBottom;  // src: GUESS (medium)
+    float curY0 = self->viewTop;  // src: GUESS (medium)
+    self->viewLeft = newX0;
+    self->viewTop = newY0;
+    self->viewRight = newX1;
+    self->viewBottom = newY1;
+    self->textLeft = newX0 + (*(float*)&kFloat_40);
+    self->textRight = newX1 - (*(float*)&kFloat_40);
+    self->textTop = newY0 + (*(float*)&kFloat_40);
+    self->textBottom = newY1 - (*(float*)&kFloat_40);
     if (mode != 1) return;
     unsigned char sizeFlags = self->unk1C4;  // src: GUESS (medium)
     unsigned newWidth;  // src: GUESS (medium)
@@ -2148,13 +2148,13 @@ void Scaleform__Render__Text__DocView::SetViewRect(float* r /* src: GUESS (mediu
     Struct_140e500c0_children* children;  // src: GUESS (medium)
     Struct_140e500c0_child* child;  // src: GUESS (medium)
     if ((sizeFlags & 0x30) == 0) {
-        newWidth = (unsigned)(long long)(self->unk160 - self->unk158);
+        newWidth = (unsigned)(long long)(self->viewRight - self->viewLeft);
         oldWidth = (unsigned)(long long)(curX1 - curX0);
         if (newWidth != oldWidth) {
-            if ((self->unk1C6 & 8) != 0 || (newWidth < oldWidth && (self->unkD0 & 0x20) != 0) ||
+            if ((self->layoutFlags & 8) != 0 || (newWidth < oldWidth && (self->geometryFlags & 0x20) != 0) ||
                 (sizeFlags & 3) != 0)
                 goto bad;
-            children = (Struct_140e500c0_children*)self->unk10;
+            children = (Struct_140e500c0_children*)self->document;
             idx = 0;
             if (children->count != 0) {
                 do {
@@ -2167,26 +2167,26 @@ void Scaleform__Render__Text__DocView::SetViewRect(float* r /* src: GUESS (mediu
                 } while (idx < children->count);
             }
         }
-        newHeight = (unsigned)(long long)(self->unk164 - self->unk15C);
+        newHeight = (unsigned)(long long)(self->viewBottom - self->viewTop);
         oldHeight = (unsigned)(long long)(curY1 - curY0);
-        if (oldHeight == newHeight || ((sizeFlags & 8) == 0 && (oldHeight <= newHeight || (self->unkD0 & 0x20) == 0))) {
+        if (oldHeight == newHeight || ((sizeFlags & 8) == 0 && (oldHeight <= newHeight || (self->geometryFlags & 0x20) == 0))) {
             self->unk1C0 = (short)self->unk1C0 + 1;
             sz = GFxTextDocView_GetMaxHScroll(self);
-            if (sz < self->unk84) GFxTextDocView_SetHScrollOffset(self, sz);
+            if (sz < self->hScrollOffset) GFxTextDocView_SetHScrollOffset(self, sz);
             sz = ((int (*)(void*))GFxTextDocView_GetMaxVScroll)(self);
-            if (sz < self->unk70) {
+            if (sz < self->firstVisibleLine) {
                 unsigned other = ((int (*)(void*))GFxTextDocView_GetMaxVScroll)(self);  // src: GUESS (low)
                 if (other < sz) sz = other;
-                if (self->unk70 != sz) {
-                    ((void (*)(void*, int))GFxTextLineBuffer_SetFirstVisibleLine)(&self->unk48, sz);
+                if (self->firstVisibleLine != sz) {
+                    ((void (*)(void*, int))GFxTextLineBuffer_SetFirstVisibleLine)(&self->lineBuffer, sz);
                     void** owner = (void**)self->unk20;  // src: GUESS (medium)
                     if (owner) ((void (*)(void*, void*, unsigned int))(*(GFxTextDocListener_vtbl**)owner)->View_OnVScroll)(owner, self, sz);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }
-            self->unkD0 = self->unkD0 | 1;
+            self->geometryFlags = self->geometryFlags | 1;
             return;
         }
     }
 bad:
-    self->unk1C8 = self->unk1C8 | 2;
+    self->dirtyFlags = self->dirtyFlags | 2;
 }

@@ -21,10 +21,10 @@ extern "C" void* sub_14045c7c0(void) {
     Struct_14045c7c0* self = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();  // src: GUESS (medium)
     unsigned keyHash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&keyHash, BGSProcedureTyped_BGSProcedureBase_kProcedureDoneParamTypes_ProcedureTypeName);
-    char* buckets = (char*)self->unk1820;  // src: GUESS (medium)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 0;
-    unsigned long long bucketIndex = (unsigned long long)(self->unk0C - 1) & (unsigned long long)keyHash;  // src: GUESS (medium)
+    unsigned long long bucketIndex = (unsigned long long)(self->bucketCount - 1) & (unsigned long long)keyHash;  // src: GUESS (medium)
     HNode* node = (HNode*)(buckets + bucketIndex * 0x18);  // src: GUESS (medium)
     if (!node->next)
         return 0;
@@ -33,7 +33,7 @@ extern "C" void* sub_14045c7c0(void) {
         if (node->key == key)
             break;
         node = node->next;
-        if ((char*)node == (char*)self->unk18)
+        if ((char*)node == (char*)self->endMarker)
             return 0;
     }
     void* value = node->value;  // src: GUESS (medium)

@@ -14,7 +14,7 @@ extern "C" char DAT_14183f3d0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d32580(GFxEditTextCharacter* self) {
-    if (self->unkD8 == nullptr) {
+    if (self->geometryData == nullptr) {
         alignas(16) unsigned char v3_ff[0x60];  // frame_fix: retail frame object geomKey (geomKey,scaleVec,zeroFlags,matrix,zeroVec), class 14, object at +0x8
         typedef long long v3_ff_t;
         v3_ff_t& geomKey = *reinterpret_cast<v3_ff_t*>(v3_ff + 0x8);

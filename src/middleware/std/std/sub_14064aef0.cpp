@@ -42,6 +42,6 @@ extern "C" void __fastcall sub_14064aef0(Struct_14064aef0_a1* self /* src: GUESS
         --((Struct_14064aef0_unk08*)self->request)->expectedCount;
     }
     Struct_140648d70* unk08 = (Struct_140648d70*)self->request;
-    if ((int)unk08->unkE8 == (int)unk08->unkD4)
+    if ((int)unk08->entryCount == (int)unk08->detailRequestCount)
         BSPlatform_InvokeCompletionCallback(unk08, 0);
 }

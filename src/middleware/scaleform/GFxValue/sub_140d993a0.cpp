@@ -21,7 +21,7 @@ extern "C" long long GRefCountNTSImpl_Release(char* a);  // 140cf3270
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d993a0(GFxEditTextCharacter* self, char* text /* src: GUESS (low) */) {
-    Struct_140d8f0a0* result = (Struct_140d8f0a0*)self->unk118;
+    Struct_140d8f0a0* result = (Struct_140d8f0a0*)self->textDocView;
     Struct_140d8f7e0* unk180 = result->unk180;
     if (unk180) {
         Struct_140d90240* unk28 = unk180->unk28;

@@ -67,17 +67,17 @@ extern "C" void sub_140e0c540(GFxSwfLoadContext* self /* src: GUESS (medium) */)
             Struct_140d271d0* entry = (Struct_140d271d0*)self->unk3E8;  // src: GUESS (medium)
             if (!entry)
                 entry = (Struct_140d271d0*)&self->unk48;
-            unsigned int readIdx = entry->unk4C;  // src: GUESS (low)
-            int avail = entry->unk50 - (int)readIdx;  // src: GUESS (low)
-            entry->unk29 = 0;
+            unsigned int readIdx = entry->bufferPosition;  // src: GUESS (low)
+            int avail = entry->bufferedSize - (int)readIdx;  // src: GUESS (low)
+            entry->unusedBitCount = 0;
             if (avail < 2) {
                 GFxStream_PopulateBuffer(entry, 2);
-                readIdx = entry->unk4C;
+                readIdx = entry->bufferPosition;
             }
-            char* buf = (char*)entry->unk60;  // src: GUESS (low)
+            char* buf = (char*)entry->buffer;  // src: GUESS (low)
             unsigned int hiByte = *(unsigned char*)(buf + (unsigned int)(readIdx + 1));  // src: GUESS (low)
             unsigned int loByte = *(unsigned char*)(buf + readIdx);  // src: GUESS (low)
-            entry->unk4C = readIdx + 2;
+            entry->bufferPosition = readIdx + 2;
             Struct_140cfe3d0 nodeRef;  // src: GUESS (medium) {node, heap @+8}: sub_140cfcc30 writes both [retyped nodeRef -> Struct_140cfe3d0: GUESS (confidence: low), read off the code]
             unsigned long long& nodeRaw = nodeRef.unk00;  // src: GUESS (medium) tagged node pointer with low bits
             GFxValue_ctor_fcc30(&nodeRef, (GMemoryHeap*)self->inputStream->unk38);

@@ -293,33 +293,33 @@ void SearchResultsPage::UpdateSortLabel(int sortKey /* src: GUESS (medium) */, i
         label = "Alphabetical (Ascending)";
     }
     u64* internedLabel = StringInternMap_GetOrInsert(label);  // src: GUESS (medium)
-    return UIComponent_SetLabelText(this->unkB0, (const char*)internedLabel);
+    return UIComponent_SetLabelText(this->sortText, (const char*)internedLabel);
 }
 
 // sub_1416157d0  name: SearchResultsPage::RefreshListItems  // src: GUESS (confidence: medium) (takes SearchResultsPage self; calls grid update and focus-index setter on its list member)
 // Refresh UI list view items and restore selection index
 void SearchResultsPage::RefreshListItems() {
     SKD_FN(1416157d0);
-    InfiniteList* listData = this->unk68;  // src: GUESS (low)
-    int idx = listData ? listData->unk70 : 0;  // src: GUESS (medium)
+    InfiniteList* listData = this->resultList;  // src: GUESS (low)
+    int idx = listData ? listData->focusedIndex : 0;  // src: GUESS (medium)
 
-    Opaque_1416157d0_altData* altData = (Opaque_1416157d0_altData*)(*(char**)&this->unk78);  // src: GUESS (low)
-    if (altData && !this->unk70 && this->unk71) {
+    Opaque_1416157d0_altData* altData = (Opaque_1416157d0_altData*)(*(char**)&this->category);  // src: GUESS (low)
+    if (altData && !this->isFillingList && this->isCategoryShown) {
         sub_1415d0ee0((char*)altData, 0xFFFFFFFFu);
-        SortContentList(this->unkC8, this->unkCC, ((char*)this->unk78) + 0x20);
-        Struct_1416157d0_str* str = (Struct_1416157d0_str*)&this->unkA8->unk58;  // src: GUESS (medium)
+        SortContentList(this->unkC8, this->sortDirection, ((char*)this->category) + 0x20);
+        Struct_1416157d0_str* str = (Struct_1416157d0_str*)&this->titleText->plainText;  // src: GUESS (medium)
         if (str->unk18 >= 0x10)
             str = (Struct_1416157d0_str*)*(char**)str;
-        SearchResultsPage_SetItems(this, (char*)str, ((char*)this->unk78) + 0x20);
-        InfiniteList_SetFocusedIndex(this->unk68, idx);
-    } else if (*(uint16_t*)&this->unkC0 != 0) {
+        SearchResultsPage_SetItems(this, (char*)str, ((char*)this->category) + 0x20);
+        InfiniteList_SetFocusedIndex(this->resultList, idx);
+    } else if (*(uint16_t*)&this->searchTitleLength != 0) {
         ScopedVec vec;  // src: GUESS (medium)
-        GetSortedSearchResults(this->unkC8, this->unkCC, &vec);
-        const char* str = (const char*)this->unkB8;  // src: GUESS (medium)
+        GetSortedSearchResults(this->unkC8, this->sortDirection, &vec);
+        const char* str = (const char*)this->searchTitle;  // src: GUESS (medium)
         if (!str)
             str = str_Empty_19;
         SearchResultsPage_SetItems(this, str, &vec);
-        InfiniteList_SetFocusedIndex(this->unk68, idx);
+        InfiniteList_SetFocusedIndex(this->resultList, idx);
     }
 }
 
@@ -328,10 +328,10 @@ void SearchResultsPage::RefreshListItems() {
 // sub_141616410: SearchResultsPage UI initialization
 void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) */) {
     SKD_FN(141616410);
-    this->unk60 = parent;
+    this->pageHost = parent;
 
     Obj90A* headerPanel = new Obj90A(this);  // src: GUESS (low)
-    this->unk58 = headerPanel;
+    this->bottomBar = headerPanel;
     UI_bottomBar_Initialize(headerPanel, parent);
 
     this->vf11();
@@ -341,22 +341,22 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     this->right = 3840.0f;
     this->bottom = viewBottom;
     this->unk50 = 10;
-    float savedUnk80 = this->unk80;  // src: GUESS (medium)
-    *(uint32_t*)&this->unk80 = 0;
+    float savedUnk80 = this->scrollOffset;  // src: GUESS (medium)
+    *(uint32_t*)&this->scrollOffset = 0;
     this->unk84 = savedUnk80;
-    *(uint32_t*)&this->unk88 = 0;
+    *(uint32_t*)&this->scrollTo = 0;
     *(uint64_t*)&this->unk8C = 3;
     *(uint64_t*)&this->unk94 = 0;
     this->unk9C = 0x43EB0000;
     this->unkA0 = 50.0f;
-    this->unk71 = 1;
+    this->isCategoryShown = 1;
 
     Obj90B* resultsPanel = new Obj90B(this);  // src: GUESS (low)
-    this->unk68 = (InfiniteList*)resultsPanel;
-    this->unk70 = 0;
+    this->resultList = (InfiniteList*)resultsPanel;
+    this->isFillingList = 0;
 
     Struct_141616410_headerLabel* headerLabel = (Struct_141616410_headerLabel*)new ObjF8(this, "Search results for: ");  // src: GUESS (medium)
-    this->unkA8 = (UI_Text3*)headerLabel;
+    this->titleText = (UI_Text3*)headerLabel;
     if (headerLabel->fontSize != 56.0f) {
         void* previousRef = headerLabel->ref;  // src: GUESS (low)
         if (previousRef)
@@ -364,7 +364,7 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
         headerLabel->ref = nullptr;
         headerLabel->fontSize = 56.0f;
     }
-    headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
+    headerLabel = (Struct_141616410_headerLabel*)this->titleText;
     if (headerLabel->color != 0xFFFFFFFF) {
         void* previousRef = headerLabel->ref;  // src: GUESS (low)
         if (previousRef)
@@ -372,19 +372,19 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
         headerLabel->ref = nullptr;
         headerLabel->color = 0xFFFFFFFF;
     }
-    headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
+    headerLabel = (Struct_141616410_headerLabel*)this->titleText;
     if ((void**)headerLabel->unk00 == vtbl_141b599b8)
         headerLabel->visible = 1;
     else
         (*(void (**)(char*, bool))((void**)headerLabel->unk00 + 5))((char*)headerLabel, true);
-    headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
+    headerLabel = (Struct_141616410_headerLabel*)this->titleText;
     if ((void**)headerLabel->unk00 == vtbl_141b599b8)
         headerLabel->enabled = 1;
     else
         (*(void (**)(char*, bool))((void**)headerLabel->unk00 + 6))((char*)headerLabel, true);
 
     UI_Text3* bestLabel = (UI_Text3*)new ObjF8(this, "Best Results");  // src: GUESS (medium)
-    this->unkB0 = bestLabel;
+    this->sortText = bestLabel;
     if (bestLabel->fontSize != 52.0f) {
         DebugText* previousRef = bestLabel->debugText;  // src: GUESS (low)
         if (previousRef)
@@ -392,27 +392,27 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
         bestLabel->debugText = nullptr;
         bestLabel->fontSize = 52.0f;
     }
-    bestLabel = this->unkB0;
-    if (bestLabel->unk98 != 0xFFD3D3D3) {
+    bestLabel = this->sortText;
+    if (bestLabel->textColor != 0xFFD3D3D3) {
         void* previousRef = bestLabel->debugText;  // src: GUESS (low)
         if (previousRef)
             GRefCountNTSImpl_Release(previousRef);
         bestLabel->debugText = nullptr;
-        bestLabel->unk98 = 0xFFD3D3D3;
+        bestLabel->textColor = 0xFFD3D3D3;
     }
-    bestLabel = this->unkB0;
+    bestLabel = this->sortText;
     if (*(void***)bestLabel == vtbl_141b599b8)
         bestLabel->visible = 1;
     else
         (*(void (**)(char*, bool))(*(void***)bestLabel + 5))((char*)bestLabel, true);
-    bestLabel = this->unkB0;
+    bestLabel = this->sortText;
     if (*(void***)bestLabel == vtbl_141b599b8)
         bestLabel->enabled = 1;
     else
         bestLabel->vf6(true);
 
     UI_Button3* searchBox = (UI_Button3*)(new ObjA8(this));  // src: GUESS (low)
-    this->unkD0 = searchBox;
+    this->downArrow = searchBox;
     searchBox->SetText("");
 
     ObjB8* img1 = new ObjB8();  // src: GUESS (low)
@@ -433,10 +433,10 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     rect1.w = searchIconWidth;
     rect1.h = searchIconHeight;
     (*(void (**)(ObjB8*, RectF*))(*(void***)img1 + 8))(img1, &rect1);
-    UIContainer_SetContent((long long*)this->unkD0, (long long)img1);
-    this->unkD0->vf6(true);
+    UIContainer_SetContent((long long*)this->downArrow, (long long)img1);
+    this->downArrow->vf6(true);
 
-    Struct_141616410_innerCtrl1* innerCtrl1 = (Struct_141616410_innerCtrl1*)this->unkD0->image3;  // src: GUESS (low)
+    Struct_141616410_innerCtrl1* innerCtrl1 = (Struct_141616410_innerCtrl1*)this->downArrow->image3;  // src: GUESS (low)
     alignas(16) __m128 r_c290 = kVec4_0_0_160_70;  // src: GUESS (low)
     if ((void**)innerCtrl1->unk00 == vtbl_141b59880) {
         (*(uint64_t*)&innerCtrl1->origin) = 0;
@@ -451,10 +451,10 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     searchCallback.fn = (void*)&sub_141613980;
     searchCallback.obj = this;
     searchCallback.self = &searchCallback;
-    UI_Button3_AddCallback((char*)this->unkD0, &searchCallback);
+    UI_Button3_AddCallback((char*)this->downArrow, &searchCallback);
 
     UI_Button3* sortBox = (UI_Button3*)(new ObjA8(this));  // src: GUESS (low)
-    this->unkE0 = sortBox;
+    this->upArrow = sortBox;
     sortBox->SetText("");
 
     ObjB8* img2 = new ObjB8();  // src: GUESS (low)
@@ -471,11 +471,11 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     rect2.w = sortIconWidth;
     rect2.h = sortIconHeight;
     (*(void (**)(ObjB8*, RectF*))(*(void***)img2 + 8))(img2, &rect2);
-    UIContainer_SetContent((long long*)this->unkE0, (long long)img2);
-    this->unkE0->vf6(true);
+    UIContainer_SetContent((long long*)this->upArrow, (long long)img2);
+    this->upArrow->vf6(true);
 
     alignas(16) __m128 r_c0f0 = kVec4_0_70_160_0;  // src: GUESS (low)
-    Struct_141616410_innerCtrl2* innerCtrl2 = (Struct_141616410_innerCtrl2*)this->unkE0->image3;  // src: GUESS (low)
+    Struct_141616410_innerCtrl2* innerCtrl2 = (Struct_141616410_innerCtrl2*)this->upArrow->image3;  // src: GUESS (low)
     if ((void**)innerCtrl2->unk00 == vtbl_141b59880) {
         innerCtrl2->left = 0;
         innerCtrl2->top = 0x428C0000;
@@ -489,14 +489,14 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     sortCallback.fn = (void*)&sub_141613ab0;
     sortCallback.obj = this;
     sortCallback.self = &sortCallback;
-    UI_Button3_AddCallback((char*)this->unkE0, &sortCallback);
+    UI_Button3_AddCallback((char*)this->upArrow, &sortCallback);
 
-    UI_Button3* btn2 = this->unkE0;  // src: GUESS (medium)
+    UI_Button3* btn2 = this->upArrow;  // src: GUESS (medium)
     if (*(void***)btn2 == vtbl_141b59cc8)
         btn2->visible = 0;
     else
         (*(void (**)(char*, bool))(*(void***)btn2 + 5))((char*)btn2, false);
 
-    this->unkE9 = 1;
+    this->isInputLocked = 1;
     *(uint64_t*)&this->unkEC = 0x3F4CCCCD;
 }

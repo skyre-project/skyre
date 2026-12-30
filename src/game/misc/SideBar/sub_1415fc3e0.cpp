@@ -103,8 +103,8 @@ struct StdString {
 extern "C" void sub_1415fc3e0(SideBar* self /* src: GUESS (high) */, const char* name /* src: GUESS (high) */) {
     SideBar* const sideBar = self;  // src: GUESS (medium)
     int index = 0;  // src: GUESS (medium)
-    char* end = (char*)sideBar->unk70;
-    char* begin = (char*)sideBar->unk68;
+    char* end = (char*)sideBar->itemsEnd;
+    char* begin = (char*)sideBar->itemsBegin;
     if ((end - begin) >> 3) {
         size_t offset = 0;  // src: GUESS (medium)
         do {
@@ -116,19 +116,19 @@ extern "C" void sub_1415fc3e0(SideBar* self /* src: GUESS (high) */, const char*
                 if (item->unk08 != 0) {
                     item->unk08 = 0;
                     if (index < 9)  // only the first nine slots are counted in unkC4
-                        --sideBar->unkC4;
+                        --sideBar->dividerRow;
                 }
             }
             ++index;
             offset += 8;
-            end = (char*)sideBar->unk70;
-            begin = (char*)sideBar->unk68;
+            end = (char*)sideBar->itemsEnd;
+            begin = (char*)sideBar->itemsBegin;
         } while ((uint64_t)(int64_t)index < (uint64_t)((end - begin) >> 3));
     }
 
     if ((uint64_t)(end - begin) < 8) {
         StdString tmp(name);  // src: GUESS (medium)
-        Struct_1415fc3e0_vec* vec = (Struct_1415fc3e0_vec*)&self->unkD0;  // src: GUESS (medium)
+        Struct_1415fc3e0_vec* vec = (Struct_1415fc3e0_vec*)&self->hiddenNamesBegin;  // src: GUESS (medium)
         Struct_1415fc3e0_last* last = (Struct_1415fc3e0_last*)vec->end;  // src: GUESS (medium)
         if ((char*)vec->capacityEnd != (char*)last) {
             _mm_storeu_si128((__m128i*)last, _mm_loadu_si128(&tmp.xmm0));

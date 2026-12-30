@@ -9,14 +9,14 @@ typedef void (*VoidFn)(void*);
 
 extern "C" void* sub_1413362c0(Struct_1412817b0* callback) {
     try {
-        VoidFn function = *(VoidFn*)&callback->unk88;
+        VoidFn function = *(VoidFn*)&callback->answerDeleter;
         if (function)
-            function(callback->unk80);
-        callback->unk80 = 0;
-        RetFn result = *(RetFn*)&callback->unk10;
+            function(callback->answer);
+        callback->answer = 0;
+        RetFn result = *(RetFn*)&callback->functionDeleter;
         if (result)
-            result = (RetFn)result(callback->unk08);
-        callback->unk08 = 0;
+            result = (RetFn)result(callback->function);
+        callback->function = 0;
         return (void*)result;
     } catch (...) {
         throw;

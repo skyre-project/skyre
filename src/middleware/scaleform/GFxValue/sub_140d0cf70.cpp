@@ -24,10 +24,10 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void* GFxCharacterHandle_ResolveCharacter(void* a, void* b);  // 140d37030
 
 extern "C" void* sub_140d0cf70(GASValue* self, GASEnvironment* environment) {
-    if (self->unk08) {
+    if (self->payload) {
         void* poot = ((void* (*)(char*))GASEnvironment_GetMovieRoot)((char*)environment);
-        if (GFxCharacterHandle_ResolveCharacter(self->unk08, poot))
-            return ((Struct_140d0cf70_unk08*)self->unk08)->unk18;
+        if (GFxCharacterHandle_ResolveCharacter(self->payload, poot))
+            return ((Struct_140d0cf70_unk08*)self->payload)->unk18;
     }
     return ((Struct_140d0cf70_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk10;
 }

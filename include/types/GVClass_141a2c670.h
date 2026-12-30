@@ -28,13 +28,13 @@ struct GVClass_141a2c670 {
     const GVClass_141a2c670_vtbl* vtbl;
     };
     unsigned char _pad_8[0x8];
-    int32_t unk10;                            // 10
+    int32_t refCount;                         // 10  // src: GUESS (confidence: medium) (low bits checked and lowered before release)
     unsigned char _pad_14[0xC];
     void* unk20;                              // 20
     unsigned char _pad_28[0x40];
-    void* unk68;                              // 68
-    void* unk70;                              // 70
-    void* unk78;                              // 78
+    void* log;                                // 68  // src: GUESS (confidence: medium) (log taken from the environment at construction)
+    void* elements;                           // 70  // src: GUESS (confidence: medium) (storage of the array, indexed for every element)
+    void* elementCount;                       // 78  // src: GUESS (confidence: medium) (loop limit over the elements, source of resize)
     void* unk80;                              // 80
     void* unk88;                              // 88
     int32_t unk90;                            // 90
@@ -44,11 +44,11 @@ struct GVClass_141a2c670 {
 
 static_assert(sizeof(GVClass_141a2c670) == 0x98, "GVClass_141a2c670 layout");
 static_assert(offsetof(GVClass_141a2c670, __vftable) == 0x00, "GVClass_141a2c670 layout");
-static_assert(offsetof(GVClass_141a2c670, unk10) == 0x10, "GVClass_141a2c670 layout");
+static_assert(offsetof(GVClass_141a2c670, refCount) == 0x10, "GVClass_141a2c670 layout");
 static_assert(offsetof(GVClass_141a2c670, unk20) == 0x20, "GVClass_141a2c670 layout");
-static_assert(offsetof(GVClass_141a2c670, unk68) == 0x68, "GVClass_141a2c670 layout");
-static_assert(offsetof(GVClass_141a2c670, unk70) == 0x70, "GVClass_141a2c670 layout");
-static_assert(offsetof(GVClass_141a2c670, unk78) == 0x78, "GVClass_141a2c670 layout");
+static_assert(offsetof(GVClass_141a2c670, log) == 0x68, "GVClass_141a2c670 layout");
+static_assert(offsetof(GVClass_141a2c670, elements) == 0x70, "GVClass_141a2c670 layout");
+static_assert(offsetof(GVClass_141a2c670, elementCount) == 0x78, "GVClass_141a2c670 layout");
 static_assert(offsetof(GVClass_141a2c670, unk80) == 0x80, "GVClass_141a2c670 layout");
 static_assert(offsetof(GVClass_141a2c670, unk88) == 0x88, "GVClass_141a2c670 layout");
 static_assert(offsetof(GVClass_141a2c670, unk90) == 0x90, "GVClass_141a2c670 layout");

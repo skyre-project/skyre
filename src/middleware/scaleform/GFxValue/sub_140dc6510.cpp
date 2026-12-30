@@ -34,11 +34,11 @@ extern "C" long long sub_140dc6510(long long objectBase /* src: GUESS (medium) *
     GASObject_ForEachChild_GC(objectBase, collector);
     GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unk70), (long long)collector);
     result = (Struct_140dc6510_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unk88), (long long)collector);
-    Struct_140dc6510_v5* nodeArray = (Struct_140dc6510_v5*)self->unkA0;
+    Struct_140dc6510_v5* nodeArray = (Struct_140dc6510_v5*)self->childObjects;
     if (nodeArray) {
         unsigned long long nodeCount = nodeArray->nodeCount;
         for (unsigned long long i = 0; i < nodeCount; ++i) {
-            result = (Struct_140dc6510_result*)((long long*)(*(char**)(self->unkA0)))[i];
+            result = (Struct_140dc6510_result*)((long long*)(*(char**)(self->childObjects)))[i];
             if (result) {
                 if ((--result->unk10 & 0x8000000u) == 0) {
                     result->unk18 = (long long)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;

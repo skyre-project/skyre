@@ -46,58 +46,58 @@ extern "C" void sub_1411c9310(Struct_14021eab0* pool /* src: GUESS (medium) */) 
     Struct_140218000* nextFree;  // src: GUESS (low) next block to free
     void* nextInChain;  // src: GUESS (low) next block in chain
     Struct_140218000* nextInChain2;  // src: GUESS (low) next block in chain
-    if (base->unk30) {
+    if (base->count) {
         do {
-            Struct_1411c9310_refObj* refObj = ((Struct_1411c9310_unk28*)base->unk28)->heldRef;  // src: GUESS (medium) refcounted owner
+            Struct_1411c9310_refObj* refObj = ((Struct_1411c9310_unk28*)base->readCursor)->heldRef;  // src: GUESS (medium) refcounted owner
             if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                 ((PolymorphicObject*)refObj)->DeletingDtor(1);
-            *(char**)&base->unk28 += 0x38;
-            Struct_140218000* cur = base->unk00;  // src: GUESS (medium) current block
+            *(char**)&base->readCursor += 0x38;
+            Struct_140218000* cur = base->headBlock;  // src: GUESS (medium) current block
             unsigned long long limit = (unsigned long long)&cur->unk7000;  // src: GUESS (medium) block end
-            if ((unsigned long long)base->unk28 < limit) {
+            if ((unsigned long long)base->readCursor < limit) {
                 nextFree = cur;
             } else {
                 nextFree = (Struct_140218000*)*(void**)limit;
-                if (cur == base->unk10) {
+                if (cur == base->tailBlock) {
                     base->unk20 = 0;
-                    base->unk28 = 0;
-                    base->unk08 = base;
-                    base->unk10 = 0;
+                    base->readCursor = 0;
+                    base->tailLink = base;
+                    base->tailBlock = 0;
                 } else {
-                    base->unk28 = nextFree;
+                    base->readCursor = nextFree;
                 }
                 Free_e3eb0(base, cur);
-                base->unk00 = nextFree;
+                base->headBlock = nextFree;
             }
-        } while (--base->unk30 != 0);
+        } while (--base->count != 0);
     } else {
-        nextFree = base->unk00;
+        nextFree = base->headBlock;
     }
     if (nextFree) {
         do {
             nextInChain = nextFree->unk7000;
-            if (nextFree == base->unk10) {
+            if (nextFree == base->tailBlock) {
                 base->unk20 = 0;
-                base->unk28 = 0;
-                base->unk08 = base;
-                base->unk10 = 0;
+                base->readCursor = 0;
+                base->tailLink = base;
+                base->tailBlock = 0;
             } else {
-                *(void**)&base->unk28 = nextInChain;
+                *(void**)&base->readCursor = nextInChain;
             }
             Free_e3eb0(base, nextFree);
-            *(void**)&base->unk00 = nextInChain;
+            *(void**)&base->headBlock = nextInChain;
             nextFree = (Struct_140218000*)nextInChain;
         } while (nextInChain);
     }
-    base->unk08 = base;
-    base->unk10 = 0;
+    base->tailLink = base;
+    base->tailBlock = 0;
     base->unk20 = 0;
-    base->unk28 = 0;
-    if (base->unk18) {
+    base->readCursor = 0;
+    if (base->freeBlocks) {
         do {
-            nextInChain2 = (Struct_140218000*)(*(void**)&base->unk18->unk7000);
-            Free_e3eb0(base, base->unk18);
-            base->unk18 = nextInChain2;
+            nextInChain2 = (Struct_140218000*)(*(void**)&base->freeBlocks->unk7000);
+            Free_e3eb0(base, base->freeBlocks);
+            base->freeBlocks = nextInChain2;
         } while (nextInChain2);
     }
 }

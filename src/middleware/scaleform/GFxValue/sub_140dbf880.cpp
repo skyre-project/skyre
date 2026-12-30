@@ -23,11 +23,11 @@ extern "C" void sub_140dbf880(Struct_140d0fdd0* gcObject /* src: GUESS (medium) 
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)gcObject, collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->unk70, (char*)collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->unk88, (char*)collector);
-    Struct_140dbf880_x* x = (Struct_140dbf880_x*)gcObject->unkA0;
+    Struct_140dbf880_x* x = (Struct_140dbf880_x*)gcObject->childObjects;
     if (x) {
         unsigned long long n = x->unk08;
         for (unsigned long long i = 0; i < n; ++i) {
-            char** arr = *(char***)(gcObject->unkA0);
+            char** arr = *(char***)(gcObject->childObjects);
             Struct_140dbf730* childObject = (Struct_140dbf730*)arr[i];
             if (childObject) {
                 unsigned* rc = &childObject->unk10;

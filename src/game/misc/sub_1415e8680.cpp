@@ -45,8 +45,8 @@ extern "C" __m128 sub_1415e8680(UI_Text3* self /* src: GUESS (high) */) {
     float& heightOut = o2_s[0];  // src: GUESS (low) (first float of o2_s, used on the else branch)
     {
         Blk blk;  // src: GUESS (medium) (refcounted handle block)
-        params[0] = self->unk98;
-        params[1] = self->unk9C;
+        params[0] = self->textColor;
+        params[1] = self->alignment;
         params[2] = self->unkA0;
         params[3] = self->unkA4;
         *(float*)&params[4] = self->fontSize;
@@ -58,14 +58,14 @@ extern "C" __m128 sub_1415e8680(UI_Text3* self /* src: GUESS (high) */) {
         blk.i4 = self->unkC8;
         blk.w = 0;
         float delta = self->right - self->left;  // src: GUESS (low) (difference of two floats)
-        if (self->unkE0) {
-            char* text = (char*)&self->unk78;  // src: GUESS (medium) (inline or heap string, SSO check at +0x90)
-            if (self->unk90 >= 0x10) text = *(char**)text;
+        if (self->isUpperCase) {
+            char* text = (char*)&self->upperText;  // src: GUESS (medium) (inline or heap string, SSO check at +0x90)
+            if (self->upperCaseTextCapacity >= 0x10) text = *(char**)text;
             MeasureTextExtent(*(char**)g_pGFxDrawTextManager, &widthOut, text, delta, params);
             result = widthOut;
         } else {
-            char* text = (char*)&self->unk58;  // src: GUESS (medium) (inline or heap string, SSO check at +0x70)
-            if (self->unk70 >= 0x10) text = *(char**)text;
+            char* text = (char*)&self->plainText;  // src: GUESS (medium) (inline or heap string, SSO check at +0x70)
+            if (self->textCapacity >= 0x10) text = *(char**)text;
             MeasureTextExtent(*(char**)g_pGFxDrawTextManager, o2_s, text, delta, params);
             result = heightOut;
         }

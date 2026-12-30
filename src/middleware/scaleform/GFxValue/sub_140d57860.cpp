@@ -91,7 +91,7 @@ extern "C" void sub_140d57860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     GASValue* res = fnCall->Result;
     GASValue_DropRefs((unsigned char*)res);
     res->T = 2;
-    *(unsigned char*)&res->unk08 = 0;
+    *(unsigned char*)&res->payload = 0;
 
     float mat2d[8];
     GFxMatrix2D_SetIdentity((unsigned long long*)mat2d);

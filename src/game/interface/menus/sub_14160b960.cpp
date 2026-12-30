@@ -44,7 +44,7 @@ extern "C" unsigned long long sub_14160b960(Struct_14160b960_self* self /* src: 
             void (*fn)(void*, long long) = *(void (**)(void*, long long))((char*)(*(void**)child) + 0x50);  // src: GUESS (medium)
             if ((void*)fn == (void*)&sub_1415e7590) {
                 // inlined sub_1415e7590 case: propagate arg to grandchildren
-                child->unk20 = arg;
+                child->viewport = arg;
                 int j = 0;  // src: GUESS (medium)
                 if (((long long)child->childrenEnd - (long long)child->childrenBegin) >> 3) {
                     long long off = 0;  // src: GUESS (medium)

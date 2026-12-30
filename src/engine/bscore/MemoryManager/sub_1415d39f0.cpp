@@ -13,23 +13,23 @@ extern "C" char* DAT_14369acb8;
 extern "C" long long sub_1415d39f0() {
     char* uiManager = g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium) global UI manager object; +0x88 is a state field
     if (((UI_Manager*)uiManager)->unk88 != 2) {
-        UI_page* firstChild = (UI_page*)((UI_Manager*)uiManager)->unk18;  // src: GUESS (low) child at +0x18
+        UI_page* firstChild = (UI_page*)((UI_Manager*)uiManager)->homePage;  // src: GUESS (low) child at +0x18
         if (*(void**)firstChild == (void*)UI_homePage_vftable)
             CreationsMenu_RebuildBottomBar(firstChild);
         else
             VCALL0((char*)firstChild);
-        VCALL0((*(char**)&((UI_Manager*)uiManager)->unk20));
-        VCALL0((*(char**)&((UI_Manager*)uiManager)->unk28));
-        UI_page* secondChild = (UI_page*)(*(char**)&((UI_Manager*)uiManager)->unk30);  // src: GUESS (low) child at +0x30
+        VCALL0((*(char**)&((UI_Manager*)uiManager)->searchResultsPage));
+        VCALL0((*(char**)&((UI_Manager*)uiManager)->searchPage));
+        UI_page* secondChild = (UI_page*)(*(char**)&((UI_Manager*)uiManager)->detailsPage);  // src: GUESS (low) child at +0x30
         if (*(void**)secondChild == (void*)UI_detailsPage_vftable)
             CreationsMenu_RebuildBottomBar(secondChild);
         else
             VCALL0((char*)secondChild);
-        VCALL0((*(char**)&((UI_Manager*)uiManager)->unk38));
-        VCALL0((*(char**)&((UI_Manager*)uiManager)->unk40));
-        VCALL0((*(char**)&((UI_Manager*)uiManager)->unk50));
-        VCALL0((*(char**)&((UI_Manager*)uiManager)->unk58));
+        VCALL0((*(char**)&((UI_Manager*)uiManager)->sideBar));
+        VCALL0((*(char**)&((UI_Manager*)uiManager)->loadOrderPage));
+        VCALL0((*(char**)&((UI_Manager*)uiManager)->archiveMenu));
+        VCALL0((*(char**)&((UI_Manager*)uiManager)->filterSideBar));
     }
-    char* tailObj = ((UI_Manager*)uiManager)->unk60;  // src: GUESS (low) object dispatched last
+    char* tailObj = ((UI_Manager*)uiManager)->optionsPage;  // src: GUESS (low) object dispatched last
     return (*(long long (**)(void*))(*(char**)tailObj + 0x88))(tailObj);
 }

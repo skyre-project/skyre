@@ -12,15 +12,15 @@
 struct Struct_14134b2f0 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[4208];             // 21FB8
-    unsigned long long unk23028;              // 23028
-    unsigned long long unk23030;              // 23030
+    unsigned char jsonWriter[4208];           // 21FB8  // src: GUESS (confidence: medium) (embedded writer that builds the request body)
+    unsigned long long callback;              // 23028  // src: GUESS (confidence: medium) (taken over from the callback argument)
+    unsigned long long callbackControl;       // 23030  // src: GUESS (confidence: low) (second half of the callback pair, its reference block)
     unsigned long long unk23038;              // 23038
 };
 
 static_assert(sizeof(Struct_14134b2f0) == 0x23040, "Struct_14134b2f0 layout");
 static_assert(offsetof(Struct_14134b2f0, unk00) == 0x00, "Struct_14134b2f0 layout");
-static_assert(offsetof(Struct_14134b2f0, unk21FB8) == 0x21FB8, "Struct_14134b2f0 layout");
-static_assert(offsetof(Struct_14134b2f0, unk23028) == 0x23028, "Struct_14134b2f0 layout");
-static_assert(offsetof(Struct_14134b2f0, unk23030) == 0x23030, "Struct_14134b2f0 layout");
+static_assert(offsetof(Struct_14134b2f0, jsonWriter) == 0x21FB8, "Struct_14134b2f0 layout");
+static_assert(offsetof(Struct_14134b2f0, callback) == 0x23028, "Struct_14134b2f0 layout");
+static_assert(offsetof(Struct_14134b2f0, callbackControl) == 0x23030, "Struct_14134b2f0 layout");
 static_assert(offsetof(Struct_14134b2f0, unk23038) == 0x23038, "Struct_14134b2f0 layout");

@@ -95,7 +95,7 @@ extern "C" void sub_140dcf330(GASFnCall* fnCall /* src: GUESS (medium) */) {
             GASValue_DropRefs(retVal);
         }
         retVal->T = 5;
-        retVal->unk08 = snode;
+        retVal->payload = snode;
         int rc = snode->RefCount;
         snode->RefCount = rc;
         if (rc == 0) {

@@ -13,12 +13,12 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void* sub_14137f7f0(Struct_14134dc00* self, int method /* src: GUESS (medium) */, void* address /* src: GUESS (medium) */, int a4, void** src /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, method, address, a4, a6, a7);
     self->unk00 = bnet_TitleStorageGetRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = src[0];
-    self->unk23030 = src[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = src[0];
+    self->callbackDeleter = src[1];
     src[0] = 0;
     src[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_7fd40((char*)self);
     const wchar_t* s = (const wchar_t*)wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&s);

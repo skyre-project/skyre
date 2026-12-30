@@ -2,5 +2,5 @@
 #include "types/UI_ScrollingList.h"
 
 extern "C" void sub_14161b2f0(UI_ScrollingList* self, float b) {
-    self->unk58 = b;
+    self->itemSpacing = b;
 }

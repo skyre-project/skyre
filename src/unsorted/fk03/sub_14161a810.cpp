@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_14161a810_elem) == 0x90, "Struct_14161a810_elem layo
 }
 
 extern "C" void* sub_14161a810(UI_ScrollingList* list /* src: GUESS (medium) */) {
-    void*** begin = (void***)list->unkA0;
-    void*** end = (void***)list->unkA8;
+    void*** begin = (void***)list->entriesBegin;
+    void*** end = (void***)list->entriesEnd;
     if (end - begin != 0) {
-        void** elem = begin[list->unk80];
+        void** elem = begin[list->selectedIndex];
         Struct_14161a810_elem* table = *(Struct_14161a810_elem**)elem;  // the object's table of functions
         return ((void* (*)(void*))table->unk88)(elem);
     }

@@ -14,10 +14,10 @@ extern "C" void sub_1413b1960(Struct_141328320* self /* src: GUESS (medium) */) 
     if (!self) return;
     try {
         self->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
-        void (*v)(void*) = *(void (**)(void*))(&self->unk23030);
-        if (v) v(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        void (*v)(void*) = *(void (**)(void*))(&self->callbackDeleter);
+        if (v) v(self->callback);
+        self->callback = 0;
+        bnet_TextBuffers_Clear((void**)&self->jsonWriter);
         bnet_Request_dtor_283c0((char*)self);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr) ((void (*)(char*))g_bnet_ModDetails_dtor_ptr)((char*)self);

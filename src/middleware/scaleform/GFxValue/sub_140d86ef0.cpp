@@ -69,7 +69,7 @@ extern "C" long long sub_140d86ef0(GASFnCall* fnCall) {
     if (resultValue->T >= 5u)
         GASValue_DropRefs(resultValue);
     resultValue->T = 5;
-    resultValue->unk08 = stringNode;
+    resultValue->payload = stringNode;
 
     {
         int unk10 = stringNode->RefCount;

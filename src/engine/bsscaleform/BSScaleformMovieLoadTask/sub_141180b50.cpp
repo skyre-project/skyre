@@ -28,19 +28,19 @@ struct Struct_140e0b610;
 
 // sub_141180b50: vtable-set teardown of object at a1; releases members, base dtor, optional free (a2&1)
 extern "C" GFxDrawTextImpl* sub_141180b50(GFxDrawTextImpl* self, unsigned int flags /* src: GUESS (medium) */) {
-    void* handle = self->unk38;  // src: GUESS (low)
+    void* handle = self->colorMatrix;  // src: GUESS (low)
     ((((Struct_141180b50_self*)self)->unk00)) = GFxDrawTextImpl_vftable_3;
     if (handle) {
         void* obj = GMemory_pGlobalHeap;  // src: GUESS (low)
         ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, handle);
-        (self->unk38) = 0;
+        (self->colorMatrix) = 0;
     }
     // releases the refcounted handle held at +0x68
-    GAutoPtr_GFxDrawTextImpl_UserRendererData_dtor(&self->unk68);
-    Opaque_141180b50_unk18Obj* unk18Obj = (Opaque_141180b50_unk18Obj*)(self->unk18);  // src: GUESS (low)
+    GAutoPtr_GFxDrawTextImpl_UserRendererData_dtor(&self->userRendererData);
+    Opaque_141180b50_unk18Obj* unk18Obj = (Opaque_141180b50_unk18Obj*)(self->docView);  // src: GUESS (low)
     if (unk18Obj)
         GRefCountNTSImpl_Release(unk18Obj);
-    Opaque_141180b50_unk10Obj* unk10Obj = (Opaque_141180b50_unk10Obj*)self->unk10;  // src: GUESS (low)
+    Opaque_141180b50_unk10Obj* unk10Obj = (Opaque_141180b50_unk10Obj*)self->drawTextManager;  // src: GUESS (low)
     if (unk10Obj)
         GRefCountNTSImpl_Release(unk10Obj);
     ((((Struct_141180b50_self*)self)->unk00)) = Scaleform_vftable_with_Destruct_80ae0;

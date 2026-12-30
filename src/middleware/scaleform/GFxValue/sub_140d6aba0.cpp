@@ -13,10 +13,10 @@ extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  //
 extern "C" GVClass_141a2c670* sub_140d6aba0(GVClass_141a2c670* self, long long* stringContext) {
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
     *(void**)self = GASArrayObject_vftable;
-    self->unk68 = 0;
+    self->log = 0;
     self->unk20 = GASArrayObject_vftable_GASObjectInterface;
-    self->unk70 = 0;
-    self->unk78 = 0;
+    self->elements = 0;
+    self->elementCount = 0;
     self->unk80 = 0;
     GStringLH_ctor_fd1b0(&self->unk88);
     self->unk90 = 0;

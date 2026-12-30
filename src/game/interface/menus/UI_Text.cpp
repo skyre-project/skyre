@@ -117,7 +117,7 @@ void UI_Text::Destruct_1415f4d50() noexcept {
     Struct_1415f4d50_blk* blk = (Struct_1415f4d50_blk*)(tag & 0xfffffffffffffffcULL);  // src: GUESS (medium) (pool block with refcount at +8)
     if (_InterlockedExchangeAdd((volatile long*)&blk->unk08, -1) == 1)
         ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[12])(GMemory_pGlobalHeap, blk);
-    StrFree((char*)&this->unk78);
-    StrFree((char*)&this->unk58);
+    StrFree((char*)&this->upperText);
+    StrFree((char*)&this->plainText);
     this->Destruct();
 }

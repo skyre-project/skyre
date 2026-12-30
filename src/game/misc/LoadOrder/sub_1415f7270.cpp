@@ -10,12 +10,12 @@ extern "C" long long sub_1415f7270(LoadOrder* self, char mode /* src: GUESS (low
     s64 ret;  // src: GUESS (low) fall-through value, left uninitialised as in the original
     // mode selects the unk98 path first
     if (mode)
-        return ScrollBar_StepForward((long long)self->unk98);
+        return ScrollBar_StepForward((long long)self->descriptionBox);
     // unk88 flag routes to the unk68 helper
-    if (self->unk88)
+    if (self->isMovingEntry)
         return LoadOrderBox_MoveSelectedEntryDown((long long)self->loadOrderBox);
     // unk70 == 0 triggers cleanup, then tail-calls the self-based helper
-    if (!self->unk70) {
+    if (!self->focusedPart) {
         LoadOrderBox_MoveFocusNext((long long)self->loadOrderBox);
         return self->RefreshModStateTags();
     }

@@ -55,10 +55,10 @@ extern "C" char sub_140dd8b90(GFxButtonCharacter* self) {
     char result = ((char (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetVisible)((char*)self);
     if (!result)
         return result;
-    unsigned tabFlags = *(unsigned int*)&self->unkE8 & 0x60;
+    unsigned tabFlags = *(unsigned int*)&self->stateFlags & 0x60;
     if (tabFlags)
         return tabFlags == 0x60;
-    GFxValueStorage* unkA8 = (GFxValueStorage*)self->unkA8;
+    GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
     if (!unkA8)
         return 1;
     char buffer[40];

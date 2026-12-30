@@ -5,15 +5,15 @@ typedef void* (*sub_141390920_fn)(void*);
 
 extern "C" void* sub_141390920(Struct_1412817b0* self /* src: GUESS (medium) */) {
     try {
-        sub_141390920_fn f = *(sub_141390920_fn*)&self->unk88;
+        sub_141390920_fn f = *(sub_141390920_fn*)&self->answerDeleter;
         if (f)
-            f(self->unk80);
-        self->unk80 = 0;
-        sub_141390920_fn g = *(sub_141390920_fn*)&self->unk10;
+            f(self->answer);
+        self->answer = 0;
+        sub_141390920_fn g = *(sub_141390920_fn*)&self->functionDeleter;
         void* r = 0;
         if (g)
-            r = g(self->unk08);
-        self->unk08 = 0;
+            r = g(self->function);
+        self->function = 0;
         return r;
     } catch (...) {
         throw;

@@ -62,7 +62,7 @@ static_assert(offsetof(Likes, left) == 0x0C, "Likes layout");
 static_assert(offsetof(Likes, top) == 0x10, "Likes layout");
 static_assert(offsetof(Likes, right) == 0x14, "Likes layout");
 static_assert(offsetof(Likes, bottom) == 0x18, "Likes layout");
-static_assert(offsetof(Likes, unk20) == 0x20, "Likes layout");
+static_assert(offsetof(Likes, viewport) == 0x20, "Likes layout");
 static_assert(offsetof(Likes, unk28) == 0x28, "Likes layout");
 static_assert(offsetof(Likes, button3) == 0x30, "Likes layout");
 static_assert(offsetof(Likes, childrenBegin) == 0x38, "Likes layout");

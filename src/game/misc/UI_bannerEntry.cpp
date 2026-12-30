@@ -241,7 +241,7 @@ struct BannerEntry : BaseWrap {
 // sub_1416264e0: renders UI elements and sub-components if viewport dimensions are within bounds
 void UI_bannerEntry::Render() {
     SKD_FN(1416264e0);
-    Struct_1416264e0* viewport = (Struct_1416264e0*)this->unk20;  // src: GUESS (low) viewport context at +0x20
+    Struct_1416264e0* viewport = (Struct_1416264e0*)this->viewport;  // src: GUESS (low) viewport context at +0x20
     if ((float)viewport->unk0C > this->unk7C)
         return;
     if (2160.0f < this->unk74)
@@ -252,8 +252,8 @@ void UI_bannerEntry::Render() {
         return;
 
     float scale = viewport->unk28;  // src: GUESS (medium)
-    float x = scale * this->unk80 * viewport->unk2C;  // src: GUESS (medium)
-    float y = scale * this->unk84;  // src: GUESS (medium)
+    float x = scale * this->centerX * viewport->unk2C;  // src: GUESS (medium)
+    float y = scale * this->centerY;  // src: GUESS (medium)
 
     Transform2D mat;  // src: GUESS (medium) 2D transform passed to the render vfunc
     *(uint64_t*)&mat.m00 = 0x3F800000ULL;
@@ -270,11 +270,11 @@ void UI_bannerEntry::Render() {
 
     (*(void (**)(void*, Transform2D*))(*(char**)g_pGRenderer + 0x78))(g_pGRenderer, &mat);
 
-    CallVFunc10(this->unkB8);
-    CallVFunc10(this->unkC8);
-    CallVFunc10(this->unkD0);
+    CallVFunc10(this->shadowImage);
+    CallVFunc10(this->pictureImage);
+    CallVFunc10(this->loadingImage);
     UIText_MeasureSelectedString_f50e0(this->unk148);
-    CallVFunc10(this->unk100);
+    CallVFunc10(this->officialIcon);
     CallVFunc10(this->unkF0);
     CallVFunc10(this->unk170);
 
@@ -294,13 +294,13 @@ void UI_bannerEntry::Render() {
         count = end - begin;
     }
 
-    CallVFunc10(this->unkE0);
-    CallVFunc10(this->unk90);
+    CallVFunc10(this->glowImage);
+    CallVFunc10(this->titleText);
     CallVFunc10(this->unk148);
 
-    if (this->unk145 != 0) {
+    if (this->isOnSale != 0) {
         CallVFunc10(this->unk168);
-        CallVFunc10(this->unkA0);
+        CallVFunc10(this->salePriceText);
     }
 
     FlushRenderState();
@@ -336,12 +336,12 @@ void UI_bannerEntry::SetSelected_141627670(bool selected /* src: GUESS (high) */
     SKD_FN(141627670);
     this->unk108 = selected;
 
-    ui::Tween& size = ui::TweenAt(&this->unk10C);  // src: GUESS (medium)
+    ui::Tween& size = ui::TweenAt(&this->highlight);  // src: GUESS (medium)
     const float wantedSize = selected ? 1.0f : 0.0f;  // src: GUESS (medium)
     if (wantedSize != size.to)
         size.MoveTo(wantedSize, 1, 0.15f);
 
-    ui::Tween& frame = ui::TweenAt(&this->unk128);  // src: GUESS (low)
+    ui::Tween& frame = ui::TweenAt(&this->glow);  // src: GUESS (low)
     if (selected)
         frame.MoveTo(1.0f, 2, 0.22f, 0.015000001f);
     else

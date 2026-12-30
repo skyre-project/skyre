@@ -254,31 +254,31 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
         lbl2->fontSize = 65.0f;
     }
 
-    if (lbl2->unk9C != 1) {
+    if (lbl2->alignment != 1) {
         DebugText* p = lbl2->debugText;
         if (p)
             GRefCountNTSImpl_Release(p);
         lbl2->debugText = nullptr;
-        lbl2->unk9C = 1;
+        lbl2->alignment = 1;
     }
 
     float height = lbl2->right - lbl2->left;
     float width_val;
-    if (lbl2->unkE0 != 0) {
-        void* str_p = &lbl2->unk78;
-        if ((u64)lbl2->unk90 >= 0x10)
+    if (lbl2->isUpperCase != 0) {
+        void* str_p = &lbl2->upperText;
+        if ((u64)lbl2->upperCaseTextCapacity >= 0x10)
             str_p = *(void**)str_p;
         float out1_s[2];  // sub_141182970 writes two floats
         float& out1 = out1_s[0];
-        MeasureTextExtent(g_pGFxDrawTextManager, out1_s, str_p, height, (const TC*)&lbl2->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, out1_s, str_p, height, (const TC*)&lbl2->textColor);
         width_val = out1;
     } else {
-        void* str_p = &lbl2->unk58;
-        if ((u64)lbl2->unk70 >= 0x10)
+        void* str_p = &lbl2->plainText;
+        if ((u64)lbl2->textCapacity >= 0x10)
             str_p = *(void**)str_p;
         float out2_s[2];  // sub_141182970 writes two floats
         float& out2 = out2_s[0];
-        MeasureTextExtent(g_pGFxDrawTextManager, out2_s, str_p, height, (const TC*)&lbl2->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, out2_s, str_p, height, (const TC*)&lbl2->textColor);
         width_val = out2;
     }
     *(float*)&this->unk68 = width_val;
@@ -335,18 +335,18 @@ tex1_done:
         container = nullptr;
     }
 
-    UI_Text3* old_child = container->unk68;
+    UI_Text3* old_child = container->label;
     if ((char*)old_child != (char*)lbl2) {
         if (old_child) {
             ((void (*)(void*, void*))(*(UI_Button3_vtbl**)container)->vfD)(container, old_child);  // retail: rdx = old child [obj+0x68]
-            UI_Text3* oldChildText = container->unk68;
+            UI_Text3* oldChildText = container->label;
             if (oldChildText) {
                 ((void (*)(void*, unsigned int))(*(UI_Text3_vtbl**)oldChildText)->vf0)(oldChildText, 1);
             }
         }
-        *(char**)&container->unk68 = (char*)lbl2;
+        *(char**)&container->label = (char*)lbl2;
         lbl2->vf9(container);
-        container->SetState(container->unk64);
+        container->SetState(container->state);
     }
 
     ((Struct_14161f520_container*)container)->unk5C = 0x42960000;
@@ -398,26 +398,26 @@ tex1_done:
             lbl3->debugText = nullptr;
             lbl3->fontSize = 130.0f;
         }
-        if (lbl3->unkD0 != 0xccff00ff) {
+        if (lbl3->drawColor != 0xccff00ff) {
             DebugText* p = lbl3->debugText;
             if (p)
                 GRefCountNTSImpl_Release(p);
             lbl3->debugText = nullptr;
-            lbl3->unkD0 = 0xccff00ff;
+            lbl3->drawColor = 0xccff00ff;
         }
-        if (lbl3->unk9C != 2) {
+        if (lbl3->alignment != 2) {
             DebugText* p = lbl3->debugText;
             if (p)
                 GRefCountNTSImpl_Release(p);
             lbl3->debugText = nullptr;
-            lbl3->unk9C = 2;
+            lbl3->alignment = 2;
         }
 
         Q16 warningRect;
         _mm_storeu_ps(&warningRect.x, kVec4_1300_40_2500_185);
         UI_Button3* btn3 = sub_141606f20(this, (void**)lbl3, &warningRect);
-        if (btn3->unk94 != 0xccff00ff) {
-            *(unsigned int*)&btn3->unk94 = 0xccff00ff;
+        if (btn3->highlightTextColor != 0xccff00ff) {
+            *(unsigned int*)&btn3->highlightTextColor = 0xccff00ff;
         }
         set_btn_color((char*)btn3, 0xccff00ff);
     }

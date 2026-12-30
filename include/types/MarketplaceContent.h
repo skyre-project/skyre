@@ -51,20 +51,20 @@ struct MarketplaceContent {
 
     // flat union member was: const MarketplaceContent_vtbl* vtbl;          // classhdr: vtable access
 
-    uint8_t unk08[24];                        // 08  std::uint8_t [0x18]
-    void* unk20;                              // 20
+    uint8_t contentId[24];                    // 08  std::uint8_t [0x18]  // src: GUESS (confidence: medium) (id of the creation, copied and released with the id functions)
+    void* contentIdText;                      // 20  // src: GUESS (confidence: low) (text part of the id, used to look the creation up)
     unsigned char _pad_28[0x8];
-    uint64_t unk30;                           // 30  std::uint64_t
+    uint64_t description;                     // 30  std::uint64_t  // src: GUESS (confidence: medium) (string shown as the description of the creation)
     uint32_t unk38;                           // 38  std::uint32_t
     unsigned char _pad_3C[0x4];
-    uint64_t unk40;                           // 40  std::uint64_t
+    uint64_t title;                           // 40  std::uint64_t  // src: GUESS (confidence: medium) (string shown as the title of the creation)
     uint32_t unk48;                           // 48  std::uint32_t
     unsigned char _pad_4C[0x4];
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
     clib::BSString unk58;                     // 58  BSString
     uint64_t unk68;                           // 68  std::uint64_t
-    uint64_t unk70;                           // 70  std::uint64_t  // src: SHAPE (gap member: 4 accesses in 3 functions, width from our code; no class evidence)
+    uint64_t totalSize;                       // 70  std::uint64_t  // src: SHAPE (gap member: 4 accesses in 3 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (size in bytes, for a bundle the sum of its parts)
     uint64_t unk78;                           // 78  std::uint64_t
     uint16_t unk80;                           // 80  std::uint16_t
     uint16_t unk82;                           // 82  std::uint16_t
@@ -72,8 +72,8 @@ struct MarketplaceContent {
     uint8_t unk88;                            // 88  std::uint8_t
     uint8_t unk89;                            // 89  std::uint8_t
     uint8_t unk8A;                            // 8A  std::uint8_t
-    uint8_t unk8B;                            // 8B  std::uint8_t
-    uint8_t unk8C;                            // 8C  std::uint8_t
+    uint8_t isOwned;                          // 8B  std::uint8_t  // src: GUESS (confidence: medium) (set together with the owned flag of the shown entry)
+    uint8_t isLoaded;                         // 8C  std::uint8_t  // src: GUESS (confidence: low) (set once the details were copied from an answer)
     uint8_t unk8D;                            // 8D  std::uint8_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
     uint8_t unk8E;                            // 8E  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unk8F;                            // 8F  std::uint8_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
@@ -82,14 +82,14 @@ struct MarketplaceContent {
     uint64_t unk98;                           // 98  std::uint64_t
     uint32_t unkA0;                           // A0  std::uint32_t
     unsigned char _pad_A4[0x4];
-    void* unkA8;                              // A8
-    void* unkB0;                              // B0
-    void* unkB8;                              // B8
-    void* unkC0;                              // C0
-    unsigned char unkC8[0x10];                         // C8  BSTArray<void>
-    uint32_t unkD8;                           // D8  std::uint32_t
+    void* previewImage;                       // A8  // src: GUESS (confidence: low) (shared picture, returned for names that end in P)
+    void* previewImageControl;                // B0  // src: GUESS (confidence: low) (reference count block of the shared preview picture)
+    void* bannerImage;                        // B8  // src: GUESS (confidence: low) (shared picture, returned for names that end in B)
+    void* bannerImageControl;                 // C0  // src: GUESS (confidence: low) (reference count block of the shared banner picture)
+    unsigned char screenshots[0x10];                   // C8  BSTArray<void>  // src: GUESS (confidence: low) (array of further shared pictures of the creation)
+    uint32_t screenshotCount;                 // D8  std::uint32_t  // src: GUESS (confidence: low) (number of further pictures, filled only when it is zero)
     unsigned char _pad_DC[0x4];
-    clib::BSTArray<void> unkE0;               // E0  BSTArray<void>
+    clib::BSTArray<void> bundleEntries;       // E0  BSTArray<void>  // src: GUESS (confidence: medium) (ids of the creations that belong to this bundle)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140586790
@@ -122,34 +122,34 @@ struct MarketplaceContent {
 };
 
 static_assert(sizeof(MarketplaceContent) == 0xF8, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unk08) == 0x08, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unk20) == 0x20, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unk30) == 0x30, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, contentId) == 0x08, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, contentIdText) == 0x20, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, description) == 0x30, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk38) == 0x38, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unk40) == 0x40, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, title) == 0x40, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk48) == 0x48, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk50) == 0x50, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk58) == 0x58, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk68) == 0x68, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unk70) == 0x70, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, totalSize) == 0x70, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk78) == 0x78, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk80) == 0x80, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk82) == 0x82, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk88) == 0x88, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk89) == 0x89, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk8A) == 0x8A, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unk8B) == 0x8B, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unk8C) == 0x8C, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, isOwned) == 0x8B, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, isLoaded) == 0x8C, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk8D) == 0x8D, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk8E) == 0x8E, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk8F) == 0x8F, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk90) == 0x90, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unk98) == 0x98, "MarketplaceContent layout");
 static_assert(offsetof(MarketplaceContent, unkA0) == 0xA0, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unkA8) == 0xA8, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unkB0) == 0xB0, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unkB8) == 0xB8, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unkC0) == 0xC0, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unkC8) == 0xC8, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unkD8) == 0xD8, "MarketplaceContent layout");
-static_assert(offsetof(MarketplaceContent, unkE0) == 0xE0, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, previewImage) == 0xA8, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, previewImageControl) == 0xB0, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, bannerImage) == 0xB8, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, bannerImageControl) == 0xC0, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, screenshots) == 0xC8, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, screenshotCount) == 0xD8, "MarketplaceContent layout");
+static_assert(offsetof(MarketplaceContent, bundleEntries) == 0xE0, "MarketplaceContent layout");

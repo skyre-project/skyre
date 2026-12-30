@@ -23,12 +23,12 @@ extern "C" char sub_140d0fdd0(Struct_140d0fdd0* self, GRefCountCollector_323* po
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk70, (char*)pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk88, (char*)pool);
-    Struct_140d0fdd0_arr* arr = (Struct_140d0fdd0_arr*)self->unkA0;
+    Struct_140d0fdd0_arr* arr = (Struct_140d0fdd0_arr*)self->childObjects;
     if (arr) {
         unsigned long long n = arr->unk08;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                char** base = *(char***)(self->unkA0);
+                char** base = *(char***)(self->childObjects);
                 Struct_140d0faf0* e = (Struct_140d0faf0*)base[i];
                 if (e) {
                     if ((--e->unk10 & 0x3FFFFFF) != 0) {

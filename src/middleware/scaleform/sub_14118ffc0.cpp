@@ -5,6 +5,6 @@
 #include "d3d11_slots.h"
 
 extern "C" long long sub_14118ffc0(GVClass_141ab7768* renderer /* src: GUESS (medium) */) {
-    void* obj = renderer->unk498;
-    return ((long long (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->UpdateSubresource)(obj, renderer->unk1B8, 0, 0, &renderer->unk1C0, 0, 0);
+    void* obj = renderer->deviceContext;
+    return ((long long (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->UpdateSubresource)(obj, renderer->vertexConstantBuffer, 0, 0, &renderer->vertexConstants, 0, 0);
 }

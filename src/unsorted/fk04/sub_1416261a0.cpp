@@ -9,7 +9,7 @@ extern "C" void sub_1416261a0(ViewAllEntry* self, bool active /* src: GUESS (low
     float target1 = active ? 1.0f : 0.0f;
 
     if (target1 != self->unk114) {
-        float cur1 = self->unk10C;
+        float cur1 = self->highlight;
         float dur1 = 0.15f;
         float val1;
         if (cur1 == target1) {
@@ -19,14 +19,14 @@ extern "C" void sub_1416261a0(ViewAllEntry* self, bool active /* src: GUESS (low
             val1 = cur1;
         }
         self->unk11C = dur1;
-        self->unk10C = val1;
+        self->highlight = val1;
         self->unk110 = cur1;
         self->unk114 = target1;
         self->unk118 = 1;
         *(uint64_t*)&self->unk120 = 0;
     }
 
-    float cur2 = self->unk128;
+    float cur2 = self->glow;
     float target2;
     float dur2;
     float delay2;
@@ -53,7 +53,7 @@ extern "C" void sub_1416261a0(ViewAllEntry* self, bool active /* src: GUESS (low
         }
     }
 
-    self->unk128 = val2;
+    self->glow = val2;
     self->unk12C = cur2;
     *(float*)&self->unk130 = target2;
     self->unk134 = 2;

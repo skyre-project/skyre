@@ -10,15 +10,15 @@ extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d79810(Struct_140d271d0* self, GString* string) {
-    unsigned int idx = self->unk4C;
-    int avail = self->unk50 - (int)idx;
-    self->unk29 = 0;
+    unsigned int idx = self->bufferPosition;
+    int avail = self->bufferedSize - (int)idx;
+    self->unusedBitCount = 0;
     if (avail < 1) {
         GFxStream_PopulateBuffer(self, 1);
-        idx = self->unk4C;
+        idx = self->bufferPosition;
     }
-    unsigned char ch = *(unsigned char*)((char*)self->unk60 + idx);
-    self->unk4C = idx + 1;
+    unsigned char ch = *(unsigned char*)((char*)self->buffer + idx);
+    self->bufferPosition = idx + 1;
     if (ch) {
         void* stringPair[2];
         stringPair[0] = DAT_141a2dac0;

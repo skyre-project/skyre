@@ -72,7 +72,7 @@ extern "C" char sub_140dd8690(GFxButtonCharacter* self, int member, unsigned cha
         if (member == 0x45) {
             Struct_140dd8690_o* o = (Struct_140dd8690_o*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
             if (o->globalContext->unk558 == 1) {
-                unsigned char isEnabled = (*(unsigned int*)&self->unkE8 >> 11) & 1;
+                unsigned char isEnabled = (*(unsigned int*)&self->stateFlags >> 11) & 1;
                 GASValue_DropRefs(out);
                 *out = 2;
                 out[8] = isEnabled;
@@ -84,7 +84,7 @@ extern "C" char sub_140dd8690(GFxButtonCharacter* self, int member, unsigned cha
     Struct_140dd8690_o2* o2 = (Struct_140dd8690_o2*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
     if (o2->swfVersion < 8)
         return 0;
-    if (self->unk118) {
+    if (self->scaleGrid) {
         Struct_140dd8690_v9* environment = (Struct_140dd8690_v9*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
         char* obj = environment->globalContext->unk520;
         char* rectBuffer = (*(char* (**)(char*, int, int))(*(char**)obj + 0x50))(obj, 0x68, 0);
@@ -93,7 +93,7 @@ extern "C" char sub_140dd8690(GFxButtonCharacter* self, int member, unsigned cha
             rectangleObject = (Struct_140dd8690_v11*)GASRectangleObject_ctor(rectBuffer, (char*)environment);
         else
             rectangleObject = 0;
-        float* p = (float*)self->unk118;
+        float* p = (float*)self->scaleGrid;
         float top = p[1];
         float left = p[0] / 20.0f;
         float right = (p[0] + p[2]) / 20.0f;

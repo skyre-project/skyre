@@ -14,13 +14,13 @@ extern "C" void bnet_Request_AddAgentHeader_4ffd0(void* self);  // 14134ffd0
 extern "C" char* sub_141357580(Struct_14134dc00* self, int requestId /* src: GUESS (medium) */, void* a3, int a4, const wchar_t* callbackRef /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, requestId, a3, a4, a6, a7);
     self->unk00 = bnet_Mods_ContentRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
     const wchar_t* copy = callbackRef;
-    self->unk23028 = *(void**)copy;
-    self->unk23030 = *((void**)copy + 1);
+    self->callback = *(void**)copy;
+    self->callbackDeleter = *((void**)copy + 1);
     *(void**)copy = 0;
     *((void**)copy + 1) = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_4ffd0(self);
     callbackRef = (const wchar_t*)wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&callbackRef);

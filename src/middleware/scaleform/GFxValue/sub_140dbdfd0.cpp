@@ -71,7 +71,7 @@ extern "C" void sub_140dbdfd0(GASFnCall* fnCall, GASFnCall* unusedArg /* src: GU
         GASValue* result = fnCall->Result;
         GASValue_DropRefs((unsigned char*)result);
         result->T = 2;
-        *(unsigned char*)&result->unk08 = isBitSetAtOffset;
+        *(unsigned char*)&result->payload = isBitSetAtOffset;
     } else {
         GASEnvironment_LogScriptError((char*)fnCall->Env, "Error: KeyIsDown needs one Argument (the key code)\n", pfmt, formatArgs);
     }

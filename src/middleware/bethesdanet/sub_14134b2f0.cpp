@@ -72,9 +72,9 @@ extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* sessi
     bnet_Request_ctor_d39a0(self, 0xA, arg, 0, 0, 0);
 
     self->unk00 = bnet_Mods_CollectionMediaRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
-    (self->unk23028) = callback[0];
-    (self->unk23030) = callback[1];
+    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->jsonWriter));
+    (self->callback) = callback[0];
+    (self->callbackControl) = callback[1];
     callback[0] = 0;
     callback[1] = 0;
     (self->unk23038) = 0;

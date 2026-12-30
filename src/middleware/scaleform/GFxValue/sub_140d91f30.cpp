@@ -24,7 +24,7 @@ static_assert(offsetof(CompositionString, text) == 0x28 && offsetof(TextDocView,
 extern "C" size_t GetWideStringLength_40870(const void* text);  // 140e40870: the length of a wide string
 
 extern "C" size_t sub_140d91f30(const GFxEditTextCharacter* self) {
-    const TextEditorKit* editorKit = ((TextDocView*)self->unk118)->editorKit;
+    const TextEditorKit* editorKit = ((TextDocView*)self->textDocView)->editorKit;
     if (!editorKit)
         return 0;
     CompositionString* composition = editorKit->composition;

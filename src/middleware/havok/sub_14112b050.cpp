@@ -13,21 +13,21 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a70
 
 extern "C" void** sub_14112b050(hkpMoppCodeGenerator* self) {
-    void* p = self->unk18;
+    void* p = self->codeBuffer;
     (*(void**)self) = hkpMoppCodeGenerator_vftable;
     if (p) {
         hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator_SizedHeaderFree(v->heap, p);
     }
-    int n = self->unk2C;
+    int n = self->jumpCommandCapacity;
     self->unk28 = 0;
     if (n >= 0) {
         hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
         unsigned sz = ((unsigned)n & 0x3fffffff) << 3;
-        obj->bufFree(self->unk20, sz);
+        obj->bufFree(self->jumpCommands, sz);
     }
-    self->unk20 = 0;
-    self->unk2C = 0x80000000;
+    self->jumpCommands = 0;
+    self->jumpCommandCapacity = 0x80000000;
     (*(void**)self) = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

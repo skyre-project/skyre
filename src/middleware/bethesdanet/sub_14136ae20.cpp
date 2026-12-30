@@ -62,16 +62,16 @@ extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** session /* src: GU
 
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2UploadInitiate, 1, 0, 0);
     self->unk00 = bnet_Mods_StartUploadRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
+    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->jsonWriter));
 
     {
         void** src = (void**)callback;
-        self->unk23028 = src[0];
-        self->unk23030 = src[1];
+        self->callback = src[0];
+        self->callbackDeleter = src[1];
         src[0] = 0;
         src[1] = 0;
     }
-    self->unk23038 = 0;
+    self->error = 0;
 
     bnet_Request_AddAgentHeader_6b0f0(self);
     callback = wstr_ApplicationJson;

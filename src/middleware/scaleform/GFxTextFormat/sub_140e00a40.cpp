@@ -12,9 +12,9 @@ extern "C" __int64 sub_140e00a40(GFxTextFormatRecord* self /* src: GUESS (high) 
     // -1 means the caller did not supply a length, so measure the wide string.
     if (nameLength == 0xFFFFFFFFFFFFFFFFULL)
         size = crt_wcslen(movieName);
-    GString_Clear((unsigned long long*)&(*(void**)&self->unk18));
-    GString_AppendString_fde30(&(*(void**)&self->unk18), movieName, size);
+    GString_Clear((unsigned long long*)&(*(void**)&self->url));
+    GString_AppendString_fde30(&(*(void**)&self->url), movieName, size);
     // +0x42 lies in the unmapped padding of the layout, so it is addressed by offset.
-    self->unk42 |= 0x100;
+    self->presentMask |= 0x100;
     return 0x100;
 }

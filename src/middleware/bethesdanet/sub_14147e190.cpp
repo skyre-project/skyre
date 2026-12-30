@@ -22,24 +22,24 @@ extern "C" void sub_14147e190(Struct_14147db50* self) {
         self->unk18 = bnet_SecureSocket_ConnectOp_vftable_for_IJobCollection;
         self->unk120 = bnet_SecureSocket_ConnectOp_vftable_for_Observable;
         bnet_Subscription_Detach((char*)&self->unk120);
-        void (*f)(void*) = *(void (**)(void*))(&self->unk248);
+        void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (f)
-            f(self->unk240);
-        self->unk240 = 0;
-        std_shared_ptr_dtor_84e80((void**)&self->unk228);
-        void* buffer = self->unk170;
+            f(self->callback);
+        self->callback = 0;
+        std_shared_ptr_dtor_84e80((void**)&self->connectTaskOwner);
+        void* buffer = self->hostTextBegin;
         if (buffer) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     g_bnet_ModDetails_dtor_ptr(buffer);
             }
-            self->unk170 = 0;
-            self->unk178 = 0;
-            self->unk180 = 0;
+            self->hostTextBegin = 0;
+            self->hostTextLast = 0;
+            self->hostTextEnd = 0;
         }
         self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
         bnet_Subscription_Detach((char*)&self->unk120);
-        CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
+        CRT_EHVectorDestructorIterator(&self->jobBuffers, 0x18, 2, std_vector_dtor_0a340);
         self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)self);
         if (g_bnet_ModDetails_dtor_pItem) {

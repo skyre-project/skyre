@@ -92,7 +92,7 @@ extern "C" char sub_140d19760(GASFnCall* fnCall /* src: GUESS (medium) */) {
         if (resultValue->T >= 5)
             GASValue_DropRefs(resultValue);
         resultValue->T = 5;
-        resultValue->unk08 = stringNode;
+        resultValue->payload = stringNode;
         unk10 = stringNode->RefCount;
         stringNode->RefCount = unk10;
         if (!unk10)

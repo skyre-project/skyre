@@ -6,14 +6,14 @@ typedef void* (*CbFn)(void*);
 extern "C" void* sub_1412c8480(Struct_1412817b0* p) {
     void* r = 0;
     try {
-        CbFn f = *(CbFn*)&p->unk88;
+        CbFn f = *(CbFn*)&p->answerDeleter;
         if (f)
-            f(p->unk80);
-        p->unk80 = 0;
-        CbFn g = *(CbFn*)&p->unk10;
+            f(p->answer);
+        p->answer = 0;
+        CbFn g = *(CbFn*)&p->functionDeleter;
         if (g)
-            r = g(p->unk08);
-        p->unk08 = 0;
+            r = g(p->function);
+        p->function = 0;
     } catch (...) {
         throw;
     }

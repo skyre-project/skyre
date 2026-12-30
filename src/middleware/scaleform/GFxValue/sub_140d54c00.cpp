@@ -223,26 +223,26 @@ LABEL_43:
     self->PixelScale = initialScale;
     {
         float visibleFrameRectTop = -self->VisibleFrameRect_Top;
-        *(float*)&self->unkF0 = -self->VisibleFrameRect;
-        self->unkFC = visibleFrameRectTop;
+        *(float*)&self->viewportTranslateX = -self->VisibleFrameRect;
+        self->viewportTranslateY = visibleFrameRectTop;
         self->ViewportMatrix_M_ = 0x3F800000;
         *(unsigned*)&((Struct_140d54c00_a1*)self)->viewportShearX = 0;
-        *(unsigned int*)&self->unkF8 = 0x3F800000;
+        *(unsigned int*)&self->viewportScaleY = 0x3F800000;
         float viewportScaleY = (float)self->Viewport_Height / (self->VisibleFrameRect_Bottom - self->VisibleFrameRect_Top);
         float viewportScaleX = (float)self->Viewport_Width / (self->VisibleFrameRect_Right - self->VisibleFrameRect);
-        self->unkF8 = viewportScaleY * self->unkF8;
+        self->viewportScaleY = viewportScaleY * self->viewportScaleY;
         *(float*)&self->ViewportMatrix_M_ = viewportScaleX;
         float unkEC = viewportScaleX * ((Struct_140d54c00_a1*)self)->viewportShearY;
-        float scaledShearX = viewportScaleX * *(float*)&self->unkF0;
+        float scaledShearX = viewportScaleX * *(float*)&self->viewportTranslateX;
         ((Struct_140d54c00_a1*)self)->viewportShearY = unkEC;
         float unkF4 = viewportScaleY * ((Struct_140d54c00_a1*)self)->viewportShearX;
-        float product = viewportScaleY * self->unkFC;
+        float product = viewportScaleY * self->viewportTranslateY;
         ((Struct_140d54c00_a1*)self)->viewportShearX = unkF4;
-        *(float*)&self->unkF0 = scaledShearX;
-        self->unkFC = product;
+        *(float*)&self->viewportTranslateX = scaledShearX;
+        self->viewportTranslateY = product;
         float sum = (float)self->Viewport_Left + scaledShearX;
-        self->unkFC = (float)self->Viewport_Top + self->unkFC;
-        *(float*)&self->unkF0 = sum;
+        self->viewportTranslateY = (float)self->Viewport_Top + self->viewportTranslateY;
+        *(float*)&self->viewportTranslateX = sum;
     }
     if (visibleFrameRect != self->VisibleFrameRect || unkD0 != self->VisibleFrameRect_Right || unkCC != self->VisibleFrameRect_Top ||
         unkD4 != self->VisibleFrameRect_Bottom || viewOffsetX != self->ViewOffsetX || viewOffsetY != self->ViewOffsetY ||

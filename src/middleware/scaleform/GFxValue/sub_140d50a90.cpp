@@ -6,7 +6,7 @@
 extern "C" __int64 GFxKeyboardState_ResetState(void* p);  // 140ded560
 
 extern "C" __int64 sub_140d50a90(GFxMovieRoot* self) {
-    char* unkA80 = (char*)&self->unkA80;
+    char* unkA80 = (char*)&self->keyboardStates;
     __int64 remaining = 4;
     __int64 result;
     do {

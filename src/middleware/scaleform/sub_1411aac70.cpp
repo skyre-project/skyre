@@ -59,9 +59,9 @@ extern "C" void sub_1411aac70(Struct_141196a30* png, PngInfoStruct* info, unsign
         (0x19 < (unsigned char)(name->unk03 + 0xbf) && 0x19 < (unsigned char)(name->unk03 + 0x9f))) {
         png_chunk_warning(png, "invalid chunk type");
     }
-    if ((name->unk00 & 0x20) == 0 && png_handle_as_unknown(png, name) != 3 && *(long long*)&png->unk3F0 == 0)
+    if ((name->unk00 & 0x20) == 0 && png_handle_as_unknown(png, name) != 3 && *(long long*)&png->userChunkHandler == 0)
         png_chunk_warning(png, "unknown critical chunk");
-    if ((png->unk150 & 0x8000) != 0 || *(long long*)&png->unk3F0 != 0) {
+    if ((png->stateFlags & 0x8000) != 0 || *(long long*)&png->userChunkHandler != 0) {
         unsigned char* p = (unsigned char*)name;
         unsigned char b;
         do {
@@ -74,7 +74,7 @@ extern "C" void sub_1411aac70(Struct_141196a30* png, PngInfoStruct* info, unsign
         ((Struct_1411aac70_png_b*)png)->chunkSize = len;
         png_read_data_a18c0(png, d, len);
         png_calculate_crc(png, d, len);
-        if (*(void**)&png->unk3F0 != 0) {
+        if (*(void**)&png->userChunkHandler != 0) {
             typedef int (*UserChunkFn)(void*, void*);
             int r = F_(UserChunkFn, png, 0x3f0)(png, ((Struct_1411aac70_png*)png)->chunkName);
             if (r < 0)

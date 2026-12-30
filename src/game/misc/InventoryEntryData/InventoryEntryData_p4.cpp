@@ -39,10 +39,10 @@ BaseExtraList* InventoryEntryData::GetWornExtra(char flag /* src: GUESS (medium)
     BaseExtraList* result = 0;  // src: GUESS (medium) first matching form [retyped result -> BaseExtraList: GUESS (confidence: low), read off the code]
     for (;;) {
         if (node == 0) break;
-        BaseExtraList* form = (BaseExtraList*)(node->unk00);  // src: GUESS (medium) list item at offset 0
+        BaseExtraList* form = (BaseExtraList*)(node->extraList);  // src: GUESS (medium) list item at offset 0
         if (form == 0) break;
         char matches = ((ExtraDataList*)form)->IsWorn(0, flag);  // src: GUESS (medium) predicate result
-        node = node->unk08;
+        node = node->next;
         result = matches ? form : result;
         if (result != 0) break;
     }

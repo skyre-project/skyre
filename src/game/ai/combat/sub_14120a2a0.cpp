@@ -60,9 +60,9 @@ extern "C" unsigned sub_14120a2a0(Struct_141204a20* self /* src: GUESS (medium) 
     Opaque_14120a2a0_h2* hold = (Opaque_14120a2a0_h2*)objPtr->hold;  // src: GUESS (medium)
     if (hold) _InterlockedIncrement((volatile long*)&((BSPathingDoor*)hold)->_refCount);
     float x = pos[0], y = pos[1], z = pos[2];  // src: GUESS (medium)
-    Struct_14120a2a0_arr* arr = (Struct_14120a2a0_arr*)&self->unk08;  // src: GUESS (medium)
+    Struct_14120a2a0_arr* arr = (Struct_14120a2a0_arr*)&self->virtualNodeCapacity;  // src: GUESS (medium)
     AllocF f = {vtbl_1418defb8, (char*)arr};  // src: GUESS (medium)
-    unsigned idx = BSTArrayBase_AddUninitialized(&self->unk80, &f, arr->capacity & 0x7fffffffu, 0x38);  // src: GUESS (medium)
+    unsigned idx = BSTArrayBase_AddUninitialized(&self->virtualNodeCount, &f, arr->capacity & 0x7fffffffu, 0x38);  // src: GUESS (medium)
     f.vt = vtbl_1417e1408;
     if (idx != 0xffffffffu) {
         Opaque_14120a2a0_h2* holdCopy = hold;  // src: GUESS (medium)

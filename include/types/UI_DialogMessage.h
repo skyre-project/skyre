@@ -55,7 +55,7 @@ static_assert(offsetof(UI_DialogMessage, left) == 0x0C, "UI_DialogMessage layout
 static_assert(offsetof(UI_DialogMessage, top) == 0x10, "UI_DialogMessage layout");
 static_assert(offsetof(UI_DialogMessage, right) == 0x14, "UI_DialogMessage layout");
 static_assert(offsetof(UI_DialogMessage, bottom) == 0x18, "UI_DialogMessage layout");
-static_assert(offsetof(UI_DialogMessage, unk20) == 0x20, "UI_DialogMessage layout");
+static_assert(offsetof(UI_DialogMessage, viewport) == 0x20, "UI_DialogMessage layout");
 static_assert(offsetof(UI_DialogMessage, unk28) == 0x28, "UI_DialogMessage layout");
 static_assert(offsetof(UI_DialogMessage, button3) == 0x30, "UI_DialogMessage layout");
 static_assert(offsetof(UI_DialogMessage, childrenBegin) == 0x38, "UI_DialogMessage layout");

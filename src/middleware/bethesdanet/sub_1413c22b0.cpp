@@ -8,10 +8,10 @@ extern "C" char DAT_141b07f28[];
 
 extern "C" void sub_1413c22b0(Struct_141328320* self /* src: GUESS (high) */) {
     self->unk00 = bnet_Account_ExtServiceRetrieveAccountRequest_Base_vftable;
-    void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)
-        fn(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        fn(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     return bnet_Request_dtor_283c0((char*)self);
 }

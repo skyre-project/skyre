@@ -56,13 +56,13 @@ extern "C" char DAT_141836cb0[];  // "false"
 extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* sessionPair /* src: GUESS (medium) */, unsigned long long creditAmount /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */, Flags* globalFlag /* src: GUESS (medium) */, SharedPtr* source /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x13, "/wallet/serverless/credit", 1, 0, 0);
     self->unk00 = bnet_Wallet_ServerlessRequest_Base_vftable;
-    char* json = (char*)&self->unk21FB8;
+    char* json = (char*)&self->jsonWriter;
     JsonWriter_ctor_ffec0(json);
-    self->unk23028 = source->ptr;
-    self->unk23030 = source->ctl;
+    self->callback = source->ptr;
+    self->callbackDeleter = source->ctl;
     source->ptr = 0;
     source->ctl = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_a2e00(self);
     const wchar_t* ct = L"application/json";
     bnet_Request_AddHeader_49740(self, L"Accept", &ct);

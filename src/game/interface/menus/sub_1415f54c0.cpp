@@ -30,7 +30,7 @@ __declspec(align(16)) const SizeCap kInit = {0, 0xf};
 }
 
 extern "C" void sub_1415f54c0(UI_Text* self, const char* newValue /* src: GUESS (high) */) {
-    Str* member = (Str*)&self->unk58;  // src: GUESS (high) -- std::string member at +0x58
+    Str* member = (Str*)&self->plainText;  // src: GUESS (high) -- std::string member at +0x58
     const char* cur = (const char*)member;  // src: GUESS (medium) -- walks the current characters
     if (member->cap >= 16) cur = member->ptr;
     long long diff = newValue - cur;  // src: GUESS (medium) -- offset from current to new string
@@ -67,5 +67,5 @@ extern "C" void sub_1415f54c0(UI_Text* self, const char* newValue /* src: GUESS 
             operator_delete_sized(block, blockBytes);
         }
     }
-    if (self->unkE0) BSStringUtil_ToUpperUTF8(member, &self->unk78);  // notify change callback
+    if (self->isUpperCase) BSStringUtil_ToUpperUTF8(member, &self->upperText);  // notify change callback
 }

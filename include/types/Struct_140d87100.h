@@ -11,13 +11,13 @@
 
 struct Struct_140d87100 {
     unsigned char _pad_0[0x8];
-    Struct_140d87100* unk08;                  // 08
-    uint32_t unk10;                           // 10  std::uint32_t
+    Struct_140d87100* next;                   // 08  // src: GUESS (confidence: medium) (set to the following node when linked into the collector list)
+    uint32_t refCount;                        // 10  std::uint32_t  // src: GUESS (confidence: medium) (reference count in the low bits, collector marks above)
     unsigned char _pad_14[0x4];
-    Struct_140d87100* unk18;                  // 18
+    Struct_140d87100* prev;                   // 18  // src: GUESS (confidence: medium) (set to the preceding node when linked into the collector list)
 };
 
 static_assert(sizeof(Struct_140d87100) == 0x20, "Struct_140d87100 layout");
-static_assert(offsetof(Struct_140d87100, unk08) == 0x08, "Struct_140d87100 layout");
-static_assert(offsetof(Struct_140d87100, unk10) == 0x10, "Struct_140d87100 layout");
-static_assert(offsetof(Struct_140d87100, unk18) == 0x18, "Struct_140d87100 layout");
+static_assert(offsetof(Struct_140d87100, next) == 0x08, "Struct_140d87100 layout");
+static_assert(offsetof(Struct_140d87100, refCount) == 0x10, "Struct_140d87100 layout");
+static_assert(offsetof(Struct_140d87100, prev) == 0x18, "Struct_140d87100 layout");

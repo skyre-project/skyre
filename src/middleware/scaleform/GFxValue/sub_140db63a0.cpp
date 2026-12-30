@@ -53,11 +53,11 @@ extern "C" char sub_140db63a0(GASFnCall* fnCall) {
             char unk08 = GASValue_ToBool((char*)argumentSlot, (long long)fnCall->Env);
             resultValue = fnCall->Result;
             result = ((char (*)(unsigned char*))GASValue_DropRefs)((unsigned char*)resultValue);
-            *(char*)&resultValue->unk08 = unk08;
+            *(char*)&resultValue->payload = unk08;
         } else {
             resultValue = fnCall->Result;
             result = ((char (*)(unsigned char*))GASValue_DropRefs)((unsigned char*)resultValue);
-            *(char*)&resultValue->unk08 = 0;
+            *(char*)&resultValue->payload = 0;
         }
         resultValue->T = 2;
         return result;

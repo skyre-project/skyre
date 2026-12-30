@@ -82,9 +82,9 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* sessi
         arg = (void*)url->heapText;
     bnet_Request_ctor_d39a0(self, 0xA, arg, 2, 0, 0);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = callback[0];
-    self->unk23030 = callback[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = callback[0];
+    self->callbackControl = callback[1];
     callback[0] = 0;
     callback[1] = 0;
     self->unk23038 = 0;
@@ -121,7 +121,7 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* sessi
     userSession[1] = session[1];
     bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    WritePreferenceRequest(parameter, &self->unk21FB8);
+    WritePreferenceRequest(parameter, &self->jsonWriter);
     controlBlock = (volatile long*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {

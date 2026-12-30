@@ -26,7 +26,7 @@ extern "C" int sub_140db9f20(GASFnCall* fnCall /* src: GUESS (medium) */) {
         double weekday = r;
         if (resultValue->T >= 5)
             GASValue_DropRefs((unsigned char*)resultValue);
-        *(double*)&resultValue->unk08 = weekday;
+        *(double*)&resultValue->payload = weekday;
         resultValue->T = 3;
         return (char)weekOffset;
     }

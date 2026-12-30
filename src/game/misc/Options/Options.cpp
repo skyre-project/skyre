@@ -170,7 +170,7 @@ char Options::HitTestButtons(float* pos /* src: GUESS (medium) */, Opaque_141603
     }
     // No button consumed the hit: fall back to the UI_bottomBar element.
     {
-        UI_bottomBar* bottomBar = (UI_bottomBar*)this->unk58;  // src: GUESS (medium) UI_bottomBar
+        UI_bottomBar* bottomBar = (UI_bottomBar*)this->bottomBar;  // src: GUESS (medium) UI_bottomBar
         if (*(void**)bottomBar == (void*)UI_bottomBar_vftable) {
             I_bottomBar_ResetButtonComponentModes((char*)bottomBar);
             float px = pos[0];  // src: GUESS (low) x of query point
@@ -300,7 +300,7 @@ unsigned long long Options::Update() {
     child = this->unk88;
     (*(void (**)(void*))(*(char**)child + 0x10))(child);
 
-    Struct_1416042e0_owner* owner = (Struct_1416042e0_owner*)this->unk58;  // src: GUESS (low)
+    Struct_1416042e0_owner* owner = (Struct_1416042e0_owner*)this->bottomBar;  // src: GUESS (low)
     unsigned long long ret = owner->unk00;  // src: GUESS (medium)
     unsigned long long (*tailFn)(void*) = *(unsigned long long (**)(void*))((Struct_1416042e0_unk00*)owner->unk00)->unk10;  // src: GUESS (low)
     if ((void*)owner->unk00 != (void*)vtbl_141b59790)
@@ -343,7 +343,7 @@ void** Options::Update_141604460(float f /* src: GUESS (low) scale passed to eac
         }
     }
     {
-        Struct_141604460_bottom* bottom = (Struct_141604460_bottom*)this->unk58;  // src: GUESS (medium) object stored at this+0x58
+        Struct_141604460_bottom* bottom = (Struct_141604460_bottom*)this->bottomBar;  // src: GUESS (medium) object stored at this+0x58
         void (*fn2)(void*, float) = *(void (**)(void*, float))(bottom->unk00 + 0x18);  // src: GUESS (low) virtual slot 3 of bottom
         if (bottom->unk00 == UI_bottomBar_vftable) {
             unsigned long long k = 0;  // src: GUESS (medium) loop index

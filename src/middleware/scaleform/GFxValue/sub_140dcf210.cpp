@@ -69,7 +69,7 @@ extern "C" void sub_140dcf210(GASFnCall* fnCall) {
             GASValue_DropRefs(resultValue);
         }
         resultValue->T = 5;
-        resultValue->unk08 = stringNode;
+        resultValue->payload = stringNode;
 
         int unk10 = stringNode->RefCount;
         stringNode->RefCount = unk10;

@@ -85,21 +85,21 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
     self->pHitAreaHandle = 0;
     self->pHitAreaHolder = nullptr;
     self->pUserData = 0;
-    *(short*)&self->unk348 = 0;
+    *(short*)&self->frameFlags = 0;
     self->TabChildren = 0;
     self->MouseStatePriv = 0;
     self->pMaskCharacter = 0;
     if (((*(unsigned (**)(char*))(*(char**)spriteDef + 0x10))((char*)spriteDef) & 0xFF00) == 0x8400) {
         GFxSprite_SetScale9Grid(self, spriteDef->scaleGrid);
-        self->unk348 |= 0x40;
+        self->frameFlags |= 0x40;
     }
     GASEnvironment_SetTargetOnConstruct(((unsigned char*)&self->ASEnvironment), (char*)self);
-    unsigned flags = (self->unk348 & 0xDC) | 1;
+    unsigned flags = (self->frameFlags & 0xDC) | 1;
     if (isRootSprite)
         flags |= 0x10;
     else
         flags &= ~0x10u;
-    self->unk348 = flags;
+    self->frameFlags = flags;
 
     bool mism = false;
     if (pparent && !isRootSprite && (*(long long (**)(char*))(*(char**)pparent + 0xB8))(pparent) != pbindingDefImpl) mism = true;

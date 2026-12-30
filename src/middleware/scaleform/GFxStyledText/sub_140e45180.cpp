@@ -81,27 +81,27 @@ extern "C" void sub_140e45180(BSScaleformMovieLoadTask* self /* src: GUESS (medi
     if (GFxTextFormat_GetImageDesc_fef80(src) != 0) {
         Desc d;  // src: GUESS (medium) temporary descriptor
         d.mode = 1;
-        GStringDH_CopyConstructHelper(d.s1, &src->unk08, src->unk10);
-        GStringDH_CopyConstructHelper(d.s2, &src->unk18, src->unk10);
-        Struct_140d8e400* h28 = src->unk28;  // src: GUESS (medium)
+        GStringDH_CopyConstructHelper(d.s1, &src->fontList, src->fontListHeap);
+        GStringDH_CopyConstructHelper(d.s2, &src->url, src->fontListHeap);
+        Struct_140d8e400* h28 = src->imageDesc;  // src: GUESS (medium)
         Struct_140d8e400* t28 = h28;  // src: GUESS (low)
         if (h28) {
             *(volatile int*)&h28->unk08 = *(volatile int*)&h28->unk08 + 1;
-            t28 = src->unk28;
+            t28 = src->imageDesc;
         }
         d.h28 = t28;
-        void* h30 = src->unk30;  // src: GUESS (medium)
+        void* h30 = src->fontHandle;  // src: GUESS (medium)
         void* t30 = h30;  // src: GUESS (low)
         if (h30) {
             ++F_(int, h30, 0);
-            t30 = src->unk30;
+            t30 = src->fontHandle;
         }
         d.h30 = t30;
-        d.f38 = src->unk38;
-        d.f3c = src->unk3C;
-        d.f3e = src->unk3E;
-        d.f40 = src->unk40;
-        d.f42 = src->unk42;
+        d.f38 = src->color;
+        d.f3c = src->letterSpacing;
+        d.f3e = src->fontSize;
+        d.f40 = src->formatFlags;
+        d.f42 = src->presentMask;
         if (d.h28) GRefCountNTSImpl_Release(d.h28);
         d.h28 = 0;
         d.f42 |= 0x200;

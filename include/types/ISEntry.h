@@ -65,7 +65,7 @@ static_assert(offsetof(ISEntry, left) == 0x0C, "ISEntry layout");
 static_assert(offsetof(ISEntry, top) == 0x10, "ISEntry layout");
 static_assert(offsetof(ISEntry, right) == 0x14, "ISEntry layout");
 static_assert(offsetof(ISEntry, bottom) == 0x18, "ISEntry layout");
-static_assert(offsetof(ISEntry, unk20) == 0x20, "ISEntry layout");
+static_assert(offsetof(ISEntry, viewport) == 0x20, "ISEntry layout");
 static_assert(offsetof(ISEntry, unk28) == 0x28, "ISEntry layout");
 static_assert(offsetof(ISEntry, button3) == 0x30, "ISEntry layout");
 static_assert(offsetof(ISEntry, childrenBegin) == 0x38, "ISEntry layout");

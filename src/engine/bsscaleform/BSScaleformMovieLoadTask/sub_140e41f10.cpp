@@ -131,27 +131,27 @@ inline void freeBlock0(unsigned long long o) {  // retail: rdx = o & ~3
 inline void assignTF(TF& L, const char* sArg) {
     GFxTextFormatRecord* s = (GFxTextFormatRecord*)sArg;
     L.rc = *(const unsigned*)s;
-    GString_assign_fd1f0(&L.o1a, (unsigned long long*)(&s->unk08));
-    L.o1b = (const unsigned long long)s->unk10;
-    GString_assign_fd1f0(&L.o2a, (unsigned long long*)(&s->unk18));
-    L.o2b = s->unk20;
-    Struct_140d8e400* p28 = (Struct_140d8e400*)(const long long)s->unk28;
+    GString_assign_fd1f0(&L.o1a, (unsigned long long*)(&s->fontList));
+    L.o1b = (const unsigned long long)s->fontListHeap;
+    GString_assign_fd1f0(&L.o2a, (unsigned long long*)(&s->url));
+    L.o2b = s->urlHeap;
+    Struct_140d8e400* p28 = (Struct_140d8e400*)(const long long)s->imageDesc;
     if (p28)
         ++p28->unk08;
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
-    L.p28 = (const long long)s->unk28;
-    int* p30 = (int* const)s->unk30;
+    L.p28 = (const long long)s->imageDesc;
+    int* p30 = (int* const)s->fontHandle;
     if (p30)
         ++*p30;
     if (L.p30)
         GFxFontHandle_Release(L.p30);
-    L.p30 = (int* const)s->unk30;
-    L.d38 = s->unk38;
-    L.w3c = s->unk3C;
-    L.w3e = s->unk3E;
-    L.b40 = s->unk40;
-    L.w42 = s->unk42;
+    L.p30 = (int* const)s->fontHandle;
+    L.d38 = s->color;
+    L.w3c = s->letterSpacing;
+    L.w3e = s->fontSize;
+    L.b40 = s->formatFlags;
+    L.w42 = s->presentMask;
 }
 }
 
@@ -253,19 +253,19 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
         }
     }
     textFormatRecord->unk00 = 1;
-    GStringDH_CopyConstructHelper(&textFormatRecord->unk08, &L.o1a, (void*)L.o1b);
-    GStringDH_CopyConstructHelper(&textFormatRecord->unk18, &L.o2a, (void*)L.o1b);
+    GStringDH_CopyConstructHelper(&textFormatRecord->fontList, &L.o1a, (void*)L.o1b);
+    GStringDH_CopyConstructHelper(&textFormatRecord->url, &L.o2a, (void*)L.o1b);
     if (L.p28)
         ++((Struct_140e41f10_p28*)L.p28)->refCount;
-    *(long long*)&textFormatRecord->unk28 = L.p28;
+    *(long long*)&textFormatRecord->imageDesc = L.p28;
     if (L.p30)
         ++*L.p30;
-    textFormatRecord->unk30 = L.p30;
-    textFormatRecord->unk38 = L.d38;
-    textFormatRecord->unk3C = L.w3c;
-    textFormatRecord->unk3E = L.w3e;
-    textFormatRecord->unk40 = L.b40;
-    textFormatRecord->unk42 = L.w42;
+    textFormatRecord->fontHandle = L.p30;
+    textFormatRecord->color = L.d38;
+    textFormatRecord->letterSpacing = L.w3c;
+    textFormatRecord->fontSize = L.w3e;
+    textFormatRecord->formatFlags = L.b40;
+    textFormatRecord->presentMask = L.w42;
     if (L.p30)
         GFxFontHandle_Release(L.p30);
     if (L.p28)

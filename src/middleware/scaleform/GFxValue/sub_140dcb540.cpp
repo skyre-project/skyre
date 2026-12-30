@@ -110,5 +110,5 @@ extern "C" void sub_140dcb540(GASFnCall* fnCall /* src: GUESS (high) */) {
         GASValue_DropRefs((unsigned char*)out);
     }
     out->T = 4;
-    *(unsigned int*)&out->unk08 = res;
+    *(unsigned int*)&out->payload = res;
 }

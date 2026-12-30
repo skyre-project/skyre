@@ -117,8 +117,8 @@ extern "C" void sub_1415f8750(LoadOrder* self /* src: GUESS (medium) */, Struct_
             else
                 noteName = str_Unlike;
             Opaque_1415f8750_internedNote* internedNote /* src: GUESS (medium) */ = (Opaque_1415f8750_internedNote*)StringInternMap_GetOrInsert(noteName);
-            UI_bottomBar_SetButtonText(self->unk58, 1, (const char*)internedNote);
-            void* owner /* src: GUESS (medium) */ = ((Struct_1415f8750_unk58*)self->unk58)->owner;
+            UI_bottomBar_SetButtonText(self->bottomBar, 1, (const char*)internedNote);
+            void* owner /* src: GUESS (medium) */ = ((Struct_1415f8750_unk58*)self->bottomBar)->owner;
             (*(void (**)(void*))(*(char**)owner + 0xB0))(owner);
         }
     }

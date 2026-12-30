@@ -152,9 +152,9 @@ extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
     }
     GASValue_SetAsObject((char*)fnCall->Result, (char*)arrayObject);
     if (arrayObject) {
-        int unk10 = arrayObject->unk10;
+        int unk10 = arrayObject->refCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            arrayObject->unk10 = unk10 - 1;
+            arrayObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)arrayObject);
         }
     }

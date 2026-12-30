@@ -22,7 +22,7 @@ extern "C" char sub_140dc6100(GASFnCall* fnCall) {
         unsigned char unk08 = (*(unsigned char (**)(void*, unsigned int, unsigned int))(*(char**)movieRoot + 0x210))(movieRoot, controllerIndex, focusGroup);
         GASValue* resultValue = fnCall->Result;
         result = ((char (*)(unsigned char*))GASValue_DropRefs)((unsigned char*)resultValue);
-        *(uint8_t*)&resultValue->unk08 = unk08;
+        *(uint8_t*)&resultValue->payload = unk08;
         resultValue->T = 2;
     }
     return result;

@@ -233,19 +233,19 @@ void* UI_ScrollingList::Construct_14161c040(void* parent /* src: GUESS (medium) 
 // Virtual (slot 26 of UI_ScrollingList, vtable 141b5b570); the Creations (Bethesda.net) menu's scrolling lists, on "down" input.
 void UI_ScrollingList::SelectNext() {
     SKD_FN(14161a850);
-    if (this->unk98) {
-        int row = this->unk7C + 1;
+    if (this->isTileList) {
+        int row = this->selectedColumn + 1;
         if (row > kLastVisibleRow) {
-            ++this->unk78;
+            ++this->firstVisibleIndex;
             row = kLastVisibleRow;
         }
-        this->unk7C = row;
+        this->selectedColumn = row;
     } else {
-        ++this->unk78;
+        ++this->firstVisibleIndex;
     }
-    this->unk9A = 1;
+    this->isStepping = 1;
     const UI_ScrollingList_vtbl* vtbl = *reinterpret_cast<const UI_ScrollingList_vtbl* const*>(this);
-    reinterpret_cast<SetSelectedIndexFn>(vtbl->vf17)(this, this->unk7C + (int)this->unk78);
+    reinterpret_cast<SetSelectedIndexFn>(vtbl->vf17)(this, this->selectedColumn + (int)this->firstVisibleIndex);
 }
 
 // sub_14161b030  name: UI_ScrollingList::MoveCenterTo  // src: GUESS (confidence: medium) (vtable slot 7 of the RTTI class UI_ScrollingList; moves the rectangle so that its centre is the given point)

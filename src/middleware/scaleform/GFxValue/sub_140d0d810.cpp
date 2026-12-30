@@ -71,18 +71,18 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
         Struct_140d0cbf0* unk08 = (Struct_140d0cbf0*)(objectInterface - 0x20);
         if (unk08 && (unk10 = (*(unsigned int (**)(char*))((Struct_140d0d810_unk20*)unk08->unk20)->unk10)((char*)&unk08->unk20), unk10 == 0x17)) {
             Struct_140d0d810_v9* foundFunction = (Struct_140d0d810_v9*)(*(long long* (**)(char*, Tmp*))((Struct_140d0d810_unk20*)unk08->unk20)->unk60)((char*)&unk08->unk20, &t);
-            if (self->T != 8 || (long long)self->unk08 != foundFunction->function) {
+            if (self->T != 8 || (long long)self->payload != foundFunction->function) {
                 GASValue_DropRefs(self);
                 self->T = 8;
-                self->unk18 = 0;
+                self->weakFlags = 0;
                 Struct_140d0d810_v10* unk00 = (Struct_140d0d810_v10*)foundFunction->function;
-                self->unk08 = unk00;
+                self->payload = unk00;
                 if (unk00)
                     unk00->refCount = (unk00->refCount + 1) & 0x8fffffffu;
-                self->unk10 = 0;
+                self->localFrame = 0;
                 long long localFrame = foundFunction->frame;
                 if (localFrame)
-                    GASFunctionRefBase_SetLocalFrame((char*)&self->unk08, (char*)localFrame, foundFunction->functionFlags & 1);
+                    GASFunctionRefBase_SetLocalFrame((char*)&self->payload, (char*)localFrame, foundFunction->functionFlags & 1);
             }
             unk10 = t.f;
             if ((t.f & 2) == 0) {
@@ -107,10 +107,10 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
                     }
                 }
             }
-        } else if (self->T != 6 || (char*)self->unk08 != (char*)unk08) {
+        } else if (self->T != 6 || (char*)self->payload != (char*)unk08) {
             GASValue_DropRefs(self);
             self->T = 6;
-            self->unk08 = unk08;
+            self->payload = unk08;
             if (unk08) {
                 unk10 = ((unsigned int)unk08->unk10 + 1) & 0x8fffffffu;
                 unk08->unk10 = unk10;
@@ -126,10 +126,10 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
             if (!characterHandle)
                 characterHandle = (char*)GFxASCharacter_CreateCharacterHandle((long long*)character);
         }
-        if (self->T != 7 || (char*)self->unk08 != characterHandle) {
+        if (self->T != 7 || (char*)self->payload != characterHandle) {
             GASValue_DropRefs(self);
             self->T = 7;
-            self->unk08 = characterHandle;
+            self->payload = characterHandle;
             if (characterHandle)
                 ++*(unsigned int*)characterHandle;
         }

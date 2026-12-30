@@ -21,14 +21,14 @@ extern "C" char sub_140d18d10(GASFnCall* fnCall) {
             resultValue = fnCall->Result;
             result = 0;
             GASValue_DropRefs((unsigned char*)resultValue);
-            *(uint8_t*)&resultValue->unk08 = 1;
+            *(uint8_t*)&resultValue->payload = 1;
             resultValue->T = 2;
             return result;
         }
     }
     resultValue = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
-    *(uint8_t*)&resultValue->unk08 = 0;
+    *(uint8_t*)&resultValue->payload = 0;
     resultValue->T = 2;
     return 0;
 }

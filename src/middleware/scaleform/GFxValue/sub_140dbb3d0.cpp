@@ -47,7 +47,7 @@ extern "C" int sub_140dbb3d0(GASFnCall* fnCall) {
                 GASValue* errorResult = fnCall->Result;
                 if ((unsigned char)(char)errorResult->T >= 5)
                     GASValue_DropRefs(errorResult);
-                *(unsigned long long*)&errorResult->unk08 = 0xBFF0000000000000ULL;
+                *(unsigned long long*)&errorResult->payload = 0xBFF0000000000000ULL;
                 errorResult->T = 3;
                 return 0;
             }
@@ -55,7 +55,7 @@ extern "C" int sub_140dbb3d0(GASFnCall* fnCall) {
         GASValue* resultValue = fnCall->Result;
         if ((unsigned char)(char)resultValue->T >= 5)
             GASValue_DropRefs(resultValue);
-        *(double*)&resultValue->unk08 = month;
+        *(double*)&resultValue->payload = month;
         resultValue->T = 3;
         return (char)result;
     } else {

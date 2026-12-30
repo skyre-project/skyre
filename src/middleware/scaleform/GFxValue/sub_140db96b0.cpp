@@ -44,9 +44,9 @@ extern "C" char sub_140db96b0(GASAsBroadcaster* stringContext, GASStringContext*
     (*(void (**)(char*, char*, char*, unsigned char*, char*))(context + 0x50))((char*)pobj, (char*)stringContext, (char*)&globalContext->unk298, arrayValue, &propertyFlags);
     GASValue_dtor((char*)buffer);
     if (arrayObject) {
-        int unk10 = arrayObject->unk10;
+        int unk10 = arrayObject->refCount;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            arrayObject->unk10 = unk10 - 1;
+            arrayObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)arrayObject);
         }
     }

@@ -22,12 +22,12 @@ extern "C" RectF* sub_140dd7cb0(GFxButtonCharacter* buttonCharacter /* src: GUES
     Matrix2D mat;
     GFxMatrix2D_SetIdentity((unsigned long long*)&mat);
 
-    char** arr = (char**)buttonCharacter->unk120;
+    char** arr = (char**)buttonCharacter->recordCharacters;
     if (arr[childIndex]) {
         mat = *parentMatrix;
         GMatrix2D_Prepend(mat.m, (const float*)(arr[childIndex] + 0x58));
 
-        char* child = (((char**)buttonCharacter->unk120))[childIndex];
+        char* child = (((char**)buttonCharacter->recordCharacters))[childIndex];
         RectF tmp;
         RectF* res = (*(RectF * (__fastcall**)(char*, RectF*, Matrix2D*))(*(char**)child + 0x68))(
             child, &tmp, &mat);

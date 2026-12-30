@@ -63,7 +63,7 @@ static_assert(offsetof(TagField, left) == 0x0C, "TagField layout");
 static_assert(offsetof(TagField, top) == 0x10, "TagField layout");
 static_assert(offsetof(TagField, right) == 0x14, "TagField layout");
 static_assert(offsetof(TagField, bottom) == 0x18, "TagField layout");
-static_assert(offsetof(TagField, unk20) == 0x20, "TagField layout");
+static_assert(offsetof(TagField, viewport) == 0x20, "TagField layout");
 static_assert(offsetof(TagField, unk28) == 0x28, "TagField layout");
 static_assert(offsetof(TagField, button3) == 0x30, "TagField layout");
 static_assert(offsetof(TagField, childrenBegin) == 0x38, "TagField layout");

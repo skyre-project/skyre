@@ -9,18 +9,18 @@ extern "C" char vtbl_141a3e6c0[];
 
 extern "C" GFxShapeBase* sub_140e24970(GFxShapeBase* self, uint16_t shapeId /* src: GUESS (medium) */) {
     (*(void**)self) = vtbl_141a3e628;
-    self->unk08 = 0;
+    self->bounds = 0;
     self->unk10 = 0;
     self->unk18 = 1;
-    self->unk20 = 0;
-    self->unk28 = nullptr;
-    self->unk30 = 0;
+    self->meshCache = 0;
+    self->cachedMeshSets = nullptr;
+    self->meshSet = 0;
     _ReadWriteBarrier();
-    self->unk08 = 0;
+    self->bounds = 0;
     self->unk10 = 0;
     (*(void**)self) = vtbl_141a3e6c0;
-    *(uint16_t*)&self->unk38 = 0;
-    self->unk40 = 0;
+    *(uint16_t*)&self->shapeFlags = 0;
+    self->pathData = 0;
     self->unk48 = 0;
     self->unk50 = 0;
     self->unk52 = shapeId;

@@ -81,12 +81,12 @@ struct MovementControllerNPC {
     unsigned char _pad_14[0x4];
     uint64_t movementArbiters;                // 18  std::uint64_t  // src: GUESS (confidence: medium) (storage of the small array that GetMovementArbiter searches)
     uint64_t unk020;                          // 20  std::uint64_t
-    uint32_t unk28;                           // 28  std::uint32_t
+    uint32_t arbiterCount;                    // 28  std::uint32_t  // src: GUESS (confidence: medium) (number of entries in the movement arbiter array)
     unsigned char _pad_2C[0x4];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t agentCapacity;                   // 30  std::uint32_t  // src: GUESS (confidence: medium) (sign tells if the movement agent array is inline)
     unsigned char _pad_34[0x4];
     uint64_t movementAgents;                  // 38  std::uint64_t  // src: GUESS (confidence: medium) (storage of the small array that GetMovementAgent searches)
-    uint32_t unk40;                           // 40  std::uint32_t
+    uint32_t agentCount;                      // 40  std::uint32_t  // src: GUESS (confidence: medium) (number of entries in the movement agent array)
     unsigned char _pad_44[0x4];
     int32_t unk48;                            // 48  std::int32_t
     unsigned char _pad_4C[0x4];
@@ -123,11 +123,11 @@ struct MovementControllerNPC {
     void* __vftable_IAnimationSetCallbackFunctor_; // 148
     uint64_t messageLock;                     // 150  std::uint64_t  // src: FO4_PDB +0x150 (old: unk150)
     clib::BSTArray<void> messagesA;           // 158  BSTArray<void>  // src: FO4_PDB +0x158 (old: unk158)
-    uint64_t unk170;                          // 170  std::uint64_t
+    uint64_t warpMessages;                    // 170  std::uint64_t  // src: GUESS (confidence: medium) (array that posted warp locations are added to)
     uint64_t unk178;                          // 178  std::uint64_t
-    uint32_t unk180;                          // 180  std::uint32_t
+    uint32_t warpMessageCount;                // 180  std::uint32_t  // src: GUESS (confidence: medium) (count raised when a warp message is posted)
     unsigned char _pad_184[0x4];
-    clib::BSTArray<void> unk188;              // 188  BSTArray<void>
+    clib::BSTArray<void> animationSetEntries; // 188  BSTArray<void>  // src: GUESS (confidence: medium) (array of loaded entries handed over when the animation set loads)
     uint64_t animationSetLock;                // 1A0  std::uint64_t  // src: GUESS (confidence: high) (spin lock taken around loading, saving and clearing the animation set)
     void* animationSet;                       // 1A8  // src: GUESS (confidence: medium) (filled by LoadAnimationSet and passed to SaveAnimationSet)
     MovementMessagePlayIdle* idleMessage;     // 1B0  (retail code: MovementMessagePlayIdle)  // src: FO4_PDB +0x1B0 (old: unk1B0)
@@ -200,10 +200,10 @@ static_assert(offsetof(MovementControllerNPC, unk00C) == 0x0C, "MovementControll
 static_assert(offsetof(MovementControllerNPC, arbiterCapacity) == 0x10, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, movementArbiters) == 0x18, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk020) == 0x20, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk28) == 0x28, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk30) == 0x30, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, arbiterCount) == 0x28, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, agentCapacity) == 0x30, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, movementAgents) == 0x38, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk40) == 0x40, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, agentCount) == 0x40, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk48) == 0x48, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk050) == 0x50, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk058) == 0x58, "MovementControllerNPC layout");
@@ -237,10 +237,10 @@ static_assert(offsetof(MovementControllerNPC, __vftable_IMovementPlannerDirectCo
 static_assert(offsetof(MovementControllerNPC, __vftable_IAnimationSetCallbackFunctor_) == 0x148, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, messageLock) == 0x150, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, messagesA) == 0x158, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk170) == 0x170, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, warpMessages) == 0x170, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk178) == 0x178, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk180) == 0x180, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk188) == 0x188, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, warpMessageCount) == 0x180, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, animationSetEntries) == 0x188, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, animationSetLock) == 0x1A0, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, animationSet) == 0x1A8, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, idleMessage) == 0x1B0, "MovementControllerNPC layout");

@@ -86,7 +86,7 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
         double d = (*(double*)&source->Value);
         if (*(unsigned char*)scratch >= 5)
             GASValue_DropRefs(scratch);
-        *(double*)&scratch->unk08 = d;
+        *(double*)&scratch->payload = d;
         *(unsigned char*)scratch = 3;
         break;
     }

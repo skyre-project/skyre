@@ -83,7 +83,7 @@ static_assert(offsetof(UI_image2, left) == 0x0C, "UI_image2 layout");
 static_assert(offsetof(UI_image2, top) == 0x10, "UI_image2 layout");
 static_assert(offsetof(UI_image2, right) == 0x14, "UI_image2 layout");
 static_assert(offsetof(UI_image2, bottom) == 0x18, "UI_image2 layout");
-static_assert(offsetof(UI_image2, unk20) == 0x20, "UI_image2 layout");
+static_assert(offsetof(UI_image2, viewport) == 0x20, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unk28) == 0x28, "UI_image2 layout");
 static_assert(offsetof(UI_image2, button3) == 0x30, "UI_image2 layout");
 static_assert(offsetof(UI_image2, childrenBegin) == 0x38, "UI_image2 layout");

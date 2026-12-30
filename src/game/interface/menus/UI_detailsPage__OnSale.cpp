@@ -15,17 +15,17 @@ enum { kPicture_Line = 0x20,
 
 // The corners of the frame keep their size of 20; the numbers are where they end in the picture.
 __forceinline void SetBorders(UI_image* frame) {
-    frame->unk6C = 20.0f;
-    frame->unk74 = 20.0f;
-    frame->unk7C = 20.0f;
-    frame->unk84 = 20.0f;
+    frame->leftBorder = 20.0f;
+    frame->topBorder = 20.0f;
+    frame->rightBorder = 20.0f;
+    frame->bottomBorder = 20.0f;
 }
 
 __forceinline void SetBordersInPicture(UI_image* frame) {
-    frame->unk70 = 0.3f;
-    frame->unk78 = 0.3f;
-    frame->unk80 = 0.4f;
-    frame->unk88 = 0.3f;
+    frame->leftBorderInPicture = 0.3f;
+    frame->topBorderInPicture = 0.3f;
+    frame->rightBorderInPicture = 0.4f;
+    frame->bottomBorderInPicture = 0.3f;
 }
 
 }

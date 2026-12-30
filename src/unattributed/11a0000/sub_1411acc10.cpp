@@ -85,7 +85,7 @@ extern "C" void sub_1411acc10(
         ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)png_ptr, "cHRM", 4);
         png_calculate_crc(png_ptr, buf, 32);
         png_write_data_a1850((char*)png_ptr, buf, 32);
-        save_uint_32(chunk_hdr, png_ptr->unk238);
+        save_uint_32(chunk_hdr, png_ptr->crc);
         png_write_data_a1850((char*)png_ptr, chunk_hdr, 4);
     }
 }

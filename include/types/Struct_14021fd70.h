@@ -10,21 +10,21 @@
 
 
 struct Struct_14021fd70 {
-    void* unk00;                              // 00
-    Struct_14021fd70* unk08;                  // 08
-    void* unk10;                              // 10
-    void* unk18;                              // 18
-    void* unk20;                              // 20
-    void* unk28;                              // 28
-    int32_t unk30;                            // 30  std::int32_t
+    void* firstPage;                          // 00  // src: GUESS (confidence: low) (first memory page of the chain, moved to the free ones)
+    Struct_14021fd70* pageTailLink;           // 08  // src: GUESS (confidence: medium) (address where the next page pointer gets written)
+    void* lastPage;                           // 10  // src: GUESS (confidence: medium) (set to the page just appended, cleared when chain is empty)
+    void* freePages;                          // 18  // src: GUESS (confidence: medium) (emptied pages reused before a new one is allocated)
+    void* nextFreeSlot;                       // 20  // src: GUESS (confidence: medium) (place of the next new element, moves on after each)
+    void* firstElement;                       // 28  // src: GUESS (confidence: medium) (oldest element, set when empty and moved on by removal)
+    int32_t elementCount;                     // 30  std::int32_t  // src: GUESS (confidence: medium) (raised per new element, lowered per removal until zero)
     unsigned char _pad_34[0x4];
 };
 
 static_assert(sizeof(Struct_14021fd70) == 0x38, "Struct_14021fd70 layout");
-static_assert(offsetof(Struct_14021fd70, unk00) == 0x00, "Struct_14021fd70 layout");
-static_assert(offsetof(Struct_14021fd70, unk08) == 0x08, "Struct_14021fd70 layout");
-static_assert(offsetof(Struct_14021fd70, unk10) == 0x10, "Struct_14021fd70 layout");
-static_assert(offsetof(Struct_14021fd70, unk18) == 0x18, "Struct_14021fd70 layout");
-static_assert(offsetof(Struct_14021fd70, unk20) == 0x20, "Struct_14021fd70 layout");
-static_assert(offsetof(Struct_14021fd70, unk28) == 0x28, "Struct_14021fd70 layout");
-static_assert(offsetof(Struct_14021fd70, unk30) == 0x30, "Struct_14021fd70 layout");
+static_assert(offsetof(Struct_14021fd70, firstPage) == 0x00, "Struct_14021fd70 layout");
+static_assert(offsetof(Struct_14021fd70, pageTailLink) == 0x08, "Struct_14021fd70 layout");
+static_assert(offsetof(Struct_14021fd70, lastPage) == 0x10, "Struct_14021fd70 layout");
+static_assert(offsetof(Struct_14021fd70, freePages) == 0x18, "Struct_14021fd70 layout");
+static_assert(offsetof(Struct_14021fd70, nextFreeSlot) == 0x20, "Struct_14021fd70 layout");
+static_assert(offsetof(Struct_14021fd70, firstElement) == 0x28, "Struct_14021fd70 layout");
+static_assert(offsetof(Struct_14021fd70, elementCount) == 0x30, "Struct_14021fd70 layout");

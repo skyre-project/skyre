@@ -1213,20 +1213,20 @@ unsigned long BSAudioManager::SetAttenuationCurve(int id /* src: GUESS (low) */,
         floats[0] = (*(float*)&NiPoint3_ZERO);
         floats[1] = g_HighProcessData_ctor_float;
         floats[2] = g_HighProcessData_ctor_float_2;
-        record->unk00 = 0x18;
-        record->unk04 = id;
+        record->messageType = 0x18;
+        record->soundId = id;
         record->tickCount = 0;
-        record->unk10 = 0;
+        record->payload = 0;
         BSSoundMessage_SetSPData(record, (void**)(&((Struct_140ccc3d0_payload*)payload)->unk08));
-        record->unk20 = floats[0];
-        record->unk24 = floats[1];
-        record->unk28 = floats[2];
+        record->payloadX = floats[0];
+        record->payloadY = floats[1];
+        record->payloadZ = floats[2];
         sub_140cd2750(&o);
-        *(unsigned short*)&record->unk20 = s10;  // src: GUESS (confidence: low) (read off the code: member Struct_140ccdc90)
+        *(unsigned short*)&record->payloadX = s10;  // src: GUESS (confidence: low) (read off the code: member Struct_140ccdc90)
         ((Struct_140ccc3d0_record*)record)->unk22 = s11;
-        *(unsigned short*)&record->unk24 = s12;
+        *(unsigned short*)&record->payloadY = s12;
         ((Struct_140ccc3d0_record*)record)->unk26 = s13;
-        *(unsigned short*)&record->unk28 = s9;
+        *(unsigned short*)&record->payloadZ = s9;
         AppendNodeToList_d4e30(*(char***)((char*)this + (long long)(int)this->frontQueue * 8 + 8), (char*)record);
         _mm_lfence();
         threadOrResult = GetCurrentThreadId();
@@ -1861,8 +1861,8 @@ long long BSAudioManager::StopSoundsForReference(Struct_140ccdc90* ctx /* src: G
     volatile long* ownedRef = 0;  // src: GUESS (medium)
     long long ret;  // src: GUESS (medium)
 
-    filterFlags = (long long)ctx->unk10;
-    refHandle = *(volatile long**)&ctx->unk18;
+    filterFlags = (long long)ctx->payload;
+    refHandle = *(volatile long**)&ctx->sharedPayload;
     if (refHandle) {
         _InterlockedIncrement(refHandle + 2);
         ownedRef = refHandle;
@@ -1952,13 +1952,13 @@ void BSAudioManager::FreeMessage(Struct_140ccdc90* record /* src: GUESS (medium)
     Struct_140ccdc90* recordPtr = record;  // src: GUESS (low)
     TagScope_140ccff00 tag;
     *(unsigned*)record = BSSoundMessage_NullMessageC;
-    record->unk04 = g_BSAudioManager_FreeMessage_int;
+    record->soundId = g_BSAudioManager_FreeMessage_int;
     record->tickCount = g_BSAudioManager_FreeMessage_int_2;
-    *(unsigned long long*)&record->unk10 = g_BSAudioManager_FreeMessage_qword;
+    *(unsigned long long*)&record->payload = g_BSAudioManager_FreeMessage_qword;
     BSSoundMessage_SetSPData(record, (void**)g_BSAudioManager_FreeMessage_data);
-    record->unk20 = g_InitGlobalFloat3AndRegisterAtexit_float;
-    record->unk24 = g_InitGlobalFloat3AndRegisterAtexit_float_2;
-    record->unk28 = g_InitGlobalFloat3AndRegisterAtexit_float_3;
+    record->payloadX = g_InitGlobalFloat3AndRegisterAtexit_float;
+    record->payloadY = g_InitGlobalFloat3AndRegisterAtexit_float_2;
+    record->payloadZ = g_InitGlobalFloat3AndRegisterAtexit_float_3;
     LockGuard_140ccff00 g(&MessageSpinLock);  // global recursive lock guarding the owner hand-off
     SoundMessageStack_Push((Struct_140cd50a0*)this->freeMessages, &recordPtr);
 }
@@ -2160,16 +2160,16 @@ void BSAudioManager::HandleRegisterMovingSound(Struct_140ccdc90* msg /* src: GUE
     SKD_FN(140ccf8c0);
     Struct_140ccf8c0_audio* audio /* src: GUESS (medium) */ = (Struct_140ccf8c0_audio*)this;
     BSAudioManager* const self_ = (BSAudioManager*)audio;
-    BSAudioManager_HandleUnRegisterMovingSound(self_, msg->unk04);
+    BSAudioManager_HandleUnRegisterMovingSound(self_, msg->soundId);
 
     RefGuard heldRef;
-    RefObj_140ccf8c0* ref = (RefObj_140ccf8c0*)msg->unk18;  // src: GUESS (medium)
+    RefObj_140ccf8c0* ref = (RefObj_140ccf8c0*)msg->sharedPayload;  // src: GUESS (medium)
     if (ref) {
         _InterlockedIncrement(&ref->refCount);
         heldRef.p = ref;
     }
 
-    unsigned int soundId = msg->unk04;  // src: GUESS (medium)
+    unsigned int soundId = msg->soundId;  // src: GUESS (medium)
     unsigned int hash1;
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash1, soundId);
 
@@ -2188,18 +2188,18 @@ void BSAudioManager::HandleRegisterMovingSound(Struct_140ccdc90* msg /* src: GUE
                 if ((sound->flags & 0x900) == 0x900) {
                     sound->SetEmitterPositionImpl(&pos);
                 } else {
-                    unsigned int msgId = msg->unk04;  // src: GUESS (medium)
+                    unsigned int msgId = msg->soundId;  // src: GUESS (medium)
                     Struct_140ccdc90* node = (Struct_140ccdc90*)self_->AllocMessage(nullptr);
-                    node->unk00 = 0x13;
-                    node->unk04 = msgId;
+                    node->messageType = 0x13;
+                    node->soundId = msgId;
                     node->tickCount = 0;
-                    node->unk10 = 0;
-                    node->unk18 = 0;
+                    node->payload = 0;
+                    node->sharedPayload = 0;
                     ((Struct_140ccf8c0_node*)node)->unk30 = 0;
                     ((Struct_140ccf8c0_node*)node)->unk38 = 0;
-                    node->unk20 = pos.x;
-                    node->unk24 = pos.y;
-                    node->unk28 = pos.z;
+                    node->payloadX = pos.x;
+                    node->payloadY = pos.y;
+                    node->payloadZ = pos.z;
                     ((void (*)(void* list, void* node))AppendNodeToList_d4e30)(&sound->soundMessageList, node);
                 }
 
@@ -2225,20 +2225,20 @@ void BSAudioManager::HandleRegisterMovingSound(Struct_140ccdc90* msg /* src: GUE
     }
 
 label_after_loops:
-    unsigned int key2 = msg->unk04;
+    unsigned int key2 = msg->soundId;
     char dummyOut;
     BSTScatterTable_Insert_d1e60(
         &audio->movingSounds, &key2, &heldRef.p, &dummyOut);
 
-    RefObj_140ccf8c0* cur = (RefObj_140ccf8c0*)msg->unk18;
+    RefObj_140ccf8c0* cur = (RefObj_140ccf8c0*)msg->sharedPayload;
     if (cur) {
         RefGuard curRef(cur);
         ((unsigned long (*)(void* a1))QueueNiRefObjectForDeferredRelease)(&curRef.p);
     }
 
-    RefObj_140ccf8c0* old = (RefObj_140ccf8c0*)msg->unk18;
+    RefObj_140ccf8c0* old = (RefObj_140ccf8c0*)msg->sharedPayload;
     if (old) {
-        msg->unk18 = nullptr;
+        msg->sharedPayload = nullptr;
         if (_InterlockedExchangeAdd(&old->refCount, -1) == 1)
             ((NiRefObject*)old)->DeleteThis();
     }

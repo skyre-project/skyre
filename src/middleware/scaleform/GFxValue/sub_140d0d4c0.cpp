@@ -39,7 +39,7 @@ extern "C" GFxValueTaggedSlot* sub_140d0d4c0(GASValue* self, GFxValueTaggedSlot*
     if (environment && self->T == 0xB) {
         Struct_140d0d4c0_v14* functionName = ((Struct_140d0d4c0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->emptyString;
         ++*(unsigned int*)&functionName->refCount;
-        Struct_140d0cbf0* unk08 = (Struct_140d0cbf0*)self->unk08;
+        Struct_140d0cbf0* unk08 = (Struct_140d0cbf0*)self->payload;
         ++*(unsigned int*)&unk08->unk10;
         if (--functionName->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)functionName);

@@ -39,16 +39,16 @@ struct GFxShapeBase {
     void* __vftable;                          // 00
     const GFxShapeBase_vtbl* vtbl;
     };
-    uint64_t unk08;                           // 08
+    uint64_t bounds;                          // 08  // src: GUESS (confidence: medium) (start of the bounding rectangle, transformed and tested for visibility)
     uint64_t unk10;                           // 10
     uint32_t unk18;                           // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
-    GFxCachedMeshSetBag* unk28;               // 28  // src: SCALEFORM_SDK (type)
-    GFxMeshSet* unk30;                        // 30
-    uint8_t unk38;                            // 38
+    void* meshCache;                          // 20  // src: GUESS (confidence: medium) (mesh cache that is told when the shape is destroyed)
+    GFxCachedMeshSetBag* cachedMeshSets;      // 28  // src: SCALEFORM_SDK (type)  // src: GUESS (confidence: medium) (bag of cached mesh sets that belong to the shape)
+    GFxMeshSet* meshSet;                      // 30  // src: GUESS (confidence: medium) (own mesh set, created on tessellation and deleted)
+    uint8_t shapeFlags;                       // 38  // src: GUESS (confidence: medium) (bits tested for scaling, edge smoothing and path reading)
     unsigned char _pad_39[0x7];
-    void* unk40;                              // 40
+    void* pathData;                           // 40  // src: GUESS (confidence: medium) (start of the byte stream read by the path iterator)
     void* unk48;                              // 48
     uint16_t unk50;                           // 50
     uint16_t unk52;                           // 52
@@ -61,14 +61,14 @@ struct GFxShapeBase {
 
 static_assert(sizeof(GFxShapeBase) == 0x70, "GFxShapeBase layout");
 static_assert(offsetof(GFxShapeBase, __vftable) == 0x00, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk08) == 0x08, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, bounds) == 0x08, "GFxShapeBase layout");
 static_assert(offsetof(GFxShapeBase, unk10) == 0x10, "GFxShapeBase layout");
 static_assert(offsetof(GFxShapeBase, unk18) == 0x18, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk20) == 0x20, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk28) == 0x28, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk30) == 0x30, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk38) == 0x38, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk40) == 0x40, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, meshCache) == 0x20, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, cachedMeshSets) == 0x28, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, meshSet) == 0x30, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, shapeFlags) == 0x38, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, pathData) == 0x40, "GFxShapeBase layout");
 static_assert(offsetof(GFxShapeBase, unk48) == 0x48, "GFxShapeBase layout");
 static_assert(offsetof(GFxShapeBase, unk50) == 0x50, "GFxShapeBase layout");
 static_assert(offsetof(GFxShapeBase, unk52) == 0x52, "GFxShapeBase layout");

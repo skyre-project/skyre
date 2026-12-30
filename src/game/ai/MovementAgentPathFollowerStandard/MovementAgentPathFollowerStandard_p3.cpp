@@ -471,7 +471,7 @@ long long MovementAgentPathFollowerStandard::StartPlayStartIdleState(long long s
 unsigned long long MovementAgentPathFollowerStandard::StartPath(Opaque_1411d0530_a2* request /* src: GUESS (low) */) {
     SKD_FN(1411d0530);
     IPathFollowerState* subobj = (IPathFollowerState*)&this->unkA0;  // src: GUESS (low) (offset +0xA0 is not in the header, kept as raw pointer)
-    u64 callResult = PathFollower_SetTargetLocation((char*)subobj, (char*)request, (char*)&this->unkE8, 0.0f, (unsigned long long)&this->stoppedMovingFunctor);  // src: GUESS (medium)
+    u64 callResult = PathFollower_SetTargetLocation((char*)subobj, (char*)request, (char*)&this->lastMovementEulerX, 0.0f, (unsigned long long)&this->stoppedMovingFunctor);  // src: GUESS (medium)
     this->currentState = subobj;
     this->state = 9;
     return callResult;  // src: GUESS (low)
@@ -655,7 +655,7 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() {
     Struct_1411d19a0_lastElem* lastElem;  // src: GUESS (medium) (last path node)
     if (count != 0) {
         uint32_t idx = count - 1;  // src: GUESS (medium) (last node index)
-        lastElem = (Struct_1411d19a0_lastElem*)((char*)path2->unk90 + (uintptr_t)idx * 0x48);
+        lastElem = (Struct_1411d19a0_lastElem*)((char*)path2->pathNodes + (uintptr_t)idx * 0x48);
     } else {
         lastElem = nullptr;
     }
@@ -946,7 +946,7 @@ void MovementAgentPathFollowerStandard::FindClosestPointOnPath(Opaque_1411da7e0_
             float def_y = g_HighProcessData_ctor_float;  // src: GUESS (medium)
             float def_z = g_HighProcessData_ctor_float_2;  // src: GUESS (medium)
 
-            char* nodes = (char*)this->unk90;  // src: GUESS (medium)
+            char* nodes = (char*)this->pathNodes;  // src: GUESS (medium)
             Struct_1411da7e0_node0* node0 = (Struct_1411da7e0_node0*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)nodes)[(uint64_t)u_idx];  // src: GUESS (medium)
             Struct_1411da7e0_node0* node1 = (Struct_1411da7e0_node0*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)nodes)[(uint64_t)next_idx];  // src: GUESS (medium)
 
@@ -1005,7 +1005,7 @@ void MovementAgentPathFollowerStandard::FindClosestPointOnPath(Opaque_1411da7e0_
         if (count != 0) {
             uint32_t last = count - 1;  // src: GUESS (medium)
             *out_param = (float)(unsigned int)last;
-            float* node = (float*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)this->unk90)[(uint64_t)last];  // src: GUESS (medium)
+            float* node = (float*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)this->pathNodes)[(uint64_t)last];  // src: GUESS (medium)
             out_pt[0] = node[0];
             out_pt[1] = node[1];
             out_pt[2] = node[2];
@@ -1051,9 +1051,9 @@ __int64 MovementAgentPathFollowerStandard::FindClosestPointOnPath_1411ced30(floa
     SKD_FN(1411ced30);
     Struct_1411ced30_self* self /* src: GUESS (high) */ = (Struct_1411ced30_self*)this;
     // Lock the state at +0xE8 for the duration of the query; released by LockGuard.
-    BSReadWriteLock_LockForRead(&((MovementAgentPathFollowerStandard*)self)->unkE8);
+    BSReadWriteLock_LockForRead(&((MovementAgentPathFollowerStandard*)self)->lastMovementEulerX);
     LockGuard g;  // src: GUESS (low)
-    g.p = &((MovementAgentPathFollowerStandard*)self)->unkE8;
+    g.p = &((MovementAgentPathFollowerStandard*)self)->lastMovementEulerX;
     unsigned char result = 0;  // src: GUESS (medium)
     int stateType = self->stateType;  // src: GUESS (medium)
     if (((unsigned)(stateType - 1) <= 7 || stateType == 0xD)) {

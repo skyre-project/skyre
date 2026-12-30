@@ -34,19 +34,19 @@ extern "C" char sub_14124fa90(Struct_14124b080* ctx /* src: GUESS (low) */, Opaq
     try {
         float outDist = 0.0f;  // src: GUESS (low)
         FindFilt filter;  // src: GUESS (low)
-        float zRange = (((Struct_14124b080_unk48*)ctx->unk48)->unk78 - ((Struct_14124b080_unk48*)ctx->unk48)->unk6C) + fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding;  // src: GUESS (medium)
+        float zRange = (((Struct_14124b080_unk48*)ctx->obstacleData)->unk78 - ((Struct_14124b080_unk48*)ctx->obstacleData)->unk6C) + fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding;  // src: GUESS (medium)
         filter.vt = (void**)FindTriangleForLocationFilterCheckDeltaZ_vftable;
         filter.d = fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding;
         filter.z = zRange;
         unsigned int idx = 0;  // src: GUESS (high)
-        Struct_14124cc60* hitList = ctx->unk50;  // src: GUESS (medium)
+        Struct_14124cc60* hitList = ctx->undoData;  // src: GUESS (medium)
         if (hitList->unk40 <= 0) return 0;
         for (;;) {
             unsigned short wordIdx = ((unsigned short*)hitList->unk30)[idx];  // src: GUESS (medium)
             char hit = ctx->navmesh->IsPointInsideTriangle(wordIdx, (unsigned int*)hitOut, (long long*)&filter, &outDist);  // src: GUESS (medium)
             if (hit) return 1;
             idx++;
-            hitList = ctx->unk50;
+            hitList = ctx->undoData;
             if (idx >= hitList->unk40) return 0;
         }
     } catch (...) {

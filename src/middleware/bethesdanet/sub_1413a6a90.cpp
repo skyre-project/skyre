@@ -12,11 +12,11 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void sub_1413a6a90(Struct_141328320* self) {
     if (self) {
         self->unk00 = bnet_SessionUpgradeRequest_Base_vftable;
-        void (*releaseFn)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*releaseFn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (releaseFn)
-            releaseFn(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            releaseFn(self->callback);
+        self->callback = 0;
+        bnet_TextBuffers_Clear((void**)&self->jsonWriter);
         bnet_Request_dtor_283c0((char*)self);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)

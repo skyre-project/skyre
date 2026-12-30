@@ -45,9 +45,9 @@ extern "C" void bnet_Request_AddHeader_d4890(void* self, void* a);  // 1413d4890
 extern "C" void* sub_141373ff0(Struct_14134b2f0* self, void* token /* src: GUESS (medium) */, Struct_141373ff0_a3* object /* src: GUESS (low) */, unsigned long long* callbackRef /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2UpdateFirstPartyEntitlements, 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = callbackRef[0];
-    self->unk23030 = callbackRef[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = callbackRef[0];
+    self->callbackControl = callbackRef[1];
     callbackRef[0] = 0;
     callbackRef[1] = 0;
     self->unk23038 = 0;
@@ -63,8 +63,8 @@ extern "C" void* sub_141373ff0(Struct_14134b2f0* self, void* token /* src: GUESS
     void* unk10 = object->unk10;
     if (object->unk20 == unk10)
         unk10 = &object->unk30;
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     return self;
 }

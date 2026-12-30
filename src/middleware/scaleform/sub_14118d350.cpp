@@ -20,9 +20,9 @@ extern "C" unsigned __int64 sub_14118d350(Struct_14118b320* self /* src: GUESS (
     long long size = vertexSize;
     unsigned short* srcCursor;
     char* vertexBase;
-    result = (unsigned long long)self->unk20;
+    result = (unsigned long long)self->indices;
     srcCursor = (unsigned short*)result + startIndex;
-    vertexBase = (char*)self->unk18 + (long long)(baseVertex * vertexSize);
+    vertexBase = (char*)self->vertices + (long long)(baseVertex * vertexSize);
     if ((int)indexCount > 0) {
         switch (vertexSize) {
         case 4: {

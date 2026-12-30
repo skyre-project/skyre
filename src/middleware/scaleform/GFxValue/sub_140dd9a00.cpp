@@ -17,10 +17,10 @@ extern "C" long long sub_140dd9a00(GFxButtonCharacter* self) {
     bool parentHasGrid = result != 0;
     if ((*(unsigned char*)&self->Flags & 1) != 0 || !result) {
         unsigned int index = 0;
-        if (self->unk128) {
+        if (self->recordCharacterCount) {
             unsigned long long wideIndex = 0;
             do {
-                result = (char*)(((long long*)self->unk120)[wideIndex]);
+                result = (char*)(((long long*)self->recordCharacters)[wideIndex]);
                 Struct_140dd9a00_v6* savedResult = (Struct_140dd9a00_v6*)result;
                 if (savedResult) {
                     bool hasGrid = (*(unsigned char*)&self->Flags & 1) != 0 || parentHasGrid;
@@ -34,7 +34,7 @@ extern "C" long long sub_140dd9a00(GFxButtonCharacter* self) {
                     result = (char*)((*(long long (**)(void*))(unk00 + 0xa0))(savedResult));
                 }
                 wideIndex = ++index;
-            } while ((unsigned long long)index < self->unk128);
+            } while ((unsigned long long)index < self->recordCharacterCount);
         }
     }
     return (long long)result;

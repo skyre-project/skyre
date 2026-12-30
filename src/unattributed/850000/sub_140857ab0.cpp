@@ -73,7 +73,7 @@ L5:
     // miss: allocate a new slot and insert it
     ByteBuffer_ReserveAdvance(&self->slotArr, newSlot, 0x10);
     slotArr = (char*)self->slotArr;
-    slotOff = newSlot->unk08;
+    slotOff = newSlot->offset;
     slotOffVal = slotOff;
     keyCopy = key;
     *(unsigned*)(slotArr + slotOff + 8) = 0xFF7FFFFF;

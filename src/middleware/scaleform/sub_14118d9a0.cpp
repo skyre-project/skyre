@@ -20,7 +20,7 @@ extern "C" int32_t DAT_141aafc58[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14118d9a0(GVClass_141ab7768* self) {
-    uint64_t count = self->unk730;
+    uint64_t count = self->blendModeCount;
     if (!count)
         return;
 
@@ -28,7 +28,7 @@ extern "C" void sub_14118d9a0(GVClass_141ab7768* self) {
     uint32_t lookupIdx = 0;
     uint32_t foundVal = 0;
     if (idx >= 0) {
-        int32_t* data = (int32_t*)self->unk728;
+        int32_t* data = (int32_t*)self->blendModeStack;
         int64_t i = idx;
         int32_t* ptr = data + i;
         while (*ptr <= 2) {
@@ -41,11 +41,11 @@ extern "C" void sub_14118d9a0(GVClass_141ab7768* self) {
     }
 
 after_loop:
-    GArrayDataBase_GRenderer_BlendType_Resize(&self->unk728, self->unk730 - 1);
-    if (foundVal != self->unk720) {
-        self->unk720 = foundVal;
-        if (self->unk490 != nullptr && self->unk4A0 == 0) {
-            void* ctrl = self->unk498;
+    GArrayDataBase_GRenderer_BlendType_Resize(&self->blendModeStack, self->blendModeCount - 1);
+    if (foundVal != self->blendMode) {
+        self->blendMode = foundVal;
+        if (self->device != nullptr && self->isSubmittingMask == 0) {
+            void* ctrl = self->deviceContext;
             __m128 tmp = kVec4_1;
             if (foundVal < 0xFu)
                 lookupIdx = foundVal;

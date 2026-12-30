@@ -140,7 +140,7 @@ after_flag:
             loadEntry->pMovieRoot,
             &loadEntry->pQueueEntry->URL,
             flag,
-            *(bool*)&queueRecord->unk28);
+            *(bool*)&queueRecord->isQuietOpen);
     }
 
     RefObj* old = (RefObj*)loadEntry->pPreloadTask;

@@ -38,12 +38,12 @@ extern "C" void* sub_1413bb4f0(Struct_14134dc00* self, void* emailText /* src: G
     EhGuard g{(char*)self};
     bnet_Request_ctor_d39a0(self, 1, str_accountsRecoverUsername, 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = ownedSlot[0];
-    self->unk23030 = ownedSlot[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = ownedSlot[0];
+    self->callbackDeleter = ownedSlot[1];
     ownedSlot[0] = 0;
     ownedSlot[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_4a520(self);
     const wchar_t* contentType = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&contentType);
@@ -51,8 +51,8 @@ extern "C" void* sub_1413bb4f0(Struct_14134dc00* self, void* emailText /* src: G
     bnet_Request_AddMaskedField_d4330((long long)self, str_emailAddress);
     bnet_Request_AddStandardHeaders(self);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_emailAddress, emailText);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_emailAddress, emailText);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     return self;
 }

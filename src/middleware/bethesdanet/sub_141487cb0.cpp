@@ -46,12 +46,12 @@ extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* token /* src: GUESS
 
     bnet_Request_ctor_d39a0(self, 0x13, "/fulfillment/update_first_party_entitlements", 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = tokenPair[0];
-    self->unk23030 = tokenPair[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = tokenPair[0];
+    self->callbackDeleter = tokenPair[1];
     tokenPair[0] = 0;
     tokenPair[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_4a520(self);
     headerText = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&headerText);
@@ -64,8 +64,8 @@ extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* token /* src: GUESS
     unk10 = object->unk10;
     if (object->unk20 == unk10)
         unk10 = &object->unk30;
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, "token", unk10);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WriteTextMember(&self->jsonWriter, "token", unk10);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     return self;
 }

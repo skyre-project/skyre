@@ -27,7 +27,7 @@ extern "C" void sub_140dbb5d0(GASFnCall* fnCall) {
         double year = shortYear;
         if ((unsigned char)(char)resultValue->T >= 5u)
             GASValue_DropRefs((unsigned char*)resultValue);
-        *(double*)&resultValue->unk08 = year;
+        *(double*)&resultValue->payload = year;
         resultValue->T = 3;
     } else {
         GASFnCall_ThisPtrError((char*)fnCall, str_Date, 0, 0);

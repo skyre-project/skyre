@@ -29,20 +29,20 @@ static_assert(sizeof(Struct_1404e69c0_self) == 0x38, "Struct_1404e69c0_self layo
 extern "C" void* DefaultAllocator_Allocate(void*, unsigned long long);  // 140ce3e60
 extern "C" long long sub_1404e69c0(Struct_14021fd70* self) {
     Struct_1404e69c0_page* cursor;  // src: GUESS (medium) current element slot returned to the caller
-    if (self->unk10 == nullptr || (cursor = (Struct_1404e69c0_page*)self->unk20) == (Struct_1404e69c0_page*)((long long)self->unk10 + 0xb000)) {
-        cursor = (Struct_1404e69c0_page*)self->unk18;
+    if (self->lastPage == nullptr || (cursor = (Struct_1404e69c0_page*)self->nextFreeSlot) == (Struct_1404e69c0_page*)((long long)self->lastPage + 0xb000)) {
+        cursor = (Struct_1404e69c0_page*)self->freePages;
         if (cursor == 0)
             cursor = (Struct_1404e69c0_page*)DefaultAllocator_Allocate(self, 0xb008);  // src: GUESS (low)
         else
-            *(long long*)&self->unk18 = cursor->nextPage;
+            *(long long*)&self->freePages = cursor->nextPage;
         cursor->nextPage = 0;
-        *(long long*)self->unk08 = (long long)cursor;
-        *(long long*)&*(void**)&self->unk08 = (long long)cursor + 0xb000;
-        self->unk10 = cursor;
-        self->unk20 = cursor;
-        if (self->unk28 == nullptr) self->unk28 = cursor;
+        *(long long*)self->pageTailLink = (long long)cursor;
+        *(long long*)&*(void**)&self->pageTailLink = (long long)cursor + 0xb000;
+        self->lastPage = cursor;
+        self->nextFreeSlot = cursor;
+        if (self->firstElement == nullptr) self->firstElement = cursor;
     }
-    self->unk30 = self->unk30 + 1;
-    *(long long*)&self->unk20 = (long long)cursor + 0x58;
+    self->elementCount = self->elementCount + 1;
+    *(long long*)&self->nextFreeSlot = (long long)cursor + 0x58;
     return (long long)cursor;  // src: GUESS (low)
 }

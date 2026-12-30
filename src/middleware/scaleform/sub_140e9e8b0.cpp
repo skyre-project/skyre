@@ -33,8 +33,8 @@ extern "C" void sub_140e9e8b0(GFxGlyphSlotQueue* self, __int64 font /* src: GUES
     Struct_140e9e8b0_v2* unk08;
     if ((Struct_140e9e8b0_v2*)slot != unk48) {
         do {
-            Struct_140e9e8b0_v6* unk10 = (Struct_140e9e8b0_v6*)slot->unk10;
-            unk08 = (Struct_140e9e8b0_v2*)slot->unk08;
+            Struct_140e9e8b0_v6* unk10 = (Struct_140e9e8b0_v6*)slot->glyphRoot;
+            unk08 = (Struct_140e9e8b0_v2*)slot->next;
             if (unk10) {
                 if (unk10->font != font) {
                     char* fontSlot = (char*)GFxGlyphSlotQueue_findFontInSlot((__int64*)unk10->next, font);
@@ -44,10 +44,10 @@ extern "C" void sub_140e9e8b0(GFxGlyphSlotQueue* self, __int64 font /* src: GUES
                 }
                 if (unk10) {
                     GFxGlyphSlotQueue_releaseSlot(self, slot);
-                    ((__int64*)slot->unk00)[1] = (long long)slot->unk08;
-                    *(__int64*)slot->unk08 = (long long)slot->unk00;
-                    *(long long*)&slot->unk08 = unk48->next;
-                    *(long long*)&slot->unk00 = (__int64)unk48;
+                    ((__int64*)slot->prev)[1] = (long long)slot->next;
+                    *(__int64*)slot->next = (long long)slot->prev;
+                    *(long long*)&slot->next = unk48->next;
+                    *(long long*)&slot->prev = (__int64)unk48;
                     *(__int64*)unk48->next = (__int64)slot;
                     unk48->next = (__int64)slot;
                 }

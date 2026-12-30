@@ -83,10 +83,10 @@ extern "C" unsigned int DAT_14325a844;
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* self /* src: GUESS (high) */, Struct_140bf8530_cinfo* cinfo /* name src: FO4_PDB */) {
     hkCriticalSection_ctor(self, 0);
-    self->unk40 = cinfo->threadCount;
-    hkJobQueueHwSetup_ctor(&self->unk78);
+    self->threadCount = cinfo->threadCount;
+    hkJobQueueHwSetup_ctor(&self->hwSetup);
     self->unk41C = 0x80000000;
-    self->unk410 = 0;
+    self->customJobs = 0;
     self->unk418 = 0;
     TlsSetValue(hkThreadNumber, nullptr);
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -104,13 +104,13 @@ extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* self /* src: GUESS 
     } else {
         queueData = nullptr;
     }
-    self->unk28 = queueData;
-    self->unk98 = 0;
+    self->queueData = queueData;
+    self->isInitialized = 0;
     ((char*)queueData)[0x34] = 0;
-    ((Struct_140bf8530_unk28*)self->unk28)->unk30 = 0;
-    hkJobQueueHwSetup_assign(&self->unk78, cinfo);
-    ((Struct_140bf8530_unk28*)self->unk28)->activeMask = 0;
-    if (self->unk40 > 0) {
+    ((Struct_140bf8530_unk28*)self->queueData)->unk30 = 0;
+    hkJobQueueHwSetup_assign(&self->hwSetup, cinfo);
+    ((Struct_140bf8530_unk28*)self->queueData)->activeMask = 0;
+    if (self->threadCount > 0) {
         int idx = 0;
         long long r9 = 0;
         Struct_140bf8530_p* p = (Struct_140bf8530_p*)((Struct_140bf8530_a1*)self)->threadSlots;
@@ -121,18 +121,18 @@ extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* self /* src: GUESS 
             p->unk10 = (void*)ReturnZero_f9fd0;
             p->unk18 = (void*)Return1_f9fe0;
             ++p;
-            *(unsigned short*)(r9 + (char*)self->unk28 - 2) = 0;
-            Struct_140bf8530_q* q = (Struct_140bf8530_q*)self->unk28;
+            *(unsigned short*)(r9 + (char*)self->queueData - 2) = 0;
+            Struct_140bf8530_q* q = (Struct_140bf8530_q*)self->queueData;
             unsigned int v = q->activeMask | (1u << idx);
             idx = (int)(unsigned int)(idx + 1);
             q->activeMask = v;
-        } while (idx < self->unk40);
+        } while (idx < self->threadCount);
     }
-    self->unkC8 = 0;
+    self->semaphoreCount = 0;
     self->unk30 = (void*)defaultPopDispatchFunc;
     self->unk408 = 0;
     self->unk38 = (void*)defaultFinishDispatchFunc;
-    self->unkA0 = 0;
+    self->semaphores = 0;
     self->unkA8 = 0;
     self->unkB0 = 0;
     self->unkB8 = 0;

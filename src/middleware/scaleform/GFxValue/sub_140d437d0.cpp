@@ -58,18 +58,18 @@ inline void ReleaseString(void* data)  // GFxString dtor: lock dec of the data d
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, d);
 }
 inline void InitEntry(char* e, int type) {
-    GString_ctor_fc9d0((char*)&((Struct_140d3db60*)e)->unk10);
-    ((Struct_140d3db60*)e)->unk20 = nullptr;
-    ((Struct_140d3db60*)e)->unk30 = 0;
-    ((Struct_140d3db60*)e)->unk50 = 0;
-    ((Struct_140d3db60*)e)->unk78 = 0;
-    ((Struct_140d3db60*)e)->unk98 = nullptr;
-    ((Struct_140d3db60*)e)->unkA0 = 0;
-    ((Struct_140d3db60*)e)->unkC0 = nullptr;
-    *(int*)&((Struct_140d3db60*)e)->unk08 = type;
+    GString_ctor_fc9d0((char*)&((Struct_140d3db60*)e)->url);
+    ((Struct_140d3db60*)e)->characterHandle = nullptr;
+    ((Struct_140d3db60*)e)->clipLoader = 0;
+    ((Struct_140d3db60*)e)->variablesTarget = 0;
+    ((Struct_140d3db60*)e)->xmlTarget = 0;
+    ((Struct_140d3db60*)e)->xmlLoader = nullptr;
+    ((Struct_140d3db60*)e)->cssTarget = 0;
+    ((Struct_140d3db60*)e)->cssLoader = nullptr;
+    *(int*)&((Struct_140d3db60*)e)->loadType = type;
 }
 inline void SetHandle(char* e, int* handle) {
-    int* old = *(int**)&((Struct_140d3db60*)e)->unk20;
+    int* old = *(int**)&((Struct_140d3db60*)e)->characterHandle;
     if (old) {
         --*old;
         if (*old <= 0) {
@@ -77,7 +77,7 @@ inline void SetHandle(char* e, int* handle) {
             ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, old);
         }
     }
-    *(int**)&((Struct_140d3db60*)e)->unk20 = handle;
+    *(int**)&((Struct_140d3db60*)e)->characterHandle = handle;
 }
 }
 
@@ -112,13 +112,13 @@ extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url,
                 InitEntry((char*)entry, 4);
                 if (handle) ++*handle;
                 SetHandle((char*)entry, handle);
-                entry->unk0C = method;
-                *(int*)&entry->unk18 = -1;
-                entry->unk00 = nullptr;
-                GString_assign_fd1f0(&entry->unk10, &s);
-                entry->unk28 = 0;
-                entry->unkC8 = 0;
-                entry->unk70 = -1;
+                entry->loadMethod = method;
+                *(int*)&entry->level = -1;
+                entry->next = nullptr;
+                GString_assign_fd1f0(&entry->url, &s);
+                entry->isQuietOpen = 0;
+                entry->isCanceled = 0;
+                entry->entryNumber = -1;
                 ReleaseString(s);
             }
         }
@@ -139,13 +139,13 @@ extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url,
             GString_ctor_fc860(&s, url);
             InitEntry((char*)entry, 6);
             SetHandle((char*)entry, nullptr);
-            entry->unk0C = method;
-            entry->unk18 = level;
-            entry->unk00 = nullptr;
-            GString_assign_fd1f0(&entry->unk10, &s);
-            entry->unk28 = 0;
-            entry->unkC8 = 0;
-            entry->unk70 = -1;
+            entry->loadMethod = method;
+            entry->level = level;
+            entry->next = nullptr;
+            GString_assign_fd1f0(&entry->url, &s);
+            entry->isQuietOpen = 0;
+            entry->isCanceled = 0;
+            entry->entryNumber = -1;
             ReleaseString(s);
         }
     }
@@ -158,17 +158,17 @@ extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url,
         GFxMovieRoot_AddLoadQueueEntryMT(root, entry);
     } else {
         int id = ++*(int32_t*)&root->LastLoadQueueEntryCnt;
-        entry->unk70 = id;
+        entry->entryNumber = id;
         Struct_140d3db60* tail = (Struct_140d3db60*)(void*)root->pLoadQueueHead;
         if (!tail) {
             *(void**)&root->pLoadQueueHead = entry;
         } else {
-            char** next = (char**)tail->unk00;
+            char** next = (char**)tail->next;
             while (next) {
                 tail = (Struct_140d3db60*)next;
                 next = (char**)*next;
             }
-            tail->unk00 = entry;
+            tail->next = entry;
         }
     }
 }

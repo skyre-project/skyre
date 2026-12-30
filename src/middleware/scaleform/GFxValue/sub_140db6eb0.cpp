@@ -19,6 +19,6 @@ extern "C" void sub_140db6eb0(GASFnCall* self /* src: GUESS (medium) */) {
     double smaller = (firstNumber < secondNumber) ? firstNumber : secondNumber;
     if ((unsigned char)(char)resultValue->T >= 5)
         GASValue_DropRefs((unsigned char*)resultValue);
-    *(double*)&resultValue->unk08 = smaller;
+    *(double*)&resultValue->payload = smaller;
     resultValue->T = 3;
 }

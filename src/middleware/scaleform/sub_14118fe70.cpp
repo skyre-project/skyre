@@ -10,9 +10,9 @@ extern "C" void sub_14118fe70(GVClass_141ab7768* self, Opaque_14118fe70_data* da
     self->unk6C0 = bufferStride;
     self->unk6E9 = 0;
     if (type == 0)
-        self->unk6B8 = 0;
+        self->indexFormat = 0;
     else if (type == 1)
-        self->unk6B8 = 0x39;
+        self->indexFormat = 0x39;
     else if (type == 2)
-        self->unk6B8 = 0x2a;
+        self->indexFormat = 0x2a;
 }

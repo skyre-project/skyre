@@ -7,12 +7,12 @@ extern "C" char DAT_141a3e628[];
 extern "C" void GFxMeshCache_AddShapeToKillList(void* obj, void* self);  // 140df1ac0
 extern "C" void sub_140e25400(GFxShapeBase* p) {
     *(void**)p = GFxShapeBase_vftable;
-    void* a = p->unk20;
+    void* a = p->meshCache;
     if (a)
         GFxMeshCache_AddShapeToKillList(a, p);
-    GFxMeshSet* b = (GFxMeshSet*)p->unk30;
-    p->unk20 = 0;
+    GFxMeshSet* b = (GFxMeshSet*)p->meshSet;
+    p->meshCache = 0;
     if (b)
         ((void (*)(GFxMeshSet*, int))b->vtbl->vf0)(b, 1);
-    p->unk30 = 0;
+    p->meshSet = 0;
 }

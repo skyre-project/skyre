@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_141182660_self) == 0x70, "Struct_141182660_self layo
 }
 
 extern "C" float sub_141182660(GFxDrawTextImpl* self /* src: GUESS (high) */) {
-    Struct_141182660_record* record = (Struct_141182660_record*)self->unk68;
+    Struct_141182660_record* record = (Struct_141182660_record*)self->userRendererData;
     if (record)
         return record->unk8;
     return 0.0f;

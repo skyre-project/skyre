@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_141183550_flags) == 0x1C8, "Struct_141183550_flags l
 }
 
 extern "C" void* sub_141183550(GFxDrawTextImpl* self /* src: GUESS (high) */, int enable /* src: GUESS (medium) */) {
-    Struct_141183550_flags* target = (Struct_141183550_flags*)(unsigned char*)self->unk18;
+    Struct_141183550_flags* target = (Struct_141183550_flags*)(unsigned char*)self->docView;
     if (enable == 1)
         target->unk1C6 |= 0x40;
     else
