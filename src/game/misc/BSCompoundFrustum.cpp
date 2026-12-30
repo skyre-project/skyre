@@ -285,9 +285,9 @@ static __forceinline void SpinUnlock() {
 namespace {
 // Struct_140ff74e0_dstObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff74e0_dstObj {
-    void* planes;  // 00  src: GUESS (low) (field of BSCompoundFrustum)
+    void* planes;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* functionOperators;  // 18  src: GUESS (low) (field of BSCompoundFrustum)
+    void* functionOperators;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
     unsigned char viewFrustum[0x70];          // 30  src: GUESS (low) (field of BSCompoundFrustum)
     unsigned int viewPosition;                 // A0  src: GUESS (low) (field of BSCompoundFrustum)

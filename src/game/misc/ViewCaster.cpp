@@ -133,7 +133,7 @@ struct Struct_140409fd0_cur {
     unsigned char _pad_0[0x1A];
     unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x25];
-    char* data;  // 40  src: GUESS (low) (field of TESObjectREFR)
+    char* baseForm;  // 40  src: GUESS (medium)
 };
 }
 namespace {
@@ -214,7 +214,7 @@ struct Struct_140409fd0_best {
     unsigned char _pad_1B[0xD];
     unsigned int refCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    Struct_140409fd0_unk40* data;  // 40  src: GUESS (low) (field of TESObjectREFR)
+    Struct_140409fd0_unk40* baseForm;  // 40  src: GUESS (medium)
 };
 }
 namespace {
@@ -677,7 +677,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                     shapeTest = 1;
                 }
                 unsigned char doShape = shapeTest;
-                if (((Struct_140409fd0_cur*)cur)->data == *(char**)pCollisionMarker)
+                if (((Struct_140409fd0_cur*)cur)->baseForm == *(char**)pCollisionMarker)
                     doShape = 1;
                 if (body && doShape) {
                     if ((char*)body != lastBody) {
@@ -923,7 +923,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
         if (MagicUtilities_IsValidTelekinesisRef(best))
             self->grabPickRef = self->target;
         if (best) {
-            unsigned char ft = best->data->unk1A;
+            unsigned char ft = best->baseForm->unk1A;
             if ((unsigned char)(ft - 0x1c) > 1 && (unsigned char)(ft - 0x26) > 2)
                 *actorHandle = self->target;
         }

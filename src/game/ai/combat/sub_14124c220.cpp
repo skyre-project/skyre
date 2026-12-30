@@ -103,7 +103,7 @@ struct Struct_14124c220_L {
     unsigned char _pad_70[0x18];
     char* ownTable;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x18];
-    void* addedDisabledLinks;  // A8  src: GUESS (low) (field of BSNavmeshObstacleUndoData)
+    void* addedDisabledLinks;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124c220_L) == 0xB0, "Struct_14124c220_L layout");
 }

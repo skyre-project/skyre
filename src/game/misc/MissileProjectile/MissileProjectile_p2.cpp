@@ -114,7 +114,7 @@ namespace {
 // Struct_1407f43a0_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f43a0_unk38 {
     unsigned char _pad_0[0x7C];
-    float world;  // 7C  src: GUESS (low) (field of NiNode)
+    float worldTransform;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f43a0_unk38) == 0x80, "Struct_1407f43a0_unk38 layout");
 }
@@ -732,7 +732,7 @@ void MissileProjectile::ProcessStick() {
                 inv.t[0] = 0.0f;
                 inv.t[1] = 0.0f;
                 inv.t[2] = 0.0f;
-                NiTransform_Invert_f5510(&((Struct_1407f43a0_unk38*)impact->hitBone)->world, (float*)&inv);
+                NiTransform_Invert_f5510(&((Struct_1407f43a0_unk38*)impact->hitBone)->worldTransform, (float*)&inv);
 
                 float tz = dist * this->velocity.z + impact->impact.z;  // src: GUESS (medium)
                 float ty = dist * this->velocity.y + impact->impact.y;  // src: GUESS (medium)

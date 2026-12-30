@@ -290,7 +290,7 @@ namespace {
 // Struct_1409d5760_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d5760_v19 {
     unsigned char _pad_0[0x630];
-    unsigned char eventSource[0x8];  // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unk630[0x8];  // 630  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409d5760_v19) == 0x638, "Struct_1409d5760_v19 layout");
 }
@@ -299,7 +299,7 @@ namespace {
 // Struct_1409d6580_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d6580_holder {
     unsigned char _pad_0[0x630];
-    unsigned char eventSource[0x8];  // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unk630[0x8];  // 630  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409d6580_holder) == 0x638, "Struct_1409d6580_holder layout");
 }
@@ -1033,7 +1033,7 @@ struct Struct_1409d5760_self {
     void* unk198;                       // 198
     void* unk1A0;                       // 1A0
     unsigned char statsEventSink[0x8];          // 1A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char __vftable_BSTSingletonSDM_[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
     unsigned char sinks[0x58];         // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
     unsigned char impl[0x8];          // 210  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
     long long saveLoadInterface;                   // 218  src: GUESS (low) (field of SkyrimVM)
@@ -2512,7 +2512,7 @@ __forceinline bool ReadU32(unsigned char* stream, volatile unsigned int* out) {
 char* SkyrimVM::Construct() {
     SKD_FN(1409d5760);
     Struct_1409d5760_self* self /* src: GUESS (high) */ = (Struct_1409d5760_self*)this;
-    if ((&self->__vftable_BSTSingletonSDM_) == nullptr)
+    if ((&self->unk1B0) == nullptr)
         GameVM_pInstance = nullptr;
     else
         GameVM_pInstance = self;
@@ -2853,7 +2853,7 @@ char* SkyrimVM::Construct() {
         SkyrimVM_RegisterForAllGameEvents((long long)self);
         ((BSScript__IVirtualMachine*)(*vmSlot))->RegisterForStatsEvent(&self->statsEventSink);
         Struct_1409d5760_v19* eventHolder = (Struct_1409d5760_v19*)ScriptEventSourceHolder::GetSingleton();
-        sub_1409f3890((char*)&eventHolder->eventSource, (long long)&self->unk90);
+        sub_1409f3890((char*)&eventHolder->unk630, (long long)&self->unk90);
 
         char Buffer[1096];
         crt_sprintf_s_18990(
@@ -2967,7 +2967,7 @@ void SkyrimVM::Destruct() {
     ((void (*)(void*, void*))(*(BSScript__IVirtualMachine_vtbl**)vmRef)->UnregisterForStatsEvent)(vmRef, &(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this)));
 
     Struct_1409d6580_holder* holder = (Struct_1409d6580_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    sub_1409f8f30(&holder->eventSource, &((Struct_1409d6580_this*)this)->unk90);
+    sub_1409f8f30(&holder->unk630, &((Struct_1409d6580_this*)this)->unk90);
 
     // Release each 0x18-byte entry that still holds an object, then reset the count.
     Struct_1409d6580_entries* entries = (Struct_1409d6580_entries*)this->userLogMap.entries;  // src: GUESS (medium)

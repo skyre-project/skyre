@@ -107,21 +107,21 @@ struct Struct_140e5e100_a1 {
     unsigned int FontCacheMemory;                 // A8  src: GUESS (low) (field of GFxAmpProfileFrame)
     unsigned int VideoMemory;                 // AC  src: GUESS (low) (field of GFxAmpProfileFrame)
     long long SoundMemory;                    // B0  src: GUESS (low) (field of GFxAmpProfileFrame)
-    unsigned long long MovieStats;           // B8  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned long long movieStatsCount;           // B8  src: GUESS (medium)
     unsigned char _pad_C0[0x8];
     void* functionStats;                        // C8  src: GUESS (medium)
     void* DisplayStats;                        // D0  src: GUESS (low) (field of GFxAmpProfileFrame)
     unsigned char DisplayFunctionStats[0x8];           // D8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxAmpProfileFrame)
-    unsigned long long SwdHandles;           // E0  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned long long swdHandleCount;           // E0  src: GUESS (medium)
     unsigned long long swdHandleCapacity;           // E8  src: GUESS (medium)
     unsigned char fileHandles[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned long long FileHandles;           // F8  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned long long fileHandleCount;           // F8  src: GUESS (medium)
     unsigned long long fileHandleCapacity;          // 100  src: GUESS (medium)
     void* memoryItems;                       // 108  src: GUESS (low)
     void* MemoryByStatId;                       // 110  src: GUESS (low) (field of GFxAmpProfileFrame)
     void* Images;                       // 118  src: GUESS (low) (field of GFxAmpProfileFrame)
     unsigned char Fonts[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxAmpProfileFrame)
-    unsigned long long ImageList;          // 128  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned long long fontCount;          // 128  src: GUESS (medium)
     unsigned char _pad_130[0x8];
     void* memFragReport;  // 138  src: GUESS (medium)
 };
@@ -337,7 +337,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
     ReadVal(text, statCount);
     uint64_t newSize1 = statCount;
     __int64* arr1 = &self->SoundMemory;
-    uint64_t oldSize1 = self->MovieStats;
+    uint64_t oldSize1 = self->movieStatsCount;
     BSTArrayBase_Resize_5fc50(arr1, (__int64)arr1, newSize1);
     if (newSize1 > oldSize1) {
         uint64_t diff = newSize1 - oldSize1;
@@ -346,7 +346,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
         }
     }
 
-    for (uint64_t i = 0; i < self->MovieStats; ++i) {
+    for (uint64_t i = 0; i < self->movieStatsCount; ++i) {
         int tag = 2;
         void* heap = GMemory_pGlobalHeap;
         void* mem = ((GMemoryHeap*)heap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)heap, (char*)self, 0x78, &tag);
@@ -371,7 +371,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
     uint64_t newSize2 = swdHandleCount;
     void** arr2 = (void**)&self->DisplayFunctionStats;
     uint64_t cap2 = self->swdHandleCapacity;
-    if (newSize2 >= self->SwdHandles) {
+    if (newSize2 >= self->swdHandleCount) {
         if (newSize2 >= cap2) {
             GArrayDataBase_Reserve_5f480(arr2, arr2, newSize2 + (newSize2 >> 2));
         }
@@ -380,9 +380,9 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
             GArrayDataBase_Reserve_5f480(arr2, arr2, newSize2);
         }
     }
-    self->SwdHandles = newSize2;
+    self->swdHandleCount = newSize2;
 
-    for (uint64_t j = 0; j < self->SwdHandles; ++j) {
+    for (uint64_t j = 0; j < self->swdHandleCount; ++j) {
         uint32_t fileHandleCount;
         ReadVal(text, fileHandleCount);
         *((uint32_t*)(*arr2) + j) = fileHandleCount;
@@ -394,7 +394,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
         uint64_t newSize3 = functionStat;
         void** arr3 = (void**)&self->fileHandles;
         uint64_t cap3 = self->fileHandleCapacity;
-        if (newSize3 >= self->FileHandles) {
+        if (newSize3 >= self->fileHandleCount) {
             if (newSize3 >= cap3) {
                 GArrayDataBase_Reserve_8_eb4f0(arr3, arr3, newSize3 + (newSize3 >> 2));
             }
@@ -403,9 +403,9 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                 GArrayDataBase_Reserve_8_eb4f0(arr3, arr3, newSize3);
             }
         }
-        self->FileHandles = newSize3;
+        self->fileHandleCount = newSize3;
 
-        for (uint64_t k = 0; k < self->FileHandles; ++k) {
+        for (uint64_t k = 0; k < self->fileHandleCount; ++k) {
             uint64_t handleValue;
             ReadVal(text, handleValue);
             *((uint64_t*)(*arr3) + k) = handleValue;
@@ -451,7 +451,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
         ReadVal(text, imageCount);
         uint64_t newSize4 = imageCount;
         char* arr4 = (char*)&self->Fonts;
-        uint64_t oldSize4 = self->ImageList;
+        uint64_t oldSize4 = self->fontCount;
         BSTArray_Resize_5fcf0(arr4, arr4, newSize4);
         if (newSize4 > oldSize4) {
             uint64_t diff = newSize4 - oldSize4;
@@ -461,7 +461,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
         }
 
         uint32_t idx = 0;
-        if (self->ImageList) {
+        if (self->fontCount) {
             uint64_t offsetIdx = 0;
             do {
                 int tag = 2;
@@ -547,7 +547,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                 elem->fifthStatistic = fifthStatistic;
 
                 offsetIdx = ++idx;
-            } while ((uint64_t)idx < self->ImageList);
+            } while ((uint64_t)idx < self->fontCount);
         }
     }
 

@@ -44,7 +44,7 @@ struct Struct_140e68510_a1_2 {
     unsigned int unkE4;                 // E4
     unsigned char unkE8;                // E8
     unsigned char _pad_E9[0x7];
-    unsigned int Stroker;                 // F0  src: GUESS (low) (field of GFxRenderGen)
+    unsigned int strokeLeftWidth;                 // F0  src: GUESS (low)
     unsigned int strokeRightWidth;                 // F4  src: GUESS (low)
     unsigned int strokeLineJoin;                 // F8  src: GUESS (medium)
     unsigned int strokeStartCap;                 // FC  src: GUESS (medium)
@@ -146,7 +146,7 @@ extern "C" void* sub_140e68510(Struct_140e68510_a1* renderGen, void* pheap /* sr
     (*(unsigned long long*)((Struct_140e68510_a1_2*)renderGen)->unkDC) = 0x3F800000;
     (((Struct_140e68510_a1_2*)renderGen)->unkE4) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unkE8) = 0;
-    (((Struct_140e68510_a1_2*)renderGen)->Stroker) = 0x3F800000;
+    (((Struct_140e68510_a1_2*)renderGen)->strokeLeftWidth) = 0x3F800000;
     (((Struct_140e68510_a1_2*)renderGen)->strokeRightWidth) = 0x3F800000;
     (((Struct_140e68510_a1_2*)renderGen)->strokeLineJoin) = 3;
     (((Struct_140e68510_a1_2*)renderGen)->strokeStartCap) = 2;

@@ -430,19 +430,19 @@ namespace {
 struct Struct_1408e0760_a1 {
     unsigned char _pad_0[0x10];
     Struct_1408e0760_subObj* solution;     // 10  src: GUESS (low) (field of CombatPathBuilderStandard)
-    float startLocation;                        // 18  src: GUESS (low) (field of CombatPathBuilderStandard)
+    float startX;                        // 18  src: GUESS (medium)
     float startY;                        // 1C  src: GUESS (medium)
     float startZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x24];
     unsigned int state;  // 48  src: GUESS (low) (field of CombatPathBuilderStandard)
     unsigned char _pad_4C[0x4];
-    float goalLocation;                        // 50  src: GUESS (low) (field of CombatPathBuilderStandard)
+    float goalX;                        // 50  src: GUESS (medium)
     float goalY;                        // 54  src: GUESS (medium)
     float goalZ;                        // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x34];
     void* rayCastPath;                        // 90  src: GUESS (medium)
-    unsigned char unk98[0x30];          // 98
-    unsigned char unkC8[0x30];          // C8
+    unsigned char startLocation[0x30];          // 98  src: GUESS (medium)
+    unsigned char goalLocation[0x30];          // C8  src: GUESS (medium)
     unsigned int rayCastStatus;                 // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x4];
     Struct_1408e0760_unk100_el* rayCastPoints;  // 100  src: GUESS (medium)
@@ -709,11 +709,11 @@ struct Struct_1408e0f50_self {
     Struct_1408e0f50_unk00* unk00;      // 00
     void* request;                        // 08  src: GUESS (low) (field of CombatPathBuilderStandard)
     Struct_1408e0f50_outObj* outObj;     // 10  src: GUESS (low)
-    unsigned startLocation;                     // 18  src: GUESS (low) (field of CombatPathBuilderStandard)
+    unsigned startLocation;                     // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x2C];
     unsigned int state;  // 48  src: GUESS (low) (field of CombatPathBuilderStandard)
     unsigned char _pad_4C[0x34];
-    unsigned int goalRadiusLocation;                 // 80  src: GUESS (low) (field of CombatPathBuilderStandard)
+    unsigned int goalX;                 // 80  src: GUESS (low)
     unsigned int goalY;                 // 84  src: GUESS (low)
     unsigned int goalZ;                 // 88  src: GUESS (low)
     float tol;                        // 8C  src: GUESS (low)
@@ -991,15 +991,15 @@ void CombatPathBuilderStandard::BuildStraightRaycastPath() {
     SKD_FN(1408e0760);
     Struct_1408e0760_a1* rayState = (Struct_1408e0760_a1*)this;
     if (rayState->state != 1) {
-        unsigned char hasNavData = BSPathingLocation_HasNavMeshData((char*)&rayState->startLocation);
-        BSPathingLocation_HasNavMeshData((char*)&rayState->goalLocation);
+        unsigned char hasNavData = BSPathingLocation_HasNavMeshData((char*)&rayState->startX);
+        BSPathingLocation_HasNavMeshData((char*)&rayState->goalX);
         if (!hasNavData) {
             float maxd = fCombatPathingStraightRayCastPathDistance;
-            float dx = rayState->startLocation - rayState->goalLocation;
+            float dx = rayState->startX - rayState->goalX;
             float dy = rayState->startY - rayState->goalY;
             float dz = rayState->startZ - rayState->goalZ;
             if ((dy * dy + dx * dx + dz * dz) <= (maxd * maxd)) {
-                bool ok = CombatRayCastPath_BuildPath((char*)&rayState->rayCastPath, (const Rec_1408e0760*)&rayState->startLocation, (const Rec_1408e0760*)&rayState->goalLocation);
+                bool ok = CombatRayCastPath_BuildPath((char*)&rayState->rayCastPath, (const Rec_1408e0760*)&rayState->startX, (const Rec_1408e0760*)&rayState->goalX);
                 rayState->state = ok ? 1u : 2u;
             }
         }
@@ -1016,8 +1016,8 @@ void CombatPathBuilderStandard::BuildStraightRaycastPath() {
             rayState->rayCastStatus = BSPathManager_GetRayCastPath(
                 (long long*)mgr,
                 (unsigned long long*)&ref.p,
-                (long long)(&rayState->unk98),
-                (long long)(&rayState->unkC8),
+                (long long)(&rayState->startLocation),
+                (long long)(&rayState->goalLocation),
                 (long long)&arr.s);
         }
         BSTArray_CopyTo_f3240(&arr.s, &rayState->rayCastPoints);
@@ -1201,7 +1201,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                             tol = cfgObj->tol;
                         }
                         float* lastPt = (float*)&((Struct_CombatNavmeshSearchT_nodeArrayData_el*)solver->nodeArrayData)[(size_t)(cnt - 1)].unk10[0];
-                        bool ok = ((bool (*)(float* a1, float* a2, float a3, float a4))CombatUtils_IsWithinCylinder)((float*)&self->goalRadiusLocation, lastPt, cfgObj->goalRadius, tol);
+                        bool ok = ((bool (*)(float* a1, float* a2, float a3, float a4))CombatUtils_IsWithinCylinder)((float*)&self->goalX, lastPt, cfgObj->goalRadius, tol);
                         if (!ok) {
                             Struct_1408df400* cfgB = (Struct_1408df400*)self->request;  // src: GUESS (medium)
                             if ((cfgB->unkBA & 1) != 0) {
@@ -1241,7 +1241,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                     if (outObj->isGoalFromPath != 0) {
                         char* pts = (char*)solver->nodeArrayData;
                         size_t lastOff = (size_t)((uint32_t)solver->nodeArraySize - 1) << 5;
-                        self->goalRadiusLocation = *(uint32_t*)&((Struct_1408e0f50_pts_b*)((char*)pts + lastOff))->positionX;
+                        self->goalX = *(uint32_t*)&((Struct_1408e0f50_pts_b*)((char*)pts + lastOff))->positionX;
                         self->goalY = *(uint32_t*)&((Struct_1408e0f50_pts_b*)((char*)pts + lastOff))->positionY;
                         self->goalZ = *(uint32_t*)&((Struct_1408e0f50_pts_b*)((char*)pts + lastOff))->positionZ;
                     }
@@ -1319,7 +1319,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                             if (tol <= 0.0f) {
                                 tol = cfgObj->tol;
                             }
-                            if (((bool (*)(float* a1, float* a2, float a3, float a4))CombatUtils_IsWithinCylinder)((float*)&self->goalRadiusLocation, lastElem, cfgObj->goalRadius, tol)) {
+                            if (((bool (*)(float* a1, float* a2, float a3, float a4))CombatUtils_IsWithinCylinder)((float*)&self->goalX, lastElem, cfgObj->goalRadius, tol)) {
                                 success = true;
                             }
                         }

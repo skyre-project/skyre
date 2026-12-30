@@ -50,7 +50,7 @@ namespace {
 // Struct_140bdff30_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdff30_v34 {
     unsigned char _pad_0[0x10];
-    unsigned long long data;  // 10  src: GUESS (low) (field of hkbStringEventPayload)
+    unsigned long long text;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdff30_v34) == 0x18, "Struct_140bdff30_v34 layout");
 }
@@ -250,7 +250,7 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
                         hkbStringEventPayload* obj = (hkbStringEventPayload*)(char*)((hkMemoryAllocator*)alloc)->blockAlloc(0x18);
                         obj->memSizeAndFlags = 0x18;
                         Struct_140bdff30_v34* payload = (Struct_140bdff30_v34*)hkbStringEventPayload_ctor(obj);
-                        hkStringPtr_ctor_a77f0((unsigned long long*)&payload->data, (unsigned long long)(dot + 1), 0);
+                        hkStringPtr_ctor_a77f0((unsigned long long*)&payload->text, (unsigned long long)(dot + 1), 0);
                         // temporary entry: ref held by two smart pointers, then one released
                         int w = nameEntry->eventId;
                         if (payload) hkReferencedObject_AddReference(payload);

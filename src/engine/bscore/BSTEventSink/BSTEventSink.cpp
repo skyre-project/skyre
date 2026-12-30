@@ -202,7 +202,7 @@ namespace {
 // Struct_14095ee10_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095ee10_DAT_14219e5c0 {
     unsigned char _pad_0[0x60];
-    unsigned char __vftable_BSTEventSource_[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UI)
+    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14095ee10_DAT_14219e5c0) == 0x68, "Struct_14095ee10_DAT_14219e5c0 layout");
 }
@@ -1895,7 +1895,7 @@ void** BSTEventSink::Destruct_14095ee10() {
         ((Struct_14095ee10_this*)this)->unk40 = 0;
     }
     if (UI_pInstance)
-        BSTEventSource_MenuModeChangeEvent_UnregisterSink(((Struct_14095ee10_DAT_14219e5c0*)UI_pInstance)->__vftable_BSTEventSource_, &((Struct_14095ee10_this*)this)->unk08);
+        BSTEventSource_MenuModeChangeEvent_UnregisterSink(((Struct_14095ee10_DAT_14219e5c0*)UI_pInstance)->unk60, &((Struct_14095ee10_this*)this)->unk08);
     BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, this);
     if (((Struct_14095ee10_this*)this)->regBuffer) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_14095ee10_this*)this)->regBuffer));

@@ -329,7 +329,7 @@ namespace {
 // Struct_1411cf510_follower: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411cf510_follower {
     unsigned char _pad_0[0xD0];
-    float goalReachedFunctor;  // D0  src: GUESS (low) (field of MovementAgentPathFollowerStandard)
+    float pathParameter;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
     void* unkD8;  // D8
     unsigned char _pad_E0[0x8];
@@ -1973,7 +1973,7 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
                 owner = (IMovementState*)((Struct_1411cf510_follower_b*)follower)[-1].owner;
                 ((void (*)(char*, void*))(*(const IMovementState_vtbl**)owner)->DoGetPathingLocation)((char*)owner, navPoint);
                 char* pathPoints = *(char**)&((MovementControllerAI*)(((Struct_1411cf510_follower*)follower)->pathSolution))->actor;  // src: GUESS (medium)
-                unsigned long long entryIdx = (unsigned int)(long long)((Struct_1411cf510_follower*)follower)->goalReachedFunctor;  // src: GUESS (medium)
+                unsigned long long entryIdx = (unsigned int)(long long)((Struct_1411cf510_follower*)follower)->pathParameter;  // src: GUESS (medium)
                 Struct_1411cf510_pathEntry* pathEntry = (Struct_1411cf510_pathEntry*)&((Struct_1411cf510_pathPoints_el*)pathPoints)[entryIdx];  // src: GUESS (medium)
                 bool same;
                 if (pathEntry->navMesh == ((Struct_1411cf510_navPoint*)navPoint)->navMesh)
@@ -1998,7 +1998,7 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
                             operator_delete_sized(pathRef, 0xb0);
                         }
                     }
-                    *(unsigned int*)&((Struct_1411cf510_follower*)follower)->goalReachedFunctor = 0;
+                    *(unsigned int*)&((Struct_1411cf510_follower*)follower)->pathParameter = 0;
                     MovementAgentPathFollowerStandard_FlushStoredIdle(agent);
                     result = 2;
                 }
@@ -2010,7 +2010,7 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
                 } else {
                     alignas(16) char request[0x60];  // src: GUESS (medium)
                     PathFollowerStateUpdateData_ctor(request, &follower->unkF0, &follower->unkF8, *(void**)&((Struct_1411cf510_follower_b*)follower)[-1].owner, ((Struct_1411cf510_follower*)follower)->unkD8,
-                                                     ((Struct_1411cf510_follower_2*)follower)->unkC4, ((Struct_1411cf510_follower*)follower)->goalReachedFunctor, 0.0f);
+                                                     ((Struct_1411cf510_follower_2*)follower)->unkC4, ((Struct_1411cf510_follower*)follower)->pathParameter, 0.0f);
                     float speed = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);  // src: GUESS (low)
                     PathFollower_SetTargetLocation((char*)&agent->unkA0, request, (char*)&agent->unkE8, speed, (unsigned long long)&agent->stoppedMovingFunctor);
                     agent->state = 0xa;

@@ -159,7 +159,7 @@ namespace {
 // Struct_14157f080_viewCamera: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_viewCamera {
     unsigned char _pad_0[0x7C];
-    float world;  // 7C  src: GUESS (low) (field of NiCamera)
+    float worldRotate;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x20];
     float worldX;                        // A0  src: GUESS (medium)
     float worldY;                        // A4  src: GUESS (medium)
@@ -395,7 +395,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     float cap = *(float*)g_BSShaderManager_Initialize_float_5;
     float s = (cap < frFar) ? cap : frFar;
 
-    const float* m = &((Struct_14157f080_viewCamera*)viewCamera)->world;
+    const float* m = &((Struct_14157f080_viewCamera*)viewCamera)->worldRotate;
     colA.x = m[0];
     colA.y = m[3];
     colA.z = m[6];

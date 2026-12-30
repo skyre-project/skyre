@@ -180,7 +180,7 @@ namespace {
 // Struct_1407508a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407508a0_this {
     unsigned char _pad_0[0x7EC];
-    unsigned int playerActionObjects;                // 7EC  src: GUESS (low) (field of PlayerCharacter)
+    unsigned int firstActionTime;                // 7EC  src: GUESS (low)
     unsigned int firstActionRef;                // 7F0  src: GUESS (low)
     unsigned int firstActionType;                // 7F4  src: GUESS (low)
     unsigned int secondActionTime;                // 7F8  src: GUESS (low)
@@ -807,7 +807,7 @@ namespace {
 // Struct_140740690_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140740690_v2 {
     unsigned char _pad_0[0xF20];
-    unsigned char eventSource[0x8];  // F20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char unkF20[0x8];  // F20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140740690_v2) == 0xF28, "Struct_140740690_v2 layout");
 }
@@ -825,8 +825,8 @@ struct Struct_140740690_a1 {
     void* unk2D0;                       // 2D0
     void* unk2D8;                       // 2D8
     unsigned char _pad_2E0[0x58];
-    unsigned char __vftable_BSTEventSource_[0x58];         // 338  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char thirdCrimeGroup[0x8];          // 390  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char unk338[0x58];         // 338  src: SHAPE (embedded object: address only)
+    unsigned char unk390[0x8];          // 390  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140740690_a1) == 0x398, "Struct_140740690_a1 layout");
 }
@@ -1408,7 +1408,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
 
     ((Struct_1407508a0_this*)this)->firstActionType = 0x10;
     ((Struct_1407508a0_this*)this)->firstActionRef = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->playerActionObjects = 0xbf800000;
+    ((Struct_1407508a0_this*)this)->firstActionTime = 0xbf800000;
     ((Struct_1407508a0_this*)this)->secondActionType = 0x10;
     ((Struct_1407508a0_this*)this)->secondActionRef = BSUntypedPointerHandle_16_10_hNull;
     ((Struct_1407508a0_this*)this)->secondActionTime = 0xbf800000;
@@ -2408,7 +2408,7 @@ void** PlayerCharacter::Destruct_140740690() {
     TESObjectREFR_pPlayerRefr = nullptr;
 
     Struct_140740690_v2* scriptEventSourceHolder = (Struct_140740690_v2*)ScriptEventSourceHolder::GetSingleton();
-    sub_1407749c0((char*)&scriptEventSourceHolder->eventSource, (unsigned long long)(&((Struct_140740690_a1*)this)->unk2D0));
+    sub_1407749c0((char*)&scriptEventSourceHolder->unkF20, (unsigned long long)(&((Struct_140740690_a1*)this)->unk2D0));
 
     long long* process = (long long*)this->currentProcess;  // src: GUESS (confidence: medium)
     if (process) {
@@ -2777,8 +2777,8 @@ void** PlayerCharacter::Destruct_140740690() {
     ((Struct_140740690_a1*)this)->unk2C0 = vtbl_1418fd5d8;
     ((Struct_140740690_a1*)this)->unk2B8 = vtbl_14185ec08;
 
-    sub_140768180((char*)((Struct_140740690_a1*)this)->thirdCrimeGroup);
-    sub_1407680c0((char*)((Struct_140740690_a1*)this)->__vftable_BSTEventSource_);
+    sub_140768180((char*)((Struct_140740690_a1*)this)->unk390);
+    sub_1407680c0((char*)((Struct_140740690_a1*)this)->unk338);
     PlayerCharacter_ThreeArrays_dtor(&this->sinks);
 
     return this->Destruct_140670e20();

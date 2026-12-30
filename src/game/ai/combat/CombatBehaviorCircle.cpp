@@ -240,7 +240,7 @@ namespace {
 // field names: those of CombatBehaviorCircle at the same offsets
 struct Struct_1408850a0_ctx {
     Struct_1408850a0_ctx_unk00* path;  // 00
-    float checkPathTimer;                        // 08  src: GUESS (low) (field of CombatBehaviorCircle)
+    float lastCheckTime;                        // 08  src: GUESS (medium)
     float checkInterval;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408850a0_ctx) == 0x10, "Struct_1408850a0_ctx layout");
@@ -357,7 +357,7 @@ void CombatBehaviorCircle::Update() {
         return;
     }
 
-    float elapsed = AITimer_fTimer - ((Struct_1408850a0_ctx*)this)->checkPathTimer;  // src: GUESS (medium)
+    float elapsed = AITimer_fTimer - ((Struct_1408850a0_ctx*)this)->lastCheckTime;  // src: GUESS (medium)
     if (elapsed > ((Struct_1408850a0_ctx*)this)->checkInterval) {
         Struct_1408850a0_tlsObj* tlsObj = (Struct_1408850a0_tlsObj*)tls_6a0_tls6a0;  // src: GUESS (medium)
         Struct_1408850a0_sub* sub = (Struct_1408850a0_sub*)((Struct_1408850a0_unk158*)tlsObj->behaviorContext)->combatController;  // src: GUESS (low)
@@ -450,7 +450,7 @@ void CombatBehaviorCircle::Update() {
         }
 
         // Reset the tick timestamp and the interval (0.1f).
-        ((Struct_1408850a0_ctx*)this)->checkPathTimer = AITimer_fTimer;
+        ((Struct_1408850a0_ctx*)this)->lastCheckTime = AITimer_fTimer;
         *(uint32_t*)&((Struct_1408850a0_ctx*)this)->checkInterval = 0x3DCCCCCDu;
     }
 }

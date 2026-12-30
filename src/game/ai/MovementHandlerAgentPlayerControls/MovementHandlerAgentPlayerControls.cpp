@@ -191,7 +191,7 @@ namespace {
 // Struct_1407a3fd0_DAT_1420b8168: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_DAT_1420b8168 {
     unsigned char _pad_0[0x8];
-    float data;  // 08  src: GUESS (low) (field of Setting)
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a3fd0_DAT_1420b8168) == 0xC, "Struct_1407a3fd0_DAT_1420b8168 layout");
 }
@@ -238,7 +238,7 @@ namespace {
 // Struct_1407a3fd0_DAT_1420b80f0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_DAT_1420b80f0 {
     unsigned char _pad_0[0x8];
-    unsigned char data;  // 08  src: GUESS (low) (field of Setting)
+    unsigned char isEnabled;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a3fd0_DAT_1420b80f0) == 0x9, "Struct_1407a3fd0_DAT_1420b80f0 layout");
 }
@@ -592,7 +592,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
             if (!(baseSpeed < 0.0f || baseSpeed > 0.0f))  // ucomiss: equal or unordered
                 skipTurn = false;
             else
-                skipTurn = !((3.1415927f - fabsf(heading)) >= ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fHorseClampAngle_Controls)->data * 0.017453292f);
+                skipTurn = !((3.1415927f - fabsf(heading)) >= ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fHorseClampAngle_Controls)->settingValue * 0.017453292f);
             if (!(inY >= 0.0f)) {
                 inX = 0.0f;
                 inY = -1.0f;
@@ -644,8 +644,8 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         if (!(steerLimit[0] < 3.4028234663852886e+38f || steerLimit[0] > 3.4028234663852886e+38f) && !(steerLimit[1] < 3.4028234663852886e+38f || steerLimit[1] > 3.4028234663852886e+38f) &&
             !(steerLimit[2] < 3.4028234663852886e+38f || steerLimit[2] > 3.4028234663852886e+38f)) {
             limitFallback = 0;
-            steerP0 = ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fFreezeDirectionDefaultAngleThreshold_Controls)->data * 0.017453292f;
-            steerP1 = ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fFreezeDirectionDefaultSpeedThreshold_Controls)->data;
+            steerP0 = ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fFreezeDirectionDefaultAngleThreshold_Controls)->settingValue * 0.017453292f;
+            steerP1 = ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fFreezeDirectionDefaultSpeedThreshold_Controls)->settingValue;
         } else {
             limitFallback = 1;
             steerP0 = steerLimit[0];
@@ -701,7 +701,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
                 char* ifaceB = ((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)ownerB)->GetInterface_3)(ownerB, IMovementSelectIdle_TypeString);  // src: GUESS (low)
                 if (ifaceB && !((IMovementSelectIdle*)ifaceB)->IsWaitingForIdle()) {
                     Struct_1407a3fd0_path_2* path = (Struct_1407a3fd0_path_2*)handler->registerInterface;  // src: GUESS (low)
-                    if (path && !(((Struct_1407a3fd0_DAT_1420b8168*)Setting_fControllerBufferDepth_Controls)->data > path->bufferedTime) && path->unk214 == 0) {
+                    if (path && !(((Struct_1407a3fd0_DAT_1420b8168*)Setting_fControllerBufferDepth_Controls)->settingValue > path->bufferedTime) && path->unk214 == 0) {
                         unsigned firstIdx = path->firstIndex;  // src: GUESS (low)
                         if (firstIdx != 0xffffffffu) {
                             unsigned secondIdx = path->secondIndex;  // src: GUESS (low)
@@ -750,7 +750,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         } else {
             if (baseSpeed - speed > fMaxMoveRampDownDelta_Controls)
                 speed = baseSpeed - fMaxMoveRampDownDelta_Controls;
-            if (((Struct_1407a3fd0_DAT_1420b80f0*)Setting_bDampenPlayerControls_Controls)->data && 0.0f < ((Struct_1407a3fd0_handler*)handler)->dampenTime) {
+            if (((Struct_1407a3fd0_DAT_1420b80f0*)Setting_bDampenPlayerControls_Controls)->isEnabled && 0.0f < ((Struct_1407a3fd0_handler*)handler)->dampenTime) {
                 angles[0] = 0.0f;
                 float srcVec[4];  // src: GUESS (low)
                 srcVec[3] = obj->DoGetMovementSpeed();

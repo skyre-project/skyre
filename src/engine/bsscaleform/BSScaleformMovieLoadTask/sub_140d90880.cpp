@@ -14,9 +14,9 @@
 namespace {
 // Struct_140d90880_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90880_self {
-    unsigned long long __vftable;  // 00  src: GUESS (low) (field of GFxEditTextCharacter)
+    unsigned long long unk00;  // 00
     unsigned char _pad_8[0x30];
-    float ColorTransform;  // 38  src: GUESS (low) (field of GFxEditTextCharacter)
+    float colorTransform;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x1C];
     float matrix;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0xD3];
@@ -162,7 +162,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     Cxform colorTransform;
     colorTransform.r0 = _mm_loadu_ps((const float*)&srcCx[0]);
     colorTransform.r1 = _mm_loadu_ps((const float*)&srcCx[1]);
-    GRenderer_Cxform_Concatenate((float*)&colorTransform, &((Struct_140d90880_self*)self)->ColorTransform);
+    GRenderer_Cxform_Concatenate((float*)&colorTransform, &((Struct_140d90880_self*)self)->colorTransform);
 
     float* boundsObj = ((float* (*)(char*))(*(const GFxEditTextCharacter_vtbl**)self)->GetMovieRoot)((char*)self);
     if (!boundsObj)

@@ -266,7 +266,7 @@ struct Struct_140bc9aa0_self {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char sinks[0x58];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
-    unsigned char __vftable_BSTEventSource_[0x18];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned char unk68[0x18];          // 68  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
     unsigned long long unkB0;           // B0
@@ -1649,7 +1649,7 @@ BShkbAnimationGraph* BShkbAnimationGraph::Construct(TESObjectREFR* parent /* src
     new ((char*)&subobjs->unk30) Slot;
     subobjs->unk48 = 0;
     subobjs->unk50 = 0;
-    new ((char*)&self->__vftable_BSTEventSource_) Slot;
+    new ((char*)&self->unk68) Slot;
     new ((char*)&self->unk80) Slot;
     new ((char*)&self->unk98) Slot;
     self->unkB0 = 0;

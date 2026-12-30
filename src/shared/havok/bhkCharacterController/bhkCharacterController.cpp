@@ -262,7 +262,7 @@ struct Struct_141064d20_self {
     int unk98;  // 98
     unsigned char _pad_9C[0x4];
     unsigned char initialVelocity[0x10];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
-    float velocityMod;                        // B0  src: GUESS (low) (field of bhkCharacterController)
+    float moveVelocityX;                        // B0  src: GUESS (medium)
     float moveVelocityY;                        // B4  src: GUESS (medium)
     float moveVelocityZ;                        // B8  src: GUESS (medium)
     int moveVelocityW;                          // BC  src: GUESS (medium)
@@ -275,7 +275,7 @@ struct Struct_141064d20_self {
     float stepData;                       // 184  src: GUESS (low)
     float normVelZ;                       // 188  src: GUESS (medium)
     unsigned char _pad_18C[0x14];
-    int surfaceInfo;  // 1A0  src: GUESS (low) (field of bhkCharacterController)
+    int supportState;  // 1A0  src: GUESS (medium)
     unsigned char _pad_1A4[0x3C];
     unsigned char context[0x18];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
     char* table;                       // 1F8  src: GUESS (low)
@@ -1164,7 +1164,7 @@ int bhkCharacterController::Move(char* sd) {
             float vx = ((Struct_141064d20_sd*)sd)->velocityX, vy = ((Struct_141064d20_sd*)sd)->velocityY, vz = ((Struct_141064d20_sd*)sd)->velocityZ;  // src: GUESS (medium) (velocity components)
             if (hkpCharacterContext_getState(st) != 5 && !((this->flags >> 0xb) & 1)) vz = 0.0f;
             float s = self->inverseStepTime;  // src: GUESS (medium) (reciprocal step length)
-            self->velocityMod = s * vx * k;
+            self->moveVelocityX = s * vx * k;
             self->moveVelocityY = s * vy * k;
             self->moveVelocityZ = s * vz * k;
             self->moveVelocityW = 0;
@@ -1175,7 +1175,7 @@ int bhkCharacterController::Move(char* sd) {
             if (ap > tiny) {
                 f.q70 = _mm_setr_ps(-1.0f, 0.0f, 0.0f, 0.0f);
                 hkQuaternion_setAxisAngle((float*)&f.q60, &f.q70, pitch);
-                _mm_storeu_ps(&self->velocityMod, qrot(f.q60, _mm_loadu_ps(&self->velocityMod)));
+                _mm_storeu_ps(&self->moveVelocityX, qrot(f.q60, _mm_loadu_ps(&self->moveVelocityX)));
             }
         }
         self->unkC8 = self->center;
@@ -1214,7 +1214,7 @@ int bhkCharacterController::Move(char* sd) {
                     ((void (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->CheckSupportImpl)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
                     unsigned flagsCopy = this->flags & ~0x10000u;  // src: GUESS (medium) (flags after update)
                     this->flags = flagsCopy;
-                    bool onGround = self->surfaceInfo == 2 && ((Struct_141064d20_self_v*)self)->unk31C == 0;  // src: GUESS (medium) (on-ground test)
+                    bool onGround = self->supportState == 2 && ((Struct_141064d20_self_v*)self)->unk31C == 0;  // src: GUESS (medium) (on-ground test)
                     unsigned e;  // src: GUESS (medium) (new flags)
                     if ((flagsCopy >> 0xd) & 1) {
                         e = flagsCopy;

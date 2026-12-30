@@ -1543,7 +1543,7 @@ struct Struct_14081e070_self {
     unsigned char _pad_28[0x8];
     unsigned int memberCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xCC];
-    float searchCenter;                       // 100  src: GUESS (low) (field of CombatGroup)
+    float searchCenterX;                       // 100  src: GUESS (medium)
     float searchCenterY;                       // 104  src: GUESS (medium)
     float searchCenterZ;                       // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
@@ -3509,7 +3509,7 @@ void CombatGroup::ComputeSearchArea() {
 
         zero_i = 0;
         if (self->searchCenterSpace != nullptr) {
-            float x = self->searchCenter;
+            float x = self->searchCenterX;
             float y = self->searchCenterY;
             float z = self->searchCenterZ;
             uint64_t h = (uint64_t)self->searchCenterSpace;  // src: GUESS (medium) handle
@@ -3642,8 +3642,8 @@ void CombatGroup::ComputeSearchArea() {
     if (count != 0) {
         char* data = guard.arr.data;  // src: GUESS (medium) entry array
         Struct_14081e070_best* best = (Struct_14081e070_best*)&((Struct_14081e070_data_el*)data)[(count - 1)];  // src: GUESS (medium) top-ranked entry
-        float* outPos = &self->searchCenter;  // src: GUESS (medium) output position
-        *(unsigned int*)&self->searchCenter = best->unk08;
+        float* outPos = &self->searchCenterX;  // src: GUESS (medium) output position
+        *(unsigned int*)&self->searchCenterX = best->unk08;
         self->searchCenterY = best->positionY;
         self->searchCenterZ = best->positionZ;
         uint64_t bestHandle = best->bestHandle;  // src: GUESS (medium) handle of best entry

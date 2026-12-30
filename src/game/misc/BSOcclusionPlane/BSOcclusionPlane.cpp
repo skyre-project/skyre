@@ -109,7 +109,7 @@ namespace {
 struct Struct_140fe8330_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    float translation;                        // 10  src: GUESS (low) (field of BSOcclusionPlane)
+    float translationX;                        // 10  src: GUESS (medium)
     float translationY;                        // 14  src: GUESS (medium)
     float translationZ;                        // 18  src: GUESS (medium)
     unsigned char rotation[0x10];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSOcclusionPlane)
@@ -118,7 +118,7 @@ struct Struct_140fe8330_obj {
     unsigned int cullResult;                 // 40  src: GUESS (low) (field of BSOcclusionPlane)
     unsigned char updateFacesOrVertices;                // 44  src: GUESS (low) (field of BSOcclusionPlane)
     unsigned char _pad_45[0x3];
-    unsigned int size;                 // 48  src: GUESS (low) (field of BSOcclusionPlane)
+    unsigned int width;                 // 48  src: GUESS (medium)
     unsigned int height;                 // 4C  src: GUESS (medium)
     unsigned char cachedPlanes[0x60];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSOcclusionPlane)
     unsigned int activePlanes;                 // B0  src: GUESS (medium)
@@ -307,10 +307,10 @@ NiObject* BSOcclusionPlane::CreateClone(void* cloning__p /* src: GUESS (medium) 
         obj->unkD8 = 0;
         obj->unkE0 = 0;
         obj->unkE8 = 0;
-        obj->translation = NiPoint3_ZERO;  // translation
+        obj->translationX = NiPoint3_ZERO;  // translation
         obj->translationY = g_HighProcessData_ctor_float;
         obj->translationZ = g_HighProcessData_ctor_float_2;
-        obj->size = 0x42480000;  // size (50.0f)
+        obj->width = 0x42480000;  // size (50.0f)
         obj->height = 0x42480000;
         _mm_storeu_ps((float*)&obj->rotation, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));  // rotation
         _mm_storeu_ps((float*)&obj->rotationRowY, _mm_loadu_ps((const float*)g_Sun_Update_float));
@@ -325,7 +325,7 @@ NiObject* BSOcclusionPlane::CreateClone(void* cloning__p /* src: GUESS (medium) 
         obj = 0;
     }
     ((unsigned int (*)(char*, char*, char*))sub_140fdb610)((char*)this, (char*)obj, (char*)cloning);
-    *(unsigned long long*)&obj->size = *(unsigned long long*)&this->size.x;  // copy size from source
+    *(unsigned long long*)&obj->width = *(unsigned long long*)&this->size.x;  // copy size from source
     obj->updateFacesOrVertices = 1;  // updateFacesOrVertices
     return (NiObject*)(obj);  // src: GUESS (low)
 }

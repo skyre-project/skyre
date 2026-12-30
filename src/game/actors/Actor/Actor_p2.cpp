@@ -625,7 +625,7 @@ namespace {
 // Struct_14068fb70_lVar11: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068fb70_lVar11 {
     unsigned char _pad_0[0x20];
-    unsigned int packData;  // 20  src: GUESS (low) (field of AlarmPackage)
+    unsigned int packFlags;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x1C];
     long long packTarg;  // 40  src: GUESS (low) (field of AlarmPackage)
     unsigned char _pad_48[0x90];
@@ -754,7 +754,7 @@ namespace {
 // Struct_14068fb70_lVar10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068fb70_lVar10 {
     unsigned char _pad_0[0x20];
-    unsigned int packData;  // 20  src: GUESS (low) (field of TESPackage)
+    unsigned int packFlags;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14068fb70_lVar10) == 0x24, "Struct_14068fb70_lVar10 layout");
 }
@@ -4368,7 +4368,7 @@ void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned f
             char isInCombat = this->IsInCombat();
             bool cond = (isInCombat != 0 || this->IsDead(false) != 0 ||
                          this->IsFleeing() != 0 ||
-                         (interruptPackage != 0 && (interruptPackage->packData >> 0x16 & 1) != 0 &&
+                         (interruptPackage != 0 && (interruptPackage->packFlags >> 0x16 & 1) != 0 &&
                           ((Struct_14068fb70_sourceRef*)sourceRef)->crimetargetHandle != *((int* (*)(long long, void*))AIProcess_GetTarget)(((long long*)this)[0x1f], local_a4)));
             if (cond && allowRedirect != 0 &&
                 this->IsDead(false) == 0 &&
@@ -4416,16 +4416,16 @@ void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned f
         Struct_14068fb70_lVar11* trackingFaction = (Struct_14068fb70_lVar11*)(res8 ? (long long)res8->Construct_1407b7e70(sourceRef) : 0);
         ((TESPackage*)trackingFaction)->SetPackType(0x15);
         if (interruptPackage != 0) {
-            if ((interruptPackage->packData >> 0x17 & 1) == 0)
-                trackingFaction->packData = trackingFaction->packData & 0xff7fffff;
+            if ((interruptPackage->packFlags >> 0x17 & 1) == 0)
+                trackingFaction->packFlags = trackingFaction->packFlags & 0xff7fffff;
             else
-                trackingFaction->packData = trackingFaction->packData | 0x800000;
-            if ((interruptPackage->packData >> 0x15 & 1) == 0)
-                trackingFaction->packData = trackingFaction->packData & 0xffdfffff;
+                trackingFaction->packFlags = trackingFaction->packFlags | 0x800000;
+            if ((interruptPackage->packFlags >> 0x15 & 1) == 0)
+                trackingFaction->packFlags = trackingFaction->packFlags & 0xffdfffff;
             else
-                trackingFaction->packData = trackingFaction->packData | 0x200000;
+                trackingFaction->packFlags = trackingFaction->packFlags | 0x200000;
         }
-        trackingFaction->packData = trackingFaction->packData | 6;
+        trackingFaction->packFlags = trackingFaction->packFlags | 6;
         PackageLocation_ctor_a3370(locationBuf);
         if (sourceRef == 0) {
             ((PackageLocation*)locationBuf)->SetLocReference((TESObjectREFR*)targetActor);

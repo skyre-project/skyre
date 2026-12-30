@@ -13,7 +13,7 @@ struct Struct_140b14a30_a1 {
     unsigned char _pad_8[0x40];
     unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    long long proxyInfo;                    // 50  src: GUESS (low) (field of hkbProxyModifier)
+    long long proxyInfo;                    // 50  src: GUESS (medium)
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x4];
     unsigned char upAxis[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)

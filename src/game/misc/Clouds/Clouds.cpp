@@ -70,9 +70,9 @@ namespace {
 // Struct_14040c220_weather: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14040c220_weather {
     unsigned char _pad_0[0x220];
-    unsigned char cloudLayerSpeedY;  // 220  src: GUESS (low) (field of TESWeather)
+    unsigned char cloudSpeedY;  // 220  src: GUESS (medium)
     unsigned char _pad_221[0x1F];
-    unsigned char cloudLayerSpeedX;  // 240  src: GUESS (low) (field of TESWeather)
+    unsigned char cloudSpeedX;  // 240  src: GUESS (medium)
 };
 }
 
@@ -80,9 +80,9 @@ namespace {
 // Struct_14040c220_lastWeather_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14040c220_lastWeather_b {
     unsigned char _pad_0[0x220];
-    unsigned char cloudLayerSpeedY;  // 220  src: GUESS (low) (field of TESWeather)
+    unsigned char cloudSpeedY;  // 220  src: GUESS (medium)
     unsigned char _pad_221[0x1F];
-    unsigned char cloudLayerSpeedX;  // 240  src: GUESS (low) (field of TESWeather)
+    unsigned char cloudSpeedX;  // 240  src: GUESS (medium)
 };
 }
 
@@ -145,7 +145,7 @@ namespace {
 // Struct_14040c220_prop2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040c220_prop2 {
     unsigned char _pad_0[0x88];
-    float kBlendColor;  // 88  src: GUESS (low) (field of BSSkyShaderProperty)
+    float color;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040c220_prop2) == 0x8C, "Struct_14040c220_prop2 layout");
 }
@@ -558,7 +558,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                             float y = ((Struct_14040c220_green_el*)(&this->colors[0].green))[(int64_t)i].green;
                             float z = ((Struct_14040c220_blue_el*)(&this->colors[0].blue))[(int64_t)i].blue;
                             float w = ((float*)(&this->alphas[0]))[(int64_t)i];
-                            float* dst = &prop2->kBlendColor;
+                            float* dst = &prop2->color;
                             dst[0] = x;
                             dst[1] = y;
                             dst[2] = z;
@@ -574,8 +574,8 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                 int layerCount = weather->numCloudLayers;  // src: GUESS (low)
                 if (layerCount > 0) {
                     int idx = (i < layerCount) ? i : 0;
-                    layerValueA = ((Struct_14040c220_weather*)((char*)weather + idx))->cloudLayerSpeedY;
-                    layerValueB = ((Struct_14040c220_weather*)((char*)weather + idx))->cloudLayerSpeedX;
+                    layerValueA = ((Struct_14040c220_weather*)((char*)weather + idx))->cloudSpeedY;
+                    layerValueB = ((Struct_14040c220_weather*)((char*)weather + idx))->cloudSpeedX;
                 }
                 float span = maxVal - minVal;
                 float val1 = (float)layerValueB * span * 0.0039370079f + minVal;
@@ -591,8 +591,8 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                     float weightedValueB = pct * val2;
                     if (lastLayerCount > 0) {
                         int idx = (i < lastLayerCount) ? i : 0;
-                        lastLayerValueA = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->cloudLayerSpeedY;
-                        lastLayerValueB = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->cloudLayerSpeedX;
+                        lastLayerValueA = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->cloudSpeedY;
+                        lastLayerValueB = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->cloudSpeedX;
                     }
                     float span2 = maxVal - minVal2;
                     float invPct = 1.0f - pct;

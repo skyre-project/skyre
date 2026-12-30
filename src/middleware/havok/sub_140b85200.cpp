@@ -26,11 +26,11 @@ namespace {
 // Struct_140b85200_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b85200_out_2 {
     unsigned char _pad_0[0x10];
-    float linearVel;  // 10  src: GUESS (low) (field of hkpVelocityAccumulator)
+    float linearVelocity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    float angularVel;  // 20  src: GUESS (low) (field of hkpVelocityAccumulator)
+    float angularVelocity;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    float invMasses;  // 30  src: GUESS (low) (field of hkpVelocityAccumulator)
+    float invMasses;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
     float unk40;  // 40
     unsigned char _pad_44[0xC];
@@ -201,8 +201,8 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             __m128 sum = _mm_add_ps(secondWeightedBegin, product);
             hkpVelocityAccumulator_SetVectorAt70((char*)out, &sum);
 
-            _mm_storeu_ps(&((Struct_140b85200_out_2*)out)->angularVel, _mm_loadu_ps((const float*)&motion->angularVelocity));
-            _mm_storeu_ps(&((Struct_140b85200_out_2*)out)->linearVel, _mm_loadu_ps((const float*)&motion->linearVelocity));
+            _mm_storeu_ps(&((Struct_140b85200_out_2*)out)->angularVelocity, _mm_loadu_ps((const float*)&motion->angularVelocity));
+            _mm_storeu_ps(&((Struct_140b85200_out_2*)out)->linearVelocity, _mm_loadu_ps((const float*)&motion->linearVelocity));
             _mm_storeu_ps(&((Struct_140b85200_out_2*)out)->unk40, _mm_loadu_ps((const float*)GetGlobal_86ac0()));
             _mm_storeu_ps(&((Struct_140b85200_out_2*)out)->unk50, _mm_loadu_ps((const float*)GetGlobal_86ad0()));
             _mm_storeu_ps(&((Struct_140b85200_out_2*)out)->unk60, _mm_loadu_ps((const float*)GetGlobal_86ae0()));

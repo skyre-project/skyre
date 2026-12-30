@@ -48,11 +48,11 @@ struct Struct_140574fa0_a1 {
     unsigned char _pad_74[0x4];
     void* spinnerObject;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x30];
-    void* eulaPages;  // B0  src: GUESS (low) (field of ContentMenu)
+    void* loginSteps;  // B0  src: GUESS (low)
     unsigned char _pad_B8[0x8];
     unsigned int loginStepCount;  // C0  src: GUESS (low)
     unsigned char _pad_C4[0x4];
-    void* eulaPageReadFlags;  // C8  src: GUESS (low) (field of ContentMenu)
+    void* completedFlags;  // C8  src: GUESS (medium)
     unsigned char _pad_D0[0x8];
     unsigned int completedFlagCount;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x20];
@@ -130,9 +130,9 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low)
         unsigned int i = 0;
         if (loginMenu->loginStepCount > 0) {
             do {
-                char* base = (char*)loginMenu->eulaPages;
+                char* base = (char*)loginMenu->loginSteps;
                 if (eventCode == ((Struct_140574fa0_base_el*)base)[(uintptr_t)i].eventCode) {
-                    char* flags = (char*)loginMenu->eulaPageReadFlags;
+                    char* flags = (char*)loginMenu->completedFlags;
                     flags[i] = 1;
                 }
                 ++i;
@@ -143,7 +143,7 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low)
             do {
                 if (!allFlagsSet)
                     goto done;
-                char* flags = (char*)loginMenu->eulaPageReadFlags;
+                char* flags = (char*)loginMenu->completedFlags;
                 allFlagsSet = flags[j] != 0;
                 ++j;
             } while (j < loginMenu->completedFlagCount);

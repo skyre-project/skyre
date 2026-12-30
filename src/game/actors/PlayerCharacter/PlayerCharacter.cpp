@@ -268,7 +268,7 @@ namespace {
 // Struct_14073f670_singletonHelper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073f670_singletonHelper {
     unsigned char _pad_0[0xF20];
-    unsigned char eventSource[0x8];  // F20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char unkF20[0x8];  // F20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14073f670_singletonHelper) == 0xF28, "Struct_14073f670_singletonHelper layout");
 }
@@ -563,8 +563,8 @@ struct Struct_14073f670_a1 {
     void* unk2D0;                       // 2D0
     void* unk2D8;                       // 2D8
     unsigned char sinks[0x58];         // 2E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char __vftable_BSTEventSource_[0x58];         // 338  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char thirdCrimeGroup[0x58];         // 390  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char unk338[0x58];         // 338  src: SHAPE (embedded object: address only)
+    unsigned char unk390[0x58];         // 390  src: SHAPE (embedded object: address only)
     unsigned long long questTargetsLock;          // 3E8  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_3F0[0xB0];
     unsigned long long cachedVelocity;          // 4A0  src: GUESS (low) (field of PlayerCharacter)
@@ -594,7 +594,7 @@ struct Struct_14073f670_a1 {
     unsigned char _pad_728[0x18];
     unsigned char queuedWeaponAttachs[0xA4];  // 740  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_7E4[0x8];
-    unsigned int playerActionObjects;                // 7EC  src: GUESS (low) (field of PlayerCharacter)
+    unsigned int firstActionTime;                // 7EC  src: GUESS (low)
     unsigned int firstActionRef;                // 7F0  src: GUESS (low)
     unsigned int firstActionType;                // 7F4  src: GUESS (low)
     unsigned int secondActionTime;                // 7F8  src: GUESS (low)
@@ -1966,8 +1966,8 @@ char* PlayerCharacter::Construct() {
     BaseChar base(((char*)character));
 
     new ((char*)&character->sinks) CrimeGroup();
-    new ((char*)&character->__vftable_BSTEventSource_) CrimeGroup();
-    new ((char*)&character->thirdCrimeGroup) CrimeGroup();
+    new ((char*)&character->unk338) CrimeGroup();
+    new ((char*)&character->unk390) CrimeGroup();
 
     character->unk00 = vtbl_1419296c0;
     character->unk20 = vtbl_14192a040;
@@ -2085,7 +2085,7 @@ char* PlayerCharacter::Construct() {
     this->unk738 = nullptr;
     *(uint64_t*)&((PlayerCharacter*)character)->mapMarkerIterator = 0;
 
-    character->playerActionObjects = 0xBF800000;
+    character->firstActionTime = 0xBF800000;
     character->firstActionRef = BSUntypedPointerHandle_16_10_hNull;
     character->firstActionType = 0x10;
     character->secondActionTime = 0xBF800000;
@@ -2368,7 +2368,7 @@ char* PlayerCharacter::Construct() {
     this->boolFlags |= 0x2000;
 
     Struct_14073f670_singletonHelper* singletonHelper = (Struct_14073f670_singletonHelper*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
-    sub_140770ee0((char*)&singletonHelper->eventSource, (long long)&character->unk2D0);
+    sub_140770ee0((char*)&singletonHelper->unkF20, (long long)&character->unk2D0);
 
     TESObjectREFR_pPlayerRefr = character;
     return (char*)character;

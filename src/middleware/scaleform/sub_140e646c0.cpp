@@ -158,7 +158,7 @@ struct Struct_140e646c0_ctx {
     unsigned char _pad_0[0x8];
     int RefCount;  // 08  src: GUESS (low) (field of GFxRenderGen)
     unsigned char _pad_C[0x124];
-    unsigned int Tessellator;                // 130  src: GUESS (low) (field of GFxRenderGen)
+    unsigned int fillRule;                // 130  src: GUESS (low)
     unsigned char unk134;               // 134
     unsigned char optimizeTriangles;               // 135  src: GUESS (low)
     unsigned char unk136;               // 136
@@ -285,18 +285,18 @@ extern "C" long long sub_140e646c0(GFxMeshSet* meshSet /* src: GUESS (low) */, S
         else
             ctx = 0;
     }
-    sub_140e8cdc0((char*)&ctx->Tessellator);
+    sub_140e8cdc0((char*)&ctx->fillRule);
     unsigned char z = (shape->unk68 == 0);
     ctx->unk134 = 1;
-    ctx->Tessellator = z;
+    ctx->fillRule = z;
     ctx->optimizeTriangles = meshSet->OptimizeTriangles;
     ctx->unk136 = meshSet->OptimizeTriangles;
     ctx->unk137 = meshSet->OptimizeTriangles;
-    GTessellator_AddShape((char*)&ctx->Tessellator, shape, 1);
+    GTessellator_AddShape((char*)&ctx->fillRule, shape, 1);
     ++ctx->NumTessellatedShapes;
     if (ctx->vertexCount > 0xfffeu)
         return GRefCountNTSImpl_Release(ctx);
-    sub_140e8e330((char*)&ctx->Tessellator);
+    sub_140e8e330((char*)&ctx->fillRule);
     bool r14 = ((renderConfig->RendererVtxFmts >> 4) & 1) != 0;
 
     if (*(unsigned char*)&renderConfig->RenderFlags & 0x10) {
@@ -320,7 +320,7 @@ extern "C" long long sub_140e646c0(GFxMeshSet* meshSet /* src: GUESS (low) */, S
                 // LABEL_19
                 char* r15 = (char*)&ctx->VertexArray;
                 GFxVertexArray_Clear(r15);
-                sub_140e98110((char*)&ctx->EdgeAA_Gen, (char*)&ctx->Tessellator, styles, (void*)numStyles, meshSet->ScreenPixelSize * -0.5f, 1, 0);
+                sub_140e98110((char*)&ctx->EdgeAA_Gen, (char*)&ctx->fillRule, styles, (void*)numStyles, meshSet->ScreenPixelSize * -0.5f, 1, 0);
                 unsigned int edi = meshSet->Vertices_Size;
                 if (edi + sub_140e98100((char*)&ctx->EdgeAA_Gen) > 0xfffeu) {
                     meshSet->EdgeAAFailed = 1;
@@ -437,7 +437,7 @@ L44:
             for (;;) {
                 Struct_140e646c0_e* e = (Struct_140e646c0_e*)&((Struct_140e646c0_v29_el*)(((char**)ctx->monotonePages)[index >> 6]))[(index & 0x3f)];
                 unsigned int triangleCount = e->styleIndex - 1;
-                GTessellator_TriangulateMonotone((char*)&ctx->Tessellator, index);
+                GTessellator_TriangulateMonotone((char*)&ctx->fillRule, index);
                 unsigned long long meshSlot;
                 bool reuse = false;
                 if (index != 0) {
@@ -477,7 +477,7 @@ L44:
                     }
                     ++batchDesc.a;
                 }
-                GFxMesh_AddTriangles((char*)meshSet->Meshes + (meshSlot << 6) - 0x40, triangleCount, (char*)&ctx->Tessellator);
+                GFxMesh_AddTriangles((char*)meshSet->Meshes + (meshSlot << 6) - 0x40, triangleCount, (char*)&ctx->fillRule);
                 if (renderInfo) {
                     Struct_140e646c0_r* r = (Struct_140e646c0_r*)(void*)renderInfo->pRenderStats;
                     if (r)

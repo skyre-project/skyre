@@ -122,40 +122,40 @@ namespace {
 struct Struct_140bb6920_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned char enable;  // 48  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned char isEnabled;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    unsigned char directAtTarget;  // 50  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned char unk50;  // 50
     unsigned char _pad_51[0x1];
-    unsigned short sourceBoneIndex;               // 52  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned short startBoneIndex;               // 54  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned short endBoneIndex;               // 56  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int limitHeadingDegrees;                 // 58  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int limitPitchDegrees;                 // 5C  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int offsetHeadingDegrees;                 // 60  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int offsetPitchDegrees;                 // 64  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int onGain;                 // 68  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int offGain;                 // 6C  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned short unk52;               // 52
+    unsigned short unk54;               // 54
+    unsigned short unk56;               // 56
+    unsigned int unk58;                 // 58
+    unsigned int unk5C;                 // 5C
+    unsigned int unk60;                 // 60
+    unsigned int unk64;                 // 64
+    unsigned int unk68;                 // 68
+    unsigned int unk6C;                 // 6C
     float unk70;                        // 70
     unsigned char _pad_74[0xC];
-    unsigned int userInfo;                 // 80  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char directAtCamera;                // 84  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int unk80;                 // 80
+    unsigned char unk84;                // 84
     unsigned char _pad_85[0x3];
-    unsigned int directAtCameraX;                 // 88  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int directAtCameraY;                 // 8C  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int directAtCameraZ;                 // 90  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int unk88;                 // 88
+    unsigned int unk8C;                 // 8C
+    unsigned int unk90;                 // 90
     unsigned char unk94;                // 94
     unsigned char _pad_95[0x3];
-    unsigned int currentHeadingOffset;                 // 98  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int currentPitchOffset;                 // 9C  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int timeStep;                 // A0  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int unk98;                 // 98
+    unsigned int unk9C;                 // 9C
+    unsigned int unkA0;                 // A0
     unsigned char _pad_A4[0x4];
-    void* skeletonMemory;                        // A8  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char hasTarget;                // B0  src: GUESS (low) (field of BSDirectAtModifier)
+    void* unkA8;                        // A8
+    unsigned char unkB0;                // B0
     unsigned char _pad_B1[0xF];
-    float targetLocation;  // C0  src: GUESS (low) (field of BSDirectAtModifier)
+    float unkC0;  // C0
     unsigned char _pad_C4[0xC];
-    void* boneChainIndicesData;                        // D0  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int boneChainIndicesSize;                 // D8  src: GUESS (low) (field of BSDirectAtModifier)
+    void* unkD0;                        // D0
+    unsigned int unkD8;                 // D8
     unsigned int unkDC;                 // DC
 };
 static_assert(sizeof(Struct_140bb6920_self) == 0xE0, "Struct_140bb6920_self layout");
@@ -346,34 +346,34 @@ void* BSDirectAtModifier::Construct_140bb6920(Struct_140adbd30* mod /* name src:
     hkbNode_ctor((void**)self, mod);
     // vtable for the base layer is written first, then the derived vtable replaces it
     self->unk00 = hkbModifier_vftable;
-    self->enable = mod->unk48;
+    self->isEnabled = mod->unk48;
     self->unk00 = BSDirectAtModifier_vftable;
-    self->directAtTarget = mod->unk50;
-    self->sourceBoneIndex = mod->unk52;
-    self->startBoneIndex = mod->unk54;
-    self->endBoneIndex = mod->unk56;
-    self->limitHeadingDegrees = mod->unk58;
-    self->limitPitchDegrees = mod->unk5C;
-    self->offsetHeadingDegrees = mod->unk60;
-    self->offsetPitchDegrees = mod->unk64;
-    self->onGain = mod->unk68;
-    self->offGain = mod->unk6C;
+    self->unk50 = mod->unk50;
+    self->unk52 = mod->unk52;
+    self->unk54 = mod->unk54;
+    self->unk56 = mod->unk56;
+    self->unk58 = mod->unk58;
+    self->unk5C = mod->unk5C;
+    self->unk60 = mod->unk60;
+    self->unk64 = mod->unk64;
+    self->unk68 = mod->unk68;
+    self->unk6C = mod->unk6C;
     _mm_store_ps(&self->unk70, _mm_load_ps((const float*)&mod->unk70));
-    self->userInfo = mod->unk80;
-    self->directAtCamera = mod->unk84;
-    self->directAtCameraX = mod->unk88;
-    self->directAtCameraY = mod->unk8C;
-    self->directAtCameraZ = mod->unk90;
+    self->unk80 = mod->unk80;
+    self->unk84 = mod->unk84;
+    self->unk88 = mod->unk88;
+    self->unk8C = mod->unk8C;
+    self->unk90 = mod->unk90;
     self->unk94 = mod->unk94;
-    self->currentHeadingOffset = mod->unk98;
-    self->currentPitchOffset = mod->unk9C;
-    self->timeStep = mod->unkA0;
+    self->unk98 = mod->unk98;
+    self->unk9C = mod->unk9C;
+    self->unkA0 = mod->unkA0;
     // pointer fields are reset rather than copied
-    self->skeletonMemory = 0;
-    self->hasTarget = mod->unkB0;
-    _mm_store_ps(&self->targetLocation, _mm_load_ps(&((Struct_140bb6920_mod*)mod)->targetLocation));
-    self->boneChainIndicesData = 0;
-    self->boneChainIndicesSize = 0;
+    self->unkA8 = 0;
+    self->unkB0 = mod->unkB0;
+    _mm_store_ps(&self->unkC0, _mm_load_ps(&((Struct_140bb6920_mod*)mod)->targetLocation));
+    self->unkD0 = 0;
+    self->unkD8 = 0;
     self->unkDC = 0x80000000u;
     return self;
 }

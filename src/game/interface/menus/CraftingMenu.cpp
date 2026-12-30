@@ -111,7 +111,7 @@ namespace {
 // Struct_1409161c0_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409161c0_handler {
     unsigned char _pad_0[0xE0];
-    unsigned char workBenchData;  // E0  src: GUESS (low) (field of TESFurniture)
+    unsigned char benchType;  // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_1409161c0_handler) == 0xE8, "Struct_1409161c0_handler layout");
@@ -365,7 +365,7 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                         char** handlerSlot = (char**)&refObj->data;  // src: GUESS (medium)
                         Struct_1409161c0_handler* handler = (Struct_1409161c0_handler*)*handlerSlot;  // src: GUESS (medium)
                         if (handler) {
-                            if (handler->workBenchData) {
+                            if (handler->benchType) {
                                 _InterlockedIncrement((volatile long*)&refObj->refCount);
                                 refObj = (Struct_1409161c0_refObj*)furnitureRef;
                                 heldRef = furnitureRef;

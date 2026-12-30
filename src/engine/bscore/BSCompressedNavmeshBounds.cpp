@@ -134,10 +134,10 @@ namespace {
 // Struct_1411ece40_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSCompressedNavmeshBounds at the same offsets
 struct Struct_1411ece40_src {
-    float boundingBoxMin;                        // 00  src: GUESS (low) (field of BSCompressedNavmeshBounds)
+    float minX;                        // 00  src: GUESS (medium)
     float minY;                        // 04  src: GUESS (medium)
     float minZ;                        // 08  src: GUESS (medium)
-    float max;                        // 0C  src: GUESS (low) (field of BSCompressedNavmeshBounds)
+    float maxX;                        // 0C  src: GUESS (medium)
     float maxY;                        // 10  src: GUESS (medium)
     float maxZ;                        // 14  src: GUESS (medium)
     void* triangles;                        // 18
@@ -266,7 +266,7 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
     arBounds->minX = *(unsigned int*)src;
     arBounds->minY = *(unsigned int*)&src->minY;
     arBounds->minZ = *(unsigned int*)&src->minZ;
-    arBounds->maxX = *(unsigned int*)&src->max;
+    arBounds->maxX = *(unsigned int*)&src->maxX;
     arBounds->maxY = *(unsigned int*)&src->maxY;
     arBounds->maxZ = *(unsigned int*)&src->maxZ;
     arBounds->numTriangles = src->numTriangles;
@@ -307,7 +307,7 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
         float scaleX = kScale;  // src: GUESS (low)
         float scaleY = kScale;  // src: GUESS (low)
         float scaleZ = kScale;  // src: GUESS (low)
-        float extentX = src->max - src->boundingBoxMin;  // src: GUESS (low)
+        float extentX = src->maxX - src->minX;  // src: GUESS (low)
         float extentY = src->maxY - src->minY;  // src: GUESS (low)
         float extentZ = src->maxZ - src->minZ;  // src: GUESS (low)
         if (extentX >= 1.0f) scaleX = extentX * kScale;
@@ -319,7 +319,7 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
                 u64 idx = elemIndex++;
                 u64 tripleIdx = 3 * idx;  // src: GUESS (low)
                 Struct_1411ece40_bytes* bytes = (Struct_1411ece40_bytes*)(src->vertices)[idx].unk00;  // src: GUESS (medium)
-                ((float*)vecBase)[tripleIdx] = (float)bytes->x * scaleX + src->boundingBoxMin;
+                ((float*)vecBase)[tripleIdx] = (float)bytes->x * scaleX + src->minX;
                 ((float*)vecBase)[tripleIdx + 1] = (float)bytes->y * scaleY + src->minY;
                 ((float*)vecBase)[tripleIdx + 2] = (float)bytes->z * scaleZ + src->minZ;
                 ret = src->numVertices;

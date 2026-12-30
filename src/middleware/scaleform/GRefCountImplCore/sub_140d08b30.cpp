@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140d08b30_v3) == 0x18, "Struct_140d08b30_v3 layout")
 namespace {
 // Struct_140d08b30_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d08b30_p {
-    void* __vftable;                        // 00  src: GUESS (low) (field of GASStringManager)
+    void* unk00;                        // 00
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* StringSet;                        // 10  src: GUESS (low) (field of GASStringManager)
@@ -63,9 +63,9 @@ extern "C" void GHashSet_GASStringNode_Add_088d0(void*, void*, void*);  // 140d0
 
 extern "C" void* sub_140d08b30(GASStringManager* self, void* pheap) {
     Struct_140d08b30_p* p = (Struct_140d08b30_p*)self;
-    p->__vftable = GRefCountImplCore_vftable;
+    p->unk00 = GRefCountImplCore_vftable;
     p->refCount = 1;
-    p->__vftable = DAT_141a27a60;
+    p->unk00 = DAT_141a27a60;
     p->StringSet = 0;
     p->pheap = pheap;
     p->pLog = 0;

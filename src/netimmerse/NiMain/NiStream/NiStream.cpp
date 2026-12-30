@@ -54,7 +54,7 @@ struct Struct_140ee3980_self {
     unsigned char _pad_4D[0x3F];
     char unk8C;  // 8C
     unsigned char _pad_8D[0x43];
-    unsigned int groups;  // D0  src: GUESS (low) (field of NiStream)
+    unsigned int arrayAllocator;  // D0  src: GUESS (low)
     unsigned char _pad_D4[0x2C];
     unsigned int nifMaxVersion;                // 100  src: GUESS (low) (field of NiStream)
     unsigned int nifMaxUserDefinedVersion;                // 104  src: GUESS (low) (field of NiStream)
@@ -348,11 +348,11 @@ NiStream* NiStream::Construct() {
     self->unk0C = 0;
     self->unk4C = 0;
     self->unk8C = 0;
-    self->groups = 0x80000000;
+    self->arrayAllocator = 0x80000000;
     BSTArrayBase_ctor((void**)self + 0x1f);  // src: GUESS (low)
     void* allocArgs[2];  // src: GUESS (high) -- functor vtable + pointer to the counter at 0xd0
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-    allocArgs[1] = &self->groups;
+    allocArgs[1] = &self->arrayAllocator;
     BSTArrayBase_InitialReserve((void**)self + 0x1f, allocArgs, 0, 8);  // src: GUESS (low)
     *(void**)&((NiStream*)self)->objects.capacity = 0;
     self->objectGrowSize = 0x400;

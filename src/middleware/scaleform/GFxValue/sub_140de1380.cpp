@@ -75,7 +75,7 @@ static_assert(sizeof(Struct_140de1380_s) == 0x14, "Struct_140de1380_s layout");
 namespace {
 // Struct_140de1380_cls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de1380_cls {
-    void* __vftable;  // 00  src: GUESS (low) (field of GASBitmapFilterObject)
+    void* unk00;  // 00
     unsigned char _pad_8[0x8];
     int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
@@ -226,7 +226,7 @@ extern "C" GASFunctionRef* sub_140de1380(GASFunctionRef* src /* src: GUESS (medi
     if (cls) {
         Struct_140de1380_oldProto* proto = (Struct_140de1380_oldProto*)GASGlobalContext_GetPrototype((char*)context, 0x25);
         GASObject_ctor_10ff0((Obj*)cls, &ctx.p);
-        cls->__vftable = vtbl_141a399a8;
+        cls->unk00 = vtbl_141a399a8;
         cls->objectInterface = vtbl_141a399f0;
         cls->Filter_Blur_Mode = 0;
         cls->Filter_Blur_BlurX = 0x40A00000u;
@@ -263,12 +263,12 @@ extern "C" GASFunctionRef* sub_140de1380(GASFunctionRef* src /* src: GUESS (medi
         sub->unk20 = 0;
         sub->unk28 = 0;
         sub->unk38 = 0;
-        cls->__vftable = vtbl_141a3a338;
+        cls->unk00 = vtbl_141a3a338;
         cls->objectInterface = vtbl_141a3a380;
         sub->unk00 = vtbl_141a3a428;
         GASObject_SetConstMemberRaw((char*)sub, (char*)cls, (long long**)&ctx, src);
         *(unsigned char*)&protoRef = 0;
-        cls->__vftable = vtbl_141a3a430;
+        cls->unk00 = vtbl_141a3a430;
         cls->objectInterface = vtbl_141a3a478;
         sub->unk00 = vtbl_141a3a520;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)sub, (long long)cls, (long long*)&ctx, (long long*)DAT_141a3a228, (unsigned long long)&protoRef);

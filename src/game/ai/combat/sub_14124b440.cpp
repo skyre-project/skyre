@@ -103,11 +103,11 @@ namespace {
 // Struct_14124b440_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124b440_unk40 {
     unsigned char _pad_0[0x10];
-    unsigned long long vertices;  // 10  src: GUESS (low) (field of BSNavmesh)
+    unsigned long long vertices;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int vertexCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned long long triangles;  // 28  src: GUESS (low) (field of BSNavmesh)
+    unsigned long long triangles;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     unsigned int triangleCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xAC];
@@ -313,11 +313,11 @@ struct Struct_14124b440_u5 {
     unsigned char _pad_20[0x8];
     unsigned int index;                 // 28  src: GUESS (low)
     unsigned int addedCount;                 // 2C  src: GUESS (low)
-    void* touchedTriangles;                        // 30  src: GUESS (low) (field of BSNavmeshObstacleUndoData)
+    void* touchedTriangles;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int touchedTriangleCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* savedTriangleLinks;  // 48  src: GUESS (low) (field of BSNavmeshObstacleUndoData)
+    void* savedTriangleLinks;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
     unsigned int savedTriangleLinkCount;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
